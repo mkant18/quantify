@@ -28,11 +28,45 @@ The end result I want is a short, honest answer to: **"Why doesn't this exist, a
 
 ## How to orchestrate
 
-- If a research or parallel-agent skill fits (`anthropic-skills:deep-research`, `deeper-research`, `fable-orchestrator`, `superpowers:dispatching-parallel-agents`), use it. Otherwise orchestrate by hand as described here.
-- Launch the lane agents below **in parallel, in one message**. Use `lean-worker` (pass `model` as `sonnet`; `haiku` is fine for the simpler lanes) because they only need web search, web fetch and file writing. Use `general-purpose` only if a lane needs MCP tools, the browser or skills.
-- Give each agent only: the project one-liner, its lane brief, the output format, and the evidence rules from this prompt. Do not paste the whole overview into every agent unless the lane needs it.
+- If a research or parallel-agent skill fits (`anthropic-skills:deep-research`, `deeper-research`, `fable-orchestrator`, `superpowers:dispatching-parallel-agents`), use it, but it must follow the cost discipline below. Otherwise orchestrate by hand as described here.
+- Launch the lane agents below **in parallel, in one message**. Use `lean-worker` for every lane agent, with `model` set per the routing table in "Cost discipline" below. It has web search, web fetch and file writing, and starts light. Do not use `general-purpose` unless a lane truly needs MCP tools, the browser or skills.
+- Give each agent only: the project one-liner, its lane brief, the output format, and the evidence rules from this prompt.
 - One writer per file. Each lane agent writes its own file in `docs/research/`. You (the main session) write the synthesis.
 - Today's date is in your environment. Prefer sources from the last two years, because this field moves fast. Always record the access date.
+
+## Cost discipline
+
+You are the expensive model. Spend yourself only on decisions. Everything rote goes to cheaper sub-agents.
+
+**Only you do:**
+- Write each lane brief, and decide whether a lane should be added, merged or dropped.
+- Read each lane file's "Bottom line" and "Implications for Quantify" sections and nothing else. Read more only if a lane looks wrong or two lanes contradict each other, and then read just the contested findings.
+- Write the synthesis and the recommendations (the answer, the dataset shortlist, the model stack, the demo path), resolve contradictions, and decide what to escalate to Michael.
+- Write the final report.
+
+**Sub-agents do, never you:** searching, fetching and reading sources, extracting facts, filling in tables, writing the lane files, re-fetching sources for the spot-check, and checking formatting and cross-references.
+
+**Model per lane** (always `lean-worker`, with `model` passed explicitly):
+
+| Lane | Model | Why |
+|---|---|---|
+| 1 existing products | haiku | fact gathering from vendor pages |
+| 3 datasets | haiku | sizes, licences, terms |
+| 6 delivery surfaces | haiku | documentation lookup |
+| 2 why not done | sonnet | judgment across academic sources |
+| 4 labelling vendors | sonnet | includes a cost estimate |
+| 5 graph model and statistics | sonnet | technical judgment |
+| 5b AI models | sonnet | judgment in a fast-moving field |
+| 7 regulatory scan | sonnet | careful reading of rules |
+| spot-check pass | haiku | re-fetch and compare |
+
+If a haiku lane comes back thin or wrong, rerun it once on sonnet. Don't move any lane up a tier otherwise, and don't use a more expensive model for any sub-agent than the table says.
+
+**Keep your own context small:**
+- Tell every agent to write its full file to disk and **reply with only the file path and a summary of at most 100 words**. Never ask an agent to return a file's contents.
+- Agents must not spawn their own agents.
+- Soft cap of about 25 searches or fetches per lane agent. When it hits the cap it stops and writes up what it has.
+- A lane brief is the lane section below, the output format, and the evidence rules, nothing more. Tell lanes 5, 5b and 7 to read `docs/00-project-overview.md` themselves. Don't paste the overview into any agent's brief.
 
 ## Lanes
 
@@ -89,7 +123,7 @@ Researched: <date>   Agent: <name>
 ## After the lanes finish
 
 1. **Synthesis.** You write `docs/research/00-synthesis.md` with: the one-page answer to "Why doesn't this exist, and what is the cheapest credible path to a demo?"; a comparison table of closest existing products; the ranked dataset shortlist; the recommended model stack and data model for the demo; the delivery surface recommendation; the top risks; contradictions between lanes; and the open questions for Michael, ordered by how much each would change the design.
-2. **Checking pass.** Spawn one more `lean-worker` to re-fetch a sample of at least 15 cited sources across the lanes (weighted towards the claims the synthesis relies on most) and confirm the claim matches the source. It writes `docs/research/99-spot-check.md` listing each check as confirmed, partly confirmed or not confirmed. Fix or remove any claim that fails. If it makes sense, also have `michael-evidence-reviewer` read the synthesis against the lane files and flag any claim in the synthesis that doesn't trace to a lane finding.
+2. **Checking pass.** Spawn one more `lean-worker` on `haiku` to re-fetch a sample of at least 15 cited sources across the lanes (weighted towards the claims the synthesis relies on most) and confirm the claim matches the source. It writes `docs/research/99-spot-check.md` listing each check as confirmed, partly confirmed or not confirmed. Fix or remove any claim that fails. Once, on the final synthesis only, also have `michael-evidence-reviewer` read the synthesis against the lane files and flag any claim in the synthesis that doesn't trace to a lane finding.
 3. **Report.** Reply with the answer in a few lines, the three biggest surprises, what you could not verify, and the paths of the files.
 
 ## Done means

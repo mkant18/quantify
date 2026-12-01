@@ -14,7 +14,7 @@ I am explicitly asking you to use sub-agents, and to do a lot of research. Spawn
 
 Read `docs/00-project-overview.md`. It describes Quantify, a tool for law firms that turns a firm's history of contracts and litigation into a graph, so drafting and negotiation decisions rest on evidence (which clause caused which dispute, and what it cost) instead of "trust me". We are designing a demo first. Section 6 lists the workstreams and section 8 the known risks.
 
-If `docs/research/00-synthesis.md` exists, read it and the lane files it points to, and use them. If it doesn't exist yet, do **not** wait for it. Do your own targeted research instead, and note which questions the research session is likely to answer.
+If `docs/research/00-synthesis.md` exists, read the synthesis only, and tell the domain agents to read it and the lane files it points to. If it doesn't exist yet, do **not** wait for it. Do your own targeted research instead, and note which questions the research session is likely to answer.
 
 ## What "grill me" means
 
@@ -22,15 +22,45 @@ Later, Michael wants to be questioned hard and one question at a time, so that e
 
 ## How to orchestrate
 
-- If a research or parallel-agent skill fits (`anthropic-skills:deep-research`, `deeper-research`, `fable-orchestrator`, `superpowers:dispatching-parallel-agents`), use it. Otherwise orchestrate by hand as described here.
-- Launch the domain agents and the red-team agent **in parallel, in one message**. Use `lean-worker` (pass `model` as `sonnet`) since they need web search, web fetch and file writing. Use `general-purpose` only if one needs MCP tools or skills.
+- If a research or parallel-agent skill fits (`anthropic-skills:deep-research`, `deeper-research`, `fable-orchestrator`, `superpowers:dispatching-parallel-agents`), use it, but it must follow the cost discipline below. Otherwise orchestrate by hand as described here.
+- Launch the domain agents and the red-team agent **in parallel, in one message**. Use `lean-worker` for every agent, with `model` set per the routing table in "Cost discipline" below. It has web search, web fetch and file writing, and starts light. Do not use `general-purpose` unless an agent truly needs MCP tools or skills.
 - Give each agent: the project one-liner, the path to the overview (and the research synthesis if it exists), its domain brief, the question format, and the quality bar from this prompt.
-- One writer per file. Each agent writes its own file in `docs/grill-me/domains/`. You (the main session) write the combined outputs.
+- One writer per file. Each agent writes its own file in `docs/grill-me/domains/`. Sub-agents write everything except the ranking files (see cost discipline).
 - Each domain agent should **do real research** to sharpen its questions: how existing products handle the issue, what the literature says, what the options and trade-offs actually are. Cite sources (URL and access date) for any factual claim. Do not invent sources.
+
+## Cost discipline
+
+You are the expensive model. Spend yourself only on decisions. Everything rote goes to cheaper sub-agents.
+
+**Only you do:**
+- Write each agent's brief.
+- Read each domain file's **Top 3** list and "what we already know" section, plus the red-team file's summary, and nothing else. Read more only if something looks wrong or two domains contradict each other, and then read just the contested questions.
+- Decide the ranking: write `ask-first.md` and `00-prep-summary.md`, and add the "what this changes in the overview" list to `red-team.md`.
+- Write the final report.
+
+**Sub-agents do, never you:** all the research, drafting every domain's questions, assembling and de-duplicating the question bank, writing the interview script, and the mechanical checks.
+
+**Model per agent** (always `lean-worker`, with `model` passed explicitly):
+
+| Agent | Model | Why |
+|---|---|---|
+| 11 domain agents | sonnet | research plus drafting specific, well-judged questions |
+| red-team agent | sonnet | needs real argument |
+| question-bank assembly and de-duplication | sonnet | needs judgment about duplicates |
+| interview-script writer, `answerable-by-research.md` | sonnet | follows the spec you give it; you read the result once |
+| final mechanical checks | haiku | format, cross-reference and cycle checks |
+
+Don't use a more expensive model for any sub-agent than the table says. If a haiku check fails to run, rerun it once on sonnet.
+
+**Keep your own context small:**
+- Tell every agent to write its full file to disk and **reply with only the file path and a summary of at most 100 words**. Never ask an agent to return a file's contents.
+- Agents must not spawn their own agents.
+- Soft cap of about 25 searches or fetches per agent. When it hits the cap it stops and writes up what it has.
+- A brief is the agent's section below, the question format, and the quality bar, nothing more. Don't paste the overview into any agent's brief. Tell agents to read `docs/00-project-overview.md` themselves.
 
 ## Domain agents
 
-Each writes `docs/grill-me/domains/<number>-<domain>.md` containing 8 to 15 candidate questions in the format below, plus a short "what we already know" section.
+Each writes `docs/grill-me/domains/<number>-<domain>.md` containing 8 to 15 candidate questions in the format below, a short "what we already know" section, and, **at the top, a "Top 3" list**: the three questions in this domain whose answers would change the build most, one line each.
 
 1. **Users and the moment of use.** Who is the user (partner, associate, in-house counsel, knowledge lawyer)? When does the flag matter: first draft, redline, negotiation call, post-signing audit? What do they do with a flag? What would make them ignore it or distrust it?
 2. **Demo scope and success criteria.** Who is the demo for and what must they believe afterwards? What is the smallest demo that convincingly shows the idea? What does "good enough" look like for a first demo, and what would be misleading to show?
@@ -72,7 +102,7 @@ Writes `docs/grill-me/red-team.md`. Its job is to argue **why Quantify fails or 
 
 ## After the agents finish
 
-You write the combined outputs in `docs/grill-me/`:
+Delegate the assembly as the cost discipline says. You personally write only `ask-first.md` and `00-prep-summary.md`, and add the "what this changes in the overview" list to `red-team.md`. The combined outputs in `docs/grill-me/` are:
 
 - `question-bank.md`: all questions, grouped by domain, de-duplicated, with ids kept stable.
 - `ask-first.md`: the **ranked list of 15 to 25 questions to ask first**, ordered by dependency and by how much each answer changes what gets built. For each, one line on why it is on the list.
@@ -81,7 +111,7 @@ You write the combined outputs in `docs/grill-me/`:
 - `red-team.md`: from the red-team agent, lightly edited. Add a short "what this changes in the overview" list.
 - `00-prep-summary.md`: one page. The 10 most consequential open questions, the top 3 risks from the red team, which workstreams look under-specified, and anything in the overview you think should change before the interview.
 
-Then spawn one more agent (or use `michael-evidence-reviewer`) to check that: the `ask-first` list contains no question the overview already settles; every question in `ask-first` has options and a recommended default; dependencies are acyclic and the order respects them; every factual claim has a source or is marked unsourced.
+Then spawn one `lean-worker` on `haiku` to check that: the `ask-first` list contains no question the overview already settles; every question in `ask-first` has options and a recommended default; dependencies are acyclic and the order respects them; every factual claim has a source or is marked unsourced.
 
 ## Report
 

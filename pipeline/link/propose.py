@@ -55,9 +55,9 @@ def propose(conn, client, embedder, dispute_ids: list[int], version: int, top: i
         seen = set()
         for i in order:
             p = pats[best[i]]
-            if p[0] in seen:  # one proposal per pattern per dispute: the best window
+            if p[2] in seen:  # one proposal per clause type per dispute: its best window
                 continue
-            seen.add(p[0])
+            seen.add(p[2])
             if len(seen) > top:
                 break
             s, e, w = ws[i]

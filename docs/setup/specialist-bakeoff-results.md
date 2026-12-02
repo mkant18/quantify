@@ -27,6 +27,25 @@ Policy: each job uses the smallest task-specific model that wins on held-out dat
 
 Ranked across the whole corpus, as in `bakeoff-results.md`, Qwen3-0.6B scores 0.141 and the rerankers add about 1 point. Unrated clauses fill the top 10 there and count as irrelevant. For reference, the paper's BM25 baseline scores 54.0. These are single runs on a shared GPU, so the times are rough. With 56 queries, the reranker gains are not tested for significance.
 
+## Link: dispute to clause (no gold; proposals only)
+
+`pipeline.link.propose`, run on the first 200 ASBCA decisions (by id) with Jev:
+- Each decision is cut into 1,200-character windows (verbatim spans), and each window's nearest wording-family pattern is found.
+- For each clause type, the best window above cosine 0.5 goes to Jev as a noul ("does the dispute turn on a clause like this?") plus a role choice.
+- A link is proposed when the noul is at least 0.5 and the role is not "none".
+
+Result: 18 proposals from 200 decisions, using 350 calls and 303k input tokens (about $0.01). All are written as `attribution` rows with status `proposed`, so they appear in the review queue.
+
+| Clause type | Role | Proposals | Mean noul |
+|---|---|---|---|
+| Termination For Convenience | primary | 6 | 0.78 |
+| Termination For Convenience | contributing | 3 | 0.60 |
+| Liquidated Damages | primary | 3 | 0.81 |
+| Liquidated Damages | contributing | 2 | 0.77 |
+| Cap On Liability | primary | 4 | 0.55 |
+
+Not an accuracy figure: no lawyer has checked these. In a first 50-decision run, I read the 5 proposals. Two were clearly right (liquidated damages, termination for convenience). Two were weak cap-on-liability matches, which came from a bug that allowed two proposals of the same clause type per decision; it is fixed.
+
 ## Not run, and why
 
 | Backend | Reason |

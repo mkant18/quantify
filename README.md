@@ -8,7 +8,7 @@ Everything runs locally. Nothing is deployed and no paid service is needed; API 
 
 ```
 data/        raw downloads live in $QUANTIFY_DATA_DIR; only MANIFEST.md is tracked
-pipeline/    Python package: ingest (download + load), extract, link, models, stats
+pipeline/    Python package (installed into .venv as `pipeline`): ingest (download + load), extract, link, models, stats
 api/         FastAPI app
 web/         Vite/React app: review screen + web fallback
 addin/       Word task-pane add-in (sideload only)

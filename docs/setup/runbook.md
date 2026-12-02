@@ -4,6 +4,16 @@ How to run every part of the demo stack on Michael's machine. All commands run f
 
 State on 2026-12-02: see "What works today" at the bottom.
 
+## Start here (next session)
+
+1. Reboot, fix Docker (section 1), then `docker compose up`, `migrate`, `load_all`. This is the first time the SQL runs against a real database; expect small fixes.
+2. Set `EDGAR_USER_AGENT` and run the EDGAR exhibit-10 sample.
+3. Replace the keyword matcher in `api/main.py` (`match_pattern`) with `pipeline.models.embed` (Qwen3-Embedding-0.6B) plus pattern grouping, and have the stats job write `estimate` rows that `/score` reads.
+4. Add loaders for the CourtListener opinions, ICAT and Contractual Events (downloaded, not yet loaded).
+5. Run the end-to-end smoke test: ingest one contract, extract clauses, embed, match a pattern, flag with an interval through the API, show it in the web app.
+6. Add whichever API keys you want and run the keyed bake-off command in `bakeoff-results.md`.
+7. Sideload the Word add-in and test the tracked-change write.
+
 ## 0. One-time setup
 
 ```powershell

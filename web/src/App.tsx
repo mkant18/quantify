@@ -6,8 +6,13 @@ const API = import.meta.env.VITE_API_URL ?? 'http://localhost:8000'
 type Score = {
   matched: boolean
   message?: string
-  pattern_id?: string
+  pattern_id?: string | number
   clause_type?: string
+  pattern_label?: string
+  similarity?: number
+  exemplar?: string | null
+  explanation?: string
+  model_run?: string
   rate?: { per_contract_year: number; interval_90: number[]; interval_95: number[] }
   severity?: { median: number | null; interval_90: number[] | null }
   caveats?: string[]
@@ -53,7 +58,15 @@ function Check() {
         {res && !res.matched && <p>{res.message}</p>}
         {res?.matched && res.rate && (
           <article className="flag">
-            <h3>Flag: {res.clause_type} ({res.pattern_id})</h3>
+            <h3>Flag: {res.pattern_label ?? `${res.clause_type} (${res.pattern_id})`}</h3>
+            {res.similarity != null && <p>Closest wording family, cosine similarity {res.similarity.toFixed(2)}.</p>}
+            {res.explanation && <p>{res.explanation}</p>}
+            {res.exemplar && (
+              <details>
+                <summary>Most typical clause in this family (CUAD)</summary>
+                <blockquote>{res.exemplar}</blockquote>
+              </details>
+            )}
             <p>
               Dispute rate {pct(res.rate.per_contract_year)} per contract-year (90% interval{' '}
               {pct(res.rate.interval_90[0])} to {pct(res.rate.interval_90[1])}).
@@ -67,7 +80,7 @@ function Check() {
             <p>Adjusted for: {res.covariates_adjusted?.join(', ') || 'nothing'}.</p>
             <h4>Caveats</h4>
             <ul>{res.caveats?.map((c) => <li key={c}>{c}</li>)}</ul>
-            <p>Sources: {res.sources?.disputes} disputes, {res.sources?.contracts} contracts.</p>
+            <p>Sources: {res.sources?.disputes} disputes, {res.sources?.contracts} contracts.{res.model_run && ` Model run: ${res.model_run}.`}</p>
           </article>
         )}
       </div>

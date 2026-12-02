@@ -3,10 +3,11 @@
 import logging
 import sys
 
-from pipeline.ingest.loaders import boards, corpora, cuad, edgar_ex10, fjc_idb
+from pipeline.ingest.loaders import boards, contractual_events, corpora, courtlistener, cuad, edgar_ex10, fjc_idb, icat
 
 LOADERS = {"fjc_idb": fjc_idb.load, "asbca": boards.load_asbca, "cbca": boards.load_cbca,
-           "alea": corpora.load_alea, "acord": corpora.load_acord, "cuad": cuad.load, "edgar_ex10": edgar_ex10.load}
+           "alea": corpora.load_alea, "acord": corpora.load_acord, "cuad": cuad.load, "edgar_ex10": edgar_ex10.load,
+           "courtlistener": courtlistener.load, "icat": icat.load, "contractual_events": contractual_events.load}
 
 
 class DryConn:

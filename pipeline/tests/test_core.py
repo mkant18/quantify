@@ -112,7 +112,8 @@ def test_migrate_tracks_and_is_repeatable(db):
     from pipeline.ingest.migrate import migrate
 
     assert migrate(db) == []
-    assert db.execute("SELECT count(*) FROM schema_migrations").fetchone()[0] == 2
+    from pipeline.ingest.migrate import MIGRATIONS
+    assert db.execute("SELECT count(*) FROM schema_migrations").fetchone()[0] == len(list(MIGRATIONS.glob("*.sql")))
     assert db.execute("SELECT count(*) FROM pg_indexes WHERE schemaname='scratch' AND indexdef LIKE '%hnsw%'").fetchone()[0] == 1
 
 

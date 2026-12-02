@@ -1,7 +1,14 @@
 """ASBCA / CBCA decisions -> source + dispute (the contract is not public, so no contract row).
 cbca: raw/cbca/metadata.csv (decision_date, docket_number, url, ...) with PDFs alongside; text is parsed later.
-asbca: raw/asbca/*.jsonl (HF mirror: docket_number, decision_date, pdf_url, text) -> text goes to dispute.decision_text."""
+asbca: raw/asbca/*.jsonl (HF mirror: docket_number, decision_date, pdf_url, text) -> text goes to dispute.decision_text.
+
+One dispute row per DECISION (reconsiderations and consolidated appeals share a docket). The stored docket is
+"<docket> [<decision date>]", e.g. "ASBCA 58172 [2019-03-01]" ("<docket> [undated]" with no date). If two decisions
+still share that key, " #<first 6 hex of sha1(source ref)>" is appended to every one of them, so the key does not
+depend on file order. The original docket is recoverable with `docket.split(" [")[0]`."""
+import hashlib
 import json
+from collections import Counter
 
 import pandas as pd
 
@@ -35,6 +42,10 @@ def build_row(board: str, row: dict) -> tuple[dict, dict] | None:
              "decision_text": text if isinstance(text, str) and text.strip() else None})
 
 
+def decision_key(d: dict) -> str:
+    return f"{d['docket']} [{d['terminated_date'] or 'undated'}]"
+
+
 def read_records(d) -> list[dict] | None:
     if (d / "metadata.csv").exists():
         return pd.read_csv(d / "metadata.csv", dtype=str).to_dict("records")
@@ -49,18 +60,19 @@ def make_loader(board: str):
         records = read_records(config.raw_dir(board))
         if records is None:
             return skip(board)
+        built = [b for b in (build_row(board, r) for r in records) if b]
+        keys = [decision_key(d) for _, d in built]
+        dup = {k for k, c in Counter(keys).items() if c > 1}
         n = 0
-        for r in records:
-            built = build_row(board, r)
-            if not built:
-                continue
-            src, d = built
+        for (src, d), key in zip(built, keys):
+            if key in dup:
+                key += " #" + hashlib.sha1(src["ref"].encode()).hexdigest()[:6]
             sid = upsert_source(conn, src["kind"], src["ref"], licence=LICENCE)
             conn.execute(
                 """INSERT INTO dispute (source_id, forum, docket, terminated_date, decision_text) VALUES (%s,%s,%s,%s,%s)
                    ON CONFLICT (forum, docket) DO UPDATE SET terminated_date = EXCLUDED.terminated_date,
                      source_id = EXCLUDED.source_id, decision_text = COALESCE(EXCLUDED.decision_text, dispute.decision_text)""",
-                (sid, d["forum"], d["docket"], d["terminated_date"], d["decision_text"]))
+                (sid, d["forum"], key, d["terminated_date"], d["decision_text"]))
             n += 1
         return n
     return load

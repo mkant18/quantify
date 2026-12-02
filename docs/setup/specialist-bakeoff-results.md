@@ -90,7 +90,7 @@ Not an accuracy figure: no lawyer has checked these. In a first 50-decision run,
 
 | Backend | Reason |
 |---|---|
-| ScaleDown classify-1 and extract (OpenRouter) | Both are wired in (`scaledown-classify` in `bakeoff_cls`, `scaledown-extract` in `bakeoff_extract`). The key copied from `carrier-ops/dev` returns HTTP 401 "API key expired", so both skip with that message. Needs a new OpenRouter key in Doppler `quantify/dev`. |
+| ScaleDown classify-1 and extract (OpenRouter) | Both are wired in (`scaledown-classify` in `bakeoff_cls`, `scaledown-extract` in `bakeoff_extract`). A working key is now in Doppler `quantify/dev` (decision 34), but ScaleDown rejects both request formats with HTTP 400 (extract wants a JSON schema; classify-1 wants choice criteria as a record). Not yet run. |
 | ScaleDown summarize (OpenRouter) | Not built. The explain job compares a clause with its exemplar, and the template plus verbatim-quote check already covers it; add it if a summary view is wanted. |
 | Kanon 2 Embedder, kanon-2-reranker, Kanon 2 Enricher, Kanon universal classifier | No `ISAACUS_API_KEY`. |
 | Lawma 8B, Saul-7B-Instruct | Over the download limits; decision 16. |

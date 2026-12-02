@@ -19,9 +19,9 @@ You are continuing the Quantify demo build. The skeleton, data and tests from 20
 - **Explain:** Saul-7B-Instruct or a small Qwen instruct model, with template fallback.
 - **Typed decisions (yes/no, choice, score on a clause or decision):** these models return a calibrated typed answer instead of free text. Use them for clause presence, clause type, "does this decision turn on this clause", and severity bands.
   - **Laya** (https://laya-ai.com, open weights, said to be Apache 2.0, HF `convaiinnovations/laya`, ModernBERT-large 421M) runs locally. Confirm the licence on the Hugging Face card.
-  - **Jev** (TypeSafe, https://typesafe.ai/blog/introducing-system-one-models-and-jev) is API-only and runs when `TYPESAFE_API_KEY` is set. Use the `typesafe-ai` skill.
+  - **Jev** (TypeSafe, https://typesafe.ai/blog/introducing-system-one-models-and-jev) is API-only and runs when `TYPESAFE_API_KEY` is set (Michael has a key). Use the `typesafe-ai` skill.
   - Laya serves the same `POST /v1/systemone` format as Jev, so write one client for both.
-- **ScaleDown CDMs** (https://scaledown.ai, API-only, runs when `SCALEDOWN_API_KEY` is set) cover Extract (contract parties, dates, obligations; self-reported 0.612 F1 on CUAD), Classify and Compress. Bake them off against the local extractors and classifiers. The docs and llms.txt give different base URLs, so check which is right.
+- **ScaleDown CDMs** go through OpenRouter (`OPENROUTER_API_KEY`). `scaledown/extract` and `scaledown/summarize` use chat completions. `scaledown/classify-1` uses `POST /api/alpha/decisions` with noul, choice or score questions. Extract targets contract parties, dates and obligations (self-reported 0.612 F1 on CUAD). Bake them off against the local extractors and classifiers.
 
 Pull any local weights through `HF_HOME`, under the licence gate below. Record each model's licence in `docs/setup/decisions.md`. Legal-BERT's CC BY-SA and any Lawma, Saul or NuExtract terms get checked at the source before use.
 
@@ -36,7 +36,7 @@ Pull any local weights through `HF_HOME`, under the licence gate below. Record e
 
 **Hard limits (unchanged from prompt 04):**
 
-- No accounts, sign-ups, trials, new API keys, spending or cloud resources. Use keys only if they're already in `.env`; a backend without its key skips with a message.
+- No accounts, sign-ups, trials, new API keys or cloud resources. The only spending allowed is metered calls on keys already in `.env` (Jev, OpenRouter, and any others there). A backend without its key skips with a message.
 - Licence gate before every download, recorded in `data/MANIFEST.md`.
 - EDGAR runs only once `EDGAR_USER_AGENT` is set, at 10 requests/second or less.
 - Downloads are untrusted, so read them with `python -I`.
@@ -47,30 +47,47 @@ Pull any local weights through `HF_HOME`, under the licence gate below. Record e
 
 ## Part B: `/goal` (self-contained, under 3,500 characters)
 
-Build the Quantify demo end to end on branch demo-stack-setup. Plan: docs/research/15. Start from docs/setup/runbook.md "Start here".
+Build the Quantify demo end to end on branch demo-stack-setup, following docs/research/15 and the docs/setup/runbook.md "Start here" list. Done only when a verify-plus packet proves ALL of the following and michael-evidence-reviewer passes it:
 
-Done when ALL hold, proven by a verify-plus packet that michael-evidence-reviewer passes:
-1. Postgres+pgvector up, migrations applied. load_all loads every downloaded source, with new loaders for CourtListener opinions, ICAT and Contractual Events, plus EDGAR ex-10 if EDGAR_USER_AGENT is set. DB tests pass.
-2. jobs-table pipeline on real contracts: segment, classify, embed, group into versioned clause_pattern rows, link disputes to clauses with evidence spans, extract outcomes and amounts (each number verbatim in source), fit PyMC frequency and severity, write versioned estimate rows with interval and covariates.
-3. Each job defaults to a small specialist model chosen by a held-out bake-off logged in docs/setup/bakeoff-results.md. Frontier LLMs are a baseline or recorded fallback only. Candidates:
-   - embed/rerank: Qwen3-Embedding-0.6B, BGE-M3, bge-reranker-v2-m3, Qwen3-Reranker
-   - segment: Kanon 2 Enricher vs the rules splitter
-   - classify: fine-tuned RoBERTa-large or DeBERTa, Legal-BERT, Lawma 8B, Kanon universal classifier
-   - extract: GLiNER2, NuExtract, ScaleDown Extract, small JSON decoder
-   - explain: Saul-7B-Instruct or small Qwen, template fallback
-   - typed decisions (clause presence/type, dispute-clause link, severity band): Laya (local) and Jev (one /v1/systemone client)
-   - ScaleDown Extract/Classify/Compress vs the local models
-   Keyed models run only if their key is already in .env (ISAACUS, TYPESAFE, SCALEDOWN); otherwise skip with a message.
-4. /score uses the embedder and real estimate rows. The web app shows a real flag with interval, covariates, caveats and source counts. The review queue approves, rejects and edits real attribution rows.
-5. Word add-in builds, with a sideload checklist for Michael.
-6. All tests pass, no new skips. Runbook, decisions, MANIFEST and .env.example match reality. Committed, nothing pushed.
+1. Postgres and pgvector are running, with migrations applied. load_all loads every downloaded source, with new loaders for CourtListener opinions, ICAT and Contractual Events, plus EDGAR ex-10 if EDGAR_USER_AGENT is set. DB tests pass.
+2. A jobs-table pipeline runs over real contracts and decisions:
+   1. Parse.
+   2. Segment.
+   3. Classify clause type.
+   4. Embed.
+   5. Group into versioned clause_pattern rows.
+   6. Link disputes to clauses with evidence spans.
+   7. Extract outcomes and amounts, each number verbatim in its source.
+   8. Fit PyMC frequency and severity.
+   9. Write versioned estimate rows with interval and covariates.
+3. Specialist models first. Every job defaults to the smallest task-specific model that wins a held-out bake-off. Results go in docs/setup/bakeoff-results.md. A frontier LLM is only a baseline or a logged fallback. Candidates:
+   - Encoders: fine-tuned RoBERTa-large, DeBERTa or Legal-BERT on LEDGAR and CUAD; GLiNER2.
+   - Retrieval: Qwen3-Embedding-0.6B, BGE-M3, bge-reranker-v2-m3, Qwen3-Reranker; Kanon 2 embedder and reranker if ISAACUS_API_KEY is set.
+   - Typed decisions (clause presence and type, dispute-to-clause link, severity band): Laya runs locally (HF convaiinnovations/laya, confirm the Apache 2.0 licence). Jev via TYPESAFE_API_KEY. Both use one /v1/systemone client.
+   - ScaleDown via OPENROUTER_API_KEY: scaledown/extract and scaledown/summarize (chat completions) and scaledown/classify-1 (/api/alpha/decisions).
+   - Small LMs: Lawma 8B, Saul-7B, NuExtract, small Qwen, quantized if needed for the 16 GB GPU.
+   - Kanon 2 Enricher for segmentation, against the rules splitter.
+   - Scanned PDFs: Docling OCR.
+   Keyed models run only if their key is in .env. Otherwise skip with a message.
+4. /score uses the winning embedder and real estimate rows. The web app shows a real flag with interval, covariates, caveats and source counts. The review queue approves, rejects and edits real attribution rows.
+5. The Word add-in builds, with a sideload checklist for Michael.
+6. All tests pass with no new skips. runbook, decisions, data/MANIFEST.md and .env.example match reality. Everything is committed, with nothing pushed.
 
-How to work: TDD; lean-worker helpers (sonnet for code, haiku for data), one writer per file set; review their diffs. Log judgement calls in docs/setup/decisions.md, including each model's licence checked at source.
+Method:
+- Do TDD.
+- Use lean-worker helpers (sonnet for code, haiku for data chores), one writer per file set. Review their diffs and rerun their checks.
+- Log judgement calls and each model's licence, checked at source, in docs/setup/decisions.md. Then keep going.
 
 Limits:
-- No accounts, sign-ups, new keys, spending or cloud. Use only keys already in .env.
-- Licence gate before every download, recorded in data/MANIFEST.md.
-- Read downloads with python -I. EDGAR at 10 requests/second or less.
+- No accounts, sign-ups, new keys, spending beyond those keys' metered API calls, or cloud resources.
+- Licence gate before every download, recorded in MANIFEST.
+- Read downloaded data with python -I.
+- EDGAR at 10 requests/second or less.
 - No system-wide installs.
 
-STOP and ask before: any single download over 5 GB; new downloads above 20 GB in total; anything touching Word, the registry or the Windows trust store. Also stop if Docker won't start. Don't substitute another database.
+STOP and ask before:
+- any single download over 5 GB
+- new downloads totalling over 20 GB
+- anything touching Word, the registry or the Windows trust store
+
+Also stop if Docker won't start, and don't swap in another database.

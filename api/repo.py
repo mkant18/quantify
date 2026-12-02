@@ -100,14 +100,20 @@ class PgRepo(MemoryRepo):
         return {**f, "pattern_label": m["label"], "similarity": round(m["similarity"], 3), "exemplar": m["exemplar"],
                 "explanation": TemplateExplainer().explain(text, m["exemplar"] or "")["text"]}
 
-    _SEL = """SELECT a.id, d.docket, a.role, a.status, a.confidence, c.text, a.evidence_text, a.evidence_start, a.evidence_end
+    _SEL = """SELECT a.id, d.docket, a.role, a.status, a.confidence, c.text, a.evidence_text, a.evidence_start, a.evidence_end,
+                     s.band, s.confidence, s.model
               FROM attribution a JOIN dispute d ON d.id = a.dispute_id
-              LEFT JOIN clause_instance c ON c.id = a.clause_instance_id"""
+              LEFT JOIN clause_instance c ON c.id = a.clause_instance_id
+              LEFT JOIN LATERAL (SELECT band, confidence, model FROM dispute_severity WHERE dispute_id = a.dispute_id
+                                 ORDER BY id DESC LIMIT 1) s ON true"""
     _KEYS = ("id", "dispute", "role", "status", "confidence", "clause_text", "evidence_text", "evidence_start", "evidence_end")
 
     def review(self, status="proposed"):
+        from pipeline.link.severity import LABELS, MIN_CONF
         rows = self.conn.execute(self._SEL + " WHERE a.status = %s ORDER BY a.id", (status,)).fetchall()
-        return [dict(zip(self._KEYS, r)) for r in rows]
+        return [{**dict(zip(self._KEYS, r)), "severity_band": None if r[9] is None else LABELS[r[9]],
+                 "severity_confidence": r[10], "severity_model": r[11],
+                 "severity_uncertain": r[10] is not None and r[10] < MIN_CONF} for r in rows]
 
     def update(self, id, status, edit=None):
         edit = edit or {}

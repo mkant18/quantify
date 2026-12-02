@@ -2,7 +2,7 @@
 
 Branch `claude/quantify-demo-specialist-models-b02342`, compared with base `1348a64` (`demo-stack-setup`). Nothing is pushed.
 
-**Claims: 10 pass, 7 partial, 1 not done, 1 not run (19 rows).** Every gap is listed under "Not verified". Revised after an independent review (`michael-evidence-reviewer`: accept with fixes); the fixes are in section 7.
+**Claims: 11 pass, 7 partial, 1 not run (19 rows).** Every gap is listed under "Not verified". Revised after an independent review (`michael-evidence-reviewer`: accept with fixes); the fixes are in section 7.
 
 ## 1. Request
 
@@ -43,7 +43,7 @@ From the prompt 05 session brief: turn the skeleton into a working demo, with re
 | R10 | Qwen3-1.7B answered 44 of 60 pairs locally; the other 16 fell back to the template with a reason | `test_models.py::test_local_explainer_keeps_verbatim_quotes_and_falls_back` | none | pass (Saul skipped, decision 16) |
 | R11a | Jev and Laya clients work; presence: Jev AUROC 0.985, Laya 0.731; linking uses Jev | `test_systemone.py` | 04 (Jev proposals) | pass |
 | R11b | ScaleDown runs | `test_systemone.py::test_http_transports_skip_without_key` (skip path only) | none | not run: the OpenRouter key returns 401 "API key expired" |
-| R11c | Jev or Laya assign severity bands | none | none | **not done** |
+| R11c | Jev assigns a money-at-stake band to each queued dispute (Laya measured, not used). On 163 ASBCA decisions Jev agrees with a silver label 54.6% exactly vs 33.1% for the commonest band; below confidence 0.5 the queue shows "uncertain (leans ...)" | `pipeline/tests/test_severity.py` (10 tests) | 04 ("Money at stake: under $100k ... confidence 0.98"), 05 ("uncertain (leans $1M to $10M) ... confidence 0.00") | pass (added after the first review; the silver label is weak, decision 32) |
 | R12 | Licence table in `decisions.md`; session weight ledger in `data/MANIFEST.md` | none (document) | none | pass |
 | R13 | Decisions 14–31 recorded; 85 tests pass | full suite | none | pass |
 | R14 | Total new downloads 15.6 GB; the largest is NuExtract at 4.43 GB; EDGAR not run; no sideload | none | none | partial: the 15.6 GB total comes from the session ledger and was not re-measured on disk |
@@ -58,8 +58,8 @@ Script: `web/scripts/verify-specialist-models.mjs`, run against the live API (Po
 - `01-api-health-postgres.png`: the body reads `{"status":"ok","repo":"postgres"}`.
 - `02-clause-matched-real-pattern.png`: "Flag: Cap On Liability: wording family 31 (10 clauses)", "cosine similarity 0.81". The exemplar is expanded ("COMPANYS' MAXIMUM LIABILITY..."). Shown: "Dispute rate 3.3% per contract-year (90% interval 2.6% to 4.0%)", "Median loss $303,462", a yellow box directly above the numbers ("SYNTHETIC outcomes. The rate and loss below are fitted to simulated disputes, not real ones. The wording family above is real."), a caveats list headed by the same caveat, and "Model run: SYNTHETIC-outcomes:2026-12-02". The page header is now "Quantify demo" (it no longer says "synthetic data", which also sat over the review queue of real decisions).
 - `03-unrelated-text-abstains.png`: the cafeteria sentence, with "No known clause pattern matched this text closely enough."
-- `04-review-queue-asbca-proposals.png` (viewport): the heading "Review queue (18 pending)", the note "Model proposals linking real ASBCA decisions to contract clauses. None has been checked by a lawyer yet.", and the first card (ASBCA 61932) with its clause quote, a yellow evidence span and Approve, Reject and Edit.
-- `05-approve-persists-after-reload.png` (viewport): after Approve and a reload, the heading reads "Review queue (17 pending)" and the first card is ASBCA 60647; the approved ASBCA 61932 card is gone. The script asserts the queue has one fewer card after the reload and that the id is no longer in `/review`. `web/scripts/restore_review_row.py` then asserted the row's status was `approved` in Postgres and set it back to `proposed`. Its output: "attribution 6: was approved in Postgres; restored to proposed". Afterwards the queue held 18 again.
+- `04-review-queue-asbca-proposals.png` (viewport): the heading "Review queue (18 pending)", "Money at stake: under $100k (model jev:jev-1.14.0, confidence 0.98; unchecked)" on the first card, the note "Model proposals linking real ASBCA decisions to contract clauses. None has been checked by a lawyer yet.", and the first card (ASBCA 61932) with its clause quote, a yellow evidence span and Approve, Reject and Edit.
+- `05-approve-persists-after-reload.png` (viewport): after Approve and a reload, the heading reads "Review queue (17 pending)" and the first card (showing "Money at stake: uncertain (leans $1M to $10M) ... confidence 0.00") is ASBCA 60647; the approved ASBCA 61932 card is gone. The script asserts the queue has one fewer card after the reload and that the id is no longer in `/review`. `web/scripts/restore_review_row.py` then asserted the row's status was `approved` in Postgres and set it back to `proposed`. Its output: "attribution 6: was approved in Postgres; restored to proposed". Afterwards the queue held 18 again.
 
 ## 4. Fails before, passes after
 
@@ -71,7 +71,7 @@ The new and changed test files were copied into a detached worktree at `1348a64`
   - `test_local_explainer_keeps_verbatim_quotes_and_falls_back` (no `LocalExplainer`)
   - `test_get_embedder_accepts_repo_id`, with `KeyError: 'Qwen/Qwen3-Embedding-0.6B'`. This is the same error the live `/score` returned as HTTP 500 before the fix.
 - `test_review_flow_on_postgres` ran red on the branch before its fix: `assert 1 == 0` at its last line. `PgRepo.update` committed, so the test's scratch schema survived its rollback. After the commit was removed it passes, and the leftover `scratch` schema was dropped (before 1, after 0).
-- Branch, fresh run: `85 passed` (`pytest -q -rs`, no skips reported). `web` and `addin` builds exit 0.
+- Branch, fresh run: `95 passed` (`pytest -q -rs`, no skips reported). `web` and `addin` builds exit 0.
 
 ## 5. Diff audit (`git diff --stat 1348a64`: about 50 files, +2,700 / −45)
 
@@ -84,11 +84,11 @@ The new and changed test files were copied into a detached worktree at `1348a64`
 | Catch-alls and silent fallbacks | `pipeline/models/encoder_cls.py`: `except Exception: pass` around `torch.cuda.empty_cache()` (clean-up only). `pipeline/models/laya.py`: `except Exception as e` turns into `BackendUnavailable` with the reason (it skips and says why). `pipeline/models/bakeoff_extract.py:148`: `except Exception: pass` around GPU cache clean-up (clean-up only). `pipeline/tests/test_core.py:24`: a connection error becomes `pytest.skip`, so "no skips" holds only while Postgres is up (it was up for the run in section 4). `api/repo.py get_repo` falls back to the in-memory SYNTHETIC repo when Postgres is down (existing behaviour; `/health` reports which repo is live). |
 | Flags or config diverging | `USE_HUB_KERNELS=NO` (decision 22). `HF_HUB_OFFLINE=1` in `.claude/launch.json`. |
 | Files the request did not need | `.claude/launch.json` (dev-server config for the preview), `web/scripts/restore_review_row.py` (puts back the row the screenshot run approves). |
-| Requirements not implemented | R11c (severity bands with Jev or Laya). DeBERTa. Full NuExtract and Qwen extraction runs. Fine-tuned classifiers not wired into `/score`. |
+| Requirements not implemented | DeBERTa. Full NuExtract and Qwen extraction runs. Fine-tuned classifiers not wired into `/score`. |
 
 ## 6. Not verified, and deviations
 
-- **Severity bands with Jev or Laya (R11c): not done.** Severity comes only from the SYNTHETIC PyMC fit.
+- **Severity bands (R11c)** are measured only against a weak silver label (largest dollar figure in the excerpt), not lawyer-checked. The loss amounts on the Check a clause page still come from the SYNTHETIC PyMC fit; the bands are separate, per dispute.
 - **Outcome numbers in the UI are SYNTHETIC.** No public data links clauses to dispute outcomes (decision 19). The UI and the caveats say so.
 - **The link proposals are unchecked.** No lawyer has reviewed the 18. In screenshot 05, one card (ASBCA 62938) pairs a limitation-period clause with a decision about when a claim accrued; it may be a weak match.
 - **Extraction accuracy for amounts and outcomes is unknown** (no gold). NuExtract and Qwen strict-JSON ran 3-document smokes only.
@@ -99,7 +99,7 @@ The new and changed test files were copied into a detached worktree at `1348a64`
 - **Bake-off timings** are from a GPU shared with other jobs. There are no significance tests: 56 ACORD queries, single runs.
 - The fine-tuned encoders (Legal-BERT is the pick) are saved but not used by `/score`; the matched pattern supplies the clause type.
 - **The API falls back silently to the in-memory SYNTHETIC repo** when Postgres is down (`api/repo.py` `get_repo`). Screenshot 01 proves only that Postgres was live for this run.
-- **Author-run results.** The 85-test run, the commit count and the absence of skips were run by the author; the reviewer read files and did not re-run them.
+- **Author-run results.** The 95-test run, the commit count and the absence of skips were run by the author; the reviewer read files and did not re-run them.
 
 ## 7. Changes after the independent review
 

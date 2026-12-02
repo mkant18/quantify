@@ -49,6 +49,9 @@ try {
   await expect(page.getByText('Evidence span:').first()).toBeVisible()
   await expect(page.getByRole('heading', { name: `Review queue (${count} pending)` })).toBeVisible()
   await expect(page.getByText('None has been checked by a lawyer yet.')).toBeVisible()
+  await expect(page.locator('.severity').first()).toContainText(/Money at stake: (under \$100k|\$100k to \$1M|\$1M to \$10M|\$10M or more) \(model jev:/)
+  await expect(page.locator('.severity', { hasText: 'uncertain (leans' }).first()).toBeVisible()  // low-confidence bands are not shown as firm
+  expect(await page.locator('.severity').count()).toBe(count)  // every queued dispute has a stored band
   await shot(page, 'review-queue-asbca-proposals', false)  // viewport: heading count is legible
 
   // 5. Approve persists in Postgres: after a reload the queue is one shorter and the row reads 'approved'.

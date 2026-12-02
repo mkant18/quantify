@@ -27,6 +27,10 @@ type Item = {
   confidence: number | null
   clause_text: string | null
   evidence_text: string | null
+  severity_band?: string | null
+  severity_confidence?: number | null
+  severity_model?: string | null
+  severity_uncertain?: boolean
 }
 
 const pct = (x: number) => `${(x * 100).toFixed(1)}%`
@@ -110,6 +114,13 @@ function Review() {
         {items.map((i) => (
           <li key={i.id}>
             <p><strong>{i.dispute}</strong> ({i.role}, confidence {i.confidence ?? 'n/a'})</p>
+            {i.severity_band && (
+              <p className="severity">
+                Money at stake:{' '}
+                <strong>{i.severity_uncertain ? `uncertain (leans ${i.severity_band})` : i.severity_band}</strong> (model {i.severity_model}, confidence{' '}
+                {i.severity_confidence?.toFixed(2) ?? 'n/a'}; unchecked)
+              </p>
+            )}
             <blockquote>{i.clause_text}</blockquote>
             <p>Evidence span: <mark>{i.evidence_text}</mark></p>
             {editing === i.id ? (

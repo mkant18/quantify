@@ -40,23 +40,30 @@ Pull any local weights through `HF_HOME`, under the licence gate below. Record e
 
 ---
 
-## Part B: `/goal`
+## Part B: `/goal` (self-contained, under 3,500 characters)
 
-Done when the Quantify demo works end to end on this machine, on real data and specialist models, and `verify-plus` proves it with a packet that `michael-evidence-reviewer` passes. That means all of the following:
+Build the Quantify demo end to end on branch demo-stack-setup. Plan: docs/research/15. Start from docs/setup/runbook.md "Start here".
 
-1. Postgres and pgvector are running. All migrations applied. `load_all` has loaded every downloaded source, including new loaders for CourtListener opinions, ICAT and Contractual Events, plus the EDGAR exhibit-10 sample if `EDGAR_USER_AGENT` is set. The previously skipped DB tests pass.
-2. The pipeline runs as `jobs`-table jobs over real contracts:
-   1. Parse and segment.
-   2. Classify clause type.
-   3. Embed.
-   4. Group clauses into versioned `clause_pattern` rows.
-   5. Link disputes to clauses with evidence spans.
-   6. Extract outcomes and amounts with verbatim checks.
-   7. Fit the PyMC frequency and severity models.
-   8. Write versioned `estimate` rows, each with an interval and its covariates list.
-3. Every model job uses a small specialist model by default. Each job's choice is backed by a bake-off on held-out data, with results in `docs/setup/bakeoff-results.md`. The specialists include Qwen3 embedder plus reranker, a fine-tuned encoder classifier, GLiNER2 or NuExtract, and the Kanon models when keyed. A frontier LLM appears only as a baseline or a recorded fallback.
-4. `/score` uses the embedder and real `estimate` rows, not the keyword shortcut. The web app shows a real flag, with its interval, covariates, caveats and source counts. The review queue approves, rejects and edits real `attribution` rows in Postgres.
-5. The Word add-in builds and has a sideload checklist ready for me. Only the sideload itself is left to me.
-6. Every test passes with no new skips. The runbook, decisions, manifest and `.env.example` match reality. Everything is committed on `demo-stack-setup` and nothing is pushed.
+Done when ALL hold, proven by a verify-plus packet that michael-evidence-reviewer passes:
+1. Postgres+pgvector up, migrations applied. load_all loads every downloaded source, with new loaders for CourtListener opinions, ICAT and Contractual Events, plus EDGAR ex-10 if EDGAR_USER_AGENT is set. DB tests pass.
+2. jobs-table pipeline on real contracts: segment, classify, embed, group into versioned clause_pattern rows, link disputes to clauses with evidence spans, extract outcomes and amounts (each number verbatim in source), fit PyMC frequency and severity, write versioned estimate rows with interval and covariates.
+3. Each job defaults to a small specialist model chosen by a held-out bake-off logged in docs/setup/bakeoff-results.md. Frontier LLMs are a baseline or recorded fallback only. Candidates:
+   - embed/rerank: Qwen3-Embedding-0.6B, BGE-M3, bge-reranker-v2-m3, Qwen3-Reranker
+   - segment: Kanon 2 Enricher vs the rules splitter
+   - classify: fine-tuned RoBERTa-large or DeBERTa, Legal-BERT, Lawma 8B, Kanon universal classifier
+   - extract: GLiNER2, NuExtract, small JSON decoder
+   - explain: Saul-7B-Instruct or small Qwen, template fallback
+   Kanon models only if ISAACUS_API_KEY is set; otherwise skip with a message.
+4. /score uses the embedder and real estimate rows. The web app shows a real flag with interval, covariates, caveats and source counts. The review queue approves, rejects and edits real attribution rows.
+5. Word add-in builds, with a sideload checklist for Michael.
+6. All tests pass, no new skips. Runbook, decisions, MANIFEST and .env.example match reality. Committed, nothing pushed.
 
-Stop early only for a STOP checkpoint in the session prompt, or if Docker won't run.
+How to work: TDD; lean-worker helpers (sonnet for code, haiku for data), one writer per file set; review their diffs. Log judgement calls in docs/setup/decisions.md, including each model's licence checked at source.
+
+Limits:
+- No accounts, sign-ups, new keys, spending or cloud. Use only keys already in .env.
+- Licence gate before every download, recorded in data/MANIFEST.md.
+- Read downloads with python -I. EDGAR at 10 requests/second or less.
+- No system-wide installs.
+
+STOP and ask before: any single download over 5 GB; new downloads above 20 GB in total; anything touching Word, the registry or the Windows trust store. Also stop if Docker won't start. Don't substitute another database.

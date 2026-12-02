@@ -14,7 +14,7 @@ Michael is a law student working with a fully trained attorney. He is not a soft
 
 - `docs/00-project-overview.md`: updated on 2026-12-01 with the decisions below.
 - `docs/grill-me/answers.md`: the 25 decisions from the product interview. These are settled constraints for this task. Do not reopen them. Where an answer has a technical consequence, it is in the "Consequence for the build" line.
-- `docs/research/00-synthesis.md` (with its addendum), then the lane files `05-graph-model-and-stats.md`, `05b-ai-models.md`, `06-delivery-surfaces.md`, `03-datasets.md`, `07-regulatory-scan.md` and the `08-*` and `09-*` files. Read them for what is already known, and do not redo anything they answer with a primary source.
+- `docs/research/00-synthesis.md` (with its addendum), then the lane files `05-graph-model-and-stats.md`, `05b-ai-models.md`, `06-delivery-surfaces.md`, `03-datasets.md`, `07-regulatory-scan.md` and the `08-*`, `09-*` and `10-*` files (the `10-us-*` files cover US ethics, state AI opinions, data law and unauthorized practice). Read them for what is already known, and do not redo anything they answer with a primary source.
 - `docs/grill-me/domains/04` to `09` and `docs/grill-me/question-bank.md` (domains 4 to 9) only for the technical questions already raised there. Many are answered by the product interview; list those as "settled" rather than re-asking.
 - `docs/grill-me/interview-script.md`: the format for the technical interview should reuse it.
 

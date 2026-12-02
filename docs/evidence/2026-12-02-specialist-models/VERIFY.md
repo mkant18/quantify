@@ -47,7 +47,7 @@ From the prompt 05 session brief: turn the skeleton into a working demo, with re
 | R12 | Licence table in `decisions.md`; session weight ledger in `data/MANIFEST.md` | none (document) | none | pass |
 | R13 | Decisions 14–31 recorded; 85 tests pass | full suite | none | pass |
 | R14 | Total new downloads 15.6 GB; the largest is NuExtract at 4.43 GB; EDGAR not run; no sideload | none | none | pass (from the ledger and logs; not independently re-measured) |
-| R15 | 14 commits on the branch; `git status` clean apart from this packet before its commit | `git log 1348a64..HEAD` | none | pass |
+| R15 | 13 commits on the branch, this packet's included (`git log 1348a64..HEAD`); working tree clean after the packet commit | `git log 1348a64..HEAD` | none | pass |
 | R16 | The browser run of all four flows in one script, with assertions before each capture | `web/scripts/verify-specialist-models.mjs` | 01–05 | pass |
 | R16b | The Word add-in builds and calls the same `/score` | `cd addin; npm run build` (exit 0) | none | partial: not run inside Word (trust store and registry change, left to Michael) |
 

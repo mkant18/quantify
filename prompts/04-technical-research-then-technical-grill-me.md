@@ -1,6 +1,6 @@
 # Prompt 04: technical design research, then prepare a technical grill-me
 
-Run this in a fresh session in this folder, on branch `grill-me-prep` (or a branch cut from it). Do phase 1 fully before phase 2. This prompt **prepares** the technical interview. It does not run it. A separate session runs the interview (phase 3 below says what to hand over).
+Run this in a fresh session in this folder, on branch `grill-me-interview` (or a branch cut from it). Do phase 1 fully before phase 2. This prompt **prepares** the technical interview. It does not run it. A separate session runs the interview (phase 3 below says what to hand over).
 
 ---
 
@@ -19,7 +19,7 @@ Michael is a law student working with a fully trained attorney. He is not a soft
 - `docs/grill-me/interview-script.md`: the format for the technical interview should reuse it.
 
 Settled constraints to carry (from `answers.md`; check the file for the exact wording):
-- Two demos: a US demo (EDGAR contracts, Harvard CAP and CourtListener bulk opinions, Stanford corpus for non-commercial use) and a Swiss demo. Swiss data availability was sent to research (`docs/research/09-swiss-data.md`, if present).
+- Two demos: a US demo (EDGAR contracts, Harvard CAP and CourtListener bulk opinions, Stanford corpus for non-commercial use) and a Swiss demo. Swiss research is in `docs/research/09-swiss-data.md` and `09-swiss-rules.md`: real Swiss decisions are available, Swiss contracts cannot be linked to them, and the reuse licence is unresolved.
 - The demo is a **web page** (paste a clause or upload a draft, get flags with sources and reasoning), with a Word add-in later. Keep the flag logic behind an API.
 - Wording unit: a taxonomy type plus lawyer-readable features extracted by a model. Governing law is a covariate, not part of pattern identity.
 - Cause links carry an evidence grade (court finding, party allegation, model inference); headline counts use court findings only.

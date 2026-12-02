@@ -1,11 +1,11 @@
 """Quantify demo API. Starts without a DB (in-memory SYNTHETIC seed); uses Postgres when DATABASE_URL connects."""
 from typing import Literal
 
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-from .repo import get_repo
+from .repo import _format_flag, get_repo
 
 app = FastAPI(title="Quantify demo API")
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "https://localhost:3000"],
@@ -40,6 +40,11 @@ def health():
     return {"status": "ok", "repo": repo().name}
 
 
+@app.get("/overview")
+def overview(user=Depends(current_user)):
+    return repo().overview()
+
+
 @app.get("/flags")
 def flags(user=Depends(current_user)):
     return repo().flags()
@@ -50,17 +55,43 @@ def score(body: ScoreIn, user=Depends(current_user)):
     f = repo().match(body.text)
     if f is None:
         return {"matched": False, "message": "No known clause pattern matched this text closely enough."}
-    return {"matched": True, "pattern_id": f["pattern_id"], "clause_type": f["clause_type"],
-            **{k: f[k] for k in ("pattern_label", "similarity", "exemplar", "explanation", "model_run") if k in f},
-            "rate": {"per_contract_year": f["rate_per_contract_year"], "interval_90": f["rate_interval_90"],
-                     "interval_95": f["rate_interval_95"]},
-            "severity": {"median": f["severity_median"], "interval_90": f["severity_interval_90"]},
-            "caveats": f["caveats"], "covariates_adjusted": f["covariates_adjusted"], "sources": f["sources"]}
+    return _format_flag(f)
+
+
+@app.post("/analyze")
+def analyze(body: ScoreIn, user=Depends(current_user)):
+    return repo().analyze(body.text)
+
+
+@app.post("/specialists")
+def specialists(body: ScoreIn, user=Depends(current_user)):
+    return repo().specialists(body.text)
+
+
+@app.get("/patterns")
+def patterns(clause_type: str | None = None, user=Depends(current_user)):
+    return repo().patterns(clause_type=clause_type)
+
+
+@app.get("/patterns/{pattern_id}")
+def pattern_detail(pattern_id: str, user=Depends(current_user)):
+    detail = repo().pattern_detail(pattern_id)
+    if detail is None:
+        raise HTTPException(404, "pattern not found")
+    return detail
 
 
 @app.get("/review")
-def review(user=Depends(current_user)):
-    return repo().review("proposed")
+def review(
+    status: Literal["proposed", "approved", "rejected", "edited", "all"] = Query("proposed"),
+    user=Depends(current_user),
+):
+    return repo().review(status)
+
+
+@app.get("/review/summary")
+def review_summary(user=Depends(current_user)):
+    return repo().review_summary()
 
 
 def _act(id: int, status: str, edit: dict | None = None):

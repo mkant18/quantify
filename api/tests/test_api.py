@@ -87,3 +87,60 @@ def test_review_flow_on_postgres(db):
     assert c.post("/review/999999/reject").status_code == 404
     db.rollback()  # proves nothing was committed: the scratch schema must vanish
     assert db.execute("SELECT count(*) FROM pg_namespace WHERE nspname = 'scratch'").fetchone()[0] == 0
+
+
+def test_overview_patterns_and_analyze_memory(c):
+    ov = c.get("/overview").json()
+    assert ov["repo"].startswith("memory") and ov["counts"]["patterns"] >= 1
+    assert isinstance(ov["models"], list) and len(ov["models"]) >= 6
+    sp = c.post("/specialists", json={"text": "Liability is capped."}).json()
+    assert "classifications" in sp and "extractions" in sp
+    pats = c.get("/patterns").json()
+    assert len(pats) >= 1
+    pid = pats[0]["pattern_id"]
+    det = c.get(f"/patterns/{pid}").json()
+    assert det["pattern"]["pattern_id"] == pid
+    assert c.get("/patterns/nonexistent-id").status_code == 404
+
+    contract = "1. Efforts. Supplier shall use best efforts to deliver.\n2. Law. Governing law is Delaware."
+    res = c.post("/analyze", json={"text": contract}).json()
+    assert res["total_clauses"] == 2 and res["flagged_count"] == 1 and res["abstained_count"] == 1
+    assert res["clauses"][0]["matched"] and not res["clauses"][1]["matched"]
+
+    summary = c.get("/review/summary").json()
+    assert summary["proposed"] == 2
+    assert len(c.get("/review?status=all").json()) == 2
+
+
+def test_overview_patterns_and_analyze_postgres(db):
+    from api.repo import PgRepo
+    from pipeline.link import patterns
+    from pipeline.stats import estimates
+    from pipeline.tests.test_estimates import FLAG
+    from pipeline.tests.test_patterns import CAP, UNCAPPED, HashEmbedder
+
+    sid = db.execute("INSERT INTO source (kind, ref) VALUES ('cuad','t2') RETURNING id").fetchone()[0]
+    cid = db.execute("INSERT INTO contract (source_id, external_id, title) VALUES (%s,'c2','Master Supply Agreement') RETURNING id", (sid,)).fetchone()[0]
+    for i, t in enumerate(CAP + UNCAPPED):
+        db.execute("INSERT INTO clause_instance (contract_id, position, text, text_hash, clause_type) VALUES (%s,%s,%s,%s,%s)",
+                   (cid, i, t, str(i), "Cap On Liability" if i < 3 else "Uncapped Liability"))
+    patterns.build(db, HashEmbedder(), ["Cap On Liability", "Uncapped Liability"], threshold=0.5, version=1, min_size=2)
+    pids = [r[0] for r in db.execute("SELECT pattern_id FROM clause_pattern ORDER BY pattern_id").fetchall()]
+    estimates.write(db, [{**FLAG, "pattern_id": p} for p in pids], version=1, run="SYNTHETIC-test")
+    main._repo = PgRepo(db, embedder=HashEmbedder())
+    c = TestClient(main.app)
+
+    ov = c.get("/overview").json()
+    assert ov["repo"] == "postgres" and ov["counts"]["contracts"] >= 1 and ov["counts"]["patterns"] == len(pids)
+    pats = c.get("/patterns?clause_type=Cap On Liability").json()
+    assert len(pats) >= 1 and pats[0]["member_count"] >= 2
+    det = c.get(f"/patterns/{pats[0]['pattern_id']}").json()
+    assert len(det["members"]) >= 2 and det["members"][0]["contract_title"] == "Master Supply Agreement"
+
+    contract = (
+        "1. Limitation of Liability. In no event shall liability exceed the fees paid in the prior 12 months.\n"
+        "2. Governing Law. This Agreement is governed by the laws of the State of New York."
+    )
+    res = c.post("/analyze", json={"text": contract}).json()
+    assert res["total_clauses"] == 2 and res["flagged_count"] == 1 and res["abstained_count"] == 1
+    assert res["clauses"][0]["flag"]["clause_type"] == "Cap On Liability"

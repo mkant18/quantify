@@ -1,0 +1,210 @@
+import { useState } from 'react'
+import { callApi, pct, usd, type PatternDetail, type Score } from '../api'
+
+function IntervalBar({ lo, mid, hi, maxVal }: { lo: number; mid: number; hi: number; maxVal: number }) {
+  const scale = Math.max(maxVal, hi * 1.15, 1e-6)
+  const left = Math.max(0, Math.min(100, (lo / scale) * 100))
+  const width = Math.max(2, Math.min(100 - left, ((hi - lo) / scale) * 100))
+  const pt = Math.max(0, Math.min(100, (mid / scale) * 100))
+  return (
+    <div className="ci-track" aria-hidden="true">
+      <div className="ci-range" style={{ left: `${left}%`, width: `${width}%` }} />
+      <div className="ci-point" style={{ left: `${pt}%` }} />
+    </div>
+  )
+}
+
+export function FlagCard({
+  res,
+  heading,
+}: {
+  res: Score
+  heading?: string | null
+}) {
+  const [detail, setDetail] = useState<PatternDetail | null>(null)
+  const [loadingProv, setLoadingProv] = useState(false)
+  const [provErr, setProvErr] = useState('')
+
+  if (!res.matched || !res.rate) {
+    return (
+      <article className="flag abstained">
+        {heading && <p className="muted"><strong>{heading}</strong></p>}
+        <p>{res.message ?? 'No known clause pattern matched this text closely enough.'}</p>
+      </article>
+    )
+  }
+
+  const toggleProvenance = async () => {
+    if (detail) {
+      setDetail(null)
+      return
+    }
+    if (res.pattern_id == null) return
+    setLoadingProv(true)
+    setProvErr('')
+    try {
+      const d = await callApi<PatternDetail>(`/patterns/${res.pattern_id}`)
+      setDetail(d)
+    } catch (e) {
+      setProvErr(String(e))
+    } finally {
+      setLoadingProv(false)
+    }
+  }
+
+  return (
+    <article className="flag">
+      {heading && <p className="muted" style={{ marginTop: 0 }}><strong>Section: {heading}</strong></p>}
+      <div className="badge-row">
+        <span className="badge badge-real">REAL WORDING FAMILY (CUAD)</span>
+        {res.similarity != null && (
+          <span className="badge badge-sim">cosine similarity {res.similarity.toFixed(2)}</span>
+        )}
+        {res.encoder_classification && (
+          <span className="badge badge-real">
+            {res.encoder_classification.backend}: {res.encoder_classification.label} ({(res.encoder_classification.score * 100).toFixed(0)}%)
+          </span>
+        )}
+        {res.model_run?.startsWith('SYNTHETIC') && (
+          <span className="badge badge-synth">SYNTHETIC OUTCOMES</span>
+        )}
+      </div>
+
+      <h3>Flag: {res.pattern_label ?? `${res.clause_type} (${res.pattern_id})`}</h3>
+      {res.similarity != null && (
+        <p className="muted" style={{ marginTop: 0 }}>
+          Closest wording family, cosine similarity {res.similarity.toFixed(2)}.
+        </p>
+      )}
+      {res.explanation && <p>{res.explanation}</p>}
+
+      {res.exemplar && (
+        <details>
+          <summary>Most typical clause in this family (CUAD)</summary>
+          <blockquote>{res.exemplar}</blockquote>
+        </details>
+      )}
+
+      {res.pattern_id != null && (
+        <div style={{ margin: '0.6rem 0' }}>
+          <button type="button" className="chip" onClick={toggleProvenance} disabled={loadingProv}>
+            {loadingProv
+              ? 'Loading provenance...'
+              : detail
+                ? 'Hide underlying CUAD contracts'
+                : 'Inspect underlying CUAD contracts (provenance)'}
+          </button>
+          {provErr && <p className="error">{provErr}</p>}
+          {detail && (
+            <div className="card" style={{ marginTop: '0.6rem', background: '#fafbfd' }}>
+              <h4 style={{ marginTop: 0 }}>
+                Source clauses in this wording family ({detail.members.length} shown of {detail.pattern.member_count})
+              </h4>
+              {detail.members.length === 0 ? (
+                <p className="muted">No member clauses recorded in this mode.</p>
+              ) : (
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Contract (CUAD / SEC)</th>
+                      <th>Similarity</th>
+                      <th>Clause excerpt</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {detail.members.slice(0, 6).map((m) => (
+                      <tr key={m.clause_id}>
+                        <td>
+                          <strong>{m.contract_title}</strong>
+                          {m.governing_law && <div className="muted">{m.governing_law}</div>}
+                        </td>
+                        <td>{m.similarity.toFixed(3)}</td>
+                        <td>{m.text.length > 260 ? m.text.slice(0, 260) + '…' : m.text}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
+      {res.model_run?.startsWith('SYNTHETIC') && (
+        <p className="synthetic">
+          <strong>SYNTHETIC outcomes.</strong> The rate and loss below are fitted to simulated disputes, not real ones. The wording family above is real.
+        </p>
+      )}
+
+      <div className="metrics-grid">
+        <div className="metric-box">
+          <div className="metric-title">Dispute rate</div>
+          <div className="metric-value">{pct(res.rate.per_contract_year)} / contract-yr</div>
+          <div className="metric-sub">
+            Dispute rate {pct(res.rate.per_contract_year)} per contract-year (90% interval{' '}
+            {pct(res.rate.interval_90[0])} to {pct(res.rate.interval_90[1])}).
+          </div>
+          <IntervalBar
+            lo={res.rate.interval_90[0]}
+            mid={res.rate.per_contract_year}
+            hi={res.rate.interval_90[1]}
+            maxVal={Math.max(0.15, res.rate.interval_90[1] * 1.2)}
+          />
+        </div>
+
+        {res.severity?.median != null && res.severity.interval_90 && (
+          <div className="metric-box">
+            <div className="metric-title">Estimated exposure (median loss)</div>
+            <div className="metric-value">{usd(res.severity.median)}</div>
+            <div className="metric-sub">
+              Median loss {usd(res.severity.median)} (90% interval {usd(res.severity.interval_90[0])} to{' '}
+              {usd(res.severity.interval_90[1])}).
+            </div>
+            <IntervalBar
+              lo={res.severity.interval_90[0]}
+              mid={res.severity.median}
+              hi={res.severity.interval_90[1]}
+              maxVal={res.severity.interval_90[1] * 1.2}
+            />
+          </div>
+        )}
+      </div>
+
+      {res.alternatives && res.alternatives.length > 0 && (
+        <details>
+          <summary>Alternative wording families in {res.clause_type} ({res.alternatives.length})</summary>
+          <table>
+            <thead>
+              <tr>
+                <th>Wording family</th>
+                <th>Clauses</th>
+                <th>Rate (90% CI)</th>
+                <th>Median loss</th>
+              </tr>
+            </thead>
+            <tbody>
+              {res.alternatives.map((a) => (
+                <tr key={a.pattern_id}>
+                  <td>{a.label}</td>
+                  <td>{a.member_count}</td>
+                  <td>
+                    {pct(a.rate_per_contract_year)} ({pct(a.rate_interval_90[0])}–{pct(a.rate_interval_90[1])})
+                  </td>
+                  <td>{a.severity_median != null ? usd(a.severity_median) : 'n/a'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </details>
+      )}
+
+      <p className="muted">Adjusted for: {res.covariates_adjusted?.join(', ') || 'nothing'}.</p>
+      <h4>Caveats</h4>
+      <ul>{res.caveats?.map((c) => <li key={c}>{c}</li>)}</ul>
+      <p className="muted">
+        Sources: {res.sources?.disputes} disputes, {res.sources?.contracts} contracts.
+        {res.model_run && ` Model run: ${res.model_run}.`}
+      </p>
+    </article>
+  )
+}

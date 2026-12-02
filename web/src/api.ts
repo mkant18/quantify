@@ -1,0 +1,181 @@
+export const API = import.meta.env.VITE_API_URL ?? 'http://localhost:8000'
+
+export type AlternativePattern = {
+  pattern_id: number | string
+  label: string
+  member_count: number
+  rate_per_contract_year: number
+  rate_interval_90: number[]
+  severity_median: number | null
+}
+
+export type Score = {
+  matched: boolean
+  message?: string
+  pattern_id?: string | number
+  clause_type?: string
+  pattern_label?: string
+  similarity?: number
+  exemplar?: string | null
+  explanation?: string
+  model_run?: string
+  rate?: { per_contract_year: number; interval_90: number[]; interval_95: number[] }
+  severity?: { median: number | null; interval_90: number[] | null }
+  caveats?: string[]
+  covariates_adjusted?: string[]
+  sources?: { disputes: number; contracts: number }
+  alternatives?: AlternativePattern[]
+  encoder_classification?: { label: string; score: number; backend: string }
+}
+
+export type SpecialistClassification = {
+  model: string
+  ok: boolean
+  label?: string
+  score?: number
+  confidence?: number
+  seconds?: number
+  error?: string
+}
+
+export type SpecialistExtraction = {
+  backend: string
+  ok: boolean
+  parties?: string[]
+  parties_verbatim?: boolean[]
+  dates?: { value: string; kind: string | null; verbatim: boolean }[]
+  amounts?: { value: string; context: string; in_source: boolean }[]
+  outcome?: string | null
+  valid_json?: boolean
+  seconds?: number
+  error?: string
+}
+
+export type SpecialistsResponse = {
+  classifications: SpecialistClassification[]
+  extractions: SpecialistExtraction[]
+  note?: string
+}
+
+export type AnalyzedClause = {
+  position: number
+  heading: string | null
+  text: string
+  matched: boolean
+  flag: Score
+}
+
+export type AnalyzeResponse = {
+  total_clauses: number
+  flagged_count: number
+  abstained_count: number
+  clauses: AnalyzedClause[]
+}
+
+export type PatternSummary = {
+  pattern_id: number | string
+  label: string
+  clause_type: string
+  member_count: number
+  exemplar?: string | null
+  model_run?: string | null
+  rate: { per_contract_year: number; interval_90: number[]; interval_95: number[] }
+  severity: { median: number | null; interval_90: number[] | null }
+  sources: { disputes: number; contracts: number }
+  caveats: string[]
+}
+
+export type PatternMember = {
+  clause_id: number
+  contract_title: string
+  external_id: string
+  governing_law: string | null
+  heading: string | null
+  text: string
+  similarity: number
+}
+
+export type PatternDetail = {
+  pattern: PatternSummary
+  members: PatternMember[]
+  alternatives: PatternSummary[]
+}
+
+export type ReviewItem = {
+  id: number
+  dispute: string
+  forum?: string | null
+  role: string
+  status?: string
+  confidence: number | null
+  clause_text: string | null
+  evidence_text: string | null
+  decision_excerpt?: string | null
+  severity_band?: string | null
+  severity_confidence?: number | null
+  severity_model?: string | null
+  severity_uncertain?: boolean
+}
+
+export type ReviewSummary = Record<'proposed' | 'approved' | 'rejected' | 'edited', number>
+
+export type Overview = {
+  repo: string
+  embed_model: string
+  pattern_version: number
+  min_similarity: number
+  counts: {
+    contracts: number
+    clauses: number
+    patterns: number
+    disputes: number
+    attributions_total: number
+    attributions_by_status: Record<string, number>
+    severity_scored: number
+  }
+  clause_types: { clause_type: string; pattern_count: number; clause_count: number }[]
+  dispute_forums: { forum: string; count: number }[]
+  models?: { id: string; name: string; role: string; kind: string; status: string }[]
+}
+
+export const pct = (x: number) => `${(x * 100).toFixed(1)}%`
+export const usd = (x: number) => `$${Math.round(x).toLocaleString()}`
+
+export async function callApi<T>(path: string, body?: unknown): Promise<T> {
+  const r = await fetch(API + path, {
+    method: body === undefined ? 'GET' : 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  })
+  if (!r.ok) throw new Error(`${r.status} ${r.statusText}`)
+  return r.json()
+}
+
+export const CLAUSE_PRESETS: { label: string; text: string }[] = [
+  {
+    label: 'Cap on Liability',
+    text: "Each party's total liability under this Agreement shall not exceed the fees paid in the twelve months preceding the claim.",
+  },
+  {
+    label: 'Uncapped Liability',
+    text: 'Nothing in this Agreement shall limit or exclude either party’s liability for indemnification obligations, breach of confidentiality, gross negligence, or willful misconduct.',
+  },
+  {
+    label: 'Termination for Convenience',
+    text: 'Customer may terminate this Agreement at any time for convenience and without cause upon thirty (30) days prior written notice to Vendor.',
+  },
+  {
+    label: 'Non-Compete',
+    text: 'During the term of this Agreement and for a period of two (2) years thereafter, Seller shall not directly or indirectly engage in any business that competes with the Products within North America.',
+  },
+  {
+    label: 'Unrelated Clause (Abstains)',
+    text: 'The cafeteria serves lunch from noon until two o’clock on weekdays.',
+  },
+]
+
+export const SAMPLE_US_CONTRACT = `1. Scope of Services. Vendor shall provide enterprise cloud analytics software and related implementation services to Customer as set forth in each Order Form.
+2. Limitation of Liability. IN NO EVENT SHALL EITHER PARTY BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES, AND VENDOR'S AGGREGATE LIABILITY UNDER THIS AGREEMENT SHALL NOT EXCEED THE FEES PAID BY CUSTOMER IN THE TWELVE (12) MONTHS PRECEDING THE CLAIM.
+3. Indemnification Carve-Out. Nothing in Section 2 shall limit or cap Vendor's liability for third-party intellectual property indemnification, breach of confidentiality, or gross negligence.
+4. Termination for Convenience. Customer may terminate this Agreement or any Order Form at any time without cause upon thirty (30) days' prior written notice to Vendor.
+5. Governing Law. This Agreement shall be governed by and construed in accordance with the laws of the State of Delaware, without regard to its conflict of laws principles.`

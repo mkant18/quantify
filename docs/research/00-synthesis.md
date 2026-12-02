@@ -162,3 +162,29 @@ Spot-check result (`99-spot-check.md`): of 21 claims, 11 were confirmed, 7 partl
 11. **Word client and write path.** Which Word client, is there a test M365 tenant, and does the demo need to write tracked changes [L6]?
 12. **Licences.** Is Neo4j's GPLv3 acceptable for the demo, and Legal-BERT's share-alike licence for the product [L5, L5b]?
 13. **Engage ethics counsel** before the design interview to answer the "Lawyer to confirm" items [L7]?
+
+---
+
+## Addendum: research for the grill-me interview
+Added 2026-12-01 by the main session from `08-contract-dispute-yield.md`, `08-licence-terms.md`, `08-ethics-rules-primary.md` and `08-base-rates.md` (each written by a sub-agent; figures below are theirs and carry their reliability notes). The brief's research tasks 1 to 4 were run. Tasks 5 to 8 (prior art, labelling costs, delivery facts, statistics checks) were not run because none changes an ask-first default beyond what the lane files already cover.
+
+### What was found
+1. **Contract-to-dispute yield (task 1).** In a hand-picked sample of 15 US opinions read from Harvard CAP static files, 13 quoted the disputed clause and stated an outcome ("usable"), and 5 also stated a dollar figure. The sample is small, not random, skews to well-known appellate cases from 1976 to 2008, and was read through a summarising tool, so treat 87% as an upper bound. The agent's own planning range is 40 to 85% usable and 15 to 35% with damages (judgement, unsourced). None of the 15 opinions reproduced the full contract, so clause-level pairs are plausible but contract-level pairs (the full agreement plus the dispute) are not. One search found no published EDGAR-to-docket linkage. The reachable total is not estimated, because CourtListener's API (401) and site (403) blocked the sampler and CAP has no full-text search.
+2. **Licences (task 2).** Harvard's March 2024 post says the data can be released "without restriction on access or use" but names no licence; the case.law terms were unreadable. CourtListener bulk data is "free of known copyright restrictions" (Public Domain Mark); its REST API is rate-limited (125 requests a day) and says "Commercial agreements are also available". Contracts filed as exhibits may carry third-party copyright. CUAD annotations are CC BY 4.0. The Stanford Material Contracts Corpus site says CC BY-NC-SA 4.0 with a contact for commercial use (the arXiv header says CC BY, which most likely covers the paper). EDGAR: 10 requests a second, declared user agent, content "free to access and reuse". CanLII terms were unreadable; CanLII v. Caseway settled in March 2026 (press only, terms confidential), so there is no precedent.
+3. **Ethics rules (task 3).** From the primary texts reached (FLSC Model Code April 2024, SRA 6.3 and 6.5, state copies of ABA 1.6 and 1.9), none mentions anonymisation, so anonymised cross-client use is **unsettled**. FLSC 3.3-2 is the strictest: use of confidential information for a third person's benefit needs consent. ABA 1.9(c) bars only use to a former client's disadvantage. The only direct text on AI vendors is the LSO's April 2024 white paper (guidance, read from a mirror).
+4. **Base rates (task 4).** No study gives the share of contracts that end in a dispute, the share of disputes that are public, or observed versus latent rates. Verified figure: 1,681 of 407,379 US federal civil terminations (0.4%) ended during or after trial in the year to 30 Sep 2025. Eisenberg and Lanvers estimate 58 to 72% of filed cases settle (two districts, abstract only). ICC awards publish only without objection and the LCIA makes awards confidential by default; no figure exists for the share of awards published. No study of dollar-figure frequency in opinions was found.
+
+### What remains unverified
+- The reachable total of usable pairs (needs an authenticated CourtListener query run by a human or a permitted account).
+- Whether pairs link to full contracts on EDGAR (not measured).
+- CAP's own terms text, CourtListener /terms/, CanLII terms, CUAD's contract origin, and whether MCC ShareAlike reaches derived labels or embeddings.
+- ABA Formal Opinion 512 and 477R, LSO rules 3.3 and 3.4 text, ABA 1.8(b), UK AI guidance, any state bar opinion on AI vendor consent.
+- The contract-only row of the federal court table; Fortune 1000 and World Justice Project figures; AAA publication counts.
+- Licences for LEDGAR, Pile of Law, BAILII and the UK National Archives (not attempted).
+
+### Ask-first defaults this changes
+- **Item 3 (QR.7):** default D stays but is still provisional. Clause-level pairs from opinions look workable; full-contract pairs do not, so the "same wording elsewhere" side relies on EDGAR and CUAD, not on the disputed contract.
+- **Item 4 (QR.10):** default A is hardened. No sourced base rate exists, so no absolute rate from public data.
+- **Item 5 (Q11.1):** default A stays. Licence wording corrected: CourtListener's bulk opinions carry a Public Domain Mark; the API is what needs a commercial agreement. MCC is benchmark only. CanLII is out.
+- **Item 20 (QR.5):** default C is supported, since the texts leave anonymised cross-client use unsettled and FLSC 3.3-2 is strict. Still not legal advice.
+- **Items 21 to 25:** no change.

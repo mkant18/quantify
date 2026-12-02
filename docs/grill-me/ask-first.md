@@ -10,6 +10,14 @@ How to use: ask in this order, one at a time, stating the recommended default an
 1. *What the public-data demo may claim.* Domain 3 says never show a rate (Q3.3), domain 7 says only compare within one source (Q7.4) and proposes a rate by time horizon (Q7.1), and the red team says descriptive only (QR.10). The resolution: **no absolute rates from public data**. Item 4 asks this once.
 2. *Where the flag shows.* Domain 1 recommends a pre-negotiation report (Q1.2), domain 2 a pasted-clause web page (Q2.5), and domain 9 a thin Word add-in (Q9.1). The resolution: **a web page for the first demo, the add-in later**. Items 14 and 15.
 
+## Changes after phase 1 research (2026-12-01)
+Source: `docs/research/08-*.md` and the addendum in `docs/research/00-synthesis.md`. No item was reordered.
+- **Item 3:** default D stands, still provisional. A hand-picked sample (13 of 15 opinions usable) suggests clause-level pairs are workable, but the reachable total was not measured and none of the 15 opinions reproduced the full contract.
+- **Item 4:** default A is hardened. No study gives the share of contracts that end in dispute, so public data cannot support an absolute rate.
+- **Item 5:** CourtListener wording corrected. Its bulk opinions carry a Public Domain Mark; only the API needs a commercial agreement. The Stanford corpus is non-commercial (benchmark only). CanLII terms could not be read and the Caseway suit settled with no precedent, so treat it as out.
+- **Item 20:** default C is supported. None of the primary rule texts reached mentions anonymisation, so cross-client use is unsettled. FLSC 3.3-2 is the strictest.
+- **Items 21 to 25:** no change.
+
 ---
 
 ## Block A: who the demo is for and what it may claim
@@ -44,7 +52,7 @@ How to use: ask in this order, one at a time, stating the recommended default an
 
 ### 5. Q11.1: Which governing law and practice-area pair does the demo cover?
 - Why it's on the list: it fixes the corpus, the case-law sources, the clause families and whether governing law has to enter the pattern model.
-- Options: A) US commercial (supply, licensing, services): contracts from EDGAR, disputes from Harvard CAP opinions that quote the clause (most open data; filer contracts only, often redacted; CourtListener needs a Free Law Project partnership for commercial use, per `docs/research/00-synthesis.md` §3). B) Canada, one practice area such as construction on CCDC forms (matches a Canadian firm; thin and licence-limited data). C) England and Wales commercial (BAILII; restrictive bulk terms).
+- Options: A) US commercial (supply, licensing, services): contracts from EDGAR, disputes from Harvard CAP opinions that quote the clause (most open data; filer contracts only, often redacted; CourtListener's bulk opinions carry a Public Domain Mark but its API needs a Free Law Project commercial agreement, per `docs/research/08-licence-terms.md`). B) Canada, one practice area such as construction on CCDC forms (matches a Canadian firm; thin and licence-limited data). C) England and Wales commercial (BAILII; restrictive bulk terms).
 - Recommended default: A, narrowed to commercial supply and services, which matches the overview's "best efforts" example. Revisit if item 2 says Canada.
 - Depends on: Q11.2, QR.7; research task 2 (licence terms).
 - Covers: Q2.12, Q3.8, Q10.3, Q11.3.

@@ -17,6 +17,11 @@ You are continuing the Quantify demo build. The skeleton, data and tests from 20
 - **Classify clause type:** fine-tune RoBERTa-large or DeBERTa and Legal-BERT/Contracts-BERT on LEDGAR and CUAD labels locally (16 GB GPU). Compare with the Kanon universal classifier (keyed, zero-shot) and Lawma 8B.
 - **Extract parties, dates, amounts and outcomes from decisions:** GLiNER2 and NuExtract for the entity part, plus a strict-JSON small decoder. Add deterministic checks: every number must appear verbatim in the source.
 - **Explain:** Saul-7B-Instruct or a small Qwen instruct model, with template fallback.
+- **Typed decisions (yes/no, choice, score on a clause or decision):** these models return a calibrated typed answer instead of free text. Use them for clause presence, clause type, "does this decision turn on this clause", and severity bands.
+  - **Laya** (https://laya-ai.com, open weights, said to be Apache 2.0, HF `convaiinnovations/laya`, ModernBERT-large 421M) runs locally. Confirm the licence on the Hugging Face card.
+  - **Jev** (TypeSafe, https://typesafe.ai/blog/introducing-system-one-models-and-jev) is API-only and runs when `TYPESAFE_API_KEY` is set. Use the `typesafe-ai` skill.
+  - Laya serves the same `POST /v1/systemone` format as Jev, so write one client for both.
+- **ScaleDown CDMs** (https://scaledown.ai, API-only, runs when `SCALEDOWN_API_KEY` is set) cover Extract (contract parties, dates, obligations; self-reported 0.612 F1 on CUAD), Classify and Compress. Bake them off against the local extractors and classifiers. The docs and llms.txt give different base URLs, so check which is right.
 
 Pull any local weights through `HF_HOME`, under the licence gate below. Record each model's licence in `docs/setup/decisions.md`. Legal-BERT's CC BY-SA and any Lawma, Saul or NuExtract terms get checked at the source before use.
 
@@ -51,9 +56,11 @@ Done when ALL hold, proven by a verify-plus packet that michael-evidence-reviewe
    - embed/rerank: Qwen3-Embedding-0.6B, BGE-M3, bge-reranker-v2-m3, Qwen3-Reranker
    - segment: Kanon 2 Enricher vs the rules splitter
    - classify: fine-tuned RoBERTa-large or DeBERTa, Legal-BERT, Lawma 8B, Kanon universal classifier
-   - extract: GLiNER2, NuExtract, small JSON decoder
+   - extract: GLiNER2, NuExtract, ScaleDown Extract, small JSON decoder
    - explain: Saul-7B-Instruct or small Qwen, template fallback
-   Kanon models only if ISAACUS_API_KEY is set; otherwise skip with a message.
+   - typed decisions (clause presence/type, dispute-clause link, severity band): Laya (local) and Jev (one /v1/systemone client)
+   - ScaleDown Extract/Classify/Compress vs the local models
+   Keyed models run only if their key is already in .env (ISAACUS, TYPESAFE, SCALEDOWN); otherwise skip with a message.
 4. /score uses the embedder and real estimate rows. The web app shows a real flag with interval, covariates, caveats and source counts. The review queue approves, rejects and edits real attribution rows.
 5. Word add-in builds, with a sideload checklist for Michael.
 6. All tests pass, no new skips. Runbook, decisions, MANIFEST and .env.example match reality. Committed, nothing pushed.

@@ -1,40 +1,51 @@
-"""ALEA and ACORD are clause corpora, not contracts. Each parquet file (alea) or corpus member (acord) becomes ONE
-synthetic contract (is_corpus = true, history_known = 'unknown') so clause_instance keeps its NOT NULL contract_id.
+"""ALEA and ACORD are clause corpora, not contracts. Each ALEA parquet set / the ACORD corpus becomes ONE synthetic
+contract (is_corpus = true, history_known = 'unknown') so clause_instance keeps its NOT NULL contract_id.
 Never count these rows as contracts in any rate.
-alea: raw/alea/<set>/data/*.parquet, text in the first of TEXT_COLS present, label from LABEL_COLS.
-acord: raw/acord/*.zip, member whose name contains 'corpus' (.jsonl {_id, text} or .tsv id<TAB>text)."""
+
+Real formats (checked 2026-12-02):
+- alea-clause-same-diff: text is a task prompt; clean clauses are gold JSON clause_a / clause_b. No clause type.
+- alea-clause-type, alea-clause-presence-yn: prompt holds numbered sections "[n] text"; gold.window_labels[n-1] lists
+  that section's clause types. Rows sharing a group_id repeat the same passage, so only the first is used.
+  The label_mc / label_list / minimal_pair prompt kinds have no numbered sections and are not loaded (shortcut:
+  they hold one clause each; add if the pattern step needs more text).
+- acord: ACORD zip, member '.../corpus.jsonl' with {_id, text}."""
 import json
+import re
 import zipfile
 
 import pandas as pd
+import pyarrow.parquet as pq
 
 from pipeline import config
-from pipeline.ingest.loaders.common import skip, upsert_clauses, upsert_contract, upsert_source
+from pipeline.ingest.loaders.common import skip, text_hash, upsert_clauses, upsert_contract, upsert_source
 
-TEXT_COLS = ("text", "clause", "clause_text", "text_a", "content")
-LABEL_COLS = ("label", "clause_type", "type")
-
-
-def df_clauses(df: pd.DataFrame) -> list[dict]:
-    df = df.rename(columns=str.lower)
-    tc = next((c for c in TEXT_COLS if c in df.columns), None)
-    if tc is None:
-        return []
-    lc = next((c for c in LABEL_COLS if c in df.columns), None)
-    return [{"position": i, "text": r[tc], "clause_type": str(r[lc]) if lc and not pd.isna(r[lc]) else None}
-            for i, r in enumerate(df.to_dict("records")) if isinstance(r[tc], str) and r[tc].strip()]
+SECTION = re.compile(r"^\[(\d+)\] (.*?)(?=\n\n)", re.S | re.M)
 
 
-def corpus_lines(name: str, raw: bytes) -> list[dict]:
-    rows = []
-    for line in raw.decode("utf-8").splitlines():
-        if not line.strip():
-            continue
-        if name.endswith(".jsonl"):
-            rows.append(json.loads(line))
-        else:
-            parts = line.split("\t", 1)
-            rows.append({"_id": parts[0], "text": parts[1] if len(parts) > 1 else ""})
+def alea_clauses(rows: list[dict]) -> list[dict]:
+    out, seen = [], set()
+
+    def add(text, ctype=None):
+        h = text_hash(text)
+        if text.strip() and h not in seen:
+            seen.add(h)
+            out.append({"position": len(out), "text": text.strip(), "clause_type": ctype})
+
+    for r in rows:
+        gold = json.loads(r["gold"])
+        if "clause_a" in gold:  # same-diff
+            add(gold["clause_a"]); add(gold["clause_b"])
+        elif r["group_id"] not in seen:
+            seen.add(r["group_id"])
+            labels = gold.get("window_labels", [])
+            for n, text in SECTION.findall(r["text"]):
+                i = int(n) - 1
+                add(text, "|".join(labels[i]) if i < len(labels) and labels[i] else None)
+    return out
+
+
+def corpus_lines(raw: bytes) -> list[dict]:
+    rows = [json.loads(line) for line in raw.decode("utf-8").splitlines() if line.strip()]
     return [{"position": i, "text": r["text"]} for i, r in enumerate(rows) if str(r.get("text", "")).strip()]
 
 
@@ -47,7 +58,8 @@ def load_alea(conn) -> int:
         name = f.parents[1].name
         sid = upsert_source(conn, "alea", name, licence="CC BY 4.0", reliability="labels from drafters' headings")
         cid = upsert_contract(conn, sid, f"{name}/{f.name}", title=f"ALEA corpus {name}", is_corpus=True)
-        n += upsert_clauses(conn, cid, df_clauses(pd.read_parquet(f)))
+        rows = pq.read_table(f, columns=["text", "gold", "group_id"]).to_pylist()
+        n += upsert_clauses(conn, cid, alea_clauses(rows))
     return n
 
 
@@ -56,8 +68,8 @@ def load_acord(conn) -> int:
     for z in sorted(config.raw_dir("acord").glob("*.zip")):
         with zipfile.ZipFile(z) as zf:  # read in memory, never extracted
             for m in zf.namelist():
-                if "corpus" in m.lower() and m.endswith((".jsonl", ".tsv")):
+                if m.endswith("/corpus.jsonl") or m == "corpus.jsonl":
                     sid = upsert_source(conn, "acord", z.name, licence="CC BY 4.0")
                     cid = upsert_contract(conn, sid, m, title="ACORD clause corpus", is_corpus=True)
-                    n += upsert_clauses(conn, cid, corpus_lines(m, zf.read(m)))
+                    n += upsert_clauses(conn, cid, corpus_lines(zf.read(m)))
     return n or skip("acord")

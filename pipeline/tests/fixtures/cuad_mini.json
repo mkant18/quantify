@@ -1,0 +1,36 @@
+{
+"data": [
+{
+"title": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+"paragraphs": [
+{
+"context": "EXHIBIT 10.6\n\n                              DISTRIBUTOR AGREEMENT\n\n         THIS  DISTRIBUTOR  AGREEMENT (the  \"Agreement\")  is made by and between Electric City Corp.,  a Delaware  corporation  (\"Company\")  and Electric City of Illinois LLC (\"Distributor\") this 7th day of September, 1999.\n\n                                    RECITALS\n\n         A. The  Company's  Business.  The Company is  present",
+"qas": [
+{
+"answers": [
+{
+"text": "DISTRIBUTOR AGREEMENT",
+"answer_start": 44
+}
+],
+"id": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT__Document Name",
+"question": "Highlight the parts (if any) of this contract related to \"Document Name\" that should be reviewed by a lawyer. Details: The name of the contract",
+"is_impossible": false
+},
+{
+"answers": [
+{
+"text": "7th day of September, 1999.",
+"answer_start": 263
+}
+],
+"id": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT__Agreement Date",
+"question": "Highlight the parts (if any) of this contract related to \"Agreement Date\" that should be reviewed by a lawyer. Details: The date of the contract",
+"is_impossible": false
+}
+]
+}
+]
+}
+]
+}

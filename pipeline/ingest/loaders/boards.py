@@ -1,6 +1,8 @@
-"""ASBCA / CBCA decisions: raw/<board>/metadata.csv (+ PDFs alongside) -> source + dispute.
-Decision text is parsed later by pipeline.extract.parse; the contract is not public, so no contract row.
-Tolerated column names: docket|docket_no|case_no, date|decision_date, url|pdf_url, path|pdf|file."""
+"""ASBCA / CBCA decisions -> source + dispute (the contract is not public, so no contract row).
+cbca: raw/cbca/metadata.csv (decision_date, docket_number, url, ...) with PDFs alongside; text is parsed later.
+asbca: raw/asbca/*.jsonl (HF mirror: docket_number, decision_date, pdf_url, text) -> text goes to dispute.decision_text."""
+import json
+
 import pandas as pd
 
 from pipeline import config
@@ -12,6 +14,8 @@ LICENCE = "US government work (public domain)"
 def _pick(row: dict, names: tuple[str, ...]):
     for n in names:
         v = row.get(n)
+        if isinstance(v, list):  # some mirror rows list several values; take the first
+            v = v[0] if v else None
         if v is not None and not pd.isna(v) and str(v).strip():
             return str(v).strip()
     return None
@@ -20,32 +24,43 @@ def _pick(row: dict, names: tuple[str, ...]):
 def build_row(board: str, row: dict) -> tuple[dict, dict] | None:
     """-> (source kwargs, dispute dict), or None if the row has no docket."""
     row = {k.lower().strip(): v for k, v in row.items()}
-    docket = _pick(row, ("docket", "docket_no", "case_no", "asbca_no", "cbca_no"))
+    docket = _pick(row, ("docket", "docket_number", "docket_no", "case_no", "asbca_no", "cbca_no"))
     if not docket:
         return None
-    ref = _pick(row, ("url", "pdf_url", "path", "pdf", "file")) or f"{board}:{docket}"
+    ref = _pick(row, ("pdf_url", "url", "path", "pdf", "file")) or f"{board}:{docket}"
     date = pd.to_datetime(_pick(row, ("date", "decision_date")), errors="coerce")
+    text = row.get("text")
     return ({"kind": board, "ref": ref},
-            {"forum": board.upper(), "docket": docket, "terminated_date": None if pd.isna(date) else date.date()})
+            {"forum": board.upper(), "docket": docket, "terminated_date": None if pd.isna(date) else date.date(),
+             "decision_text": text if isinstance(text, str) and text.strip() else None})
+
+
+def read_records(d) -> list[dict] | None:
+    if (d / "metadata.csv").exists():
+        return pd.read_csv(d / "metadata.csv", dtype=str).to_dict("records")
+    files = sorted(d.glob("*.jsonl"))
+    if files:
+        return [json.loads(line) for f in files for line in f.read_text(encoding="utf-8").splitlines() if line.strip()]
+    return None
 
 
 def make_loader(board: str):
     def load(conn) -> int:
-        path = config.raw_dir(board) / "metadata.csv"
-        if not path.exists():
+        records = read_records(config.raw_dir(board))
+        if records is None:
             return skip(board)
         n = 0
-        for r in pd.read_csv(path, dtype=str).to_dict("records"):
+        for r in records:
             built = build_row(board, r)
             if not built:
                 continue
             src, d = built
             sid = upsert_source(conn, src["kind"], src["ref"], licence=LICENCE)
             conn.execute(
-                """INSERT INTO dispute (source_id, forum, docket, terminated_date) VALUES (%s,%s,%s,%s)
+                """INSERT INTO dispute (source_id, forum, docket, terminated_date, decision_text) VALUES (%s,%s,%s,%s,%s)
                    ON CONFLICT (forum, docket) DO UPDATE SET terminated_date = EXCLUDED.terminated_date,
-                     source_id = EXCLUDED.source_id""",
-                (sid, d["forum"], d["docket"], d["terminated_date"]))
+                     source_id = EXCLUDED.source_id, decision_text = COALESCE(EXCLUDED.decision_text, dispute.decision_text)""",
+                (sid, d["forum"], d["docket"], d["terminated_date"], d["decision_text"]))
             n += 1
         return n
     return load

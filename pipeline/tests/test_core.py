@@ -10,9 +10,12 @@ import pytest
 
 from pipeline import config
 from pipeline.extract.parse import parse, split_clauses
-from pipeline.ingest.loaders import boards, corpora, edgar_ex10, fjc_idb
+import pyarrow.parquet as pq
+
+from pipeline.ingest.loaders import boards, corpora, cuad, edgar_ex10, fjc_idb
 
 FIX = Path(__file__).parent / "fixtures"
+FIX_CBCA, FIX_ASBCA = FIX / "cbca", FIX / "asbca"  # dirs holding one real-format file each
 
 
 def _try_connect():
@@ -68,20 +71,38 @@ def test_fjc_rows():
     assert o2["mode"] == "ongoing" and o2["amount_status"] == "unknown"
 
 
-def test_board_row():
-    rows = pd.read_csv(FIX / "asbca_metadata.csv", dtype=str).to_dict("records")
-    src, d = boards.build_row("asbca", rows[0])
-    assert d["docket"] == "ASBCA No. 61234" and src["ref"].endswith("61234.pdf")
-    assert boards.build_row("asbca", rows[1]) is None
+def test_board_rows_real_format():
+    cb = boards.read_records(FIX_CBCA)
+    src, d = boards.build_row("cbca", cb[0])
+    assert d["forum"] == "CBCA" and d["docket"] and src["ref"].startswith("https://www.cbca.gov")
+    src, d = boards.build_row("asbca", boards.read_records(FIX_ASBCA)[0])
+    assert d["docket"] == "ASBCA 58172" and d["decision_text"].startswith("ARMED SERVICES") and src["ref"].startswith("https://www.asbca.mil")
+    assert boards.build_row("asbca", {"docket": ""}) is None
 
 
-def test_corpus_rows():
-    assert corpora.df_clauses(pd.DataFrame({"text": ["a", " "], "label": ["x", "y"]})) == [{"position": 0, "text": "a", "clause_type": "x"}]
-    assert corpora.corpus_lines("c.jsonl", b'{"_id":"1","text":"hello"}\n') == [{"position": 0, "text": "hello"}]
+def test_alea_rows_real_format():
+    for name in ("alea-clause-same-diff", "alea-clause-type", "alea-clause-presence-yn"):
+        rows = pq.read_table(FIX / f"{name}.parquet").to_pylist()
+        cs = corpora.alea_clauses(rows)
+        assert cs and all(c["text"] for c in cs), name
+        if name != "alea-clause-same-diff":
+            assert any(c["clause_type"] for c in cs), name
+
+
+def test_acord_rows_real_format():
+    cs = corpora.corpus_lines((FIX / "acord_corpus.jsonl").read_bytes())
+    assert len(cs) == 2 and cs[0]["text"]
+
+
+def test_cuad_rows_real_format():
+    para = json.loads((FIX / "cuad_mini.json").read_text())["data"][0]["paragraphs"][0]
+    cs = cuad.contract_clauses(para)
+    assert {c["clause_type"] for c in cs} == {"Document Name", "Agreement Date"}
+    assert all(para["context"][c["start"]:c["end"]] == c["text"] for c in cs)
 
 
 def test_empty_raw_skips(raw, caplog):
-    for fn in (fjc_idb.load, boards.load_asbca, boards.load_cbca, corpora.load_alea, corpora.load_acord, edgar_ex10.load):
+    for fn in (fjc_idb.load, boards.load_asbca, boards.load_cbca, corpora.load_alea, corpora.load_acord, cuad.load, edgar_ex10.load):
         assert fn(None) == 0  # conn unused when nothing is on disk
     assert "skipped: no data" in caplog.text
 
@@ -91,7 +112,7 @@ def test_migrate_tracks_and_is_repeatable(db):
     from pipeline.ingest.migrate import migrate
 
     assert migrate(db) == []
-    assert db.execute("SELECT count(*) FROM schema_migrations").fetchone()[0] == 1
+    assert db.execute("SELECT count(*) FROM schema_migrations").fetchone()[0] == 2
     assert db.execute("SELECT count(*) FROM pg_indexes WHERE schemaname='scratch' AND indexdef LIKE '%hnsw%'").fetchone()[0] == 1
 
 
@@ -109,22 +130,25 @@ def test_fjc_load_idempotent(db, raw):
 
 def test_boards_load_idempotent(db, raw):
     (raw / "asbca").mkdir()
-    (raw / "asbca" / "metadata.csv").write_text((FIX / "asbca_metadata.csv").read_text())
+    (raw / "asbca" / "asbca_over_3pages.jsonl").write_text((FIX_ASBCA / "asbca_over_3pages.jsonl").read_text(encoding="utf-8"), encoding="utf-8")
     assert boards.load_asbca(db) == 1 and boards.load_asbca(db) == 1
     assert (_count(db, "dispute"), _count(db, "source")) == (1, 1)
 
 
-def test_corpora_load_idempotent(db, raw):
+def test_corpora_cuad_load_idempotent(db, raw):
     d = raw / "alea" / "alea-clause-type" / "data"
     d.mkdir(parents=True)
-    pd.DataFrame({"text": ["Clause one", "Clause two"], "label": ["a", "b"]}).to_parquet(d / "train-00000-of-00001.parquet")
+    (d / "train-00000-of-00001.parquet").write_bytes((FIX / "alea-clause-type.parquet").read_bytes())
     (raw / "acord").mkdir()
     with zipfile.ZipFile(raw / "acord" / "a.zip", "w") as z:
-        z.writestr("acord/corpus.jsonl", json.dumps({"_id": "1", "text": "Indemnity text"}) + "\n")
-    for _ in range(2):
-        assert corpora.load_alea(db) == 2 and corpora.load_acord(db) == 1
-    assert (_count(db, "contract"), _count(db, "clause_instance")) == (2, 3)
-    assert db.execute("SELECT bool_and(is_corpus) FROM contract").fetchone()[0]
+        z.writestr("x (external)/corpus.jsonl", (FIX / "acord_corpus.jsonl").read_text())
+    (raw / "cuad").mkdir()
+    with zipfile.ZipFile(raw / "cuad" / "data.zip", "w") as z:
+        z.writestr("CUADv1.json", (FIX / "cuad_mini.json").read_text())
+    first = (corpora.load_alea(db), corpora.load_acord(db), cuad.load(db))
+    assert first[1] == 2 and first[2] == 2
+    assert (corpora.load_alea(db), corpora.load_acord(db), cuad.load(db)) == first
+    assert _count(db, "contract") == 3 and _count(db, "clause_instance") == sum(first)
 
 
 def test_edgar_load_idempotent(db, raw):

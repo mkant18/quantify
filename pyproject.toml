@@ -1,0 +1,49 @@
+[project]
+name = "quantify"
+version = "0.0.1"
+description = "Quantify demo stack: pipeline, stats and API"
+requires-python = ">=3.12"
+dependencies = [
+  # storage
+  "psycopg[binary]>=3.2",
+  "pgvector>=0.3",
+  # fetching and parsing
+  "httpx>=0.27",
+  "beautifulsoup4>=4.12",
+  "lxml>=5",
+  "python-dotenv>=1",
+  "tqdm>=4.66",
+  "pandas>=2.2",
+  "pyarrow>=16",
+  "huggingface_hub>=0.25",
+  "datasets>=3",
+  # api
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "pydantic>=2.8",
+]
+
+[project.optional-dependencies]
+# heavy extras, installed with: uv sync --all-extras
+ml = ["sentence-transformers>=3", "torch>=2.5", "scikit-learn>=1.5", "numpy>=1.26"]
+parse = ["docling>=2"]
+stats = ["pymc>=5.16", "arviz>=0.19"]
+api_backends = ["anthropic>=0.40", "openai>=1.50", "voyageai>=0.3", "cohere>=5"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu126" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["pipeline/tests", "api/tests"]
+pythonpath = ["pipeline", "."]

@@ -67,6 +67,9 @@ function Check() {
                 <blockquote>{res.exemplar}</blockquote>
               </details>
             )}
+            {res.model_run?.startsWith('SYNTHETIC') && (
+              <p className="synthetic"><strong>SYNTHETIC outcomes.</strong> The rate and loss below are fitted to simulated disputes, not real ones. The wording family above is real.</p>
+            )}
             <p>
               Dispute rate {pct(res.rate.per_contract_year)} per contract-year (90% interval{' '}
               {pct(res.rate.interval_90[0])} to {pct(res.rate.interval_90[1])}).
@@ -99,7 +102,8 @@ function Review() {
     call(`/review/${id}/${action}`, body).then(() => { setEditing(null); load() }, (e) => setErr(String(e)))
   return (
     <section>
-      <h2>Review queue</h2>
+      <h2>Review queue ({items.length} pending)</h2>
+      <p>Model proposals linking real ASBCA decisions to contract clauses. None has been checked by a lawyer yet.</p>
       {err && <p className="error" role="alert">{err}</p>}
       {items.length === 0 && <p>Nothing pending.</p>}
       <ul className="queue">
@@ -133,7 +137,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <header>
-        <h1>Quantify demo (synthetic data)</h1>
+        <h1>Quantify demo</h1>
         <nav aria-label="Main">
           <NavLink to="/">Check a clause</NavLink> <NavLink to="/review">Review queue</NavLink>
         </nav>

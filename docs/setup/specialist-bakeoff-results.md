@@ -26,6 +26,22 @@ Policy: each job uses the smallest task-specific model that wins on held-out dat
 
 On the full test sets: RoBERTa-large LEDGAR accuracy 0.869 (n 10,000), CUAD 0.809; Legal-BERT LEDGAR 0.870, CUAD 0.798. Laya's label options are cut short by its 256-token head. Encoder timings are on a shared GPU. Jev needs no training data, which matters for clause types outside LEDGAR and CUAD.
 
+## Clause presence: CUAD windows (1,000 balanced items, 10 types; decision 23; `presence-cuad.json`)
+
+| System | Accuracy | Brier | AUROC | s/item |
+|---|---|---|---|---|
+| Jev `jev-1.14.0` | 0.911 | 0.064 | 0.985 | 0.0215 |
+| Laya typed-decisions | 0.664 | 0.219 | 0.731 | 0.17 |
+
+## Segment: CUAD test contracts (102 contracts, 2,526 gold spans; `segment-cuad.json`)
+
+| Splitter | Gold spans kept in one segment | Median gold share of its segment | Segments per contract (median) | Single-segment contracts |
+|---|---|---|---|---|
+| Rules, line-start headings only (before) | 0.832 | 0.013 | 2.5 | 47 |
+| Rules + inline headings (pick) | 0.732 | 0.137 | 31.5 | 7 |
+
+Extraction numbers above come from `extract-gliner2.json` and `extract-regex.json`. Every file is in `M:/Coding_Projects/quantify/data/derived/bakeoff/`.
+
 ## Embed and rerank: ACORD (56 test queries, ranking each query's rated pool of about 1,083 clauses; decision 24)
 
 | System | nDCG@10 graded | nDCG@10 binary | First-stage Recall@50 | s/query |

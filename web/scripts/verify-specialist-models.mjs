@@ -8,7 +8,7 @@ fs.mkdirSync(out, { recursive: true })
 const APP = process.env.APP_URL ?? 'http://localhost:5173'
 const API = process.env.API_URL ?? 'http://localhost:8000'
 let n = 0
-const shot = (page, name) => page.screenshot({ path: `${out}/${String(++n).padStart(2, '0')}-${name}.png`, fullPage: true })
+const shot = (page, name, fullPage = true) => page.screenshot({ path: `${out}/${String(++n).padStart(2, '0')}-${name}.png`, fullPage })
 
 const browser = await chromium.launch()
 const page = await browser.newPage({ viewport: { width: 1100, height: 800 } })
@@ -28,6 +28,7 @@ try {
   await expect(status).toContainText('Differs from the baseline')
   await expect(status).toContainText('Model run: SYNTHETIC-outcomes:')
   await expect(status).toContainText('SYNTHETIC outcomes: no public data links')
+  await expect(status.locator('.synthetic')).toContainText('fitted to simulated disputes')  // badge right above the numbers
   await page.getByText('Most typical clause in this family (CUAD)').click()
   await shot(page, 'clause-matched-real-pattern')
 
@@ -46,7 +47,9 @@ try {
   expect(count).toBeGreaterThanOrEqual(18)
   await expect(page.getByText(/^ASBCA \d+/).first()).toBeVisible()
   await expect(page.getByText('Evidence span:').first()).toBeVisible()
-  await shot(page, 'review-queue-asbca-proposals')
+  await expect(page.getByRole('heading', { name: `Review queue (${count} pending)` })).toBeVisible()
+  await expect(page.getByText('None has been checked by a lawyer yet.')).toBeVisible()
+  await shot(page, 'review-queue-asbca-proposals', false)  // viewport: heading count is legible
 
   // 5. Approve persists in Postgres: after a reload the queue is one shorter and the row reads 'approved'.
   //    The caller restores the row afterwards (prints its id); see VERIFY.md.
@@ -57,7 +60,8 @@ try {
   await expect(page.getByRole('button', { name: 'Approve' })).toHaveCount(count - 1)
   const still = await (await page.request.get(`${API}/review`)).json()
   expect(still.map(r => r.id)).not.toContain(first.id)
-  await shot(page, 'approve-persists-after-reload')
+  await expect(page.getByRole('heading', { name: `Review queue (${count - 1} pending)` })).toBeVisible()
+  await shot(page, 'approve-persists-after-reload', false)
   console.log(`ok: ${n} screenshots in ${out}; ${count} proposals pending; approved id ${first.id} (restore it to 'proposed')`)
 } catch (e) {
   await page.screenshot({ path: `${out}/zz-failure.png`, fullPage: true })

@@ -10,3 +10,4 @@ button { margin: 0.5rem 0.5rem 0 0; padding: 0.4rem 0.9rem; font: inherit; }
 .queue { list-style: none; padding: 0; }
 .error { color: #b00020; }
 blockquote { margin: 0.5rem 0; padding-left: 0.8rem; border-left: 3px solid #bbb; }
+.synthetic { background: #fff3cd; border: 1px solid #b38600; border-radius: 4px; padding: 0.4rem 0.6rem; }

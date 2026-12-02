@@ -9,7 +9,7 @@ Policy: each job uses the smallest task-specific model that wins on held-out dat
 | Embed | Qwen3-Embedding-0.6B | Unchanged. On ACORD with the corrected protocol it scores 0.634 graded nDCG@10. |
 | Rerank | bge-reranker-v2-m3, on top 50 | About +5 points of nDCG@10 for 1.5 s per query. Qwen3-Reranker-0.6B scores slightly higher but is 8 times slower. 56 queries; no significance test. |
 | Clause presence (yes/no) | Jev (`jev-1.14.0`) | Laya is well behind (AUROC 0.73 vs 0.99). |
-| Clause type | PENDING: fine-tuned encoder vs Jev | See the table. |
+| Clause type | Fine-tuned RoBERTa-large (LEDGAR so far) | LEDGAR, same 1,000 test items: RoBERTa-large micro-F1 0.870, macro 0.796, 0.015 s/item; Jev 0.743 / 0.607; Laya 0.262 / 0.230. On the full 10,000 test set, RoBERTa-large scores accuracy 0.869, macro 0.793. CUAD and Legal-BERT are PENDING (training). |
 | Segment | Rules splitter with inline headings | Kanon 2 Enricher needs `ISAACUS_API_KEY`; it skipped. |
 | Extract | GLiNER2 (parties, dates) + regex amounts; every amount must pass `number_in_source` | CUAD test (102 contracts, first 4,000 chars): GLiNER2 party F1 0.805, date F1 0.660, 0.09 s/doc. ASBCA (50 decisions): regex 76 amounts, all verbatim; GLiNER2 69, 95.7% verbatim. NuExtract-2.0-2B and Qwen3-1.7B strict-JSON ran 3-doc smokes only (about 25 s/doc on a GPU shared with the fine-tunes); Qwen's amounts passed the verbatim check 7.7% of the time. No hand-checked gold for amounts or outcomes. |
 | Link (dispute to clause) | Retrieval + Jev noul and role, then a lawyer | No gold exists; proposals go to the review queue. |

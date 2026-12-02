@@ -11,7 +11,7 @@ Policy: each job uses the smallest task-specific model that wins on held-out dat
 | Clause presence (yes/no) | Jev (`jev-1.14.0`) | Laya is well behind (AUROC 0.73 vs 0.99). |
 | Clause type | PENDING: fine-tuned encoder vs Jev | See the table. |
 | Segment | Rules splitter with inline headings | Kanon 2 Enricher needs `ISAACUS_API_KEY`; it skipped. |
-| Extract | PENDING | |
+| Extract | GLiNER2 (parties, dates) + regex amounts; every amount must pass `number_in_source` | CUAD test (102 contracts, first 4,000 chars): GLiNER2 party F1 0.805, date F1 0.660, 0.09 s/doc. ASBCA (50 decisions): regex 76 amounts, all verbatim; GLiNER2 69, 95.7% verbatim. NuExtract-2.0-2B and Qwen3-1.7B strict-JSON ran 3-doc smokes only (about 25 s/doc on a GPU shared with the fine-tunes); Qwen's amounts passed the verbatim check 7.7% of the time. No hand-checked gold for amounts or outcomes. |
 | Link (dispute to clause) | Retrieval + Jev noul and role, then a lawyer | No gold exists; proposals go to the review queue. |
 | Explain | Template (deterministic diff against the exemplar) | Qwen3-1.7B, quote-only with a verbatim check, answered 44 of 60 pairs locally (16 fell back: 11 invalid JSON, 4 quotes not in the source, 1 no quotes) at 38.7 s per pair. In the hand-check sample, some local answers misstate the change (one says a phrase was changed to itself). Too slow and too unreliable for the demo; kept as an option. Saul-7B skipped (decision 16). |
 

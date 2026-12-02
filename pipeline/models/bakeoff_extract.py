@@ -118,23 +118,23 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=None)
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
-    try:
+    res = {"backend": a.backend, "seed": SEED}
+    try:  # a missing key, or one rejected mid-run (e.g. HTTP 401 "expired"), skips the backend instead of scoring it
         ex = _Regex() if a.backend == "regex" else xl.get(a.backend)
+        t0 = time.time()
+        if a.backend != "regex":  # regex returns no parties/dates, so scoring it on CUAD would be a row of zeros
+            contracts, how = cuad_contracts()
+            contracts = contracts[:a.limit] if a.limit else contracts
+            res["cuad_sample"] = how
+            res["cuad"] = run_cuad(ex, contracts)
+            res["cuad_sec_per_doc"] = (time.time() - t0) / max(1, len(contracts))
+        t1 = time.time()
+        rows = asbca_sample(a.limit or 50)
+        res["asbca"] = run_asbca(ex, rows)
+        res["asbca"]["sec_per_doc"] = (time.time() - t1) / max(1, len(rows))
     except xl.BackendUnavailable as e:
         print(f"UNAVAILABLE {a.backend}: {e}")
         raise SystemExit(2)
-    res = {"backend": a.backend, "seed": SEED}
-    t0 = time.time()
-    if a.backend != "regex":  # regex returns no parties/dates, so scoring it on CUAD would be a row of zeros
-        contracts, how = cuad_contracts()
-        contracts = contracts[:a.limit] if a.limit else contracts
-        res["cuad_sample"] = how
-        res["cuad"] = run_cuad(ex, contracts)
-        res["cuad_sec_per_doc"] = (time.time() - t0) / max(1, len(contracts))
-    t1 = time.time()
-    rows = asbca_sample(a.limit or 50)
-    res["asbca"] = run_asbca(ex, rows)
-    res["asbca"]["sec_per_doc"] = (time.time() - t1) / max(1, len(rows))
     (OUT / f"extract-{a.backend}.json").write_text(json.dumps(res, indent=1, default=str), encoding="utf-8")
     write_handcheck()
     s = {k: v for k, v in res["asbca"].items() if k != "per_doc"}

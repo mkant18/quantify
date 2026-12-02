@@ -56,3 +56,38 @@ def test_missing_weights(monkeypatch):
     monkeypatch.setattr(x, "_cached", lambda repo: False)
     with pytest.raises(BackendUnavailable):
         x.get("qwen3-1.7b-json")
+
+
+class _FakeChat:
+    """Stands in for HttpTransport: returns chat-completions bodies in order and records requests."""
+
+    def __init__(self, *contents):
+        self.contents, self.bodies = list(contents), []
+
+    def post(self, body):
+        self.bodies.append(body)
+        return {"choices": [{"message": {"role": "assistant", "content": self.contents.pop(0)}}]}
+
+
+def test_scaledown_extract_checks_every_value_against_source():
+    text = "This Agreement is made on March 3, 2020 between Acme Corp. and Beta LLC. Fees are $12,500."
+    t = _FakeChat('{"parties": ["Acme Corp.", "Gamma Inc."], "dates": [{"value": "March 3, 2020", "kind": "agreement date"}], '
+                  '"amounts": [{"value": "$12,500", "context": "Fees"}, {"value": "$99,000", "context": "made up"}], "outcome": null}')
+    r = x.ScaleDownExtractor(transport=t).extract(text)
+    assert r["backend"] == "scaledown-extract" and r["valid_json"]
+    assert r["parties_verbatim"] == [True, False] and r["dates"][0]["verbatim"]
+    assert [a["in_source"] for a in r["amounts"]] == [True, False]
+    msgs = t.bodies[0]["messages"]
+    assert msgs[0]["role"] == "system" and msgs[1] == {"role": "user", "content": text}
+
+
+def test_scaledown_extract_retries_once_then_fails_cleanly():
+    t = _FakeChat("not json", '{"parties": []}')
+    r = x.ScaleDownExtractor(transport=t).extract("x")
+    assert len(t.bodies) == 2 and r == x.failed("scaledown-extract")
+
+
+def test_scaledown_extract_needs_key(monkeypatch):
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    with pytest.raises(x.BackendUnavailable, match="OPENROUTER_API_KEY"):
+        x.get("scaledown-extract")

@@ -9,7 +9,7 @@ State on 2026-12-02: see "What works today" at the bottom.
 1. Merge `claude/quantify-demo-specialist-models-b02342` into `demo-stack-setup` (decision 14).
 2. Set `EDGAR_USER_AGENT` and run the EDGAR exhibit-10 sample.
 3. Sideload the Word add-in and test the tracked-change write (yourself: it touches the trust store and registry).
-4. Put a live OpenRouter key in Doppler `quantify/dev` to run ScaleDown; add `ISAACUS_API_KEY` for the Kanon rows.
+4. Put a new OpenRouter key in Doppler `quantify/dev` (`doppler secrets set OPENROUTER_API_KEY -p quantify -c dev`) to run ScaleDown classify and extract (decision 33); add `ISAACUS_API_KEY` for the Kanon rows.
 5. Have a lawyer work the review queue (18 ASBCA link proposals) so real outcomes can replace the SYNTHETIC ones (decision 19).
 6. When the GPU is free: `bakeoff_extract --backend nuextract2` and `--backend qwen3-1.7b-json` full runs.
 

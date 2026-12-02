@@ -14,6 +14,8 @@ JEV_MODEL = os.getenv("JEV_MODEL", "jev-1.14.0")  # pinned: the jev-latest alias
 BACKENDS = {  # name -> (url, key env var, model)
     "jev": ("https://api.typesafe.ai/v1/systemone", "TYPESAFE_API_KEY", JEV_MODEL),
     "scaledown-classify": ("https://openrouter.ai/api/alpha/decisions", "OPENROUTER_API_KEY", "scaledown/classify-1"),
+    # not System One-shaped: chat completions, used by extract_local.ScaleDownExtractor through the same HttpTransport
+    "scaledown-extract": ("https://openrouter.ai/api/v1/chat/completions", "OPENROUTER_API_KEY", "scaledown/extract"),
 }
 
 

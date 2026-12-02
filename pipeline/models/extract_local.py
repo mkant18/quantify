@@ -190,6 +190,8 @@ _QWEN_SYSTEM = ("Extract facts from the document. Copy parties, dates and money 
 
 
 class Qwen3JsonExtractor:
+    backend = "qwen3-1.7b-json"
+
     def __init__(self):
         repo = _need("qwen3-1.7b-json")
         import torch
@@ -211,10 +213,26 @@ class Qwen3JsonExtractor:
         if p is None:  # one retry
             r2 = self._reply(msgs + [{"role": "assistant", "content": r}, {"role": "user", "content": "That was not valid JSON in the required shape. Reply with the JSON object only."}])
             p = parse_json_reply(r2)
-        return check(p, text, "qwen3-1.7b-json") if p else failed("qwen3-1.7b-json")
+        return check(p, text, self.backend) if p else failed(self.backend)
 
 
-BACKENDS = {"gliner2": GLiNER2Extractor, "nuextract2": NuExtract2Extractor, "qwen3-1.7b-json": Qwen3JsonExtractor}
+class ScaleDownExtractor(Qwen3JsonExtractor):
+    """ScaleDown's hosted extraction model over OpenRouter chat completions ($0.04/M input tokens; needs OPENROUTER_API_KEY).
+    Same instruction, JSON validation, retry and verbatim checks as the Qwen candidate, so the two compare like for like."""
+    # shortcut: OpenRouter documents no schema or output shape for scaledown/extract; it gets our strict-JSON system prompt.
+    # Run a --limit 3 smoke first on a live key; if its native format differs, adapt _reply's parsing.
+    backend = "scaledown-extract"
+
+    def __init__(self, transport=None):
+        from pipeline.models.systemone import HttpTransport
+        self.t = transport or HttpTransport("scaledown-extract")
+
+    def _reply(self, msgs) -> str:
+        return self.t.post({"messages": msgs, "temperature": 0})["choices"][0]["message"]["content"] or ""
+
+
+BACKENDS = {"gliner2": GLiNER2Extractor, "nuextract2": NuExtract2Extractor, "qwen3-1.7b-json": Qwen3JsonExtractor,
+            "scaledown-extract": ScaleDownExtractor}
 
 
 def get(backend: str):

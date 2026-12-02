@@ -185,3 +185,9 @@ Mostly free parts: CourtListener, CUAD, MAUD, ContractNLI, Swiss court datasets,
 
 - Brief said lanes 08 and 09 of `docs/research/` should be read; only `08-*` files existed (no Swiss data file `09-*`). Swiss data was therefore researched fresh in lane 1.
 - Branch `claude/michael-technical-interview-e9d9fe` was fast-forwarded to `grill-me-interview` to obtain `answers.md` and the updated overview.
+
+## 8. Addendum: follow-up research before the interview (files 13 to 15)
+
+- **13 Swiss data:** Art. 5 URG denies copyright in authority decisions (bilingual copy, not Fedlex); the `rcds/swiss_rulings` card conflicts on its licence; bger.ch and entscheidsuche terms unreadable; no public Swiss contract source; yield unmeasured (inference 11,000 to 19,000 civil decisions in ten years). Supports risk 4 and the link-and-extract reuse route.
+- **14 Vendor terms:** only Isaacus, Voyage (after opt-out) and Bedrock (for allowing models) offer zero retention and no training without a special agreement; the others need an agreement or approval. Fine for public-document demo; shapes production.
+- **15 Minimum group sizes:** published thresholds 3 to 11 (CMS 11, ONS 5 or 3, NHS 5); no Swiss or legal-industry figure found; Washington opinion 202402 gives no number and says anonymisation alone is not enough. Supports risk 6.

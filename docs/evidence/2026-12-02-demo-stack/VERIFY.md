@@ -2,7 +2,7 @@
 
 Branch `demo-stack-setup`, base `a062558`. Nothing pushed, deployed, bought or signed up for.
 
-**Claims: 9 pass, 4 partial, 3 not run.**
+**Claims: 10 pass, 5 partial, 3 not run** (after the independent review; see §8).
 
 ## 1. Request
 
@@ -26,8 +26,8 @@ Prompt 04 (`prompts/04-build-stack-and-pull-data.md`), executed as pasted, narro
 | ID | Claim (observable) | Test | Screenshot | Status |
 |---|---|---|---|---|
 | R1 | Layout exists; `.env` is ignored, `.env.example` tracked | `git check-ignore .env` | — | pass |
-| R2 | FJC 1,260,062 contract cases, CBCA 300, ASBCA 836, CourtListener 214 contract opinions on disk | `load_all --dry-run` counts; manifest sizes | — | partial: FJC via CourtListener's mirror (fjc.gov robots-blocks its files); ASBCA via HF mirror (asbca.mil returns 403); CourtListener sample small |
-| R3 | ACORD, alea ×3, CUAD, ICAT, Contractual Events, MLEB on disk; EDGAR script ready | `load_all --dry-run`; `edgar_ex10 --self-test` | — | partial: EDGAR not run (needs real contact); LegalBench-RAG blocked |
+| R2 | FJC 1,260,062 contract cases, CBCA 300, ASBCA 836, CourtListener 214 contract opinions on disk | `load_all --dry-run` for FJC, ASBCA, CBCA; CourtListener count from its pull log and the manifest (no loader yet) | — | partial: FJC via CourtListener's mirror (fjc.gov robots-blocks its files); ASBCA via HF mirror (asbca.mil returns 403); CourtListener sample small |
+| R3 | ACORD, alea ×3, CUAD, ICAT, Contractual Events, MLEB on disk; EDGAR script ready | `load_all --dry-run` for alea, ACORD, CUAD; ICAT, Contractual Events, MLEB from the manifest only (no loaders yet); `edgar_ex10 --self-test` | — | partial: EDGAR not run (needs real contact); LegalBench-RAG blocked |
 | R4 | Manifest has every source, licence text, URL, date, size, rows, blocked list | read `data/MANIFEST.md` | — | pass |
 | R5 | Schema + loaders build rows from real-format fixtures; migrations never run on a live DB | `pipeline/tests/test_core.py` (7 pass, 5 skip: no Postgres) | — | partial |
 | R6 | Interfaces + keyless fallbacks; bake-off ran Qwen3-0.6B, Qwen3-4B, BGE-M3 on full sets | `pipeline/tests/test_models.py` (12 pass); `docs/setup/bakeoff-results.md` | — | pass (keyed backends not run, see §6) |
@@ -37,7 +37,7 @@ Prompt 04 (`prompts/04-build-stack-and-pull-data.md`), executed as pasted, narro
 | R8c | Review queue shows evidence span; Approve removes the item (2 → 1) | same script | 03, 04 | pass |
 | R8d | Word add-in builds; tracked-change approach recorded | `npm run build` in `addin/` | — | partial: never loaded in Word |
 | R9 | Runbook, decisions, `.env.example` complete | read files | — | pass |
-| R10 | No accounts/keys/cloud; robots respected (fjc.gov and asbca.mil not bypassed) | manifest + decisions 6–8 | — | pass, but total fetched ≈ 20.9 GB vs 20 GB cap (model weights) |
+| R10 | No accounts/keys/cloud; robots respected (fjc.gov and asbca.mil not bypassed) | manifest + decisions 6–8 | — | partial: total fetched ≈ 20.9 GB vs the 20 GB cap (model weights) |
 | R11 | Ingest → extract → embed → match → flag via API in web, through Postgres | — | — | not run (Docker needs a reboot) |
 | R12a | `pytest`: 27 passed, 5 skipped | full run, this session | — | pass |
 | R12b | Committed on `demo-stack-setup`, nothing pushed | `git log`, no `git push` run | — | pass |
@@ -65,7 +65,7 @@ Base `a062558` contains no Python code (0 `.py` files; its only change is the pr
 | skip / xfail / ts-ignore | `pipeline/tests/test_core.py:35` `pytest.skip` when Postgres is unreachable, with the reason printed. Justified: Docker is down; these 5 tests are the DB half of R5 and are counted as not passing. |
 | Fixtures edited to match output | Real-format fixtures copied from downloads (`pipeline/tests/fixtures/`), a few rows each. |
 | Mocks/stubs where the real thing could run | `/score` keyword matcher instead of the embedder; keyless template linker/explainer. Both marked. |
-| Silent fallbacks | `api/repo.py:84` falls back to the in-memory repo on any DB error. Visible through `/health` (`repo` field), but a mis-set `DATABASE_URL` would also fall back quietly. Fix tomorrow: log the exception. |
+| Silent fallbacks | `api/repo.py` falls back to the in-memory repo on any DB error; now logs a warning with the error, and `/health` reports which repo is live. |
 | Config diverging from prod | No prod exists. Auth is a `TODO(Entra ID)` stub. |
 | Files the request didn't need | `web/scripts/verify-demo-stack.mjs` and `@playwright/test` dev dependency (for this packet). |
 | Requirements not implemented | R11 end-to-end smoke test through Postgres. |
@@ -91,3 +91,7 @@ cd web; npx vite --port 5173                         # terminal 2
 cd web; node scripts/verify-demo-stack.mjs ../docs/evidence/<date>-demo-stack
 .venv/Scripts/python -I -m pipeline.ingest.load_all --dry-run
 ```
+
+## 8. Independent review (michael-evidence-reviewer, read-only)
+
+Verdict: holds with fixes. Fixed in the follow-up commit: R2/R3 test column overstated what `--dry-run` covers; manifest still listed the finished CourtListener pull as pending; `.env.example` missed `ANTHROPIC_MODEL`, `OPENAI_MODEL`, `HF_HOME`, `VITE_API_URL` and listed unread keys without saying so; R10 downgraded to partial for the size cap; DB fallback now logs. Also changed: the default Anthropic model id from `claude-haiku-4-5` to the current `claude-haiku-5-5`. Not changed: non-EDGAR hosts also get the declared (placeholder) user agent, which is harmless.

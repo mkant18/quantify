@@ -103,7 +103,7 @@ Run the keyed backends in both raw and `--norm` modes if comparing with the tabl
 
 ## Not verified
 
-- The Isaacus endpoint and response shape (`ISAACUS_URL` in `pipeline/models/embed.py`, marked TODO), plus the Voyage, Cohere and OpenAI embedder calls and the Anthropic and OpenAI LLM paths. None was called, since no keys exist. The model ids `claude-haiku-4-5` and `gpt-4.1-mini` and the Voyage `voyage-4-*` names are assumptions to check against vendor docs.
+- The Isaacus endpoint and response shape (`ISAACUS_URL` in `pipeline/models/embed.py`, marked TODO), plus the Voyage, Cohere and OpenAI embedder calls and the Anthropic and OpenAI LLM paths. None was called, since no keys exist. The model ids `claude-haiku-5-5` (default updated from `claude-haiku-4-5` by the main session) and `gpt-4.1-mini` and the Voyage `voyage-4-*` names are assumptions to check against vendor docs.
 - fp16 versus fp32 effect on the tiny margins (0.005) was not tested; ties are zero, so it did not hide ordering, but the blind rates could shift slightly.
 - Qwen3-4B was downloaded to `HF_HOME` (about 8 GB, Apache 2.0, per doc 11).
 - The `--gen-triples` code path has not been run.

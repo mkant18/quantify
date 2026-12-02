@@ -10,7 +10,7 @@ import numpy as np
 
 from pipeline import config  # loads .env (HF_HOME etc.) before any model library is imported
 
-ANTHROPIC_MODEL = os.getenv("ANTHROPIC_MODEL", "claude-haiku-4-5")  # cheap frontier tier; override in .env
+ANTHROPIC_MODEL = os.getenv("ANTHROPIC_MODEL", "claude-haiku-5-5")  # cheap frontier tier; override in .env
 OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4.1-mini")
 KEYS = {"anthropic": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY"}
 

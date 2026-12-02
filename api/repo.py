@@ -1,5 +1,6 @@
 """Repository layer: in-memory (synthetic seed) fallback and a Postgres implementation."""
 import json
+import logging
 from copy import deepcopy
 
 from pipeline import config
@@ -81,5 +82,6 @@ def get_repo():
     try:
         import psycopg
         return PgRepo(psycopg.connect(config.DATABASE_URL, connect_timeout=2))
-    except Exception:
+    except Exception as e:  # no DB: run on SYNTHETIC seed; /health reports which repo is live
+        logging.getLogger(__name__).warning("Postgres unavailable (%s); using in-memory SYNTHETIC repo", e)
         return MemoryRepo()

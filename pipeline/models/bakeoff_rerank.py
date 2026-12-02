@@ -48,18 +48,30 @@ def _free():
     torch.cuda.empty_cache()
 
 
-def run(embedder: str, rerankers: list[str], k: int, limit: int | None) -> dict:
+def pool_mask(sims: np.ndarray, qids: list, cids: list, qrels: dict) -> np.ndarray:
+    """ACORD paper protocol: each query ranks only its own rated pool (~1,083 clauses); unrated clauses are not candidates."""
+    out = np.full_like(sims, -np.inf)
+    pos = {c: j for j, c in enumerate(cids)}
+    for i, q in enumerate(qids):
+        js = [pos[c] for c in qrels[q] if c in pos]
+        out[i, js] = sims[i, js]
+    return out
+
+
+def run(embedder: str, rerankers: list[str], k: int, limit: int | None, pool: bool = False) -> dict:
     qs, corpus, qrels = load_acord()
     qids, cids = list(qs)[:limit] if limit else list(qs), list(corpus)
     emb = get_embedder(embedder)
     t = time.time()
     qe, ce = emb.embed([qs[q] for q in qids], "query"), emb.embed([corpus[c] for c in cids])
     sims = qe @ ce.T
+    if pool:
+        sims = pool_mask(sims, qids, cids, qrels)
     del emb
     _free()
     cands = [top_k(sims[i], k) for i in range(len(qids))]
     first = [ndcg_scores(cids, qrels[q], cands[i], sims[i][cands[i]]) for i, q in enumerate(qids)]
-    res = {"embedder": embedder, "k": k, "n_queries": len(qids), "n_corpus": len(cids),
+    res = {"embedder": embedder, "k": k, "protocol": "judged pool per query" if pool else "whole corpus", "n_queries": len(qids), "n_corpus": len(cids),
            "first_stage_recall_at_k": float(np.mean([recall_at(cands[i], cids, qrels[q]) for i, q in enumerate(qids)])),
            "systems": {embedder: {"ndcg10_graded": float(np.mean([f[0] for f in first])), "ndcg10_binary": float(np.mean([f[1] for f in first])),
                                   "s_per_query": round((time.time() - t) / len(qids), 3)}}}
@@ -90,10 +102,11 @@ def main(argv=None):
     ap.add_argument("--k", type=int, default=50)
     ap.add_argument("--limit", type=int, help="first N test queries (whole corpus)")
     ap.add_argument("--out", help="file name under DATA_DIR/derived/bakeoff/")
+    ap.add_argument("--pool", action="store_true", help="rank each query's rated pool only (ACORD paper protocol)")
     a = ap.parse_args(argv)
-    res = run(a.embedder, [r for r in a.rerankers.split(",") if r], a.k, a.limit)
+    res = run(a.embedder, [r for r in a.rerankers.split(",") if r], a.k, a.limit, a.pool)
     OUT.mkdir(parents=True, exist_ok=True)
-    f = OUT / (a.out or f"rerank-{a.embedder}{'-limit' + str(a.limit) if a.limit else ''}.json")
+    f = OUT / (a.out or f"rerank-{a.embedder}{'-pool' if a.pool else ''}{'-limit' + str(a.limit) if a.limit else ''}.json")
     f.write_text(json.dumps(res, indent=1), encoding="utf-8")
     print(json.dumps(res, indent=1), "\nwrote", f)
 

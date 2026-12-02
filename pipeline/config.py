@@ -6,6 +6,8 @@ from dotenv import load_dotenv
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(REPO_ROOT / ".env")
+# transformers 5 otherwise fetches and runs compiled "hub kernels" (downloaded code) for some layers, e.g. Qwen3 rotary
+os.environ.setdefault("USE_HUB_KERNELS", "NO")
 
 DATA_DIR = Path(os.getenv("QUANTIFY_DATA_DIR") or REPO_ROOT / "data")
 RAW_DIR = DATA_DIR / "raw"

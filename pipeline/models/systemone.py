@@ -4,6 +4,7 @@ All three take the same request: {"model", "state", "questions"}. Keyed backends
 from __future__ import annotations
 
 import os
+import threading
 import time
 
 from pipeline import config
@@ -33,6 +34,8 @@ class HttpTransport:
             if r.status_code == 429 or r.status_code >= 500:
                 time.sleep(float(r.headers.get("retry-after") or 2 ** i))
                 continue
+            if r.status_code in (401, 403):  # e.g. OpenRouter "API key expired": skip the backend, don't score it
+                raise BackendUnavailable(f"{self.name}: key rejected (HTTP {r.status_code}): {r.text[:200]}")
             if r.status_code != 200:
                 raise RuntimeError(f"{self.name} HTTP {r.status_code}: {r.text[:300]}")
             return r.json()
@@ -53,6 +56,7 @@ class SystemOne:
     def __init__(self, transport):
         self.t = transport
         self.usage = {"requests": 0, "input_tokens": 0, "output_tokens": 0}
+        self._lock = threading.Lock()
 
     @property
     def name(self) -> str:
@@ -60,10 +64,11 @@ class SystemOne:
 
     def ask(self, state, questions: dict) -> dict:
         r = self.t.post({"state": state, "questions": questions})
-        self.usage["requests"] += 1
-        for k in ("input_tokens", "output_tokens"):
-            self.usage[k] += int((r.get("usage") or {}).get(k, 0))
-        self.served_by = r.get("model", self.t.model)
+        with self._lock:  # bake-offs call ask() from a thread pool
+            self.usage["requests"] += 1
+            for k in ("input_tokens", "output_tokens"):
+                self.usage[k] += int((r.get("usage") or {}).get(k, 0))
+            self.served_by = r.get("model", self.t.model)
         return r["answers"]
 
     def noul(self, instructions: str, state) -> float:

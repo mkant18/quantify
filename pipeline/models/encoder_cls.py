@@ -61,7 +61,7 @@ def split_titles(titles: list[str], seed: int = SEED, test_frac: float = 0.2) ->
 def metrics(y_true: list[int], y_pred: list[int]) -> dict:
     """Micro-F1 (== accuracy for single-label), macro-F1 over labels seen in truth or prediction."""
     n = len(y_true)
-    labs = set(y_true) | set(y_pred)
+    labs = set(y_true) | {p for p in y_pred if p >= 0}  # -1 = invalid/failed prediction: wrong, but not a label
     f1s = []
     for l in labs:
         tp = sum(t == l and p == l for t, p in zip(y_true, y_pred))

@@ -57,3 +57,9 @@ def test_laya_render_options_noul_is_false_then_true():
     assert laya.render_options({"t": "noul", "crit": None})[1].startswith("true:")
     assert laya.render_options({"t": "choice", "crit": {"a": "", "b": "B text"}}) == ["a", "b: B text"]
     assert laya.render_options({"t": "score", "crit": ["low", "high"]}) == ["level 0: low", "level 1: high"]
+
+
+def test_presence_scores():
+    from pipeline.models.bakeoff_cls import presence_scores
+    r = presence_scores([True, True, False, False], [0.9, 0.6, 0.4, 0.6])
+    assert r["accuracy"] == 0.75 and r["auroc"] == 0.875 and abs(r["brier"] - (0.01 + 0.16 + 0.16 + 0.36) / 4) < 1e-9

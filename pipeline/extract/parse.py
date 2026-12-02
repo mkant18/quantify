@@ -4,15 +4,33 @@ from pathlib import Path
 
 # "1. Term", "2.1 Fees", "Section 3 - Notices", "ARTICLE IV" at line start
 HEADING = re.compile(r"^\s*(?:#+\s*)?((?:section|article)\s+[\dIVXivx]+[.\-:)]?|\d+(?:\.\d+)*[.)]?)\s+(\S.*)$", re.I)
+# EDGAR text often runs sections together on one line: "...agreed. 2.3 If the seller..." / "... order. 5. PACKING: ..."
+# A numbered heading also starts a clause right after a sentence end. 1-2 digit parts, so "in 2019. 2020 Revenue" is not one.
+INLINE = re.compile(r"(?:(?<=[.;:] )|(?<=[.;:]  ))((?i:section|article)\s+\d{1,3}(?:\.\d{1,2})*[.:]?|\d{1,2}(?:\.\d{1,2})+\.?|\d{1,2}[.)])"
+                    r"\s+(?=[A-Z(\"])")
+
+
+def _head(text: str, at: int, token_end: int) -> str:
+    """Heading label: the number token plus the words up to the first '.', ':' or line end (max 80 chars)."""
+    rest = re.split(r"[.:\n]", text[token_end:token_end + 80].lstrip(), maxsplit=1)[0]
+    return re.sub(r"\s+", " ", f"{text[at:token_end]} {rest}").strip().lstrip("# ").strip()
 
 
 def split_clauses(text: str) -> list[dict]:
-    """shortcut: one clause per numbered heading line, no nesting, no unnumbered headings; upgrade if the bake-off needs it."""
-    starts, pos = [], 0
+    """One clause per numbered heading, at a line start or inline after a sentence end. No nesting, no unnumbered headings."""
+    starts, pos = {}, 0
     for line in text.splitlines(keepends=True):
-        if len(line) < 120 and HEADING.match(line.rstrip("\r\n")):
-            starts.append((pos, line.strip().lstrip("# ").strip()))
+        m = HEADING.match(line.rstrip("\r\n"))
+        if m:
+            at = pos + m.start(1)
+            starts[at] = _head(text, at, pos + m.end(1))
         pos += len(line)
+    for m in INLINE.finditer(text):
+        if not any(abs(m.start(1) - s) < 3 for s in starts):
+            starts[m.start(1)] = _head(text, m.start(1), m.end(1))
+    starts = sorted(starts.items())
+    if starts and text[:starts[0][0]].strip() == "":
+        starts[0] = (0, starts[0][1])  # leading whitespace belongs to the first clause
     if not starts:
         return [{"position": 0, "heading": None, "text": text.strip(), "start": 0, "end": len(text)}] if text.strip() else []
     return [

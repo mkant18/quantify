@@ -45,3 +45,10 @@ def test_ndcg_pool_and_recall():
     # a relevant clause outside the pool still counts in the ideal ranking
     g_cut, _ = br.ndcg_scores(cids, qrel, br.top_k(sims, 1), np.array([1.0]))
     assert g_cut < g_first
+
+
+def test_pool_mask_keeps_only_rated_clauses():
+    import numpy as np
+    from pipeline.models.bakeoff_rerank import pool_mask
+    m = pool_mask(np.array([[0.9, 0.8, 0.7]]), ["q"], ["a", "b", "c"], {"q": {"b": 0, "c": 3}})
+    assert np.isneginf(m[0, 0]) and m[0, 1] == 0.8 and m[0, 2] == 0.7

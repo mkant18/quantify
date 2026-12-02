@@ -107,3 +107,15 @@ def test_triplet_report_ties_and_trivial():
     z = ["pay within 31 days", "pay within 30 days"]  # second is a tie with y: an edit the embedder cannot see
     r = bakeoff.triplet_report(f.embed(x), f.embed(y), f.embed(z), np.array([True, False]))
     assert r["minpair_acc_all"] == 0.5 and r["minpair_acc_nontrivial"] == 0.0 and r["minpair_ties"] == 1
+
+
+def test_local_explainer_keeps_verbatim_quotes_and_falls_back():
+    from pipeline.models.explain import LocalExplainer
+    clause, base = "Liability is capped at fees paid in 12 months.", "Liability is capped at fees paid in 24 months."
+    good = LocalExplainer(generate=lambda prompt: '{"text": "The cap period is shorter.", "quotes": ["12 months", "24 months"]}')
+    r = good.explain(clause, base)
+    assert r["backend"] == "local:qwen3-1.7b" and r["quotes"] == ["12 months", "24 months"]
+    bad = LocalExplainer(generate=lambda prompt: '{"text": "Adds a fraud carve-out.", "quotes": ["except for fraud"]}')
+    r = bad.explain(clause, base)
+    assert r["backend"] == "template" and r["fallback_reason"].startswith("quote not in source")
+    assert LocalExplainer(generate=lambda p: "not json").explain(clause, base)["fallback_reason"] == "invalid JSON"

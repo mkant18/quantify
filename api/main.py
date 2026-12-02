@@ -24,20 +24,6 @@ def current_user():
     return "demo-user"
 
 
-# shortcut: replace with pipeline.models.embed once WS4 lands (keyword match, first pattern of the type)
-_KEYWORDS = {"efforts": ("best efforts", "reasonable efforts", "reasonable endeavours"),
-             "indemnity": ("indemnif", "hold harmless"),
-             "termination": ("terminat",)}
-
-
-def match_pattern(text: str, flags: list[dict]) -> dict | None:
-    t = text.lower()
-    for ctype, words in _KEYWORDS.items():
-        if any(w in t for w in words):
-            return next((f for f in flags if f["clause_type"] == ctype), None)
-    return None
-
-
 class ScoreIn(BaseModel):
     text: str
 
@@ -61,10 +47,11 @@ def flags(user=Depends(current_user)):
 
 @app.post("/score")
 def score(body: ScoreIn, user=Depends(current_user)):
-    f = match_pattern(body.text, repo().flags())
+    f = repo().match(body.text)
     if f is None:
-        return {"matched": False, "message": "No known clause pattern matched this text."}
+        return {"matched": False, "message": "No known clause pattern matched this text closely enough."}
     return {"matched": True, "pattern_id": f["pattern_id"], "clause_type": f["clause_type"],
+            **{k: f[k] for k in ("pattern_label", "similarity", "exemplar", "explanation", "model_run") if k in f},
             "rate": {"per_contract_year": f["rate_per_contract_year"], "interval_90": f["rate_interval_90"],
                      "interval_95": f["rate_interval_95"]},
             "severity": {"median": f["severity_median"], "interval_90": f["severity_interval_90"]},

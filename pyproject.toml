@@ -25,7 +25,14 @@ dependencies = [
 
 [project.optional-dependencies]
 # heavy extras, installed with: uv sync --all-extras
-ml = ["sentence-transformers>=3", "torch>=2.5", "scikit-learn>=1.5", "numpy>=1.26"]
+ml = [
+    "sentence-transformers>=3",
+    "torch>=2.5",
+    "scikit-learn>=1.5",
+    "numpy>=1.26",
+    "gliner2[local]>=2.2",
+    "accelerate>=1",
+]
 parse = ["docling>=2"]
 stats = ["pymc>=5.16", "arviz>=0.19"]
 api_backends = ["anthropic>=0.40", "openai>=1.50", "voyageai>=0.3", "cohere>=5"]

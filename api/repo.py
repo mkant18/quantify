@@ -1,6 +1,7 @@
 """Repository layer: in-memory (synthetic seed) fallback and a Postgres implementation."""
 import json
 import logging
+import os
 from copy import deepcopy
 
 from pipeline import config
@@ -30,6 +31,11 @@ def _load_flags() -> list[dict]:
     return json.loads(p.read_text()) if p.exists() else [_SAMPLE_FLAG]
 
 
+_KEYWORDS = {"efforts": ("best efforts", "reasonable efforts", "reasonable endeavours"),
+             "indemnity": ("indemnif", "hold harmless"),
+             "termination": ("terminat",)}
+
+
 class MemoryRepo:
     name = "memory (SYNTHETIC seed)"
 
@@ -39,6 +45,14 @@ class MemoryRepo:
 
     def flags(self) -> list[dict]:
         return self._flags
+
+    def match(self, text: str) -> dict | None:
+        """No-DB fallback: keyword match to the first SYNTHETIC flag of the type. The Postgres repo matches by embedding."""
+        t = text.lower()
+        for ctype, words in _KEYWORDS.items():
+            if any(w in t for w in words):
+                return next((f for f in self._flags if f["clause_type"] == ctype), None)
+        return None
 
     def review(self, status: str = "proposed") -> list[dict]:
         return [r for r in self._review if r["status"] == status]
@@ -52,12 +66,39 @@ class MemoryRepo:
 
 
 class PgRepo(MemoryRepo):
-    """Review queue from `attribution`; flags stay synthetic until the stats job writes `estimate` rows. Untested vs a live DB."""
+    """Review queue from `attribution`; patterns and estimates from Postgres once pipeline.link.patterns and
+    pipeline.stats.estimates have run (until then, the SYNTHETIC seed flags and keyword match)."""
     name = "postgres"
 
-    def __init__(self, conn):
+    def __init__(self, conn, embedder=None):
         super().__init__()
-        self.conn = conn
+        self.conn, self._embedder = conn, embedder
+        self.version = int(os.getenv("PATTERN_VERSION", "1"))
+        self._est = None
+
+    def _estimates(self) -> dict[int, dict]:
+        from pipeline.stats import estimates
+        if self._est is None:
+            self._est = estimates.read(self.conn, self.version)
+        return self._est
+
+    def flags(self):
+        return list(self._estimates().values()) or super().flags()
+
+    def match(self, text):
+        if not self._estimates():
+            return super().match(text)
+        from pipeline.link import patterns
+        from pipeline.models.embed import get_embedder
+        from pipeline.models.explain import TemplateExplainer
+        self._embedder = self._embedder or get_embedder(os.getenv("LOCAL_EMBED_MODEL", "qwen3-0.6b"))
+        m = patterns.match(self.conn, self._embedder.embed([patterns.normalise(text)])[0], self.version,
+                           min_sim=float(os.getenv("MATCH_MIN_SIM", patterns.MIN_SIM)))
+        f = m and self._estimates().get(m["pattern_id"])
+        if not f:
+            return None
+        return {**f, "pattern_label": m["label"], "similarity": round(m["similarity"], 3), "exemplar": m["exemplar"],
+                "explanation": TemplateExplainer().explain(text, m["exemplar"] or "")["text"]}
 
     _SEL = """SELECT a.id, d.docket, a.role, a.status, a.confidence, c.text, a.evidence_text, a.evidence_start, a.evidence_end
               FROM attribution a JOIN dispute d ON d.id = a.dispute_id
@@ -81,7 +122,7 @@ class PgRepo(MemoryRepo):
 def get_repo():
     try:
         import psycopg
-        return PgRepo(psycopg.connect(config.DATABASE_URL, connect_timeout=2))
+        return PgRepo(psycopg.connect(config.DATABASE_URL, connect_timeout=2, autocommit=True))  # reads never hold a transaction open
     except Exception as e:  # no DB: run on SYNTHETIC seed; /health reports which repo is live
         logging.getLogger(__name__).warning("Postgres unavailable (%s); using in-memory SYNTHETIC repo", e)
         return MemoryRepo()

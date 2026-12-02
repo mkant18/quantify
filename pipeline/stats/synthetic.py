@@ -23,15 +23,17 @@ REFERENCE = {"deal_size_band": "lt1M", "industry": "software", "governing_law": 
 MODES = ["settled", "judgment", "award", "withdrawn"]
 
 
-def generate(n_contracts=4000, patterns_per_type=4, seed=0):
-    """Return (contracts, disputes, truth). truth has per-pattern baseline rate and median amount."""
+def generate(n_contracts=4000, patterns_per_type=4, seed=0, patterns=None):
+    """Return (contracts, disputes, truth). truth has per-pattern baseline rate and median amount.
+    patterns: optional [(pattern_id, clause_type)] to generate outcomes for (e.g. real wording families); default 3 x 4 toy ones."""
     rng = np.random.default_rng(seed)
-    pats = [(f"{t}_{k}", t) for t in TYPES for k in range(patterns_per_type)]
-    type_mu = dict(zip(TYPES, np.log([0.04, 0.02, 0.06])))
+    pats = list(patterns) if patterns else [(f"{t}_{k}", t) for t in TYPES for k in range(patterns_per_type)]
+    types = list(dict.fromkeys([*TYPES, *(t for _, t in pats)]))
+    type_mu = {t: np.log(0.04) for t in types} | dict(zip(TYPES, np.log([0.04, 0.02, 0.06])))
     truth = pd.DataFrame(pats, columns=["pattern_id", "clause_type"])
     truth["true_log_rate"] = [type_mu[t] + rng.normal(0, 0.4) for _, t in pats]
     truth["true_rate"] = np.exp(truth.true_log_rate)
-    truth["true_log_amount"] = [np.log(250_000) + 0.3 * TYPES.index(t) + rng.normal(0, 0.4) for _, t in pats]
+    truth["true_log_amount"] = [np.log(250_000) + 0.3 * (types.index(t) % 3) + rng.normal(0, 0.4) for _, t in pats]
     truth["true_median_amount"] = np.exp(truth.true_log_amount)  # at reference size band, paid/awarded basis
     sigma_amt = 1.0
 

@@ -19,7 +19,7 @@ You are continuing the Quantify demo build. The skeleton, data and tests from 20
 - **Explain:** Saul-7B-Instruct or a small Qwen instruct model, with template fallback.
 - **Typed decisions (yes/no, choice, score on a clause or decision):** these models return a calibrated typed answer instead of free text. Use them for clause presence, clause type, "does this decision turn on this clause", and severity bands.
   - **Laya** (https://laya-ai.com, open weights, said to be Apache 2.0, HF `convaiinnovations/laya`, ModernBERT-large 421M) runs locally. Confirm the licence on the Hugging Face card.
-  - **Jev** (TypeSafe, https://typesafe.ai/blog/introducing-system-one-models-and-jev) is API-only and runs when `TYPESAFE_API_KEY` is set (Michael has a key). Use the `typesafe-ai` skill.
+  - **Jev** (TypeSafe, https://typesafe.ai/blog/introducing-system-one-models-and-jev) is API-only and runs when `TYPESAFE_API_KEY` is set (Michael's key is in Doppler at grok_bot/dev `JEV_KEY`). Use the `typesafe-ai` skill.
   - Laya serves the same `POST /v1/systemone` format as Jev, so write one client for both.
 - **ScaleDown CDMs** go through OpenRouter (`OPENROUTER_API_KEY`). `scaledown/extract` and `scaledown/summarize` use chat completions. `scaledown/classify-1` uses `POST /api/alpha/decisions` with noul, choice or score questions. Extract targets contract parties, dates and obligations (self-reported 0.612 F1 on CUAD). Bake them off against the local extractors and classifiers.
 
@@ -36,7 +36,7 @@ Pull any local weights through `HF_HOME`, under the licence gate below. Record e
 
 **Hard limits (unchanged from prompt 04):**
 
-- No accounts, sign-ups, trials, new API keys or cloud resources. The only spending allowed is metered calls on keys already in `.env` (Jev, OpenRouter, and any others there). A backend without its key skips with a message.
+- No accounts, sign-ups, trials, new API keys or cloud resources. The one exception is the `quantify` Doppler project (see the goal). The only spending allowed is metered API calls on keys in Doppler or `.env`. A backend without its key skips with a message.
 - Licence gate before every download, recorded in `data/MANIFEST.md`.
 - EDGAR runs only once `EDGAR_USER_AGENT` is set, at 10 requests/second or less.
 - Downloads are untrusted, so read them with `python -I`.
@@ -47,7 +47,9 @@ Pull any local weights through `HF_HOME`, under the licence gate below. Record e
 
 ## Part B: `/goal` (self-contained, under 3,500 characters)
 
-Build the Quantify demo end to end on branch demo-stack-setup, following docs/research/15 and the docs/setup/runbook.md "Start here" list. Done only when a verify-plus packet proves ALL of the following and michael-evidence-reviewer passes it:
+Build the Quantify demo end to end on branch demo-stack-setup (plan: docs/research/15; start at the runbook's "Start here"). Secrets: create Doppler project quantify (config dev). Copy values unprinted (doppler secrets get ... --plain | doppler secrets set ...): grok_bot/dev JEV_KEY becomes TYPESAFE_API_KEY, and carrier-ops/dev OPENROUTER_API_KEY. Run keyed code under doppler run -p quantify -c dev. .env holds non-secrets only.
+
+Done only when a verify-plus packet proves ALL of the following and michael-evidence-reviewer passes it:
 
 1. Postgres and pgvector are running, with migrations applied. load_all loads every downloaded source, with new loaders for CourtListener opinions, ICAT and Contractual Events, plus EDGAR ex-10 if EDGAR_USER_AGENT is set. DB tests pass.
 2. A jobs-table pipeline runs over real contracts and decisions:
@@ -65,21 +67,21 @@ Build the Quantify demo end to end on branch demo-stack-setup, following docs/re
    - Retrieval: Qwen3-Embedding-0.6B, BGE-M3, bge-reranker-v2-m3, Qwen3-Reranker; Kanon 2 embedder and reranker if ISAACUS_API_KEY is set.
    - Typed decisions (clause presence and type, dispute-to-clause link, severity band): Laya runs locally (HF convaiinnovations/laya, confirm the Apache 2.0 licence). Jev via TYPESAFE_API_KEY. Both use one /v1/systemone client.
    - ScaleDown via OPENROUTER_API_KEY: scaledown/extract and scaledown/summarize (chat completions) and scaledown/classify-1 (/api/alpha/decisions).
-   - Small LMs: Lawma 8B, Saul-7B, NuExtract, small Qwen, quantized if needed for the 16 GB GPU.
+   - Small LMs: Lawma 8B, Saul-7B, NuExtract, small Qwen (quantize to fit 16 GB).
    - Kanon 2 Enricher for segmentation, against the rules splitter.
    - Scanned PDFs: Docling OCR.
-   Keyed models run only if their key is in .env. Otherwise skip with a message.
+   Keyed models run only if their key exists. Otherwise skip with a message.
 4. /score uses the winning embedder and real estimate rows. The web app shows a real flag with interval, covariates, caveats and source counts. The review queue approves, rejects and edits real attribution rows.
 5. The Word add-in builds, with a sideload checklist for Michael.
 6. All tests pass with no new skips. runbook, decisions, data/MANIFEST.md and .env.example match reality. Everything is committed, with nothing pushed.
 
 Method:
 - Do TDD.
-- Use lean-worker helpers (sonnet for code, haiku for data chores), one writer per file set. Review their diffs and rerun their checks.
+- Use lean-worker helpers (sonnet for code, haiku for data), one writer per file set. Review their diffs.
 - Log judgement calls and each model's licence, checked at source, in docs/setup/decisions.md. Then keep going.
 
 Limits:
-- No accounts, sign-ups, new keys, spending beyond those keys' metered API calls, or cloud resources.
+- No accounts, sign-ups or cloud resources. The only new key allowed is the quantify Doppler project. Spending is limited to metered API calls.
 - Licence gate before every download, recorded in MANIFEST.
 - Read downloaded data with python -I.
 - EDGAR at 10 requests/second or less.

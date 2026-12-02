@@ -1,6 +1,6 @@
 # Prompt 04: technical design research, then prepare a technical grill-me
 
-Run this in a fresh session in this folder, on branch `grill-me-prep` (or a branch cut from it). Do phase 1 fully before phase 2. This prompt **prepares** the technical interview. It does not run it. A separate session runs the interview (phase 3 below says what to hand over).
+Run this in a fresh session in this folder, on branch `grill-me-interview` (or a branch cut from it). Do phase 1 fully before phase 2. This prompt **prepares** the technical interview. It does not run it. A separate session runs the interview (phase 3 below says what to hand over).
 
 ---
 
@@ -14,12 +14,12 @@ Michael is a law student working with a fully trained attorney. He is not a soft
 
 - `docs/00-project-overview.md`: updated on 2026-12-01 with the decisions below.
 - `docs/grill-me/answers.md`: the 25 decisions from the product interview. These are settled constraints for this task. Do not reopen them. Where an answer has a technical consequence, it is in the "Consequence for the build" line.
-- `docs/research/00-synthesis.md` (with its addendum), then the lane files `05-graph-model-and-stats.md`, `05b-ai-models.md`, `06-delivery-surfaces.md`, `03-datasets.md`, `07-regulatory-scan.md` and the `08-*` and `09-*` files. Read them for what is already known, and do not redo anything they answer with a primary source.
+- `docs/research/00-synthesis.md` (with its addendum), then the lane files `05-graph-model-and-stats.md`, `05b-ai-models.md`, `06-delivery-surfaces.md`, `03-datasets.md`, `07-regulatory-scan.md` and the `08-*`, `09-*` and `10-*` files (the `10-us-*` files cover US ethics, state AI opinions, data law and unauthorized practice). Read them for what is already known, and do not redo anything they answer with a primary source.
 - `docs/grill-me/domains/04` to `09` and `docs/grill-me/question-bank.md` (domains 4 to 9) only for the technical questions already raised there. Many are answered by the product interview; list those as "settled" rather than re-asking.
 - `docs/grill-me/interview-script.md`: the format for the technical interview should reuse it.
 
 Settled constraints to carry (from `answers.md`; check the file for the exact wording):
-- Two demos: a US demo (EDGAR contracts, Harvard CAP and CourtListener bulk opinions, Stanford corpus for non-commercial use) and a Swiss demo. Swiss data availability was sent to research (`docs/research/09-swiss-data.md`, if present).
+- Two demos: a US demo (EDGAR contracts, Harvard CAP and CourtListener bulk opinions, Stanford corpus for non-commercial use) and a Swiss demo. Swiss research is in `docs/research/09-swiss-data.md` and `09-swiss-rules.md`: real Swiss decisions are available, Swiss contracts cannot be linked to them, and the reuse licence is unresolved.
 - The demo is a **web page** (paste a clause or upload a draft, get flags with sources and reasoning), with a Word add-in later. Keep the flag logic behind an API.
 - Wording unit: a taxonomy type plus lawyer-readable features extracted by a model. Governing law is a covariate, not part of pattern identity.
 - Cause links carry an evidence grade (court finding, party allegation, model inference); headline counts use court findings only.

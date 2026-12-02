@@ -15,7 +15,7 @@ Resume point: none (interview complete; all 25 items reached, overview edits 1 t
 - Decision: custom: two demos, one for Swiss firms and one for US firms
 - Michael's words: "Give us two demos, one for Swiss firms, one for US" (quote)
 - Consequence for the build: US slice follows item 5's default (EDGAR plus Harvard CAP opinions). A Swiss slice is added as a second demo, which roughly doubles the data and labelling work and may add German/French/Italian text. Swiss public contract and case-law sources and their licences are unchecked.
-- Status: provisional (Swiss data availability sent to research)
+- Status: provisional (Swiss research done 2026-12-01, see below; still provisional because the reuse licence is unresolved and Swiss contracts can't be linked to decisions)
 
 ### 3. QR.7: What does the first demo actually show, given public data rarely links a contract to the clause that caused its dispute?
 - Decision: accepted default (D, hybrid)
@@ -159,6 +159,7 @@ Resume point: none (interview complete; all 25 items reached, overview edits 1 t
 - Item 20 (QR.5): legal basis for cross-client use of firm matters; decide per jurisdiction (Switzerland and the US) before any real firm data enters; needs the Swiss rules and a qualified ethics opinion
 
 ## Sent to research
+- Update 2026-12-01: items 2 and 20 Swiss lookups were run (`docs/research/09-swiss-data.md`, `docs/research/09-swiss-rules.md`). Swiss decisions are plentiful (entscheidsuche.ch: 772,994, of which 19,110 Federal Supreme Court civil; 5 of 10 sampled contract decisions quote the clause, all 10 state amounts) but parties are anonymised, no contract-to-dispute dataset exists, and the reuse licence is unresolved (bger.ch all rights reserved; Hugging Face cards say CC BY 4.0). So the Swiss demo is feasible as real hand-labelled decisions plus a tagged synthetic or translated contract layer. Swiss rules: anonymised cross-client use is unsettled and no text covers know-how; vendor AI is permitted through the auxiliary-person route with informed client consent, per non-binding SAV guidance that is silent on training and anonymisation. Item 20 stays deferred. Unverified: current statute versions, some SSR article numbers, Federal Supreme Court rulings, FDPIC and cantonal guidance.
 - Item 23 (QR.12): current zero-retention and no-training terms for the chosen specialist and frontier model vendors, and whether they sit inside a firm's own cloud tenancy; flips the production default if a vendor can't meet them
 - Item 20 (QR.5): Swiss professional-secrecy and lawyer-conduct rules (for example Art. 321 of the Swiss Criminal Code and Art. 13 of the Federal Act on the Free Movement of Lawyers, to be verified) and what they require for anonymised cross-client use and AI vendors; flips the item 20 deferral into a decision once the rules are read
 - Item 5 (Q11.1): survey every other public contract corpus and every other public dispute corpus (US first, then Swiss), with licences, size and whether any links clause to dispute; flips decision if a corpus makes a better first slice than US commercial supply/services

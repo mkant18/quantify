@@ -178,7 +178,7 @@ def _nuextract_payload(reply: str) -> dict | None:
     if not isinstance(o, dict):
         return None
     for k in ("parties", "dates", "amounts"):
-        if o.get(k) is None:
+        if k in o and o[k] is None:
             o[k] = []
     o.setdefault("outcome", None)
     return validate_payload(o)
@@ -191,6 +191,7 @@ _QWEN_SYSTEM = ("Extract facts from the document. Copy parties, dates and money 
 
 class Qwen3JsonExtractor:
     backend = "qwen3-1.7b-json"
+    _parse = staticmethod(parse_json_reply)
 
     def __init__(self):
         repo = _need("qwen3-1.7b-json")
@@ -209,26 +210,58 @@ class Qwen3JsonExtractor:
     def extract(self, text):
         msgs = [{"role": "system", "content": _QWEN_SYSTEM}, {"role": "user", "content": text}]
         r = self._reply(msgs)
-        p = parse_json_reply(r)
+        p = self._parse(r)
         if p is None:  # one retry
             r2 = self._reply(msgs + [{"role": "assistant", "content": r}, {"role": "user", "content": "That was not valid JSON in the required shape. Reply with the JSON object only."}])
-            p = parse_json_reply(r2)
+            p = self._parse(r2)
         return check(p, text, self.backend) if p else failed(self.backend)
+
+
+_SCALEDOWN_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "parties": {"type": "array", "items": {"type": "string"}, "description": "Party names copied verbatim from the text."},
+        "dates": {"type": "array", "items": {"type": "object", "properties": {"value": {"type": "string"}, "kind": {"type": "string"}}, "required": ["value"]}, "description": "Dates copied verbatim from the text."},
+        "amounts": {"type": "array", "items": {"type": "object", "properties": {"value": {"type": "string"}, "context": {"type": "string"}}, "required": ["value"]}, "description": "Money amounts copied verbatim from the text."},
+        "outcome": {"type": ["string", "null"], "description": "Short disposition of a decision (e.g. 'appeal denied'), or null."},
+    },
+    "required": ["parties", "dates", "amounts", "outcome"],
+}
+
+
+def _scaledown_payload(txt: str) -> dict | None:
+    """ScaleDown extract wraps the schema object in {'structured_result': {...}, ...}; unwrap and validate."""
+    m = re.search(r"\{.*\}", txt or "", re.S)
+    try:
+        o = json.loads(m.group(0)) if m else None
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(o, dict):
+        return None
+    if "structured_result" in o:
+        o = o["structured_result"]
+        if not isinstance(o, dict):
+            return None
+    for k in ("parties", "dates", "amounts"):
+        if k in o and o[k] is None:
+            o[k] = []
+    o.setdefault("outcome", None)
+    return validate_payload(o)
 
 
 class ScaleDownExtractor(Qwen3JsonExtractor):
     """ScaleDown's hosted extraction model over OpenRouter chat completions ($0.04/M input tokens; needs OPENROUTER_API_KEY).
-    Same instruction, JSON validation, retry and verbatim checks as the Qwen candidate, so the two compare like for like."""
-    # shortcut: OpenRouter documents no schema or output shape for scaledown/extract; it gets our strict-JSON system prompt.
-    # Run a --limit 3 smoke first on a live key; if its native format differs, adapt _reply's parsing.
+    Sends response_format json_schema (without strict) and maps structured_result onto the common validated payload."""
     backend = "scaledown-extract"
+    _parse = staticmethod(_scaledown_payload)
 
     def __init__(self, transport=None):
         from pipeline.models.systemone import HttpTransport
         self.t = transport or HttpTransport("scaledown-extract")
 
     def _reply(self, msgs) -> str:
-        return self.t.post({"messages": msgs, "temperature": 0})["choices"][0]["message"]["content"] or ""
+        rf = {"type": "json_schema", "json_schema": {"name": "legal_extract", "schema": _SCALEDOWN_SCHEMA}}
+        return self.t.post({"messages": msgs, "temperature": 0, "response_format": rf})["choices"][0]["message"]["content"] or ""
 
 
 BACKENDS = {"gliner2": GLiNER2Extractor, "nuextract2": NuExtract2Extractor, "qwen3-1.7b-json": Qwen3JsonExtractor,

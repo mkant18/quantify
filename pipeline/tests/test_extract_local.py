@@ -71,14 +71,25 @@ class _FakeChat:
 
 def test_scaledown_extract_checks_every_value_against_source():
     text = "This Agreement is made on March 3, 2020 between Acme Corp. and Beta LLC. Fees are $12,500."
-    t = _FakeChat('{"parties": ["Acme Corp.", "Gamma Inc."], "dates": [{"value": "March 3, 2020", "kind": "agreement date"}], '
-                  '"amounts": [{"value": "$12,500", "context": "Fees"}, {"value": "$99,000", "context": "made up"}], "outcome": null}')
+    inner = ('{"parties": ["Acme Corp.", "Gamma Inc."], "dates": [{"value": "March 3, 2020", "kind": "agreement date"}], '
+             '"amounts": [{"value": "$12,500", "context": "Fees"}, {"value": "$99,000", "context": "made up"}], "outcome": null}')
+    envelope = f'{{"entities": [], "structured_result": {inner}, "ocr_text": null, "input_tokens": 120}}'
+    t = _FakeChat(envelope)
     r = x.ScaleDownExtractor(transport=t).extract(text)
     assert r["backend"] == "scaledown-extract" and r["valid_json"]
     assert r["parties_verbatim"] == [True, False] and r["dates"][0]["verbatim"]
     assert [a["in_source"] for a in r["amounts"]] == [True, False]
     msgs = t.bodies[0]["messages"]
     assert msgs[0]["role"] == "system" and msgs[1] == {"role": "user", "content": text}
+    rf = t.bodies[0]["response_format"]
+    assert rf["type"] == "json_schema"
+    assert {"parties", "dates", "amounts", "outcome"} <= rf["json_schema"]["schema"]["properties"].keys()
+
+
+def test_scaledown_payload_unwraps_structured_result_and_nulls():
+    p = x._scaledown_payload('{"structured_result": {"parties": null, "dates": [], "amounts": [], "outcome": "denied"}}')
+    assert p == {"parties": [], "dates": [], "amounts": [], "outcome": "denied"}
+    assert x._scaledown_payload('{"structured_result": "bad"}') is None
 
 
 def test_scaledown_extract_retries_once_then_fails_cleanly():

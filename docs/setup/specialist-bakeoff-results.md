@@ -11,7 +11,7 @@ Policy: each job uses the smallest task-specific model that wins on held-out dat
 | Clause presence (yes/no) | Jev (`jev-1.14.0`) | Laya is well behind (AUROC 0.73 vs 0.99). |
 | Clause type | Fine-tuned Legal-BERT-base | Within about 1 point of RoBERTa-large at a third of the size, and faster. Both fine-tuned encoders beat Jev by 4–13 points of micro-F1. See the table below. No significance test. |
 | Segment | Rules splitter with inline headings | Kanon 2 Enricher needs `ISAACUS_API_KEY`; it skipped. |
-| Extract | GLiNER2 (parties, dates) + regex amounts; every amount must pass `number_in_source` | CUAD test (102 contracts, first 4,000 chars): GLiNER2 party F1 0.805, date F1 0.660, 0.09 s/doc. ASBCA (50 decisions): regex 76 amounts, all verbatim; GLiNER2 69, 95.7% verbatim. NuExtract-2.0-2B, full run: CUAD party F1 0.778 (precision 0.872, recall 0.702), date F1 0.763, 3.9% invalid JSON; ASBCA 74 amounts, 95.9% verbatim, an outcome for 88% of decisions, 12% invalid JSON, 11.5 s/doc (`extract-nuextract2.json`). Better dates than GLiNER2, slightly worse parties, about 100 times slower, so GLiNER2 stays the pick. Qwen3-1.7B strict-JSON, full run: CUAD party F1 0.776 (precision 0.950, recall 0.656), date F1 0.780, 0% invalid JSON; ASBCA 132 amounts but only 78.0% verbatim, an outcome for 94% of decisions, 6.6 s/doc (`extract-qwen3-1.7b-json.json`). ScaleDown `scaledown/extract` (OpenRouter) is wired in as `--backend scaledown-extract` with the same prompt and checks as Qwen, but has not run: the OpenRouter key is expired (decision 33). No hand-checked gold for amounts or outcomes. |
+| Extract | GLiNER2 (parties, dates) + regex amounts; every amount must pass `number_in_source` | CUAD test (102 contracts, first 4,000 chars): GLiNER2 party F1 0.805, date F1 0.660, 0.09 s/doc. ASBCA (50 decisions): regex 76 amounts, all verbatim; GLiNER2 69, 95.7% verbatim. NuExtract-2.0-2B, full run: CUAD party F1 0.778 (precision 0.872, recall 0.702), date F1 0.763, 3.9% invalid JSON; ASBCA 74 amounts, 95.9% verbatim, an outcome for 88% of decisions, 12% invalid JSON, 11.5 s/doc (`extract-nuextract2.json`). Better dates than GLiNER2, slightly worse parties, about 100 times slower, so GLiNER2 stays the pick. Qwen3-1.7B strict-JSON, full run: CUAD party F1 0.776 (precision 0.950, recall 0.656), date F1 0.780, 0% invalid JSON; ASBCA 132 amounts but only 78.0% verbatim, an outcome for 94% of decisions, 6.6 s/doc (`extract-qwen3-1.7b-json.json`). ScaleDown `scaledown/extract` (OpenRouter), full run: CUAD party F1 0.506 (precision 0.900, recall 0.352), date F1 0.610, 0% invalid JSON, 3.02 s/doc; ASBCA 20 amounts, 100% verbatim, an outcome for 62% of decisions, 0% invalid JSON, 2.48 s/doc (`extract-scaledown-extract.json`). GLiNER2 stays the pick. No hand-checked gold for amounts or outcomes. |
 | Link (dispute to clause) | Retrieval + Jev noul and role, then a lawyer | No gold exists; proposals go to the review queue. |
 | Severity band (money at stake) | Jev Score, shown as "uncertain" below confidence 0.5 | See the table below. Laya trails the always-commonest baseline. |
 | Explain | Template (deterministic diff against the exemplar) | Qwen3-1.7B, quote-only with a verbatim check, answered 44 of 60 pairs locally (16 fell back: 11 invalid JSON, 4 quotes not in the source, 1 no quotes) at 38.7 s per pair. In the hand-check sample, some local answers misstate the change (one says a phrase was changed to itself). Too slow and too unreliable for the demo; kept as an option. Saul-7B skipped (decision 16). |
@@ -23,6 +23,7 @@ Policy: each job uses the smallest task-specific model that wins on held-out dat
 | RoBERTa-large, fine-tuned (LEDGAR 3 epochs, CUAD 5) | 0.870 / 0.796 | 0.809 / 0.710 | 0.0016 |
 | Legal-BERT-base, fine-tuned (same recipe) | 0.869 / 0.781 | 0.798 / 0.705 | 0.0004 |
 | Jev `jev-1.14.0` (choice over the label list, zero-shot) | 0.743 / 0.607 | 0.772 / 0.671 | 0.023 (API, 8 threads) |
+| ScaleDown `scaledown/classify-1` (choice, zero-shot) | 0.717 / 0.594 | 0.724 / 0.623 | 0.126 (API, 8 threads) |
 | Laya typed-decisions (local, zero-shot) | 0.262 / 0.230 | 0.490 / 0.400 | 0.22 |
 
 On the full test sets: RoBERTa-large LEDGAR accuracy 0.869 (n 10,000), CUAD 0.809; Legal-BERT LEDGAR 0.870, CUAD 0.798. Laya's label options are cut short by its 256-token head. Encoder timings are on a shared GPU. Jev needs no training data, which matters for clause types outside LEDGAR and CUAD.
@@ -32,9 +33,10 @@ On the full test sets: RoBERTa-large LEDGAR accuracy 0.869 (n 10,000), CUAD 0.80
 | System | Accuracy | Brier | AUROC | s/item |
 |---|---|---|---|---|
 | Jev `jev-1.14.0` | 0.911 | 0.064 | 0.985 | 0.0215 |
+| ScaleDown `scaledown/classify-1` | 0.898 | 0.079 | 0.986 | 0.101 |
 | Laya typed-decisions | 0.664 | 0.219 | 0.731 | 0.17 |
 
-## Severity band: ASBCA decisions (200 drawn by hash, 163 with a dollar figure; decision 32; `severity-jev.json`, `severity-laya.json`)
+## Severity band: ASBCA decisions (200 drawn by hash, 163 with a dollar figure; decision 32; `severity-jev.json`, `severity-laya.json`, `severity-scaledown-classify.json`)
 
 The silver label is the band of the largest verbatim dollar figure in the same excerpt. It is a weak label (it often catches a contract's total value instead of the claim), so these are agreement rates, not accuracy.
 
@@ -43,6 +45,7 @@ The silver label is the band of the largest verbatim dollar figure in the same e
 | Jev `jev-1.14.0` | 0.546 | 0.871 | 0.60 | 0.17 (API) |
 | Jev, confidence ≥ 0.5 (141 items) | 0.617 | 0.894 | | |
 | Jev, confidence < 0.5 (22 items) | 0.091 | 0.727 | | |
+| ScaleDown `scaledown/classify-1` | 0.288 | 0.724 | 1.06 | 0.80 (API) |
 | Laya typed-decisions | 0.282 | 0.853 | 0.87 | 0.13 (sees about 1,000 tokens) |
 | Always the commonest band | 0.331 | 0.613 | | |
 
@@ -90,8 +93,7 @@ Not an accuracy figure: no lawyer has checked these. In a first 50-decision run,
 
 | Backend | Reason |
 |---|---|
-| ScaleDown classify-1 and extract (OpenRouter) | Both are wired in (`scaledown-classify` in `bakeoff_cls`, `scaledown-extract` in `bakeoff_extract`). A working key is now in Doppler `quantify/dev` (decision 34), but ScaleDown rejects both request formats with HTTP 400 (extract wants a JSON schema; classify-1 wants choice criteria as a record). Not yet run. |
-| ScaleDown summarize (OpenRouter) | Not built. The explain job compares a clause with its exemplar, and the template plus verbatim-quote check already covers it; add it if a summary view is wanted. |
+| ScaleDown summarize (OpenRouter) | Probed (HTTP 200 in 2.31 s) and not built (decision 36). It condenses/paraphrases clauses rather than comparing them or citing verbatim differences, so it adds nothing over the deterministic template explainer (decision 29). |
 | Kanon 2 Embedder, kanon-2-reranker, Kanon 2 Enricher, Kanon universal classifier | No `ISAACUS_API_KEY`. |
 | Lawma 8B, Saul-7B-Instruct | Over the download limits; decision 16. |
 | Frontier LLM baseline (Anthropic, OpenAI) | No key in `.env` or Doppler `quantify`. |

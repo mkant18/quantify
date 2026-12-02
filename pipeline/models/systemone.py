@@ -3,6 +3,7 @@ Jev over the TypeSafe API, Laya on local weights, ScaleDown classify over OpenRo
 All three take the same request: {"model", "state", "questions"}. Keyed backends raise BackendUnavailable without a key."""
 from __future__ import annotations
 
+import json
 import os
 import threading
 import time
@@ -19,6 +20,15 @@ BACKENDS = {  # name -> (url, key env var, model)
 }
 
 
+def _scaledown_state(state):
+    """ScaleDown classify-1 accepts a string or {'text'|'document', ...}, not arbitrary dicts like {'clause': ...}."""
+    if isinstance(state, dict) and not ({"text", "document"} & state.keys()):
+        if len(state) == 1 and isinstance(next(iter(state.values())), str):
+            return next(iter(state.values()))
+        return json.dumps(state, ensure_ascii=False)
+    return state
+
+
 class HttpTransport:
     def __init__(self, name: str):
         self.name, (self.url, key_env, self.model) = name, BACKENDS[name]
@@ -28,6 +38,8 @@ class HttpTransport:
 
     def post(self, body: dict, tries: int = 5) -> dict:
         import httpx
+        if self.name == "scaledown-classify" and "state" in body:
+            body = {**body, "state": _scaledown_state(body["state"])}
         headers = {"Authorization": f"Bearer {self.key}"}
         if len(str(body.get("state", ""))) > 100_000:  # roughly over the 32k-token default per-question limit
             headers["TypeSafe-Danger-Zone-Long-Context"] = "true"

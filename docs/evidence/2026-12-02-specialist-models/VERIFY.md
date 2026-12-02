@@ -42,7 +42,7 @@ From the prompt 05 session brief: turn the skeleton into a working demo, with re
 | R9 | GLiNER2 party F1 0.805 on CUAD windows; regex amounts are 100% verbatim; amounts failing `number_in_source` are dropped | `pipeline/tests/test_extract_local.py` (14 tests) | none | partial: NuExtract and Qwen strict-JSON have only 3-document smokes |
 | R10 | Qwen3-1.7B answered 44 of 60 pairs locally; the other 16 fell back to the template with a reason | `test_models.py::test_local_explainer_keeps_verbatim_quotes_and_falls_back` | none | pass (Saul skipped, decision 16) |
 | R11a | Jev and Laya clients work; presence: Jev AUROC 0.985, Laya 0.731; linking uses Jev | `test_systemone.py` | 04 (Jev proposals) | pass |
-| R11b | ScaleDown runs (classify-1 and, added later, extract; summarize not built) | `test_systemone.py::test_http_transports_skip_without_key`, `test_extract_local.py::test_scaledown_extract_*` (fake transport; skip path) | none | not run: the OpenRouter key returns 401 "API key expired" |
+| R11b | ScaleDown runs (`scaledown-classify` on LEDGAR, CUAD, CUAD-presence, ASBCA severity; `scaledown-extract` on CUAD + ASBCA; `scaledown/summarize` probed and not built) | `test_systemone.py` (8 tests), `test_extract_local.py` (18 pytest items) | `docs/evidence/2026-12-02-scaledown/VERIFY.md` (01–05) | pass (updated 2026-12-02; see `2026-12-02-scaledown/VERIFY.md`) |
 | R11c | Jev assigns a money-at-stake band to each queued dispute (Laya measured, not used). On 163 ASBCA decisions Jev agrees with a silver label 54.6% exactly vs 33.1% for the commonest band; below confidence 0.5 the queue shows "uncertain (leans ...)" | `pipeline/tests/test_severity.py` (10 tests) | 04 ("Money at stake: under $100k ... confidence 0.98"), 05 ("uncertain (leans $1M to $10M) ... confidence 0.00") | pass (added after the first review; the silver label is weak, decision 32) |
 | R12 | Licence table in `decisions.md`; session weight ledger in `data/MANIFEST.md` | none (document) | none | pass |
 | R13 | Decisions 14–31 recorded; 85 tests pass | full suite | none | pass |
@@ -92,7 +92,7 @@ The new and changed test files were copied into a detached worktree at `1348a64`
 - **Outcome numbers in the UI are SYNTHETIC.** No public data links clauses to dispute outcomes (decision 19). The UI and the caveats say so.
 - **The link proposals are unchecked.** No lawyer has reviewed the 18. In screenshot 05, one card (ASBCA 62938) pairs a limitation-period clause with a decision about when a claim accrued; it may be a weak match.
 - **Extraction accuracy for amounts and outcomes is unknown** (no gold). NuExtract and Qwen strict-JSON ran 3-document smokes only.
-- **Kanon (all four jobs) and ScaleDown were not run** (no key, and an expired key). DeBERTa and Lawma were not run.
+- **Kanon (all four jobs) were not run** (no key). ScaleDown was later run (see `docs/evidence/2026-12-02-scaledown/VERIFY.md`). DeBERTa and Lawma were not run.
 - **Word add-in:** builds only; not sideloaded or run in Word.
 - **EDGAR:** not pulled; `EDGAR_USER_AGENT` is a placeholder.
 - **Download total (15.6 GB)** is from the session ledger; not re-measured on disk.

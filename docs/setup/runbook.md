@@ -6,12 +6,10 @@ State on 2026-12-02: see "What works today" at the bottom.
 
 ## Start here (next session)
 
-1. Merge `claude/quantify-demo-specialist-models-b02342` into `demo-stack-setup` (decision 14).
-2. Set `EDGAR_USER_AGENT` and run the EDGAR exhibit-10 sample.
-3. Sideload the Word add-in and test the tracked-change write (yourself: it touches the trust store and registry).
-4. A working OpenRouter key is in Doppler `quantify/dev` (decision 34). Fix the two ScaleDown request formats, then run ScaleDown classify and extract; add `ISAACUS_API_KEY` for the Kanon rows.
-5. Have a lawyer work the review queue (18 ASBCA link proposals) so real outcomes can replace the SYNTHETIC ones (decision 19).
-6. When the GPU is free: `bakeoff_extract --backend nuextract2` and `--backend qwen3-1.7b-json` full runs.
+1. Set `EDGAR_USER_AGENT` and run the EDGAR exhibit-10 sample.
+2. Sideload the Word add-in and test the tracked-change write (yourself: it touches the trust store and registry).
+3. Add `ISAACUS_API_KEY` if you want to run the Kanon rows.
+4. Have a lawyer work the review queue (18 ASBCA link proposals) so real outcomes can replace the SYNTHETIC ones (decision 19).
 
 ## 0. One-time setup
 
@@ -115,5 +113,5 @@ Database tests skip with a reason when Postgres is not reachable.
 
 - Runs end to end on Postgres: Check a clause embeds the text, matches a real CUAD wording family (or abstains below cosine 0.6), and shows the typical clause, a template explanation and estimate intervals (SYNTHETIC outcomes, labelled). The review queue shows Jev's 18 ASBCA link proposals with verbatim evidence; approve, reject and edit persist. Evidence: `docs/evidence/2026-12-02-specialist-models/VERIFY.md`.
 - Loaded: 1,140 sources, 515 contracts, 71,251 clauses, 1,222,005 disputes (FJC, ASBCA, CourtListener; CBCA texts not parsed; decision 27).
-- Bake-offs done for every job; picks in `specialist-bakeoff-results.md`. The fine-tuned clause-type encoders are saved under `data/derived/models/` but are not yet wired into `/score` (the matched pattern supplies the type).
-- Not run: the EDGAR pull (needs a contact), ScaleDown (key expired), Kanon (no key), Word sideload.
+- Bake-offs done for every job (including ScaleDown classify-1 and extract; no pick changed, decision 36); picks in `specialist-bakeoff-results.md`. The fine-tuned clause-type encoders are saved under `data/derived/models/` but are not yet wired into `/score` (the matched pattern supplies the type).
+- Not run: the EDGAR pull (needs a contact), Kanon (no key), Word sideload.

@@ -132,7 +132,8 @@ def main(argv=None):
     OUT.mkdir(parents=True, exist_ok=True)
     if a.dataset == "cuad-presence":
         items = presence_items(a.limit or 1000)
-        f, res = OUT / "presence-cuad.json", {}
+        f = OUT / "presence-cuad.json"
+        res = json.loads(f.read_text("utf-8")) if f.exists() and not a.limit else {}
         for b in a.backends.split(","):
             try:
                 p, secs, usage = run_presence(b, items, 1 if b == "laya" else a.workers)

@@ -78,7 +78,7 @@ if __name__ == "__main__":
     from pipeline.models.systemone import get_client
 
     ap = argparse.ArgumentParser()
-    ap.add_argument("--backend", default="jev", help="jev | laya")
+    ap.add_argument("--backend", default="jev", help="jev | laya | scaledown-classify")
     ap.add_argument("--proposed", action="store_true", help="judge the disputes in the review queue and store the bands")
     ap.add_argument("--bakeoff", type=int, default=0, help="measure on N ASBCA decisions against the silver label (stores nothing)")
     a = ap.parse_args()

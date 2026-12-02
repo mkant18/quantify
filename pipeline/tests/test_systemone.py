@@ -63,3 +63,10 @@ def test_presence_scores():
     from pipeline.models.bakeoff_cls import presence_scores
     r = presence_scores([True, True, False, False], [0.9, 0.6, 0.4, 0.6])
     assert r["accuracy"] == 0.75 and r["auroc"] == 0.875 and abs(r["brier"] - (0.01 + 0.16 + 0.16 + 0.36) / 4) < 1e-9
+
+
+def test_scaledown_state_unwraps_single_key_dict():
+    assert so._scaledown_state({"clause": "hello"}) == "hello"
+    assert so._scaledown_state("raw") == "raw"
+    assert so._scaledown_state({"text": "a", "document": "b"}) == {"text": "a", "document": "b"}
+    assert so._scaledown_state({"a": "1", "b": "2"}) == '{"a": "1", "b": "2"}'

@@ -1,6 +1,6 @@
 # Prompt 03: close the research gaps, then run the grill-me interview
 
-Run this in a fresh session in this folder, on branch `grill-me-prep`. It has two phases. Do phase 1 fully before starting phase 2.
+Run this in a fresh session in this folder, starting from `main`. First create and switch to a new branch, `grill-me-interview`. It has two phases. Do phase 1 fully before starting phase 2.
 
 ---
 
@@ -31,7 +31,7 @@ How:
 - Use `lean-worker` sub-agents on `model: sonnet`, one per task, launched in parallel in one message. Each writes its own file, `docs/research/08-<topic>.md`, and replies with only the path and a summary of at most 100 words. Keep a soft cap of about 25 searches or fetches per agent. Every factual claim gets a URL and access date, or is marked unsourced. Agents must not spawn their own agents, download dataset files, create accounts or install anything. Reading or sampling pages is fine.
 - Then you, not a sub-agent, append a dated section to `docs/research/00-synthesis.md` headed "Addendum: research for the grill-me interview". It should say what was found, what remains unverified, and which ask-first defaults it changes.
 - Update `docs/grill-me/ask-first.md` where a finding changes an option or a recommended default. Add a short "Changes after phase 1 research" list at the top naming each changed item and why. Don't reorder the items unless a dependency changed.
-- Commit phase 1 on `grill-me-prep` with a clear message before starting phase 2.
+- Commit phase 1 on `grill-me-interview` with a clear message before starting phase 2.
 
 Before phase 2, give Michael a playback of at most 10 lines: what research settled, which defaults changed and what is still unknown. Then start the interview.
 
@@ -54,7 +54,7 @@ Don't edit `docs/00-project-overview.md` during the interview. At the end, list 
 - `docs/grill-me/answers.md` records a decision or a status for every ask-first item reached.
 - Overview edits were applied only with Michael's approval.
 - No product code was written.
-- Everything is committed on `grill-me-prep`, and nothing is pushed.
+- Everything is committed on `grill-me-interview`, and nothing is pushed.
 
 ## Report
 

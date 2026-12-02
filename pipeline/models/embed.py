@@ -123,6 +123,7 @@ REGISTRY = {**{n: Local for n in LOCAL}, **{n: Voyage for n in VOYAGE},
 
 def get_embedder(name: str):
     """Build an embedder or raise BackendUnavailable with the reason."""
+    name = {repo: n for n, repo in LOCAL.items()}.get(name, name)  # .env may hold the HF repo id
     return REGISTRY[name](name)
 
 

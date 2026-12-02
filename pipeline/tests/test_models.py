@@ -119,3 +119,10 @@ def test_local_explainer_keeps_verbatim_quotes_and_falls_back():
     r = bad.explain(clause, base)
     assert r["backend"] == "template" and r["fallback_reason"].startswith("quote not in source")
     assert LocalExplainer(generate=lambda p: "not json").explain(clause, base)["fallback_reason"] == "invalid JSON"
+
+
+def test_get_embedder_accepts_repo_id(monkeypatch):
+    from pipeline.models import embed
+    seen = []
+    monkeypatch.setitem(embed.REGISTRY, "qwen3-0.6b", lambda n: seen.append(n) or n)
+    assert embed.get_embedder(embed.LOCAL["qwen3-0.6b"]) == "qwen3-0.6b" and seen == ["qwen3-0.6b"]

@@ -63,3 +63,27 @@ def test_score_through_postgres_patterns_and_estimates(db):
     assert r["rate"]["interval_90"] == [0.03, 0.08] and r["similarity"] > 0.6 and r["exemplar"] in CAP
     assert r["model_run"] == "SYNTHETIC-test" and "twelve" in r["explanation"]
     assert not c.post("/score", json={"text": "Governing law is Ontario."}).json()["matched"]
+
+
+def test_review_flow_on_postgres(db):
+    """Approve / reject / edit change `attribution` rows, and the queue shows only what is still proposed. No commit inside the repo."""
+    from api.repo import PgRepo
+    from pipeline.tests.test_propose import FakeClient, _setup
+    from pipeline.link import propose
+    from pipeline.tests.test_patterns import HashEmbedder
+
+    did = _setup(db)
+    for _ in range(3):  # three proposed rows to work with
+        propose.propose(db, FakeClient(0.8), HashEmbedder(), [did], version=1, top=1, min_sim=0.0, size=200, stride=100)
+    main._repo = PgRepo(db, embedder=HashEmbedder())
+    c = TestClient(main.app)
+    q = c.get("/review").json()
+    assert len(q) >= 2 and all(r["status"] == "proposed" and r["evidence_text"] for r in q)
+    assert c.post(f"/review/{q[0]['id']}/approve").json()["status"] == "approved"
+    e = c.post(f"/review/{q[1]['id']}/edit", json={"role": "mentioned"}).json()
+    assert e["status"] == "edited" and e["role"] == "mentioned"
+    assert {r["id"] for r in c.get("/review").json()} == {r["id"] for r in q[2:]}
+    assert db.execute("SELECT status FROM attribution WHERE id = %s", (q[0]["id"],)).fetchone()[0] == "approved"
+    assert c.post("/review/999999/reject").status_code == 404
+    db.rollback()  # proves nothing was committed: the scratch schema must vanish
+    assert db.execute("SELECT count(*) FROM pg_namespace WHERE nspname = 'scratch'").fetchone()[0] == 0

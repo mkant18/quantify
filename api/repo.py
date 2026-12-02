@@ -115,7 +115,7 @@ class PgRepo(MemoryRepo):
             "UPDATE attribution SET status=%s, role=coalesce(%s, role), evidence_text=coalesce(%s, evidence_text),"
             " evidence_start=coalesce(%s, evidence_start), evidence_end=coalesce(%s, evidence_end) WHERE id=%s RETURNING id",
             (status, edit.get("role"), edit.get("evidence_text"), edit.get("evidence_start"), edit.get("evidence_end"), id)).fetchone()
-        self.conn.commit()
+        # no commit: get_repo's connection is autocommit, and tests own their transaction
         return next((r for r in self.review(status) if r["id"] == id), None) if row else None
 
 

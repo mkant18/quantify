@@ -2,7 +2,7 @@
 
 Every dataset pulled for the demo. Raw files live in `$QUANTIFY_DATA_DIR/raw/<folder>/` (default `M:/Coding_Projects/quantify/data/raw/`, outside any worktree); this file is the only tracked part of `data/`. All access dates 2026-12-02. No accounts, keys or paid services were used.
 
-Rule applied: download only if the licence, read at the source, allows commercial use, or the work is a US government work. Decision 6 in `docs/setup/decisions.md` records how FJC, CourtListener and CUAD were judged; Michael to confirm.
+Rule applied: download only if the licence, read at the source, allows commercial use, or the work is a US government work. Decision 6 in `docs/setup/decisions.md` records how FJC, CourtListener and CUAD were judged; Michael confirmed those calls on 2026-12-02.
 
 ## Downloaded
 

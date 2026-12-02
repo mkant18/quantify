@@ -76,7 +76,7 @@ Base `a062558` contains no Python code (0 `.py` files; its only change is the pr
 - EDGAR pull (needs `EDGAR_USER_AGENT` with a real contact).
 - Keyed model backends; the Isaacus endpoint is a TODO.
 - Word add-in in Word, including the tracked-change write (`WordApi 1.4`).
-- Licence calls on FJC, CourtListener and CUAD were mine (decision 6), not Michael's.
+- Licence calls on FJC, CourtListener and CUAD were mine (decision 6); Michael confirmed them afterwards.
 - FJC nature-of-suit codes come from the JS 44 cover sheet, not the IDB codebook (robots-blocked).
 - Severity model rhat > 1.01 at default draws.
 - Total fetched ≈ 20.9 GB, over the 20 GB cap by model weights; Qwen3-4B (≈ 8 GB) can be deleted.

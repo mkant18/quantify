@@ -9,11 +9,22 @@ Policy: each job uses the smallest task-specific model that wins on held-out dat
 | Embed | Qwen3-Embedding-0.6B | Unchanged. On ACORD with the corrected protocol it scores 0.634 graded nDCG@10. |
 | Rerank | bge-reranker-v2-m3, on top 50 | About +5 points of nDCG@10 for 1.5 s per query. Qwen3-Reranker-0.6B scores slightly higher but is 8 times slower. 56 queries; no significance test. |
 | Clause presence (yes/no) | Jev (`jev-1.14.0`) | Laya is well behind (AUROC 0.73 vs 0.99). |
-| Clause type | Fine-tuned RoBERTa-large (LEDGAR so far) | LEDGAR, same 1,000 test items: RoBERTa-large micro-F1 0.870, macro 0.796, 0.015 s/item; Jev 0.743 / 0.607; Laya 0.262 / 0.230. On the full 10,000 test set, RoBERTa-large scores accuracy 0.869, macro 0.793. CUAD and Legal-BERT are PENDING (training). |
+| Clause type | Fine-tuned Legal-BERT-base | Within about 1 point of RoBERTa-large at a third of the size, and faster. Both fine-tuned encoders beat Jev by 4–13 points of micro-F1. See the table below. No significance test. |
 | Segment | Rules splitter with inline headings | Kanon 2 Enricher needs `ISAACUS_API_KEY`; it skipped. |
 | Extract | GLiNER2 (parties, dates) + regex amounts; every amount must pass `number_in_source` | CUAD test (102 contracts, first 4,000 chars): GLiNER2 party F1 0.805, date F1 0.660, 0.09 s/doc. ASBCA (50 decisions): regex 76 amounts, all verbatim; GLiNER2 69, 95.7% verbatim. NuExtract-2.0-2B and Qwen3-1.7B strict-JSON ran 3-doc smokes only (about 25 s/doc on a GPU shared with the fine-tunes); Qwen's amounts passed the verbatim check 7.7% of the time. No hand-checked gold for amounts or outcomes. |
 | Link (dispute to clause) | Retrieval + Jev noul and role, then a lawyer | No gold exists; proposals go to the review queue. |
 | Explain | Template (deterministic diff against the exemplar) | Qwen3-1.7B, quote-only with a verbatim check, answered 44 of 60 pairs locally (16 fell back: 11 invalid JSON, 4 quotes not in the source, 1 no quotes) at 38.7 s per pair. In the hand-check sample, some local answers misstate the change (one says a phrase was changed to itself). Too slow and too unreliable for the demo; kept as an option. Saul-7B skipped (decision 16). |
+
+## Clause type: frozen test samples (LEDGAR: seeded 1,000 of 10,000; CUAD: all 1,799 spans from 102 held-out contracts, 34 labels)
+
+| System | LEDGAR micro / macro F1 | CUAD micro / macro F1 | s/item (CUAD) |
+|---|---|---|---|
+| RoBERTa-large, fine-tuned (LEDGAR 3 epochs, CUAD 5) | 0.870 / 0.796 | 0.809 / 0.710 | 0.0016 |
+| Legal-BERT-base, fine-tuned (same recipe) | 0.869 / 0.781 | 0.798 / 0.705 | 0.0004 |
+| Jev `jev-1.14.0` (choice over the label list, zero-shot) | 0.743 / 0.607 | 0.772 / 0.671 | 0.023 (API, 8 threads) |
+| Laya typed-decisions (local, zero-shot) | 0.262 / 0.230 | 0.490 / 0.400 | 0.22 |
+
+On the full test sets: RoBERTa-large LEDGAR accuracy 0.869 (n 10,000), CUAD 0.809; Legal-BERT LEDGAR 0.870, CUAD 0.798. Laya's label options are cut short by its 256-token head. Encoder timings are on a shared GPU. Jev needs no training data, which matters for clause types outside LEDGAR and CUAD.
 
 ## Embed and rerank: ACORD (56 test queries, ranking each query's rated pool of about 1,083 clauses; decision 24)
 

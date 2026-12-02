@@ -6,13 +6,12 @@ State on 2026-12-02: see "What works today" at the bottom.
 
 ## Start here (next session)
 
-1. Reboot, fix Docker (section 1), then `docker compose up`, `migrate`, `load_all`. This is the first time the SQL runs against a real database; expect small fixes.
+1. Merge `claude/quantify-demo-specialist-models-b02342` into `demo-stack-setup` (decision 14).
 2. Set `EDGAR_USER_AGENT` and run the EDGAR exhibit-10 sample.
-3. Replace the keyword matcher in `api/main.py` (`match_pattern`) with `pipeline.models.embed` (Qwen3-Embedding-0.6B) plus pattern grouping, and have the stats job write `estimate` rows that `/score` reads.
-4. Add loaders for the CourtListener opinions, ICAT and Contractual Events (downloaded, not yet loaded).
-5. Run the end-to-end smoke test: ingest one contract, extract clauses, embed, match a pattern, flag with an interval through the API, show it in the web app.
-6. Add whichever API keys you want and run the keyed bake-off command in `bakeoff-results.md`.
-7. Sideload the Word add-in and test the tracked-change write.
+3. Sideload the Word add-in and test the tracked-change write (yourself: it touches the trust store and registry).
+4. Put a live OpenRouter key in Doppler `quantify/dev` to run ScaleDown; add `ISAACUS_API_KEY` for the Kanon rows.
+5. Have a lawyer work the review queue (18 ASBCA link proposals) so real outcomes can replace the SYNTHETIC ones (decision 19).
+6. When the GPU is free: `bakeoff_extract --backend nuextract2` and `--backend qwen3-1.7b-json` full runs.
 
 ## 0. One-time setup
 
@@ -67,7 +66,16 @@ Every script lives in `pipeline/ingest/sources/`, writes only to `$QUANTIFY_DATA
 
 Interfaces for the five jobs (classify, extract, embed, link, explain) are in `pipeline/models/`. `available_backends()` in `pipeline/models/registry.py` lists what runs with the current `.env`.
 
-Bake-off commands and results: `docs/setup/bakeoff-results.md`.
+Bake-off commands and results: `docs/setup/bakeoff-results.md` (embedders) and `docs/setup/specialist-bakeoff-results.md` (every job, with the picks).
+
+Build the data the demo reads (patterns, estimates, link proposals). Keyed steps run under Doppler:
+
+```powershell
+$env:HF_HUB_OFFLINE='1'
+.venv/Scripts/python -I -m pipeline.link.patterns --version 1                 # wording families from CUAD clauses (Qwen3-Embedding-0.6B)
+.venv/Scripts/python -I -m pipeline.stats.estimates                           # SYNTHETIC-outcome estimate rows per real pattern
+doppler run -p quantify -c dev -- .venv/Scripts/python -I -m pipeline.link.propose --backend jev --forum ASBCA --limit 200   # review-queue proposals (about $0.01)
+```
 
 ## 4. Statistics
 
@@ -105,5 +113,7 @@ Database tests skip with a reason when Postgres is not reachable.
 
 ## What works today (2026-12-02)
 
-- Runs: all downloads listed as Downloaded in `data/MANIFEST.md`; `load_all --dry-run`; stats on synthetic data; the API on in-memory data; both front-end builds; the bake-off for no-key embedders.
-- Not run yet: anything against Postgres (Docker), the EDGAR pull (needs a contact), keyed model backends, Word sideload, the end-to-end smoke test (ingest a contract, extract clauses, embed, match a pattern, flag with an interval through the API, show it in the web app).
+- Runs end to end on Postgres: Check a clause embeds the text, matches a real CUAD wording family (or abstains below cosine 0.6), and shows the typical clause, a template explanation and estimate intervals (SYNTHETIC outcomes, labelled). The review queue shows Jev's 18 ASBCA link proposals with verbatim evidence; approve, reject and edit persist. Evidence: `docs/evidence/2026-12-02-specialist-models/VERIFY.md`.
+- Loaded: 1,140 sources, 515 contracts, 71,251 clauses, 1,222,005 disputes (FJC, ASBCA, CourtListener; CBCA texts not parsed; decision 27).
+- Bake-offs done for every job; picks in `specialist-bakeoff-results.md`. The fine-tuned clause-type encoders are saved under `data/derived/models/` but are not yet wired into `/score` (the matched pattern supplies the type).
+- Not run: the EDGAR pull (needs a contact), ScaleDown (key expired), Kanon (no key), Word sideload.

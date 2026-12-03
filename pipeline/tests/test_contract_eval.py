@@ -307,3 +307,10 @@ def test_repaired_pair_needs_correct_positive_and_clean_answers():
     cp["findings"][0].update(status="present", probability=.9)
     r = score([c, clean], [g, cg], [p, cp], rule_version="1")
     assert r["repaired_pairs"]["accuracy"] == 0
+
+
+def test_one_character_evidence_overlap_is_not_grounded():
+    c, g, p = examples()
+    p["findings"][0]["evidence"] = [{"start": 0, "end": 1}]
+    r = score([c], [g], [p], rule_version="1")["summary"]
+    assert r["tp"] == 1 and r["grounded_tp"] == 0 and r["exact_cases"] == 0

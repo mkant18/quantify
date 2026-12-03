@@ -85,3 +85,10 @@ The loop turns those four signals into a continuous **Test → Measure → Diagn
    - If any metric regresses, open an issue/alert with the exact failing `(clause, expected, predicted)` examples; if a threshold or clustering sweep improves F1 without regressing abstention, propose a PR with the updated parameter and scorecard diff.
 3. **Weekly Human Calibration:**
    - Review `divergent` clauses and newly `rejected`/`edited` Review Queue items, then promote verified improvements to the production `PATTERN_VERSION`.
+
+
+## Contract-defect corpus integration
+
+The separately reviewed synthetic corpus and structured defect endpoint are documented in [contract-benchmark.md](contract-benchmark.md). Validate through the existing entry point with `python -m pipeline.link.self_test --suite drafting validate`; it enforces final counts and review gates. After an explicitly budgeted detector run, use `--suite drafting score --predictions <file>` to score the selected tuning inputs. Classification accuracy, independent defect labels, source grounding, and model agreement remain separate measurements.
+
+The new runner defaults to tuning data, preserves raw results and model/rule fingerprints, supports changed-input subsets and cache reuse, and requires explicit evaluation mode for holdout. Future optimization should compare frozen candidate versions on tuning data; holdout must remain outside the repeated loop. Adding this integration does not enable a schedule, start optimization, retrain a model, or authorize additional inference spending.

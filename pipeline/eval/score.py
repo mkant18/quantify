@@ -9,7 +9,9 @@ from .validate import valid_span
 
 
 def overlap(a, b):
-    return max(a["start"], b["start"]) < min(a["end"], b["end"])
+    # Require half of each gold span; touching one character is not localization.
+    intersection = max(0, min(a["end"], b["end"]) - max(a["start"], b["start"]))
+    return intersection >= .5 * (a["end"] - a["start"])
 
 
 def metrics(counts):

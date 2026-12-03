@@ -4,9 +4,9 @@ Base: e86aa05e387a86900403f740a230c0623a9446b6, isolated codex/contract-benchmar
 
 ## Software verification
 
-131 Python tests passed. Includes actual FastAPI routing with injected typed responses, multi-paragraph context, clean/insufficient/unsupported/error states, strict score joins and malformed outputs, cache reuse without gold access, holdout dispatch gate, persistent budget stops, and the heading/fallback fixes. These deterministic checks do not establish model accuracy.
+132 Python tests passed (24.41 seconds). Includes actual FastAPI routing with injected typed responses, multi-paragraph context, clean/insufficient/unsupported/error states, strict score joins and malformed outputs, cache reuse without gold access, holdout dispatch gate, persistent budget stops, and the heading/fallback fixes. These deterministic checks do not establish model accuracy.
 
-The existing self-test entry point successfully invokes the corpus validator. Final corpus acceptance remains pending authoring/review.
+The existing self-test entry point successfully invokes the corpus validator. Final corpus acceptance remains pending authoring/review. Compact live scorecards are in live-scorecards.json; raw provider outputs remain ignored locally.
 
 ## Live HTTP verification
 
@@ -18,6 +18,14 @@ An earlier one-case transport probe plus the six-case HTTP verification made 19 
 
 Ignored local evidence: .cache/contract-eval/http-predictions.jsonl, http-score.json, smoke-first.jsonl, smoke-first-manifest.json, budget.sqlite and budget-responses/. The verification server was stopped afterward. The source/rule fingerprint is recorded in every prediction.
 
+## Legal HTTP verification on code checkpoint ed8ad48
+
+Four additional approved tuning inputs exercised all four legal rule families through the real localhost HTTP endpoint: B-0071 (NY remedy exclusivity), A-2036 (DE stipulated damages), A-3031 (NY warranty disclaimer), B-0182 (DE contractual limitation period). All four requests completed. The compound example produced five total gold positives across these cases: all five identities and evidence locations matched; all four expected legal authorities matched. Two extra findings remained. Exact-case correctness was 2/4. No clean legal controls were included in this small engineering check, so it does not establish legal false-alarm performance or general legal accuracy.
+
+This run uses the catalogue with explicit authority jurisdictions and filtered source references. Keep it separate from the initial six-case run, whose earlier catalogue is preserved in .cache/contract-eval/http-snapshot. Raw latest predictions and score: .cache/contract-eval/legal-http-predictions.jsonl and legal-http-score.json.
+
+Total across the initial probe and both HTTP checks: 34 requests, 161,210 reported input tokens, estimated direct charge $0.00677082. Historical pre-dispatch reservation bounds sum to $2.628528504. All 34 requests reconciled successfully; no unknown billing outcomes. The same persistent ledger was used throughout and the server was stopped afterward. No more live verification is needed for this delivery.
+
 ## Remaining
 
-Complete 1,560-case corpus, sole-reviewer acceptance, final quota/source/offset/split/duplicate checks, legal-case live smoke and final delivery. No publication or production deployment performed.
+Complete 1,560-case corpus, sole-reviewer acceptance, final quota/source/offset/split/duplicate checks, final delivery. No publication or production deployment performed.

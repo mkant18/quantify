@@ -84,7 +84,7 @@ model present, production        → continues                       exit 0
 one weight file missing, production → "Refusing…"                  exit 1
 ```
 
-## 5. Diff audit (`git diff --stat cbef313`: 12 tracked files +208 / −33, plus `conftest.py` and this file)
+## 5. Diff audit (`git diff --stat cbef313`: 16 files +368 / −33, including `conftest.py`, `vercel-build.sh`, `.gitattributes` and this file)
 
 | Check | Answer |
 |---|---|
@@ -103,6 +103,10 @@ one weight file missing, production → "Refusing…"                  exit 1
   further requests after a failed part) was checked through `runParts` only, not in a browser.
 - **The guard's production path ran only in a local `sh`.** Vercel's docs state `git.deploymentEnabled` per branch; they do
   not state that CLI deploys are unaffected. The merge is the first real test; rollback target `quantify-demo-o8kuwcr5p`.
+- The preview build log on `9f6a424` prints `vercel-build: VERCEL_ENV=preview`, so the guard's input is set at build time.
+- Second evidence review of the fixes (read-only): no blocking defects. Left as found: an empty-string or `false` reported
+  cost is stored as a reported $0 instead of falling back to list price; an absurdly large token count is not bounded;
+  `RemoteEmbedder` reads `usage` from a non-dict body before `record` can guard it (already there before this round).
 - **None of these fixes is live** until a CLI production deploy, which needs Michael's yes.
 - F3's race is a few Python statements wide; it was never observed in production. The test proves the lock, not the crash.
 - `lru_cache` takes no lock: two simultaneous first `/health` calls can each build the model once.

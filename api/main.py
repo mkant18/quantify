@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from .repo import _format_flag, get_repo
+from pipeline.defects import DefectDetector, DefectInput
 
 app = FastAPI(title="Quantify demo API")
 app.add_middleware(
@@ -16,6 +17,28 @@ app.add_middleware(
     allow_headers=["*"],
 )
 _repo = None
+_defect_detector = None
+
+
+def defect_detector():
+    """Keyed inference is opt-in and uses a persistent $5-or-less budget ledger."""
+    global _defect_detector
+    if _defect_detector is None:
+        import os
+        from pathlib import Path
+        from pipeline.eval.budget import make_client
+        try:
+            limit = float(os.getenv("DEFECT_BUDGET_USD", "0"))
+        except ValueError as exc:
+            raise HTTPException(503, "Invalid DEFECT_BUDGET_USD configuration.") from exc
+        if not 0 < limit <= 5:
+            raise HTTPException(503, "Defect inference requires DEFECT_BUDGET_USD greater than 0 and at most 5.")
+        try:
+            client = make_client(limit, Path(os.getenv("DEFECT_BUDGET_LEDGER", ".cache/contract-eval/budget.sqlite")))
+            _defect_detector = DefectDetector(client)
+        except Exception as exc:
+            raise HTTPException(503, f"Defect backend unavailable: {type(exc).__name__}") from exc
+    return _defect_detector
 
 
 def repo():
@@ -76,6 +99,16 @@ def analyze(body: ScoreIn, user=Depends(current_user)):
 @app.post("/specialists")
 def specialists(body: ScoreIn, user=Depends(current_user)):
     return repo().specialists(body.text)
+
+
+@app.post("/defects")
+def defects(body: DefectInput, user=Depends(current_user)):
+    try:
+        result = defect_detector().analyze(body)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    # Raw typed answers remain in evaluation artifacts, not the product response.
+    return {k: v for k, v in result.items() if k != "raw"}
 
 
 @app.get("/patterns")

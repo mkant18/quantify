@@ -119,26 +119,14 @@ class MemoryRepo:
         return self._flags
 
     def match(self, text: str) -> dict | None:
-        """No-DB fallback: keyword match to a SYNTHETIC flag of the type, or a synthetic fallback template."""
+        """No-DB fallback: only a SYNTHETIC flag of the actual matched type."""
         t = text.lower()
         for ctype, words in _KEYWORDS.items():
             if any(w in t for w in words):
                 found = next((f for f in self._flags if f["clause_type"] == ctype), None)
                 if found:
                     return found
-                base = deepcopy(self._flags[0] if self._flags else _SAMPLE_FLAG)
-                base.update({
-                    "pattern_id": f"{ctype.lower().replace(' ', '_')}_0",
-                    "clause_type": ctype,
-                    "pattern_label": f"{ctype}: wording family (synthetic fallback)",
-                    "similarity": 0.75,
-                    "model_run": "SYNTHETIC-fallback",
-                    "verification": {
-                        "status": "single_model",
-                        "summary": "Keyword fallback match (Postgres offline).",
-                    },
-                })
-                return base
+                return None
         return None
 
     def analyze(self, text: str) -> dict:
@@ -362,8 +350,16 @@ class PgRepo(MemoryRepo):
     def _strip_heading(text: str) -> str:
         """Strip leading numbered section headings (e.g. '3. Limitation of Liability.') so titles don't mask body carve-outs."""
         import re
-        body = re.sub(r"^\s*(?:#+\s*)?(?:(?:section|article)\s+[\dIVXivx]+|\d+(?:\.\d+)*[.)]?)\s+[^.\n:]{2,80}[.:]\s*", "", text, flags=re.I)
-        return body or text
+        match = re.match(r"^\s*(?:#+\s*)?(?:(?:section|article)\s+[\dIVXivx]+|\d+(?:\.\d+)*[.)]?)\s+([^.\n:]{2,80})[.:]\s*", text, flags=re.I)
+        if not match:
+            return text
+        # Only recognized noun headings are stripped. Unknown/operative prose is preserved.
+        heading = match.group(1).strip().casefold()
+        headings = {"limitation of liability", "limitations of liability", "liability", "indemnification",
+                    "confidentiality", "termination", "termination for convenience", "term and renewal",
+                    "non-compete", "exclusivity", "liquidated damages", "change of control", "force majeure",
+                    "governing law", "notices", "payment", "fees", "warranties", "dispute resolution"}
+        return (text[match.end():] or text) if heading in headings else text
 
     def _classify_encoder(self, text: str) -> dict | None:
         enc = self._get_encoder()

@@ -1,0 +1,101 @@
+{
+  "version": "1.0",
+  "authorities": [
+    {
+      "id": "NY_UCC_316",
+      "title": "New York UCC § 2-316: Exclusion or modification of warranties",
+      "url": "https://www.nysenate.gov/legislation/laws/UCC/2-316",
+      "pinpoint": "Subsections (2) and (3)",
+      "rule_summary": "A written disclaimer under subsection (2) must name merchantability and be conspicuous to disclaim that warranty.",
+      "applicability": "Domestic B2B goods sale with a merchant seller and a written subsection (2) disclaimer.",
+      "exceptions": "Subsection (3) may apply for as-is wording, examination, and relevant commercial practice. Scope includes only the stated implied warranty.",
+      "effective_version": "New York Senate current text, site revision dated 2014-09-22",
+      "accessed_on": "2026-12-03",
+      "jurisdiction": "NY"
+    },
+    {
+      "id": "NY_UCC_718",
+      "title": "New York UCC § 2-718: Liquidation or limitation of damages",
+      "url": "https://www.nysenate.gov/legislation/laws/UCC/2-718",
+      "pinpoint": "Subsection (1)",
+      "rule_summary": "An unreasonably large stipulated remedy for breach is void as a penalty. Assess anticipated or actual loss, proof difficulty and access to an adequate remedy.",
+      "applicability": "Domestic B2B goods sale and a stipulated remedy for breach.",
+      "exceptions": "Exclude option prices and close reasonableness calls; assess proof difficulty and reasonably anticipated harm, including any offsets.",
+      "effective_version": "New York Senate current text, site revision dated 2014-09-22",
+      "accessed_on": "2026-12-03",
+      "jurisdiction": "NY"
+    },
+    {
+      "id": "NY_UCC_719",
+      "title": "New York UCC § 2-719: Contractual modification or limitation of remedy",
+      "url": "https://www.nysenate.gov/legislation/laws/UCC/2-719",
+      "pinpoint": "Subsections (1)(a) and (1)(b)",
+      "rule_summary": "Resort to a contractual remedy remains optional unless the parties expressly make it exclusive.",
+      "applicability": "Domestic B2B goods sale with a contractual remedy and an identified exclusivity requirement.",
+      "exceptions": "Subsections (2) and (3) address separate essential-purpose and unconscionability issues. Do not infer invalidity of the whole term.",
+      "effective_version": "New York Senate current text, site revision dated 2014-09-22",
+      "accessed_on": "2026-12-03",
+      "jurisdiction": "NY"
+    },
+    {
+      "id": "NY_UCC_725",
+      "title": "New York UCC § 2-725: Statute of limitations in contracts for sale",
+      "url": "https://www.nysenate.gov/legislation/laws/UCC/2-725",
+      "pinpoint": "Subsection (1)",
+      "rule_summary": "The period for a goods-sale breach action is four years. The original agreement can shorten it to at least one year and cannot extend it.",
+      "applicability": "Domestic B2B contracts for sale of goods and the actual suit-filing period in the original agreement.",
+      "exceptions": "Accrual, tolling and later litigation agreements require separate treatment. Contractual claim notice is distinct.",
+      "effective_version": "New York Senate current text, site revision dated 2014-09-22",
+      "accessed_on": "2026-12-03",
+      "jurisdiction": "NY"
+    },
+    {
+      "id": "DE_UCC_316",
+      "title": "6 Del. C. § 2-316: Exclusion or modification of warranties",
+      "url": "https://delcode.delaware.gov/title6/c002/sc03/index.html",
+      "pinpoint": "Subsections (2) and (3)",
+      "rule_summary": "A written disclaimer under subsection (2) must name merchantability and be conspicuous to disclaim that warranty.",
+      "applicability": "Domestic B2B goods sale with a merchant seller and a written subsection (2) disclaimer.",
+      "exceptions": "Subsection (3) may apply for as-is wording, examination, and relevant commercial practice. Scope includes only the stated implied warranty.",
+      "effective_version": "Delaware Code Online current text as accessed; §§ 2-718, 2-719 and 2-725 cite 55 Del. Laws, c. 349; § 2-316 includes later technical and statutory history",
+      "accessed_on": "2026-12-03",
+      "jurisdiction": "DE"
+    },
+    {
+      "id": "DE_UCC_718",
+      "title": "6 Del. C. § 2-718: Liquidation or limitation of damages",
+      "url": "https://delcode.delaware.gov/title6/c002/sc07/index.html",
+      "pinpoint": "Subsection (1)",
+      "rule_summary": "An unreasonably large stipulated remedy for breach is void as a penalty. Assess anticipated or actual loss, proof difficulty and access to an adequate remedy.",
+      "applicability": "Domestic B2B goods sale and a stipulated remedy for breach.",
+      "exceptions": "Exclude option prices and close reasonableness calls; assess proof difficulty and reasonably anticipated harm, including any offsets.",
+      "effective_version": "Delaware Code Online current text as accessed; §§ 2-718, 2-719 and 2-725 cite 55 Del. Laws, c. 349; § 2-316 includes later technical and statutory history",
+      "accessed_on": "2026-12-03",
+      "jurisdiction": "DE"
+    },
+    {
+      "id": "DE_UCC_719",
+      "title": "6 Del. C. § 2-719: Contractual modification or limitation of remedy",
+      "url": "https://delcode.delaware.gov/title6/c002/sc07/index.html",
+      "pinpoint": "Subsections (1)(a) and (1)(b)",
+      "rule_summary": "Resort to a contractual remedy remains optional unless the parties expressly make it exclusive.",
+      "applicability": "Domestic B2B goods sale with a contractual remedy and an identified exclusivity requirement.",
+      "exceptions": "Subsections (2) and (3) address separate essential-purpose and unconscionability issues. Do not infer invalidity of the whole term.",
+      "effective_version": "Delaware Code Online current text as accessed; §§ 2-718, 2-719 and 2-725 cite 55 Del. Laws, c. 349; § 2-316 includes later technical and statutory history",
+      "accessed_on": "2026-12-03",
+      "jurisdiction": "DE"
+    },
+    {
+      "id": "DE_UCC_725",
+      "title": "6 Del. C. § 2-725: Statute of limitations in contracts for sale",
+      "url": "https://delcode.delaware.gov/title6/c002/sc07/index.html",
+      "pinpoint": "Subsection (1)",
+      "rule_summary": "The period for a goods-sale breach action is four years. The original agreement can shorten it to at least one year and cannot extend it.",
+      "applicability": "Domestic B2B contracts for sale of goods and the actual suit-filing period in the original agreement.",
+      "exceptions": "Accrual, tolling and later litigation agreements require separate treatment. Contractual claim notice is distinct.",
+      "effective_version": "Delaware Code Online current text as accessed; §§ 2-718, 2-719 and 2-725 cite 55 Del. Laws, c. 349; § 2-316 includes later technical and statutory history",
+      "accessed_on": "2026-12-03",
+      "jurisdiction": "DE"
+    }
+  ]
+}

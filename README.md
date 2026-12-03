@@ -30,3 +30,9 @@ uv run pytest                                 # tests
 ```
 
 Downloads, the bake-off, the stats models and the Word add-in each have their own command in [docs/setup/runbook.md](docs/setup/runbook.md).
+
+## Contract defect benchmark
+
+The synthetic contract corpus is tracked directly in `benchmarks/contracts/`. Validate it offline with `python -m pipeline.eval validate`, or through the existing runner with `python -m pipeline.link.self_test --suite drafting validate`. Final validation enforces the full corpus and review quotas; partial authoring runs do not qualify as completion.
+
+The separate `POST /defects` endpoint reports rule-specific defects and context gaps. It requires an explicitly configured inference budget. See [benchmark usage and scoring](docs/setup/contract-benchmark.md) and [verification evidence](docs/evidence/contract-benchmark/VERIFY.md). The existing classification endpoints remain separate.

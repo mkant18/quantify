@@ -22,3 +22,5 @@ dist/
 # model caches and outputs
 .cache/
 *.nc
+.worktrees/
+benchmarks/contracts/staging/

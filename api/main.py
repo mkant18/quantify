@@ -50,6 +50,11 @@ def overview(user=Depends(current_user)):
     return repo().overview()
 
 
+@app.get("/graph")
+def graph(user=Depends(current_user)):
+    return repo().graph()
+
+
 @app.get("/flags")
 def flags(user=Depends(current_user)):
     return repo().flags()
@@ -84,11 +89,6 @@ def pattern_detail(pattern_id: str, user=Depends(current_user)):
     if detail is None:
         raise HTTPException(404, "pattern not found")
     return detail
-
-
-@app.get("/graph")
-def graph(clause_type: str | None = None, limit: int = Query(60, ge=10, le=250), user=Depends(current_user)):
-    return repo().graph(clause_type=clause_type, limit=limit)
 
 
 @app.get("/review")

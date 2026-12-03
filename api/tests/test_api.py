@@ -64,6 +64,33 @@ def test_score_through_postgres_patterns_and_estimates(db):
     assert r["model_run"] == "SYNTHETIC-test" and "twelve" in r["explanation"]
     assert not c.post("/score", json={"text": "Governing law is Ontario."}).json()["matched"]
 
+    # Guard: the encoder's type decides whether a close-enough family is trusted.
+    class Enc:
+        def __init__(self, label):
+            self.label = label
+
+        def classify(self, text, labels=None):
+            return {"label": self.label, "score": 0.9, "backend": "stub"}
+
+    cap = {"text": "In no event shall liability exceed the fees paid in the prior 12 months."}
+    main._repo._encoder = Enc("Change Of Control")  # a type with no families here: abstain
+    assert not c.post("/score", json=cap).json()["matched"]
+    # The encoder decides the type (decision 39): the Cap family is never shown for a clause it reads as another type.
+    main._repo._encoder = Enc("Uncapped Liability")
+    assert not c.post("/score", json=cap).json()["matched"]
+    main._repo._encoder = Enc("Cap On Liability")
+    r = c.post("/score", json=cap).json()
+    assert r["matched"] and r["pattern_id"] == pid and r["unusual_wording"] is False
+    # Right type but between the floor (0.4) and the typical cut (0.6): flagged and marked as unusual wording.
+    r = c.post("/score", json={"text": "The total liability of the supplier shall not exceed the fees."}).json()
+    assert r["matched"] and r["pattern_id"] == pid and 0.4 <= r["similarity"] < 0.6 and r["unusual_wording"] is True
+    # Right type but below the floor: abstain.
+    assert not c.post("/score", json={"text": "Liability of each party is limited to the fees paid."}).json()["matched"]
+    main._repo._encoder = False  # no encoder weights: nearest family of any type above the 0.6 cut, as before
+    r = c.post("/score", json=cap).json()
+    assert r["matched"] and r["pattern_id"] == pid and "encoder_classification" not in r
+    assert not c.post("/score", json={"text": "The total liability of the supplier shall not exceed the fees."}).json()["matched"]
+
 
 def test_review_flow_on_postgres(db):
     """Approve / reject / edit change `attribution` rows, and the queue shows only what is still proposed. No commit inside the repo."""
@@ -102,6 +129,11 @@ def test_overview_patterns_and_analyze_memory(c):
     assert det["pattern"]["pattern_id"] == pid
     assert c.get("/patterns/nonexistent-id").status_code == 404
 
+    g = c.get("/graph").json()
+    ids = {n["id"] for n in g["nodes"]}
+    assert {n["kind"] for n in g["nodes"]} == {"type", "family"} and len(ids) == len(g["nodes"])
+    assert g["edges"] and all(e["source"] in ids and e["target"] in ids for e in g["edges"])
+
     contract = "1. Efforts. Supplier shall use best efforts to deliver.\n2. Law. Governing law is Delaware."
     res = c.post("/analyze", json={"text": contract}).json()
     assert res["total_clauses"] == 2 and res["flagged_count"] == 1 and res["abstained_count"] == 1
@@ -137,6 +169,31 @@ def test_overview_patterns_and_analyze_postgres(db):
     det = c.get(f"/patterns/{pats[0]['pattern_id']}").json()
     assert len(det["members"]) >= 2 and det["members"][0]["contract_title"] == "Master Supply Agreement"
 
+    # Graph view: a model-proposed dispute link attaches to the wording family, never to the contract; rejected links vanish.
+    ci = db.execute("SELECT clause_instance_id FROM clause_pattern_member LIMIT 1").fetchone()[0]
+    did = db.execute("INSERT INTO dispute (source_id, forum, docket) VALUES (%s,'ASBCA','ASBCA 1') RETURNING id", (sid,)).fetchone()[0]
+    aid = db.execute("INSERT INTO attribution (dispute_id, clause_instance_id, role, judge_type, created_by) "
+                     "VALUES (%s,%s,'primary','model','t') RETURNING id", (did, ci)).fetchone()[0]
+    # A second, weaker proposal for the same dispute and clause must not draw a second edge.
+    db.execute("INSERT INTO attribution (dispute_id, clause_instance_id, role, judge_type, created_by, confidence) "
+               "VALUES (%s,%s,'contributing','model','t',0.1)", (did, ci))
+    db.execute("UPDATE attribution SET confidence = 0.9 WHERE id = %s", (aid,))
+    g = c.get("/graph").json()
+    kind = {n["id"]: n["kind"] for n in g["nodes"]}
+    assert len(kind) == len(g["nodes"]) and set(kind.values()) == {"type", "family", "contract", "dispute"}
+    assert all(e["source"] in kind and e["target"] in kind for e in g["edges"])
+    assert sum(k == "family" for k in kind.values()) == len(pids) and f"c:{cid}" in kind
+    att = [e for e in g["edges"] if e["kind"] == "attribution"]
+    assert len(att) == 1 and att[0]["source"] == f"d:{did}" and kind[att[0]["target"]] == "family" and att[0]["status"] == "proposed"
+    assert att[0]["role"] == "primary" and att[0]["confidence"] == 0.9 and att[0]["judge"] == "model"
+    assert next(n for n in g["nodes"] if n["id"] == f"c:{cid}")["source"] == "cuad"
+    assert not any({kind[e["source"]], kind[e["target"]]} == {"dispute", "contract"} for e in g["edges"])
+    assert sum(e["clauses"] for e in g["edges"] if e["kind"] == "member") == len(CAP + UNCAPPED)
+    assert g["meta"]["disputes_total"] == 1
+    db.execute("UPDATE attribution SET status = 'rejected' WHERE dispute_id = %s", (did,))
+    g = c.get("/graph").json()
+    assert not [e for e in g["edges"] if e["kind"] == "attribution"] and not [n for n in g["nodes"] if n["kind"] == "dispute"]
+
     contract = (
         "1. Limitation of Liability. In no event shall liability exceed the fees paid in the prior 12 months.\n"
         "2. Governing Law. This Agreement is governed by the laws of the State of New York."
@@ -145,15 +202,10 @@ def test_overview_patterns_and_analyze_postgres(db):
     assert res["total_clauses"] == 2 and res["flagged_count"] == 1 and res["abstained_count"] == 1
     assert res["clauses"][0]["flag"]["clause_type"] == "Cap On Liability"
 
-    g = c.get("/graph").json()
-    assert g["summary"]["clause_types"] >= 2
-    assert g["summary"]["patterns"] == len(pids)
-    assert g["summary"]["contracts"] >= 1
-    assert any(e["kind"] == "APPEARS_IN" for e in g["edges"])
 
 
 def test_graph_memory_repo():
     main._repo = MemoryRepo()
     c = TestClient(main.app)
     g = c.get("/graph").json()
-    assert "nodes" in g and "edges" in g and g["summary"]["patterns"] >= 1
+    assert "nodes" in g and "edges" in g and any(n["kind"] == "family" for n in g["nodes"])

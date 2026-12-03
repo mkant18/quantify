@@ -126,3 +126,28 @@ def test_get_embedder_accepts_repo_id(monkeypatch):
     seen = []
     monkeypatch.setitem(embed.REGISTRY, "qwen3-0.6b", lambda n: seen.append(n) or n)
     assert embed.get_embedder(embed.LOCAL["qwen3-0.6b"]) == "qwen3-0.6b" and seen == ["qwen3-0.6b"]
+
+
+def test_bakeoff_type_score_counts_abstain_as_right_only_out_of_scope():
+    from pipeline.models.bakeoff_type import score, vote
+    gold = ["A", "A", "B", "Z", "Z"]          # Z has no families
+    pred = ["A", "B", None, "A", "Z"]         # right, wrong type, in-scope abstain, false flag, unindexed label = abstain
+    m = score(pred, gold, {"A", "B"}, also=[{"A"}, {"A", "B"}, {"B"}, {"Z"}, {"Z"}])
+    assert m["right"] == 2 / 5 and m["in_scope_right"] == 1 / 3 and m["in_scope_wrong_type"] == 1 / 3
+    assert m["in_scope_abstain"] == 1 / 3 and m["out_of_scope_false_flag"] == 0.5 and m["right_lenient"] == 3 / 5
+    assert vote([["A", "B"], ["C", "C"], ["C", None]]) == ["C", "B"]  # plurality; a tie goes to the first arm
+
+
+def test_bakeoff_flaws_inverts_protective_questions_and_labels_are_well_formed():
+    from pipeline.models import bakeoff_flaws as bf
+
+    class Client:
+        def ask(self, state, questions):
+            assert list(questions) == [k for k, *_ in bf.FLAWS] and "clause" in state
+            return {k: {"noul": 0.9} for k in questions}
+
+    assert bf.ask(Client(), "x") == [0.9, 0.9, 1 - 0.9, 1 - 0.9, 1 - 0.9]  # the last three ask for the protective term
+    assert all(len(g) == len(bf.FLAWS) and set(g) <= {"0", "1"} for _, g in bf.CASES) and bf.CASES[0][1] == "11111"
+    assert bf.keyword(bf.CASES[0][0]) == [1.0, 1.0, 1.0, 1.0, 0.0]  # the regex reads "without refund" as a refund: its known miss
+    perfect = [[float(c) for c in g] for _, g in bf.CASES]
+    assert bf.report(perfect)["accuracy"] == 1.0 and bf.report(perfect)["test_clause_flaws_found"] == 5

@@ -28,6 +28,7 @@ export type Score = {
   alternatives?: AlternativePattern[]
   encoder_classification?: { label: string; score: number; backend: string }
   verification?: { status: 'verified' | 'divergent' | 'single_model'; summary: string }
+  unusual_wording?: boolean
 }
 
 export type SpecialistClassification = {
@@ -132,32 +133,6 @@ export type ReviewItem = {
   created_by?: string | null
   pattern_id?: number | string | null
   pattern_label?: string | null
-}
-
-export type GraphNode = {
-  id: string
-  kind: 'clause_type' | 'pattern' | 'contract' | 'dispute'
-  label: string
-  meta: Record<string, unknown>
-}
-
-export type GraphEdge = {
-  source: string
-  target: string
-  kind: 'HAS_PATTERN' | 'APPEARS_IN' | 'ATTRIBUTED_TO'
-  label?: string
-}
-
-export type GraphResponse = {
-  nodes: GraphNode[]
-  edges: GraphEdge[]
-  summary: {
-    clause_types: number
-    patterns: number
-    contracts: number
-    disputes: number
-    edges: number
-  }
 }
 
 export const MODEL_GUIDE: { id: string; name: string; kind: string; job: string; details: string }[] = [

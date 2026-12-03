@@ -113,5 +113,5 @@ Database tests skip with a reason when Postgres is not reachable.
 
 - Runs end to end on Postgres: Check a clause embeds the text, matches a real CUAD wording family (or abstains below cosine 0.6), and shows the typical clause, a template explanation and estimate intervals (SYNTHETIC outcomes, labelled). The review queue shows Jev's 18 ASBCA link proposals with verbatim evidence; approve, reject and edit persist. Evidence: `docs/evidence/2026-12-02-specialist-models/VERIFY.md`.
 - Loaded: 1,140 sources, 515 contracts, 71,251 clauses, 1,222,005 disputes (FJC, ASBCA, CourtListener; CBCA texts not parsed; decision 27).
-- Bake-offs done for every job (including ScaleDown classify-1 and extract; no pick changed, decision 36); picks in `specialist-bakeoff-results.md`. The fine-tuned clause-type encoders are saved under `data/derived/models/` but are not yet wired into `/score` (the matched pattern supplies the type).
+- Bake-offs done for every job (including ScaleDown classify-1 and extract; no pick changed, decision 36); picks in `specialist-bakeoff-results.md`. The fine-tuned clause-type encoders are saved under `data/derived/models/`; since decision 39 Legal-BERT decides the clause type in `/score` and `/analyze`, and the wording family is the nearest one of that type.
 - Not run: the EDGAR pull (needs a contact), Kanon (no key), Word sideload.

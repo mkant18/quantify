@@ -3,6 +3,7 @@ import { useState } from 'react'
 const API = import.meta.env.VITE_API_URL ?? 'http://localhost:8000'
 
 type Score = {
+  unusual_wording?: boolean
   matched: boolean
   message?: string
   pattern_id?: string
@@ -69,6 +70,7 @@ export default function App() {
         {res?.matched && res.rate && (
           <article className="flag">
             <h2>Flag: {res.clause_type}</h2>
+            {res.unusual_wording && <p>Unusual wording: unlike any known family of this type, so the figures below may not apply.</p>}
             <p>
               Dispute rate {pct(res.rate.per_contract_year)} per contract-year (90% interval{' '}
               {pct(res.rate.interval_90[0])} to {pct(res.rate.interval_90[1])}).

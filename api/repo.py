@@ -60,7 +60,7 @@ def _format_flag(f: dict) -> dict:
         "matched": True,
         "pattern_id": f["pattern_id"],
         "clause_type": f["clause_type"],
-        **{k: f[k] for k in ("pattern_label", "similarity", "margin", "exemplar", "explanation", "model_run", "alternatives", "encoder_classification", "verification") if k in f},
+        **{k: f[k] for k in ("pattern_label", "similarity", "margin", "exemplar", "explanation", "model_run", "alternatives", "encoder_classification", "verification", "unusual_wording") if k in f},
         "rate": {
             "per_contract_year": f["rate_per_contract_year"],
             "interval_90": f["rate_interval_90"],
@@ -207,73 +207,16 @@ class MemoryRepo:
         alts = [x for x in pats if x["clause_type"] == p["clause_type"] and str(x["pattern_id"]) != str(pattern_id)][:5]
         return {"pattern": p, "members": [], "alternatives": alts}
 
-    def graph(self, clause_type: str | None = None, limit: int = 60) -> dict:
-        """Build a node-and-edge view of clause types -> wording families -> disputes (in-memory fallback)."""
-        pats = self.patterns(clause_type=clause_type)[:limit]
-        nodes: dict[str, dict] = {}
-        edges: list[dict] = []
-
-        for p in pats:
-            ct = p["clause_type"]
-            ct_id = f"ct:{ct}"
-            if ct_id not in nodes:
-                nodes[ct_id] = {
-                    "id": ct_id,
-                    "kind": "clause_type",
-                    "label": ct,
-                    "meta": {"pattern_count": 0, "clause_count": 0},
-                }
-            nodes[ct_id]["meta"]["pattern_count"] += 1
-            nodes[ct_id]["meta"]["clause_count"] += p["member_count"]
-
-            pid = f"pat:{p['pattern_id']}"
-            nodes[pid] = {
-                "id": pid,
-                "kind": "pattern",
-                "label": p["label"],
-                "meta": {
-                    "pattern_id": p["pattern_id"],
-                    "clause_type": ct,
-                    "member_count": p["member_count"],
-                    "rate": p["rate"]["per_contract_year"],
-                    "severity_median": p["severity"]["median"],
-                    "exemplar": p.get("exemplar"),
-                },
-            }
-            edges.append({"source": ct_id, "target": pid, "kind": "HAS_PATTERN"})
-
-        for r in self._review:
-            if clause_type and r.get("clause_type") != clause_type:
-                continue
-            did = f"disp:{r['id']}"
-            nodes[did] = {
-                "id": did,
-                "kind": "dispute",
-                "label": r["dispute"],
-                "meta": {
-                    "forum": r.get("forum"),
-                    "role": r["role"],
-                    "status": r.get("status"),
-                    "confidence": r.get("confidence"),
-                    "evidence_text": r.get("evidence_text"),
-                    "severity_band": r.get("severity_band"),
-                },
-            }
-            pat_id = f"pat:{r['pattern_id']}" if r.get("pattern_id") is not None else None
-            if pat_id and pat_id in nodes:
-                edges.append({"source": did, "target": pat_id, "kind": "ATTRIBUTED_TO", "label": r["role"]})
-
-        return {
-            "nodes": list(nodes.values()),
-            "edges": edges,
-            "summary": {
-                "clause_types": sum(1 for n in nodes.values() if n["kind"] == "clause_type"),
-                "patterns": sum(1 for n in nodes.values() if n["kind"] == "pattern"),
-                "contracts": sum(1 for n in nodes.values() if n["kind"] == "contract"),
-                "disputes": sum(1 for n in nodes.values() if n["kind"] == "dispute"),
-                "edges": len(edges),
-            },
-        }
+    def graph(self) -> dict:
+        """Nodes and edges for the graph view: clause type -> wording family (-> contract, dispute on Postgres)."""
+        pats = self.patterns()
+        nodes = [{"id": f"t:{t}", "kind": "type", "label": t} for t in sorted({p["clause_type"] for p in pats})]
+        nodes += [{"id": f"f:{p['pattern_id']}", "kind": "family", "label": p["label"], "clause_type": p["clause_type"],
+                   "member_count": p["member_count"], "exemplar": p.get("exemplar"), "model_run": p.get("model_run"),
+                   "rate": p["rate"]["per_contract_year"], "rate_interval_90": p["rate"]["interval_90"],
+                   "severity_median": p["severity"]["median"]} for p in pats]
+        edges = [{"source": f"t:{p['clause_type']}", "target": f"f:{p['pattern_id']}", "kind": "has_family"} for p in pats]
+        return {"nodes": nodes, "edges": edges, "meta": {"repo": self.name, "disputes_total": 0}}
 
     def overview(self) -> dict:
         by_status = {}
@@ -426,27 +369,20 @@ class PgRepo(MemoryRepo):
         enc = self._get_encoder()
         if not enc:
             return None
-        from pipeline.link.patterns import DEMO_TYPES
-        res = enc.classify(self._strip_heading(text), labels=DEMO_TYPES)
+        res = enc.classify(self._strip_heading(text))  # all CUAD labels, including out-of-scope types
         return {"label": res["label"], "score": round(res["score"], 3), "backend": res["backend"]}
 
     def _match_vec(self, text: str, vec) -> dict | None:
         from pipeline.link import patterns
         from pipeline.models.explain import TemplateExplainer
-        min_sim = float(os.getenv("MATCH_MIN_SIM", patterns.MIN_SIM))
-        m = patterns.match(self.conn, vec, self.version, min_sim=min_sim)
+        typical = float(os.getenv("MATCH_MIN_SIM", patterns.MIN_SIM))
         enc_cls = self._classify_encoder(text)
-        corroborated = False
-        if m is None and enc_cls and enc_cls["score"] >= 0.65:
-            m_soft = patterns.match(self.conn, vec, self.version, min_sim=min(0.50, min_sim))
-            if m_soft and m_soft["clause_type"] == enc_cls["label"]:
-                m = m_soft
-                corroborated = True
-            elif enc_cls["score"] >= 0.75:
-                m_typed = patterns.match(self.conn, vec, self.version, min_sim=0.45, clause_type=enc_cls["label"])
-                if m_typed:
-                    m = m_typed
-                    corroborated = True
+        if enc_cls:
+            # The encoder decides the type (decision 39: 0.78 of in-scope held-out clauses right, against 0.49 for the nearest
+            # family); the family only supplies the exemplar and statistics. A type with no families abstains.
+            m = patterns.match(self.conn, vec, self.version, min_sim=patterns.FLOOR_SIM, clause_type=enc_cls["label"])
+        else:  # no encoder weights: nearest family of any type, above the cut
+            m = patterns.match(self.conn, vec, self.version, min_sim=typical)
         f = m and self._estimates().get(m["pattern_id"])
         if not f:
             return None
@@ -464,19 +400,13 @@ class PgRepo(MemoryRepo):
             "exemplar": m["exemplar"],
             "explanation": TemplateExplainer().explain(text, m["exemplar"] or "")["text"],
             "alternatives": self._alternatives_for(m["clause_type"], m["pattern_id"], limit=2),
+            "unusual_wording": m["similarity"] < typical,  # right type, but no family is close: statistics may not apply
         }
         if enc_cls:
             out["encoder_classification"] = enc_cls
-            agrees = enc_cls["label"] == m["clause_type"]
             out["verification"] = {
-                "status": "verified" if agrees else "divergent",
-                "summary": (
-                    f"Corroborated match: embedding similarity ({m['similarity']:.2f}) was below {min_sim:.2f}, but legal-bert-base-cuad strongly confirmed {m['clause_type']} ({enc_cls['score']:.0%})."
-                    if corroborated
-                    else f"Verified: Embedding match and legal-bert-base-cuad both agree on {m['clause_type']}."
-                    if agrees
-                    else f"Cross-check needed: Embedding matched {m['clause_type']}, while legal-bert-base-cuad predicted {enc_cls['label']} ({enc_cls['score']:.0%})."
-                ),
+                "status": "single_model",
+                "summary": f"Legal-BERT classified this as {enc_cls['label']} ({enc_cls['score']:.0%}); Qwen selected a wording family within that type. This is not an independent cross-check.",
             }
         else:
             out["verification"] = {
@@ -563,13 +493,13 @@ class PgRepo(MemoryRepo):
             enc = self._get_encoder()
             if not enc:
                 raise RuntimeError("legal-bert-base-cuad weights not found")
-            return enc.classify(self._strip_heading(text), labels=DEMO_TYPES)
+            return enc.classify(self._strip_heading(text))
 
         def cls_rob():
             rob = self._get_roberta_encoder()
             if not rob:
                 raise RuntimeError("roberta-large-cuad weights not found")
-            return rob.classify(self._strip_heading(text), labels=DEMO_TYPES)
+            return rob.classify(self._strip_heading(text))
 
         def ext_sd():
             return ScaleDownExtractor().extract(text)
@@ -711,127 +641,49 @@ class PgRepo(MemoryRepo):
         alts = [x for x in pats if x["clause_type"] == p["clause_type"] and x["pattern_id"] != pid][:5]
         return {"pattern": p, "members": members, "alternatives": alts}
 
-    def graph(self, clause_type: str | None = None, limit: int = 60) -> dict:
-        """Build a live graph of clause types -> wording families -> CUAD contracts & attributed disputes from Postgres."""
+    def graph(self) -> dict:
+        g = super().graph()
+        fams = {n["id"] for n in g["nodes"] if n["kind"] == "family"}
         if not self._estimates():
-            return super().graph(clause_type=clause_type, limit=limit)
-        pats = self.patterns(clause_type=clause_type)[:limit]
-        nodes: dict[str, dict] = {}
-        edges: list[dict] = []
-        pat_ids = []
-
-        for p in pats:
-            ct = p["clause_type"]
-            ct_id = f"ct:{ct}"
-            if ct_id not in nodes:
-                nodes[ct_id] = {
-                    "id": ct_id,
-                    "kind": "clause_type",
-                    "label": ct,
-                    "meta": {"pattern_count": 0, "clause_count": 0},
-                }
-            nodes[ct_id]["meta"]["pattern_count"] += 1
-            nodes[ct_id]["meta"]["clause_count"] += p["member_count"]
-
-            pid_num = int(p["pattern_id"])
-            pat_ids.append(pid_num)
-            pid = f"pat:{pid_num}"
-            nodes[pid] = {
-                "id": pid,
-                "kind": "pattern",
-                "label": p["label"],
-                "meta": {
-                    "pattern_id": pid_num,
-                    "clause_type": ct,
-                    "member_count": p["member_count"],
-                    "rate": p["rate"]["per_contract_year"],
-                    "severity_median": p["severity"]["median"],
-                    "exemplar": p.get("exemplar"),
-                },
-            }
-            edges.append({"source": ct_id, "target": pid, "kind": "HAS_PATTERN"})
-
-        if pat_ids:
-            contract_rows = self.conn.execute(
-                """SELECT DISTINCT ON (m.pattern_id, ct.id)
-                          m.pattern_id, ct.id, COALESCE(ct.title, ct.external_id), ct.governing_law, m.similarity
-                   FROM clause_pattern_member m
-                   JOIN clause_instance c ON c.id = m.clause_instance_id
-                   JOIN contract ct ON ct.id = c.contract_id
-                   WHERE m.pattern_version = %s AND m.pattern_id = ANY(%s)
-                   ORDER BY m.pattern_id, ct.id, m.similarity DESC""",
-                (self.version, pat_ids),
-            ).fetchall()
-            # Keep top 2 contracts per pattern so the graph stays legible while still showing real provenance
-            per_pat: dict[int, int] = {}
-            for pat_num, cid, title, gov_law, sim in contract_rows:
-                if per_pat.get(pat_num, 0) >= 2:
-                    continue
-                per_pat[pat_num] = per_pat.get(pat_num, 0) + 1
-                c_node_id = f"con:{cid}"
-                if c_node_id not in nodes:
-                    nodes[c_node_id] = {
-                        "id": c_node_id,
-                        "kind": "contract",
-                        "label": title[:48] + ("…" if len(title) > 48 else ""),
-                        "meta": {"contract_id": cid, "title": title, "governing_law": gov_law},
-                    }
-                edges.append({
-                    "source": f"pat:{pat_num}",
-                    "target": c_node_id,
-                    "kind": "APPEARS_IN",
-                    "label": f"sim {float(sim):.2f}",
-                })
-
-        # Add attributed disputes (ASBCA/etc.) linked to their clause_pattern or clause_type
-        attr_rows = self.conn.execute(
-            """SELECT a.id, d.docket, d.forum, a.role, a.status, a.confidence,
-                      ci.clause_type, m.pattern_id, ct.id, COALESCE(ct.title, ct.external_id),
-                      s.band
-               FROM attribution a
-               JOIN dispute d ON d.id = a.dispute_id
-               LEFT JOIN clause_instance ci ON ci.id = a.clause_instance_id
-               LEFT JOIN contract ct ON ct.id = ci.contract_id
-               LEFT JOIN clause_pattern_member m ON m.clause_instance_id = ci.id AND m.pattern_version = %s
-               LEFT JOIN LATERAL (SELECT band FROM dispute_severity WHERE dispute_id = a.dispute_id ORDER BY id DESC LIMIT 1) s ON true
-               ORDER BY a.id""",
-            (self.version,),
-        ).fetchall()
-        from pipeline.link.severity import LABELS as SEV_LABELS
-        for aid, docket, forum, role, status, conf, ctype, m_pid, cid, ctitle, sev_band in attr_rows:
-            if clause_type and ctype != clause_type:
+            return g
+        # One edge per (family, contract): how many of the contract's clauses sit in the family.
+        seen = set()
+        for pid, cid, title, ext, law, src, corpus, n, sim in self.conn.execute(
+                """SELECT m.pattern_id, ct.id, ct.title, ct.external_id, ct.governing_law, s.kind, ct.is_corpus,
+                          count(*), max(m.similarity)
+                   FROM clause_pattern_member m JOIN clause_instance c ON c.id = m.clause_instance_id
+                   JOIN contract ct ON ct.id = c.contract_id JOIN source s ON s.id = ct.source_id
+                   WHERE m.pattern_version = %s GROUP BY m.pattern_id, ct.id, s.kind ORDER BY ct.id, m.pattern_id""",
+                (self.version,)).fetchall():
+            if f"f:{pid}" not in fams:
                 continue
-            d_node_id = f"disp:{aid}"
-            nodes[d_node_id] = {
-                "id": d_node_id,
-                "kind": "dispute",
-                "label": docket,
-                "meta": {
-                    "attribution_id": aid,
-                    "forum": forum,
-                    "role": role,
-                    "status": status,
-                    "confidence": conf,
-                    "clause_type": ctype,
-                    "severity_band": None if sev_band is None else SEV_LABELS[sev_band],
-                },
-            }
-            if m_pid is not None and f"pat:{m_pid}" in nodes:
-                edges.append({"source": d_node_id, "target": f"pat:{m_pid}", "kind": "ATTRIBUTED_TO", "label": role})
-            elif ctype and f"ct:{ctype}" in nodes:
-                edges.append({"source": d_node_id, "target": f"ct:{ctype}", "kind": "ATTRIBUTED_TO", "label": role})
-
-        return {
-            "nodes": list(nodes.values()),
-            "edges": edges,
-            "summary": {
-                "clause_types": sum(1 for n in nodes.values() if n["kind"] == "clause_type"),
-                "patterns": sum(1 for n in nodes.values() if n["kind"] == "pattern"),
-                "contracts": sum(1 for n in nodes.values() if n["kind"] == "contract"),
-                "disputes": sum(1 for n in nodes.values() if n["kind"] == "dispute"),
-                "edges": len(edges),
-            },
-        }
+            if cid not in seen:
+                seen.add(cid)
+                g["nodes"].append({"id": f"c:{cid}", "kind": "contract", "label": title or ext, "governing_law": law,
+                                   "source": src, "is_corpus": corpus})
+            g["edges"].append({"source": f"f:{pid}", "target": f"c:{cid}", "kind": "member", "clauses": n,
+                               "similarity": round(float(sim), 3)})
+        # A dispute links to the wording family its model-proposed clause belongs to, never to the contract:
+        # the clause is a corpus look-alike, the contract itself was not litigated (dispute_contract is empty).
+        seen, pairs = set(), set()
+        for did, docket, forum, pid, status, role, conf, ev, judge in self.conn.execute(
+                """SELECT d.id, d.docket, d.forum, m.pattern_id, a.status, a.role, a.confidence, a.evidence_text, a.judge_type
+                   FROM attribution a JOIN dispute d ON d.id = a.dispute_id
+                   JOIN clause_pattern_member m ON m.clause_instance_id = a.clause_instance_id AND m.pattern_version = %s
+                   WHERE a.status <> 'rejected' AND a.role <> 'none'
+                   ORDER BY (a.status IN ('approved','edited')) DESC, a.confidence DESC NULLS LAST, a.id""",
+                (self.version,)).fetchall():
+            # One edge per (dispute, family): the reviewed row if there is one, else the most confident.
+            if f"f:{pid}" not in fams or (did, pid) in pairs:
+                continue
+            pairs.add((did, pid))
+            if did not in seen:
+                seen.add(did)
+                g["nodes"].append({"id": f"d:{did}", "kind": "dispute", "label": docket, "forum": forum})
+            g["edges"].append({"source": f"d:{did}", "target": f"f:{pid}", "kind": "attribution", "status": status,
+                               "role": role, "confidence": conf, "judge": judge, "evidence": (ev or "")[:300]})
+        g["meta"]["disputes_total"] = self.conn.execute("SELECT count(*) FROM dispute").fetchone()[0]
+        return g
 
     def overview(self) -> dict:
         from pipeline.link import patterns

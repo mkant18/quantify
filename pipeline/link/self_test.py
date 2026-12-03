@@ -87,7 +87,7 @@ def run_audit() -> dict:
             abstain_failures.append({"got": m_pg["clause_type"], "similarity": m_pg.get("similarity"), "text": text})
 
     spec = repo.specialists(SPECIALIST_PROBE)
-    graph = repo.graph(limit=60)
+    graph = repo.graph()
     node_ids = {n["id"] for n in graph["nodes"]}
     dangling_edges = [e for e in graph["edges"] if e["source"] not in node_ids or e["target"] not in node_ids]
     rev_summary = repo.review_summary()
@@ -109,7 +109,7 @@ def run_audit() -> dict:
         "divergent_cases": divergent_cases,
         "low_margin_cases": low_margin_cases,
         "specialists_consensus": spec.get("consensus"),
-        "graph_summary": graph["summary"],
+        "graph_summary": {kind: sum(n["kind"] == kind for n in graph["nodes"]) for kind in ("type", "family", "contract", "dispute")},
         "graph_dangling_edges": len(dangling_edges),
         "review_summary": rev_summary,
         "details": pg_results,

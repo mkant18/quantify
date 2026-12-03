@@ -180,6 +180,17 @@ class MemoryRepo:
         alts = [x for x in pats if x["clause_type"] == p["clause_type"] and str(x["pattern_id"]) != str(pattern_id)][:5]
         return {"pattern": p, "members": [], "alternatives": alts}
 
+    def graph(self) -> dict:
+        """Nodes and edges for the graph view: clause type -> wording family (-> contract, dispute on Postgres)."""
+        pats = self.patterns()
+        nodes = [{"id": f"t:{t}", "kind": "type", "label": t} for t in sorted({p["clause_type"] for p in pats})]
+        nodes += [{"id": f"f:{p['pattern_id']}", "kind": "family", "label": p["label"], "clause_type": p["clause_type"],
+                   "member_count": p["member_count"], "exemplar": p.get("exemplar"), "model_run": p.get("model_run"),
+                   "rate": p["rate"]["per_contract_year"], "rate_interval_90": p["rate"]["interval_90"],
+                   "severity_median": p["severity"]["median"]} for p in pats]
+        edges = [{"source": f"t:{p['clause_type']}", "target": f"f:{p['pattern_id']}", "kind": "has_family"} for p in pats]
+        return {"nodes": nodes, "edges": edges, "meta": {"repo": self.name, "disputes_total": 0}}
+
     def overview(self) -> dict:
         by_status = {}
         for r in self._review:
@@ -530,6 +541,50 @@ class PgRepo(MemoryRepo):
         ]
         alts = [x for x in pats if x["clause_type"] == p["clause_type"] and x["pattern_id"] != pid][:5]
         return {"pattern": p, "members": members, "alternatives": alts}
+
+    def graph(self) -> dict:
+        g = super().graph()
+        fams = {n["id"] for n in g["nodes"] if n["kind"] == "family"}
+        if not self._estimates():
+            return g
+        # One edge per (family, contract): how many of the contract's clauses sit in the family.
+        seen = set()
+        for pid, cid, title, ext, law, src, corpus, n, sim in self.conn.execute(
+                """SELECT m.pattern_id, ct.id, ct.title, ct.external_id, ct.governing_law, s.kind, ct.is_corpus,
+                          count(*), max(m.similarity)
+                   FROM clause_pattern_member m JOIN clause_instance c ON c.id = m.clause_instance_id
+                   JOIN contract ct ON ct.id = c.contract_id JOIN source s ON s.id = ct.source_id
+                   WHERE m.pattern_version = %s GROUP BY m.pattern_id, ct.id, s.kind ORDER BY ct.id, m.pattern_id""",
+                (self.version,)).fetchall():
+            if f"f:{pid}" not in fams:
+                continue
+            if cid not in seen:
+                seen.add(cid)
+                g["nodes"].append({"id": f"c:{cid}", "kind": "contract", "label": title or ext, "governing_law": law,
+                                   "source": src, "is_corpus": corpus})
+            g["edges"].append({"source": f"f:{pid}", "target": f"c:{cid}", "kind": "member", "clauses": n,
+                               "similarity": round(float(sim), 3)})
+        # A dispute links to the wording family its model-proposed clause belongs to, never to the contract:
+        # the clause is a corpus look-alike, the contract itself was not litigated (dispute_contract is empty).
+        seen, pairs = set(), set()
+        for did, docket, forum, pid, status, role, conf, ev, judge in self.conn.execute(
+                """SELECT d.id, d.docket, d.forum, m.pattern_id, a.status, a.role, a.confidence, a.evidence_text, a.judge_type
+                   FROM attribution a JOIN dispute d ON d.id = a.dispute_id
+                   JOIN clause_pattern_member m ON m.clause_instance_id = a.clause_instance_id AND m.pattern_version = %s
+                   WHERE a.status <> 'rejected' AND a.role <> 'none'
+                   ORDER BY (a.status IN ('approved','edited')) DESC, a.confidence DESC NULLS LAST, a.id""",
+                (self.version,)).fetchall():
+            # One edge per (dispute, family): the reviewed row if there is one, else the most confident.
+            if f"f:{pid}" not in fams or (did, pid) in pairs:
+                continue
+            pairs.add((did, pid))
+            if did not in seen:
+                seen.add(did)
+                g["nodes"].append({"id": f"d:{did}", "kind": "dispute", "label": docket, "forum": forum})
+            g["edges"].append({"source": f"d:{did}", "target": f"f:{pid}", "kind": "attribution", "status": status,
+                               "role": role, "confidence": conf, "judge": judge, "evidence": (ev or "")[:300]})
+        g["meta"]["disputes_total"] = self.conn.execute("SELECT count(*) FROM dispute").fetchone()[0]
+        return g
 
     def overview(self) -> dict:
         from pipeline.link import patterns

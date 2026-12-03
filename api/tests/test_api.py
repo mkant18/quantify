@@ -129,6 +129,11 @@ def test_overview_patterns_and_analyze_memory(c):
     assert det["pattern"]["pattern_id"] == pid
     assert c.get("/patterns/nonexistent-id").status_code == 404
 
+    g = c.get("/graph").json()
+    ids = {n["id"] for n in g["nodes"]}
+    assert {n["kind"] for n in g["nodes"]} == {"type", "family"} and len(ids) == len(g["nodes"])
+    assert g["edges"] and all(e["source"] in ids and e["target"] in ids for e in g["edges"])
+
     contract = "1. Efforts. Supplier shall use best efforts to deliver.\n2. Law. Governing law is Delaware."
     res = c.post("/analyze", json={"text": contract}).json()
     assert res["total_clauses"] == 2 and res["flagged_count"] == 1 and res["abstained_count"] == 1
@@ -163,6 +168,31 @@ def test_overview_patterns_and_analyze_postgres(db):
     assert len(pats) >= 1 and pats[0]["member_count"] >= 2
     det = c.get(f"/patterns/{pats[0]['pattern_id']}").json()
     assert len(det["members"]) >= 2 and det["members"][0]["contract_title"] == "Master Supply Agreement"
+
+    # Graph view: a model-proposed dispute link attaches to the wording family, never to the contract; rejected links vanish.
+    ci = db.execute("SELECT clause_instance_id FROM clause_pattern_member LIMIT 1").fetchone()[0]
+    did = db.execute("INSERT INTO dispute (source_id, forum, docket) VALUES (%s,'ASBCA','ASBCA 1') RETURNING id", (sid,)).fetchone()[0]
+    aid = db.execute("INSERT INTO attribution (dispute_id, clause_instance_id, role, judge_type, created_by) "
+                     "VALUES (%s,%s,'primary','model','t') RETURNING id", (did, ci)).fetchone()[0]
+    # A second, weaker proposal for the same dispute and clause must not draw a second edge.
+    db.execute("INSERT INTO attribution (dispute_id, clause_instance_id, role, judge_type, created_by, confidence) "
+               "VALUES (%s,%s,'contributing','model','t',0.1)", (did, ci))
+    db.execute("UPDATE attribution SET confidence = 0.9 WHERE id = %s", (aid,))
+    g = c.get("/graph").json()
+    kind = {n["id"]: n["kind"] for n in g["nodes"]}
+    assert len(kind) == len(g["nodes"]) and set(kind.values()) == {"type", "family", "contract", "dispute"}
+    assert all(e["source"] in kind and e["target"] in kind for e in g["edges"])
+    assert sum(k == "family" for k in kind.values()) == len(pids) and f"c:{cid}" in kind
+    att = [e for e in g["edges"] if e["kind"] == "attribution"]
+    assert len(att) == 1 and att[0]["source"] == f"d:{did}" and kind[att[0]["target"]] == "family" and att[0]["status"] == "proposed"
+    assert att[0]["role"] == "primary" and att[0]["confidence"] == 0.9 and att[0]["judge"] == "model"
+    assert next(n for n in g["nodes"] if n["id"] == f"c:{cid}")["source"] == "cuad"
+    assert not any({kind[e["source"]], kind[e["target"]]} == {"dispute", "contract"} for e in g["edges"])
+    assert sum(e["clauses"] for e in g["edges"] if e["kind"] == "member") == len(CAP + UNCAPPED)
+    assert g["meta"]["disputes_total"] == 1
+    db.execute("UPDATE attribution SET status = 'rejected' WHERE dispute_id = %s", (did,))
+    g = c.get("/graph").json()
+    assert not [e for e in g["edges"] if e["kind"] == "attribution"] and not [n for n in g["nodes"] if n["kind"] == "dispute"]
 
     contract = (
         "1. Limitation of Liability. In no event shall liability exceed the fees paid in the prior 12 months.\n"

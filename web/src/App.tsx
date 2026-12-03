@@ -16,6 +16,7 @@ import {
   type SpecialistsResponse,
 } from './api'
 import { FlagCard } from './components/FlagCard'
+import { GraphView } from './components/GraphView'
 
 function DraftAnalyzer() {
   const [mode, setMode] = useState<'single' | 'contract'>('single')
@@ -732,6 +733,7 @@ export default function App() {
           <nav className="nav" aria-label="Main">
             <NavLink to="/" end>Draft Analyzer</NavLink>
             <NavLink to="/patterns">Wording Explorer</NavLink>
+            <NavLink to="/graph">Graph</NavLink>
             <NavLink to="/review">Review queue</NavLink>
             <NavLink to="/pilot">Firm Beta &amp; Graph</NavLink>
           </nav>
@@ -741,6 +743,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<DraftAnalyzer />} />
           <Route path="/patterns" element={<WordingExplorer />} />
+          <Route path="/graph" element={<GraphView />} />
           <Route path="/review" element={<ReviewQueue />} />
           <Route path="/pilot" element={<FirmBeta />} />
         </Routes>

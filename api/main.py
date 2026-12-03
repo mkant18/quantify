@@ -45,6 +45,11 @@ def overview(user=Depends(current_user)):
     return repo().overview()
 
 
+@app.get("/graph")
+def graph(user=Depends(current_user)):
+    return repo().graph()
+
+
 @app.get("/flags")
 def flags(user=Depends(current_user)):
     return repo().flags()

@@ -63,6 +63,7 @@ export type Score = {
   sources?: { disputes: number; contracts: number }
   alternatives?: AlternativePattern[]
   encoder_classification?: { label: string; score: number; backend: string }
+  unusual_wording?: boolean
 }
 
 export type SpecialistClassification = {

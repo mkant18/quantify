@@ -18,6 +18,7 @@ import {
   type SpecialistsResponse,
 } from './api'
 import { FlagCard } from './components/FlagCard'
+import { GraphView } from './components/GraphView'
 
 function DraftAnalyzer() {
   const [mode, setMode] = useState<'single' | 'contract'>('single')
@@ -86,7 +87,7 @@ function DraftAnalyzer() {
     <section>
       <h2>Draft Analyzer</h2>
       <p className="lead">
-        Check a single clause or scan an entire US commercial contract draft against 153 real CUAD wording families.
+        Check a single clause or scan an entire US commercial contract draft against real CUAD wording families.
         Unrelated clauses abstain honestly instead of forcing a flag.
       </p>
 
@@ -665,7 +666,7 @@ function FirmBeta() {
                   <tbody>
                     <tr><th>Storage backend</th><td><code>{ov.repo}</code> (pgvector)</td></tr>
                     <tr><th>Embedding model</th><td><code>{ov.embed_model}</code> (local)</td></tr>
-                    <tr><th>Abstain threshold</th><td>cosine &ge; {ov.min_similarity}</td></tr>
+                    <tr><th>Typical-wording cut</th><td>cosine &ge; {ov.min_similarity}; with the type classifier loaded, a clause abstains below 0.4 or when its type has no families</td></tr>
                     <tr><th>External egress for scoring</th><td><strong>None</strong> (100% local inference)</td></tr>
                   </tbody>
                 </table>
@@ -729,7 +730,7 @@ function FirmBeta() {
                 <tbody>
                   <tr>
                     <td><strong>Contracts &amp; Wording Families</strong></td>
-                    <td><span className="badge badge-real">REAL</span> 515 CUAD SEC contracts, 153 wording families</td>
+                    <td><span className="badge badge-real">REAL</span> 515 CUAD SEC contracts, 166 wording families</td>
                     <td>Populated from your firm’s DMS / precedent library</td>
                   </tr>
                   <tr>
@@ -775,6 +776,7 @@ export default function App() {
           <nav className="nav" aria-label="Main">
             <NavLink to="/" end>Draft Analyzer</NavLink>
             <NavLink to="/patterns">Wording Explorer</NavLink>
+            <NavLink to="/graph">Graph</NavLink>
             <NavLink to="/review">Review queue</NavLink>
             <NavLink to="/pilot">Firm Beta &amp; Graph</NavLink>
           </nav>
@@ -784,6 +786,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<DraftAnalyzer />} />
           <Route path="/patterns" element={<WordingExplorer />} />
+          <Route path="/graph" element={<GraphView />} />
           <Route path="/review" element={<ReviewQueue />} />
           <Route path="/pilot" element={<FirmBeta />} />
         </Routes>

@@ -12,6 +12,7 @@ import re
 import numpy as np
 from pgvector.psycopg import register_vector
 
+FLOOR_SIM = 0.4  # shortcut: below this even a same-type family is not shown; from the held-out sweep (decision 39), not calibrated
 MIN_SIM = 0.6  # shortcut: abstain cut picked by eye on CUAD (decision 19); calibrate on lawyer-labelled pairs
 
 
@@ -79,11 +80,13 @@ def build(conn, embedder, types: list[str], threshold: float, version: int, min_
     return summary
 
 
-def match(conn, vec: np.ndarray, version: int, min_sim: float = -1.0) -> dict | None:
-    """Closest pattern by centroid, with its most typical member clause as `exemplar`; None if below min_sim or no patterns."""
+def match(conn, vec: np.ndarray, version: int, min_sim: float = -1.0, clause_type: str | None = None) -> dict | None:
+    """Closest pattern by centroid (within `clause_type` if given), with its most typical member clause as `exemplar`;
+    None if below min_sim or no patterns."""
     register_vector(conn)
     r = conn.execute("""SELECT pattern_id, label, clause_type, 1 - (centroid <=> %s) FROM clause_pattern WHERE version = %s
-                        ORDER BY centroid <=> %s LIMIT 1""", (vec, version, vec)).fetchone()
+                        AND (%s::text IS NULL OR clause_type = %s) ORDER BY centroid <=> %s LIMIT 1""",
+                     (vec, version, clause_type, clause_type, vec)).fetchone()
     if r is None or r[3] < min_sim:
         return None
     ex = conn.execute("""SELECT c.text FROM clause_pattern_member m JOIN clause_instance c ON c.id = m.clause_instance_id

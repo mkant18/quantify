@@ -68,7 +68,7 @@ try {
   await expect(page.getByRole('heading', { name: /Firm Beta & Graph Architecture/ })).toBeVisible()
   await expect(page.locator('body')).toContainText('515', { timeout: 10000 })
   await expect(page.locator('body')).toContainText('71,251')
-  await expect(page.locator('body')).toContainText('153')
+  await expect(page.locator('body')).toContainText('166')
   await expect(page.locator('body')).toContainText('1,222,005')
   await expect(page.locator('body')).toContainText('postgres')
   await shot(page, 'firm-beta-telemetry', true)

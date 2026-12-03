@@ -1,4 +1,5 @@
 """Quantify demo API. Starts without a DB (in-memory SYNTHETIC seed); uses Postgres when DATABASE_URL connects."""
+import functools
 import hmac
 import os
 from typing import Literal
@@ -86,14 +87,19 @@ def health():
 _CANARY = "In no event shall either party's aggregate liability exceed the fees paid in the twelve months preceding the claim."
 
 
+@functools.lru_cache(maxsize=1)  # /health is public: loading ~110 MB per call would let a few requests exhaust memory; failed loads raise, so are not cached
+def _canary_classifier(model_dir):
+    from pipeline.models.encoder_onnx import OnnxEncoderClassifier
+    return OnnxEncoderClassifier(model_dir)
+
+
 def _type_model_check() -> dict:
     """Run the bundled type model on a known cap clause, so a model that loads but computes nonsense is visible."""
     from .repo import _ONNX_DIR
     if not (_ONNX_DIR / "model.onnx").exists():
         return {"bundled": False}
     try:
-        from pipeline.models.encoder_onnx import OnnxEncoderClassifier
-        r = OnnxEncoderClassifier(_ONNX_DIR).classify(_CANARY)
+        r = _canary_classifier(_ONNX_DIR).classify(_CANARY)
         return {"bundled": True, "canary_ok": r["label"] == "Cap On Liability", "canary": r["label"], "score": round(r["score"], 3)}
     except Exception as e:
         return {"bundled": True, "canary_ok": False, "error": str(e)[:200]}

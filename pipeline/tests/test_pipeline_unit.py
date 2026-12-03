@@ -65,6 +65,12 @@ def test_onnx_classify_restricted_labels_renormalises_and_ignores_unknown():
         c.classify("x", labels=["Nope"])
 
 
+@pytest.mark.parametrize("bad", [float("nan"), float("inf"), float("-inf")])
+def test_onnx_classify_rejects_non_finite_logits(bad):
+    with pytest.raises(ValueError, match="non-finite"):  # a NaN softmax would otherwise answer the first label
+        _clf([0.0, bad, 1.0]).classify("x y")
+
+
 def test_onnx_logits_pads_batch_and_feeds_three_int64_inputs():
     c = _clf([1.0, 0.0, 0.0])
     out = c.logits(["a b c", "a"])

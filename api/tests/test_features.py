@@ -67,6 +67,7 @@ def test_health_type_model_canary_ok_and_broken(c, monkeypatch, tmp_path):
         def classify(self, text):
             return {"label": "Exclusivity", "score": 0.5}
 
+    main._canary_classifier.cache_clear()  # the classifier is cached per process; each case needs a fresh build
     monkeypatch.setattr(encoder_onnx, "OnnxEncoderClassifier", Wrong)
     assert c.get("/health").json()["type_model"]["canary_ok"] is False
 
@@ -74,9 +75,44 @@ def test_health_type_model_canary_ok_and_broken(c, monkeypatch, tmp_path):
         def __init__(self, d):
             raise RuntimeError("corrupt weights")
 
+    main._canary_classifier.cache_clear()
     monkeypatch.setattr(encoder_onnx, "OnnxEncoderClassifier", Dead)
     tm = c.get("/health").json()["type_model"]
     assert tm["bundled"] is True and tm["canary_ok"] is False and "corrupt weights" in tm["error"]
+    main._canary_classifier.cache_clear()  # don't leak a stub into later tests
+
+
+def test_health_builds_canary_classifier_once_and_does_not_cache_failures(c, monkeypatch, tmp_path):
+    from pipeline.models import encoder_onnx
+    (tmp_path / "model.onnx").write_bytes(b"x")
+    monkeypatch.setattr(R, "_ONNX_DIR", tmp_path)
+    main._canary_classifier.cache_clear()
+    built = []
+
+    class Counting:
+        def __init__(self, d):
+            built.append(d)
+
+        def classify(self, text):
+            return {"label": "Cap On Liability", "score": 0.9}
+
+    monkeypatch.setattr(encoder_onnx, "OnnxEncoderClassifier", Counting)
+    assert [c.get("/health").json()["type_model"]["canary_ok"] for _ in range(3)] == [True] * 3
+    assert len(built) == 1  # /health is public: a per-call 110 MB model load would let a few requests exhaust memory
+
+    main._canary_classifier.cache_clear()
+    calls = []
+
+    class Flaky(Counting):
+        def __init__(self, d):
+            calls.append(d)
+            if len(calls) == 1:
+                raise RuntimeError("transient")
+
+    monkeypatch.setattr(encoder_onnx, "OnnxEncoderClassifier", Flaky)
+    assert c.get("/health").json()["type_model"]["canary_ok"] is False
+    assert c.get("/health").json()["type_model"]["canary_ok"] is True and len(calls) == 2
+    main._canary_classifier.cache_clear()
 
 
 # ---- read routes on the in-memory repo ----
@@ -260,7 +296,7 @@ def _capture(monkeypatch, dim=1024, status=200):
 
     def fake_post(url, json, headers, timeout):
         sent.update(url=url, body=json, headers=headers, timeout=timeout)
-        data = [{"index": i, "embedding": [float(i + 1)] + [0.0] * (dim - 1)} for i in reversed(range(len(json["input"])))]
+        data = [{"index": i, "embedding": [1.0 if j == i else 0.0 for j in range(dim)]} for i in reversed(range(len(json["input"])))]  # one-hot at i survives normalising
         return httpx.Response(status, json={"data": data}, request=httpx.Request("POST", url))
 
     monkeypatch.setattr(httpx, "post", fake_post)
@@ -290,8 +326,8 @@ def test_remote_embedder_model_selection_ordering_and_unit_norm(monkeypatch):
     e = R.RemoteEmbedder("https://h/v1/", model="explicit/model")
     v = e.embed(["one", "two", "three"])
     assert sent["body"] == {"model": "explicit/model", "input": ["one", "two", "three"]} and sent["url"] == "https://h/v1/embeddings"
-    # the stub answers in reverse index order; rows come back sorted by index (first coordinate was index + 1 before normalising)
-    assert v.shape == (3, 1024) and np.allclose(v[:, 0], 1.0) and np.allclose(np.linalg.norm(v, axis=1), 1.0)
+    # the stub answers in reverse index order with a one-hot at its index; row i must come back as input i's vector
+    assert v.shape == (3, 1024) and np.allclose(v[:, :3], np.eye(3)) and np.allclose(np.linalg.norm(v, axis=1), 1.0)
 
 
 def test_remote_embedder_zero_vector_is_not_nan(monkeypatch):
@@ -611,6 +647,14 @@ def test_classify_encoder_wraps_failures_and_strips_heading():
     assert seen == ["The vendor shall not compete."]
     r._encoder = False
     assert r._classify_encoder("anything") is None
+
+    class Broken:
+        def classify(self, text):
+            raise RuntimeError("onnx blew up")
+
+    r._encoder = Broken()  # must raise, not return None, or the caller would silently fall through to keyword matching
+    with pytest.raises(R.ModelUnavailable, match="Legal-BERT failed: onnx blew up"):
+        r._classify_encoder("anything")
 
 
 def test_get_repo_falls_back_to_memory_when_postgres_is_down(monkeypatch):

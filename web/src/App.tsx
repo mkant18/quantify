@@ -1,6 +1,6 @@
 import { useEffect, useState, type ChangeEvent } from 'react'
 import { BrowserRouter, NavLink, Route, Routes, useSearchParams } from 'react-router-dom'
-import { chunkContract, mergeAnalyses } from './chunk'
+import { chunkContract, mergeAnalyses, runParts } from './chunk'
 import {
   CLAUSE_PRESETS,
   MODEL_GUIDE,
@@ -55,20 +55,13 @@ function DraftAnalyzer() {
     setLoading(true)
     setErr('')
     setRes(null)
+    setContractRes(null)
     try {
       const parts = chunkContract(q)
-      const results: AnalyzeResponse[] = new Array(parts.length)
-      let next = 0
-      let done = 0
       setProgress(parts.length > 1 ? `0 of ${parts.length} parts` : '')
-      const worker = async () => {
-        while (next < parts.length) {
-          const i = next++
-          results[i] = await callApi<AnalyzeResponse>('/analyze', { text: parts[i] })
-          if (parts.length > 1) setProgress(`${++done} of ${parts.length} parts`)
-        }
-      }
-      await Promise.all(Array.from({ length: Math.min(4, parts.length) }, worker))
+      const results = await runParts(parts, (part) => callApi<AnalyzeResponse>('/analyze', { text: part }), (done) => {
+        if (parts.length > 1) setProgress(`${done} of ${parts.length} parts`)
+      })
       setContractRes(mergeAnalyses(results))
     } catch (e) {
       setErr(String(e))

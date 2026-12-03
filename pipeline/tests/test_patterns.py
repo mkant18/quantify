@@ -75,4 +75,28 @@ def test_match_registers_vector_type_once_per_connection(db, monkeypatch):
     vec = np.ones(1024, dtype=np.float32) / 32
     with ThreadPoolExecutor(8) as p:
         list(p.map(lambda _: patterns.match(db, vec, 1), range(40)))
-    assert len(calls) <= 1
+    assert len(calls) == 1  # the fixture connection starts unregistered
+
+
+def test_ensure_vector_waits_for_registration_to_finish(monkeypatch):
+    """register_vector exposes the type before it adds the ndarray dumper; a second thread must not slip through that gap."""
+    import threading
+    import time
+    from types import SimpleNamespace
+    registered, started, state = {}, threading.Event(), {"done": False}
+    conn = SimpleNamespace(adapters=SimpleNamespace(types=SimpleNamespace(get=registered.get)))
+
+    def slow_register(c):
+        registered["vector"] = object()
+        started.set()
+        time.sleep(0.2)
+        state["done"] = True
+
+    monkeypatch.setattr(patterns, "register_vector", slow_register)
+    t = threading.Thread(target=patterns._ensure_vector, args=(conn,))
+    t.start()
+    assert started.wait(5)
+    patterns._ensure_vector(conn)
+    finished = state["done"]
+    t.join()
+    assert finished

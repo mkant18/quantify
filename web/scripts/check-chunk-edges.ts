@@ -1,6 +1,6 @@
 // Edge-case self-check for web/src/chunk.ts. Run: node web/scripts/check-chunk-edges.ts
 import assert from 'node:assert/strict'
-import { chunkContract, mergeAnalyses } from '../src/chunk.ts'
+import { chunkContract, mergeAnalyses, runParts } from '../src/chunk.ts'
 
 // chunkContract
 assert.deepEqual(chunkContract(''), [])
@@ -41,4 +41,33 @@ assert.deepEqual(merged.key_terms?.amounts.map((a) => a.value), ['$5', '$6'])
 assert.deepEqual(merged.clauses.map((c) => c.position), [0, 1, 2])
 const failed = mergeAnalyses([r(1, 0, kt(false, [], []))] as never)
 assert.equal(failed.key_terms?.ok, false)
+// runParts: order + concurrency cap on the happy path
+const tick = () => new Promise((res) => setTimeout(res, 5))
+const twelve = Array.from({ length: 12 }, (_, i) => String(i))
+let inFlight = 0
+let peak = 0
+const okRes = await runParts(twelve, async (p) => {
+  peak = Math.max(peak, ++inFlight)
+  await tick()
+  inFlight--
+  return `r${p}`
+}, undefined, 4)
+assert.deepEqual(okRes, twelve.map((p) => `r${p}`))
+assert.ok(peak > 1 && peak <= 4)
+// runParts: after the first failure no new part starts and onDone stays silent
+let rejected = false
+let startedAfter = 0
+let doneAfter = 0
+await assert.rejects(
+  runParts(twelve, async (p) => {
+    if (rejected) startedAfter++
+    await tick()
+    if (p === '1') throw new Error('boom')
+    return p
+  }, () => { if (rejected) doneAfter++ }, 4).catch((e) => { rejected = true; throw e }),
+  /boom/,
+)
+await tick(); await tick(); await tick() // let in-flight calls settle
+assert.equal(startedAfter, 0)
+assert.equal(doneAfter, 0)
 console.log('chunk edge self-check ok')

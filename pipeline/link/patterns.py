@@ -85,11 +85,10 @@ _VECTOR_LOCK = threading.Lock()
 
 
 def _ensure_vector(conn) -> None:
-    # pgvector's type lookup opens a transaction; on every call it broke concurrent API requests sharing one connection.
-    if conn.adapters.types.get("vector") is None:
-        with _VECTOR_LOCK:
-            if conn.adapters.types.get("vector") is None:
-                register_vector(conn)
+    # pgvector's type lookup opens a transaction, so register once; the check stays under the lock because the type shows up before its ndarray dumper does.
+    with _VECTOR_LOCK:
+        if conn.adapters.types.get("vector") is None:
+            register_vector(conn)
 
 
 def match(conn, vec: np.ndarray, version: int, min_sim: float = -1.0, clause_type: str | None = None) -> dict | None:

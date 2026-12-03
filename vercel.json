@@ -1,7 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "buildCommand": "cd web && npm ci && npm run build",
+  "git": {
+    "deploymentEnabled": {
+      "main": false
+    }
+  },
+  "buildCommand": "if [ \"$VERCEL_ENV\" = production ] && ! ls api/models/legal-bert-cuad-int8/model.onnx api/models/legal-bert-cuad-int8/weights-0.bin api/models/legal-bert-cuad-int8/weights-1.bin >/dev/null 2>&1; then echo 'Refusing a production build without the Legal-BERT weights (api/models/ is gitignored): deploy with the Vercel CLI from a checkout that has them.'; exit 1; fi; cd web && npm ci && npm run build",
   "outputDirectory": "web/dist",
   "functions": {
     "api/index.py": {

@@ -45,3 +45,25 @@ export function mergeAnalyses(rs: AnalyzeResponse[]): AnalyzeResponse {
       : undefined,
   }
 }
+
+// Runs `call` over parts with at most `limit` in flight; results in part order.
+export async function runParts<T>(parts: string[], call: (part: string) => Promise<T>, onDone?: (done: number) => void, limit = 4): Promise<T[]> {
+  const results: T[] = new Array(parts.length)
+  let next = 0
+  let done = 0
+  let failed = false // in-flight calls finish, but no worker starts another part
+  const worker = async () => {
+    while (!failed && next < parts.length) {
+      const i = next++
+      try {
+        results[i] = await call(parts[i])
+      } catch (e) {
+        failed = true
+        throw e
+      }
+      if (!failed) onDone?.(++done)
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(limit, parts.length) }, worker))
+  return results
+}

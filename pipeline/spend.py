@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import contextvars
 import logging
+import math
 import os
 import threading
 import time
@@ -64,12 +65,20 @@ def record(provider: str, model: str, usage: dict | None) -> None:
     r = _RUN.get()
     if r is None:
         return
-    u = usage or {}
-    tin = int(u.get("input_tokens") or u.get("prompt_tokens") or 0)
-    tout = int(u.get("output_tokens") or u.get("completion_tokens") or 0)
-    if u.get("cost") is not None:  # the provider's own figure beats our arithmetic
-        cost, basis = float(u["cost"]), "reported"
-    elif (provider, model) in PRICES:
+    u = usage if isinstance(usage, dict) else {}  # runs after a billed call: bad usage must never raise or poison the month's sum
+
+    def num(x, kind):
+        try:
+            v = kind(x or 0)
+            return v if math.isfinite(v) and v >= 0 else None
+        except (TypeError, ValueError, OverflowError):
+            return None
+    tin = num(u.get("input_tokens") or u.get("prompt_tokens"), int) or 0
+    tout = num(u.get("output_tokens") or u.get("completion_tokens"), int) or 0
+    reported = num(u["cost"], float) if u.get("cost") is not None else None
+    if reported is not None:  # the provider's own figure beats our arithmetic
+        cost, basis = reported, "reported"
+    elif (provider, model) in PRICES and (tin or tout):
         pin, pout = PRICES[(provider, model)]
         cost = (tin * pin + tout * (pout or 0)) / 1e6
         basis = "partial" if pout is None and tout else "list_price"
@@ -111,8 +120,7 @@ def month_to_date(conn, max_age: float = 60.0) -> float:
             _MONTH["usd"] = float(conn.execute(
                 "SELECT coalesce(sum(cost_usd), 0) FROM spend_event WHERE at >= date_trunc('month', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'"
             ).fetchone()[0])
-        except Exception as e:  # table missing before migration 0008: no cap rather than no service
+        except Exception as e:  # keep the last total: a blip must not reopen the cap; never read (no table before 0008) stays 0 = no cap
             logging.getLogger(__name__).warning("spend total unavailable: %s", e)
-            _MONTH["usd"] = 0.0
         _MONTH["at"] = time.time()
     return _MONTH["usd"]

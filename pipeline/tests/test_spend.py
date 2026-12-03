@@ -34,6 +34,43 @@ def test_list_price_reported_partial_and_unpriced():
     assert s["calls"] == 6 and s["cost_usd"] == pytest.approx(0.02 + 0.084 + 0.04 + 0.0123) and s["run_id"] == r.id
 
 
+def test_month_to_date_keeps_the_last_total_when_a_read_fails(monkeypatch):
+    class Row:
+        def fetchone(self):
+            return (9.9,)
+
+    class Good:
+        def execute(self, *a):
+            return Row()
+
+    class Bad:
+        def execute(self, *a):
+            raise RuntimeError("transient")
+
+    monkeypatch.setattr(spend, "_MONTH", {"at": 0.0, "usd": 0.0})
+    assert spend.month_to_date(Good()) == 9.9
+    spend._MONTH["at"] = 0.0  # max_age elapsed
+    assert spend.month_to_date(Bad()) == 9.9  # a blip must not open the cap
+    monkeypatch.setattr(spend, "_MONTH", {"at": 0.0, "usd": 0.0})
+    assert spend.month_to_date(Bad()) == 0.0  # never read (table missing): no cap, as documented
+
+
+@pytest.mark.parametrize("usage", ["oops", {"cost": "abc"}, {"cost": float("nan")}, {"cost": float("inf")}, {"cost": -1},
+                                   {"prompt_tokens": "x"}])
+def test_record_never_raises_and_never_stores_a_bad_cost(usage):
+    with spend.run("/score") as r:
+        spend.record("typesafe", "jev-1.14.0", usage)
+    s = r.summary()
+    assert s["calls"] == 1 and 0 <= s["cost_usd"] < float("inf")
+
+
+def test_priced_model_without_tokens_or_cost_is_unpriced():
+    with spend.run("/score") as r:
+        spend.record("typesafe", "jev-1.14.0", None)
+    (row,) = r.rows()
+    assert row["cost_basis"] == "unpriced" and row["cost_usd"] == 0 and row["calls"] == 1
+
+
 def test_carry_records_from_worker_threads():
     with spend.run("/analyze") as r:
         with ThreadPoolExecutor(4) as p:

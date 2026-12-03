@@ -45,6 +45,8 @@ class OnnxEncoderClassifier:
         idx = [self.labels.index(l) for l in labels if l in self.labels] if labels else list(range(len(self.labels)))
         if not idx:
             raise ValueError("none of the requested labels are known to this model")
+        if not np.isfinite(lg).all():  # NaN softmax would argmax to the first label; fail so the API answers 503
+            raise ValueError("model returned non-finite logits")
         z = lg[idx] - lg[idx].max()
         p = np.exp(z) / np.exp(z).sum()
         i = int(p.argmax())

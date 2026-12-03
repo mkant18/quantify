@@ -8,7 +8,7 @@ from copy import deepcopy
 
 from pathlib import Path
 
-from pipeline import config
+from pipeline import config, spend
 from pipeline.extract.parse import split_clauses
 
 _ONNX_DIR = Path(__file__).parent / "models" / "legal-bert-cuad-int8"  # built by pipeline.models.encoder_onnx export
@@ -133,6 +133,7 @@ class RemoteEmbedder:
         headers = {"Authorization": f"Bearer {token}"} if token else {}
         r = httpx.post(f"{self.url}/embeddings", json={"model": self.model, "input": list(texts)}, headers=headers, timeout=20)
         r.raise_for_status()
+        spend.record("vercel-ai-gateway" if "ai-gateway.vercel.sh" in self.url else self.url.split("/")[2], self.model, r.json().get("usage"))
         rows = sorted(r.json()["data"], key=lambda d: d["index"])
         arr = np.asarray([d["embedding"] for d in rows], dtype=np.float32)
         if arr.shape != (len(texts), 1024):  # the stored vectors are 1024-d Qwen3; anything else would match nonsense
@@ -238,6 +239,12 @@ class MemoryRepo:
             "abstained_count": len(out) - flagged,
             "clauses": out,
         }
+
+    def log_spend(self, run) -> None:  # the in-memory demo makes no paid calls
+        pass
+
+    def spend_cap_reached(self) -> bool:
+        return False
 
     def specialists(self, text: str) -> dict:
         return {
@@ -405,11 +412,13 @@ class PgRepo(MemoryRepo):
         (decision 44): on held-out CUAD the weak-wording rule does as well with Jev alone."""
         from concurrent.futures import wait
         from pipeline.models.systemone import SystemOneClassifier, get_client
+        if self.spend_cap_reached():
+            return {"status": "single_model", "votes": {}, "summary": f"Legal-BERT typed this {label}. Cross-check skipped: monthly spend cap reached."}
         labels, body = self._type_labels(), self._strip_heading(text)
         if not _paid_call_allowed():
             return {"status": "single_model", "votes": {}, "summary": f"Legal-BERT typed this {label}. Cross-check skipped: rate limit reached."}
         pool = ThreadPoolExecutor(max_workers=1)
-        fut = pool.submit(lambda: SystemOneClassifier(get_client("jev")).classify(body, labels))
+        fut = pool.submit(spend.carry(lambda: SystemOneClassifier(get_client("jev")).classify(body, labels)))
         wait([fut], timeout=12)
         pool.shutdown(wait=False, cancel_futures=True)
         try:
@@ -570,7 +579,7 @@ class PgRepo(MemoryRepo):
             return None
         verification = self._corroborate(text, enc_cls["label"]) if corroborate else None
         out = {**m, "matching_method": "type_only", "unusual_wording": False, "encoder_classification": enc_cls, "verification": verification,
-               "explanation": f"Legal-BERT typed this {enc_cls['label']}. Wording was not compared (embedding service off or out of credit), so the "
+               "explanation": f"Legal-BERT typed this {enc_cls['label']}. Wording was not compared (embedding service off, out of credit or over the monthly spend cap), so the "
                               "family shown is the largest of that type and its synthetic figures do not measure this draft."}
         return None if corroborate and _weak_and_rejected(out) else out  # analyze() cross-checks later and applies the same rule
 
@@ -612,7 +621,7 @@ class PgRepo(MemoryRepo):
     def match(self, text):
         if not self._estimates():
             return super().match(text)
-        emb = self._get_embedder()
+        emb = self._paid_embedder()
         if not emb:
             return self._match_typed(text)
         from pipeline.link import patterns
@@ -637,8 +646,8 @@ class PgRepo(MemoryRepo):
     def _analyze(self, text: str, clauses: list[dict], pool) -> dict:
         from concurrent.futures import TimeoutError as FutureTimeout
         from pipeline.link import patterns
-        terms = pool.submit(self._key_terms, text)  # one ScaleDown call for the whole contract, in parallel with matching
-        emb = self._get_embedder()
+        terms = None if self.spend_cap_reached() else pool.submit(spend.carry(self._key_terms), text)  # one ScaleDown call for the whole contract, in parallel with matching
+        emb = self._paid_embedder()
         # Segments under 6 words are headings or bare section numbers ("12."); Legal-BERT typed 6 of 240 such fragments as a
         # flaggable type in a long test contract. Skipping them also saves CPU.
         real = [len(c["text"].split()) >= 6 for c in clauses]
@@ -660,13 +669,13 @@ class PgRepo(MemoryRepo):
         for _, m in typed[_MAX_CROSSCHECKS:]:  # spend guardrail on paid specialist calls per contract
             m["verification"] = {"status": "single_model", "summary": f"Cross-check skipped: only the first {_MAX_CROSSCHECKS} flagged clauses are cross-checked."}
         typed = typed[:_MAX_CROSSCHECKS]
-        checks = pool.map(lambda cm: self._corroborate(cm[0]["text"], cm[1]["encoder_classification"]["label"]), typed)
+        checks = pool.map(spend.carry(lambda cm: self._corroborate(cm[0]["text"], cm[1]["encoder_classification"]["label"])), typed)
         for (_, m), v in zip(typed, checks):
             m["verification"] = v
         unconfirmed = {i: m["matching_method"] for i, m in enumerate(matches) if _weak_and_rejected(m)}
         matches = [None if i in unconfirmed else m for i, m in enumerate(matches)]
         try:
-            key_terms = terms.result(timeout=15)
+            key_terms = terms.result(timeout=15) if terms else {"ok": False, "backend": "scaledown-extract", "parties": [], "dates": [], "amounts": []}
         except FutureTimeout:
             key_terms = {"ok": False, "backend": "scaledown-extract", "parties": [], "dates": [], "amounts": []}
         out = []
@@ -709,6 +718,17 @@ class PgRepo(MemoryRepo):
                 "dates": [d for d in r["dates"] if d.get("verbatim")],
                 "amounts": [a for a in r["amounts"] if a.get("in_source")]}
 
+    def log_spend(self, run) -> None:
+        spend.write(self.conn, run)
+
+    def spend_cap_reached(self) -> bool:
+        """Hard monthly cap on all metered spend (SPEND_CAP_USD, default $10): past it, paid calls are skipped and labelled."""
+        return spend.month_to_date(self.conn) >= spend.CAP_USD
+
+    def _paid_embedder(self):
+        emb = self._get_embedder()
+        return None if isinstance(emb, RemoteEmbedder) and self.spend_cap_reached() else emb
+
     def specialists(self, text: str) -> dict:
         """Run all available live specialist models (Jev, ScaleDown Classify & Extract, Laya, Legal-BERT, GLiNER2) on `text`."""
         from pipeline.link.patterns import DEMO_TYPES
@@ -716,6 +736,14 @@ class PgRepo(MemoryRepo):
         from pipeline.models.extract_local import ScaleDownExtractor
 
         labels = [*DEMO_TYPES, "Other / Unrelated"]
+        capped = self.spend_cap_reached()
+
+        def paid(fn):
+            def go():
+                if capped:
+                    raise RuntimeError("skipped: monthly spend cap reached")
+                return fn()
+            return go
 
         def run_cls(fn):
             t0 = time.time()
@@ -769,9 +797,9 @@ class PgRepo(MemoryRepo):
         from concurrent.futures import wait
 
         pool = ThreadPoolExecutor(max_workers=4)
-        f_jev = pool.submit(run_cls, cls_jev)
-        f_sd_c = pool.submit(run_cls, cls_sd)
-        f_sd_e = pool.submit(run_ext, "scaledown-extract", ext_sd)
+        f_jev = pool.submit(spend.carry(run_cls), paid(cls_jev))
+        f_sd_c = pool.submit(spend.carry(run_cls), paid(cls_sd))
+        f_sd_e = pool.submit(spend.carry(run_ext), "scaledown-extract", paid(ext_sd))
         # Local PyTorch models run sequentially on the main/single thread to avoid CUDA contention
         enc_res = run_cls(cls_enc)
         rob_res = run_cls(cls_rob)

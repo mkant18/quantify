@@ -8,6 +8,8 @@ from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, model_validator
 
+from pipeline import spend
+
 from .repo import ModelUnavailable, _format_flag, get_repo
 
 _extra_origins = [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()]
@@ -112,9 +114,26 @@ def flags(user=Depends(current_user)):
     return repo().flags()
 
 
+def _metered(route: str, fn):
+    """Run fn inside a spend run, log its paid calls (even when fn fails) and attach the run's cost to the response."""
+    r = repo()
+    with spend.run(route) as run:
+        try:
+            out = fn()
+        finally:
+            r.log_spend(run)
+    if isinstance(out, dict):
+        out["spend"] = run.summary()
+    return out
+
+
 @app.post("/score")
 def score(body: ScoreIn, user=Depends(current_user)):
-    f = repo().match(body.text)
+    return _metered("/score", lambda: _score(body.text))
+
+
+def _score(text: str):
+    f = repo().match(text)
     if f is None:
         return {"matched": False, "message": "No known clause pattern matched this text closely enough."}
     return _format_flag(f)
@@ -122,12 +141,12 @@ def score(body: ScoreIn, user=Depends(current_user)):
 
 @app.post("/analyze")
 def analyze(body: ScoreIn, user=Depends(current_user)):
-    return repo().analyze(body.text)
+    return _metered("/analyze", lambda: repo().analyze(body.text))
 
 
 @app.post("/specialists")
 def specialists(body: ScoreIn, user=Depends(current_user)):
-    return repo().specialists(body.text)
+    return _metered("/specialists", lambda: repo().specialists(body.text))
 
 
 @app.get("/patterns")

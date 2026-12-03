@@ -189,7 +189,7 @@ def test_write_auth_open_locally_without_token(c, monkeypatch):
 
 # ---- ModelUnavailable -> 503 ----
 def test_model_unavailable_maps_to_503_on_every_model_route(c):
-    class Down:
+    class Down(R.MemoryRepo):
         name = "down"
 
         def match(self, text):

@@ -364,6 +364,7 @@ def test_corroborate_agreement_levels(monkeypatch):
         monkeypatch.setattr(systemone, "SystemOneClassifier", Clf)
         r = PgRepo.__new__(PgRepo)
         r._encoder = Enc()
+        r.spend_cap_reached = lambda: False
         v = r._corroborate("Counterparty may terminate on a Change of Control.", "Change Of Control")
         assert asked in ([], ["jev"])  # never ScaleDown
         return v

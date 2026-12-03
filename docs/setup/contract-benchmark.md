@@ -24,7 +24,7 @@ Scores separate defect identity from evidence grounding. Localization requires a
 doppler run -p quantify -c dev -- python -m pipeline.eval run --ids A-0004 --budget-usd 5
 ```
 
-`run` sends only text, client side, brief, jurisdiction and facts to the detector. It never loads gold or review records. Default selection is `tune`. Use `--families coc,liability`, `--limit 6`, or `--changed-since previous-run-manifest.json` for smaller runs. Changes are compared by model-visible input hash.
+`run` sends only text, client side, brief, jurisdiction and facts to the detector. It never loads gold or review records. Default selection is `tune`. Split-specific `split_files` entries in the manifest ensure tuning run/score commands open only tuning input/gold shards; missing or overlapping mappings fail before shard access. Offline `validate` intentionally checks the structural integrity of both splits without invoking a detector. Use `--families coc,liability`, `--limit 6`, or `--changed-since previous-run-manifest.json` for smaller runs. Changes are compared by model-visible input hash.
 
 Complete predictions are cached by input plus detector source, input normalization source, client source, model ID, rule/authority catalogue, prompt version and threshold. Repeating an unchanged selection reuses them. Per-run manifests and rule snapshots are retained in `.cache/contract-eval/runs/`; the root `run-manifest.json` points to the latest run. Raw provider responses and budget reservations remain in the ignored cache. A failed result is not cached as success.
 

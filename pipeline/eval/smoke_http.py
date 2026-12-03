@@ -18,7 +18,7 @@ def main(argv=None):
     if urlparse(args.url).hostname not in {"127.0.0.1", "localhost"}:
         ap.error("verification tool only calls a local server")
     ids = args.ids.split(",")
-    cases = {c["id"]: c for c in load_rows(ROOT, "inputs") if c["split"] == "tune"}
+    cases = {c["id"]: c for c in load_rows(ROOT, "inputs", split="tune")}
     if not 1 <= len(ids) <= 6 or len(set(ids)) != len(ids) or not set(ids) <= cases.keys():
         ap.error("select 1..6 distinct tuning IDs")
     rows = []

@@ -55,6 +55,14 @@ def validate(root: Path = ROOT, *, require_complete=True) -> dict:
     authorities = indexed(read_json(root / "authorities.json")["authorities"])
     if inputs.keys() != gold.keys() or inputs.keys() != reviews.keys():
         errors.append("inputs, gold and accepted review IDs must match exactly")
+    for split in ("tune", "holdout"):
+        expected = {cid for cid, case in inputs.items() if case["split"] == split}
+        for kind in ("inputs", "gold", "reviews"):
+            try:
+                if set(indexed(load_rows(root, kind, split=split))) != expected:
+                    errors.append(f"split shard IDs differ: {split}/{kind}")
+            except (KeyError, ValueError, TypeError) as exc:
+                errors.append(f"invalid split shard mapping: {split}/{kind}: {exc}")
     for rule in rules.values():
         if not all(rule.get(k) for k in ("question", "reason", "applicability", "context_requirements", "families")):
             errors.append(f"incomplete rule {rule['id']}")

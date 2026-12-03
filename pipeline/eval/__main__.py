@@ -74,13 +74,13 @@ def main(argv=None):
             with (args.cache / "holdout-access.jsonl").open("a", encoding="utf-8") as f:
                 f.write(json.dumps({"at": datetime.now(timezone.utc).isoformat(), "command": args.command,
                                     "ids": args.ids, "families": args.families}) + "\n")
-        cases = select(load_rows(args.root, "inputs"), args)
+        cases = select(load_rows(args.root, "inputs", split=args.split), args)
         if not cases:
             return finish({"ok": True, "selected": 0, "completed": 0, "reason": "No changed inputs; no model calls."}, args.output)
         if args.command == "score":
             if not args.predictions:
                 ap.error("score requires --predictions")
-            gold = [g for g in load_rows(args.root, "gold") if g["id"] in {c["id"] for c in cases}]
+            gold = [g for g in load_rows(args.root, "gold", split=args.split) if g["id"] in {c["id"] for c in cases}]
             registry, authorities = read_json(args.root / "rules.json"), read_json(args.root / "authorities.json")
             report = score(cases, gold, read_jsonl(args.predictions), rule_version=registry["version"],
                            rule_hash=digest({"rules": registry, "authorities": authorities}))

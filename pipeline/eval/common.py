@@ -76,13 +76,27 @@ def clauses(text: str) -> list[dict]:
     return out
 
 
-def load_rows(root: Path, kind: str) -> list[dict]:
+def load_rows(root: Path, kind: str, *, split: str | None = None) -> list[dict]:
     manifest = read_json(root / "manifest.json")
+    names = manifest["files"][kind]
+    if split is not None:
+        if split not in {"tune", "holdout"}:
+            raise ValueError("unknown split")
+        try:
+            partitions = manifest["split_files"]
+            combined = partitions["tune"][kind] + partitions["holdout"][kind]
+            names = partitions[split][kind]
+        except KeyError as exc:
+            raise ValueError("manifest lacks explicit split shard lists") from exc
+        if len(combined) != len(set(combined)) or set(combined) != set(manifest["files"][kind]):
+            raise ValueError("split shard lists must partition all files exactly once")
     rows = []
-    for name in manifest["files"][kind]:
+    for name in names:
         path = (root / name).resolve()
         if not path.is_relative_to(root.resolve()):
             raise ValueError("manifest path escapes corpus")
         rows.extend(read_jsonl(path))
     indexed(rows)
+    if split is not None and kind == "inputs" and any(r["split"] != split for r in rows):
+        raise ValueError("input shard contains records outside its declared split")
     return rows

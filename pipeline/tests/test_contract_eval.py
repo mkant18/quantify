@@ -192,7 +192,10 @@ def test_runner_cache_resumes_without_gold_or_new_calls(registry, monkeypatch, c
     from pipeline.eval import __main__ as cli
     c = case()
     (registry / "inputs.jsonl").write_text(json.dumps(c) + "\n")
-    (registry / "manifest.json").write_text(json.dumps({"files": {"inputs": ["inputs.jsonl"], "gold": ["must-not-open.jsonl"]}}))
+    (registry / "manifest.json").write_text(json.dumps({
+        "files": {"inputs": ["inputs.jsonl", "holdout-must-not-open.jsonl"], "gold": ["must-not-open.jsonl"]},
+        "split_files": {"tune": {"inputs": ["inputs.jsonl"], "gold": ["must-not-open.jsonl"]},
+                        "holdout": {"inputs": ["holdout-must-not-open.jsonl"], "gold": []}}}))
     client = Client()
     class Budget:
         def summary(self):
@@ -220,6 +223,38 @@ def test_holdout_requires_explicit_gate_before_dispatch(tmp_path, monkeypatch):
     with pytest.raises(SystemExit) as exc:
         cli.main(["run", "--split", "holdout", "--cache", str(tmp_path)])
     assert exc.value.code == 2
+
+
+def test_tuning_score_does_not_open_holdout_inputs_or_gold(registry, capsys):
+    from pipeline.eval import __main__ as cli
+    from pipeline.eval.common import digest, read_json
+    c, g, p = examples()
+    p.update(rule_version="test-1", rule_hash=digest({"rules": read_json(registry / "rules.json"),
+                                                    "authorities": read_json(registry / "authorities.json")}))
+    for name, row in (("tune-inputs.jsonl", c), ("tune-gold.jsonl", g), ("predictions.jsonl", p)):
+        (registry / name).write_text(json.dumps(row) + "\n")
+    partitions = {s: {k: [f"{s}-{k}.jsonl"] for k in ("inputs", "gold")} for s in ("tune", "holdout")}
+    (registry / "manifest.json").write_text(json.dumps({"split_files": partitions,
+        "files": {k: partitions["tune"][k] + partitions["holdout"][k] for k in ("inputs", "gold")}}))
+    assert cli.main(["score", "--root", str(registry), "--cache", str(registry / "cache"),
+                     "--predictions", str(registry / "predictions.jsonl")]) == 0
+    assert json.loads(capsys.readouterr().out)["summary"]["tp"] == 1
+
+
+@pytest.mark.parametrize("fault", ["missing", "overlap", "omission"])
+def test_split_mapping_fails_before_shards_are_opened(tmp_path, fault):
+    from pipeline.eval.common import load_rows
+    manifest = {"files": {"inputs": ["tune.jsonl", "holdout.jsonl"]},
+                "split_files": {"tune": {"inputs": ["tune.jsonl"]}, "holdout": {"inputs": ["holdout.jsonl"]}}}
+    if fault == "missing":
+        del manifest["split_files"]
+    elif fault == "overlap":
+        manifest["split_files"]["tune"]["inputs"].append("holdout.jsonl")
+    else:
+        manifest["split_files"]["holdout"]["inputs"] = []
+    (tmp_path / "manifest.json").write_text(json.dumps(manifest))
+    with pytest.raises(ValueError, match="split"):
+        load_rows(tmp_path, "inputs", split="tune")
 
 
 def test_near_duplicates_cannot_cross_split():

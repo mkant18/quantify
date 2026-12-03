@@ -54,7 +54,18 @@
         "grounded_recall": 0.6666666666666666,
         "legal_source_recall": null,
         "macro_f1": 0.5833333333333333
-      }
+      },
+      "inputs": {
+        "A-0004": "d13ebb86a3d9d988fa25601e7f285e9182824f00e4779e67225101c98a7c9bfc",
+        "A-0016": "378112f9f29cb4818744960b133ad948c91c7ca0da56d77e4b1ac39a52c40881",
+        "A-0019": "83a92e102fd63a2333d2ebc8096ca5df27cceff69f27c0d055e98ffcd92ee943",
+        "B-0002": "6d604e09fa93b60d7086638f350847e9b725b0e997ea5114f214c168fa38785b",
+        "B-0011": "63c575e0e1b36d951b57d9d28ef54ff98fef628752542264061f70e2deccdde3",
+        "B-0020": "3bd78789e6c22bd501eacfc1875ec67be95fa4438968f9737e8485bbc76f96d7"
+      },
+      "rule_version": "1.0",
+      "threshold": 0.5,
+      "backend": "jev:jev-1.14.0"
     },
     {
       "run": "legal-http",
@@ -106,7 +117,16 @@
         "grounded_recall": 1.0,
         "legal_source_recall": 1.0,
         "macro_f1": 0.7142857142857143
-      }
+      },
+      "inputs": {
+        "B-0071": "ae58cf8a50e1dfe023e5f67cb797e2050f21c908ec6711e93616bc54317910ba",
+        "A-2036": "bcfe4385354192836ef7ba03766b3eb5dea0af71b33dc2283644c20ede138b49",
+        "A-3031": "8069c2a2c151a407293726b790a4670d841183ef9fa59966827fb94d2a02bf4f",
+        "B-0182": "0c1f9ad024e3be07e7ffb7ee2d981f306b80f325a9807ef1858684348ffe1b1e"
+      },
+      "rule_version": "1.0",
+      "threshold": 0.5,
+      "backend": "jev:jev-1.14.0"
     }
   ],
   "budget": {

@@ -24,12 +24,16 @@ Four additional approved tuning inputs exercised all four legal rule families th
 
 This run uses the catalogue with explicit authority jurisdictions and filtered source references. Keep it separate from the initial six-case run, whose earlier catalogue is preserved in .cache/contract-eval/http-snapshot. Raw latest predictions and score: .cache/contract-eval/legal-http-predictions.jsonl and legal-http-score.json.
 
-Total across the initial probe and both HTTP checks: 34 requests, 161,210 reported input tokens, estimated direct charge $0.00677082. Historical pre-dispatch reservation bounds sum to $2.628528504. All 34 requests reconciled successfully; no unknown billing outcomes. The same persistent ledger was used throughout and the server was stopped afterward. No more live verification is needed for this delivery.
+Total across the initial probe and both HTTP checks: 34 requests, 161,210 reported input tokens, estimated direct charge $0.00677082. Historical pre-dispatch reservation bounds sum to $2.628528504. All 34 requests reconciled successfully; no unknown billing outcomes. The same persistent ledger was used throughout and the server was stopped afterward.
 
 ## Remaining
 
 Complete 1,560-case corpus, sole-reviewer acceptance, final quota/source/offset/split/duplicate checks, final delivery. No publication or production deployment performed.
 
-## Typed-reason follow-up pending
+## Typed-reason HTTP verification on checkpoint a840f75
 
-A requirement audit added typed confirmation of the rule-specific defect reason, alongside existing evidence choices. A two-case development HTTP follow-up (A-0004 and B-0071, tuning only) is preflighted at a conservative aggregate upper bound of $3.651413892 including prior usage, at most14 additional provider requests, using the same ledger and original $5/60-request caps. No retries or holdout evaluation. Preflight evidence: .cache/contract-eval/reason-preflight.json.
+A requirement audit added explicit typed confirmation of the rule-specific reason, alongside typed evidence choices (prompt defects-1.1). Both repeated tuning cases A-0004 and B-0071 completed through the real HTTP endpoint: both gold positives were found and grounded, the required legal authority matched, no extra findings, exact2/2. Returned reason codes were COC_NOTICE and UCC_REMEDY_NOT_EXCLUSIVE. These are purposive repeated development cases, not independent or corpus-wide accuracy evidence. Do not pool them with earlier runs.
+
+Before dispatch, a conservative all-positive bound allowed at most14 additional requests and $3.651413892 aggregate exposure including prior usage, within the original $5/60-request limits. The same persistent ledger made7 additional provider requests without retries. Total41 requests,187393 input tokens,estimated direct Jev charge$0.007870506; historical reservation bounds total$3.08816172. All41 requests reconciled, no unknown billing outcomes. The server was stopped and port8027 verified closed. No holdout inference or improvement cycle occurred.
+
+Preflight: reason-preflight.json in this evidence directory. Raw follow-up responses and score remain ignored locally at.cache/contract-eval/reason-http-predictions.jsonl and reason-http-score.json. No further live verification is needed.

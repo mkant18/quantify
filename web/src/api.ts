@@ -1,4 +1,41 @@
-export const API = import.meta.env.VITE_API_URL ?? 'http://localhost:8000'
+export const API = import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? 'http://localhost:8000' : '/api')
+
+const REVIEW_TOKEN_KEY = 'quantify_review_token'
+
+export function getReviewToken(): string {
+  try {
+    return sessionStorage.getItem(REVIEW_TOKEN_KEY) ?? ''
+  } catch {
+    return ''
+  }
+}
+
+export function setReviewToken(token: string): void {
+  try {
+    if (token) sessionStorage.setItem(REVIEW_TOKEN_KEY, token)
+    else sessionStorage.removeItem(REVIEW_TOKEN_KEY)
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function captureTokenFromUrl(): void {
+  if (typeof window === 'undefined') return
+  try {
+    const url = new URL(window.location.href)
+    const tok = url.searchParams.get('token') ?? url.searchParams.get('review_token')
+    if (tok) {
+      setReviewToken(tok)
+      url.searchParams.delete('token')
+      url.searchParams.delete('review_token')
+      window.history.replaceState({}, '', url.pathname + url.search + url.hash)
+    }
+  } catch {
+    // ignore URL errors
+  }
+}
+
+captureTokenFromUrl()
 
 export type AlternativePattern = {
   pattern_id: number | string
@@ -142,9 +179,14 @@ export const pct = (x: number) => `${(x * 100).toFixed(1)}%`
 export const usd = (x: number) => `$${Math.round(x).toLocaleString()}`
 
 export async function callApi<T>(path: string, body?: unknown): Promise<T> {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' }
+  const tok = getReviewToken()
+  if (tok && path.startsWith('/review/')) {
+    headers['X-Review-Token'] = tok
+  }
   const r = await fetch(API + path, {
     method: body === undefined ? 'GET' : 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: body === undefined ? undefined : JSON.stringify(body),
   })
   if (!r.ok) throw new Error(`${r.status} ${r.statusText}`)

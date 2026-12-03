@@ -1,15 +1,22 @@
 """Quantify demo API. Starts without a DB (in-memory SYNTHETIC seed); uses Postgres when DATABASE_URL connects."""
+import hmac
+import os
 from typing import Literal
 
-from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from .repo import _format_flag, get_repo
 
+_extra_origins = [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()]
 app = FastAPI(title="Quantify demo API")
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "https://localhost:3000"],
-                   allow_methods=["*"], allow_headers=["*"])
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173", "https://localhost:3000", *_extra_origins],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 _repo = None
 
 
@@ -22,6 +29,21 @@ def repo():
 def current_user():
     # TODO(Entra ID): validate the bearer token; demo accepts everyone.
     return "demo-user"
+
+
+def require_write_auth(
+    x_review_token: str | None = Header(default=None, alias="X-Review-Token"),
+    authorization: str | None = Header(default=None),
+):
+    expected = os.getenv("REVIEW_WRITE_TOKEN")
+    if not expected:
+        return "demo-user"
+    supplied = x_review_token
+    if not supplied and authorization and authorization.lower().startswith("bearer "):
+        supplied = authorization[7:].strip()
+    if not supplied or not hmac.compare_digest(supplied, expected):
+        raise HTTPException(401, "Valid X-Review-Token or Bearer token required for review mutations")
+    return "authenticated-reviewer"
 
 
 class ScoreIn(BaseModel):
@@ -37,7 +59,7 @@ class EditIn(BaseModel):
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "repo": repo().name}
+    return {"status": "ok", "repo": repo().name, "write_gated": bool(os.getenv("REVIEW_WRITE_TOKEN"))}
 
 
 @app.get("/overview")
@@ -102,15 +124,15 @@ def _act(id: int, status: str, edit: dict | None = None):
 
 
 @app.post("/review/{id}/approve")
-def approve(id: int, user=Depends(current_user)):
+def approve(id: int, user=Depends(require_write_auth)):
     return _act(id, "approved")
 
 
 @app.post("/review/{id}/reject")
-def reject(id: int, user=Depends(current_user)):
+def reject(id: int, user=Depends(require_write_auth)):
     return _act(id, "rejected")
 
 
 @app.post("/review/{id}/edit")
-def edit(id: int, body: EditIn, user=Depends(current_user)):
+def edit(id: int, body: EditIn, user=Depends(require_write_auth)):
     return _act(id, "edited", body.model_dump(exclude_none=True))

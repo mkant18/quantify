@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+.vercel
 
 # data: only the manifest is tracked
 data/*
@@ -22,3 +23,5 @@ dist/
 # model caches and outputs
 .cache/
 *.nc
+.vercel
+.env*

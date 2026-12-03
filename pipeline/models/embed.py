@@ -31,7 +31,10 @@ def _batches(texts, n):
 def _cached(repo: str) -> bool:
     import glob
     import os
-    from huggingface_hub import try_to_load_from_cache
+    try:
+        from huggingface_hub import try_to_load_from_cache
+    except ImportError:
+        return False
     c = try_to_load_from_cache(repo, "config.json")
     # weights must exist, not just config.json (a download may be mid-flight)
     return isinstance(c, str) and any(glob.glob(os.path.join(os.path.dirname(c), w)) for w in ("*.safetensors", "pytorch_model*.bin"))

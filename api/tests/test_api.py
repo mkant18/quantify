@@ -144,3 +144,19 @@ def test_overview_patterns_and_analyze_postgres(db):
     res = c.post("/analyze", json={"text": contract}).json()
     assert res["total_clauses"] == 2 and res["flagged_count"] == 1 and res["abstained_count"] == 1
     assert res["clauses"][0]["flag"]["clause_type"] == "Cap On Liability"
+
+
+def test_review_write_gating(monkeypatch, c):
+    monkeypatch.setenv("REVIEW_WRITE_TOKEN", "secret-demo-token")
+    assert c.get("/health").json()["write_gated"] is True
+    assert c.post("/review/1/approve").status_code == 401
+    assert c.post("/review/1/approve", headers={"X-Review-Token": "wrong"}).status_code == 401
+    r = c.post("/review/1/approve", headers={"X-Review-Token": "secret-demo-token"})
+    assert r.status_code == 200 and r.json()["status"] == "approved"
+
+
+def test_vercel_api_prefix_stripping(c):
+    from api.index import app as vercel_app
+    vc = TestClient(vercel_app)
+    assert vc.get("/api/health").json()["status"] == "ok"
+    assert vc.get("/health").json()["status"] == "ok"

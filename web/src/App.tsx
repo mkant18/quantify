@@ -4,7 +4,9 @@ import {
   CLAUSE_PRESETS,
   SAMPLE_US_CONTRACT,
   callApi,
+  getReviewToken,
   pct,
+  setReviewToken,
   usd,
   type AnalyzeResponse,
   type Overview,
@@ -84,8 +86,8 @@ function DraftAnalyzer() {
     <section>
       <h2>Draft Analyzer</h2>
       <p className="lead">
-        Check a single clause or scan an entire US commercial contract draft against 153 real CUAD wording families
-        using local embeddings. Unrelated clauses abstain honestly instead of forcing a flag.
+        Check a single clause or scan an entire US commercial contract draft against 153 real CUAD wording families.
+        Unrelated clauses abstain honestly instead of forcing a flag.
       </p>
 
       <div className="card">
@@ -467,16 +469,33 @@ function ReviewQueue() {
   const [editing, setEditing] = useState<number | null>(null)
   const [draft, setDraft] = useState('')
   const [roleDraft, setRoleDraft] = useState('primary')
+  const [writeGated, setWriteGated] = useState(false)
+  const [tokenInput, setTokenInput] = useState(() => getReviewToken())
 
   const load = (st = status) => {
     callApi<ReviewItem[]>(`/review?status=${st}`).then(setItems, (e) => setErr(String(e)))
     callApi<ReviewSummary>('/review/summary').then(setSummary, () => {})
   }
 
+  useEffect(() => {
+    callApi<{ write_gated?: boolean }>('/health').then((h) => setWriteGated(Boolean(h.write_gated)), () => {})
+  }, [])
+
   useEffect(() => { load(status) }, [status])
 
   const act = (id: number, action: string, body: unknown = {}) =>
-    callApi(`/review/${id}/${action}`, body).then(() => { setEditing(null); load(status) }, (e) => setErr(String(e)))
+    callApi(`/review/${id}/${action}`, body).then(
+      () => { setEditing(null); setErr(''); load(status) },
+      (e) => {
+        const msg = String(e)
+        if (msg.includes('401')) {
+          setWriteGated(true)
+          setErr('401 Unauthorized: enter a reviewer token above to approve, reject, or edit items.')
+        } else {
+          setErr(msg)
+        }
+      },
+    )
 
   return (
     <section>
@@ -484,21 +503,45 @@ function ReviewQueue() {
       <p>Model proposals linking real ASBCA decisions to contract clauses. None has been checked by a lawyer yet.</p>
 
       <div className="card" style={{ padding: '0.75rem 1rem' }}>
-        <div className="segmented" role="tablist" aria-label="Review status filter">
-          {(['proposed', 'approved', 'rejected', 'edited'] as const).map((st) => (
-            <button
-              key={st}
-              type="button"
-              role="tab"
-              aria-selected={status === st}
-              className={status === st ? 'active' : ''}
-              onClick={() => setStatus(st)}
-            >
-              {st[0].toUpperCase() + st.slice(1)}
-              {summary ? ` (${summary[st] ?? 0})` : ''}
-            </button>
-          ))}
+        <div className="toolbar" style={{ marginBottom: 0 }}>
+          <div className="segmented" role="tablist" aria-label="Review status filter">
+            {(['proposed', 'approved', 'rejected', 'edited'] as const).map((st) => (
+              <button
+                key={st}
+                type="button"
+                role="tab"
+                aria-selected={status === st}
+                className={status === st ? 'active' : ''}
+                onClick={() => setStatus(st)}
+              >
+                {st[0].toUpperCase() + st.slice(1)}
+                {summary ? ` (${summary[st] ?? 0})` : ''}
+              </button>
+            ))}
+          </div>
+          {writeGated && (
+            <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.85rem' }}>
+              <span>Reviewer token:</span>
+              <input
+                type="password"
+                aria-label="Reviewer token"
+                placeholder="Enter token to unlock edits"
+                value={tokenInput}
+                onChange={(e) => {
+                  setTokenInput(e.target.value)
+                  setReviewToken(e.target.value)
+                }}
+                style={{ width: '13rem', padding: '0.25rem 0.5rem' }}
+              />
+              {tokenInput && <span className="badge badge-real">Unlocked</span>}
+            </label>
+          )}
         </div>
+        {writeGated && !tokenInput && (
+          <p className="muted" style={{ margin: '0.5rem 0 0', fontSize: '0.85rem' }}>
+            Read-only preview — browse all proposals and ASBCA decision context freely, or enter the reviewer token above to approve, reject, or edit items.
+          </p>
+        )}
       </div>
 
       {err && <p className="error" role="alert">{err}</p>}

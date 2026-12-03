@@ -419,8 +419,11 @@ class PgRepo(MemoryRepo):
         enc = self._get_encoder()
         if not enc:
             return None
+        import re
         from pipeline.link.patterns import DEMO_TYPES
-        res = enc.classify(text, labels=DEMO_TYPES)
+        # Strip leading numbered section headings (e.g. "3. Limitation of Liability.") so titles don't mask body carve-outs
+        body = re.sub(r"^\s*(?:#+\s*)?(?:(?:section|article)\s+[\dIVXivx]+|\d+(?:\.\d+)*[.)]?)\s+[^.\n:]{2,80}[.:]\s*", "", text, flags=re.I)
+        res = enc.classify(body or text, labels=DEMO_TYPES)
         return {"label": res["label"], "score": round(res["score"], 3), "backend": res["backend"]}
 
     def _match_vec(self, text: str, vec) -> dict | None:

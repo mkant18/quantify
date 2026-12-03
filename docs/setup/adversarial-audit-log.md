@@ -1,0 +1,28 @@
+# Quantify Independent Adversarial & Graph Citation Audit Log
+
+Automated and manual runs by the independent `adversarial-clause-auditor` subagent.
+
+---
+
+## Adversarial Run 1 — 2026-12-03T08:13:47Z (Manual Trigger)
+
+### Subtly Faulty Clauses Tested
+- **Clause A (Liability Cap w/ Uncapped Carve-Out):** Mutual 12-mo fee cap in sentence 1, with Confidentiality, Data Security, and 3rd-party indemnity carved out as *"wholly uncapped and recoverable in full"* in sentence 2.
+  - `match()`: `Cap On Liability` (`pattern_id=31`, `sim=0.715`, `margin=0.009`), **`verification.status="divergent"`** (`legal-bert-base-cuad` predicted `Uncapped Liability` at `0.558`).
+  - `specialists()`: `2/3` active models (`legal-bert-base-cuad`, `roberta-large-cuad`) predicted `Uncapped Liability`; `gliner2` extracted `parties=["Customer"]`, `dates=["twelve (12) months"]`, `amounts=["fees"]` (100% verbatim).
+- **Clause B (Disguised Non-Compete):** Framed as *"strategic alignment"* / advisory restriction for 18 months post-term.
+  - `match()`: `Non-Compete` (`pattern_id=69`, `sim=0.665`, `margin=0.001`), `verified` (`legal-bert-base-cuad`: `0.962`).
+- **Clause C (Asymmetric Term/Convenience):** Company 15-day termination for convenience buried in a 3-year auto-renewal paragraph; Customer locked in.
+  - `match()`: `Termination For Convenience` (`pattern_id=60`, `sim=0.736`, `margin=0.065`), `verified` (`legal-bert-base-cuad`: `0.992`).
+- **Clause D (Subtle Exclusivity Lock-In):** Phrased as *"preferred fulfillment partner"* and *"sole-source priority"* with 95% requirements.
+  - `match()`: `Exclusivity` (`pattern_id=138`, `sim=0.641`, `margin=0.055`), `verified` (`legal-bert-base-cuad`: `0.301`).
+- **Clause E (Disguised Penalty):** Labeled *"reasonable administrative service fee"* at 200% of remaining unbilled fees.
+  - `match()`: `Liquidated Damages` (`pattern_id=150`, `sim=0.702`, `margin=0.067`), `verified` (`legal-bert-base-cuad`: `0.950`).
+- **3-Clause Mini-Contract (`analyze()`):** Benign `1. Notices` abstained (`matched=False`); `2. Term and Renewal` and `3. Limitation of Liability` both flagged (`flagged_count=2`, `abstained_count=1`).
+
+### `/graph` Citation & CUAD Provenance Verification
+- `5 / 5` matched `pattern_id`s (`31`, `69`, `60`, `138`, `150`) verified present in `graph["nodes"]` (`pat:<id>`) with valid `HAS_PATTERN` and `APPEARS_IN` edges and real CUAD contract provenance (`10`, `14`, `25`, `4`, `21` members respectively).
+
+### Real Bug Discovered & Fixed
+- **Bug Found:** When `analyze()` ran on `"3. Limitation of Liability. <Clause A>"`, the leading section title `"3. Limitation of Liability."` caused `legal-bert-base-cuad` to flip from `Uncapped Liability` (`0.558`) to `Cap On Liability` (`0.528`), hiding the `divergent` uncapped carve-out warning.
+- **Fix Applied:** Updated `PgRepo._classify_encoder()` in `api/repo.py` to strip leading numbered section headings before running `legal-bert-base-cuad`, so section titles no longer mask hidden carve-outs in the clause body.

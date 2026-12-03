@@ -12,6 +12,8 @@ import time
 import uuid
 from contextlib import contextmanager
 
+from pipeline import trace
+
 # USD per million tokens: (input, output). None = price not stated anywhere we can cite; such tokens are counted, not priced.
 PRICES = {
     ("vercel-ai-gateway", "alibaba/qwen3-embedding-0.6b"): (0.01, 0.0),  # vercel.com/ai-gateway/models/qwen3-embedding-0.6b
@@ -28,6 +30,7 @@ class Run:
     def __init__(self, route: str):
         self.id, self.route, self.started = str(uuid.uuid4()), route, time.time()
         self.lines: dict[tuple[str, str], dict] = {}
+        self.trace = trace.Trace()
         self._lock = threading.Lock()
 
     def add(self, provider: str, model: str, tin: int, tout: int, cost: float, basis: str):

@@ -1,7 +1,9 @@
 """Quantify demo API. Starts without a DB (in-memory SYNTHETIC seed); uses Postgres when DATABASE_URL connects."""
 import functools
+import hashlib
 import hmac
 import os
+import uuid
 from typing import Literal
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
@@ -9,8 +11,9 @@ from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, model_validator
 
-from pipeline import spend
+from pipeline import spend, trace
 
+from . import plain
 from .repo import ModelUnavailable, _format_flag, get_repo
 
 _extra_origins = [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()]
@@ -26,7 +29,9 @@ app.add_middleware(
 
 @app.exception_handler(ModelUnavailable)
 def _model_unavailable(request: Request, exc: ModelUnavailable):
-    return JSONResponse(status_code=503, content={"detail": f"A clause-type model is unavailable, so no type was guessed: {exc}"})
+    content = {"detail": f"A clause-type model is unavailable, so no type was guessed: {exc}"}
+    content.update({k: getattr(exc, k) for k in ("run_id", "plain") if hasattr(exc, k)})
+    return JSONResponse(status_code=503, content=content)
 _repo = None
 
 
@@ -60,6 +65,9 @@ def require_write_auth(
 
 class ScoreIn(BaseModel):
     text: str = Field(min_length=1, max_length=100_000)  # spend guardrail: about 25k tokens per request at most
+    contract_id: uuid.UUID | None = None
+    part: int | None = Field(default=None, ge=1)
+    parts: int | None = Field(default=None, ge=1)
 
 
 class EditIn(BaseModel):
@@ -120,26 +128,66 @@ def flags(user=Depends(current_user)):
     return repo().flags()
 
 
-def _metered(route: str, fn):
-    """Run fn inside a spend run, log its paid calls (even when fn fails) and attach the run's cost to the response."""
+def _render(record) -> dict:
+    try:
+        return plain.render(record)
+    except Exception:  # the plain text must never fail a request or mask a 503
+        return {"run": None, "clauses": []}
+
+
+def _metered(route: str, fn, body: ScoreIn):
+    """Run fn inside a spend run, log its paid calls and its trace (even when fn fails) and attach cost, trace and plain text."""
     r = repo()
+    record = None
     with spend.run(route) as run:
         try:
+            try:
+                ctx = r.trace_context()
+            except Exception:  # the trace header must never fail a request
+                ctx = {}
+            trace.set_run(input={"chars": len(body.text), "sha256": hashlib.sha256(body.text.encode("utf-8")).hexdigest()},
+                          contract={"id": str(body.contract_id) if body.contract_id else None, "part": body.part, "parts": body.parts}, **ctx)
             out = fn()
+        except ModelUnavailable as exc:
+            if run.trace.error is None:
+                trace.fail("unknown", exc)  # class names only, never the message
+            record = run.trace.finish(run)
+            exc.run_id, exc.plain = record["run_id"], _render(record)["run"]
+            raise
+        except BaseException:
+            record = run.trace.finish(run, "error")
+            raise
         finally:
             r.log_spend(run)
+            record = record or run.trace.finish(run)
+            try:
+                r.log_trace(record)
+            except Exception:  # a repo double without log_trace, or a failed write: the answer still goes out
+                pass
     if isinstance(out, dict):
         out["spend"] = run.summary()
+        rendered = _render(record)
+        out["trace"], out["plain_run"] = record, rendered["run"]
+        by_pos = {c["position"]: p for c, p in zip(record["clauses"], rendered["clauses"])}
+        if route == "/score":
+            out["plain"] = rendered["clauses"][0] if rendered["clauses"] else None
+        elif route == "/analyze":
+            for i, item in enumerate(out.get("clauses") or []):
+                item["plain"] = by_pos.get(i)
+                if isinstance(item.get("flag"), dict):
+                    item["flag"] = {**item["flag"], "plain": item["plain"]}  # copy: the flag may be shared repo state
     return out
 
 
 @app.post("/score")
 def score(body: ScoreIn, user=Depends(current_user)):
-    return _metered("/score", lambda: _score(body.text))
+    return _metered("/score", lambda: _score(body.text), body)
 
 
 def _score(text: str):
+    trace.meta(0, text)
     f = repo().match(text)
+    trace.outcome(0, f)
     if f is None:
         return {"matched": False, "message": "No known clause pattern matched this text closely enough."}
     return _format_flag(f)
@@ -147,12 +195,12 @@ def _score(text: str):
 
 @app.post("/analyze")
 def analyze(body: ScoreIn, user=Depends(current_user)):
-    return _metered("/analyze", lambda: repo().analyze(body.text))
+    return _metered("/analyze", lambda: repo().analyze(body.text), body)
 
 
 @app.post("/specialists")
 def specialists(body: ScoreIn, user=Depends(current_user)):
-    return _metered("/specialists", lambda: repo().specialists(body.text))
+    return _metered("/specialists", lambda: repo().specialists(body.text), body)
 
 
 @app.get("/patterns")

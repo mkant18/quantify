@@ -282,6 +282,9 @@ class MemoryRepo:
     def log_spend(self, run) -> None:  # the in-memory demo makes no paid calls
         pass
 
+    def log_trace(self, record) -> None:
+        pass
+
     def spend_cap_reached(self) -> bool:
         return False
 
@@ -850,6 +853,9 @@ class PgRepo(MemoryRepo):
 
     def log_spend(self, run) -> None:
         spend.write(self.conn, run)
+
+    def log_trace(self, record) -> None:
+        trace.write(self.conn, record)
 
     def spend_cap_reached(self) -> bool:
         """Hard monthly cap on all metered spend (SPEND_CAP_USD, default $10): past it, paid calls are skipped and labelled."""

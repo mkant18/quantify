@@ -441,6 +441,12 @@ class PgRepo(MemoryRepo):
         f = m and self._estimates().get(m["pattern_id"])
         if not f:
             return None
+        # Guard against Force Majeure boilerplate falsely matching Cap On Liability ("neither party shall be liable for delay...")
+        low = text.lower()
+        if m["clause_type"] == "Cap On Liability" and (
+            "force majeure" in low or "beyond its reasonable control" in low or "beyond the reasonable control" in low
+        ) and not any(k in low for k in ("fees paid", "aggregate liability", "maximum liability", "shall not exceed")):
+            return None
         out = {
             **f,
             "pattern_label": m["label"],

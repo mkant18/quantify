@@ -50,3 +50,19 @@ Automated and manual runs by the independent `adversarial-clause-auditor` subage
 
 ### Autonomous Self-Improvement Applied
 - **Fix:** Added **Encoder-Corroborated Rescue** in `PgRepo._match_vec()` (`api/repo.py`): when `Qwen3-Embedding` falls in `[0.50, 0.60)` AND `legal-bert-base-cuad` agrees on the exact same `clause_type` with confidence `>= 0.65`, the clause is rescued instead of silently missed, while adversarial unrelated prose remains 100% abstained (`4/4`).
+
+---
+
+## Adversarial Run 3 — 2026-12-03T12:02:12Z (Scheduled Cron Iteration 2)
+
+### 5 Brand-New Subtly Faulty Clauses Tested
+- **Clause 1 (6-Mo Cap + Insurance Tail + AUP/Security Carve-Out):** Caught as `Cap On Liability` (`pat:31`, `sim=0.766`, `margin=0.018`, `verified` `0.746`).
+- **Clause 2 (Disguised Non-Compete under "Conflict of Interest and Sector Focus"):** Caught as `Non-Compete` (`pat:68`, `sim=0.730`, `margin=0.113`, `verified` `0.973`).
+- **Clause 3 (5-Day SOW Cancellation in "Schedule Adjustment & Resource Reallocation"):** Caught as `Termination For Convenience` (`pat:60`, `sim=0.642`, `margin=0.052`, `verified` `0.979`).
+- **Clause 4 (100% EMEA Exclusivity under "Primary Sourcing Covenant"):** Caught as `Exclusivity` (`pat:94`, `sim=0.646`, `margin=0.011`, `verified` `0.970`).
+- **Clause 5 ($10,000/day "Milestone Slippage Credit" capped at 50% TCV):** Caught as `Liquidated Damages` (`pat:152`, `sim=0.585`, `margin=0.026`, `verified` `0.821` via **Encoder-Corroborated Rescue**).
+- **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`31`, `68`, `60`, `94`, `152`) verified in `/graph` with valid `HAS_PATTERN` and `APPEARS_IN` edges and real CUAD provenance.
+
+### Real False-Positive Bug Discovered & Fixed
+- **Bug Found:** In `analyze()`, standard `Force Majeure` boilerplate (*"1. Force Majeure. Neither party shall be liable for any failure or delay..."*) triggered a false positive for `Cap On Liability` (`pat:2`, `sim=0.619`, `legal-bert=0.908`).
+- **Fix Applied:** Added a surgical `Force Majeure` boilerplate guard in `PgRepo._match_vec()` (`api/repo.py`) so clauses describing excusable delay beyond reasonable control (without liability-cap dollar/fee terms) abstain honestly instead of false-flagging `Cap On Liability`.

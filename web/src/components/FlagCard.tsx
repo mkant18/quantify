@@ -56,7 +56,7 @@ export function FlagCard({
     <article className="flag">
       {heading && <p className="muted" style={{ marginTop: 0 }}><strong>Section: {heading}</strong></p>}
       <div className="badge-row">
-        <span className="badge badge-real">REAL WORDING FAMILY (CUAD)</span>
+        <span className="badge badge-real">{res.matching_method === 'keyword' ? 'KEYWORD TYPE MATCH' : 'REAL WORDING FAMILY (CUAD)'}</span>
         {res.similarity != null && (
           <span className="badge badge-sim">
             cosine similarity {res.similarity.toFixed(2)}
@@ -69,7 +69,7 @@ export function FlagCard({
               ? 'Cross-Model Verified'
               : res.verification.status === 'divergent'
                 ? 'Cross-Check Needed'
-                : 'Single-Model Match'}
+                : res.matching_method === 'keyword' ? 'Keyword fallback' : 'Classifier-guided match'}
           </span>
         )}
         {res.encoder_classification && (
@@ -88,11 +88,11 @@ export function FlagCard({
         <p className="muted" style={{ marginTop: 0 }}>
           Closest wording family, cosine similarity {res.similarity.toFixed(2)}.
           {res.unusual_wording && ' This wording is unlike any known family of its type, so the figures below may not apply.'}
-          </p>
-        )}
-        {res.verification && (
-          <p className="muted">
-            {res.verification.summary}
+        </p>
+      )}
+      {res.verification && (
+        <p className="muted">
+          {res.verification.summary}
         </p>
       )}
       {res.explanation && <p>{res.explanation}</p>}

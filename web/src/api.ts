@@ -1,4 +1,23 @@
-export const API = import.meta.env.VITE_API_URL ?? 'http://localhost:8000'
+export const API = import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? 'http://localhost:8000' : '/api')
+
+const REVIEW_TOKEN_KEY = 'quantify_review_token'
+
+export function getReviewToken(): string {
+  try {
+    return sessionStorage.getItem(REVIEW_TOKEN_KEY) ?? ''
+  } catch {
+    return ''
+  }
+}
+
+export function setReviewToken(token: string): void {
+  try {
+    if (token) sessionStorage.setItem(REVIEW_TOKEN_KEY, token)
+    else sessionStorage.removeItem(REVIEW_TOKEN_KEY)
+  } catch {
+    // ignore storage errors
+  }
+}
 
 export type AlternativePattern = {
   pattern_id: number | string
@@ -16,6 +35,7 @@ export type Score = {
   clause_type?: string
   pattern_label?: string
   similarity?: number
+  matching_method?: 'keyword' | 'embedding'
   margin?: number | null
   exemplar?: string | null
   explanation?: string
@@ -141,14 +161,14 @@ export const MODEL_GUIDE: { id: string; name: string; kind: string; job: string;
     name: 'Qwen3-Embedding-0.6B',
     kind: 'Local Embedding',
     job: 'Matches your draft clause to known CUAD wording families',
-    details: 'Converts contract text into a 1,024-number meaning vector and measures cosine similarity against 153+ clustered CUAD wording families. Abstains if similarity is below 0.60.',
+    details: 'Retrieves a wording family within the classifier-selected clause type. Local matching abstains below 0.40 similarity and marks results below 0.60 as unusual. Without the classifier, retrieval requires 0.60. The hosted demo uses keywords when no embedding worker is configured.',
   },
   {
     id: 'legal-bert-cuad',
     name: 'legal-bert-base-cuad',
     kind: 'Local Fine-Tuned Encoder',
-    job: 'Independent CUAD clause-type classification',
-    details: 'A Legal-BERT encoder fine-tuned directly on CUAD contract clauses. Acts as a fast local second opinion on what legal category a clause belongs to.',
+    job: 'Selects the clause type before family retrieval',
+    details: 'A Legal-BERT encoder fine-tuned on CUAD clauses. It selects from all CUAD types; types without indexed families abstain. Its output guides retrieval and is not independent verification of that retrieval.',
   },
   {
     id: 'roberta-cuad',
@@ -219,9 +239,14 @@ export const pct = (x: number) => `${(x * 100).toFixed(1)}%`
 export const usd = (x: number) => `$${Math.round(x).toLocaleString()}`
 
 export async function callApi<T>(path: string, body?: unknown): Promise<T> {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' }
+  const tok = getReviewToken()
+  if (tok && path.startsWith('/review/')) {
+    headers['X-Review-Token'] = tok
+  }
   const r = await fetch(API + path, {
     method: body === undefined ? 'GET' : 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: body === undefined ? undefined : JSON.stringify(body),
   })
   if (!r.ok) throw new Error(`${r.status} ${r.statusText}`)

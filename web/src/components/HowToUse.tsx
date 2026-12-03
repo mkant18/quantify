@@ -18,7 +18,7 @@ export function HowToUse() {
         <p style={{ marginBottom: 0 }}>
           We are still actively drafting and testing the core idea. Right now, the <strong>contracts</strong> (515 real
           SEC-filed CUAD agreements) and the <strong>disputes</strong> (1.22M+ real US court &amp; ASBCA board
-          decisions) are real, while the <strong>risk percentages and dollar loss numbers</strong> are synthetic
+          records, including docket metadata rather than full decisions for much of the corpus) are real, while the <strong>risk percentages and dollar loss numbers</strong> are synthetic
           placeholders until enough human-verified dispute-to-clause links are reviewed.
         </p>
       </div>
@@ -43,7 +43,7 @@ export function HowToUse() {
           <li>
             <strong>Give lawyers a calm, honest risk signal while drafting:</strong> When you paste a clause or draft
             contract, Quantify matches it to the closest wording family (or abstains if it doesn’t recognize it) and
-            shows the historical dispute rate, dollar severity range, and safer alternative wordings.
+            aims to show dispute rates, dollar ranges, and alternative wordings. Today those numerical outcomes are synthetic; lower displayed numbers do not establish that a wording is safer.
           </li>
         </ol>
       </div>
@@ -106,14 +106,14 @@ export function HowToUse() {
           <div className="metric-box">
             <div className="metric-title"><Link to="/graph">3. Graph Explorer</Link></div>
             <p>
-              Visually explore the underlying knowledge graph: see how Clause Types branch into Wording Families,
-              which real Contracts contain them, and which Disputes are linked to them. Click any node to trace its links.
+              Visually explore the underlying knowledge graph: see how Clause Types connect to Wording Families,
+              which real contracts contain them, and which disputes have candidate wording links. Select a node or search to explore its neighbors, use the path to go back, and drag or zoom the map. A linked corpus contract was not necessarily involved in the dispute.
             </p>
           </div>
           <div className="metric-box">
             <div className="metric-title"><Link to="/review">4. Review Queue</Link></div>
             <p>
-              Where humans verify the AI’s work. Each item asks a specific question: <em>“Did this clause actually cause
+              Where humans review candidate wording links. Each item asks a specific question: <em>“Did this clause actually cause
               or contribute to this ASBCA dispute?”</em> You can <strong>Approve</strong>, <strong>Reject</strong>, or{' '}
               <strong>Edit</strong> the role and highlighted evidence before any link affects firm statistics.
             </p>

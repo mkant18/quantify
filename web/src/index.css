@@ -724,56 +724,6 @@ details summary:hover {
   font-size: 0.94rem;
 }
 
-.graph-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
-  gap: 1rem;
-  align-items: start;
-}
-
-@media (max-width: 900px) {
-  .graph-layout {
-    grid-template-columns: 1fr;
-  }
-}
-
-.graph-canvas-wrap {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  overflow: auto;
-  max-height: 680px;
-}
-
-.graph-col-title {
-  font-size: 12px;
-  font-weight: 700;
-  fill: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.graph-inspector {
-  position: sticky;
-  top: 1rem;
-  margin-bottom: 0;
-}
-
-.neighbor-list {
-  list-style: none;
-  padding: 0;
-  margin: 0.4rem 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.neighbor-list .chip {
-  width: 100%;
-  text-align: left;
-}
-
 .stat-card .num,
 .metric-value,
 td,

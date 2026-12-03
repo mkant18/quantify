@@ -17,7 +17,7 @@ def _head(text: str, at: int, token_end: int) -> str:
 
 
 def split_clauses(text: str) -> list[dict]:
-    """One clause per numbered heading, at a line start or inline after a sentence end. No nesting, no unnumbered headings."""
+    """One clause per numbered heading, at a line start or inline after a sentence end. Without numbered headings, blank lines delimit paragraphs."""
     starts, pos = {}, 0
     for line in text.splitlines(keepends=True):
         m = HEADING.match(line.rstrip("\r\n"))

@@ -49,6 +49,7 @@ _KEYWORDS = {
     "Non-Compete": ("competes", "not to compete", "non-compete", "noncompete", "directly or indirectly engage"),
     "Exclusivity": ("exclusive", "exclusively", "solely from"),
     "Liquidated Damages": ("liquidated damages", "pre-agreed damages"),
+    "Change Of Control": ("change of control", "change in control"),
     "efforts": ("best efforts", "reasonable efforts", "reasonable endeavours"),
     "indemnity": ("indemnif", "hold harmless"),
     "termination": ("terminat",),
@@ -60,7 +61,7 @@ def _format_flag(f: dict) -> dict:
         "matched": True,
         "pattern_id": f["pattern_id"],
         "clause_type": f["clause_type"],
-        **{k: f[k] for k in ("pattern_label", "similarity", "margin", "exemplar", "explanation", "model_run", "alternatives", "encoder_classification", "verification", "unusual_wording") if k in f},
+        **{k: f[k] for k in ("pattern_label", "similarity", "margin", "exemplar", "explanation", "model_run", "alternatives", "encoder_classification", "verification", "unusual_wording", "matching_method") if k in f},
         "rate": {
             "per_contract_year": f["rate_per_contract_year"],
             "interval_90": f["rate_interval_90"],
@@ -96,8 +97,10 @@ def _model_inventory() -> list[dict]:
     cuad_bert = config.DATA_DIR / "derived" / "models" / "legal-bert-base-cuad"
     cuad_rob = config.DATA_DIR / "derived" / "models" / "roberta-large-cuad"
     laya_dir = config.DATA_DIR / "hf_cache" / "hub" / "models--convaiinnovations--laya"
+    embed_api = bool(os.getenv("EMBED_API_URL"))
+    qwen_status = "active (remote)" if embed_api else ("active" if _cached("Qwen/Qwen3-Embedding-0.6B") else "keyword fallback")
     return [
-        {"id": "qwen3-embed", "name": os.getenv("LOCAL_EMBED_MODEL", "Qwen/Qwen3-Embedding-0.6B"), "role": "Clause embedding & pattern matching", "kind": "local", "status": "active" if _cached("Qwen/Qwen3-Embedding-0.6B") else "missing"},
+        {"id": "qwen3-embed", "name": os.getenv("LOCAL_EMBED_MODEL", "Qwen/Qwen3-Embedding-0.6B"), "role": "Clause embedding & pattern matching", "kind": "remote worker" if embed_api else "local", "status": qwen_status},
         {"id": "legal-bert-cuad", "name": "legal-bert-base-cuad (fine-tuned)", "role": "CUAD clause-type classifier", "kind": "local", "status": "active" if cuad_bert.exists() else "missing"},
         {"id": "roberta-cuad", "name": "roberta-large-cuad (fine-tuned)", "role": "CUAD clause-type classifier", "kind": "local", "status": "active" if cuad_rob.exists() else "missing"},
         {"id": "jev", "name": f"jev:{os.getenv('JEV_MODEL', 'jev-1.14.0')} (TypeSafe)", "role": "Typed decisions, linking & severity", "kind": "keyed (TYPESAFE_API_KEY)", "status": "active" if config.key("TYPESAFE_API_KEY") else "missing key"},
@@ -106,6 +109,24 @@ def _model_inventory() -> list[dict]:
         {"id": "laya", "name": "laya-typed-decisions", "role": "Local typed-decision fallback", "kind": "local", "status": "active" if laya_dir.exists() else "missing"},
         {"id": "gliner2", "name": "fastino/gliner2-base-v1", "role": "Local entity extraction (parties/dates)", "kind": "local", "status": "active" if _cached("fastino/gliner2-base-v1") else "missing"},
     ]
+
+
+class RemoteEmbedder:
+    """HTTP client for a hosted Qwen3-Embedding-0.6B worker (Modal/Render/Fly)."""
+
+    def __init__(self, url: str, token: str | None = None):
+        self.url = url.rstrip("/")
+        self.token = token
+
+    def embed(self, texts: list[str], kind: str = "doc"):
+        import httpx
+        import numpy as np
+
+        headers = {"Authorization": f"Bearer {self.token}"} if self.token else {}
+        r = httpx.post(f"{self.url}/embed", json={"texts": list(texts), "kind": kind}, headers=headers, timeout=60)
+        r.raise_for_status()
+        arr = np.asarray(r.json()["embeddings"], dtype=np.float32)
+        return arr / np.clip(np.linalg.norm(arr, axis=1, keepdims=True), 1e-12, None)
 
 
 class MemoryRepo:
@@ -126,13 +147,14 @@ class MemoryRepo:
                 found = next((f for f in self._flags if f["clause_type"] == ctype), None)
                 if found:
                     return found
-                base = deepcopy(self._flags[0] if self._flags else _SAMPLE_FLAG)
+                base = deepcopy(_SAMPLE_FLAG)
                 base.update({
                     "pattern_id": f"{ctype.lower().replace(' ', '_')}_0",
                     "clause_type": ctype,
                     "pattern_label": f"{ctype}: wording family (synthetic fallback)",
-                    "similarity": 0.75,
+                    "matching_method": "keyword",
                     "model_run": "SYNTHETIC-fallback",
+                    "explanation": "Keyword-only demo result with invented outcomes; no wording family was retrieved.",
                     "verification": {
                         "status": "single_model",
                         "summary": "Keyword fallback match (Postgres offline).",
@@ -281,9 +303,16 @@ class PgRepo(MemoryRepo):
 
     def _get_embedder(self):
         if self._embedder is None:
-            from pipeline.models.embed import get_embedder
-            self._embedder = get_embedder(os.getenv("LOCAL_EMBED_MODEL", "qwen3-0.6b"))
-        return self._embedder
+            embed_url = os.getenv("EMBED_API_URL")
+            if embed_url:
+                self._embedder = RemoteEmbedder(embed_url, os.getenv("EMBED_API_TOKEN"))
+            else:
+                try:
+                    from pipeline.models.embed import get_embedder
+                    self._embedder = get_embedder(os.getenv("LOCAL_EMBED_MODEL", "qwen3-0.6b"))
+                except Exception:
+                    self._embedder = False
+        return self._embedder or None
 
     def _get_encoder(self):
         if self._encoder is None:
@@ -415,11 +444,50 @@ class PgRepo(MemoryRepo):
             }
         return out
 
+
+    def _match_keyword(self, text: str) -> dict | None:
+        t = text.lower()
+        matched_ctype = next((ct for ct, words in _KEYWORDS.items() if any(w in t for w in words)), None)
+        if not matched_ctype:
+            return None
+        row = self.conn.execute(
+            """SELECT p.pattern_id, p.label, p.clause_type,
+                      (SELECT c.text FROM clause_pattern_member cm
+                       JOIN clause_instance c ON c.id = cm.clause_instance_id
+                       WHERE cm.pattern_id = p.pattern_id AND cm.pattern_version = p.version
+                       ORDER BY cm.similarity DESC LIMIT 1) AS exemplar
+               FROM clause_pattern p
+               LEFT JOIN clause_pattern_member m ON m.pattern_id = p.pattern_id AND m.pattern_version = p.version
+               WHERE p.version = %s AND p.clause_type = %s
+               GROUP BY p.pattern_id, p.label, p.clause_type, p.version
+               ORDER BY count(m.clause_instance_id) DESC, p.pattern_id LIMIT 1""",
+            (self.version, matched_ctype),
+        ).fetchone()
+        if not row:
+            return None
+        pid, label, ctype, exemplar = row
+        f = self._estimates().get(pid)
+        if not f:
+            return None
+        return {
+            **f,
+            "pattern_label": label,
+            "matching_method": "keyword",
+            "unusual_wording": True,
+            "verification": {"status": "single_model", "summary": "Keyword-only type match; vector and encoder models were unavailable. This is a representative family, not a measured wording match."},
+            "exemplar": exemplar,
+            "explanation": "Keywords suggest this clause type. The displayed family is the largest of that type; its synthetic figures do not measure this draft.",
+            "alternatives": self._alternatives_for(ctype, pid, limit=2),
+        }
+
     def match(self, text):
         if not self._estimates():
             return super().match(text)
+        emb = self._get_embedder()
+        if not emb:
+            return self._match_keyword(text)
         from pipeline.link import patterns
-        vec = self._get_embedder().embed([patterns.normalise(text)])[0]
+        vec = emb.embed([patterns.normalise(text)])[0]
         return self._match_vec(text, vec)
 
     def analyze(self, text: str) -> dict:
@@ -429,11 +497,15 @@ class PgRepo(MemoryRepo):
         clauses = split_clauses(text)
         if not clauses:
             return {"total_clauses": 0, "flagged_count": 0, "abstained_count": 0, "clauses": []}
-        vecs = self._get_embedder().embed([patterns.normalise(c["text"]) for c in clauses])
+        emb = self._get_embedder()
+        if not emb:
+            matches = [self._match_keyword(c["text"]) for c in clauses]
+        else:
+            vecs = emb.embed([patterns.normalise(c["text"]) for c in clauses])
+            matches = [self._match_vec(c["text"], vec) for c, vec in zip(clauses, vecs)]
         out = []
         flagged = 0
-        for c, vec in zip(clauses, vecs):
-            m = self._match_vec(c["text"], vec)
+        for c, m in zip(clauses, matches):
             if m:
                 flagged += 1
                 flag = _format_flag(m)
@@ -510,24 +582,34 @@ class PgRepo(MemoryRepo):
                 raise RuntimeError("GLiNER2 weights not available")
             return g.extract(text)
 
-        with ThreadPoolExecutor(max_workers=4) as pool:
-            f_jev = pool.submit(run_cls, cls_jev)
-            f_sd_c = pool.submit(run_cls, cls_sd)
-            f_sd_e = pool.submit(run_ext, "scaledown-extract", ext_sd)
-            # Local PyTorch models run sequentially on the main/single thread to avoid CUDA contention
-            enc_res = run_cls(cls_enc)
-            rob_res = run_cls(cls_rob)
-            laya_res = run_cls(cls_laya)
-            gliner_res = run_ext("gliner2", ext_gliner)
+        from concurrent.futures import wait
+
+        pool = ThreadPoolExecutor(max_workers=4)
+        f_jev = pool.submit(run_cls, cls_jev)
+        f_sd_c = pool.submit(run_cls, cls_sd)
+        f_sd_e = pool.submit(run_ext, "scaledown-extract", ext_sd)
+        # Local PyTorch models run sequentially on the main/single thread to avoid CUDA contention
+        enc_res = run_cls(cls_enc)
+        rob_res = run_cls(cls_rob)
+        laya_res = run_cls(cls_laya)
+        gliner_res = run_ext("gliner2", ext_gliner)
+
+        wait([f_jev, f_sd_c, f_sd_e], timeout=18)
+        pool.shutdown(wait=False, cancel_futures=True)
+
+        def _take(fut, default):
+            if fut.done():
+                return fut.result()
+            return {**default, "ok": False, "error": "Timed out (>18s)", "seconds": 18.0}
 
         classifications = [
-            {"model": "jev:jev-1.14.0", **f_jev.result()},
-            {"model": "scaledown-classify:scaledown/classify-1", **f_sd_c.result()},
+            {"model": "jev:jev-1.14.0", **_take(f_jev, {})},
+            {"model": "scaledown-classify:scaledown/classify-1", **_take(f_sd_c, {})},
             {"model": "encoder:legal-bert-base-cuad", **enc_res},
             {"model": "encoder:roberta-large-cuad", **rob_res},
             {"model": "laya:laya-typed-decisions", **laya_res},
         ]
-        extractions = [f_sd_e.result(), gliner_res]
+        extractions = [_take(f_sd_e, {"backend": "scaledown-extract"}), gliner_res]
 
         ok_cls = [c for c in classifications if c.get("ok") and c.get("label")]
         votes: dict[str, int] = {}
@@ -641,6 +723,13 @@ class PgRepo(MemoryRepo):
         alts = [x for x in pats if x["clause_type"] == p["clause_type"] and x["pattern_id"] != pid][:5]
         return {"pattern": p, "members": members, "alternatives": alts}
 
+    def _corpus_stats(self) -> dict[str, object]:
+        try:
+            rows = self.conn.execute("SELECT key, value FROM corpus_stats").fetchall()
+            return {k: v for k, v in rows}
+        except Exception:
+            return {}
+
     def graph(self) -> dict:
         g = super().graph()
         fams = {n["id"] for n in g["nodes"] if n["kind"] == "family"}
@@ -682,15 +771,19 @@ class PgRepo(MemoryRepo):
                 g["nodes"].append({"id": f"d:{did}", "kind": "dispute", "label": docket, "forum": forum})
             g["edges"].append({"source": f"d:{did}", "target": f"f:{pid}", "kind": "attribution", "status": status,
                                "role": role, "confidence": conf, "judge": judge, "evidence": (ev or "")[:300]})
-        g["meta"]["disputes_total"] = self.conn.execute("SELECT count(*) FROM dispute").fetchone()[0]
+        # The hosted database holds only a subset of disputes; corpus_stats carries the full-corpus count.
+        g["meta"]["disputes_total"] = ((self._corpus_stats().get("counts") or {}).get("disputes")
+                                        or self.conn.execute("SELECT count(*) FROM dispute").fetchone()[0])
         return g
 
     def overview(self) -> dict:
         from pipeline.link import patterns
-        c_cnt = self.conn.execute("SELECT count(*) FROM contract").fetchone()[0]
-        cl_cnt = self.conn.execute("SELECT count(*) FROM clause_instance").fetchone()[0]
+        stats = self._corpus_stats()
+        sc = stats.get("counts") or {}
+        c_cnt = sc.get("contracts") or self.conn.execute("SELECT count(*) FROM contract").fetchone()[0]
+        cl_cnt = sc.get("clauses") or self.conn.execute("SELECT count(*) FROM clause_instance").fetchone()[0]
         p_cnt = self.conn.execute("SELECT count(*) FROM clause_pattern WHERE version = %s", (self.version,)).fetchone()[0]
-        d_cnt = self.conn.execute("SELECT count(*) FROM dispute").fetchone()[0]
+        d_cnt = sc.get("disputes") or self.conn.execute("SELECT count(*) FROM dispute").fetchone()[0]
         a_rows = self.conn.execute("SELECT status, count(*) FROM attribution GROUP BY status").fetchall()
         by_status = {r[0]: r[1] for r in a_rows}
         sev_cnt = self.conn.execute("SELECT count(DISTINCT dispute_id) FROM dispute_severity").fetchone()[0]
@@ -702,10 +795,14 @@ class PgRepo(MemoryRepo):
                GROUP BY p.clause_type ORDER BY count(m.clause_instance_id) DESC""",
             (self.version,),
         ).fetchall()
-        forum_rows = self.conn.execute(
-            """SELECT CASE WHEN forum LIKE 'D:%' THEN 'FJC Federal District Courts' ELSE forum END AS grp, count(*)
-               FROM dispute GROUP BY grp ORDER BY count(*) DESC LIMIT 10"""
-        ).fetchall()
+        if stats.get("dispute_forums"):
+            forums = stats["dispute_forums"]
+        else:
+            forum_rows = self.conn.execute(
+                """SELECT CASE WHEN forum LIKE 'D:%' THEN 'FJC Federal District Courts' ELSE forum END AS grp, count(*)
+                   FROM dispute GROUP BY grp ORDER BY count(*) DESC LIMIT 10"""
+            ).fetchall()
+            forums = [{"forum": r[0], "count": r[1]} for r in forum_rows]
         return {
             "repo": self.name,
             "embed_model": os.getenv("LOCAL_EMBED_MODEL", "Qwen/Qwen3-Embedding-0.6B"),
@@ -721,7 +818,7 @@ class PgRepo(MemoryRepo):
                 "severity_scored": sev_cnt,
             },
             "clause_types": [{"clause_type": r[0], "pattern_count": r[1], "clause_count": r[2]} for r in ct_rows],
-            "dispute_forums": [{"forum": r[0], "count": r[1]} for r in forum_rows],
+            "dispute_forums": forums,
             "models": _model_inventory(),
         }
 
@@ -731,7 +828,7 @@ class PgRepo(MemoryRepo):
               FROM attribution a JOIN dispute d ON d.id = a.dispute_id
               LEFT JOIN clause_instance c ON c.id = a.clause_instance_id
               LEFT JOIN contract ct ON ct.id = c.contract_id
-              LEFT JOIN clause_pattern_member m ON m.clause_instance_id = c.id AND m.pattern_version = 1
+              LEFT JOIN clause_pattern_member m ON m.clause_instance_id = c.id AND m.pattern_version = %s
               LEFT JOIN clause_pattern cp ON cp.pattern_id = m.pattern_id AND cp.version = m.pattern_version
               LEFT JOIN LATERAL (SELECT band, confidence, model FROM dispute_severity WHERE dispute_id = a.dispute_id
                                  ORDER BY id DESC LIMIT 1) s ON true"""
@@ -740,9 +837,9 @@ class PgRepo(MemoryRepo):
     def review(self, status="proposed"):
         from pipeline.link.severity import LABELS, MIN_CONF
         if status == "all":
-            rows = self.conn.execute(self._SEL + " ORDER BY a.id").fetchall()
+            rows = self.conn.execute(self._SEL + " ORDER BY a.id", (self.version,)).fetchall()
         else:
-            rows = self.conn.execute(self._SEL + " WHERE a.status = %s ORDER BY a.id", (status,)).fetchall()
+            rows = self.conn.execute(self._SEL + " WHERE a.status = %s ORDER BY a.id", (self.version, status)).fetchall()
         return [{
             **dict(zip(self._KEYS, r)),
             "severity_band": None if r[9] is None else LABELS[r[9]],
@@ -777,7 +874,7 @@ class PgRepo(MemoryRepo):
 def get_repo():
     try:
         import psycopg
-        return PgRepo(psycopg.connect(config.DATABASE_URL, connect_timeout=2, autocommit=True))  # reads never hold a transaction open
+        return PgRepo(psycopg.connect(config.DATABASE_URL, connect_timeout=5, autocommit=True, prepare_threshold=None))  # reads never hold a transaction open
     except Exception as e:  # no DB: run on SYNTHETIC seed; /health reports which repo is live
         logging.getLogger(__name__).warning("Postgres unavailable (%s); using in-memory SYNTHETIC repo", e)
         return MemoryRepo()

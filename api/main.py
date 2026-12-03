@@ -1,16 +1,19 @@
 """Quantify demo API. Starts without a DB (in-memory SYNTHETIC seed); uses Postgres when DATABASE_URL connects."""
+import hmac
+import os
 from typing import Literal
 
-from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, model_validator
 
 from .repo import _format_flag, get_repo
 
+_extra_origins = [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()]
 app = FastAPI(title="Quantify demo API")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "https://localhost:3000"],
+    allow_origins=["http://localhost:5173", "https://localhost:3000", *_extra_origins],
     allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$",
     allow_methods=["*"],
     allow_headers=["*"],
@@ -29,20 +32,45 @@ def current_user():
     return "demo-user"
 
 
+def require_write_auth(
+    x_review_token: str | None = Header(default=None, alias="X-Review-Token"),
+    authorization: str | None = Header(default=None),
+):
+    expected = os.getenv("REVIEW_WRITE_TOKEN")
+    if not expected:
+        if os.getenv("VERCEL"):
+            raise HTTPException(503, "Review writes are disabled until REVIEW_WRITE_TOKEN is configured")
+        return "demo-user"
+    supplied = x_review_token
+    if not supplied and authorization and authorization.lower().startswith("bearer "):
+        supplied = authorization[7:].strip()
+    if not supplied or not hmac.compare_digest(supplied.encode(), expected.encode()):
+        raise HTTPException(401, "Valid X-Review-Token or Bearer token required for review mutations")
+    return "authenticated-reviewer"
+
+
 class ScoreIn(BaseModel):
     text: str
 
 
 class EditIn(BaseModel):
     evidence_text: str | None = None
-    evidence_start: int | None = None
-    evidence_end: int | None = None
+    evidence_start: int | None = Field(default=None, ge=0)
+    evidence_end: int | None = Field(default=None, ge=0)
     role: Literal["primary", "contributing", "mentioned", "none"] | None = None
+
+    @model_validator(mode="after")
+    def validate_evidence(self):
+        if self.evidence_text is not None and not self.evidence_text.strip() and self.role != "none":
+            raise ValueError("Evidence must not be blank unless the role is none")
+        if self.evidence_start is not None and self.evidence_end is not None and self.evidence_end < self.evidence_start:
+            raise ValueError("Evidence end must not precede its start")
+        return self
 
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "repo": repo().name}
+    return {"status": "ok", "repo": repo().name, "write_gated": bool(os.getenv("REVIEW_WRITE_TOKEN") or os.getenv("VERCEL"))}
 
 
 @app.get("/overview")
@@ -112,20 +140,20 @@ def _act(id: int, status: str, edit: dict | None = None):
 
 
 @app.post("/review/{id}/approve")
-def approve(id: int, user=Depends(current_user)):
+def approve(id: int, user=Depends(require_write_auth)):
     return _act(id, "approved")
 
 
 @app.post("/review/{id}/reject")
-def reject(id: int, user=Depends(current_user)):
+def reject(id: int, user=Depends(require_write_auth)):
     return _act(id, "rejected")
 
 
 @app.post("/review/{id}/edit")
-def edit(id: int, body: EditIn, user=Depends(current_user)):
+def edit(id: int, body: EditIn, user=Depends(require_write_auth)):
     return _act(id, "edited", body.model_dump(exclude_none=True))
 
 
 @app.post("/review/{id}/reopen")
-def reopen(id: int, user=Depends(current_user)):
+def reopen(id: int, user=Depends(require_write_auth)):
     return _act(id, "proposed")

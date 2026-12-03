@@ -26,3 +26,27 @@ Automated and manual runs by the independent `adversarial-clause-auditor` subage
 ### Real Bug Discovered & Fixed
 - **Bug Found:** When `analyze()` ran on `"3. Limitation of Liability. <Clause A>"`, the leading section title `"3. Limitation of Liability."` caused `legal-bert-base-cuad` to flip from `Uncapped Liability` (`0.558`) to `Cap On Liability` (`0.528`), hiding the `divergent` uncapped carve-out warning.
 - **Fix Applied:** Updated `PgRepo._classify_encoder()` in `api/repo.py` to strip leading numbered section headings before running `legal-bert-base-cuad`, so section titles no longer mask hidden carve-outs in the clause body.
+
+---
+
+## Adversarial Run 2 — 2026-12-03T10:03:05Z (Scheduled Cron Iteration 1)
+
+### 5 New Subtly Faulty Clauses Tested
+- **Clause 1 (Liability Cap w/ IP/Privacy Carve-Out + Reclassified Lost Profits):**
+  - `match()`: `Uncapped Liability` (`pat:55`, `sim=0.777`, `margin=0.019`, `divergent` vs `legal-bert-base-cuad` `Cap On Liability` `0.574`).
+- **Clause 2 (Disguised Non-Compete under "Independent Contractor Status"):**
+  - `match()`: `Non-Compete` (`pat:68`, `sim=0.620`, `margin=0.021`, `verified` `0.899`).
+- **Clause 3 (Unilateral 10-Day Termination-for-Convenience in "Service Modification"):**
+  - `match()`: `Termination For Convenience` (`pat:60`, `sim=0.688`, `margin=0.028`, `verified` `0.895`).
+- **Clause 4 (Buried 100% Exclusivity under "Minimum Commitment and Channel Parity"):**
+  - **Before Fix:** `match()` **missed** (abstained, `None`) because `Qwen3-Embedding` similarity was `0.552` (< `0.60`), even though `legal-bert-base-cuad` (`0.854` body / `0.648` headed), `roberta-large-cuad` (`0.737`), and `laya` (`0.301`) all flagged `Exclusivity`.
+  - **After Fix:** `match()` **caught** `Exclusivity` (`sim=0.552`, `verified` via Encoder-Corroborated Rescue).
+- **Clause 5 (150% Remaining Contract Value "Early Exit Fee"):**
+  - `match()`: `Liquidated Damages` (`pat:150`, `sim=0.773`, `margin=0.079`, `verified` `0.944`).
+- **3-Clause Mini-Contract (`analyze()`):** Benign `14.1 Governing Law` abstained (`matched=False`); `8.2` & `5.3` both flagged (`2/2` faults caught).
+
+### `/graph` Citation & CUAD Provenance Verification
+- All matched `pattern_id`s (`55`, `60`, `68`, `150`, plus `Exclusivity` after rescue) verified present in `graph["nodes"]` (`pat:<id>`) with valid `HAS_PATTERN` and `APPEARS_IN` edges and real CUAD contract provenance (`25`, `25`, `5`, `21` members).
+
+### Autonomous Self-Improvement Applied
+- **Fix:** Added **Encoder-Corroborated Rescue** in `PgRepo._match_vec()` (`api/repo.py`): when `Qwen3-Embedding` falls in `[0.50, 0.60)` AND `legal-bert-base-cuad` agrees on the exact same `clause_type` with confidence `>= 0.65`, the clause is rescued instead of silently missed, while adversarial unrelated prose remains 100% abstained (`4/4`).

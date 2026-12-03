@@ -431,6 +431,13 @@ class PgRepo(MemoryRepo):
         from pipeline.models.explain import TemplateExplainer
         min_sim = float(os.getenv("MATCH_MIN_SIM", patterns.MIN_SIM))
         m = patterns.match(self.conn, vec, self.version, min_sim=min_sim)
+        enc_cls = self._classify_encoder(text)
+        corroborated = False
+        if m is None and enc_cls and enc_cls["score"] >= 0.65:
+            m_soft = patterns.match(self.conn, vec, self.version, min_sim=min(0.50, min_sim))
+            if m_soft and m_soft["clause_type"] == enc_cls["label"]:
+                m = m_soft
+                corroborated = True
         f = m and self._estimates().get(m["pattern_id"])
         if not f:
             return None
@@ -443,14 +450,15 @@ class PgRepo(MemoryRepo):
             "explanation": TemplateExplainer().explain(text, m["exemplar"] or "")["text"],
             "alternatives": self._alternatives_for(m["clause_type"], m["pattern_id"], limit=2),
         }
-        enc_cls = self._classify_encoder(text)
         if enc_cls:
             out["encoder_classification"] = enc_cls
             agrees = enc_cls["label"] == m["clause_type"]
             out["verification"] = {
                 "status": "verified" if agrees else "divergent",
                 "summary": (
-                    f"Verified: Embedding match and legal-bert-base-cuad both agree on {m['clause_type']}."
+                    f"Corroborated match: embedding similarity ({m['similarity']:.2f}) was below {min_sim:.2f}, but legal-bert-base-cuad strongly confirmed {m['clause_type']} ({enc_cls['score']:.0%})."
+                    if corroborated
+                    else f"Verified: Embedding match and legal-bert-base-cuad both agree on {m['clause_type']}."
                     if agrees
                     else f"Cross-check needed: Embedding matched {m['clause_type']}, while legal-bert-base-cuad predicted {enc_cls['label']} ({enc_cls['score']:.0%})."
                 ),

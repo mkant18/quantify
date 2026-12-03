@@ -143,6 +143,20 @@ def test_always_flag_control_and_unsupported_positive():
     p["findings"][0].update(status="unsupported", probability=None)
     r = score([c], [g], [p], rule_version="1")["summary"]
     assert r["unsupported_positives"] == 1 and r["full_corpus_recall"] == 0
+    assert r["unsupported_decisions"] == 1
+
+
+@pytest.mark.parametrize("state", ["present", "absent", "insufficient_context", "unsupported", "error"])
+def test_insufficient_context_overreach_in_both_directions(state):
+    c, g, p = examples("insufficient_context")
+    g["labels"][0]["status"] = "insufficient_context"
+    p["findings"][0].update(status=state, probability=.9 if state == "present" else .1 if state == "absent" else None)
+    r = score([c], [g], [p], rule_version="1")["summary"]
+    assert r["context_overreach"] == int(state in {"present", "absent"})
+    assert r["context_negative_overreach"] == int(state == "absent")
+    assert r["context_correct"] == int(state == "insufficient_context")
+    assert r["error_decisions"] == int(state == "error")
+    assert r["unsupported_decisions"] == int(state == "unsupported")
 
 
 def test_heading_keeps_operative_sentence_and_fallback_keeps_types(monkeypatch):

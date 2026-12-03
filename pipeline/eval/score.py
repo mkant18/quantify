@@ -82,6 +82,8 @@ def score(cases, gold_rows, prediction_rows, *, rule_version, rule_hash=None):
         missed = truth - found - unsupported
         extra = found - truth
         expected_complete = all(k in actual and actual[k]["status"] == label["status"] for k, label in labels.items())
+        negative_overreach = any(label["status"] == "insufficient_context" and
+                                 actual.get(k, {}).get("status") == "absent" for k, label in labels.items())
         c = Counter(tp=len(truth & found), fp=len(extra), fn=len(missed), positive_support=len(truth),
                     unsupported_positives=len(unsupported), grounded_tp=len(grounded),
                     wrong_evidence=len((truth & found) - grounded),
@@ -94,10 +96,13 @@ def score(cases, gold_rows, prediction_rows, *, rule_version, rule_hash=None):
                     faulty_cases=int(case["kind"] == "faulty"),
                     clean_cases=int(case["kind"] == "clean"), clean_false_alarms=int(case["kind"] == "clean" and bool(found)),
                     context_cases=int(case["kind"] == "insufficient_context"),
-                    context_overreach=int(case["kind"] == "insufficient_context" and bool(found)),
+                    context_overreach=int(case["kind"] == "insufficient_context" and (bool(found) or negative_overreach)),
+                    context_negative_overreach=int(case["kind"] == "insufficient_context" and negative_overreach),
                     context_correct=int(case["kind"] == "insufficient_context" and not found and all(
                         actual.get(k, {}).get("status") == "insufficient_context" for k, l in labels.items() if l["status"] == "insufficient_context")),
                     execution_errors=int(pred["status"] == "error"),
+                    error_decisions=sum(l["status"] == "error" for l in actual.values()),
+                    unsupported_decisions=sum(l["status"] == "unsupported" for l in actual.values()),
                     abstentions=sum(l["status"] == "insufficient_context" for l in actual.values()))
         for dest in (total, by_family[case["family"]], by_law[case["jurisdiction"]], by_basis[expected.get("primary_basis", "unspecified")]):
             dest.update(c)

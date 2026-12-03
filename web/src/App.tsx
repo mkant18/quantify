@@ -1,5 +1,6 @@
 import { useEffect, useState, type ChangeEvent } from 'react'
 import { BrowserRouter, NavLink, Route, Routes, useSearchParams } from 'react-router-dom'
+import { chunkContract, mergeAnalyses, runParts } from './chunk'
 import {
   CLAUSE_PRESETS,
   MODEL_GUIDE,
@@ -28,6 +29,7 @@ function DraftAnalyzer() {
   const [loading, setLoading] = useState(false)
   const [res, setRes] = useState<Score | null>(null)
   const [contractRes, setContractRes] = useState<AnalyzeResponse | null>(null)
+  const [progress, setProgress] = useState('')
   const [specRes, setSpecRes] = useState<SpecialistsResponse | null>(null)
   const [loadingSpec, setLoadingSpec] = useState(false)
   const [err, setErr] = useState('')
@@ -53,8 +55,14 @@ function DraftAnalyzer() {
     setLoading(true)
     setErr('')
     setRes(null)
+    setContractRes(null)
     try {
-      setContractRes(await callApi<AnalyzeResponse>('/analyze', { text: q }))
+      const parts = chunkContract(q)
+      setProgress(parts.length > 1 ? `0 of ${parts.length} parts` : '')
+      const results = await runParts(parts, (part) => callApi<AnalyzeResponse>('/analyze', { text: part }), (done) => {
+        if (parts.length > 1) setProgress(`${done} of ${parts.length} parts`)
+      })
+      setContractRes(mergeAnalyses(results))
     } catch (e) {
       setErr(String(e))
     } finally {
@@ -189,7 +197,7 @@ function DraftAnalyzer() {
             </button>
           ) : (
             <button type="button" className="primary" onClick={() => runContract()} disabled={!text.trim() || loading}>
-              {loading ? 'Analyzing contract…' : 'Analyze full contract'}
+              {loading ? `Analyzing contract…${progress ? ` (${progress})` : ''}` : 'Analyze full contract'}
             </button>
           )}
           <button type="button" onClick={runSpecialists} disabled={!text.trim() || loadingSpec}>
@@ -221,13 +229,33 @@ function DraftAnalyzer() {
               </div>
               <div className="stat-card">
                 <div className="num">{contractRes.flagged_count}</div>
-                <div className="lbl">Wording families flagged</div>
+                <div className="lbl">Clauses flagged</div>
               </div>
               <div className="stat-card">
                 <div className="num">{contractRes.abstained_count}</div>
                 <div className="lbl">Unflagged / abstained</div>
               </div>
             </div>
+            {contractRes.key_terms && (
+              <div className="card" style={{ marginBottom: '1rem' }}>
+                <h3 style={{ marginTop: 0 }}>Key terms</h3>
+                {contractRes.key_terms.ok ? (
+                  <dl className="key-terms">
+                    <dt>Parties</dt>
+                    <dd>{contractRes.key_terms.parties.join('; ') || 'none found verbatim'}</dd>
+                    <dt>Dates</dt>
+                    <dd>{contractRes.key_terms.dates.map((d) => (d.kind ? `${d.value} (${d.kind})` : d.value)).join('; ') || 'none found verbatim'}</dd>
+                    <dt>Amounts</dt>
+                    <dd>{contractRes.key_terms.amounts.map((a) => a.value).join('; ') || 'none found verbatim'}</dd>
+                  </dl>
+                ) : (
+                  <p className="muted">Key-term extraction was unavailable for this contract.</p>
+                )}
+                <p className="muted" style={{ marginBottom: 0 }}>
+                  Extracted by ScaleDown; only terms that appear word for word in the contract are shown.
+                </p>
+              </div>
+            )}
             {contractRes.clauses.map((c) => (
               <FlagCard key={c.position} res={c.flag} heading={c.heading ?? `Clause ${c.position + 1}`} />
             ))}

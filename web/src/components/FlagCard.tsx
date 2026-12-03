@@ -56,7 +56,9 @@ export function FlagCard({
     <article className="flag">
       {heading && <p className="muted" style={{ marginTop: 0 }}><strong>Section: {heading}</strong></p>}
       <div className="badge-row">
-        <span className="badge badge-real">{res.matching_method === 'keyword' ? 'KEYWORD TYPE MATCH' : 'REAL WORDING FAMILY (CUAD)'}</span>
+        <span className={`badge ${res.matching_method === 'embedding' || res.matching_method === 'type_only' ? 'badge-real' : 'badge-synth'}`}>
+          {res.matching_method === 'embedding' ? 'REAL WORDING FAMILY (CUAD)' : res.matching_method === 'type_only' ? 'TYPE ONLY, WORDING NOT COMPARED' : 'KEYWORD MATCH (LAST RESORT)'}
+        </span>
         {res.similarity != null && (
           <span className="badge badge-sim">
             cosine similarity {res.similarity.toFixed(2)}
@@ -66,10 +68,10 @@ export function FlagCard({
         {res.verification && (
           <span className={`badge ${res.verification.status === 'verified' ? 'badge-real' : res.verification.status === 'divergent' ? 'badge-synth' : 'badge-muted'}`}>
             {res.verification.status === 'verified'
-              ? 'Cross-Model Verified'
+              ? 'Legal-BERT and Jev agree'
               : res.verification.status === 'divergent'
-                ? 'Cross-Check Needed'
-                : res.matching_method === 'keyword' ? 'Keyword fallback' : 'Classifier-guided match'}
+                ? 'Jev differs: review'
+                : res.matching_method === 'keyword' ? 'Keyword fallback' : 'Cross-check incomplete'}
           </span>
         )}
         {res.encoder_classification && (

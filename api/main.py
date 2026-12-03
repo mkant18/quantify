@@ -1,13 +1,17 @@
 """Quantify demo API. Starts without a DB (in-memory SYNTHETIC seed); uses Postgres when DATABASE_URL connects."""
+import functools
 import hmac
 import os
 from typing import Literal
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Query
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, model_validator
 
-from .repo import _format_flag, get_repo
+from pipeline import spend
+
+from .repo import ModelUnavailable, _format_flag, get_repo
 
 _extra_origins = [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()]
 app = FastAPI(title="Quantify demo API")
@@ -18,6 +22,11 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.exception_handler(ModelUnavailable)
+def _model_unavailable(request: Request, exc: ModelUnavailable):
+    return JSONResponse(status_code=503, content={"detail": f"A clause-type model is unavailable, so no type was guessed: {exc}"})
 _repo = None
 
 
@@ -50,7 +59,7 @@ def require_write_auth(
 
 
 class ScoreIn(BaseModel):
-    text: str
+    text: str = Field(min_length=1, max_length=100_000)  # spend guardrail: about 25k tokens per request at most
 
 
 class EditIn(BaseModel):
@@ -70,7 +79,30 @@ class EditIn(BaseModel):
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "repo": repo().name, "write_gated": bool(os.getenv("REVIEW_WRITE_TOKEN") or os.getenv("VERCEL"))}
+    return {"status": "ok", "repo": repo().name, "write_gated": bool(os.getenv("REVIEW_WRITE_TOKEN") or os.getenv("VERCEL")),
+            "type_model": _type_model_check(),
+            "embeddings": "hosted" if os.getenv("EMBED_API_URL") else "local or keyword fallback"}
+
+
+_CANARY = "In no event shall either party's aggregate liability exceed the fees paid in the twelve months preceding the claim."
+
+
+@functools.lru_cache(maxsize=1)  # /health is public: loading ~110 MB per call would let a few requests exhaust memory; failed loads raise, so are not cached
+def _canary_classifier(model_dir):
+    from pipeline.models.encoder_onnx import OnnxEncoderClassifier
+    return OnnxEncoderClassifier(model_dir)
+
+
+def _type_model_check() -> dict:
+    """Run the bundled type model on a known cap clause, so a model that loads but computes nonsense is visible."""
+    from .repo import _ONNX_DIR
+    if not (_ONNX_DIR / "model.onnx").exists():
+        return {"bundled": False}
+    try:
+        r = _canary_classifier(_ONNX_DIR).classify(_CANARY)
+        return {"bundled": True, "canary_ok": r["label"] == "Cap On Liability", "canary": r["label"], "score": round(r["score"], 3)}
+    except Exception as e:
+        return {"bundled": True, "canary_ok": False, "error": str(e)[:200]}
 
 
 @app.get("/overview")
@@ -88,9 +120,26 @@ def flags(user=Depends(current_user)):
     return repo().flags()
 
 
+def _metered(route: str, fn):
+    """Run fn inside a spend run, log its paid calls (even when fn fails) and attach the run's cost to the response."""
+    r = repo()
+    with spend.run(route) as run:
+        try:
+            out = fn()
+        finally:
+            r.log_spend(run)
+    if isinstance(out, dict):
+        out["spend"] = run.summary()
+    return out
+
+
 @app.post("/score")
 def score(body: ScoreIn, user=Depends(current_user)):
-    f = repo().match(body.text)
+    return _metered("/score", lambda: _score(body.text))
+
+
+def _score(text: str):
+    f = repo().match(text)
     if f is None:
         return {"matched": False, "message": "No known clause pattern matched this text closely enough."}
     return _format_flag(f)
@@ -98,12 +147,12 @@ def score(body: ScoreIn, user=Depends(current_user)):
 
 @app.post("/analyze")
 def analyze(body: ScoreIn, user=Depends(current_user)):
-    return repo().analyze(body.text)
+    return _metered("/analyze", lambda: repo().analyze(body.text))
 
 
 @app.post("/specialists")
 def specialists(body: ScoreIn, user=Depends(current_user)):
-    return repo().specialists(body.text)
+    return _metered("/specialists", lambda: repo().specialists(body.text))
 
 
 @app.get("/patterns")

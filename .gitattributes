@@ -1,0 +1,2 @@
+# run by sh on Vercel (Linux), also when uploaded from a Windows checkout by the CLI
+*.sh text eol=lf

@@ -1,4 +1,5 @@
 """Vercel Python serverless entrypoint wrapping FastAPI `api.main.app` under `/api/*`."""
+import os
 from urllib.parse import parse_qsl, urlencode
 
 from api.main import app as _fastapi_app
@@ -12,6 +13,10 @@ class StripApiPrefix:
 
     async def __call__(self, scope, receive, send):
         if scope["type"] in ("http", "websocket"):
+            # Vercel sends the project's OIDC token with each invocation; RemoteEmbedder uses it to call AI Gateway.
+            oidc = dict(scope.get("headers") or []).get(b"x-vercel-oidc-token")
+            if oidc:
+                os.environ["VERCEL_OIDC_TOKEN"] = oidc.decode("latin-1")
             qs = scope.get("query_string", b"").decode("latin-1")
             params = parse_qsl(qs, keep_blank_values=True)
             vpath = next((v for k, v in params if k == "__vpath"), None)

@@ -16,6 +16,11 @@ def test_health(c):
     assert c.get("/health").json()["status"] == "ok"
 
 
+def test_request_size_guardrail(c):
+    assert c.post("/score", json={"text": ""}).status_code == 422
+    assert c.post("/analyze", json={"text": "x" * 100_001}).status_code == 422
+
+
 def test_flags(c):
     assert c.get("/flags").json()
 
@@ -57,6 +62,7 @@ def test_score_through_postgres_patterns_and_estimates(db):
     pid = db.execute("SELECT pattern_id FROM clause_pattern WHERE clause_type = 'Cap On Liability'").fetchone()[0]
     estimates.write(db, [{**FLAG, "pattern_id": pid}], version=1, run="SYNTHETIC-test")
     main._repo = PgRepo(db, embedder=HashEmbedder())
+    main._repo._corroborate = lambda text, label: {"status": "verified", "agree": 2, "summary": f"stub agrees on {label}"}  # no paid calls
     c = TestClient(main.app)
     r = c.post("/score", json={"text": "In no event shall liability exceed the fees paid in the prior 12 months."}).json()
     assert r["matched"] and r["pattern_id"] == pid and r["clause_type"] == "Cap On Liability"
@@ -82,9 +88,35 @@ def test_score_through_postgres_patterns_and_estimates(db):
     main._repo._encoder = Enc("Cap On Liability")
     r = c.post("/score", json=cap).json()
     assert r["matched"] and r["pattern_id"] == pid and r["unusual_wording"] is False
+    assert r["verification"]["summary"] == "stub agrees on Cap On Liability" and r["matching_method"] == "embedding"
+    a = c.post("/analyze", json={"text": cap["text"]}).json()  # analyze corroborates flagged clauses too, and returns key terms
+    assert a["clauses"][0]["flag"]["verification"]["status"] == "verified" and "key_terms" in a
+    calls = []
+    main._repo._encoder.classify = lambda text, labels=None: calls.append(text) or {"label": "Cap On Liability", "score": 0.9, "backend": "stub"}
+    a = c.post("/analyze", json={"text": "1. Lunch. The cafeteria serves lunch from noon on weekdays.\n2. Cap. " + cap["text"]}).json()
+    assert a["flagged_count"] == 1 and len(calls) == 1  # the cafeteria line is below the floor for every family: no encoder call
+    main._repo._encoder = Enc("Cap On Liability")
+
+    class Broken:
+        def classify(self, text, labels=None):
+            raise RuntimeError("onnx session died")
+
+    main._repo._encoder = Broken()  # a configured type model that fails answers 503; it never falls back to an untyped match
+    resp = c.post("/score", json=cap)
+    assert resp.status_code == 503 and "no type was guessed" in resp.json()["detail"]
+    main._repo._encoder = Enc("Cap On Liability")
     # Right type but between the floor (0.4) and the typical cut (0.6): flagged and marked as unusual wording.
     r = c.post("/score", json={"text": "The total liability of the supplier shall not exceed the fees."}).json()
     assert r["matched"] and r["pattern_id"] == pid and 0.4 <= r["similarity"] < 0.6 and r["unusual_wording"] is True
+    # Unusual wording and both specialists reject the type: abstain (a plain "Term" line went through live as Exclusivity).
+    # A typical-wording match keeps its flag even when both reject: the wording itself is strong evidence.
+    main._repo._corroborate = lambda text, label: {"status": "divergent", "agree": 0, "summary": "both differ"}
+    weak = {"text": "The total liability of the supplier shall not exceed the fees."}
+    assert not c.post("/score", json=weak).json()["matched"]
+    a = c.post("/analyze", json=weak).json()
+    assert a["flagged_count"] == 0 and "the wording gave no strong match" in a["clauses"][0]["flag"]["message"]
+    assert c.post("/score", json=cap).json()["matched"] and c.post("/analyze", json=cap).json()["flagged_count"] == 1
+    main._repo._corroborate = lambda text, label: {"status": "verified", "agree": 2, "summary": f"stub agrees on {label}"}
     # Right type but below the floor: abstain.
     assert not c.post("/score", json={"text": "Liability of each party is limited to the fees paid."}).json()["matched"]
     main._repo._encoder = False  # no encoder weights: nearest family of any type above the 0.6 cut, as before
@@ -97,6 +129,49 @@ def test_score_through_postgres_patterns_and_estimates(db):
     assert result["verification"]["status"] == "single_model"
     uncapped = c.post("/score", json={"text": "Nothing in this agreement shall limit liability for gross negligence; the aggregate liability cap shall not apply."}).json()
     assert not uncapped["matched"]  # No estimates for that type in this scratch DB: never fall through to Cap On Liability.
+    # No embedding service but Legal-BERT present: the encoder types it, wording is not compared, no similarity is invented.
+    main._repo._encoder = Enc("Cap On Liability")
+    t = c.post("/score", json={"text": "Liability is limited as set out in Schedule 4."}).json()  # no cap keyword at all
+    assert t["matched"] and t["matching_method"] == "type_only" and t["clause_type"] == "Cap On Liability"
+    assert "similarity" not in t and t["unusual_wording"] is False and t["verification"]["summary"].startswith("stub agrees")
+    main._repo._encoder = Enc("Change Of Control")  # typed, but no families of that type: abstain
+    assert not c.post("/score", json=cap).json()["matched"]
+    # Type-only mode has no similarity floor: when both specialists disagree with Legal-BERT, it abstains instead.
+    main._repo._encoder = Enc("Cap On Liability")
+    main._repo._corroborate = lambda text, label: {"status": "divergent", "agree": 0, "summary": "both differ"}
+    assert not c.post("/score", json={"text": "1. Term. This Agreement starts on January 1, 2027."}).json()["matched"]
+    a = c.post("/analyze", json={"text": "1. Term. This Agreement starts on January 1, 2027."}).json()
+    assert a["flagged_count"] == 0
+    main._repo._corroborate = lambda text, label: {"status": "divergent", "agree": 1, "summary": "jev agrees"}
+    assert c.post("/score", json={"text": "Liability is limited as set out in Schedule 4."}).json()["matched"]
+    # A failed, timed-out or skipped check is not a rejection: the flag stays and says the cross-check is incomplete.
+    main._repo._corroborate = lambda text, label: {"status": "single_model", "votes": {}, "summary": "Cross-check incomplete"}
+    t = c.post("/score", json={"text": "Liability is limited as set out in Schedule 4."}).json()
+    assert t["matched"] and t["verification"]["status"] == "single_model"
+    main._repo._corroborate = lambda text, label: {"status": "divergent", "agree": 0, "summary": "both differ"}
+    a = c.post("/analyze", json={"text": "Liability is limited as set out in Schedule 4."}).json()
+    assert a["flagged_count"] == 0 and "rejected Legal-BERT's clause type, and wording was not compared" in a["clauses"][0]["flag"]["message"]
+    # Embedding service configured but failing: 503, never an untyped guess.
+    class DeadEmbedder:
+        def embed(self, texts, kind="doc"):
+            raise RuntimeError("gateway down")
+    main._repo._embedder = DeadEmbedder()
+    resp = c.post("/score", json=cap)
+    assert resp.status_code == 503 and "embedding service failed" in resp.json()["detail"]
+    # Gateway out of prepaid credit (402): stay up on the labelled type-only path, never 503, never a cosine.
+    import httpx
+
+    class BrokeEmbedder:
+        def embed(self, texts, kind="doc"):
+            req = httpx.Request("POST", "https://ai-gateway.vercel.sh/v1/embeddings")
+            raise httpx.HTTPStatusError("402", request=req, response=httpx.Response(402, request=req))
+    main._repo._embedder = BrokeEmbedder()
+    main._repo._corroborate = lambda text, label: {"status": "verified", "agree": 2, "summary": "all agree"}
+    s = c.post("/score", json=cap)
+    assert s.status_code == 200 and s.json()["matched"] and s.json()["matching_method"] == "type_only"
+    a = c.post("/analyze", json=cap)
+    assert a.status_code == 200 and a.json()["flagged_count"] == 1
+    assert a.json()["clauses"][0]["flag"]["matching_method"] == "type_only"
 
 
 def test_review_flow_on_postgres(db):
@@ -261,3 +336,102 @@ def test_memory_fallback_does_not_invent_vector_similarity(c):
     assert result["matching_method"] == "keyword" and "similarity" not in result
     assert result["model_run"] == "SYNTHETIC-fallback"
     assert "invented" in result["explanation"]
+
+
+def test_corroborate_agreement_levels(monkeypatch):
+    """Jev never changes Legal-BERT's type; its agreement sets status and the measured held-out accuracy. ScaleDown is not asked."""
+    from api.repo import PgRepo
+    from pipeline.models import systemone
+
+    class Enc:
+        labels = ["Change Of Control", "Anti-Assignment", "Non-Compete"]
+
+    def run(jev):
+        asked = []
+
+        class Clf:
+            def __init__(self, client):
+                self.name = client
+
+            def classify(self, text, labels):
+                asked.append(self.name)
+                assert labels == Enc.labels  # the same 34-label question Legal-BERT answered (3 here)
+                if isinstance(jev, Exception):
+                    raise jev
+                return {"label": jev}
+
+        monkeypatch.setattr(systemone, "get_client", lambda n: n)
+        monkeypatch.setattr(systemone, "SystemOneClassifier", Clf)
+        r = PgRepo.__new__(PgRepo)
+        r._encoder = Enc()
+        r.spend_cap_reached = lambda: False
+        v = r._corroborate("Counterparty may terminate on a Change of Control.", "Change Of Control")
+        assert asked in ([], ["jev"])  # never ScaleDown
+        return v
+
+    v = run("Change Of Control")
+    assert v["status"] == "verified" and v["agree"] == 1 and v["held_out_accuracy"] == 0.894 and "Legal-BERT and Jev both typed this Change Of Control" in v["summary"]
+    v = run("Anti-Assignment")
+    assert v["status"] == "divergent" and v["agree"] == 0 and v["held_out_accuracy"] == 0.453 and "Jev says Anti-Assignment" in v["summary"]
+    v = run(RuntimeError("timeout"))
+    assert v["status"] == "single_model" and "incomplete" in v["summary"] and "held_out_accuracy" not in v
+
+
+def test_remote_embedder_openai_shape_and_dimension_check(monkeypatch):
+    import httpx
+    import numpy as np
+    from api.repo import RemoteEmbedder
+
+    sent = {}
+
+    def fake_post(url, json, headers, timeout):
+        sent.update(url=url, body=json, headers=headers)
+        dim = 1024 if json["input"][0] != "short" else 8
+        data = [{"index": i, "embedding": [2.0] * dim} for i in reversed(range(len(json["input"])))]
+        return httpx.Response(200, json={"data": data}, request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+    monkeypatch.delenv("AI_GATEWAY_API_KEY", raising=False)
+    monkeypatch.setenv("VERCEL_OIDC_TOKEN", "oidc-test")
+    e = RemoteEmbedder("https://ai-gateway.vercel.sh/v1/")
+    v = e.embed(["a clause", "another"])
+    assert sent["url"] == "https://ai-gateway.vercel.sh/v1/embeddings" and sent["body"]["model"] == "alibaba/qwen3-embedding-0.6b"
+    assert sent["headers"]["Authorization"] == "Bearer oidc-test" and v.shape == (2, 1024)
+    assert np.allclose(np.linalg.norm(v, axis=1), 1.0)
+    with pytest.raises(ValueError, match="expected"):
+        e.embed(["short"])  # a model with other dimensions must not be matched against the stored Qwen3 vectors
+
+
+def test_estimates_cache_expires(monkeypatch):
+    from api import repo as R
+    from pipeline.stats import estimates
+
+    reads = []
+    monkeypatch.setattr(estimates, "read", lambda conn, v: reads.append(1) or {len(reads): {}})
+    r = R.PgRepo(conn=None)
+    t = [1000.0]
+    monkeypatch.setattr(R.time, "time", lambda: t[0])
+    assert r._estimates() == {1: {}} and r._estimates() == {1: {}}
+    t[0] += 61  # a re-export is picked up within a minute, without a redeploy
+    assert r._estimates() == {2: {}} and len(reads) == 2
+
+
+def test_missing_model_on_vercel_is_an_outage(monkeypatch):
+    from pathlib import Path
+    from api import repo as R
+    missing = Path(__file__).parent / "no-such-model-dir"
+    monkeypatch.setattr(R, "_ONNX_DIR", missing)
+    monkeypatch.setattr(R.config, "DATA_DIR", missing)
+    monkeypatch.setenv("VERCEL", "1")
+    r = R.PgRepo(conn=None)
+    with pytest.raises(R.ModelUnavailable, match="not bundled"):
+        r._get_encoder()
+    monkeypatch.delenv("VERCEL")
+    assert R.PgRepo(conn=None)._get_encoder() is None  # local without weights: the labelled fallbacks run
+
+
+def test_paid_call_rate_limit(monkeypatch):
+    from api import repo as R
+    monkeypatch.setattr(R, "_PAID_CALLS", [])
+    assert all(R._paid_call_allowed(limit_per_minute=3) for _ in range(3))
+    assert not R._paid_call_allowed(limit_per_minute=3)

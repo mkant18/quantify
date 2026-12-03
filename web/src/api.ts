@@ -35,7 +35,7 @@ export type Score = {
   clause_type?: string
   pattern_label?: string
   similarity?: number
-  matching_method?: 'keyword' | 'embedding'
+  matching_method?: 'keyword' | 'embedding' | 'type_only'
   margin?: number | null
   exemplar?: string | null
   explanation?: string
@@ -47,7 +47,7 @@ export type Score = {
   sources?: { disputes: number; contracts: number }
   alternatives?: AlternativePattern[]
   encoder_classification?: { label: string; score: number; backend: string }
-  verification?: { status: 'verified' | 'divergent' | 'single_model'; summary: string }
+  verification?: { status: 'verified' | 'divergent' | 'single_model'; summary: string; votes?: Record<string, string>; held_out_accuracy?: number } | null
   unusual_wording?: boolean
 }
 
@@ -103,6 +103,13 @@ export type AnalyzeResponse = {
   flagged_count: number
   abstained_count: number
   clauses: AnalyzedClause[]
+  key_terms?: {
+    ok: boolean
+    backend: string
+    parties: string[]
+    dates: { value: string; kind?: string | null }[]
+    amounts: { value: string; context?: string }[]
+  }
 }
 
 export type PatternSummary = {

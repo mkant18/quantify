@@ -8,7 +8,7 @@ import os
 import threading
 import time
 
-from pipeline import config
+from pipeline import config, spend
 from pipeline.models.interfaces import BackendUnavailable
 
 JEV_MODEL = os.getenv("JEV_MODEL", "jev-1.14.0")  # pinned: the jev-latest alias moves between releases
@@ -18,6 +18,9 @@ BACKENDS = {  # name -> (url, key env var, model)
     # not System One-shaped: chat completions, used by extract_local.ScaleDownExtractor through the same HttpTransport
     "scaledown-extract": ("https://openrouter.ai/api/v1/chat/completions", "OPENROUTER_API_KEY", "scaledown/extract"),
 }
+
+
+_PROVIDER = {"jev": "typesafe", "scaledown-classify": "openrouter", "scaledown-extract": "openrouter"}
 
 
 def _scaledown_state(state):
@@ -52,7 +55,9 @@ class HttpTransport:
                 raise BackendUnavailable(f"{self.name}: key rejected (HTTP {r.status_code}): {r.text[:200]}")
             if r.status_code != 200:
                 raise RuntimeError(f"{self.name} HTTP {r.status_code}: {r.text[:300]}")
-            return r.json()
+            d = r.json()
+            spend.record(_PROVIDER[self.name], self.model, d.get("usage"))
+            return d
         raise RuntimeError(f"{self.name}: gave up after {tries} tries (last HTTP {r.status_code})")
 
 

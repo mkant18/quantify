@@ -2,6 +2,45 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerE
 import { callApi, pct, usd } from '../api'
 
 type Kind = 'type' | 'family' | 'contract' | 'dispute'
+type Litigation = {
+  contract_id: number
+  case_name: string
+  docket: string | null
+  reported_docket?: string
+  docket_url: string | null
+  procedural_status: string
+  decision_summary: string
+  final_amount_status: string
+  sources: { url: string; title: string; kind: string }[]
+  judicial_language: { quote: string; source_url: string; locator: string }[]
+  amounts: { value: string; currency: string; kind: string; is_final: boolean; source_url: string; description: string }[]
+  limitations: string[]
+  relationship?: string
+  agreement_scope?: string
+  docket_verification?: string
+}
+type Analogy = {
+  case_key: string
+  case_name: string
+  docket: string | null
+  citation?: string
+  decision_date: string
+  revision_date?: string
+  issue: string
+  holding: string
+  posture: string
+  finality: string
+  limitations: string
+  sources: { url: string; title: string; kind: string; locator?: string }[]
+  judicial_language: Litigation['judicial_language']
+  amounts: { value: number | string; currency: string; kind: string; status: string; approximate?: boolean; source_url: string; basis: string }[]
+  contract_id: number
+  clause_id: number
+  clause_type: string
+  clause_quote: string
+  similarity_basis: string
+  material_differences: string
+}
 type GNode = {
   id: string
   kind: Kind
@@ -17,11 +56,37 @@ type GNode = {
   source?: string
   is_corpus?: boolean
   forum?: string | null
+  litigation?: Litigation[]
+  analogies?: Analogy[]
+  research?: {
+    status: string
+    searched_at: string
+    queries: string[]
+    search_notes: string
+    federal_search?: {
+      rows_scanned: number
+      party_caption_hits: number
+      filing_date_range: string
+      limitation: string
+    } | null
+    deep_pass?: {
+      assessment: string
+      search_notes: string
+      remaining_gap: string
+      next_action: string
+      search_steps: { query: string; channel: string; result_urls: string[]; observation: string }[]
+      sources_examined: { url: string; title: string; locator: string; observation: string }[]
+      batch_response_receipts?: { request_group: string; observation: string; result_urls: string[] }[]
+    } | null
+    leads: { case_name: string; match_status: string; identity_evidence: string; sources: Litigation['sources'] }[]
+  }
 }
 type GEdge = {
   source: string
   target: string
-  kind: 'has_family' | 'member' | 'attribution'
+  kind: 'has_family' | 'member' | 'attribution' | 'litigation' | 'analogy'
+  clause_id?: number
+  clause_type?: string
   clauses?: number
   similarity?: number
   status?: string
@@ -30,7 +95,19 @@ type GEdge = {
   judge?: string
   evidence?: string
 }
-type Graph = { nodes: GNode[]; edges: GEdge[]; meta: { repo: string; disputes_total: number } }
+type Graph = { nodes: GNode[]; edges: GEdge[]; meta: {
+  repo: string
+  disputes_total: number
+  litigation_research?: Record<string, number>
+  actual_contract_links?: number
+  research_contracts_total?: number
+  expanded_search_contracts?: number
+  federal_contracts_checked?: number
+  relationship_counts?: Record<string, number>
+  analogous_cases?: number
+  analogous_clause_links?: number
+  analogous_contracts?: number
+} }
 type Link = { node: GNode; edge: GEdge }
 type Placed = { node: GNode; x: number; y: number; r: number; angle?: number }
 
@@ -54,6 +131,8 @@ function describe(l: Link): string {
   if (e.kind === 'member') return `${e.clauses} clause${e.clauses === 1 ? '' : 's'}, similarity ${e.similarity?.toFixed(2)}`
   if (e.kind === 'attribution')
     return `${reviewed(e) ? `${e.status} by a reviewer` : `${e.judge}-proposed, not reviewed`}; role ${e.role}; confidence ${e.confidence ?? 'n/a'}`
+  if (e.kind === 'litigation') return 'Actual agreement identified in primary sources; clause causation not adjudicated here'
+  if (e.kind === 'analogy') return `Clause analogy: ${e.clause_type}; different agreement and parties; research judgment`
   return ''
 }
 
@@ -124,6 +203,18 @@ function mapLayout(g: Graph, adj: Map<string, Link[]>) {
     }
     top += 30 + 2 * rowR
   }
+  const actualLinks = g.edges.filter((edge) => edge.kind === 'litigation' || edge.kind === 'analogy')
+  const actualIds = [...new Set(actualLinks.flatMap((edge) => [edge.source, edge.target]))]
+    .filter((id) => !at.has(id))
+  if (actualIds.length) {
+    titles.push({ id: 'actual-litigation', x: W / 2, y: top + 20, text: 'Agreement evidence and separately labeled clause analogies' })
+    const nodeById = new Map(g.nodes.map((node) => [node.id, node]))
+    actualIds.forEach((id, i) => {
+      const node = nodeById.get(id)
+      if (node) put(node, 65 + (i % 6) * 135, top + 60 + Math.floor(i / 6) * 65)
+    })
+    top += 95 + Math.floor((actualIds.length - 1) / 6) * 65
+  }
   const edges = g.edges.filter((e) => e.kind !== 'member' && at.has(e.source) && at.has(e.target))
   return { placed, at, edges, titles, hidden: 0, h: Math.max(top, 200) }
 }
@@ -143,6 +234,40 @@ function focusLayout(center: GNode, links: Link[]) {
     at.set(l.node.id, { x, y })
   })
   return { placed, at, edges: shown.map((l) => l.edge), titles: [], hidden: sorted.length - shown.length, h: FOCUS_H }
+}
+
+function AnalogousEvidence({ records }: { records: Analogy[] }) {
+  const first = records[0]
+  if (!first) return null
+  return <div>
+    <h4>Analogous litigation · different agreement</h4>
+    <p>These clause comparisons are research judgments. They do not establish that the CUAD parties litigated, that a clause is defective, or that this ruling governs their agreement.</p>
+    <p>Docket: {first.docket || 'not stated in reviewed source'} · Decision: {first.decision_date}</p>
+    {first.revision_date && <p>Revised opinion: {first.revision_date}</p>}
+    {first.citation && <p>Citation: {first.citation}</p>}
+    <p><strong>Issue:</strong> {first.issue}</p>
+    <p>{first.holding}</p><p><strong>Posture:</strong> {first.posture}</p>
+    <p><strong>Final outcome limits:</strong> {first.finality}</p>
+    {first.amounts.length === 0 && <p>No monetary outcome established by the reviewed sources.</p>}
+    {first.amounts.map((amount, i) => <p key={i}>
+      <strong>{amount.approximate ? 'About ' : ''}{amount.currency} {Number(amount.value).toLocaleString(undefined, { maximumFractionDigits: 2 })} — {amount.kind.replaceAll('_', ' ')} ({amount.status.replaceAll('_', ' ')})</strong>. {amount.basis}{' '}
+      <a href={amount.source_url} target="_blank" rel="noreferrer">Amount source</a>
+    </p>)}
+    <p className="muted">Amounts can overlap and are not additive. An award is not proof of payment.</p>
+    {first.judicial_language.map((quote, i) => <blockquote key={i}>{quote.quote}
+      <footer><a href={quote.source_url} target="_blank" rel="noreferrer">Judicial language · {quote.locator}</a></footer>
+    </blockquote>)}
+    <ul>{first.sources.map((source, i) => <li key={i}>
+      <a href={source.url} target="_blank" rel="noreferrer">{source.title || source.url}</a> · {source.locator}
+    </li>)}</ul>
+    <p>{first.limitations}</p>
+    {records.map((record) => <details key={record.clause_id}>
+      <summary>Compare {record.clause_type} · contract {record.contract_id}, clause {record.clause_id}</summary>
+      <blockquote>{record.clause_quote}</blockquote>
+      <p><strong>Shared mechanism:</strong> {record.similarity_basis}</p>
+      <p><strong>Material differences:</strong> {record.material_differences}</p>
+    </details>)}
+  </div>
 }
 
 export function GraphView() {
@@ -392,6 +517,7 @@ export function GraphView() {
               </li>
             ))}
             <li><svg className="g-key" viewBox="0 0 24 16" aria-hidden="true"><line x1="1" y1="8" x2="23" y2="8" className="g-edge g-edge-attribution unreviewed" /></svg>Proposed link, not reviewed</li>
+            <li><svg className="g-key" viewBox="0 0 24 16" aria-hidden="true"><line x1="1" y1="8" x2="23" y2="8" className="g-edge g-edge-analogy" /></svg>Clause analogy, different agreement</li>
           </ul>
         </div>
 
@@ -404,14 +530,28 @@ export function GraphView() {
                 say the same thing in nearly the same words. A bigger circle holds more clauses.
               </p>
               <p>
-                Contracts appear when you open a family. A dispute is tied to a wording family, not to a contract: the
-                link says the decision turns on a clause worded like that family.
+                Contracts appear when you open a family. A proposed dispute link to a family means similar wording.
+                An agreement link identifies the contract in primary sources. A dashed clause-analogy link compares a specific clause with litigation over a different agreement.
               </p>
               <p className="muted">
                 Coverage: {new Set(att.map((e) => e.source)).size} of {g.meta.disputes_total.toLocaleString()} indexed
                 disputes have a link, touching {linkedFamilies} of {count('family')} families.
-                {att.length > 0 && !att.some(reviewed) && ' No link has been reviewed.'}
+                {att.length > 0 && !att.some(reviewed) && ' No wording-similarity proposal has been reviewed.'}
               </p>
+              {g.meta.litigation_research && (
+                <div><p>
+                  Public-source research: {Object.values(g.meta.litigation_research).reduce((sum, n) => sum + n, 0)} of{' '}
+                  {g.meta.research_contracts_total} contracts searched. {g.meta.actual_contract_links} agreement links
+                  checked against primary sources. Search for any contract to inspect its research notes.
+                </p>
+                  <p>Expanded search completed for {g.meta.expanded_search_contracts ?? 0} contracts. No public match found means unresolved; it does not establish that no case exists.</p>
+                  {(g.meta.federal_contracts_checked ?? 0) > 0 && <p>Federal docket captions cross-checked for {g.meta.federal_contracts_checked} contracts against the retained historical dataset.</p>}
+                  {g.meta.relationship_counts && <p>{Object.entries(g.meta.relationship_counts).map(([kind, n]) => `${n} ${kind.replaceAll('_', ' ')}`).join(' · ')}</p>}
+                </div>
+              )}
+              {(g.meta.analogous_cases ?? 0) > 0 && <p>
+                Analogous litigation: {g.meta.analogous_cases} cases, {g.meta.analogous_clause_links} specific clause comparisons across {g.meta.analogous_contracts} contracts. These comparisons do not establish litigation of those contracts. Unlinked contracts remain open research work.
+              </p>}
               <h4>Clause types</h4>
               <ul className="graph-links">
                 {g.nodes.filter((n) => n.kind === 'type').map((n) => (
@@ -447,21 +587,101 @@ export function GraphView() {
               {focus.kind === 'contract' && (
                 <p className="muted">
                   {focus.is_corpus ? 'Clause corpus, not a single contract' : 'Contract'} from source {focus.source?.toUpperCase() ?? 'unknown'}
-                  {focus.governing_law ? `, governed by ${focus.governing_law}` : ''}. Only its clauses that sit in a wording family are linked here.
+                  {focus.governing_law ? `, governed by ${focus.governing_law}` : ''}. Links show wording families and any source-identified litigation or settlement.
                 </p>
+              )}
+              {focus.research && (
+                <div>
+                  <h4>Litigation search</h4>
+                  <p>{focus.research.status.replaceAll('_', ' ')} · {focus.research.searched_at}</p>
+                  <p>{focus.research.search_notes}</p>
+                  {focus.research.deep_pass && <div>
+                    <p><strong>Expanded search worker assessment: {focus.research.deep_pass.assessment.replaceAll('_', ' ')}</strong></p>
+                    <p>{focus.research.deep_pass.search_notes}</p>
+                    <p><strong>Remaining gap:</strong> {focus.research.deep_pass.remaining_gap}</p>
+                    <p><strong>Next source to check:</strong> {focus.research.deep_pass.next_action}</p>
+                    <details>
+                      <summary>Expanded search evidence</summary>
+                      {focus.research.deep_pass.search_steps.map((step, i) => <div key={i}>
+                        <p><strong>{step.channel}</strong>: {step.query}</p><p>{step.observation}</p>
+                        <ul>{step.result_urls.map((url) => <li key={url}><a href={url} target="_blank" rel="noreferrer">Search result source</a></li>)}</ul>
+                      </div>)}
+                      {focus.research.deep_pass.sources_examined.map((source, i) => <p key={i}>
+                        <a href={source.url} target="_blank" rel="noreferrer">{source.title || source.url}</a> · {source.locator}. {source.observation}
+                      </p>)}
+                      {focus.research.deep_pass.batch_response_receipts?.map((receipt, i) => <details key={i}>
+                        <summary>Grouped search response: {receipt.request_group}</summary>
+                        <p>{receipt.observation} These sources are not attributed to an individual query or contract unless separately examined above.</p>
+                        <ul>{receipt.result_urls.map((url, j) => <li key={j}><a href={url} target="_blank" rel="noreferrer">Search response source</a></li>)}</ul>
+                      </details>)}
+                    </details>
+                  </div>}
+                  {focus.research.federal_search && <details>
+                    <summary>Federal docket caption cross-check</summary>
+                    <p>{focus.research.federal_search.rows_scanned.toLocaleString()} retained federal contract-case records screened; {focus.research.federal_search.party_caption_hits.toLocaleString()} rows contain a party-name lead. These are not verified agreement matches.</p>
+                    <p>Filing date range: {focus.research.federal_search.filing_date_range}.</p>
+                    <p>{focus.research.federal_search.limitation}</p>
+                  </details>}
+                  <p className="muted">A public search cannot establish that no dispute occurred. Case leads below require agreement identity checks before a direct graph link is added.</p>
+                  <details>
+                    <summary>Searches and case leads</summary>
+                    <ul>{focus.research.queries.map((queryText) => <li key={queryText}>{queryText}</li>)}</ul>
+                    {focus.research.leads.map((lead, i) => (
+                      <div key={i}>
+                        <p><strong>{lead.case_name}</strong> · {lead.match_status} by research worker</p>
+                        <p>{lead.identity_evidence}</p>
+                        <ul>{lead.sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.title || source.url}</a></li>)}</ul>
+                      </div>
+                    ))}
+                  </details>
+                </div>
               )}
               {focus.kind === 'dispute' && (
                 <p className="muted">
-                  The link below ties this decision to a wording family. The contracts in that family were not
-                  themselves in this dispute.
+                  {focus.analogies?.length
+                    ? 'The reviewed analogy compares specific clauses with a different agreement. Open the comparisons below to inspect the wording and material differences.'
+                    : focus.litigation?.length
+                    ? 'The directly linked agreement is identified in these court or settlement records. Sources distinguish allegations, rulings and monetary events; agreement identity does not establish that a drafting defect caused a loss.'
+                    : 'The link below ties this decision to a wording family by similar wording. It does not identify the contracts in that family as parties to this dispute.'}
                 </p>
               )}
+              {focus.analogies && <AnalogousEvidence records={focus.analogies} />}
+              {focus.litigation?.map((caseRecord) => (
+                <div key={caseRecord.contract_id}>
+                  <h4>Litigation evidence</h4>
+                  {caseRecord.relationship && <p><strong>{caseRecord.relationship.replaceAll('_', ' ')}</strong> · {caseRecord.agreement_scope?.replaceAll('_', ' ')}</p>}
+                  {caseRecord.docket_verification && <p>Case evidence: {caseRecord.docket_verification.replaceAll('_', ' ')}</p>}
+                  {caseRecord.docket && <p>Docket: {caseRecord.docket}</p>}
+                  {caseRecord.reported_docket && <p>Unconfirmed docket lead: {caseRecord.reported_docket}</p>}
+                  <p>{caseRecord.procedural_status}</p>
+                  <p>{caseRecord.decision_summary}</p>
+                  <h4>Monetary events</h4>
+                  <p className="muted">Final amount: {caseRecord.final_amount_status}. Monetary events can overlap; these figures are not additive.</p>
+                  {caseRecord.amounts.map((amount, i) => (
+                    <p key={i}>
+                      <strong>{amount.currency} {Number(amount.value).toLocaleString(undefined, { maximumFractionDigits: 2 })} — {amount.kind.replaceAll('_', ' ')}</strong>
+                      {amount.is_final ? ' (final as reported)' : ' (final recovery not established)'}. {amount.description}{' '}
+                      <a href={amount.source_url} target="_blank" rel="noreferrer">Amount source</a>
+                    </p>
+                  ))}
+                  {caseRecord.judicial_language.map((quote, i) => (
+                    <blockquote key={i}>
+                      {quote.quote}
+                      <footer><a href={quote.source_url} target="_blank" rel="noreferrer">Judicial language · {quote.locator}</a></footer>
+                    </blockquote>
+                  ))}
+                  <ul>
+                    {caseRecord.sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.title || source.url}</a> ({source.kind})</li>)}
+                  </ul>
+                  {caseRecord.limitations.map((limitation, i) => <p key={i} className="muted">{limitation}</p>)}
+                </div>
+              ))}
               {grouped.map(({ kind, items }) => (
                 <div key={kind}>
                   <h4>{KIND_LABEL[kind]} ({items.length})</h4>
                   <ul className="graph-links">
                     {items.map((l) => (
-                      <li key={l.node.id}>
+                      <li key={`${l.node.id}:${l.edge.clause_id ?? l.edge.kind}`}>
                         <button
                           type="button"
                           onClick={() => goto(l.node.id)}
@@ -475,6 +695,7 @@ export function GraphView() {
                         {l.edge.kind === 'attribution' && l.edge.evidence && (
                           <blockquote className="graph-evidence">{l.edge.evidence}</blockquote>
                         )}
+                        {l.edge.kind === 'analogy' && l.edge.evidence && <p>{l.edge.evidence}</p>}
                       </li>
                     ))}
                   </ul>

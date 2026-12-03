@@ -734,7 +734,8 @@ class PgRepo(MemoryRepo):
         g = super().graph()
         fams = {n["id"] for n in g["nodes"] if n["kind"] == "family"}
         if not self._estimates():
-            return g
+            from .litigation import enrich_graph
+            return enrich_graph(self.conn, g)
         # One edge per (family, contract): how many of the contract's clauses sit in the family.
         seen = set()
         for pid, cid, title, ext, law, src, corpus, n, sim in self.conn.execute(
@@ -752,8 +753,7 @@ class PgRepo(MemoryRepo):
                                    "source": src, "is_corpus": corpus})
             g["edges"].append({"source": f"f:{pid}", "target": f"c:{cid}", "kind": "member", "clauses": n,
                                "similarity": round(float(sim), 3)})
-        # A dispute links to the wording family its model-proposed clause belongs to, never to the contract:
-        # the clause is a corpus look-alike, the contract itself was not litigated (dispute_contract is empty).
+        # Wording-similarity proposals remain distinct from independently checked actual-contract litigation.
         seen, pairs = set(), set()
         for did, docket, forum, pid, status, role, conf, ev, judge in self.conn.execute(
                 """SELECT d.id, d.docket, d.forum, m.pattern_id, a.status, a.role, a.confidence, a.evidence_text, a.judge_type
@@ -774,7 +774,8 @@ class PgRepo(MemoryRepo):
         # The hosted database holds only a subset of disputes; corpus_stats carries the full-corpus count.
         g["meta"]["disputes_total"] = ((self._corpus_stats().get("counts") or {}).get("disputes")
                                         or self.conn.execute("SELECT count(*) FROM dispute").fetchone()[0])
-        return g
+        from .litigation import enrich_graph
+        return enrich_graph(self.conn, g)
 
     def overview(self) -> dict:
         from pipeline.link import patterns

@@ -1,0 +1,208 @@
+{
+  "reviewed_file": "analogous/cases-02.json",
+  "review_scope": "Independent challenge of Kimble, PPG, MDY, and Vernor primary-source facts, quote provenance, finality, monetary basis, and exact CUAD clause links. All seven link texts, IDs, and stored types were checked against contract-113.json, contract-99.json, and contract-125.json; all matched exactly.",
+  "cases": [
+    {
+      "case_key": "kimble-marvel-post-patent-royalties",
+      "case_record_verdict": "mostly accurate, with quote provenance correction and a weak analogy edge",
+      "primary_sources": [
+        {
+          "url": "https://www.supremecourt.gov/opinions/boundvolumes/576BV.pdf#page=494",
+          "locator": "Opinion of the Court, pp. 449-451 (bound-volume PDF pages 493-495)",
+          "finding": "Justice Kagan's opinion states the Brulotte rule, identifies the 1997 patent suit settlement, says it provided a lump sum of about half a million dollars plus 3% of future sales, and says Marvel could stop royalties at patent expiry in 2010."
+        },
+        {
+          "url": "https://www.supremecourt.gov/opinions/boundvolumes/576BV.pdf#page=491",
+          "locator": "Syllabus, p. 446 (bound-volume PDF page 490)",
+          "finding": "The current judicial_language quote appears in the Reporter-prepared syllabus, not the Court's signed opinion."
+        }
+      ],
+      "quote_review": {
+        "verdict": "reject_current_quote_and_replace",
+        "current_quote": "Stare decisis requires this Court to adhere to Brulotte.",
+        "reason": "Locator identifies the Reporter-prepared syllabus. Protocol asks for judicial language; the sentence is not from the Court's opinion text.",
+        "recommended_quote": "a patent holder cannot charge royalties for the use of his invention after its patent term has expired",
+        "recommended_locator": "Opinion of the Court, p. 449 (bound-volume PDF page 493), opening paragraph; 18 words."
+      },
+      "amount_review": {
+        "verdict": "basis_corrected",
+        "finding": "The approximate $500,000 plus 3% royalty is contract consideration from the 1997 settlement, not a damages award or amount shown paid in this case. The amount is in the Court's opinion at p. 450, not only in the syllabus; change the recorded source locator/basis accordingly. No litigation recovery is quantified."
+      },
+      "finality_review": {
+        "verdict": "pass",
+        "finding": "The Supreme Court affirmed the Ninth Circuit and allowed royalties to stop when Kimble's patent expired. The record correctly avoids treating the earlier settlement consideration as a recovery and leaves payment unknown."
+      },
+      "link_reviews": [
+        {
+          "contract_id": 113,
+          "clause_id": 60190,
+          "verdict": "uncertain",
+          "mechanism": "The clause is an irrevocable, perpetual, royalty-bearing license under both Aimmune Patents and Aimmune Know-How for specified products after contract termination. Kimble addresses whether royalties may continue for post-patent-expiry use of patented invention; related royalty-duration issue.",
+          "reason": "The stored clause says post-termination, not post-patent-expiry. The combined patent and know-how grant may permit royalties for non-patent rights, which Kimble expressly recognizes as a permissible structuring alternative. No evidence in this clause establishes that its royalties would be charged for use of an expired patent. Keep only as a qualified analogy; do not infer a Brulotte problem.",
+          "sources": [
+            {
+              "url": "https://www.supremecourt.gov/opinions/boundvolumes/576BV.pdf#page=494",
+              "locator": "Opinion of the Court, pp. 450-451 and 453-454; discussion of patent expiration and non-patent-right royalty alternatives."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "ppg-guardian-patent-license-statutory-merger",
+      "case_record_verdict": "pass with citation/source-host clarification",
+      "primary_sources": [
+        {
+          "url": "https://law.resource.org/pub/us/case/reporter/F2/597/597.F2d.1090.77-3167.77-3166.html",
+          "locator": "597 F.2d 1090, paras. 9-12, 20-21, 31-37, 40",
+          "finding": "Sixth Circuit opinion text. It treats a statutory merger as transfer by operation of law, enforces nonassignability against the successor, separately analyzes a majority-stock trigger for two PPG patents, and reverses/affirms in part with remand."
+        }
+      ],
+      "quote_review": {
+        "verdict": "pass",
+        "finding": "The quoted sentence at para. 35 is part of Judge Lively's opinion, not a headnote; citation to para. 35 is correct. The case should include reporter citation 597 F.2d 1090 (6th Cir. 1979). The retrieved full text is a Public.Resource.Org reproduction, not an official Sixth Circuit-hosted PDF."
+      },
+      "amount_review": {
+        "verdict": "pass",
+        "finding": "No damages award or payment is quantified in this appellate opinion. Empty amounts is accurate."
+      },
+      "finality_review": {
+        "verdict": "pass",
+        "finding": "The decision reversed the district court's license-defense result, affirmed on cross-appeal, and remanded; no final infringement recovery is established."
+      },
+      "link_reviews": [
+        {
+          "contract_id": 99,
+          "clause_id": 59913,
+          "verdict": "accept",
+          "mechanism": "Consent required before Licensee may assign the trademark license. PPG holds that asset/license rights pass to a merger survivor by operation of law and treats merger as a transfer under a nonassignability clause.",
+          "reason": "Direct transfer/consent analogy. The CUAD text does not expressly mention operation of law, and its clause is a trademark license rather than a patent license; retain that difference.",
+          "sources": [
+            {
+              "url": "https://law.resource.org/pub/us/case/reporter/F2/597/597.F2d.1090.77-3167.77-3166.html",
+              "locator": "paras. 9-12 and 31-36"
+            }
+          ]
+        },
+        {
+          "contract_id": 99,
+          "clause_id": 59914,
+          "verdict": "accept",
+          "mechanism": "Conditional consent exception for a Licensee change of control, requiring successor assumption and restricting onward affiliate licenses. PPG separately construes a stock-ownership termination clause alongside its merger transfer analysis.",
+          "reason": "Specific change-of-control mechanism, but opposite drafting effect: PPG's Section 11.2 terminated licenses on a narrow class of majority-stock changes; clause 59914 permits a control change if conditions are met. PPG's trigger was tied to specified auto/glass manufacturers and involved patents.",
+          "sources": [
+            {
+              "url": "https://law.resource.org/pub/us/case/reporter/F2/597/597.F2d.1090.77-3167.77-3166.html",
+              "locator": "paras. 36-37"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "mdy-blizzard-license-scope-software-terms",
+      "case_record_verdict": "holding, amount basis, and remand description pass; amend decision date and quote",
+      "primary_sources": [
+        {
+          "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2011/02/17/09-15932.pdf",
+          "locator": "Header pp. 1-2; opinion pp. 8, 45-47",
+          "finding": "Official amended opinion: originally filed Dec. 14, 2010, amended Feb. 17, 2011. It reports the April 1, 2009 $6.5m stipulated judgment; holds ToU anti-bot restrictions were contractual covenants rather than copyright conditions; vacates and remands, with DMCA §1201(a)(2) liability remaining for specified dynamic nonliteral elements and tortious-interference facts unresolved."
+        }
+      ],
+      "quote_review": {
+        "verdict": "replace_for_substantive_language",
+        "current_quote": "the district court’s decision is VACATED and the case is REMANDED",
+        "reason": "This is authentic court language from the mandate, but it is procedural boilerplate and does not state the holding. The source is the amended opinion filed Feb. 17, 2011.",
+        "recommended_quote": "contract-enforceable covenants rather than copyright-enforceable conditions",
+        "recommended_locator": "Opinion p. 46 (PDF page 46), paragraph [25]; 6 words."
+      },
+      "amount_review": {
+        "verdict": "pass_with_status_emphasis",
+        "finding": "The $6.5m is the district-court judgment entered on an adjusted amount stipulated by the parties based on DMCA liability and post-summary-judgment sales (opinion p. 8). The Ninth Circuit vacated the district decision and remanded. No final net recovery/payment after remand is established; do not present $6.5m as a final appellate award."
+      },
+      "finality_review": {
+        "verdict": "pass_with_date_correction",
+        "finding": "The holding summary accurately reflects partial reversal, retained DMCA §1201(a)(2) liability for specified game elements, and unresolved tortious-interference factual issues. Set decision_date to 2011-02-17 for this amended opinion, and optionally note original filing 2010-12-14."
+      },
+      "link_reviews": [
+        {
+          "contract_id": 125,
+          "clause_id": 60458,
+          "verdict": "uncertain",
+          "mechanism": "Cisco grants a nontransferable software license for customer's internal business purposes. This is a use-limited software grant; MDY distinguishes contractual use covenants from conditions enforceable through copyright.",
+          "reason": "MDY's anti-bot restrictions were in Blizzard's ToU, not the bare software license grant. Cisco's clause does not say a breach is copyright infringement or impose an anti-bot rule. It is a possible license-scope analogy, not a close example of the disputed covenant/condition distinction.",
+          "sources": [
+            {
+              "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2011/02/17/09-15932.pdf",
+              "locator": "Opinion pp. 9-12 and 45-46; ToU anti-bot covenants and copyright analysis."
+            }
+          ]
+        },
+        {
+          "contract_id": 125,
+          "clause_id": 60461,
+          "verdict": "reject",
+          "mechanism": "Cisco contractually bars transferring, assigning, or sublicensing license rights and use on unauthorized/secondhand equipment.",
+          "reason": "MDY did not decide transfer, resale, or secondhand-equipment restrictions. Its relevant issue was game-bot use restrictions and their relationship to copyright/DMCA rights. This clause is a generic software license restriction without a concrete mechanism shared with that holding.",
+          "sources": [
+            {
+              "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2011/02/17/09-15932.pdf",
+              "locator": "Opinion pp. 9-12, 45-46."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "vernor-autodesk-software-copy-ownership",
+      "case_record_verdict": "pass with qualified analogy; no dollar outcome in opinion",
+      "primary_sources": [
+        {
+          "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2010/09/10/09-35969.pdf",
+          "locator": "Opinion pp. 2, 16-18, 24-25",
+          "finding": "Official Ninth Circuit opinion. It states the licensee/owner test, describes Autodesk title retention plus significant transfer/use limits, vacates summary judgment for Vernor, and remands."
+        }
+      ],
+      "quote_review": {
+        "verdict": "pass",
+        "finding": "The current quote comes from the majority opinion's opening summary on p. 2, not a separate syllabus. A more specific alternative is the three-factor rule at p. 16, paragraph [5]."
+      },
+      "amount_review": {
+        "verdict": "pass",
+        "finding": "No damages or monetary recovery is quantified in this opinion."
+      },
+      "finality_review": {
+        "verdict": "pass",
+        "finding": "The Ninth Circuit vacated the district court's summary judgment for Vernor and remanded for further proceedings. Record accurately states no dollar recovery."
+      },
+      "link_reviews": [
+        {
+          "contract_id": 125,
+          "clause_id": 60458,
+          "verdict": "uncertain",
+          "mechanism": "Cisco expressly labels this a nontransferable software license and limits use to Customer's internal business purposes. Vernor's test considers license labeling, transfer limits, and notable use restrictions.",
+          "reason": "It matches two factors in Vernor's test but does not state that Cisco retains title to software copies, a central fact in Vernor, and was not a physical-copy resale dispute. Keep only if the analogy record explains the missing title element; avoid presenting the clause as equivalent to Autodesk's SLA.",
+          "sources": [
+            {
+              "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2010/09/10/09-35969.pdf",
+              "locator": "Opinion pp. 16-17, paras. [5]-[7]."
+            }
+          ]
+        },
+        {
+          "contract_id": 125,
+          "clause_id": 60460,
+          "verdict": "accept",
+          "mechanism": "This separate clause expressly bars license transfer/sublicense and also bars use with unauthorized or secondhand Cisco equipment; attempted transfers are void. Vernor analyzes whether transfer restrictions and retained title make software recipients licensees rather than owners.",
+          "reason": "The transfer restraint is a specific shared mechanism, but secondhand-equipment use is not resale of a software copy, and Cisco clause does not reserve title. The court's holding concerns first-sale/essential-step defenses for physical AutoCAD copies; preserve both differences.",
+          "sources": [
+            {
+              "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2010/09/10/09-35969.pdf",
+              "locator": "Opinion pp. 16-17, paras. [5]-[7]."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+[
+  {
+    "case_key": "truck-rent-a-center-v-puritan-farms-1977",
+    "case_name": "Truck Rent-A-Center, Inc. v. Puritan Farms 2nd, Inc.",
+    "court": "New York Court of Appeals",
+    "docket": null,
+    "decision_date": "1977-02-24",
+    "source_url": "https://openjurist.org/41/ny2d/420/truck-rent-a-center-inc-v-puritan-farms-2nd-inc-2592506",
+    "sources": [
+      {
+        "url": "https://openjurist.org/41/ny2d/420/truck-rent-a-center-inc-v-puritan-farms-2nd-inc-2592506",
+        "kind": "opinion",
+        "title": "41 N.Y.2d 420, Truck Rent-A-Center, Inc. v. Puritan Farms 2nd, Inc.",
+        "locator": "paras. 3, 7–15; opinion reproduces Article 16 at paras. 18–22"
+      }
+    ],
+    "issue": "Whether an early-termination lease damages formula based on remaining rent less a stipulated 50% re-rental value was an enforceable liquidated-damages clause or an unlawful penalty.",
+    "holding": "The Court of Appeals held the formula enforceable: expected loss was difficult to estimate at contracting, and the stipulated amount reasonably related to probable harm from idled, specialized trucks, uncertainty of re-rental/resale, storage, maintenance, and financing.",
+    "posture": "Appeal from Appellate Division affirmance of a nonjury judgment for the lessor after a breach trial; the Court of Appeals affirmed with costs.",
+    "finality": "The Court of Appeals affirmed liability under the clause. The reported opinion gives a trial-court $88,677.60 calculation and separately reports $92,341.79 as a comparative damages figure; the latter is not treated here as a separate award. Neither figure proves payment.",
+    "judicial_language": [
+      {
+        "quote": "amount stipulated by the parties as damages bears a reasonable relation",
+        "source_url": "https://openjurist.org/41/ny2d/420/truck-rent-a-center-inc-v-puritan-farms-2nd-inc-2592506",
+        "locator": "para. 11"
+      }
+    ],
+    "amounts": [
+      {
+        "kind": "awarded",
+        "value": 88677.6,
+        "currency": "USD",
+        "source_url": "https://openjurist.org/41/ny2d/420/truck-rent-a-center-inc-v-puritan-farms-2nd-inc-2592506",
+        "basis": "Trial court's stated liquidated-damages calculation: half of $177,355.20 remaining rent; Court of Appeals opinion recounts this award and affirms clause enforceability. Not proof of payment."
+      }
+    ],
+    "queries": [
+      "site:nycourts.gov/reporter \"Truck Rent-A-Center\" \"41 N.Y.2d 420\"",
+      "\"Truck Rent-A-Center, Inc. v. Puritan Farms\" 41 NY2d 420 opinion text"
+    ],
+    "links": [
+      {
+        "contract_id": 114,
+        "clause_id": 60215,
+        "clause_type": "Liquidated Damages",
+        "clause_quote": "If HealthGate fails to complete the System development by the System             Completion Date, unless such failure results from the Publishers'             default in performing its obligations under this Agreement or from             an extension of time agreed in writing, the Publishers may in their             discretion notify HealthGate accordingly, and if such failure is not             remedied within 28 calendar days, HealthGate, recognising the loss             caused to the Publishers, will on demand from the Publishers pay to             the Publishers a sum calculated at the rate of 1% of the value of             the contract in respect of every 28 days which elapse from the             System Completion Date to the actual date of completion of the             System. Such sums of money will be paid by HealthGate to the             Publishers not as a penalty but as and for the ascertained and             liquidated damages owing and payable by HealthGate to the Publishers             by reason of such failure to meet the System Completion Date.",
+        "similarity_basis": "Both clauses fix a pre-agreed monetary consequence triggered by breach and expressly frame it as liquidated damages; both use a formula rather than post-breach proof of each loss.",
+        "material_differences": "Truck Rent was a seven-year lease of 25 specialized milk trucks; its formula covered early termination and credited a stipulated 50% re-rental value. CUAD clause 60215 instead assesses delay damages at 1% of the contract value per 28 days after a cure window. Different commercial context and formula; this is an analogy only."
+      }
+    ],
+    "limitations": "Opinion text is reproduced by OpenJurist rather than hosted on the New York courts site. Its reported trial calculation ($88,677.60) and its later comparison figure ($92,341.79) are separately recorded because the opinion contains both; neither establishes payment. No exhaustive later appellate-history audit was performed.",
+    "citation": "41 N.Y.2d 420, 361 N.E.2d 1015 (1977)"
+  },
+  {
+    "case_key": "jmd-holding-v-congress-financial-2005",
+    "case_name": "JMD Holding Corp. v. Congress Financial Corp.",
+    "court": "New York Court of Appeals",
+    "docket": null,
+    "decision_date": "2005-03-31",
+    "source_url": "https://www.nycourts.gov/reporter/files/bv/04NY3d.pdf#page=437",
+    "sources": [
+      {
+        "url": "https://www.nycourts.gov/reporter/files/bv/04NY3d.pdf#page=437",
+        "kind": "opinion",
+        "title": "JMD Holding Corp. v. Congress Financial Corp., 4 N.Y.3d 373 (2005), official New York Reports",
+        "locator": "pp. 373–386; facts and lower award pp. 378–379; liquidated-damages analysis pp. 380–384; disposition p. 386"
+      }
+    ],
+    "issue": "Whether a $600,000 early-termination fee in a $40 million asset-based revolving credit agreement was an enforceable liquidation of damages or a penalty, and whether lender could retain a separate cash collateral reserve after repayment.",
+    "holding": "The Court held borrower JMD had not established the fee was a penalty: the lender's commitment costs and foregone lending opportunities were hard to quantify ex ante, and the sliding fee (1–2% of maximum credit) was not shown disproportionate. Separately, lender lacked contractual authority to retain and charge a cash reserve for its attorneys' fees after the debt was paid.",
+    "posture": "Court of Appeals reviewed Appellate Division affirmances of summary judgment and a $1,098,090.41 judgment. It modified and remitted: the fee-penalty ruling was reversed, while the cash-reserve self-help ruling was affirmed; remand required further proceedings on the amount to be returned.",
+    "finality": "The opinion finally rejected JMD's summary-judgment challenge to the $600,000 termination fee, but remanded the case on the reserve-return amount. The lower-court $1,098,090.41 total was modified and must not be treated as the final recovery. The opinion says JMD paid the loan balances and Congress charged the fee, but no final net cash recovery or fee payment disposition is established here.",
+    "judicial_language": [
+      {
+        "quote": "the burden is on the party seeking to avoid liquidated damages",
+        "source_url": "https://www.nycourts.gov/reporter/files/bv/04NY3d.pdf#page=437",
+        "locator": "p. 380"
+      }
+    ],
+    "amounts": [
+      {
+        "kind": "termination_fee",
+        "value": 600000,
+        "currency": "USD",
+        "source_url": "https://www.nycourts.gov/reporter/files/bv/04NY3d.pdf#page=437",
+        "basis": "Early-termination fee charged to JMD and held not shown to be an unenforceable penalty; fee equaled 1.5% of $40 million maximum credit. Not an amount found paid to lender by the opinion."
+      },
+      {
+        "kind": "awarded",
+        "value": 1098090.41,
+        "currency": "USD",
+        "source_url": "https://www.nycourts.gov/reporter/files/bv/04NY3d.pdf#page=437",
+        "basis": "Supreme Court's pre-appeal total damages judgment, described in the Court of Appeals summary; Court of Appeals modified the Appellate Division ruling and remitted, so this is not the final recoverable award."
+      }
+    ],
+    "queries": [
+      "site:nycourts.gov/reporter \"JMD Holding\" \"4 N.Y.3d 373\"",
+      "\"JMD Holding Corp. v. Congress Financial\" 4 N.Y.3d 373 official opinion pdf"
+    ],
+    "links": [
+      {
+        "contract_id": 107,
+        "clause_id": 60047,
+        "clause_type": "Liquidated Damages",
+        "clause_quote": "Notwithstanding anything contained herein to the contrary, should Microsoft exercise its termination right pursuant to this Section 10.2, then Inktomi will have the right to elect, in writing within fifteen (15) days after receipt of Microsoft's notice of termination hereunder, either one of the following two options for a early termination penalty:\n\n                (a)   Inktomi may require Microsoft to pay to Inktomi, in  [*] immediately following the effective termination date, an amount equal to [*] ([*]) of all outstanding principal, interest and other amounts owed or owing to Microsoft by Inktomi on the date of termination under the Loan Agreement (and outstanding Promissory Notes issued thereunder); or\n\n               (b)    Inktomi may deliver that portion of the Collateral (as defined in the Loan Agreement) which was purchased with Advances evidenced by the then-outstanding Promissory Notes (as defined in the Loan Agreement) (the \"Returned Collateral\") to Microsoft, and assign all right, title and interest in\n\n\n\n\n\nand to said Returned Collateral to Microsoft, and promptly upon such delivery and assignment Inktomi may require Microsoft to pay to Inktomi, in [*]  immediately following the effective date of termination, an amount equal to [*] ([*]) of all outstanding principal, interest and other amounts owed or owing to Microsoft by Inktomi on the date of termination under the Loan Agreement (and outstanding Promissory Notes issued thereunder)",
+        "similarity_basis": "Both provisions prescribe a monetary early-termination fee in the context of commercial lending and express it as a percentage-based amount tied to loan/credit exposure.",
+        "material_differences": "JMD involved a lender's early termination after borrower defaults and a fee of 1–2% of maximum credit; CUAD clause 60047 gives a software-hoster a penalty election if its customer terminates and redacts the percentage and timing, with an alternative collateral transfer. The analogous CUAD agreement is dated 1998 and is unrelated to JMD."
+      }
+    ],
+    "limitations": "The Court of Appeals decision did not establish that the $1,098,090.41 lower judgment remained payable after modification, and did not state a final returned-reserve amount or prove what sums were ultimately paid. The CUAD clause redacts its percentage.",
+    "citation": "4 N.Y.3d 373, 828 N.E.2d 604, 795 N.Y.S.2d 502 (2005)"
+  },
+  {
+    "case_key": "kamco-supply-v-on-the-right-track-2017",
+    "case_name": "Kamco Supply Corp. v. On the Right Track, LLC",
+    "court": "New York Supreme Court, Appellate Division, Second Department",
+    "docket": "2013-06065 (Index No. 34030/06)",
+    "citation": "149 A.D.3d 275, 49 N.Y.S.3d 721 (2017)",
+    "decision_date": "2017-03-22",
+    "source_url": "https://www.nycourts.gov/REPORTER/3dseries/2017/2017_02025.htm",
+    "sources": [
+      {
+        "url": "https://www.nycourts.gov/REPORTER/3dseries/2017/2017_02025.htm",
+        "kind": "opinion",
+        "title": "Kamco Supply Corp. v. On the Right Track, LLC, 2017 NY Slip Op 02025",
+        "locator": "facts and disposition at 149 A.D.3d 277–286; especially annual minimum and waiver findings at 283–286"
+      }
+    ],
+    "issue": "Whether distribution-agreement minimum purchase commitments remained enforceable after the manufacturers repeatedly accepted shortfalls without timely reservation or notice of default, and whether the no-oral-waiver text prevented prospective waiver.",
+    "holding": "The Second Department affirmed dismissal of the manufacturers' counterclaims and third-party complaint. Their ongoing acceptance of shortfalls, lack of timely default notice, and agreement to accept returned inventory evinced an unmistakable prospective waiver of the remaining 2006 minimum purchase requirements; estoppel defeated reliance on the no-oral-waiver clause on these facts.",
+    "posture": "Appeal after a nonjury trial and post-judgment motion; the Appellate Division affirmed the order denying OTRT and SEM's motion to set aside judgment for the Kamco parties.",
+    "finality": "The appellate affirmance finally left the minimum-purchase claims dismissed in this litigation. It did not determine a damages award for purchase shortfalls. The opinion reports a $47,709.92 inventory return; that was returned product, not a damages award or payment.",
+    "judicial_language": [
+      {
+        "quote": "unmistakable intent to waive the remaining 2006 minimum purchase requirements",
+        "source_url": "https://www.nycourts.gov/REPORTER/3dseries/2017/2017_02025.htm",
+        "locator": "149 A.D.3d 285"
+      }
+    ],
+    "amounts": [],
+    "queries": [
+      "site:nycourts.gov/reporter \"Kamco Supply Corp.\" \"minimum purchase requirements\"",
+      "\"Kamco Supply Corp. v. On the Right Track\" 149 AD3d 275 minimum purchase official",
+      "\"Kamco Supply Corp\" On the Right Track 2017 NY Slip Op",
+      "site:nycourts.gov/reporter \"minimum purchase requirements\" supply agreements waiver"
+    ],
+    "links": [
+      {
+        "contract_id": 120,
+        "clause_id": 60350,
+        "clause_type": "Minimum Commitment",
+        "clause_quote": "In the event Bellicum's aggregate purchases of Miltenyi Products from Miltenyi under this Agreement in any Calendar Year during the Term is less than [...***...]% of the Rolling Monthly Forecast subject to Sections 5.1 and 5.3, at the beginning of that Calendar Year or €[...***...] ([...***...] Euros), whatever is higher, (the \"Minimum Purchase\"), then Miltenyi shall provide written notice to Bellicum of such shortfall.",
+        "similarity_basis": "Both set an aggregate calendar-year purchase minimum and specify a response to a shortfall; the Kamco dispute turned on failure to meet annual/monthly minimums and enforcement after the nonbreacher tolerated the shortfalls.",
+        "material_differences": "Kamco involved a construction-products distribution relationship, numeric requirements, ongoing acceptance, and waiver/estoppel; CUAD clause 60350 concerns a biotech supply contract, redacts its thresholds, and requires notice before a separate cure-purchase provision applies. No finding about the CUAD agreement is implied."
+      },
+      {
+        "contract_id": 120,
+        "clause_id": 60352,
+        "clause_type": "Minimum Commitment",
+        "clause_quote": "Bellicum shall have [...***...] days to tender a firm Purchase Order for the purchase of such shortfall to satisfy the Minimum Purchase requirements set forth above.",
+        "similarity_basis": "Both connect a missed minimum commitment to a later opportunity to cure/perform the shortfall.",
+        "material_differences": "The CUAD clause provides an express post-notice period for a firm purchase order; Kamco's result rested on the supplier's course of conduct and lack of timely notice, not a court construction of this kind of cure period."
+      }
+    ],
+    "limitations": "No monetary damages amount for minimum-purchase shortfalls was adjudicated in this appellate decision. Its waiver finding is fact-specific to repeated acceptance and the timing of notice; it does not establish that a minimum commitment is inherently unenforceable."
+  },
+  {
+    "case_key": "landsman-packing-v-continental-can-1989",
+    "case_name": "Landsman Packing Co., Inc. v. Continental Can Co., Inc.",
+    "court": "United States Court of Appeals for the Eleventh Circuit",
+    "docket": "No. 87-5998",
+    "citation": "864 F.2d 721 (11th Cir. 1989)",
+    "decision_date": "1989-01-30",
+    "source_url": "https://law.resource.org/pub/us/case/reporter/F2/864/864.F2d.721.87-5998.html",
+    "sources": [
+      {
+        "url": "https://law.resource.org/pub/us/case/reporter/F2/864/864.F2d.721.87-5998.html",
+        "kind": "opinion",
+        "title": "Landsman Packing Co., Inc. v. Continental Can Co., Inc., 864 F.2d 721",
+        "locator": "paras. 5–14, 23–28, 51–52"
+      }
+    ],
+    "issue": "Whether a 12-month machine warranty period beginning at original shipment was a reasonable contract warranty duration and could be extended by a jury because it had expired before a later lease renewal and discovery of the defect.",
+    "holding": "Applying New York law, the Eleventh Circuit held that the 12-month term defined the duration of warranty coverage, rather than shortening the time to sue. The warranty ran from the machine's original shipment in 1972 and was not restarted by the 1981 lease renewal; the jury could not extend it under a generic reasonable-time instruction. Other contractual service obligations remained independently enforceable.",
+    "posture": "Appeal after a jury verdict and remittitur in a commercial machine-lease dispute; the court found an erroneous warranty instruction, vacated the contract damages verdict, and remanded for a new trial. It also vacated the conversion verdict and remanded that issue for a damages determination.",
+    "finality": "The appellate court did not leave the jury's damage amounts in force. The $500,490 direct and $5,332,500 consequential jury amounts, including the district court's remitted $8,710 direct amount, were vacated; payment is unknown. Remand required retrial and a conversion-damages determination.",
+    "judicial_language": [
+      {
+        "quote": "the jury should not have been permitted to extend the warranty beyond the agreed-upon 12 months",
+        "source_url": "https://law.resource.org/pub/us/case/reporter/F2/864/864.F2d.721.87-5998.html",
+        "locator": "para. 28"
+      }
+    ],
+    "amounts": [
+      {
+        "kind": "awarded",
+        "value": 500490,
+        "currency": "USD",
+        "source_url": "https://law.resource.org/pub/us/case/reporter/F2/864/864.F2d.721.87-5998.html",
+        "basis": "Original jury direct-damages verdict before the district court's remittitur; the Eleventh Circuit later vacated the contract-damages verdict. Not a final award or evidence of payment."
+      },
+      {
+        "kind": "awarded",
+        "value": 5332500,
+        "currency": "USD",
+        "source_url": "https://law.resource.org/pub/us/case/reporter/F2/864/864.F2d.721.87-5998.html",
+        "basis": "Original jury consequential-damages verdict; the Eleventh Circuit later vacated the contract-damages verdict and remanded. Not a final award or evidence of payment."
+      },
+      {
+        "kind": "awarded",
+        "value": 8710,
+        "currency": "USD",
+        "source_url": "https://law.resource.org/pub/us/case/reporter/F2/864/864.F2d.721.87-5998.html",
+        "basis": "District court's remittitur reduction of direct damages before the Eleventh Circuit vacated the award. Not a final award or evidence of payment."
+      }
+    ],
+    "queries": [
+      "\"Landsman Packing\" \"Continental Can\" 864 F.2d 721 warranty official opinion",
+      "\"Landsman Packing Co. v. Continental Can\" \"12 month warranty\"",
+      "site:law.resource.org \"864 F.2d 721\" Landsman Packing"
+    ],
+    "links": [
+      {
+        "contract_id": 125,
+        "clause_id": 60466,
+        "clause_type": "Warranty Duration",
+        "clause_quote": "Cisco warrants that commencing from the date of shipment to Customer (but in case of resale by an authorized Cisco reseller, commencing not more than ninety (90) days after original shipment by Cisco), and continuing for a period of the longer of (a) ninety (90) days or (b) the software warranty period (if any) set forth in the warranty card accompanying the Product (if any): (a) the media on which the Software is furnished will be free of defects in materials and workmanship under normal use; and (b) the Software substantially conforms to its published specifications.",
+        "similarity_basis": "Both define the warranty coverage period by reference to shipment and specify which defects or product components are covered during that time.",
+        "material_differences": "Landsman applied New York law to a 12-month warranty for a capping machine, with disputes about a 1981 renewal not restarting a 1972 shipment-based term; CUAD clause 60466 covers software media/specifications, uses a 90-day-or-longer external software-card period, and has a separate reseller start-date rule. Landsman did not address this particular software formulation."
+      }
+    ],
+    "limitations": "The opinion is a judicial opinion reproduced by law.resource.org, not an official circuit-hosted copy. The warranty holding was part of a broader contract appeal; the damages verdict was vacated for instructional error, not finally assessed under the warranty period alone."
+  },
+  {
+    "case_key": "sommer-v-federal-signal-1992",
+    "case_name": "Sommer v. Federal Signal Corp.",
+    "court": "New York Court of Appeals",
+    "docket": "No. 123",
+    "citation": "79 N.Y.2d 540, 593 N.E.2d 1365, 583 N.Y.S.2d 957 (1992)",
+    "decision_date": "1992-05-12",
+    "source_url": "https://www.law.cornell.edu/nyctap/079_0540.htm",
+    "sources": [
+      {
+        "url": "https://www.law.cornell.edu/nyctap/079_0540.htm",
+        "kind": "opinion",
+        "title": "Sommer v. Federal Signal Corp., 79 N.Y.2d 540",
+        "locator": "pp. 540–555; contract cap and procedural history at pp. 547–549; gross-negligence/public-policy discussion at pp. 553–555"
+      }
+    ],
+    "issue": "Whether contractual exculpation and a nominal liquidated-damages cap could bar claims arising from a fire-alarm company's alleged negligent and grossly negligent monitoring failure that let a skyscraper fire spread.",
+    "holding": "The Court of Appeals held that the clause would not bar recovery for grossly negligent conduct and that the evidence raised a triable issue, so summary judgment for the alarm company was properly denied. It also addressed contribution claims, distinguishing direct liability to the customer from contribution rights of other parties.",
+    "posture": "Consolidated appeals from Appellate Division modification of an order granting the alarm company's summary-judgment motion; Court of Appeals modified and affirmed the denial of summary judgment as to the customer's claim, and reinstated certain contribution claims conditionally.",
+    "finality": "The Court resolved only whether the claims could proceed past summary judgment and which contribution claims could proceed. It did not find Holmes liable, fix damages, or establish payment. The contract's limit was the lesser of $250 or 10% of the annual service charge, described as liquidated damages.",
+    "judicial_language": [
+      {
+        "quote": "the clause would not bar recovery by the customer for the company's grossly negligent conduct",
+        "source_url": "https://www.law.cornell.edu/nyctap/079_0540.htm",
+        "locator": "opening statement; pp. 540–541"
+      }
+    ],
+    "amounts": [
+      {
+        "kind": "cap",
+        "value": 250,
+        "currency": "USD",
+        "source_url": "https://www.law.cornell.edu/nyctap/079_0540.htm",
+        "basis": "One branch of a contract cap: the lesser of $250 or 10% of annual service charge. This amount was described by the court; it was not an award or payment."
+      }
+    ],
+    "queries": [
+      "Sommer v Federal Signal Corp 79 NY2d 540 official opinion pdf 1992",
+      "site:nycourts.gov/reporter \"Sommer v Federal Signal\" \"79 N.Y.2d 540\"",
+      "\"Sommer v Federal Signal\" 79 NY2d 540 damages jury award affirmed",
+      "Sommer Federal Signal 1992 79 NY2d 540 official NY Reports"
+    ],
+    "links": [
+      {
+        "contract_id": 120,
+        "clause_id": 60379,
+        "clause_type": "Uncapped Liability",
+        "clause_quote": "Except for liability for (i) breach of the confidentiality obligations described in Article 14, (ii) misappropriation or infringement by a Party of the other Party's Intellectual Property Rights, or (iii) gross negligence or willful misconduct:\n\n(a) IN NO EVENT SHALL A PARTY BE LIABLE FOR ANY PUNITIVE, EXEMPLARY, INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES OR EXPENSES, INCLUDING LOSS OF PROFITS, REVENUE, DATA, OR USE, WHETHER IN AN ACTION IN CONTRACT OR TORT (INCLUDING ERRORS OR OMISSIONS OR BREACH OF WARRANTY), EVEN IF SUCH PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES;",
+        "similarity_basis": "Both place gross negligence outside a damages-limitation protection: Sommer refused to apply the clause to grossly negligent conduct, and CUAD clause 60379 expressly makes gross negligence and willful misconduct exceptions to its consequential-damages exclusion.",
+        "material_differences": "Sommer involved a life-safety alarm monitoring service, a fire, a clause purporting to exculpate negligence plus a $250-or-10%-fee liquidated-damages cap, and only a triable gross-negligence issue; CUAD clause 60379 is a biotech supply agreement's consequential-damages exclusion with explicit exceptions. Sommer did not determine liability or a recovery amount."
+      }
+    ],
+    "limitations": "This is a procedural gross-negligence exception case, not a damages verdict. The opinion's rule arose in a public-safety alarm context and should not be treated as categorical invalidation of all commercial caps or as a finding about the CUAD clause."
+  },
+  {
+    "case_key": "metropolitan-life-v-noble-lowndes-1994",
+    "case_name": "Metropolitan Life Insurance Co. v. Noble Lowndes International, Inc.",
+    "court": "New York Court of Appeals",
+    "docket": null,
+    "citation": "84 N.Y.2d 430, 643 N.E.2d 504, 618 N.Y.S.2d 882 (1994)",
+    "decision_date": "1994-10-25",
+    "source_url": "https://openjurist.org/84/ny2d/430/metropolitan-life-insurance-v-noble-lowndes-international-inc-2252995",
+    "sources": [
+      {
+        "url": "https://openjurist.org/84/ny2d/430/metropolitan-life-insurance-v-noble-lowndes-international-inc-2252995",
+        "kind": "opinion",
+        "title": "84 N.Y.2d 430, Metropolitan Life Insurance Co. v. Noble Lowndes International, Inc.",
+        "locator": "paras. 3–9, 15–21; especially damages and outcome at paras. 7–9, 18–21"
+      }
+    ],
+    "issue": "Whether a software vendor's consequential-damages limitation and carveout for intentional misrepresentations, willful acts, or gross negligence allowed a customer to recover its large lost-savings and lost-profit claim after deliberate nonperformance motivated by the vendor's economic self-interest.",
+    "holding": "The Court of Appeals held ordinary intentional nonperformance for economic self-interest did not trigger the contract's willful-acts exception; the consequential-damages limitation remained enforceable. It affirmed the Appellate Division's reduction of the jury's $3.961 million verdict to the $204,000 paid for partial performance, plus interest and costs.",
+    "posture": "Appeal by permission from Appellate Division modification of a jury verdict after a lengthy trial; the Court of Appeals affirmed that modification with costs.",
+    "finality": "The $3.961 million jury verdict was reduced on appeal to $204,000 plus interest, costs and disbursements; the Court of Appeals affirmed. No proof of payment of the affirmed judgment was identified. This was an actual software-development contract and consequential-damages limitation, but it is not a CUAD contract.",
+    "judicial_language": [
+      {
+        "quote": "not merely intentional nonperformance of the Agreement motivated by financial self-interest",
+        "source_url": "https://openjurist.org/84/ny2d/430/metropolitan-life-insurance-v-noble-lowndes-international-inc-2252995",
+        "locator": "para. 18"
+      }
+    ],
+    "amounts": [
+      {
+        "kind": "awarded",
+        "value": 3961000,
+        "currency": "USD",
+        "source_url": "https://openjurist.org/84/ny2d/430/metropolitan-life-insurance-v-noble-lowndes-international-inc-2252995",
+        "basis": "Jury verdict including $581,000 cover damages and $2,807,000 lost savings; Appellate Division reduced it, and the Court of Appeals affirmed the reduction. Not a final recovery or evidence of payment."
+      },
+      {
+        "kind": "awarded",
+        "value": 204000,
+        "currency": "USD",
+        "source_url": "https://openjurist.org/84/ny2d/430/metropolitan-life-insurance-v-noble-lowndes-international-inc-2252995",
+        "basis": "Appellate Division reduced the award to the $204,000 actually paid to the vendor for partial performance, plus interest, costs and disbursements; Court of Appeals affirmed. Payment of the judgment itself is unknown."
+      }
+    ],
+    "queries": [
+      "\"Metropolitan Life Ins. Co. v. Noble Lowndes\" 84 NY2d 430 full opinion",
+      "\"Noble Lowndes\" \"84 N.Y.2d 430\" site:nycourts.gov/reporter/pdfs",
+      "\"Noble Lowndes International\" \"limitation of liability\" 84 NY2d 430 official",
+      "\"84 NY2d 430\" \"willful acts\" 1994 pdf"
+    ],
+    "links": [
+      {
+        "contract_id": 105,
+        "clause_id": 60014,
+        "clause_type": "Cap On Liability",
+        "clause_quote": "IN NO EVENT SHALL EITHER PARTY BE LIABLE TO THE OTHER PARTY FOR ANY INCIDENTAL, CONSEQUENTIAL, INDIRECT, SPECIAL, OR PUNITIVE DAMAGES (INCLUDING, BUT NOT LIMITED TO, LOST PROFITS, BUSINESS INTERRUPTION, LOSS OF BUSINESS INFORMATION OR OTHER PECUNIARY LOSS) REGARDLESS OF WHETHER SUCH LIABILITY IS BASED ON BREACH OF CONTRACT, TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY, BREACH OF WARRANTIES, FAILURE OF ESSENTIAL PURPOSE OR OTHERWISE AND EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.",
+        "similarity_basis": "Both are negotiated commercial-contract exclusions of consequential damages and lost profits, including when a party was aware of the possibility of such loss.",
+        "material_differences": "Noble Lowndes concerned a software customization contract, an exception for intentional misrepresentations/willful acts/gross negligence, and intentional abandonment motivated by economic self-interest; CUAD clause 60014 expressly excludes lost profits and covers several theories but does not state that exception. Noble Lowndes construed its own contract under New York law; no outcome is inferred for CUAD clause 60014."
+      },
+      {
+        "contract_id": 105,
+        "clause_id": 60015,
+        "clause_type": "Cap On Liability",
+        "clause_quote": "Except with regard to a breach of confidentiality, a party's indemnification obligations hereunder, or infringement of intellectual property rights, either party's total liability to the other party under this Agreement shall be limited to the amounts paid or payable by the Reseller to Todos during the twelve-month period preceding the interposition of the claim.",
+        "similarity_basis": "Both contain a commercial damages limit alongside stated exceptions, making the scope of carveouts relevant to whether a loss falls under the cap.",
+        "material_differences": "Noble Lowndes capped categories of consequential damages subject to a willful-conduct exception; clause 60015 caps aggregate liability by a rolling 12-month payment measure but carves out confidentiality, indemnity and IP claims. The mechanics differ, and Noble Lowndes does not construe this rolling cap."
+      }
+    ],
+    "limitations": "The opinion is a public-domain judicial text reproduced by OpenJurist, not an official court-hosted copy. The Court upheld the damages limitation against intentional economic nonperformance on this record; it did not establish a universal rule that all willfulness or gross-negligence exceptions are ineffective. No payment evidence identified."
+  }
+]

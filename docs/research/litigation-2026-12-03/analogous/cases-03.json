@@ -1,0 +1,316 @@
+[
+  {
+    "case_key": "wood-v-duff-gordon-1917",
+    "case_name": "Wood v. Lucy, Lady Duff-Gordon",
+    "court": "New York Court of Appeals",
+    "docket": null,
+    "decision_date": "1917-12-04",
+    "source_url": "https://www.nycourts.gov/reporter/archives/wood_lucy.htm",
+    "sources": [
+      {
+        "url": "https://www.nycourts.gov/reporter/archives/wood_lucy.htm",
+        "kind": "opinion",
+        "title": "Wood v. Duff-Gordon, 222 N.Y. 88",
+        "locator": "Opinion of the Court, 222 N.Y. at 90-91"
+      }
+    ],
+    "issue": "Whether an exclusive endorsement and design-marketing arrangement was unenforceable because the agent did not expressly promise to market the designer's endorsements and designs.",
+    "holding": "The court implied a reasonable-efforts promise from the exclusive agency and the designer's right to half of the profits and revenues; the pleading survived demurrer.",
+    "posture": "Appeal on the pleadings. The alleged breach was that Lady Duff-Gordon independently placed endorsements and withheld profits. The Court of Appeals reversed the Appellate Division's judgment for defendant and reinstated the order overruling the demurrer.",
+    "finality": "Final appellate ruling only on pleading sufficiency and contract formation. No breach finding or contract-damages award; the case returned for further proceedings. The prior $44 costs judgment was reversed and is not a final recovery.",
+    "judicial_language": [
+      {
+        "quote": "A promise may be lacking, and yet the whole writing may be \"instinct with an obligation,\" imperfectly expressed.",
+        "source_url": "https://www.nycourts.gov/reporter/archives/wood_lucy.htm",
+        "locator": "222 N.Y. at 90-91"
+      }
+    ],
+    "amounts": [],
+    "queries": [
+      "Wood v Lucy Lady Duff-Gordon 118 N.E. 214 New York Court of Appeals opinion official best efforts exclusivity",
+      "Wood v Lucy Lady Duff-Gordon 118 N.E. 214 official opinion New York Court of Appeals 1917",
+      "site:nycourts.gov/reporter \"Wood v. Lucy, Lady Duff-Gordon\" 222 N.Y. 88",
+      "site:nycourts.gov/ctapps \"Wood, Plaintiff-Appellant\" \"Lady Duff-Gordon\" Court Appeals opinion",
+      "\"Wood v Lucy\" \"222 N.Y. 88\" official opinion text",
+      "Wood v Lucy Lady Duff-Gordon 118 N.E. 214 full text court opinion"
+    ],
+    "links": [
+      {
+        "contract_id": 10,
+        "clause_id": 57478,
+        "clause_type": "Exclusivity",
+        "clause_quote": "CONSULTANT hereby gives and grants to ADAMS GOLF the exclusive right and license to use CONSULTANT'S ENDORSEMENT in connection with the manufacture, sale, distribution, advertising and promotion of PRODUCT in the CONTRACT TERRITORY.",
+        "similarity_basis": "Both instruments make endorsement rights exclusive and tie the commercial arrangement to marketing the endorser's identity or endorsement.",
+        "material_differences": "Wood gave the agent exclusive rights subject to the designer's approval and shared one-half of profits/revenues; this CUAD clause grants a golfer's endorsement license directly to Adams Golf. Wood implied reasonable marketing efforts from the overall writing; the clause alone does not show this CUAD agreement's effort obligations or breach."
+      },
+      {
+        "contract_id": 10,
+        "clause_id": 57480,
+        "clause_type": "Exclusivity",
+        "clause_quote": "During the term of this Agreement, unless otherwise authorized at the sole discretion of ADAMS GOLF in writing, CONSULTANT shall not:   A.give the right to use or permit the use of CONSULTANT'S name, facsimile signature, nickname, voice or likeness to any other manufacturer or seller of PRODUCT;\n\nB.sponsor or endorse PRODUCT made or sold by any other manufacturer or seller; or\n\nC.serve as a CONSULTANT or advisor of any other manufacturer or seller of PRODUCT.",
+        "similarity_basis": "This clause likewise restricts a professional endorser from giving competing manufacturers access to the endorser's name and likeness during an exclusive commercial relationship.",
+        "material_differences": "Wood concerned the agent's implied promise to exploit an exclusive marketing opportunity, while this clause imposes an express restriction on the golfer's competing endorsements. Different products, transaction structure, governing law, and procedural posture; no same-contract claim."
+      }
+    ],
+    "limitations": "Analogy concerns exclusivity and implied efforts in an endorsement arrangement, not the enforceability or performance of CUAD contract 10. Wood resolved only pleading sufficiency; it supplies no final money outcome.",
+    "citation": "222 N.Y. 88; 118 N.E. 214 (1917)"
+  },
+  {
+    "case_key": "siga-v-pharmathene-2015",
+    "case_name": "SIGA Technologies, Inc. v. PharmAthene, Inc.",
+    "court": "Supreme Court of Delaware",
+    "docket": "No. 20, 2015; C.A. No. 2627-VCP",
+    "decision_date": "2015-12-23",
+    "source_url": "https://courts.delaware.gov/opinions/download.aspx?ID=234170",
+    "sources": [
+      {
+        "url": "https://courts.delaware.gov/opinions/download.aspx?ID=234170",
+        "kind": "opinion",
+        "title": "SIGA v. PharmAthene, No. 20, 2015",
+        "locator": "pp. 1-3"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1010086/000101008617000005/siga-20161231x10k.htm",
+        "kind": "sec_filing",
+        "title": "SIGA 2016 Form 10-K",
+        "locator": "Legal Proceedings, lines 219-222"
+      }
+    ],
+    "issue": "Whether lump-sum expectation damages could follow SIGA's bad-faith breach of contractual promises to negotiate a license consistent with an agreed term sheet.",
+    "holding": "Supreme Court affirmed the remand award; expectation damages were available upon reasonable certainty that the parties would have reached agreement but for bad-faith negotiations.",
+    "posture": "Second appeal after remand; first appeal established breach and remanded remedy. 2015 Supreme Court affirmed the approx. $195m final judgment including prejudgment interest.",
+    "finality": "Final appellate judgment affirmed. SIGA's 2016 Form 10-K reports $217m aggregate paid through Nov. 16, 2016, including interest, fully satisfying judgment. The $113m damages component is distinct from all-in judgment and payment.",
+    "judicial_language": [
+      {
+        "quote": "We also find that the court did not abuse its discretion when it awarded PharmAthene lump-sum expectation damages.",
+        "source_url": "https://courts.delaware.gov/opinions/download.aspx?ID=234170",
+        "locator": "p. 3"
+      }
+    ],
+    "amounts": [
+      {
+        "kind": "awarded",
+        "value": 195000000,
+        "currency": "USD",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1010086/000101008617000005/siga-20161231x10k.htm",
+        "basis": "Approximate final Chancery judgment including prejudgment interest, affirmed; distinct from $113m damages component."
+      },
+      {
+        "kind": "paid",
+        "value": 217000000,
+        "currency": "USD",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1010086/000101008617000005/siga-20161231x10k.htm",
+        "basis": "Issuer reports aggregate payment fully satisfied judgment, including postjudgment interest."
+      }
+    ],
+    "queries": [
+      "site:courts.delaware.gov/opinions SIGA PharmAthene 2013 opinion good faith negotiation",
+      "site:courts.delaware.gov/opinions SIGA PharmAthene 2015 20 2015 opinion",
+      "site:sec.gov SIGA PharmAthene $83.9 million paid November 16 2016 fully satisfied judgment"
+    ],
+    "links": [
+      {
+        "contract_id": 250,
+        "clause_id": 64061,
+        "clause_type": "Rofr/Rofo/Rofn",
+        "clause_quote": "Promptly upon receipt of notice from Pfizer, Exact and Pfizer shall engage in exclusive good faith negotiations to enter into a definitive written agreement for the Ex-US Commercial Rights.",
+        "similarity_basis": "Both require exclusive good-faith negotiations aimed at a later definitive commercial license agreement.",
+        "material_differences": "SIGA involved signed agreements with a detailed license term sheet and an adjudicated bad-faith breach; the CUAD text establishes notice-triggered negotiations and shows no breach or litigation."
+      }
+    ],
+    "limitations": "Analogy only. Payment amount comes from issuer SEC filing, not inference from award."
+  },
+  {
+    "case_key": "rolland-rang-v-valleau-1999",
+    "case_name": "Rolland Rang and Irene Rang v. Robert J. Valleau, Jr. and Sandra K. Valleau",
+    "court": "Michigan Court of Appeals",
+    "docket": "Court of Appeals No. 205235; Cheboygan Circuit Court No. 96-005658 CH",
+    "decision_date": "1999-02-23",
+    "source_url": "https://www.courts.michigan.gov/siteassets/case-documents/uploads/opinions/final/coa/19990223_C205235%280029%29_205235.OPN.PDF",
+    "sources": [
+      {
+        "url": "https://www.courts.michigan.gov/siteassets/case-documents/uploads/opinions/final/coa/19990223_C205235%280029%29_205235.OPN.PDF",
+        "kind": "opinion",
+        "title": "Rolland Rang v. Valleau, Court of Appeals No. 205235",
+        "locator": "pp. 1-2"
+      }
+    ],
+    "issue": "Whether sellers breached an addendum's right of first refusal by failing to disclose the bona fide terms of a property exchange, and whether $30,000 damages were supported.",
+    "holding": "The court affirmed a bench-trial finding that sellers failed to present a bona fide offer reflecting the actual transaction and affirmed $30,000 damages based on testimony valuing the remaining property.",
+    "posture": "Unpublished per curiam appeal from judgment after bench trial; judgment affirmed.",
+    "finality": "Final appellate affirmance of the $30,000 damages judgment. The $180,000 offer had no factual basis; testimony supported $30,000 for remaining covered land. Opinion does not separately document payment.",
+    "judicial_language": [
+      {
+        "quote": "A right of first refusal is similar to an option.",
+        "source_url": "https://www.courts.michigan.gov/siteassets/case-documents/uploads/opinions/final/coa/19990223_C205235%280029%29_205235.OPN.PDF",
+        "locator": "p. 2"
+      }
+    ],
+    "amounts": [
+      {
+        "kind": "awarded",
+        "value": 30000,
+        "currency": "USD",
+        "source_url": "https://www.courts.michigan.gov/siteassets/case-documents/uploads/opinions/final/coa/19990223_C205235%280029%29_205235.OPN.PDF",
+        "basis": "Trial damages award affirmed on appeal; not evidence of payment."
+      }
+    ],
+    "queries": [
+      "\"Rolland Rang\" \"Valleau\" Michigan Court of Appeals 30,000 right of first refusal"
+    ],
+    "links": [
+      {
+        "contract_id": 204,
+        "clause_id": 62861,
+        "clause_type": "Rofr/Rofo/Rofn",
+        "clause_quote": "If you or your owners propose to sell the Franchised Restaurant (or its assets) or a controlling interest in the ownership of you as defined in Paragraph XVIII, you or your owners will obtain and deliver a bona fide, executed written offer to purchase same to us, which shall, for a period of thirty (30) days from the date of delivery of such offer to us, have the right, exercisable by written notice to you or your owners, to purchase the Franchised Restaurant, (its assets) or an ownership interest in you for the price and on the terms and conditions contained in such offer, provided that we may substitute cash for any form of payment proposed in such offer.",
+        "similarity_basis": "Both grant a pre-sale election right keyed to a bona fide offer and disclosure of actual economic terms.",
+        "material_differences": "Rang concerned nondisclosure of a real-property exchange under an addendum; this CUAD clause governs a franchise business or ownership sale, gives a 30-day election window, and permits cash substitution. Rang was not a franchise dispute."
+      },
+      {
+        "contract_id": 204,
+        "clause_id": 62862,
+        "clause_type": "Rofr/Rofo/Rofn",
+        "clause_quote": "If we do not exercise this right of first refusal, you may accept the offer, subject to our prior written approval, as provided in Paragraph XVIII hereof, provided that if such offer is not so accepted within six (6) months of the date thereof, we will again have the right of first refusal herein described.",
+        "similarity_basis": "Both govern subsequent sale steps after a holder does not exercise a first-refusal right.",
+        "material_differences": "Rang decided offer disclosure and damages; it did not address a six-month resale window or prior franchisor approval, which this clause adds."
+      }
+    ],
+    "limitations": "Unpublished, Michigan-specific opinion. It establishes an affirmed award, not payment. Analogy only; no CUAD contract litigation claim."
+  },
+  {
+    "case_key": "bloor-v-falstaff-1979",
+    "case_name": "Bloor, as Reorganization Trustee of Balco Properties Corp. v. Falstaff Brewing Corp.",
+    "court": "United States Court of Appeals for the Second Circuit",
+    "docket": "Nos. 555, 558; Dockets 78-7451, 78-7465",
+    "decision_date": "1979-05-15",
+    "source_url": "https://openjurist.org/601/f2d/609/bloor-v-falstaff-brewing-corporation",
+    "sources": [
+      {
+        "url": "https://openjurist.org/601/f2d/609/bloor-v-falstaff-brewing-corporation",
+        "kind": "opinion",
+        "title": "Bloor v. Falstaff Brewing Corp., 601 F.2d 609",
+        "locator": "paras. 1-4, 18-27"
+      }
+    ],
+    "issue": "Whether Falstaff breached a best-efforts covenant to promote acquired Ballantine brands and triggered a separate liquidated-damages clause by substantially discontinuing distribution.",
+    "holding": "The Second Circuit affirmed breach of the best-efforts covenant and the trial court's lost-royalty damages methodology, but rejected the trustee's claim that the separate discontinuance clause was triggered.",
+    "posture": "Diversity bench trial followed by cross-appeals. The appellate court affirmed; its opinion does not state the final damages figure.",
+    "finality": "Final appellate affirmance of liability and the trial court's damages methodology; no exact award or payment amount established here. The $4m purchase price, $0.50/barrel royalty, and $1.1m per remaining year were contract terms, not damages recovered.",
+    "judicial_language": [
+      {
+        "quote": "Falstaff had breached its duty to use best efforts as stated in the Van Valkenburgh decision.",
+        "source_url": "https://openjurist.org/601/f2d/609/bloor-v-falstaff-brewing-corporation",
+        "locator": "para. 18"
+      }
+    ],
+    "amounts": [],
+    "queries": [
+      "Bloor v Falstaff Brewing 601 F.2d 609 2d Cir 1979 full opinion best efforts official"
+    ],
+    "links": [
+      {
+        "contract_id": 90,
+        "clause_id": 59657,
+        "clause_type": "Exclusivity",
+        "clause_quote": "NTC hereby grants to ALFA AESAR, and its subsidiaries and affiliates, the exclusive right to market, sell and distribute Research Quantities of the Products within the Territory, ALFA AESAR hereby accepts such right and agrees to use its reasonable efforts to promote the marketing, sale and distribution of Research Quantities of the Products throughout the Territory in accordance with the terms and conditions of this Agreement using normal and standard practices.",
+        "similarity_basis": "This clause combines an exclusive distribution right with an express efforts duty to promote sales, directly paralleling Bloor's express best-efforts promotion covenant for branded products.",
+        "material_differences": "Bloor required best efforts to promote and maintain high volume and paid royalties per barrel on all branded-product sales; this clause uses reasonable efforts in an exclusive research-quantity distributor agreement. The linked clause 59660 adds a sales-based commission only on referred customers. Bloor's judgment does not decide this agreement."
+      },
+      {
+        "contract_id": 90,
+        "clause_id": 59660,
+        "clause_type": "Revenue/Profit Sharing",
+        "clause_quote": "For all referrals under Section 6.1, except where NTC has evidence that it referral the customer (including its affiliates) to ALFA AESAR to purchase a prior sample of the Product in question, or where NTC has made sales to the customer (including its affiliates) referred to NTC by ALFA AESAR within a period of twelve (12) months before ALFA AESAR's referral under Section 6.1, NTC shall pay ALFA AESAR a commission at the rate of [***] on the Net Sales made to each such customer so referred to NTC under Section 6.",
+        "similarity_basis": "The paired agreement links a promotion obligation with remuneration calculated as a percentage of sales for referred accounts, analogous to Bloor's promotion duty and per-unit sales royalty.",
+        "material_differences": "Bloor's royalty accrued per barrel on all Ballantine sales, while this commission applies only to eligible referred customers and the percentage is redacted. Bloor also had a discontinuance liquidated-damages clause absent from these linked provisions."
+      }
+    ],
+    "limitations": "The prior 30% advertising revenue-share clause was replaced because it lacked any promotion or sales-efforts duty. This pair is a closer mechanism analogy but still does not make CUAD contract 90 the subject of Bloor or prove any breach."
+  },
+  {
+    "case_key": "american-broadcasting-v-wolf-1981",
+    "case_name": "American Broadcasting Companies, Inc. v. Wolf",
+    "court": "New York Court of Appeals",
+    "docket": null,
+    "citation": "52 N.Y.2d 394; 420 N.E.2d 363 (1981)",
+    "decision_date": "1981-04-02",
+    "source_url": "https://www.neochart.com/catalog/cases/ny-2d/volume_52/0394_01/index.html",
+    "sources": [
+      {
+        "url": "https://www.neochart.com/catalog/cases/ny-2d/volume_52/0394_01/index.html",
+        "kind": "opinion",
+        "title": "American Broadcasting Companies, Inc. v. Wolf, 52 N.Y.2d 394",
+        "locator": "sections I and IV"
+      }
+    ],
+    "issue": "Whether ABC could obtain equitable relief for breach of good-faith renewal talks and a first-refusal clause after sportscaster Wolf's agreement expired.",
+    "holding": "The court found breach of the good-faith negotiation obligation but denied an injunction after employment expired; it left monetary relief open.",
+    "posture": "Appeal from Appellate Division affirmance of denial of equitable intervention. The Court of Appeals affirmed, finding no post-employment noncompete or tort basis for an injunction.",
+    "finality": "Final ruling denied equitable relief and left monetary damages available for ABC to pursue. This opinion establishes no damages award or payment.",
+    "judicial_language": [
+      {
+        "quote": "There is no existing employment agreement between the parties; the original contract terminated in March, 1980.",
+        "source_url": "https://www.neochart.com/catalog/cases/ny-2d/volume_52/0394_01/index.html",
+        "locator": "section IV"
+      }
+    ],
+    "amounts": [],
+    "queries": [
+      "American Broadcasting Companies Inc v Wolf 52 N.Y.2d 394 full opinion court 1981"
+    ],
+    "links": [
+      {
+        "contract_id": 151,
+        "clause_id": 61158,
+        "clause_type": "Renewal Term",
+        "clause_quote": "If either party elects not to renew the Agreement and the other party wishes to continue the Agreement, the Parties shall attempt in good faith to negotiate an amendment to the Agreement to renew the Term on such terms as may be negotiated by the Parties.",
+        "similarity_basis": "Both concern good-faith negotiations to extend or renew a term after a party elects not to renew.",
+        "material_differences": "ABC involved employment, a 90-day negotiation window, an initial 45-day exclusivity window, and a three-month post-expiration first-refusal restriction. The CUAD clause requires an attempt to negotiate a renewal amendment but states no fixed window or first refusal. ABC found breach but did not decide damages."
+      }
+    ],
+    "limitations": "Full opinion text accessed through a secondary case-text host, not an official New York reporter site. No monetary award or payment is established; analogy only."
+  },
+  {
+    "case_key": "brown-v-cara-2005",
+    "case_name": "Brown v. Cara",
+    "court": "United States Court of Appeals for the Second Circuit",
+    "docket": "No. 04-5968-cv",
+    "decision_date": "2005-07-28",
+    "source_url": "https://openjurist.org/420/f3d/148/brown-v-cara-04-5968-cv",
+    "sources": [
+      {
+        "url": "https://openjurist.org/420/f3d/148/brown-v-cara-04-5968-cv",
+        "kind": "opinion",
+        "title": "Brown v. Cara, 420 F.3d 148",
+        "locator": "paras. 1, 45-56; reporter pages 148, 159-60"
+      }
+    ],
+    "issue": "Whether a signed real-estate development MOU created an enforceable obligation to negotiate open terms in good faith despite not binding the parties to complete the project.",
+    "holding": "The Second Circuit held the MOU bound the parties to negotiate in good faith within its defined framework, but not to achieve the ultimate project; disputed facts required remand.",
+    "posture": "Appeal from partial summary judgment. Court affirmed in part, reversed and vacated in part, and remanded; it did not decide breach or damages.",
+    "finality": "Final appellate holding on Type II preliminary-agreement enforceability and remand. No final breach finding, damages award, or payment established.",
+    "judicial_language": [
+      {
+        "quote": "We cannot imagine more clear evidence of an intention to be bound to the MOU as a general framework.",
+        "source_url": "https://openjurist.org/420/f3d/148/brown-v-cara-04-5968-cv",
+        "locator": "para. 46"
+      }
+    ],
+    "amounts": [],
+    "queries": [
+      "Brown v Cara 420 F.3d 148 full opinion MOU negotiation good faith"
+    ],
+    "links": [
+      {
+        "contract_id": 192,
+        "clause_id": 62450,
+        "clause_type": "Post-Termination Services",
+        "clause_quote": "In case of termination on the basis of Article 14.1 (b) if CERES is the breaching Party, Article 14.1 (c) if CERES ceases substantially all  activities in the COLLABORATION CROPS, Article 14.1 (d) (i), (ii) or (iii) or Article 14.1. (e) (iii), at or about the effective date of termination, the  Parties will negotiate in good faith to reach agreement as to the rights to use and commercially exploit JOINT INTELLECTUAL PROPERTY not  covered by any relevant license/commercialization agreement between the Parties, which rights will be addressed in one or more written  agreements.",
+        "similarity_basis": "Both texts impose good-faith negotiation toward a later agreement about open commercial terms within a defined framework.",
+        "material_differences": "Brown concerned a real-estate development MOU with substantial partial performance and open project terms; this clause is triggered by specified termination events and concerns joint-IP exploitation. Brown remanded on disputed facts and did not determine damages."
+      }
+    ],
+    "limitations": "Opinion text accessed through OpenJurist. It concerns preliminary-agreement doctrine and a real-estate project, not post-termination IP rights or CUAD contract 192."
+  }
+]

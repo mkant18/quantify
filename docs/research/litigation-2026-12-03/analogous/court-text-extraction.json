@@ -1,0 +1,26 @@
+[
+  {
+    "case_key": "truck-rent-a-center-v-puritan-farms-1977",
+    "transformation": "Retain numbered judicial opinion and footnotes; omit publisher analytics, treatment badge, summaries, navigation and submission form.",
+    "previous_text_sha256": "c50863575f0bcdc323282e4fe4f19262ba14779797be5d722bae13a1f4713860",
+    "source_text_path": "verified-sources/truck-rent-a-center-v-puritan-farms-1977.txt",
+    "source_text_sha256": "5db72699272d9e849656e6d913d67be020a47a078249972e01e22e351a118b62",
+    "characters": 16907
+  },
+  {
+    "case_key": "metropolitan-life-v-noble-lowndes-1994",
+    "transformation": "Retain numbered judicial opinion and footnotes; omit publisher analytics, treatment badge, summaries, navigation and submission form.",
+    "previous_text_sha256": "d3007b0605f2218799c20fb66a0c2e51cd450d8647636a377ba8a9868495bb64",
+    "source_text_path": "verified-sources/metropolitan-life-v-noble-lowndes-1994.txt",
+    "source_text_sha256": "d6d66a2d3f1cc8b8ed4fa5e043603d7d3b2baabb2f8cd3d97beb44064ae48dfb",
+    "characters": 16375
+  },
+  {
+    "case_key": "bloor-v-falstaff-1979",
+    "transformation": "Retain numbered judicial opinion and footnotes; omit publisher analytics, treatment badge, summaries, navigation and submission form.",
+    "previous_text_sha256": "043cf52de860b6e575953c4f51e35e4cfb5cb4e8d116f9c0a9f7533df36c1917",
+    "source_text_path": "verified-sources/bloor-v-falstaff-1979.txt",
+    "source_text_sha256": "4c8ffde93e76e79c3767478ae22e9b91a106ada22975c5ff5c9b324256e50911",
+    "characters": 24266
+  }
+]

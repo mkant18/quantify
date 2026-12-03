@@ -1,0 +1,42 @@
+[
+  {
+    "case_key": "jmd-holding-v-congress-financial-2005",
+    "url": "https://www.nycourts.gov/reporter/files/bv/04NY3d.pdf",
+    "status": 200,
+    "bytes": 3017172,
+    "pages": [
+      439,
+      450
+    ],
+    "download_path": "M:\\Coding_Projects\\quantify\\.git\\litigation-downloads\\jmd-holding-v-congress-financial-2005.pdf",
+    "original_sha256": "74cf881a91c915ebe4e1d06b87ba6d13d11b1975b3c331cb042c8547634a3655",
+    "source_text_path": "verified-sources/jmd-holding-v-congress-financial-2005.txt",
+    "source_text_sha256": "0cde6ff424ddb8539cb6ba00e2b7e79b3fe7fb184e0188820cd1fbea3320fe98",
+    "text_characters": 28161,
+    "extraction_note": "Judicial Opinion of the Court only; reporter headnotes and points of counsel excluded from corpus text."
+  },
+  {
+    "case_key": "meso-scale-roche-reverse-triangular-merger",
+    "url": "https://courts.delaware.gov/opinions/download.aspx?ID=185600",
+    "status": 200,
+    "bytes": 434087,
+    "pages": null,
+    "download_path": "M:\\Coding_Projects\\quantify\\.git\\litigation-downloads\\meso-scale-roche-reverse-triangular-merger.pdf",
+    "original_sha256": "4b024c61ef25633217f0a5f09aa37b929b491f30ddfd5e5d10dc66a9a20f48a3",
+    "source_text_path": "verified-sources/meso-scale-roche-reverse-triangular-merger.txt",
+    "source_text_sha256": "0efede9077650b555d20ef1271264d2d255a1bec338bf9c35fa2e85a77fc95f7",
+    "text_characters": 100913
+  },
+  {
+    "case_key": "cincom-novelis-software-license-merger",
+    "url": "https://www.opn.ca6.uscourts.gov/opinions.pdf/09a0346p-06.pdf",
+    "status": 200,
+    "bytes": 43949,
+    "pages": null,
+    "download_path": "M:\\Coding_Projects\\quantify\\.git\\litigation-downloads\\cincom-novelis-software-license-merger.pdf",
+    "original_sha256": "d1e4f00858c9aaa0c53628edadd06594dbaa9ba9b187015e67c4129eb68a32d7",
+    "source_text_path": "verified-sources/cincom-novelis-software-license-merger.txt",
+    "source_text_sha256": "b17e9a4d23fd1f623a2cc1296637e9f1509ac2758da8cbc463fc2940c086139d",
+    "text_characters": 24788
+  }
+]

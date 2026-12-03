@@ -1,0 +1,10 @@
+[
+  {
+    "case_key": "lafarge-pozament-renewal-negotiations-2010",
+    "query": "site:nycourts.gov \"American Broadcasting\" \"Wolf\" \"52 NY2d 394\"",
+    "channel": "public_web_index",
+    "observation": "Executed search for the cited ABC opinion surfaced official NY trial opinion expressly distinguishing it. Parent opened full official decision, compared Analysis B.2 and conclusion with exact151/61158clause, and preserved adverse/contrasting authority rather than universalizing ABC.",
+    "source_url": "https://www.nycourts.gov/reporter/3dseries/2010/2010_51531.htm",
+    "locator": "Analysis B.2 and conclusion"
+  }
+]

@@ -1,0 +1,136 @@
+{
+  "contract_id": 182,
+  "status": "verified_match",
+  "search_notes": "Executed SEC settlement expressly identifies the January 9, 2020 CDA and both federal proceedings. The program-transfer, ownership and lien dispute is verified. USD 32.9 million gross cash payment is confirmed, while the USD 120 million secured claim was satisfied with assets. Final net economic outcome remains unknown.",
+  "cases": [
+    {
+      "docket_url": null,
+      "match_status": "verified",
+      "contract_match_evidence": "CUAD182 identifies PhaseBio Pharmaceuticals Inc. and SFJ Pharmaceuticals X, Ltd., effective January 9, 2020. Executed January 13, 2023 SEC settlement recitals identify that exact CDA, sections 3.20, 7 and 11.1.1.4, the EDPA suit 2:22-cv-04027 and Delaware adversary 22-50456. The dispute concerned going-concern-triggered program transfer, trial-data ownership, lien validity and equity recharacterization; agreement identity does not establish a defective-clause finding.",
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/1169245/000116924523000002/phasebio_sfj-settlementa.htm",
+        "https://www.sec.gov/Archives/edgar/data/1169245/000116924523000002/sfj-pbxprogramtransferag.htm",
+        "https://www.sec.gov/Archives/edgar/data/1169245/000119312524178615/d854608dex21.htm"
+      ],
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1169245/000116924523000002/phasebio_sfj-settlementa.htm",
+          "title": "Executed January 13, 2023 settlement; exact CDA and both proceedings",
+          "kind": "sec_filing",
+          "accessed_at": "2026-12-03",
+          "local_path": null
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1169245/000116924523000002/sfj-pbxprogramtransferag.htm",
+          "title": "Executed January 13, 2023 Program Transfer Agreement",
+          "kind": "sec_filing",
+          "accessed_at": "2026-12-03",
+          "local_path": null
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1169245/000119312524178615/d854608dex21.htm",
+          "title": "Court-filed 2024 plan, reproduced in SEC exhibit; closing and cash payment",
+          "kind": "sec_filing",
+          "accessed_at": "2026-12-03",
+          "local_path": null
+        }
+      ],
+      "decision_date": null,
+      "procedural_status": "Settlement and asset transfer closed January 13, 2023. The court-filed 2024 plan reports the adversary was jointly dismissed with prejudice January 23, 2023. The actual signed approval/dismissal orders have not yet been independently retrieved; later royalty and administrative-claim arrangements remain relevant.",
+      "decision_summary": "SFJ asserted a right to the bentracimab program after PhaseBio's going-concern notice under CDA section 3.20. PhaseBio disputed ownership, liens and enforceability, including an ipso-facto defense. Settlement recognized a USD 120 million secured claim satisfied by asset transfer and USD 32.9 million cash consideration from SFJ. The 2024 plan confirms that gross cash payment, including direct DIP-lender payoff. These figures are not additive damages; net cash retained by PhaseBio and future royalty economics remain unresolved.",
+      "judicial_language": [],
+      "amounts": [
+        {
+          "value": "120000000",
+          "currency": "USD",
+          "kind": "settlement_component",
+          "date": "2023-01-13",
+          "is_final": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1169245/000116924523000002/phasebio_sfj-settlementa.htm",
+          "locator": "Settlement section 1(a)(ii), 1(c)(i)",
+          "description": "Allowed secured claim recognized in the settlement and satisfied by asset transfer. This is not a damages award or cash payment."
+        },
+        {
+          "value": "32900000",
+          "currency": "USD",
+          "kind": "paid",
+          "date": "2023-01-13",
+          "is_final": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1169245/000119312524178615/d854608dex21.htm",
+          "locator": "Definition 222 (SFJ Consideration); sale-closing history; treatment of DIP claims",
+          "description": "The court-filed plan confirms SFJ cash consideration paid at closing, inclusive of the direct DIP-lender payoff. Gross transaction cash, not damages or net cash retained by PhaseBio. Interim funding and offsets overlap this amount; do not add them."
+        }
+      ],
+      "final_amount_status": "unknown",
+      "clause_links": [],
+      "limitations": [
+        "Executed SEC settlement and court-filed plan establish the exact agreement and proceedings. Party recitals are not judicial findings on the merits.",
+        "USD 120 million is a secured claim satisfied by assets, not a cash damages award. USD 32.9 million includes a direct DIP-lender payoff; it is not all cash retained by PhaseBio.",
+        "Later 2024 administrative-claim and royalty arrangements are not additional adjudicated damages under the 2020 CDA. Final net economic outcome is unquantified.",
+        "Signed approval and dismissal orders are not yet retrieved; no proposed-order language is quoted as a judge's decision."
+      ],
+      "relationship": "court_litigation",
+      "agreement_scope": "exact_agreement",
+      "docket_verification": "executed_settlement_and_court_filed_plan",
+      "monetary_group": "phasebio-sfj-2023-transaction",
+      "case_name": "SFJ Pharmaceuticals X, Ltd. v. PhaseBio Pharmaceuticals, Inc.",
+      "court": "U.S. District Court for the Eastern District of Pennsylvania",
+      "docket": "2:22-cv-04027",
+      "filed_date": "2022-10-07"
+    },
+    {
+      "docket_url": null,
+      "match_status": "verified",
+      "contract_match_evidence": "CUAD182 identifies PhaseBio Pharmaceuticals Inc. and SFJ Pharmaceuticals X, Ltd., effective January 9, 2020. Executed January 13, 2023 SEC settlement recitals identify that exact CDA, sections 3.20, 7 and 11.1.1.4, the EDPA suit 2:22-cv-04027 and Delaware adversary 22-50456. The dispute concerned going-concern-triggered program transfer, trial-data ownership, lien validity and equity recharacterization; agreement identity does not establish a defective-clause finding.",
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/1169245/000116924523000002/phasebio_sfj-settlementa.htm",
+        "https://www.sec.gov/Archives/edgar/data/1169245/000116924523000002/sfj-pbxprogramtransferag.htm",
+        "https://www.sec.gov/Archives/edgar/data/1169245/000119312524178615/d854608dex21.htm"
+      ],
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1169245/000116924523000002/phasebio_sfj-settlementa.htm",
+          "title": "Executed January 13, 2023 settlement; exact CDA and both proceedings",
+          "kind": "sec_filing",
+          "accessed_at": "2026-12-03",
+          "local_path": null
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1169245/000116924523000002/sfj-pbxprogramtransferag.htm",
+          "title": "Executed January 13, 2023 Program Transfer Agreement",
+          "kind": "sec_filing",
+          "accessed_at": "2026-12-03",
+          "local_path": null
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1169245/000119312524178615/d854608dex21.htm",
+          "title": "Court-filed 2024 plan, reproduced in SEC exhibit; closing and cash payment",
+          "kind": "sec_filing",
+          "accessed_at": "2026-12-03",
+          "local_path": null
+        }
+      ],
+      "decision_date": null,
+      "procedural_status": "Settlement and asset transfer closed January 13, 2023. The court-filed 2024 plan reports the adversary was jointly dismissed with prejudice January 23, 2023. The actual signed approval/dismissal orders have not yet been independently retrieved; later royalty and administrative-claim arrangements remain relevant.",
+      "decision_summary": "SFJ asserted a right to the bentracimab program after PhaseBio's going-concern notice under CDA section 3.20. PhaseBio disputed ownership, liens and enforceability, including an ipso-facto defense. Settlement recognized a USD 120 million secured claim satisfied by asset transfer and USD 32.9 million cash consideration from SFJ. The 2024 plan confirms that gross cash payment, including direct DIP-lender payoff. These figures are not additive damages; net cash retained by PhaseBio and future royalty economics remain unresolved.",
+      "judicial_language": [],
+      "amounts": [],
+      "final_amount_status": "unknown",
+      "clause_links": [],
+      "limitations": [
+        "Executed SEC settlement and court-filed plan establish the exact agreement and proceedings. Party recitals are not judicial findings on the merits.",
+        "USD 120 million is a secured claim satisfied by assets, not a cash damages award. USD 32.9 million includes a direct DIP-lender payoff; it is not all cash retained by PhaseBio.",
+        "Later 2024 administrative-claim and royalty arrangements are not additional adjudicated damages under the 2020 CDA. Final net economic outcome is unquantified.",
+        "Signed approval and dismissal orders are not yet retrieved; no proposed-order language is quoted as a judge's decision."
+      ],
+      "relationship": "court_litigation",
+      "agreement_scope": "exact_agreement",
+      "docket_verification": "executed_settlement_and_court_filed_plan",
+      "monetary_group": "phasebio-sfj-2023-transaction",
+      "case_name": "PhaseBio Pharmaceuticals, Inc. v. SFJ Pharmaceuticals X, Ltd. (bankruptcy adversary)",
+      "court": "U.S. Bankruptcy Court for the District of Delaware",
+      "docket": "22-50456 (LSS)",
+      "filed_date": "2022-10-31"
+    }
+  ]
+}

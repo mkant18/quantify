@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "contracts_searched": 510,
+  "expanded_receipt_gates_passed": 510,
+  "federal_caption_checks": 510,
+  "source_checked_connections": 14,
+  "linked_contracts": 12,
+  "relationship_counts": {
+    "bankruptcy_administration": 2,
+    "private_settlement": 2,
+    "court_litigation": 7,
+    "private_termination": 2,
+    "arbitration": 1
+  },
+  "statuses": {
+    "verified_match": 12,
+    "candidate_match": 10,
+    "no_public_match_found": 488
+  },
+  "paid_events_usd_by_contract": {
+    "81": [
+      "8000000"
+    ],
+    "182": [
+      "32900000"
+    ],
+    "266": [
+      "400000"
+    ],
+    "289": [
+      "1760993"
+    ],
+    "360": [
+      "3000000"
+    ],
+    "383": [
+      "1750000"
+    ]
+  },
+  "official_texts": 3,
+  "official_text_characters": 135229,
+  "withheld_edges": 1,
+  "nodes": 715,
+  "edges": 1159,
+  "absence_of_litigation_proven": 0,
+  "limits": "Software/evidence consistency checks, not independent legal findings or proof of absence."
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "case_key": "brown-v-cara-2005",
+    "url": "https://openjurist.org/420/f3d/148/brown-v-cara-04-5968-cv",
+    "status": 200,
+    "original_sha256": "faa72992db8042610d4c8317398ba9eee8779dbb3a1413ebd46a1d4a17ac10c7",
+    "source_text_path": "verified-sources/brown-v-cara-2005.txt",
+    "source_text_sha256": "fbfda84d0f2eb879de370f35381765f978413ad6a65dd0a53f52aa885585891e",
+    "text_characters": 38659,
+    "transformation": "Judicial opinion text; OpenJurist publisher analytics/navigation omitted where applicable."
+  },
+  {
+    "case_key": "lafarge-pozament-renewal-negotiations-2010",
+    "url": "https://www.nycourts.gov/reporter/3dseries/2010/2010_51531.htm",
+    "status": 200,
+    "original_sha256": "85aa3342669cd065e5f143f213f6bdfce4d38746cb6c839f3418698223cf06b8",
+    "source_text_path": "verified-sources/lafarge-pozament-renewal-negotiations-2010.txt",
+    "source_text_sha256": "07700e1fecb610b3557b754c3b886ed7aa5cefcd716b0e6845a99937ec91624a",
+    "text_characters": 61240,
+    "transformation": "Judicial opinion text; OpenJurist publisher analytics/navigation omitted where applicable."
+  }
+]

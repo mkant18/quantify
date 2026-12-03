@@ -1,0 +1,2 @@
+# Research evidence and source-text hashes must survive checkout on every platform.
+docs/research/litigation-2026-12-03/** -text

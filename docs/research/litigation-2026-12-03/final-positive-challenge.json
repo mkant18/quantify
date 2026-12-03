@@ -1,0 +1,183 @@
+{
+  "reviewed_at": "2026-12-03",
+  "objective": "Independent positive-link challenge for contracts 91, 206, 266, and 383; check agreement identity, finality, and dollar attribution.",
+  "contract_reviews": [
+    {
+      "contract_id": 206,
+      "linked_case": "Paul Capital Advisors, L.L.C., et al. v. Holland, et al., Del. Ch. C.A. No. 2022-0167-SG",
+      "verdict": "pass",
+      "identity": "pass",
+      "outcome_finality": "unresolved",
+      "findings": [
+        "Contract-206 opening and SEC Exhibit 10.3 identify the exact Dec. 27, 2018 Orderly Marketing Agreement between GWG Holdings, Inc. and Trust Advisors to Seller Trusts.",
+        "Court-stamped complaint paragraphs 147 and 150–152 name that agreement and quote §1.4; these are allegations that the OMA did not secure a bank, not judicial findings.",
+        "The Aug. 29, 2023 opinion declines dismissal of broader contract counts at the pleading stage and does not decide OMA breach, liability, or damages. GWG Holdings was not a named defendant in the reviewed complaint.",
+        "Current secondary docket index reports active litigation and filings through Apr. 13, 2026. No final merits resolution found in reviewed sources.",
+        "No amount is attributable to this OMA. The complaint's $150m cash and asserted illiquid-stock/bond transaction values are transaction context, not OMA damages or recovery."
+      ],
+      "precise_limits": [
+        "Complaint paragraphs 146–147 conflict on Dec. 31 vs Dec. 27; the executed SEC exhibit and paragraphs 147/150–152 support Dec. 27.",
+        "The complaint is a court-stamped filing mirrored on a non-court host. The official opinion addresses the broader contractual scheme, not the OMA's performance.",
+        "Docket status source is a commercial index, not an official docket extract; finality remains unresolved."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1522690/000121390019000219/f8k122818ex10-3_gwgholdings.htm",
+          "title": "GWG Holdings 8-K, Exhibit 10.3, executed Orderly Marketing Agreement",
+          "locator": "Opening and §1.4"
+        },
+        {
+          "url": "https://kansasreflector.com/wp-content/uploads/2022/04/PCAlawsuit.pdf",
+          "title": "Court-stamped public Verified Complaint",
+          "locator": "¶¶146–152, PDF pp.45–46; party allegations"
+        },
+        {
+          "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=352450",
+          "title": "Paul Capital Advisors v. Holland, Aug. 29, 2023 Letter Opinion",
+          "locator": "Printed pp.5–7; pleading-stage contract claims"
+        },
+        {
+          "url": "https://www.docketalarm.com/cases/Delaware_State_Court_of_Chancery/2022-0167/Paul_Capital_Advisors_LLC_vs_Murray_T_Holland/",
+          "title": "Secondary docket index",
+          "locator": "Active status; last filing reported Apr. 13, 2026"
+        }
+      ]
+    },
+    {
+      "contract_id": 266,
+      "linked_case": "Lifeway Foods, Inc. / Ludmila Smolyansky private royalty dispute and settlement",
+      "verdict": "pass",
+      "identity": "pass",
+      "outcome_finality": "unresolved",
+      "findings": [
+        "The executed March 14, 2016 Endorsement Agreement and Aug. 30, 2022 Settlement Agreement explicitly identify the same parties and agreement; the latter describes a royalty dispute, settles it for $400,000, and terminates the agreement.",
+        "Lifeway's 2022 8-K and 2023 definitive proxy confirm the $400,000 payment. This payment is established, but final net retention is unknown because a later repayment claim was reported.",
+        "The later Cook County action concerned the 2022 settlement/termination and other successor agreements, not a merits claim under the 2016 endorsement terms.",
+        "The 2024 voluntary-dismissal statement appears in a preliminary consent filing marked filed by a party other than the registrant, submitted by the Concerned Shareholders (CIK 1227847). It is not an issuer disclosure, docket record, or signed dismissal order."
+      ],
+      "precise_limits": [
+        "Original agreement and 2022 settlement state March 14, 2016 as the agreement date/effective date; Lifeway's 2023 proxy separately describes the endorsement agreement as effective Jan. 1, 2016. Preserve this source discrepancy while using the executed agreement/settlement for identity.",
+        "No public court docket or signed dismissal order for the successor action was retrieved; no repayment or final net amount is established.",
+        "Do not count the same $400,000 once as settled and again as paid, and do not treat the later repayment demand as an additional loss."
+      ],
+      "case_reviews": [
+        {
+          "case_name": "Private March 2022 royalty dispute and settlement",
+          "verdict": "pass",
+          "reason": "Exact agreement named in executed settlement; payment confirmed by issuer filing."
+        },
+        {
+          "case_name": "Lifeway Foods v. Smolyansky, reported April 2023 successor-agreement action",
+          "verdict": "unresolved",
+          "reason": "Issuer proxy reports filing; dissident preliminary consent filing reports voluntary dismissal, but no court disposition or repayment is verified."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/814586/000107261316000724/exh10-24_17915.htm",
+          "title": "Lifeway Endorsement Agreement, Exhibit 10.24",
+          "locator": "Opening and §9"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/814586/000168316822006336/lifeway_1002.htm",
+          "title": "Settlement Agreement and Mutual General Release",
+          "locator": "Recitals; §§3–5"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/814586/000168316822006336/lifeway_8k.htm",
+          "title": "Lifeway 8-K, Sept. 2022",
+          "locator": "Items 1.02 and 9.01"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/814586/000168316823002759/lifeway_def14a.htm",
+          "title": "Lifeway 2023 definitive proxy",
+          "locator": "Related-party transactions; reports $400,000 paid"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1227847/000168316824005547/lifeway_prec14a.htm",
+          "title": "Concerned Shareholders preliminary consent statement",
+          "locator": "Cover states filed by party other than registrant; body reports voluntary dismissal"
+        }
+      ]
+    },
+    {
+      "contract_id": 383,
+      "linked_case": "Flotek Industries, Inc. and Flotek Chemistry, LLC v. ADM, Florida Chemical Company, LLC, and Joshua Snively, Texas companion action",
+      "verdict": "pass",
+      "identity": "pass",
+      "outcome_finality": "unresolved",
+      "findings": [
+        "The official Delaware Court of Chancery opinion states that on March 26, 2021 Flotek Parent and Flotek Sub sued the Company, ADM, and Joshua Snively in Harris County, Texas; it describes allegations focused on negotiation of the same terpene agreement.",
+        "The opinion and SEC Q1 disclosure establish the Texas companion action and the 2019 supply agreement as amended in 2020. The contract link is supportable as amended-agreement lineage.",
+        "The specific Texas cause number 2021-18037 appears only in a Trellis petition reproduction; leave the official docket field blank absent clerk confirmation.",
+        "The $1.75m global settlement and Jan. 3, 2022 payment are issuer-reported and include all claims/parties; record once across the Delaware/Texas pair, not as a Texas-specific recovery or clause damages."
+      ],
+      "precise_limits": [
+        "No Texas clerk docket, final dismissal order, or Texas merits decision retrieved; docket number and case-specific finality remain unresolved.",
+        "The Delaware companion opinion is a forum-selection decision, not a Texas damages judgment.",
+        "The global settlement amount is not allocated between the actions or tied to a drafting defect; do not duplicate the amount on this companion case."
+      ],
+      "sources": [
+        {
+          "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+          "title": "Florida Chemical v. Flotek, official Delaware Chancery opinion",
+          "locator": "Factual background states Texas action date, parties, and agreement; pp.7–11 identify 2019 agreement/2020 amendment"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/928054/000092805421000085/R20.htm",
+          "title": "Flotek Q1 2021 SEC disclosure",
+          "locator": "Commitments and contingencies; Texas action and Delaware companion"
+        },
+        {
+          "url": "https://trellis.law/doc/59477971/plaintiffs-original-petition",
+          "title": "Trellis indexed petition reproduction",
+          "locator": "Reported cause number only; secondary source"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/928054/000092805422000071/R23.htm",
+          "title": "Flotek 2021 Form 10-K",
+          "locator": "Terpene Supply Agreement settlement/payment paragraph; $1.75m paid Jan. 3, 2022"
+        }
+      ]
+    },
+    {
+      "contract_id": 91,
+      "linked_case": "In re Azul S.A., et al., Case No. 25-11176 (SHL), ATR GMA assumption order",
+      "verdict": "pass",
+      "identity": "pass",
+      "outcome_finality": "unresolved",
+      "findings": [
+        "Retained signed Doc. 1104 is a final court order entered Dec. 22, 2025, signed by Judge Sean H. Lane, approving amendment and assumption of the March 9, 2015 GMA Contract No. DS/C-3957/14 issue 7 with ATR; it is immediately effective.",
+        "The order approves assumption on amended terms and directs the parties to perform the term sheet. It distinguishes waived prepetition arrears from postpetition arrears payable in full, with amount/payment date not disclosed in the retained text.",
+        "The term sheet's $0.00 is the cure amount upon assumption only; it is not total loss, damages, or proof of zero payments. No payment execution or appeal history is established.",
+        "The order does not identify the specific January 2016 amendment associated with separate contract 64; do not extend this match to that amendment."
+      ],
+      "precise_limits": [
+        "A signed order proves authorization and effective assumption, not that all post-order payments were completed.",
+        "Prepetition arrears remain a general unsecured claim but repayment is waived; postpetition arrears must be repaid in full. The order redacts timing and provides no aggregate dollar amount.",
+        "Use the signed Doc. 1104 local text, not the earlier Doc. 1018 proposed order, for finality."
+      ],
+      "sources": [
+        {
+          "url": "https://cases.stretto.com/public/x444/13716/PLEADINGS/1371612222580000000065.pdf",
+          "title": "Signed Azul order Doc. 1104",
+          "locator": "Main document pp.1–5; attached term sheet pp.7–10"
+        },
+        {
+          "url": "https://cases.stretto.com/public/x444/13716/PLEADINGS/1371612082580000000161.pdf",
+          "title": "Azul Doc. 1018 motion and proposed terms",
+          "locator": "Superseded by signed Doc.1104"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1432364/000119312517069359/d278992dex103.htm",
+          "title": "Azul F-1/A Exhibit 10.3, GMA master agreement",
+          "locator": "Original agreement form"
+        }
+      ],
+      "retained_source": {
+        "path": "data/research/litigation-2026-12-03/verified-sources/azul-1104-signed-order.txt",
+        "sha256": "4c3c281a85d0ac0f5f5863951350b12853df80a00c5a689564de8e4813c2d544"
+      }
+    }
+  ]
+}

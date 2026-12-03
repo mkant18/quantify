@@ -1,0 +1,312 @@
+[
+  {
+    "case_key": "meso-scale-roche-reverse-triangular-merger",
+    "case_name": "Meso Scale Diagnostics, LLC v. Roche Diagnostics GmbH",
+    "court": "Court of Chancery of the State of Delaware",
+    "docket": "C.A. No. 5589-VCP",
+    "decision_date": "2013-02-22",
+    "source_url": "https://courts.delaware.gov/opinions/download.aspx?ID=185600",
+    "sources": [
+      {
+        "url": "https://courts.delaware.gov/opinions/download.aspx?ID=185600",
+        "kind": "opinion",
+        "title": "Meso Scale Diagnostics, LLC v. Roche Diagnostics GmbH, revised opinion",
+        "locator": "Pages 2 and 48–49 (summary judgment on Count I and interpretation of §5.08)."
+      }
+    ],
+    "issue": "Whether Roche’s reverse triangular merger with BioVeris transferred BioVeris’s license rights by operation of law under an anti-assignment clause, thereby requiring Meso’s consent.",
+    "holding": "The court granted Roche summary judgment on Count I: the reverse triangular merger did not constitute an assignment by operation of law or otherwise under §5.08. The clause did not include a change-of-control trigger. Summary judgment on the separate field-of-use Count II was denied because the license was ambiguous and factual issues remained.",
+    "posture": "After discovery, defendants sought summary judgment. The opinion decided Count I for defendants and left Count II for further proceedings.",
+    "finality": "The assignment/consent claim was resolved for Roche at summary judgment in this opinion. The separate field-of-use claim remained pending at this stage; later disposition of that count is not represented here. No damages or payment were quantified in this opinion.",
+    "judicial_language": [
+      {
+        "quote": "the reverse triangular merger was not an assignment by operation of law",
+        "source_url": "https://courts.delaware.gov/opinions/download.aspx?ID=185600",
+        "locator": "Page 2, summary of ruling."
+      }
+    ],
+    "amounts": [],
+    "queries": [
+      "site:courts.delaware.gov Meso Scale Diagnostics Roche Diagnostics 2011 anti-assignment opinion",
+      "Meso Scale Diagnostics LLC v Roche Diagnostics GmbH 2011 2011 WL 1348438 official full opinion download Delaware",
+      "Meso Scale Roche Chancery Court April 8 2011 assignment"
+    ],
+    "links": [
+      {
+        "contract_id": 107,
+        "clause_id": 60053,
+        "clause_type": "Change Of Control",
+        "clause_quote": "Except as expressly permitted hereunder or in Exhibit F hereto, neither party may transfer, assign or sublicense this Agreement, or any rights or obligations hereunder, whether by contract or by operation of law, except with the express written consent of the other party, and any attempted transfer, assignment or sublicense by a party in violation of this Section shall be void. For purposes of this Agreement, an \"transfer\" under this Section shall be deemed to include, without limitation, the following: (a) a merger or any other combination of an entity with another party (other than a reincorporation of Inktomi from the State of California to the State of Delaware), whether or not the entity is the surviving entity; (b) any transaction or series of transactions whereby a third party acquires direct or indirect power to control the management and policies of an entity, whether through the acquisition of voting securities, by contract, or otherwise; (c) in the case of Inktomi, the sale or other transfer of Inktomi's search engine business or any other substantial portion of Inktomi's assets (whether in a single transaction or series of transactions), or (d) the transfer of any rights or obligations in the course of a liquidation or other similar reorganization of an entity (other than a reincorporation of Inktomi from the State of California to the State of Delaware).",
+        "similarity_basis": "Both address whether a merger or control transaction transfers licensed rights under anti-assignment language. CUAD clause 60053 expressly defines mergers, indirect control acquisitions, and substantial asset transfers as transfers.",
+        "material_differences": "Meso’s §5.08 barred assignment by operation of law but lacked a change-of-control provision; the CUAD clause expressly enumerates mergers and control acquisitions. Meso concerned patent licenses and a reverse triangular merger in which the target survived; this example is an Inktomi–Microsoft software hosting agreement. The case is an analogy, not litigation of contract 107."
+      }
+    ],
+    "limitations": "The 2013 opinion is a primary Delaware court source. Its ruling on Count I is distinct from the unresolved field-of-use claim; do not treat this as a universal merger rule."
+  },
+  {
+    "case_key": "cincom-novelis-software-license-merger",
+    "case_name": "Cincom Systems, Inc. v. Novelis Corp.",
+    "court": "United States Court of Appeals for the Sixth Circuit",
+    "docket": "No. 07-4142",
+    "decision_date": "2009-09-25",
+    "source_url": "https://www.opn.ca6.uscourts.gov/opinions.pdf/09a0346p-06.pdf",
+    "sources": [
+      {
+        "url": "https://www.opn.ca6.uscourts.gov/opinions.pdf/09a0346p-06.pdf",
+        "kind": "opinion",
+        "title": "Cincom Systems, Inc. v. Novelis Corp.",
+        "locator": "Pages 2–4 (stipulated damages and Aug. 2, 2007 judgment), 9–11 (license transfer analysis)."
+      }
+    ],
+    "issue": "Whether a corporate restructuring and statutory merger transferred a nonexclusive software license to a surviving entity without the licensor’s consent, violating the license and copyright law.",
+    "holding": "The Sixth Circuit held the license was nontransferable without Cincom’s approval; after the licensed entity ceased to exist, Novelis’s possession of the software license constituted an unauthorized transfer and infringement. It affirmed summary judgment for Cincom.",
+    "posture": "The district court granted summary judgment to Cincom and the Sixth Circuit affirmed. Novelis and Cincom had stipulated to relevant facts; the opinion notes the parties agreed each would bear its own attorneys’ fees.",
+    "finality": "Affirmed summary judgment and the $459,530 stipulated-damages judgment. The opinion says this judgment equaled the initial license fee; it does not establish payment. The parties stipulated to bear their own attorney fees.",
+    "judicial_language": [
+      {
+        "quote": "the only legal entity that can hold a license from Cincom is Alcan Ohio.",
+        "source_url": "https://www.opn.ca6.uscourts.gov/opinions.pdf/09a0346p-06.pdf",
+        "locator": "Page 10."
+      }
+    ],
+    "amounts": [
+      {
+        "kind": "awarded",
+        "value": 459530,
+        "currency": "USD",
+        "source_url": "https://www.opn.ca6.uscourts.gov/opinions.pdf/09a0346p-06.pdf",
+        "basis": "The opinion reports the district court's Aug. 2, 2007 stipulated-damages judgment for $459,530, equal to the initial license fee, and affirms that judgment; award only, payment unverified."
+      }
+    ],
+    "queries": [
+      "site:ca6.uscourts.gov Cincom Systems Novelis assignment operation of law 2009 opinion",
+      "Cincom Systems Inc v Novelis Corp 581 F.3d 431 ca6 2009 opinion PDF",
+      "Cincom Systems Inc v Novelis Corp 581 F.3d 431 opinion official assignment license"
+    ],
+    "links": [
+      {
+        "contract_id": 125,
+        "clause_id": 60461,
+        "clause_type": "Non-Transferable License",
+        "clause_quote": "Except as otherwise expressly provided under this Agreement, Customer shall have no right, and Customer specifically agrees not to:\n\n(i) transfer, assign or sublicense its license rights to any other person or entity, or use the Software on unauthorized or secondhand Cisco equipment, and Customer acknowledges that any attempted transfer, assignment, sublicense or use shall be void;",
+        "similarity_basis": "Both are software licenses with a restriction on transferring the license rights; Cincom held that a corporate merger into a new entity transferred the original nonexclusive license.",
+        "material_differences": "The Cisco clause expressly bars assignment/transfer/sublicense and unauthorized or secondhand hardware use, while Cincom's quoted text required prior written approval and did not expressly mention operation of law. Different software systems and jurisdiction; no same-contract claim."
+      }
+    ],
+    "limitations": "Opinion reports affirmance and fee allocation but no final damages payment; do not infer zero recovery or assign any unreported amount."
+  },
+  {
+    "case_key": "kimble-marvel-post-patent-royalties",
+    "case_name": "Kimble v. Marvel Entertainment, LLC",
+    "court": "Supreme Court of the United States",
+    "docket": "No. 13-720",
+    "decision_date": "2015-06-22",
+    "source_url": "https://www.supremecourt.gov/opinions/boundvolumes/576BV.pdf",
+    "sources": [
+      {
+        "url": "https://www.supremecourt.gov/opinions/boundvolumes/576BV.pdf",
+        "kind": "opinion",
+        "title": "Kimble v. Marvel Entertainment, LLC, 576 U.S. 446 (2015)",
+        "locator": "Syllabus pp. 446–447; opinion pp. 450–465."
+      }
+    ],
+    "issue": "Whether an agreement that sold patent rights for a lump sum and continuing sales royalties with no end date could require royalties after the patent expired.",
+    "holding": "The Court adhered to Brulotte: patent royalties cannot accrue on post-expiration sales merely because a contract leaves the royalty term open-ended. It affirmed the Ninth Circuit’s judgment allowing Marvel to stop paying royalties when the patent term ended.",
+    "posture": "Marvel sought declaratory relief; the district court and Ninth Circuit granted relief, and the Supreme Court affirmed after declining to overrule Brulotte.",
+    "finality": "The Supreme Court’s affirmance establishes that royalties could stop at patent expiration under the agreement. The opinion does not quantify royalties actually paid, the remaining post-expiration balance, or a damages recovery. It describes the pre-suit settlement’s initial lump sum as approximate contract consideration, not as a litigation recovery.",
+    "judicial_language": [
+      {
+        "quote": "Stare decisis requires this Court to adhere to Brulotte.",
+        "source_url": "https://www.supremecourt.gov/opinions/boundvolumes/576BV.pdf#page=491",
+        "locator": "Syllabus, p. 446."
+      }
+    ],
+    "amounts": [
+      {
+        "kind": "contract_value",
+        "value": 500000,
+        "currency": "USD",
+        "source_url": "https://www.supremecourt.gov/opinions/boundvolumes/576BV.pdf",
+        "basis": "The syllabus describes an earlier patent purchase settlement as a lump sum plus 3% future-sales royalty; the lump sum was about $500,000. Approximate pre-suit contract consideration, not court award or verified payment."
+      }
+    ],
+    "queries": [
+      "site:supremecourt.gov Kimble v Marvel 576 U.S. 446 opinion PDF $500,000"
+    ],
+    "links": [
+      {
+        "contract_id": 113,
+        "clause_id": 60190,
+        "clause_type": "Irrevocable Or Perpetual License",
+        "clause_quote": "Aimmune hereby grants to Xencor an exclusive license under and with respect to Aimmune Patents, and a non-exclusive license under and with respect to Aimmune Know-How, in each case, where such license is an irrevocable, perpetual, royalty-bearing license, with the right to sublicense, to Develop, Manufacture and Commercialize the Product(s), as the Product(s) exist as of the effective date of such termination, or optimized versions thereof that are Products.",
+        "similarity_basis": "Both concern patent-related rights that continue beyond an initial transaction period while royalties remain payable: Kimble involved royalties after patent expiration; this clause expressly preserves a perpetual, royalty-bearing patent license upon termination.",
+        "material_differences": "Kimble holds post-expiration patent royalties unenforceable under U.S. patent law; clause 60190 concerns post-termination royalties, not royalties after patent expiration. Different governing law, transaction, and procedural posture; no finding about this CUAD agreement."
+      }
+    ],
+    "limitations": "The lump sum is approximate settlement consideration from an earlier dispute, not a final award in this declaratory-judgment case. Actual cash paid and royalties before patent expiry are unknown."
+  },
+  {
+    "case_key": "ppg-guardian-patent-license-statutory-merger",
+    "case_name": "PPG Industries, Inc. v. Guardian Industries Corp.",
+    "court": "United States Court of Appeals for the Sixth Circuit",
+    "docket": "Nos. 77-3166, 77-3167",
+    "decision_date": "1979-05-04",
+    "source_url": "https://law.resource.org/pub/us/case/reporter/F2/597/597.F2d.1090.77-3167.77-3166.html",
+    "sources": [
+      {
+        "url": "https://law.resource.org/pub/us/case/reporter/F2/597/597.F2d.1090.77-3167.77-3166.html",
+        "kind": "opinion",
+        "title": "PPG Industries, Inc. v. Guardian Industries Corp., 597 F.2d 1090 (6th Cir. 1979)",
+        "locator": "Opinion text, paras. 9–14, 25–36, 38–40; especially paras. 30–36 and disposition."
+      }
+    ],
+    "issue": "Whether a surviving corporation in a statutory merger acquired nontransferable patent-license rights of the constituent licensee, and whether a separate stock-control termination clause applied.",
+    "holding": "The Sixth Circuit held the patent license rights personal and nontransferable; merger into Guardian transferred them in violation of the agreement, and the separate change-of-control clause applied to the two PPG patents. It reversed the dismissal of PPG’s infringement case and affirmed rejection of Guardian’s defense under a different equipment license.",
+    "posture": "Appeal and cross-appeal from judgment dismissing patent-infringement claims; remanded for further proceedings.",
+    "finality": "The district judgment was reversed on appeal and affirmed on cross-appeal, with remand. This opinion establishes no final infringement damages or payment.",
+    "judicial_language": [
+      {
+        "quote": "A transfer is no less a transfer because it takes place by operation of law",
+        "source_url": "https://law.resource.org/pub/us/case/reporter/F2/597/597.F2d.1090.77-3167.77-3166.html",
+        "locator": "Para. 35; statutory-merger transfer analysis."
+      }
+    ],
+    "amounts": [],
+    "queries": [
+      "\"PPG Industries, Inc. v. Guardian Industries Corp.\" assignment agreement change of control court opinion",
+      "site:opn.ca6.uscourts.gov 597 F.2d 1090 PPG Guardian 1979 pdf",
+      "PPG Industries Guardian Industries 597 F.2d 1090 official Sixth Circuit opinion PDF"
+    ],
+    "links": [
+      {
+        "contract_id": 99,
+        "clause_id": 59913,
+        "clause_type": "Anti-Assignment",
+        "clause_quote": "This Agreement may not be assigned by Licensee without the consent of Licensor which consent shall not be unreasonably withheld.",
+        "similarity_basis": "Both require licensor consent to transfer a license/agreement, which frames whether an organizational transaction shifts license rights.",
+        "material_differences": "PPG involved statutory merger of patent licensee and a separately worded stock-control termination trigger; this CUAD text is a trademark license and lacks merger/operation-of-law language."
+      },
+      {
+        "contract_id": 99,
+        "clause_id": 59914,
+        "clause_type": "Change Of Control",
+        "clause_quote": "Notwithstanding the foregoing, no such consent of Licensor is required under this Agreement in the event of a Change of Control of Licensee so long as: (a) the resulting, surviving or transferee Person assumes all the obligations of the Licensee by operation of Law or pursuant to an agreement in form and substance reasonably satisfactory to the Licensor; and (b) the licenses granted herein shall not be transferrable or sublicensable to Affiliates of such Person unless such Affiliates were Affiliates of Licensee prior to such Change of Control.",
+        "similarity_basis": "Both address the consequences of ownership/control changes: PPG applied a narrow majority-stock termination provision; this clause has a conditional consent exception for a licensee change of control.",
+        "material_differences": "PPG's trigger was a majority stock shift to specified automotive/glass manufacturers; clause 59914 allows change of control if the successor assumes obligations and affiliate license rights remain constrained. Different patent/trademark rights and jurisdictions."
+      }
+    ],
+    "limitations": "The full opinion is available in a Public.Resource.Org case-law reproduction; this search did not locate an official-host Sixth Circuit PDF. It reproduces the court's opinion, including caption, docket, decision date, reasoning and mandate. No later proceedings or recovery are asserted."
+  },
+  {
+    "case_key": "mdy-blizzard-license-scope-software-terms",
+    "case_name": "MDY Industries, LLC v. Blizzard Entertainment, Inc.",
+    "court": "United States Court of Appeals for the Ninth Circuit",
+    "docket": "Nos. 09-15932, 09-16044; D.C. No. 2:06-CV-02555-DGC",
+    "decision_date": "2010-12-14",
+    "source_url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2011/02/17/09-15932.pdf",
+    "sources": [
+      {
+        "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2011/02/17/09-15932.pdf",
+        "kind": "opinion",
+        "title": "MDY Industries, LLC v. Blizzard Entertainment, Inc., amended opinion",
+        "locator": "Pages 1, 4, 8, 11–16, 43–47; opinion filed Dec. 14, 2010, amended Feb. 17, 2011."
+      }
+    ],
+    "issue": "Whether third-party game automation software infringed copyright or violated DMCA provisions by enabling users to breach contractual anti-bot use restrictions in Blizzard's EULA/Terms of Use.",
+    "holding": "The Ninth Circuit reversed secondary copyright infringement because the breached anti-bot provisions were covenants, not copyright conditions; it affirmed MDY's liability under DMCA §1201(a)(2) for access-control circumvention and remanded tortious-interference claims for trial.",
+    "posture": "Cross-appeals from summary judgment, bench-trial rulings, and a stipulated $6.5 million district-court judgment.",
+    "finality": "The appellate court vacated the district court decision and remanded. It left §1201(a)(2) liability in place for specified dynamic nonliteral game elements, but vacated/reversed other liability and the associated injunction; tortious-interference factual issues remained. Final net money recovery or payment after remand is unknown.",
+    "judicial_language": [
+      {
+        "quote": "the district court’s decision is VACATED and the case is REMANDED",
+        "source_url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2011/02/17/09-15932.pdf",
+        "locator": "Page 47, mandate."
+      }
+    ],
+    "amounts": [
+      {
+        "kind": "awarded",
+        "value": 6500000,
+        "currency": "USD",
+        "source_url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2011/02/17/09-15932.pdf",
+        "basis": "District court's April 1, 2009 stipulated judgment as recited at p. 8; Ninth Circuit vacated/reversed substantial parts and remanded. Not a final net recovery or evidence of payment."
+      }
+    ],
+    "queries": [
+      "site:ca9.uscourts.gov MDY Industries Blizzard 629 F.3d 928 opinion PDF damages final",
+      "MDY Industries LLC v Blizzard 629 F.3d 928 official PDF Ninth Circuit 2010",
+      "\"MDY Industries\" \"6.5 million\" district court award Blizzard 2010 opinion"
+    ],
+    "links": [
+      {
+        "contract_id": 125,
+        "clause_id": 60458,
+        "clause_type": "Non-Transferable License",
+        "clause_quote": "Subject to the terms and conditions of this Agreement, Cisco Systems, Inc. or its subsidiary licensing the Software instead of Cisco Systems, Inc. (\"Cisco\"), grants to Customer a nonexclusive and nontransferable license to use for Customer's internal business purposes the Software and the Documentation for which Customer has paid the required license fees.",
+        "similarity_basis": "Both concern contractual limits governing use of licensed software; MDY distinguishes breach of contractual use covenants from copyright infringement conditions.",
+        "material_differences": "The Cisco clause limits software to customer's internal business purposes; MDY involved game EULA/Terms of Use anti-bot covenants, DMCA circumvention, and copyright. The CUAD clause contains no anti-bot condition and is not construed by MDY."
+      },
+      {
+        "contract_id": 125,
+        "clause_id": 60461,
+        "clause_type": "Non-Transferable License",
+        "clause_quote": "Except as otherwise expressly provided under this Agreement, Customer shall have no right, and Customer specifically agrees not to:\n\n(i) transfer, assign or sublicense its license rights to any other person or entity, or use the Software on unauthorized or secondhand Cisco equipment, and Customer acknowledges that any attempted transfer, assignment, sublicense or use shall be void;",
+        "similarity_basis": "This Cisco clause has separate contractual covenants restricting license use/transfer; MDY similarly analyzes the legal effect of contractual use provisions.",
+        "material_differences": "Clause 60461 specifically bars transfer and use on unauthorized/secondhand Cisco equipment. MDY concerns game behavior/anti-bot enforcement, not software resale or transfer; no finding about this clause."
+      }
+    ],
+    "limitations": "The court's amended official opinion is primary. The $6.5 million is the vacated/partly reversed district-court judgment recited by the appellate opinion; later remand outcome and payment are not established here."
+  },
+  {
+    "case_key": "vernor-autodesk-software-copy-ownership",
+    "case_name": "Vernor v. Autodesk, Inc.",
+    "court": "United States Court of Appeals for the Ninth Circuit",
+    "docket": "No. 09-35969; D.C. No. 2:07-cv-01189-RAJ",
+    "decision_date": "2010-09-10",
+    "source_url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2010/09/10/09-35969.pdf",
+    "sources": [
+      {
+        "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2010/09/10/09-35969.pdf",
+        "kind": "opinion",
+        "title": "Vernor v. Autodesk, Inc.",
+        "locator": "Pages 1–3, 12–16; opening summary and licensee/ownership test."
+      }
+    ],
+    "issue": "Whether Autodesk's customers were owners or licensees of software copies subject to use and transfer restrictions, affecting resale rights under copyright law.",
+    "holding": "The Ninth Circuit held Autodesk's direct customers were licensees rather than owners because Autodesk retained title and imposed significant use and transfer restrictions; it vacated the summary judgment for Vernor and remanded.",
+    "posture": "Appeal from declaratory judgment granting Vernor summary judgment on first-sale and essential-step defenses.",
+    "finality": "Reversed/vacated and remanded for further proceedings; no damages or monetary recovery is quantified in this opinion.",
+    "judicial_language": [
+      {
+        "quote": "are licensees of their copies of the software rather than owners",
+        "source_url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2010/09/10/09-35969.pdf",
+        "locator": "Page 2, opening summary."
+      }
+    ],
+    "amounts": [],
+    "queries": [
+      "site:ca9.uscourts.gov Vernor v Autodesk 621 F.3d 1102 opinion PDF",
+      "Vernor v Autodesk Inc 621 F.3d 1102 official PDF 2010 Ninth Circuit",
+      "site:govinfo.gov \"Vernor\" \"Autodesk\" 621 F.3d 1102"
+    ],
+    "links": [
+      {
+        "contract_id": 125,
+        "clause_id": 60458,
+        "clause_type": "Non-Transferable License",
+        "clause_quote": "Subject to the terms and conditions of this Agreement, Cisco Systems, Inc. or its subsidiary licensing the Software instead of Cisco Systems, Inc. (\"Cisco\"), grants to Customer a nonexclusive and nontransferable license to use for Customer's internal business purposes the Software and the Documentation for which Customer has paid the required license fees.",
+        "similarity_basis": "Both involve whether a software recipient is a licensee under a nontransferable software-use grant, which affects downstream transfer/resale rights.",
+        "material_differences": "Vernor applies the Copyright Act first-sale doctrine to physical AutoCAD copies and Autodesk title-retention terms; Cisco clause addresses enterprise software and equipment use. It does not state ownership/title of copies and was not construed by Vernor."
+      },
+      {
+        "contract_id": 125,
+        "clause_id": 60460,
+        "clause_type": "Anti-Assignment",
+        "clause_quote": "Except as otherwise expressly provided under this Agreement, Customer shall have no right, and Customer specifically agrees not to:\n\n(i) transfer, assign or sublicense its license rights to any other person or entity, or use the Software on unauthorized or secondhand Cisco equipment, and Customer acknowledges that any attempted transfer, assignment, sublicense or use shall be void;",
+        "similarity_basis": "Both contain express restrictions on transferring software-related rights and using the software in a secondhand context.",
+        "material_differences": "Vernor's suit involved resale of lawfully acquired physical copies; clause 60460 bars transfer of license rights and use on unauthorized or secondhand Cisco equipment. Distinct facts and no ruling on the CUAD clause."
+      }
+    ],
+    "limitations": "Official Ninth Circuit PDF reviewed. The opinion vacates and remands; it supplies no final dollar outcome."
+  }
+]

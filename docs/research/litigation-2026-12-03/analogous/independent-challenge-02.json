@@ -1,0 +1,171 @@
+[
+  {
+    "case_key": "siga-v-pharmathene-2015",
+    "overall": "accept",
+    "case_source_review": "Primary-source verified: official Delaware Supreme Court opinion plus issuer SEC Form 10-K.",
+    "sources_checked": [
+      {
+        "url": "https://courts.delaware.gov/opinions/download.aspx?ID=234170",
+        "kind": "official_opinion",
+        "locator": "PDF pp. 1–3 (especially pp. 2–3)",
+        "observation": "Court identifies the second appeal, affirms the remand award, states $113m lump-sum expectation damages component, and explains reasonable-certainty basis."
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1010086/000101008617000005/siga-20161231x10k.htm",
+        "kind": "SEC Form 10-K",
+        "locator": "Legal Proceedings, lines 219–222; also lines 1130–1133",
+        "observation": "Reports Jan. 15, 2015 Final Order and Judgment of approximately $195m including prejudgment interest; affirmed Dec. 23, 2015; $30,663.89/day postjudgment interest; aggregate $217m paid through final payment Nov. 16, 2016 to satisfy judgment including postjudgment interest."
+      }
+    ],
+    "link_reviews": [
+      {
+        "contract_id": 250,
+        "clause_id": 64061,
+        "verdict": "accept",
+        "clause_quote_verified": true,
+        "reason": "Exact clause requires exclusive good-faith negotiations after Pfizer notice to enter a definitive written agreement for Ex-US Commercial Rights. SIGA involved an enforceable obligation to negotiate a license consistent with the signed LATS term sheet; the court affirmed a bad-faith breach and expectation damages.",
+        "limits": "SIGA's obligation was grounded in linked agreements and a detailed LATS term sheet; clause 64061 alone does not establish equivalent license economics, breach, or litigation in the CUAD contract. Analogy only."
+      }
+    ],
+    "amount_finality_review": {
+      "verdict": "accept_with_nonadditivity_note",
+      "correction": "No amount correction. Keep approximately $195m as the final Chancery judgment including prejudgment interest, affirmed. Keep $217m as aggregate paid to satisfy that judgment including postjudgment interest; these are overlapping award/payment measures, not additive outcomes. Do not add the $113m damages component as another award."
+    },
+    "searches_executed": [
+      "site:courts.delaware.gov/opinions SIGA PharmAthene 2013 opinion good faith negotiation",
+      "site:courts.delaware.gov/opinions SIGA PharmAthene 2015 20 2015 opinion",
+      "site:sec.gov SIGA PharmAthene $83.9 million paid November 16 2016 fully satisfied judgment"
+    ],
+    "search_observation": "The SEC search phrase included $83.9m, which is not the outcome amount. Direct review of the cited SEC filing corrects the record: $195m judgment and $217m paid. The 2015 official opinion separately describes $113m damages component.",
+    "quote_provenance": "Worker quote is present in official Delaware Supreme Court opinion at PDF p. 3 (rendered web PDF page P2)."
+  },
+  {
+    "case_key": "rolland-rang-v-valleau-1999",
+    "overall": "accept_clause_62861_reject_clause_62862",
+    "case_source_review": "Primary-source verified: official Michigan Court of Appeals opinion PDF.",
+    "sources_checked": [
+      {
+        "url": "https://www.courts.michigan.gov/siteassets/case-documents/uploads/opinions/final/coa/19990223_C205235%280029%29_205235.OPN.PDF",
+        "kind": "official_opinion",
+        "locator": "PDF pp. 1–2",
+        "observation": "Court states sellers presented an offer described as $180,000 cash while the actual exchange concerned land; affirms finding no bona fide offer was presented under the ROFR addendum and affirms $30,000 damages supported by testimony regarding the remaining property."
+      }
+    ],
+    "link_reviews": [
+      {
+        "contract_id": 204,
+        "clause_id": 62861,
+        "verdict": "accept",
+        "clause_quote_verified": true,
+        "reason": "The clause requires delivery of a bona fide executed offer and grants a right to buy at the offer's price and terms. Rang held the sellers failed to disclose the real exchange terms and affirmed liability for presenting a $180,000 offer with no factual basis.",
+        "limits": "Rang involved an adjacent-land exchange and a 72-hour addendum right; CUAD clause covers sale of a restaurant/assets/control interest, a 30-day window, and cash substitution. Analogy only."
+      },
+      {
+        "contract_id": 204,
+        "clause_id": 62862,
+        "verdict": "reject",
+        "clause_quote_verified": true,
+        "reason": "This clause governs a later resale/acceptance window after nonexercise and a six-month period for offer acceptance. Rang did not decide a resale-window or prior franchisor approval issue; its holding concerns whether an actual bona fide offer reflecting transaction terms was presented.",
+        "limits": "Do not retain this clause as a case nexus; keep clause 62861 as the supported link."
+      }
+    ],
+    "amount_finality_review": {
+      "verdict": "accept",
+      "correction": "$30,000 is the trial damages award affirmed on appeal, based on testimony valuing the remaining 3.2 acres. Opinion does not establish payment; do not describe as paid."
+    },
+    "quote_provenance": "The quote 'A right of first refusal is similar to an option.' is verbatim in the official opinion PDF, p. 2."
+  },
+  {
+    "case_key": "american-broadcasting-v-wolf-1981",
+    "overall": "uncertain_primary_host_accept_clause_nexus",
+    "case_source_review": "Full Court of Appeals opinion text was reviewed in a non-court text reproduction; no official court-hosted copy was retrieved. Treat citation, quote, and holding as provisional until an official copy is attached or verified.",
+    "sources_checked": [
+      {
+        "url": "https://www.neochart.com/catalog/cases/ny-2d/volume_52/0394_01/index.html",
+        "kind": "full_text_reproduction_not_official",
+        "locator": "Sections I–IV; section IV corresponds to 52 N.Y.2d at approximately 405",
+        "observation": "Reproduction includes the Court of Appeals majority text. It says Wolf breached the good-faith negotiation duty, did not breach the ROFR by accepting CBS's offer before ABC contract expiration, denies injunction, and says ABC may file a new damages action. It is not court-hosted."
+      },
+      {
+        "url": "https://www.nycourts.gov/reporter/decisions.htm",
+        "kind": "official_reports_index",
+        "locator": "Lines 43–46",
+        "observation": "Official reports site states the Official Reports Archive contains selected notable decisions before 1990; searched case-specific nycourts.gov queries did not surface the full 1981 decision. This index is not the decision text."
+      }
+    ],
+    "link_reviews": [
+      {
+        "contract_id": 151,
+        "clause_id": 61158,
+        "verdict": "accept",
+        "clause_quote_verified": true,
+        "reason": "Exact clause expressly requires good-faith negotiation of an extension/renewal on negotiated terms when either party elects not to renew. ABC v Wolf addresses an express good-faith renewal negotiation duty.",
+        "limits": "ABC's executed employment clause also included a 90-day negotiation window, first 45 days exclusive, and a post-expiration ROFR. CUAD clause 61158 contains none of those elements. The Court of Appeals found breach of good-faith negotiation, not breach of the ROFR."
+      }
+    ],
+    "amount_finality_review": {
+      "verdict": "accept_with_finality_precision",
+      "correction": "No damages amount was awarded. The Court of Appeals denied injunctive relief; it did not remand for damages because ABC had offered no damages proof in that action, but expressly left ABC free to commence a separate action at law. Do not imply a damages case was filed or paid."
+    },
+    "quote_provenance": "Existing quote is exact in the nonofficial full-text reproduction, section IV, but is not independently checked against an official-hosted source. Mark provenance provisional; court-hosted opinion not found in this pass.",
+    "searches_executed": [
+      "site:nycourts.gov/reporter \"American Broadcasting Companies, Inc. v. Wolf\" 52 N.Y.2d 394",
+      "site:nycourts.gov \"American Broadcasting Companies, Inc. v. Wolf\" 1981",
+      "\"American Broadcasting Companies, Inc. v. Wolf\" \"nycourts.gov/reporter\"",
+      "\"52 N.Y.2d 394\" \"nycourts.gov/reporter\"",
+      "\"52 NY2d 394\" \"nycourts.gov/reporter/archives\"",
+      "\"American Broadcasting Companies\" \"Warner Wolf\" \"nycourts.gov/reporter\""
+    ],
+    "search_observation": "Official-domain queries returned later cases citing ABC v Wolf, not the original opinion. The nonofficial text mirror was checked for substance; retain source caveat."
+  },
+  {
+    "case_key": "brown-v-cara-2005",
+    "overall": "uncertain_official_host_accept_clause_nexus",
+    "case_source_review": "Full appellate opinion text is available in public reproductions (OpenJurist and Public.Resource.Org), but no court-hosted original was located in the executed official-domain searches. Reproduction supports the holding; keep host provenance explicit.",
+    "sources_checked": [
+      {
+        "url": "https://law.resource.org/pub/us/case/reporter/F3/420/420.F3d.148.html",
+        "kind": "full_opinion_reproduction",
+        "locator": "Opening disposition, paras. 34–46; 420 F.3d at 158–160",
+        "observation": "Full Second Circuit opinion reproduction identifies parties, docket 04-5968-CV, decision date, Type II preliminary agreement, obligation to negotiate in good faith within the MOU framework, and remand. Public.Resource.Org is not the court host."
+      },
+      {
+        "url": "https://openjurist.org/420/f3d/148/brown-v-cara-04-5968-cv",
+        "kind": "full_opinion_reproduction",
+        "locator": "Paras. 45–56; reporter pages 159–160",
+        "observation": "Corroborating full opinion transcription; para. 46 contains the existing quote. Not a court-hosted source."
+      },
+      {
+        "url": "https://www.ca2.uscourts.gov/decisions.html",
+        "kind": "official_decisions_search_page",
+        "locator": "Lines 73–95",
+        "observation": "Second Circuit identifies this as its decisions search page and says decisions are posted in PDF, but no direct opinion PDF URL was obtained through the case-name/docket searches."
+      }
+    ],
+    "link_reviews": [
+      {
+        "contract_id": 192,
+        "clause_id": 62450,
+        "verdict": "accept",
+        "clause_quote_verified": true,
+        "reason": "The clause expressly requires good-faith negotiations after specified termination events to establish rights to use and commercially exploit joint IP in later written agreements. Brown holds a Type II MOU can bind parties to negotiate open terms in good faith within an agreed framework.",
+        "limits": "Brown involved a pre-development real-estate MOU and partial performance, not post-termination joint-IP exploitation. It remanded factual disputes and did not find breach or damages. Analogy only."
+      }
+    ],
+    "amount_finality_review": {
+      "verdict": "accept",
+      "correction": "No award or payment is established. Appellate disposition affirmed in part, reversed/vacated in part, and remanded; it recognized a Type II negotiation obligation but left breach and remaining factual disputes unresolved."
+    },
+    "quote_provenance": "The existing quote ('We cannot imagine more clear evidence ...') is verbatim in para. 46 of the public opinion reproductions; cite para. 46/reporter pp. 159–160, with nonofficial-host caveat.",
+    "searches_executed": [
+      "site:ca2.uscourts.gov Brown v. Cara 420 F.3d 148 04-5968-cv opinion",
+      "Brown v Cara 420 F.3d 148 official Second Circuit opinion PDF 2005",
+      "site:govinfo.gov/content/pkg/USCOURTS-ca2 \"Brown v Cara\"",
+      "site:ca2.uscourts.gov/decisions \"BROWN\" \"CARA\" 2005",
+      "\"No. 04-5968-cv\" \"ca2.uscourts.gov\"",
+      "site:ca2.uscourts.gov/decisions \"Brown v. Cara\" 2005",
+      "420 F.3d 148 court issued opinion Brown Cara PDF"
+    ],
+    "search_observation": "Official-court queries did not surface an individual PDF. Public.Resource.Org and OpenJurist provide full opinion text, not secondary summaries; retain the nonofficial-host limitation."
+  }
+]

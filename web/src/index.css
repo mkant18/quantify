@@ -900,3 +900,12 @@ blockquote {
 @media (max-width: 860px) {
   .graph-layout { grid-template-columns: 1fr; }
 }
+
+.key-terms {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1rem;
+  margin: 0 0 0.75rem;
+}
+.key-terms dt { font-weight: 600; }
+.key-terms dd { margin: 0; overflow-wrap: anywhere; }

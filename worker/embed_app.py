@@ -2,7 +2,7 @@
 
 Deployable on Modal (`modal deploy worker/embed_app.py`) or run standalone with
 uvicorn (`uvicorn worker.embed_app:web_app --port 8001`). Set EMBED_API_URL in
-Vercel to the deployed worker URL to enable live pgvector cosine matching on
+Vercel to the deployed worker URL (it serves OpenAI-style POST /embeddings) to enable live pgvector cosine matching on
 /score and /analyze.
 """
 from __future__ import annotations
@@ -15,9 +15,9 @@ web_app = FastAPI(title="Quantify Embedding Worker")
 _model = None
 
 
-class EmbedIn(BaseModel):
-    texts: list[str]
-    kind: str = "doc"
+class EmbedIn(BaseModel):  # OpenAI-compatible request, as api.repo.RemoteEmbedder sends it
+    input: list[str]
+    model: str | None = None
 
 
 def _get_model():
@@ -33,12 +33,11 @@ def _get_model():
     return _model
 
 
-@web_app.post("/embed")
+@web_app.post("/embeddings")
 def embed(body: EmbedIn, authorization: str | None = Header(default=None)):
     expected = os.getenv("EMBED_API_TOKEN")
     if expected and authorization != f"Bearer {expected}":
         raise HTTPException(401, "Unauthorized")
     m = _get_model()
-    kw = {"prompt_name": "query"} if body.kind == "query" and "query" in (m.prompts or {}) else {}
-    vecs = m.encode(body.texts, batch_size=16, convert_to_numpy=True, normalize_embeddings=True, show_progress_bar=False, **kw)
-    return {"embeddings": vecs.tolist()}
+    vecs = m.encode(body.input, batch_size=16, convert_to_numpy=True, normalize_embeddings=True, show_progress_bar=False)
+    return {"data": [{"index": i, "embedding": v} for i, v in enumerate(vecs.tolist())]}

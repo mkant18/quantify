@@ -63,3 +63,16 @@ def test_build_writes_patterns_members_and_match_finds_them(db):  # noqa: F811
     after = dict(db.execute("SELECT clause_type, pattern_id FROM clause_pattern").fetchall())
     assert after["Cap On Liability"] == before["Cap On Liability"] and len(after) == 2
     assert db.execute("SELECT count(*) FROM clause_pattern_member").fetchone()[0] == 5
+
+
+def test_match_registers_vector_type_once_per_connection(db, monkeypatch):
+    """pgvector's type lookup opens a transaction; doing it on every match broke concurrent API requests that share one
+    connection (OutOfOrderTransactionNesting on a long contract sent in 4 parallel parts)."""
+    from concurrent.futures import ThreadPoolExecutor
+    calls = []
+    real = patterns.register_vector
+    monkeypatch.setattr(patterns, "register_vector", lambda c: calls.append(1) or real(c))
+    vec = np.ones(1024, dtype=np.float32) / 32
+    with ThreadPoolExecutor(8) as p:
+        list(p.map(lambda _: patterns.match(db, vec, 1), range(40)))
+    assert len(calls) <= 1

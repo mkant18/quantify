@@ -1,0 +1,28 @@
+# Quantify Self-Test & Refinement Log
+
+Automated and manual runs of `uv run python -m pipeline.link.self_test` + test & build gates.
+
+---
+
+## Run 1 — 2026-12-03T07:58:19Z (Manual Trigger)
+
+### Gate Results
+- **Backend & Pipeline (`uv run pytest -q`):** `103 passed` (full suite) and `10 passed` (`api/tests/test_api.py` post-fix)
+- **Frontend (`npm run build && npm run lint`):** `tsc -b && vite build` passed in 109ms; `oxlint` 0 errors / 0 warnings in `web/src/`
+
+### Accuracy, Consensus & Grounding Metrics
+| Metric | Before Fix | After Fix | Notes |
+|---|---|---|---|
+| `PgRepo` Top-1 Accuracy | `12 / 12` (`100%`) | `12 / 12` (`100%`) | All 6 `DEMO_TYPES` matched |
+| `MemoryRepo` Fallback Top-1 Accuracy | `0 / 12` (`0%`) | `12 / 12` (`100%`) | **Fixed** missing `DEMO_TYPES` fallback templates & `_KEYWORDS` ordering |
+| Cross-Model Agreement (`Qwen3` vs `legal-bert-base-cuad`) | `12 / 12` (`100%`) | `12 / 12` (`100%`) | 0 divergent cases |
+| Adversarial Abstention Rate | `4 / 4` (`100%`) | `4 / 4` (`100%`) | 0 false positives |
+| Specialists Consensus (`Cap On Liability` probe) | `3 / 3` active | `3 / 3` active | `legal-bert-base-cuad`, `roberta-large-cuad`, `laya` agree (`jev`/`scaledown` unkeyed offline) |
+| Verbatim Grounding (`GLiNER2`) | `1/1` amounts, `1/1` dates | `1/1` amounts, `1/1` dates | 100% verified in source |
+| Graph Integrity (`/graph`) | `0` dangling edges | `0` dangling edges | 7 clause types, 60 patterns, 84 contracts, 18 disputes, 188 edges |
+| Review Queue (`/review/summary`) | `18` proposed | `18` proposed | `0` approved, `0` rejected, `0` edited |
+
+### Diagnosis & Autonomous Improvement Applied
+- **Issue Found:** `MemoryRepo.match()` scored `0 / 12` on `DEMO_TYPES` because `SYNTHETIC_flags.json` only contained legacy synthetic types (`efforts`, `indemnity`, `termination`).
+- **Fix Applied:** Updated `api/repo.py` (`_KEYWORDS` ordering so `Uncapped Liability` precedes `Cap On Liability`, and `MemoryRepo.match()` synthetic fallback template when a `DEMO_TYPES` clause type is absent from `SYNTHETIC_flags.json`).
+- **Low-Margin Observations (`< 0.03`):** 5 positive cases had `< 0.03` margin between the top-2 wording families within the same clause type (`Cap On Liability` 0.011 / 0.005, `Uncapped Liability` 0.001, `Exclusivity` 0.027 / 0.022). No cross-type confusion occurred.

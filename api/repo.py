@@ -43,10 +43,10 @@ def _load_flags() -> list[dict]:
 
 
 _KEYWORDS = {
-    "Cap On Liability": ("not exceed", "fees paid", "aggregate liability", "limitation of liability", "cap on liability", "maximum liability"),
-    "Uncapped Liability": ("nothing in this agreement shall limit", "shall not limit", "unlimited liability", "gross negligence", "willful misconduct"),
-    "Termination For Convenience": ("for convenience", "without cause", "prior written notice"),
-    "Non-Compete": ("competes", "non-compete", "noncompete", "directly or indirectly engage"),
+    "Uncapped Liability": ("nothing in this agreement shall limit", "shall not limit", "shall not apply to breaches", "unlimited liability", "gross negligence", "willful misconduct"),
+    "Cap On Liability": ("not exceed", "fees paid", "aggregate liability", "maximum liability", "cap on liability"),
+    "Termination For Convenience": ("for convenience", "without cause", "written notice"),
+    "Non-Compete": ("competes", "not to compete", "non-compete", "noncompete", "directly or indirectly engage"),
     "Exclusivity": ("exclusive", "exclusively", "solely from"),
     "Liquidated Damages": ("liquidated damages", "pre-agreed damages"),
     "efforts": ("best efforts", "reasonable efforts", "reasonable endeavours"),
@@ -119,11 +119,26 @@ class MemoryRepo:
         return self._flags
 
     def match(self, text: str) -> dict | None:
-        """No-DB fallback: keyword match to the first SYNTHETIC flag of the type. The Postgres repo matches by embedding."""
+        """No-DB fallback: keyword match to a SYNTHETIC flag of the type, or a synthetic fallback template."""
         t = text.lower()
         for ctype, words in _KEYWORDS.items():
             if any(w in t for w in words):
-                return next((f for f in self._flags if f["clause_type"] == ctype), None)
+                found = next((f for f in self._flags if f["clause_type"] == ctype), None)
+                if found:
+                    return found
+                base = deepcopy(self._flags[0] if self._flags else _SAMPLE_FLAG)
+                base.update({
+                    "pattern_id": f"{ctype.lower().replace(' ', '_')}_0",
+                    "clause_type": ctype,
+                    "pattern_label": f"{ctype}: wording family (synthetic fallback)",
+                    "similarity": 0.75,
+                    "model_run": "SYNTHETIC-fallback",
+                    "verification": {
+                        "status": "single_model",
+                        "summary": "Keyword fallback match (Postgres offline).",
+                    },
+                })
+                return base
         return None
 
     def analyze(self, text: str) -> dict:

@@ -16,6 +16,7 @@ export type Score = {
   clause_type?: string
   pattern_label?: string
   similarity?: number
+  margin?: number | null
   exemplar?: string | null
   explanation?: string
   model_run?: string
@@ -26,6 +27,7 @@ export type Score = {
   sources?: { disputes: number; contracts: number }
   alternatives?: AlternativePattern[]
   encoder_classification?: { label: string; score: number; backend: string }
+  verification?: { status: 'verified' | 'divergent' | 'single_model'; summary: string }
 }
 
 export type SpecialistClassification = {
@@ -54,6 +56,16 @@ export type SpecialistExtraction = {
 export type SpecialistsResponse = {
   classifications: SpecialistClassification[]
   extractions: SpecialistExtraction[]
+  consensus?: {
+    top_label: string | null
+    agreement_count: number
+    active_models: number
+    total_models: number
+    amounts_verified: number
+    amounts_total: number
+    dates_verified: number
+    dates_total: number
+  }
   note?: string
 }
 
@@ -115,7 +127,97 @@ export type ReviewItem = {
   severity_confidence?: number | null
   severity_model?: string | null
   severity_uncertain?: boolean
+  contract_title?: string | null
+  clause_type?: string | null
+  created_by?: string | null
+  pattern_id?: number | string | null
+  pattern_label?: string | null
 }
+
+export type GraphNode = {
+  id: string
+  kind: 'clause_type' | 'pattern' | 'contract' | 'dispute'
+  label: string
+  meta: Record<string, unknown>
+}
+
+export type GraphEdge = {
+  source: string
+  target: string
+  kind: 'HAS_PATTERN' | 'APPEARS_IN' | 'ATTRIBUTED_TO'
+  label?: string
+}
+
+export type GraphResponse = {
+  nodes: GraphNode[]
+  edges: GraphEdge[]
+  summary: {
+    clause_types: number
+    patterns: number
+    contracts: number
+    disputes: number
+    edges: number
+  }
+}
+
+export const MODEL_GUIDE: { id: string; name: string; kind: string; job: string; details: string }[] = [
+  {
+    id: 'qwen3-embed',
+    name: 'Qwen3-Embedding-0.6B',
+    kind: 'Local Embedding',
+    job: 'Matches your draft clause to known CUAD wording families',
+    details: 'Converts contract text into a 1,024-number meaning vector and measures cosine similarity against 153+ clustered CUAD wording families. Abstains if similarity is below 0.60.',
+  },
+  {
+    id: 'legal-bert-cuad',
+    name: 'legal-bert-base-cuad',
+    kind: 'Local Fine-Tuned Encoder',
+    job: 'Independent CUAD clause-type classification',
+    details: 'A Legal-BERT encoder fine-tuned directly on CUAD contract clauses. Acts as a fast local second opinion on what legal category a clause belongs to.',
+  },
+  {
+    id: 'roberta-cuad',
+    name: 'roberta-large-cuad',
+    kind: 'Local Fine-Tuned Encoder',
+    job: 'High-capacity CUAD clause-type classification',
+    details: 'A larger RoBERTa-Large model fine-tuned on CUAD clauses. Cross-checks Legal-BERT and the embedding matcher on ambiguous or multi-part clauses.',
+  },
+  {
+    id: 'jev',
+    name: 'Jev (jev-1.14.0)',
+    kind: 'TypeSafe API',
+    job: 'Typed legal classification, dispute linking & severity banding',
+    details: 'TypeSafe structured legal model that classifies clauses, proposes links between ASBCA/court disputes and contract clauses, and estimates dollar severity bands.',
+  },
+  {
+    id: 'scaledown',
+    name: 'ScaleDown Classify & Extract',
+    kind: 'OpenRouter API',
+    job: 'Hosted typed classification & verbatim fact extraction',
+    details: 'Classifies clause types and extracts verbatim parties, dates, and dollar amounts from text—verifying every extracted amount actually appears in the source.',
+  },
+  {
+    id: 'laya',
+    name: 'Laya (laya-typed-decisions)',
+    kind: 'Local Fallback',
+    job: 'Zero-egress typed-decision classification',
+    details: 'Runs locally without external API calls when a firm requires 100% on-premises inference for typed decisions.',
+  },
+  {
+    id: 'gliner2',
+    name: 'GLiNER2 (fastino/gliner2-base-v1)',
+    kind: 'Local Extractor',
+    job: 'Zero-egress entity extraction (parties, dates, amounts)',
+    details: 'Extracts structured entities locally from clauses and dispute opinions without sending text to any external LLM.',
+  },
+  {
+    id: 'pymc',
+    name: 'PyMC Hierarchical Model',
+    kind: 'Local Bayesian Stats',
+    job: 'Computes dispute rates & dollar intervals with uncertainty',
+    details: 'Fits hierarchical Bayesian estimates (currently on synthetic outcomes) with 90% and 95% credible intervals so rare wording families shrink toward their clause-type baseline.',
+  },
+]
 
 export type ReviewSummary = Record<'proposed' | 'approved' | 'rejected' | 'edited', number>
 

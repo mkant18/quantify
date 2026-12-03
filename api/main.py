@@ -8,8 +8,13 @@ from pydantic import BaseModel
 from .repo import _format_flag, get_repo
 
 app = FastAPI(title="Quantify demo API")
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "https://localhost:3000"],
-                   allow_methods=["*"], allow_headers=["*"])
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173", "https://localhost:3000"],
+    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$",
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 _repo = None
 
 
@@ -81,6 +86,11 @@ def pattern_detail(pattern_id: str, user=Depends(current_user)):
     return detail
 
 
+@app.get("/graph")
+def graph(clause_type: str | None = None, limit: int = Query(60, ge=10, le=250), user=Depends(current_user)):
+    return repo().graph(clause_type=clause_type, limit=limit)
+
+
 @app.get("/review")
 def review(
     status: Literal["proposed", "approved", "rejected", "edited", "all"] = Query("proposed"),
@@ -114,3 +124,8 @@ def reject(id: int, user=Depends(current_user)):
 @app.post("/review/{id}/edit")
 def edit(id: int, body: EditIn, user=Depends(current_user)):
     return _act(id, "edited", body.model_dump(exclude_none=True))
+
+
+@app.post("/review/{id}/reopen")
+def reopen(id: int, user=Depends(current_user)):
+    return _act(id, "proposed")

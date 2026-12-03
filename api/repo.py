@@ -21,12 +21,16 @@ _SAMPLE_FLAG = {  # SYNTHETIC: invented numbers, used only if SYNTHETIC_flags.js
 }
 _SAMPLE_REVIEW = [  # SYNTHETIC attributions
     {"id": 1, "dispute": "SYNTHETIC-0001", "forum": "SYNTHETIC", "role": "primary", "status": "proposed",
-     "confidence": 0.72,
+     "confidence": 0.72, "created_by": "synthetic-seed",
+     "contract_title": "SYNTHETIC Master Supply Agreement", "clause_type": "efforts",
+     "pattern_id": "efforts_0", "pattern_label": "efforts (efforts_0)",
      "clause_text": "Supplier shall use best efforts to deliver the Goods by the Delivery Date.",
      "evidence_text": "best efforts to deliver", "evidence_start": 23, "evidence_end": 46,
      "decision_excerpt": "SYNTHETIC decision excerpt: Supplier failed to use best efforts to deliver the Goods."},
     {"id": 2, "dispute": "SYNTHETIC-0002", "forum": "SYNTHETIC", "role": "contributing", "status": "proposed",
-     "confidence": 0.55,
+     "confidence": 0.55, "created_by": "synthetic-seed",
+     "contract_title": "SYNTHETIC SaaS Subscription Agreement", "clause_type": "indemnity",
+     "pattern_id": "indemnity_0", "pattern_label": "indemnity (indemnity_0)",
      "clause_text": "Each party shall indemnify the other against third-party claims.",
      "evidence_text": "indemnify the other", "evidence_start": 18, "evidence_end": 37,
      "decision_excerpt": "SYNTHETIC decision excerpt: Dispute over scope of third-party indemnification."},
@@ -38,9 +42,17 @@ def _load_flags() -> list[dict]:
     return json.loads(p.read_text()) if p.exists() else [_SAMPLE_FLAG]
 
 
-_KEYWORDS = {"efforts": ("best efforts", "reasonable efforts", "reasonable endeavours"),
-             "indemnity": ("indemnif", "hold harmless"),
-             "termination": ("terminat",)}
+_KEYWORDS = {
+    "Cap On Liability": ("not exceed", "fees paid", "aggregate liability", "limitation of liability", "cap on liability", "maximum liability"),
+    "Uncapped Liability": ("nothing in this agreement shall limit", "shall not limit", "unlimited liability", "gross negligence", "willful misconduct"),
+    "Termination For Convenience": ("for convenience", "without cause", "prior written notice"),
+    "Non-Compete": ("competes", "non-compete", "noncompete", "directly or indirectly engage"),
+    "Exclusivity": ("exclusive", "exclusively", "solely from"),
+    "Liquidated Damages": ("liquidated damages", "pre-agreed damages"),
+    "efforts": ("best efforts", "reasonable efforts", "reasonable endeavours"),
+    "indemnity": ("indemnif", "hold harmless"),
+    "termination": ("terminat",),
+}
 
 
 def _format_flag(f: dict) -> dict:
@@ -48,7 +60,7 @@ def _format_flag(f: dict) -> dict:
         "matched": True,
         "pattern_id": f["pattern_id"],
         "clause_type": f["clause_type"],
-        **{k: f[k] for k in ("pattern_label", "similarity", "exemplar", "explanation", "model_run", "alternatives", "encoder_classification") if k in f},
+        **{k: f[k] for k in ("pattern_label", "similarity", "margin", "exemplar", "explanation", "model_run", "alternatives", "encoder_classification", "verification") if k in f},
         "rate": {
             "per_contract_year": f["rate_per_contract_year"],
             "interval_90": f["rate_interval_90"],
@@ -180,6 +192,74 @@ class MemoryRepo:
         alts = [x for x in pats if x["clause_type"] == p["clause_type"] and str(x["pattern_id"]) != str(pattern_id)][:5]
         return {"pattern": p, "members": [], "alternatives": alts}
 
+    def graph(self, clause_type: str | None = None, limit: int = 60) -> dict:
+        """Build a node-and-edge view of clause types -> wording families -> disputes (in-memory fallback)."""
+        pats = self.patterns(clause_type=clause_type)[:limit]
+        nodes: dict[str, dict] = {}
+        edges: list[dict] = []
+
+        for p in pats:
+            ct = p["clause_type"]
+            ct_id = f"ct:{ct}"
+            if ct_id not in nodes:
+                nodes[ct_id] = {
+                    "id": ct_id,
+                    "kind": "clause_type",
+                    "label": ct,
+                    "meta": {"pattern_count": 0, "clause_count": 0},
+                }
+            nodes[ct_id]["meta"]["pattern_count"] += 1
+            nodes[ct_id]["meta"]["clause_count"] += p["member_count"]
+
+            pid = f"pat:{p['pattern_id']}"
+            nodes[pid] = {
+                "id": pid,
+                "kind": "pattern",
+                "label": p["label"],
+                "meta": {
+                    "pattern_id": p["pattern_id"],
+                    "clause_type": ct,
+                    "member_count": p["member_count"],
+                    "rate": p["rate"]["per_contract_year"],
+                    "severity_median": p["severity"]["median"],
+                    "exemplar": p.get("exemplar"),
+                },
+            }
+            edges.append({"source": ct_id, "target": pid, "kind": "HAS_PATTERN"})
+
+        for r in self._review:
+            if clause_type and r.get("clause_type") != clause_type:
+                continue
+            did = f"disp:{r['id']}"
+            nodes[did] = {
+                "id": did,
+                "kind": "dispute",
+                "label": r["dispute"],
+                "meta": {
+                    "forum": r.get("forum"),
+                    "role": r["role"],
+                    "status": r.get("status"),
+                    "confidence": r.get("confidence"),
+                    "evidence_text": r.get("evidence_text"),
+                    "severity_band": r.get("severity_band"),
+                },
+            }
+            pat_id = f"pat:{r['pattern_id']}" if r.get("pattern_id") is not None else None
+            if pat_id and pat_id in nodes:
+                edges.append({"source": did, "target": pat_id, "kind": "ATTRIBUTED_TO", "label": r["role"]})
+
+        return {
+            "nodes": list(nodes.values()),
+            "edges": edges,
+            "summary": {
+                "clause_types": sum(1 for n in nodes.values() if n["kind"] == "clause_type"),
+                "patterns": sum(1 for n in nodes.values() if n["kind"] == "pattern"),
+                "contracts": sum(1 for n in nodes.values() if n["kind"] == "contract"),
+                "disputes": sum(1 for n in nodes.values() if n["kind"] == "dispute"),
+                "edges": len(edges),
+            },
+        }
+
     def overview(self) -> dict:
         by_status = {}
         for r in self._review:
@@ -237,6 +317,7 @@ class PgRepo(MemoryRepo):
         self.version = int(os.getenv("PATTERN_VERSION", "1"))
         self._est = None
         self._encoder = None
+        self._roberta_encoder = None
         self._gliner = None
         self._laya = None
 
@@ -255,6 +336,16 @@ class PgRepo(MemoryRepo):
             else:
                 self._encoder = False
         return self._encoder or None
+
+    def _get_roberta_encoder(self):
+        if self._roberta_encoder is None:
+            d = config.DATA_DIR / "derived" / "models" / "roberta-large-cuad"
+            if d.exists():
+                from pipeline.models.encoder_cls import EncoderClassifier
+                self._roberta_encoder = EncoderClassifier(d)
+            else:
+                self._roberta_encoder = False
+        return self._roberta_encoder or None
 
     def _get_gliner(self):
         if self._gliner is None:
@@ -329,6 +420,7 @@ class PgRepo(MemoryRepo):
             **f,
             "pattern_label": m["label"],
             "similarity": round(m["similarity"], 3),
+            "margin": m.get("margin"),
             "exemplar": m["exemplar"],
             "explanation": TemplateExplainer().explain(text, m["exemplar"] or "")["text"],
             "alternatives": self._alternatives_for(m["clause_type"], m["pattern_id"], limit=2),
@@ -336,6 +428,20 @@ class PgRepo(MemoryRepo):
         enc_cls = self._classify_encoder(text)
         if enc_cls:
             out["encoder_classification"] = enc_cls
+            agrees = enc_cls["label"] == m["clause_type"]
+            out["verification"] = {
+                "status": "verified" if agrees else "divergent",
+                "summary": (
+                    f"Verified: Embedding match and legal-bert-base-cuad both agree on {m['clause_type']}."
+                    if agrees
+                    else f"Cross-check needed: Embedding matched {m['clause_type']}, while legal-bert-base-cuad predicted {enc_cls['label']} ({enc_cls['score']:.0%})."
+                ),
+            }
+        else:
+            out["verification"] = {
+                "status": "single_model",
+                "summary": "Matched by Qwen3-Embedding-0.6B (local CUAD encoder unavailable for cross-check).",
+            }
         return out
 
     def match(self, text):
@@ -418,6 +524,12 @@ class PgRepo(MemoryRepo):
                 raise RuntimeError("legal-bert-base-cuad weights not found")
             return enc.classify(text, labels=DEMO_TYPES)
 
+        def cls_rob():
+            rob = self._get_roberta_encoder()
+            if not rob:
+                raise RuntimeError("roberta-large-cuad weights not found")
+            return rob.classify(text, labels=DEMO_TYPES)
+
         def ext_sd():
             return ScaleDownExtractor().extract(text)
 
@@ -433,20 +545,52 @@ class PgRepo(MemoryRepo):
             f_sd_e = pool.submit(run_ext, "scaledown-extract", ext_sd)
             # Local PyTorch models run sequentially on the main/single thread to avoid CUDA contention
             enc_res = run_cls(cls_enc)
+            rob_res = run_cls(cls_rob)
             laya_res = run_cls(cls_laya)
             gliner_res = run_ext("gliner2", ext_gliner)
 
+        classifications = [
+            {"model": "jev:jev-1.14.0", **f_jev.result()},
+            {"model": "scaledown-classify:scaledown/classify-1", **f_sd_c.result()},
+            {"model": "encoder:legal-bert-base-cuad", **enc_res},
+            {"model": "encoder:roberta-large-cuad", **rob_res},
+            {"model": "laya:laya-typed-decisions", **laya_res},
+        ]
+        extractions = [f_sd_e.result(), gliner_res]
+
+        ok_cls = [c for c in classifications if c.get("ok") and c.get("label")]
+        votes: dict[str, int] = {}
+        for c in ok_cls:
+            votes[c["label"]] = votes.get(c["label"], 0) + 1
+        top_label, top_count = max(votes.items(), key=lambda kv: kv[1]) if votes else (None, 0)
+
+        amt_total, amt_ok = 0, 0
+        date_total, date_ok = 0, 0
+        for ex in extractions:
+            if not ex.get("ok"):
+                continue
+            for a in ex.get("amounts") or []:
+                amt_total += 1
+                if a.get("in_source"):
+                    amt_ok += 1
+            for d in ex.get("dates") or []:
+                date_total += 1
+                if d.get("verbatim"):
+                    date_ok += 1
+
         return {
-            "classifications": [
-                {"model": "jev:jev-1.14.0", **f_jev.result()},
-                {"model": "scaledown-classify:scaledown/classify-1", **f_sd_c.result()},
-                {"model": "encoder:legal-bert-base-cuad", **enc_res},
-                {"model": "laya:laya-typed-decisions", **laya_res},
-            ],
-            "extractions": [
-                f_sd_e.result(),
-                gliner_res,
-            ],
+            "classifications": classifications,
+            "extractions": extractions,
+            "consensus": {
+                "top_label": top_label,
+                "agreement_count": top_count,
+                "active_models": len(ok_cls),
+                "total_models": len(classifications),
+                "amounts_verified": amt_ok,
+                "amounts_total": amt_total,
+                "dates_verified": date_ok,
+                "dates_total": date_total,
+            },
         }
 
     def patterns(self, clause_type: str | None = None) -> list[dict]:
@@ -526,6 +670,128 @@ class PgRepo(MemoryRepo):
         alts = [x for x in pats if x["clause_type"] == p["clause_type"] and x["pattern_id"] != pid][:5]
         return {"pattern": p, "members": members, "alternatives": alts}
 
+    def graph(self, clause_type: str | None = None, limit: int = 60) -> dict:
+        """Build a live graph of clause types -> wording families -> CUAD contracts & attributed disputes from Postgres."""
+        if not self._estimates():
+            return super().graph(clause_type=clause_type, limit=limit)
+        pats = self.patterns(clause_type=clause_type)[:limit]
+        nodes: dict[str, dict] = {}
+        edges: list[dict] = []
+        pat_ids = []
+
+        for p in pats:
+            ct = p["clause_type"]
+            ct_id = f"ct:{ct}"
+            if ct_id not in nodes:
+                nodes[ct_id] = {
+                    "id": ct_id,
+                    "kind": "clause_type",
+                    "label": ct,
+                    "meta": {"pattern_count": 0, "clause_count": 0},
+                }
+            nodes[ct_id]["meta"]["pattern_count"] += 1
+            nodes[ct_id]["meta"]["clause_count"] += p["member_count"]
+
+            pid_num = int(p["pattern_id"])
+            pat_ids.append(pid_num)
+            pid = f"pat:{pid_num}"
+            nodes[pid] = {
+                "id": pid,
+                "kind": "pattern",
+                "label": p["label"],
+                "meta": {
+                    "pattern_id": pid_num,
+                    "clause_type": ct,
+                    "member_count": p["member_count"],
+                    "rate": p["rate"]["per_contract_year"],
+                    "severity_median": p["severity"]["median"],
+                    "exemplar": p.get("exemplar"),
+                },
+            }
+            edges.append({"source": ct_id, "target": pid, "kind": "HAS_PATTERN"})
+
+        if pat_ids:
+            contract_rows = self.conn.execute(
+                """SELECT DISTINCT ON (m.pattern_id, ct.id)
+                          m.pattern_id, ct.id, COALESCE(ct.title, ct.external_id), ct.governing_law, m.similarity
+                   FROM clause_pattern_member m
+                   JOIN clause_instance c ON c.id = m.clause_instance_id
+                   JOIN contract ct ON ct.id = c.contract_id
+                   WHERE m.pattern_version = %s AND m.pattern_id = ANY(%s)
+                   ORDER BY m.pattern_id, ct.id, m.similarity DESC""",
+                (self.version, pat_ids),
+            ).fetchall()
+            # Keep top 2 contracts per pattern so the graph stays legible while still showing real provenance
+            per_pat: dict[int, int] = {}
+            for pat_num, cid, title, gov_law, sim in contract_rows:
+                if per_pat.get(pat_num, 0) >= 2:
+                    continue
+                per_pat[pat_num] = per_pat.get(pat_num, 0) + 1
+                c_node_id = f"con:{cid}"
+                if c_node_id not in nodes:
+                    nodes[c_node_id] = {
+                        "id": c_node_id,
+                        "kind": "contract",
+                        "label": title[:48] + ("…" if len(title) > 48 else ""),
+                        "meta": {"contract_id": cid, "title": title, "governing_law": gov_law},
+                    }
+                edges.append({
+                    "source": f"pat:{pat_num}",
+                    "target": c_node_id,
+                    "kind": "APPEARS_IN",
+                    "label": f"sim {float(sim):.2f}",
+                })
+
+        # Add attributed disputes (ASBCA/etc.) linked to their clause_pattern or clause_type
+        attr_rows = self.conn.execute(
+            """SELECT a.id, d.docket, d.forum, a.role, a.status, a.confidence,
+                      ci.clause_type, m.pattern_id, ct.id, COALESCE(ct.title, ct.external_id),
+                      s.band
+               FROM attribution a
+               JOIN dispute d ON d.id = a.dispute_id
+               LEFT JOIN clause_instance ci ON ci.id = a.clause_instance_id
+               LEFT JOIN contract ct ON ct.id = ci.contract_id
+               LEFT JOIN clause_pattern_member m ON m.clause_instance_id = ci.id AND m.pattern_version = %s
+               LEFT JOIN LATERAL (SELECT band FROM dispute_severity WHERE dispute_id = a.dispute_id ORDER BY id DESC LIMIT 1) s ON true
+               ORDER BY a.id""",
+            (self.version,),
+        ).fetchall()
+        from pipeline.link.severity import LABELS as SEV_LABELS
+        for aid, docket, forum, role, status, conf, ctype, m_pid, cid, ctitle, sev_band in attr_rows:
+            if clause_type and ctype != clause_type:
+                continue
+            d_node_id = f"disp:{aid}"
+            nodes[d_node_id] = {
+                "id": d_node_id,
+                "kind": "dispute",
+                "label": docket,
+                "meta": {
+                    "attribution_id": aid,
+                    "forum": forum,
+                    "role": role,
+                    "status": status,
+                    "confidence": conf,
+                    "clause_type": ctype,
+                    "severity_band": None if sev_band is None else SEV_LABELS[sev_band],
+                },
+            }
+            if m_pid is not None and f"pat:{m_pid}" in nodes:
+                edges.append({"source": d_node_id, "target": f"pat:{m_pid}", "kind": "ATTRIBUTED_TO", "label": role})
+            elif ctype and f"ct:{ctype}" in nodes:
+                edges.append({"source": d_node_id, "target": f"ct:{ctype}", "kind": "ATTRIBUTED_TO", "label": role})
+
+        return {
+            "nodes": list(nodes.values()),
+            "edges": edges,
+            "summary": {
+                "clause_types": sum(1 for n in nodes.values() if n["kind"] == "clause_type"),
+                "patterns": sum(1 for n in nodes.values() if n["kind"] == "pattern"),
+                "contracts": sum(1 for n in nodes.values() if n["kind"] == "contract"),
+                "disputes": sum(1 for n in nodes.values() if n["kind"] == "dispute"),
+                "edges": len(edges),
+            },
+        }
+
     def overview(self) -> dict:
         from pipeline.link import patterns
         c_cnt = self.conn.execute("SELECT count(*) FROM contract").fetchone()[0]
@@ -567,9 +833,13 @@ class PgRepo(MemoryRepo):
         }
 
     _SEL = """SELECT a.id, d.docket, a.role, a.status, a.confidence, c.text, a.evidence_text, a.evidence_start, a.evidence_end,
-                     s.band, s.confidence, s.model, d.forum, d.decision_text
+                     s.band, s.confidence, s.model, d.forum, d.decision_text,
+                     COALESCE(ct.title, ct.external_id), c.clause_type, a.created_by, cp.pattern_id, cp.label
               FROM attribution a JOIN dispute d ON d.id = a.dispute_id
               LEFT JOIN clause_instance c ON c.id = a.clause_instance_id
+              LEFT JOIN contract ct ON ct.id = c.contract_id
+              LEFT JOIN clause_pattern_member m ON m.clause_instance_id = c.id AND m.pattern_version = 1
+              LEFT JOIN clause_pattern cp ON cp.pattern_id = m.pattern_id AND cp.version = m.pattern_version
               LEFT JOIN LATERAL (SELECT band, confidence, model FROM dispute_severity WHERE dispute_id = a.dispute_id
                                  ORDER BY id DESC LIMIT 1) s ON true"""
     _KEYS = ("id", "dispute", "role", "status", "confidence", "clause_text", "evidence_text", "evidence_start", "evidence_end")
@@ -588,6 +858,11 @@ class PgRepo(MemoryRepo):
             "severity_uncertain": r[10] is not None and r[10] < MIN_CONF,
             "forum": r[12],
             "decision_excerpt": _excerpt(r[13], r[6]),
+            "contract_title": r[14],
+            "clause_type": r[15],
+            "created_by": r[16],
+            "pattern_id": r[17],
+            "pattern_label": r[18],
         } for r in rows]
 
     def review_summary(self) -> dict[str, int]:

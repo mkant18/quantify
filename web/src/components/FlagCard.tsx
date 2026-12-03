@@ -58,10 +58,22 @@ export function FlagCard({
       <div className="badge-row">
         <span className="badge badge-real">REAL WORDING FAMILY (CUAD)</span>
         {res.similarity != null && (
-          <span className="badge badge-sim">cosine similarity {res.similarity.toFixed(2)}</span>
+          <span className="badge badge-sim">
+            cosine similarity {res.similarity.toFixed(2)}
+            {res.margin != null ? ` (+${res.margin.toFixed(2)} margin)` : ''}
+          </span>
+        )}
+        {res.verification && (
+          <span className={`badge ${res.verification.status === 'verified' ? 'badge-real' : res.verification.status === 'divergent' ? 'badge-synth' : 'badge-muted'}`}>
+            {res.verification.status === 'verified'
+              ? 'Cross-Model Verified'
+              : res.verification.status === 'divergent'
+                ? 'Cross-Check Needed'
+                : 'Single-Model Match'}
+          </span>
         )}
         {res.encoder_classification && (
-          <span className="badge badge-real">
+          <span className="badge badge-muted">
             {res.encoder_classification.backend}: {res.encoder_classification.label} ({(res.encoder_classification.score * 100).toFixed(0)}%)
           </span>
         )}
@@ -71,9 +83,9 @@ export function FlagCard({
       </div>
 
       <h3>Flag: {res.pattern_label ?? `${res.clause_type} (${res.pattern_id})`}</h3>
-      {res.similarity != null && (
-        <p className="muted" style={{ marginTop: 0 }}>
-          Closest wording family, cosine similarity {res.similarity.toFixed(2)}.
+      {res.verification && (
+        <p className={res.verification.status === 'divergent' ? 'verification-warn' : 'verification-ok'}>
+          {res.verification.summary}
         </p>
       )}
       {res.explanation && <p>{res.explanation}</p>}

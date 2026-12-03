@@ -144,3 +144,16 @@ def test_overview_patterns_and_analyze_postgres(db):
     res = c.post("/analyze", json={"text": contract}).json()
     assert res["total_clauses"] == 2 and res["flagged_count"] == 1 and res["abstained_count"] == 1
     assert res["clauses"][0]["flag"]["clause_type"] == "Cap On Liability"
+
+    g = c.get("/graph").json()
+    assert g["summary"]["clause_types"] >= 2
+    assert g["summary"]["patterns"] == len(pids)
+    assert g["summary"]["contracts"] >= 1
+    assert any(e["kind"] == "APPEARS_IN" for e in g["edges"])
+
+
+def test_graph_memory_repo():
+    main._repo = MemoryRepo()
+    c = TestClient(main.app)
+    g = c.get("/graph").json()
+    assert "nodes" in g and "edges" in g and g["summary"]["patterns"] >= 1

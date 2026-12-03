@@ -97,3 +97,83 @@ Not an accuracy figure: no lawyer has checked these. In a first 50-decision run,
 | Kanon 2 Embedder, kanon-2-reranker, Kanon 2 Enricher, Kanon universal classifier | No `ISAACUS_API_KEY`. |
 | Lawma 8B, Saul-7B-Instruct | Over the download limits; decision 16. |
 | Frontier LLM baseline (Anthropic, OpenAI) | No key in `.env` or Doppler `quantify`. |
+
+## Clause type or abstain, end to end (2026-12-03; `bakeoff_type.py`, `type-cuad.json`)
+
+CUAD held-out contracts: 1,799 spans, 34 labels. Wording families and the kNN index are built from the 7,227 train-contract spans only, in memory (the Postgres families include the test contracts). Classifier rows reuse the saved per-item predictions from the table above, so no paid calls were made. 17.5% of test spans share their text with another label, so "lenient" counts any gold label of that text. A 95% interval on these rates is about ±1.8 points; differences under 2 points are not separable.
+
+**All 34 types indexed (an abstain counts as wrong)**
+
+| Method | Right | Lenient | In scope: right / wrong type / abstain | Out of scope flagged |
+|---|---|---|---|---|
+| vote: roberta + legal-bert + kNN10 + jev + scaledown | 0.811 | 0.907 | 0.811 / 0.189 / 0.000 | n/a |
+| roberta-large | 0.809 | 0.905 | 0.809 / 0.191 / 0.000 | n/a |
+| vote: roberta + kNN10 + jev | 0.808 | 0.903 | 0.808 / 0.192 / 0.000 | n/a |
+| vote: roberta + legal-bert + kNN10 (local only) | 0.807 | 0.902 | 0.807 / 0.193 / 0.000 | n/a |
+| legal-bert | 0.798 | 0.886 | 0.798 / 0.202 / 0.000 | n/a |
+| jev | 0.772 | 0.866 | 0.772 / 0.228 / 0.000 | n/a |
+| scaledown | 0.724 | 0.819 | 0.724 / 0.276 / 0.000 | n/a |
+| kNN k=10 over train clauses | 0.702 | 0.788 | 0.702 / 0.298 / 0.000 | n/a |
+| kNN k=1 over train clauses | 0.654 | 0.729 | 0.654 / 0.346 / 0.000 | n/a |
+| family, no cut | 0.601 | 0.677 | 0.601 / 0.399 / 0.000 | n/a |
+| laya | 0.490 | 0.555 | 0.490 / 0.510 / 0.000 | n/a |
+| family, cut 0.6 (old demo) | 0.473 | 0.538 | 0.473 / 0.212 / 0.315 | n/a |
+| family, cut 0.6 + guard (current) | 0.473 | 0.538 | 0.473 / 0.212 / 0.315 | n/a |
+
+**Demo scope: 7 types indexed (right = gold type in scope, abstain out of scope)**
+
+| Method | Right | Lenient | In scope: right / wrong type / abstain | Out of scope flagged |
+|---|---|---|---|---|
+| vote: roberta + kNN10 + jev | 0.911 | 0.923 | 0.763 / 0.085 / 0.152 | 0.043 |
+| vote: roberta + legal-bert + kNN10 + jev + scaledown | 0.909 | 0.922 | 0.772 / 0.087 / 0.140 | 0.047 |
+| roberta-large | 0.906 | 0.918 | 0.779 / 0.076 / 0.145 | 0.054 |
+| vote: roberta + legal-bert + kNN10 (local only) | 0.904 | 0.917 | 0.777 / 0.085 / 0.138 | 0.055 |
+| legal-bert | 0.900 | 0.912 | 0.770 / 0.090 / 0.140 | 0.059 |
+| jev | 0.897 | 0.909 | 0.745 / 0.106 / 0.149 | 0.055 |
+| scaledown | 0.879 | 0.892 | 0.694 / 0.108 / 0.198 | 0.062 |
+| family, cut 0.6 + guard (current) | 0.861 | 0.872 | 0.494 / 0.140 / 0.366 | 0.022 |
+| kNN k=10 over train clauses | 0.856 | 0.868 | 0.637 / 0.138 / 0.225 | 0.074 |
+| kNN k=1 over train clauses | 0.834 | 0.847 | 0.595 / 0.163 / 0.241 | 0.089 |
+| laya | 0.755 | 0.759 | 0.329 / 0.223 / 0.448 | 0.109 |
+| family, cut 0.6 (old demo) | 0.726 | 0.737 | 0.529 / 0.154 / 0.317 | 0.211 |
+| family, no cut | 0.176 | 0.189 | 0.726 / 0.274 / 0.000 | 1.000 |
+
+Reading: apart from Laya, the family matcher is the weakest way to decide the type (0.47 with the cut, 0.60 without, against 0.81 for RoBERTa-large and 0.80 for Legal-BERT; the two encoders are not separable at this sample size). Votes across models add under half a point, inside the noise. The guard shipped in decision 37 cuts out-of-scope flags from 21% to 2% at a cost of 3.5 points of in-scope recall. Pick: let the fine-tuned encoder decide the type, then use the nearest family *within that type* for the exemplar and statistics. Not built yet.
+
+## Drafting-flaw checks: feasibility (2026-12-03; `bakeoff_flaws.py`, `flaws-synthetic.json`)
+
+SYNTHETIC test set: 17 change-of-control termination clauses (Michael's test clause plus 16 written for this test), 5 flaws each switched on or off by construction, 85 yes/no decisions. Written by the model, not lawyer-reviewed. One request per clause with five noul questions. This shows whether the approach can work; it is not a benchmark.
+
+| System | Accuracy | AUROC | Brier | Flaws found in the test clause | Per-flaw accuracy (discretion / low trigger / no carve-out / no notice / no refund) |
+|---|---|---|---|---|---|
+| jev | 1.000 | 1.000 | 0.007 | 5 of 5 | 1.00 / 1.00 / 1.00 / 1.00 / 1.00 |
+| mean(jev, scaledown-classify) | 1.000 | 1.000 | 0.052 | 5 of 5 | 1.00 / 1.00 / 1.00 / 1.00 / 1.00 |
+| keyword | 0.871 | 0.855 | 0.129 | 4 of 5 | 0.65 / 1.00 / 0.94 / 1.00 / 0.76 |
+| scaledown-classify | 0.847 | 0.830 | 0.159 | 5 of 5 | 1.00 / 1.00 / 0.88 / 1.00 / 0.35 |
+| laya | 0.612 | 0.732 | 0.226 | 4 of 5 | 0.41 / 0.41 / 0.53 / 0.71 / 1.00 |
+
+Two runs. Run 1 (`flaws-synthetic-run1.json`) worded the refund question as "give the terminated party a refund", which is ambiguous about who is refunded: Jev 1.000, ScaleDown 0.776 (0 of 17 on that question). The question was reworded once and everything re-run; the table is run 2. That is tuning on the test set, so ScaleDown's run-2 figure is optimistic.
+
+Reading: Jev answered all 85 correctly in both runs and found all five intended flaws in the test clause. The regex baseline gets 0.87 and misses paraphrases ("as it sees fit", "for any reason") and negation ("without refund" reads as a refund). ScaleDown is unreliable on the refund question; Laya is near chance on two. Spend: Jev 34 requests (18,900 input tokens), ScaleDown 34 requests (53,360 input tokens). A perfect score on 17 clean, single-topic clauses written by the same model that wrote the questions will not hold on real contracts; the next step is a lawyer-labelled set.
+
+### Addendum: the recommended arm, the cut, and the flaw questions on real clauses
+
+Rows labelled "(current)" above describe the app when this ran. Decision 39 has since built the recommended arm into scoring.
+
+Demo scope has 435 in-scope spans of 1,799, so the blended "right" column is mostly out-of-scope abstains. Read the in-scope and out-of-scope columns: RoBERTa-large gets 0.779 of in-scope spans right and flags 0.054 of out-of-scope ones; the current matcher with the guard gets 0.494 and 0.022. The guarded matcher flags less out of scope, and finds far fewer in scope.
+
+**Abstain cut for the family matcher, demo scope** (tuned on test: this shows the trade-off, it is not a calibrated pick):
+
+| Cut | 0.40 | 0.50 | 0.55 | 0.60 | 0.65 | 0.70 | 0.80 |
+|---|---|---|---|---|---|---|---|
+| In scope, right type | 0.724 | 0.697 | 0.639 | 0.529 | 0.423 | 0.313 | 0.159 |
+| Out of scope, flagged | 0.922 | 0.603 | 0.389 | 0.211 | 0.127 | 0.064 | 0.019 |
+
+No cut does both jobs: 0.6 loses a quarter of the reachable in-scope matches and still flags a fifth of out-of-scope clauses. A similarity cut is the wrong tool for deciding the type.
+
+**Encoder decides the type, then the nearest family within that type** (RoBERTa-large; train-only families). Demo scope: type right for 0.779 of in-scope spans; right with a family at or above 0.6 for 0.510, at or above 0.5 for 0.699, and with any family of that type for 0.779. All 34 types: 0.809, 0.504, 0.700, 0.805. So the type is right far more often than under the matcher, but only about half of clauses have a close family (0.6) to show statistics for. Once the encoder owns the type decision, the cut only says how typical the wording is; the recommendation is to show the nearest family of the right type with its similarity, and to say "unusual wording" below the cut instead of abstaining on the type. Legal-BERT is within about a point on every figure.
+
+Not run: the reranker arm, and a cut chosen on held-out train contracts.
+
+**Jev's five flaw questions on the 253 real CUAD Change Of Control clauses** (`flaws-cuad-coc-jev.json`; no gold labels). Share flagged: free discretion 17.8%, low trigger 4.3%, no reorganisation carve-out 94.1%, no notice or cure 87.7%, no refund or transition 100.0%; all five 0.8%. CUAD spans are fragments (median 304 characters), and ten read by hand were mostly silent on refunds, carve-outs and notice, several not termination rights at all (an assumption covenant, a definition, an anti-assignment sentence). The two questions about what the clause says behave plausibly. The three about what it lacks fire on nearly everything, because a fragment that is silent "lacks" the term. Those checks need the whole clause with its definitions and the related termination and fees sections, plus a first question asking whether the text grants a termination right at all. 253 Jev requests, 140,346 input tokens.
+

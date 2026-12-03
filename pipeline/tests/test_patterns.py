@@ -57,3 +57,9 @@ def test_build_writes_patterns_members_and_match_finds_them(db):  # noqa: F811
     assert db.execute("SELECT count(*) FROM clause_instance WHERE embedding IS NOT NULL").fetchone()[0] == 5
     m = patterns.match(db, HashEmbedder().embed([CAP[2]])[0], version=1)
     assert m["clause_type"] == "Cap On Liability" and m["similarity"] > 0.5 and m["exemplar"] in CAP
+    # Rebuilding one type leaves the other type's pattern in place and gives the rebuilt one a fresh id.
+    before = dict(db.execute("SELECT clause_type, pattern_id FROM clause_pattern").fetchall())
+    patterns.build(db, HashEmbedder(), ["Uncapped Liability"], threshold=0.5, version=1, min_size=2)
+    after = dict(db.execute("SELECT clause_type, pattern_id FROM clause_pattern").fetchall())
+    assert after["Cap On Liability"] == before["Cap On Liability"] and len(after) == 2
+    assert db.execute("SELECT count(*) FROM clause_pattern_member").fetchone()[0] == 5

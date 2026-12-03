@@ -68,12 +68,14 @@ export function FlagCard({
         {res.model_run?.startsWith('SYNTHETIC') && (
           <span className="badge badge-synth">SYNTHETIC OUTCOMES</span>
         )}
+        {res.unusual_wording && <span className="badge badge-synth">UNUSUAL WORDING</span>}
       </div>
 
       <h3>Flag: {res.pattern_label ?? `${res.clause_type} (${res.pattern_id})`}</h3>
       {res.similarity != null && (
         <p className="muted" style={{ marginTop: 0 }}>
           Closest wording family, cosine similarity {res.similarity.toFixed(2)}.
+          {res.unusual_wording && ' This wording is unlike any known family of its type, so the figures below may not apply.'}
         </p>
       )}
       {res.explanation && <p>{res.explanation}</p>}

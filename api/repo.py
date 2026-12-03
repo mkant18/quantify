@@ -48,7 +48,7 @@ def _format_flag(f: dict) -> dict:
         "matched": True,
         "pattern_id": f["pattern_id"],
         "clause_type": f["clause_type"],
-        **{k: f[k] for k in ("pattern_label", "similarity", "exemplar", "explanation", "model_run", "alternatives", "encoder_classification") if k in f},
+        **{k: f[k] for k in ("pattern_label", "similarity", "exemplar", "explanation", "model_run", "alternatives", "encoder_classification", "unusual_wording") if k in f},
         "rate": {
             "per_contract_year": f["rate_per_contract_year"],
             "interval_90": f["rate_interval_90"],
@@ -313,15 +313,20 @@ class PgRepo(MemoryRepo):
         enc = self._get_encoder()
         if not enc:
             return None
-        from pipeline.link.patterns import DEMO_TYPES
-        res = enc.classify(text, labels=DEMO_TYPES)
+        res = enc.classify(text)  # all CUAD labels: restricting to the indexed types hid the true type of out-of-scope clauses
         return {"label": res["label"], "score": round(res["score"], 3), "backend": res["backend"]}
 
     def _match_vec(self, text: str, vec) -> dict | None:
         from pipeline.link import patterns
         from pipeline.models.explain import TemplateExplainer
-        min_sim = float(os.getenv("MATCH_MIN_SIM", patterns.MIN_SIM))
-        m = patterns.match(self.conn, vec, self.version, min_sim=min_sim)
+        typical = float(os.getenv("MATCH_MIN_SIM", patterns.MIN_SIM))
+        enc_cls = self._classify_encoder(text)
+        if enc_cls:
+            # The encoder decides the type (decision 39: 0.78 of in-scope held-out clauses right, against 0.49 for the nearest
+            # family); the family only supplies the exemplar and statistics. A type with no families abstains.
+            m = patterns.match(self.conn, vec, self.version, min_sim=patterns.FLOOR_SIM, clause_type=enc_cls["label"])
+        else:  # no encoder weights: nearest family of any type, above the cut
+            m = patterns.match(self.conn, vec, self.version, min_sim=typical)
         f = m and self._estimates().get(m["pattern_id"])
         if not f:
             return None
@@ -332,8 +337,8 @@ class PgRepo(MemoryRepo):
             "exemplar": m["exemplar"],
             "explanation": TemplateExplainer().explain(text, m["exemplar"] or "")["text"],
             "alternatives": self._alternatives_for(m["clause_type"], m["pattern_id"], limit=2),
+            "unusual_wording": m["similarity"] < typical,  # right type, but no family is close: statistics may not apply
         }
-        enc_cls = self._classify_encoder(text)
         if enc_cls:
             out["encoder_classification"] = enc_cls
         return out
@@ -416,7 +421,7 @@ class PgRepo(MemoryRepo):
             enc = self._get_encoder()
             if not enc:
                 raise RuntimeError("legal-bert-base-cuad weights not found")
-            return enc.classify(text, labels=DEMO_TYPES)
+            return enc.classify(text)  # all CUAD labels, same as the /score badge
 
         def ext_sd():
             return ScaleDownExtractor().extract(text)

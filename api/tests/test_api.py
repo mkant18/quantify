@@ -64,6 +64,33 @@ def test_score_through_postgres_patterns_and_estimates(db):
     assert r["model_run"] == "SYNTHETIC-test" and "twelve" in r["explanation"]
     assert not c.post("/score", json={"text": "Governing law is Ontario."}).json()["matched"]
 
+    # Guard: the encoder's type decides whether a close-enough family is trusted.
+    class Enc:
+        def __init__(self, label):
+            self.label = label
+
+        def classify(self, text, labels=None):
+            return {"label": self.label, "score": 0.9, "backend": "stub"}
+
+    cap = {"text": "In no event shall liability exceed the fees paid in the prior 12 months."}
+    main._repo._encoder = Enc("Change Of Control")  # a type with no families here: abstain
+    assert not c.post("/score", json=cap).json()["matched"]
+    # The encoder decides the type (decision 39): the Cap family is never shown for a clause it reads as another type.
+    main._repo._encoder = Enc("Uncapped Liability")
+    assert not c.post("/score", json=cap).json()["matched"]
+    main._repo._encoder = Enc("Cap On Liability")
+    r = c.post("/score", json=cap).json()
+    assert r["matched"] and r["pattern_id"] == pid and r["unusual_wording"] is False
+    # Right type but between the floor (0.4) and the typical cut (0.6): flagged and marked as unusual wording.
+    r = c.post("/score", json={"text": "The total liability of the supplier shall not exceed the fees."}).json()
+    assert r["matched"] and r["pattern_id"] == pid and 0.4 <= r["similarity"] < 0.6 and r["unusual_wording"] is True
+    # Right type but below the floor: abstain.
+    assert not c.post("/score", json={"text": "Liability of each party is limited to the fees paid."}).json()["matched"]
+    main._repo._encoder = False  # no encoder weights: nearest family of any type above the 0.6 cut, as before
+    r = c.post("/score", json=cap).json()
+    assert r["matched"] and r["pattern_id"] == pid and "encoder_classification" not in r
+    assert not c.post("/score", json={"text": "The total liability of the supplier shall not exceed the fees."}).json()["matched"]
+
 
 def test_review_flow_on_postgres(db):
     """Approve / reject / edit change `attribution` rows, and the queue shows only what is still proposed. No commit inside the repo."""

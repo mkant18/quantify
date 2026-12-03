@@ -340,8 +340,7 @@ class PgRepo(MemoryRepo):
         enc = self._get_encoder()
         if not enc:
             return None
-        from pipeline.link.patterns import DEMO_TYPES
-        res = enc.classify(text, labels=DEMO_TYPES)
+        res = enc.classify(text)  # all CUAD labels: restricting to the indexed types hid the true type of out-of-scope clauses
         return {"label": res["label"], "score": round(res["score"], 3), "backend": res["backend"]}
 
     def _match_vec(self, text: str, vec) -> dict | None:
@@ -352,6 +351,15 @@ class PgRepo(MemoryRepo):
         f = m and self._estimates().get(m["pattern_id"])
         if not f:
             return None
+        enc_cls = self._classify_encoder(text)
+        # Guard: abstain when the encoder reads the clause as a type with no wording families at all, since the nearest
+        # family is then only the least-bad of the wrong types. No-op without encoder weights.
+        # shortcut: strict "encoder == family type" would drop 16% of real family members (Cap vs Uncapped, CUAD multi-label);
+        # this rule drops 85 of 1,534 (5.5%; 8 of the 53 Change Of Control members, read as Anti-Assignment). Tighten once the encoder and the 0.6 cut are calibrated on labelled pairs.
+        if enc_cls and enc_cls["label"] != m["clause_type"] and not self.conn.execute(
+                "SELECT 1 FROM clause_pattern WHERE version = %s AND clause_type = %s LIMIT 1",
+                (self.version, enc_cls["label"])).fetchone():
+            return None
         out = {
             **f,
             "pattern_label": m["label"],
@@ -360,7 +368,6 @@ class PgRepo(MemoryRepo):
             "explanation": TemplateExplainer().explain(text, m["exemplar"] or "")["text"],
             "alternatives": self._alternatives_for(m["clause_type"], m["pattern_id"], limit=2),
         }
-        enc_cls = self._classify_encoder(text)
         if enc_cls:
             out["encoder_classification"] = enc_cls
         return out

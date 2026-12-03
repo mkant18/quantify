@@ -64,6 +64,21 @@ def test_score_through_postgres_patterns_and_estimates(db):
     assert r["model_run"] == "SYNTHETIC-test" and "twelve" in r["explanation"]
     assert not c.post("/score", json={"text": "Governing law is Ontario."}).json()["matched"]
 
+    # Guard: the encoder's type decides whether a close-enough family is trusted.
+    class Enc:
+        def __init__(self, label):
+            self.label = label
+
+        def classify(self, text, labels=None):
+            return {"label": self.label, "score": 0.9, "backend": "stub"}
+
+    cap = {"text": "In no event shall liability exceed the fees paid in the prior 12 months."}
+    main._repo._encoder = Enc("Change Of Control")  # a type with no families here: abstain
+    assert not c.post("/score", json=cap).json()["matched"]
+    main._repo._encoder = Enc("Uncapped Liability")  # an indexed type that differs: still flag (CUAD is multi-label)
+    r = c.post("/score", json=cap).json()
+    assert r["matched"] and r["pattern_id"] == pid and r["encoder_classification"]["label"] == "Uncapped Liability"
+
 
 def test_review_flow_on_postgres(db):
     """Approve / reject / edit change `attribution` rows, and the queue shows only what is still proposed. No commit inside the repo."""

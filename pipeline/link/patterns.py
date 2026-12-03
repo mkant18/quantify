@@ -43,8 +43,10 @@ def nearest(vec: np.ndarray, centroids: np.ndarray, min_sim: float = -1.0):
 def build(conn, embedder, types: list[str], threshold: float, version: int, min_size: int = 3) -> dict:
     """Writes one pattern per cluster with at least min_size members. Smaller clusters stay unassigned (counted, not dropped)."""
     register_vector(conn)
-    conn.execute("DELETE FROM clause_pattern_member WHERE pattern_version = %s", (version,))
-    conn.execute("DELETE FROM clause_pattern WHERE version = %s", (version,))
+    # Only the requested types are rebuilt, so adding a type leaves other families (and their estimate rows) alone.
+    conn.execute("""DELETE FROM clause_pattern_member WHERE pattern_version = %s AND pattern_id IN
+                    (SELECT pattern_id FROM clause_pattern WHERE version = %s AND clause_type = ANY(%s))""", (version, version, types))
+    conn.execute("DELETE FROM clause_pattern WHERE version = %s AND clause_type = ANY(%s)", (version, types))
     next_id = conn.execute("SELECT coalesce(max(pattern_id), 0) + 1 FROM clause_pattern").fetchone()[0]
     summary = {}
     for ctype in types:
@@ -90,7 +92,8 @@ def match(conn, vec: np.ndarray, version: int, min_sim: float = -1.0) -> dict | 
             "exemplar": ex[0] if ex else None}
 
 
-DEMO_TYPES = ["Cap On Liability", "Uncapped Liability", "Termination For Convenience", "Non-Compete", "Exclusivity", "Liquidated Damages"]
+DEMO_TYPES = ["Cap On Liability", "Uncapped Liability", "Termination For Convenience", "Non-Compete", "Exclusivity", "Liquidated Damages",
+              "Change Of Control"]
 
 if __name__ == "__main__":
     from pipeline.db import connect

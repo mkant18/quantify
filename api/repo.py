@@ -415,15 +415,19 @@ class PgRepo(MemoryRepo):
             })
         return out
 
+    @staticmethod
+    def _strip_heading(text: str) -> str:
+        """Strip leading numbered section headings (e.g. '3. Limitation of Liability.') so titles don't mask body carve-outs."""
+        import re
+        body = re.sub(r"^\s*(?:#+\s*)?(?:(?:section|article)\s+[\dIVXivx]+|\d+(?:\.\d+)*[.)]?)\s+[^.\n:]{2,80}[.:]\s*", "", text, flags=re.I)
+        return body or text
+
     def _classify_encoder(self, text: str) -> dict | None:
         enc = self._get_encoder()
         if not enc:
             return None
-        import re
         from pipeline.link.patterns import DEMO_TYPES
-        # Strip leading numbered section headings (e.g. "3. Limitation of Liability.") so titles don't mask body carve-outs
-        body = re.sub(r"^\s*(?:#+\s*)?(?:(?:section|article)\s+[\dIVXivx]+|\d+(?:\.\d+)*[.)]?)\s+[^.\n:]{2,80}[.:]\s*", "", text, flags=re.I)
-        res = enc.classify(body or text, labels=DEMO_TYPES)
+        res = enc.classify(self._strip_heading(text), labels=DEMO_TYPES)
         return {"label": res["label"], "score": round(res["score"], 3), "backend": res["backend"]}
 
     def _match_vec(self, text: str, vec) -> dict | None:
@@ -554,13 +558,13 @@ class PgRepo(MemoryRepo):
             enc = self._get_encoder()
             if not enc:
                 raise RuntimeError("legal-bert-base-cuad weights not found")
-            return enc.classify(text, labels=DEMO_TYPES)
+            return enc.classify(self._strip_heading(text), labels=DEMO_TYPES)
 
         def cls_rob():
             rob = self._get_roberta_encoder()
             if not rob:
                 raise RuntimeError("roberta-large-cuad weights not found")
-            return rob.classify(text, labels=DEMO_TYPES)
+            return rob.classify(self._strip_heading(text), labels=DEMO_TYPES)
 
         def ext_sd():
             return ScaleDownExtractor().extract(text)

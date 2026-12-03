@@ -66,3 +66,20 @@ Automated and manual runs by the independent `adversarial-clause-auditor` subage
 ### Real False-Positive Bug Discovered & Fixed
 - **Bug Found:** In `analyze()`, standard `Force Majeure` boilerplate (*"1. Force Majeure. Neither party shall be liable for any failure or delay..."*) triggered a false positive for `Cap On Liability` (`pat:2`, `sim=0.619`, `legal-bert=0.908`).
 - **Fix Applied:** Added a surgical `Force Majeure` boilerplate guard in `PgRepo._match_vec()` (`api/repo.py`) so clauses describing excusable delay beyond reasonable control (without liability-cap dollar/fee terms) abstain honestly instead of false-flagging `Cap On Liability`.
+
+---
+
+## Adversarial Run 4 — 2026-12-03T14:02:44Z (Scheduled Cron Iteration 3)
+
+### 5 Brand-New Subtly Faulty Clauses Tested
+- **Clause 1 (3-Mo Cap + Uncapped Third-Party/Confidentiality/Data Carve-Out):** Caught as `Cap On Liability` (`pat:31`, `sim=0.743`, `margin=0.049`, `divergent` vs `legal-bert-base-cuad` `Uncapped Liability` `0.566`).
+- **Clause 2 (18-Mo US/Canada Non-Compete under "Post-Engagement Market Neutrality"):** Caught as `Non-Compete` (`pat:73`, `sim=0.610`, `margin=0.020`, `verified` `0.969`).
+- **Clause 3 (14-Day Termination w/ Non-Refundable Multi-Year Prepaid Fees in "Platform Migration & Sunset"):** Caught as `Termination For Convenience` (`pat:60`, `sim=0.686`, `margin=0.050`, `verified` `0.988`).
+- **Clause 4 (100% APAC Exclusivity under "Dedicated Regional Allocation"):** Caught as `Exclusivity` (`pat:94`, `sim=0.599`, `margin=0.018`, `verified` `0.829` via **Encoder-Corroborated Rescue**).
+- **Clause 5 ($25k/mo "SLA Remediation Charge" Penalty):** Caught as `Liquidated Damages` (`pat:152`, `sim=0.605`, `margin=0.025`, `verified` `0.875`).
+- **3-Clause Mini-Contract (`analyze()`):** `16.1 Force Majeure` **abstained cleanly** (`matched=False`); `11.2` & `5.2` both flagged (`2/2` faults caught).
+- **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`31`, `73`, `60`, `94`, `152`) verified in `/graph` with valid `HAS_PATTERN` and `APPEARS_IN` edges and real CUAD provenance.
+
+### Consistency Fix Applied
+- **Issue Found:** `PgRepo._classify_encoder()` stripped leading numbered section headings, whereas `PgRepo.specialists()` passed raw `text` to `legal-bert-base-cuad` and `roberta-large-cuad`, causing `match()` and `specialists()` to disagree on headed Clause 1 (`Uncapped Liability` vs `Cap On Liability`).
+- **Fix Applied:** Extracted `_strip_heading(text)` helper in `api/repo.py` and applied it consistently in both `_classify_encoder()` and `specialists()`.

@@ -141,28 +141,30 @@ function DraftAnalyzer() {
         <label htmlFor="clause">{mode === 'single' ? 'Clause text' : 'Contract draft text'}</label>
         <textarea
           id="clause"
+          name="clause"
+          autoComplete="off"
           rows={mode === 'single' ? 5 : 10}
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder={
             mode === 'single'
-              ? 'Paste a contract clause (e.g., limitation of liability, non-compete, termination for convenience)...'
-              : 'Paste a numbered US commercial contract (e.g., 1. Scope... 2. Limitation of Liability...)...'
+              ? 'Paste a contract clause (e.g., limitation of liability, non-compete, termination for convenience)…'
+              : 'Paste a numbered US commercial contract (e.g., 1. Scope… 2. Limitation of Liability…)…'
           }
         />
 
         <div className="actions-row">
           {mode === 'single' ? (
             <button type="button" className="primary" onClick={() => runSingle()} disabled={!text.trim() || loading}>
-              {loading ? 'Checking...' : 'Check'}
+              {loading ? 'Checking…' : 'Check'}
             </button>
           ) : (
             <button type="button" className="primary" onClick={() => runContract()} disabled={!text.trim() || loading}>
-              {loading ? 'Analyzing contract...' : 'Analyze full contract'}
+              {loading ? 'Analyzing contract…' : 'Analyze full contract'}
             </button>
           )}
           <button type="button" onClick={runSpecialists} disabled={!text.trim() || loadingSpec}>
-            {loadingSpec ? 'Running live models...' : 'Run Live Specialist Panel'}
+            {loadingSpec ? 'Running live models…' : 'Run Live Specialist Panel'}
           </button>
           {text && (
             <button type="button" onClick={() => { setText(''); setRes(null); setContractRes(null); setSpecRes(null); setErr('') }}>
@@ -544,7 +546,7 @@ function ReviewQueue() {
                   <option value="none">none (not attributable)</option>
                 </select>
                 <label htmlFor={`ev-${i.id}`} style={{ marginTop: '0.6rem' }}>Edited evidence span</label>
-                <input id={`ev-${i.id}`} value={draft} onChange={(e) => setDraft(e.target.value)} />
+                <input id={`ev-${i.id}`} name="evidence_text" autoComplete="off" value={draft} onChange={(e) => setDraft(e.target.value)} />
                 <div className="actions-row">
                   <button type="button" className="primary" onClick={() => act(i.id, 'edit', { evidence_text: draft, role: roleDraft })}>
                     Save edit

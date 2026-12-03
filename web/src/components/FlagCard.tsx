@@ -95,7 +95,7 @@ export function FlagCard({
             disabled={loadingProv}
           >
             {loadingProv
-              ? 'Loading provenance...'
+              ? 'Loading provenance…'
               : detail
                 ? 'Hide underlying CUAD contracts'
                 : 'Inspect underlying CUAD contracts (provenance)'}

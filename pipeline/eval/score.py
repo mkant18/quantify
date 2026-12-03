@@ -36,6 +36,9 @@ def score(cases, gold_rows, prediction_rows, *, rule_version, rule_hash=None):
     total, by_family, by_law, by_rule, by_basis = Counter(), defaultdict(Counter), defaultdict(Counter), defaultdict(Counter), defaultdict(Counter)
     details = []
     case_exact = {}
+    if any(not isinstance(p.get(k), str) or not p[k].strip()
+           for p in prediction_rows for k in ("fingerprint", "prompt_version", "backend")):
+        raise ValueError("missing detector/prompt/backend provenance")
     versions = {(p.get("fingerprint"), p.get("prompt_version"), p.get("backend")) for p in prediction_rows}
     if len(versions) > 1:
         raise ValueError("mixed detector/prompt/backend versions in one score run")

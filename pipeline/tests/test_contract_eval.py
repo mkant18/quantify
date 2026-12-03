@@ -57,6 +57,7 @@ def examples(kind="faulty"):
              "evidence": [{"start": 0, "end": 34}]}
     gold = {"id": "a", "input_sha256": input_hash(c), "labels": [label]}
     pred = {"id": "a", "input_sha256": input_hash(c), "rule_version": "1", "status": "completed", "threshold": .5,
+            "fingerprint": "fixture-1", "prompt_version": "fixture-1", "backend": "fixture",
             "findings": [{**label, "probability": .9 if kind == "faulty" else .1}]}
     return c, gold, pred
 
@@ -289,6 +290,14 @@ def test_score_rejects_mixed_detector_versions():
     p2["fingerprint"] = "two"
     with pytest.raises(ValueError, match="mixed detector"):
         score([c, c2], [g, g2], [p, p2], rule_version="1")
+
+
+@pytest.mark.parametrize("field", ["fingerprint", "prompt_version", "backend"])
+def test_score_rejects_missing_provenance(field):
+    c, g, p = examples()
+    del p[field]
+    with pytest.raises(ValueError, match="provenance"):
+        score([c], [g], [p], rule_version="1")
 
 
 def test_required_postgres_cannot_be_satisfied_by_memory(monkeypatch):

@@ -1,6 +1,6 @@
 # Contract defect benchmark
 
-Run from a source checkout with the project's Python dependencies installed. The corpus is ordinary Git-tracked UTF-8 JSONL under `benchmarks/contracts/`; it requires no database, model download, archive extraction, or external dataset fetch to validate or score.
+Run from a source checkout with the project's Python dependencies installed. The corpus is ordinary Git-tracked UTF-8 JSONL under `benchmarks/contracts/`; it requires no database, model download, archive extraction, or external dataset fetch to validate or score. Repository attributes pin JSONL to LF so frozen shard hashes survive Windows and Unix checkouts.
 
 ## Offline validation and scoring
 

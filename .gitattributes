@@ -1,0 +1,2 @@
+# Keep frozen corpus shard hashes stable across Windows and Unix checkouts.
+benchmarks/contracts/**/*.jsonl text eol=lf

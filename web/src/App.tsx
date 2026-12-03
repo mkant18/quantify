@@ -93,6 +93,7 @@ function DraftAnalyzer() {
           <div className="segmented" role="group" aria-label="Analysis mode">
             <button
               type="button"
+              aria-pressed={mode === 'single'}
               className={mode === 'single' ? 'active' : ''}
               onClick={() => { setMode('single'); setContractRes(null); setErr('') }}
             >
@@ -100,6 +101,7 @@ function DraftAnalyzer() {
             </button>
             <button
               type="button"
+              aria-pressed={mode === 'contract'}
               className={mode === 'contract' ? 'active' : ''}
               onClick={() => { setMode('contract'); setRes(null); setErr('') }}
             >
@@ -170,7 +172,7 @@ function DraftAnalyzer() {
         </div>
       </div>
 
-      <div role="status" aria-live="polite">
+      <div role="status" aria-live="polite" aria-busy={loading || loadingSpec}>
         {err && <p className="error">{err}</p>}
         {mode === 'single' && res && !res.matched && (
           <article className="flag abstained">
@@ -214,26 +216,28 @@ function DraftAnalyzer() {
             {specRes.classifications.length > 0 && (
               <>
                 <h4>Clause Classification Consensus</h4>
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Model</th>
-                      <th>Predicted Type</th>
-                      <th>Score / Conf</th>
-                      <th>Latency</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {specRes.classifications.map((c) => (
-                      <tr key={c.model}>
-                        <td><code>{c.model}</code></td>
-                        <td>{c.ok ? <strong>{c.label}</strong> : <span className="err-text">{c.error}</span>}</td>
-                        <td>{c.ok && c.score != null ? `${(c.score * 100).toFixed(1)}%` : '—'}</td>
-                        <td>{c.seconds != null ? `${c.seconds}s` : '—'}</td>
+                <div className="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Model</th>
+                        <th>Predicted Type</th>
+                        <th>Score / Conf</th>
+                        <th>Latency</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody>
+                      {specRes.classifications.map((c) => (
+                        <tr key={c.model}>
+                          <td><code>{c.model}</code></td>
+                          <td>{c.ok ? <strong>{c.label}</strong> : <span className="err-text">{c.error}</span>}</td>
+                          <td>{c.ok && c.score != null ? `${(c.score * 100).toFixed(1)}%` : '—'}</td>
+                          <td>{c.seconds != null ? `${c.seconds}s` : '—'}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </>
             )}
             {specRes.extractions.length > 0 && (
@@ -364,37 +368,51 @@ function WordingExplorer() {
           {selected.members.length === 0 ? (
             <p className="muted">No member clauses recorded in this mode.</p>
           ) : (
-            <table>
-              <thead>
-                <tr>
-                  <th>Contract</th>
-                  <th>Similarity</th>
-                  <th>Clause text</th>
-                </tr>
-              </thead>
-              <tbody>
-                {selected.members.slice(0, 10).map((m) => (
-                  <tr key={m.clause_id}>
-                    <td>
-                      <strong>{m.contract_title}</strong>
-                      {m.governing_law && <div className="muted">{m.governing_law}</div>}
-                    </td>
-                    <td>{m.similarity.toFixed(3)}</td>
-                    <td>{m.text.length > 320 ? m.text.slice(0, 320) + '…' : m.text}</td>
+            <div className="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Contract</th>
+                    <th>Similarity</th>
+                    <th>Clause text</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {selected.members.slice(0, 10).map((m) => (
+                    <tr key={m.clause_id}>
+                      <td>
+                        <strong>{m.contract_title}</strong>
+                        {m.governing_law && <div className="muted">{m.governing_law}</div>}
+                      </td>
+                      <td>{m.similarity.toFixed(3)}</td>
+                      <td>{m.text.length > 320 ? m.text.slice(0, 320) + '…' : m.text}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
         </div>
       )}
 
       {loading ? (
-        <p className="muted">Loading wording families...</p>
+        <div className="skeleton-stack" aria-busy="true" aria-label="Loading wording families">
+          <div className="skeleton-card" />
+          <div className="skeleton-card" />
+          <div className="skeleton-card" />
+        </div>
+      ) : patterns.length === 0 ? (
+        <div className="empty-state">
+          <p>No wording families match this filter.</p>
+          {clauseType && (
+            <button type="button" onClick={() => setClauseType('')}>Clear filter</button>
+          )}
+        </div>
       ) : (
         <div className="pattern-list">
           {patterns.slice(0, 30).map((p) => {
             const isSel = compareIds.includes(p.pattern_id)
+            const isInspected = selected?.pattern.pattern_id === p.pattern_id
             return (
               <div key={p.pattern_id} className={`pattern-item ${isSel ? 'selected' : ''}`}>
                 <div className="toolbar" style={{ marginBottom: 0 }}>
@@ -403,10 +421,20 @@ function WordingExplorer() {
                     <strong>{p.label}</strong>
                   </div>
                   <div className="actions-row" style={{ marginTop: 0 }}>
-                    <button type="button" className="chip" onClick={() => inspectPattern(p.pattern_id)}>
+                    <button
+                      type="button"
+                      className="chip"
+                      aria-expanded={isInspected}
+                      onClick={() => inspectPattern(p.pattern_id)}
+                    >
                       Inspect provenance ({p.member_count})
                     </button>
-                    <button type="button" className="chip" onClick={() => toggleCompare(p.pattern_id)}>
+                    <button
+                      type="button"
+                      className="chip"
+                      aria-pressed={isSel}
+                      onClick={() => toggleCompare(p.pattern_id)}
+                    >
                       {isSel ? 'Selected for compare' : 'Compare'}
                     </button>
                   </div>
@@ -472,7 +500,14 @@ function ReviewQueue() {
       </div>
 
       {err && <p className="error" role="alert">{err}</p>}
-      {items.length === 0 && <p className="muted">Nothing {status === 'proposed' ? 'pending' : status}.</p>}
+      {items.length === 0 && (
+        <div className="empty-state">
+          <p className="muted">Nothing {status === 'proposed' ? 'pending' : status}.</p>
+          {status !== 'proposed' && (
+            <button type="button" onClick={() => setStatus('proposed')}>Show pending proposals</button>
+          )}
+        </div>
+      )}
       <ul className="queue">
         {items.map((i) => (
           <li key={i.id}>
@@ -500,7 +535,7 @@ function ReviewQueue() {
               </details>
             )}
             {editing === i.id ? (
-              <div className="card" style={{ marginTop: '0.6rem', background: '#fafbfd' }}>
+              <div className="card-subtle">
                 <label htmlFor={`role-${i.id}`}>Attribution role</label>
                 <select id={`role-${i.id}`} value={roleDraft} onChange={(e) => setRoleDraft(e.target.value)}>
                   <option value="primary">primary</option>
@@ -580,83 +615,91 @@ function FirmBeta() {
           <div className="split-grid">
             <div className="card">
               <h3>Live Local Runtime</h3>
-              <table>
-                <tbody>
-                  <tr><th>Storage backend</th><td><code>{ov.repo}</code> (pgvector)</td></tr>
-                  <tr><th>Embedding model</th><td><code>{ov.embed_model}</code> (local)</td></tr>
-                  <tr><th>Abstain threshold</th><td>cosine &ge; {ov.min_similarity}</td></tr>
-                  <tr><th>External egress for scoring</th><td><strong>None</strong> (100% local inference)</td></tr>
-                </tbody>
-              </table>
+              <div className="table-wrap">
+                <table>
+                  <tbody>
+                    <tr><th>Storage backend</th><td><code>{ov.repo}</code> (pgvector)</td></tr>
+                    <tr><th>Embedding model</th><td><code>{ov.embed_model}</code> (local)</td></tr>
+                    <tr><th>Abstain threshold</th><td>cosine &ge; {ov.min_similarity}</td></tr>
+                    <tr><th>External egress for scoring</th><td><strong>None</strong> (100% local inference)</td></tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
 
             <div className="card">
               <h3>Indexed US Dispute Forums</h3>
-              <table>
-                <thead>
-                  <tr><th>Forum</th><th>Decisions / Cases</th></tr>
-                </thead>
-                <tbody>
-                  {ov.dispute_forums.map((f) => (
-                    <tr key={f.forum}>
-                      <td>{f.forum}</td>
-                      <td>{f.count.toLocaleString()}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <div className="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Forum</th><th>Decisions / Cases</th></tr>
+                  </thead>
+                  <tbody>
+                    {ov.dispute_forums.map((f) => (
+                      <tr key={f.forum}>
+                        <td>{f.forum}</td>
+                        <td>{f.count.toLocaleString()}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
 
           {ov.models && ov.models.length > 0 && (
             <div className="card">
               <h3>Live Specialist Models &amp; Credentials</h3>
-              <table>
-                <thead>
-                  <tr><th>Model</th><th>Role</th><th>Credential / Runtime</th><th>Status</th></tr>
-                </thead>
-                <tbody>
-                  {ov.models.map((m) => (
-                    <tr key={m.id}>
-                      <td><code>{m.name}</code></td>
-                      <td>{m.role}</td>
-                      <td>{m.kind}</td>
-                      <td>
-                        <span className={`badge ${m.status === 'active' ? 'badge-real' : 'badge-synth'}`}>
-                          {m.status}
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <div className="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Model</th><th>Role</th><th>Credential / Runtime</th><th>Status</th></tr>
+                  </thead>
+                  <tbody>
+                    {ov.models.map((m) => (
+                      <tr key={m.id}>
+                        <td><code>{m.name}</code></td>
+                        <td>{m.role}</td>
+                        <td>{m.kind}</td>
+                        <td>
+                          <span className={`badge ${m.status === 'active' ? 'badge-real' : 'badge-synth'}`}>
+                            {m.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           )}
 
           <div className="card">
             <h3>Real Public Data vs. Synthetic Outcomes (Honesty Contract)</h3>
-            <table>
-              <thead>
-                <tr><th>Layer</th><th>Status in this demo</th><th>What changes in a Firm Beta</th></tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Contracts &amp; Wording Families</strong></td>
-                  <td><span className="badge badge-real">REAL</span> 515 CUAD SEC contracts, 153 wording families</td>
-                  <td>Populated from your firm’s DMS / precedent library</td>
-                </tr>
-                <tr>
-                  <td><strong>Disputes &amp; Severity Bands</strong></td>
-                  <td><span className="badge badge-real">REAL</span> 1.22M US FJC + ASBCA + CourtListener disputes</td>
-                  <td>Linked to your firm’s matter &amp; litigation outcomes</td>
-                </tr>
-                <tr>
-                  <td><strong>Exposure Rates &amp; Dollar Intervals</strong></td>
-                  <td><span className="badge badge-synth">SYNTHETIC</span> PyMC hierarchical intervals on simulated links</td>
-                  <td>Fitted directly to your firm’s verified contract-to-dispute history</td>
-                </tr>
-              </tbody>
-            </table>
+            <div className="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Layer</th><th>Status in this demo</th><th>What changes in a Firm Beta</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Contracts &amp; Wording Families</strong></td>
+                    <td><span className="badge badge-real">REAL</span> 515 CUAD SEC contracts, 153 wording families</td>
+                    <td>Populated from your firm’s DMS / precedent library</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Disputes &amp; Severity Bands</strong></td>
+                    <td><span className="badge badge-real">REAL</span> 1.22M US FJC + ASBCA + CourtListener disputes</td>
+                    <td>Linked to your firm’s matter &amp; litigation outcomes</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Exposure Rates &amp; Dollar Intervals</strong></td>
+                    <td><span className="badge badge-synth">SYNTHETIC</span> PyMC hierarchical intervals on simulated links</td>
+                    <td>Fitted directly to your firm’s verified contract-to-dispute history</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </>
       )}
@@ -677,6 +720,7 @@ function FirmBeta() {
 export default function App() {
   return (
     <BrowserRouter>
+      <a href="#main-content" className="skip-link">Skip to content</a>
       <header className="topbar">
         <div className="topbar-inner">
           <div className="brand">
@@ -691,7 +735,7 @@ export default function App() {
           </nav>
         </div>
       </header>
-      <main>
+      <main id="main-content">
         <Routes>
           <Route path="/" element={<DraftAnalyzer />} />
           <Route path="/patterns" element={<WordingExplorer />} />

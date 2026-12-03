@@ -86,44 +86,52 @@ export function FlagCard({
       )}
 
       {res.pattern_id != null && (
-        <div style={{ margin: '0.6rem 0' }}>
-          <button type="button" className="chip" onClick={toggleProvenance} disabled={loadingProv}>
+        <div style={{ margin: '0.75rem 0' }}>
+          <button
+            type="button"
+            className="chip"
+            aria-expanded={Boolean(detail)}
+            onClick={toggleProvenance}
+            disabled={loadingProv}
+          >
             {loadingProv
               ? 'Loading provenance...'
               : detail
                 ? 'Hide underlying CUAD contracts'
                 : 'Inspect underlying CUAD contracts (provenance)'}
           </button>
-          {provErr && <p className="error">{provErr}</p>}
+          {provErr && <p className="error" role="alert">{provErr}</p>}
           {detail && (
-            <div className="card" style={{ marginTop: '0.6rem', background: '#fafbfd' }}>
+            <div className="card-subtle">
               <h4 style={{ marginTop: 0 }}>
                 Source clauses in this wording family ({detail.members.length} shown of {detail.pattern.member_count})
               </h4>
               {detail.members.length === 0 ? (
                 <p className="muted">No member clauses recorded in this mode.</p>
               ) : (
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Contract (CUAD / SEC)</th>
-                      <th>Similarity</th>
-                      <th>Clause excerpt</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {detail.members.slice(0, 6).map((m) => (
-                      <tr key={m.clause_id}>
-                        <td>
-                          <strong>{m.contract_title}</strong>
-                          {m.governing_law && <div className="muted">{m.governing_law}</div>}
-                        </td>
-                        <td>{m.similarity.toFixed(3)}</td>
-                        <td>{m.text.length > 260 ? m.text.slice(0, 260) + '…' : m.text}</td>
+                <div className="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Contract (CUAD / SEC)</th>
+                        <th>Similarity</th>
+                        <th>Clause excerpt</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody>
+                      {detail.members.slice(0, 6).map((m) => (
+                        <tr key={m.clause_id}>
+                          <td>
+                            <strong>{m.contract_title}</strong>
+                            {m.governing_law && <div className="muted">{m.governing_law}</div>}
+                          </td>
+                          <td>{m.similarity.toFixed(3)}</td>
+                          <td>{m.text.length > 260 ? m.text.slice(0, 260) + '…' : m.text}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               )}
             </div>
           )}
@@ -173,34 +181,36 @@ export function FlagCard({
       {res.alternatives && res.alternatives.length > 0 && (
         <details>
           <summary>Alternative wording families in {res.clause_type} ({res.alternatives.length})</summary>
-          <table>
-            <thead>
-              <tr>
-                <th>Wording family</th>
-                <th>Clauses</th>
-                <th>Rate (90% CI)</th>
-                <th>Median loss</th>
-              </tr>
-            </thead>
-            <tbody>
-              {res.alternatives.map((a) => (
-                <tr key={a.pattern_id}>
-                  <td>{a.label}</td>
-                  <td>{a.member_count}</td>
-                  <td>
-                    {pct(a.rate_per_contract_year)} ({pct(a.rate_interval_90[0])}–{pct(a.rate_interval_90[1])})
-                  </td>
-                  <td>{a.severity_median != null ? usd(a.severity_median) : 'n/a'}</td>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Wording family</th>
+                  <th>Clauses</th>
+                  <th>Rate (90% CI)</th>
+                  <th>Median loss</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {res.alternatives.map((a) => (
+                  <tr key={a.pattern_id}>
+                    <td>{a.label}</td>
+                    <td>{a.member_count}</td>
+                    <td>
+                      {pct(a.rate_per_contract_year)} ({pct(a.rate_interval_90[0])}–{pct(a.rate_interval_90[1])})
+                    </td>
+                    <td>{a.severity_median != null ? usd(a.severity_median) : 'n/a'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </details>
       )}
 
       <p className="muted">Adjusted for: {res.covariates_adjusted?.join(', ') || 'nothing'}.</p>
       <h4>Caveats</h4>
-      <ul>{res.caveats?.map((c) => <li key={c}>{c}</li>)}</ul>
+      <ul className="caveats-list">{res.caveats?.map((c) => <li key={c}>{c}</li>)}</ul>
       <p className="muted">
         Sources: {res.sources?.disputes} disputes, {res.sources?.contracts} contracts.
         {res.model_run && ` Model run: ${res.model_run}.`}

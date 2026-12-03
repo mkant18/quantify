@@ -27,7 +27,7 @@ Michael chose "vercel.json + guard" for the blocking check. Five read-only area 
 
 | ID | Claim (observable) | Test | Screenshot | Status |
 |---|---|---|---|---|
-| R1 | Vercel project is Git-connected with Production Branch `main` (`vercel project inspect`; the `Vercel` status on `0f796df` landed 43 s after the commit). `vercel.json` now sets `git.deploymentEnabled.main: false`, and the build command exits 1 when `VERCEL_ENV=production` and any of `model.onnx`, `weights-0.bin`, `weights-1.bin` is missing | guard run in `sh` four ways (§4) | n/a | pass (local simulation; Vercel's own behaviour is confirmed only by the merge, see §6) |
+| R1 | Vercel project is Git-connected with Production Branch `main` (`vercel project inspect`; the `Vercel` status on `0f796df` landed 43 s after the commit). `vercel.json` now sets `git.deploymentEnabled.main: false`, and the build script `vercel-build.sh` exits 1 when `VERCEL_ENV=production` and any of `model.onnx`, `weights-0.bin`, `weights-1.bin` is missing | guard run in `sh` four ways (§4) | n/a | pass (local simulation; Vercel's own behaviour is confirmed only by the merge, see §6) |
 | R2 | After a good read of 9.9, a failing read returns 9.9, not 0; a never-read total stays 0 (no table before 0008: no cap, as documented) | `pipeline/tests/test_spend.py::test_month_to_date_keeps_the_last_total_when_a_read_fails` | n/a | pass |
 | R3 | `record` with a string usage, a non-numeric, NaN, infinite or negative cost, or non-numeric tokens does not raise, counts the call and stores a finite cost ≥ 0; a priced model with no tokens and no cost is `unpriced`, not `list_price` | `test_spend.py::test_record_never_raises_and_never_stores_a_bad_cost` (6 cases), `::test_priced_model_without_tokens_or_cost_is_unpriced` | n/a | pass |
 | R4 | A second thread's `_ensure_vector` returns only after the first thread's registration has finished | `pipeline/tests/test_patterns.py::test_ensure_vector_waits_for_registration_to_finish` | n/a | pass |
@@ -73,7 +73,9 @@ is bypassed; failure wrapping fails with `DID NOT RAISE ModelUnavailable` when `
 Web: `node web/scripts/check-chunk.ts` → `chunk self-check ok`; `node web/scripts/check-chunk-edges.ts` →
 `chunk edge self-check ok`; `npm run build` → `✓ built`.
 
-Build guard, run with `sh` from the `buildCommand` string in `vercel.json`:
+Build guard, `sh vercel-build.sh`. The first push put the guard inline in `buildCommand`; Vercel failed that deployment
+with a project-configuration error (the field was 398 characters; its limit is most likely 256, not confirmed), so the
+guard moved into a script. `.gitattributes` keeps the script LF for CLI uploads from Windows:
 
 ```
 no model,  VERCEL_ENV=production → "Refusing a production build…"  exit 1
@@ -92,7 +94,7 @@ one weight file missing, production → "Refusing…"                  exit 1
 | Mocked where the real thing could run | F3's test uses a fake connection and a slow fake `register_vector` (the real gap is a few statements wide and cannot be hit on demand); F5 uses a counting stub for the classifier |
 | Error swallowing, silent fallbacks | `spend.record` now swallows unparseable usage and records the call as `unpriced` at $0: deliberate, a billed call must not fail on metering, and the row is visible in `cost_basis`. `month_to_date` keeps the last total on a read error (logged) |
 | Config diverging from production | `vercel.json`: Git deployments off for `main`; production changes only by CLI deploy. Preview builds from Git still run and still lack the model |
-| Files beyond the request | `conftest.py` (R9) |
+| Files beyond the request | `conftest.py` (R9); `vercel-build.sh` and `.gitattributes` (R1) |
 | Requirements not implemented | none of R1 to R9. Review findings left unfixed are listed in §6 |
 
 ## 6. Not verified, and confirmed findings not fixed

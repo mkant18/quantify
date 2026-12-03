@@ -4,7 +4,7 @@ Base: e86aa05e387a86900403f740a230c0623a9446b6, isolated codex/contract-benchmar
 
 ## Software verification
 
-144 Python tests passed (30.63 seconds). Includes actual FastAPI routing with injected typed responses, multi-paragraph context, clean/insufficient/unsupported/error states, strict score joins, required detector/prompt/backend provenance and malformed outputs, cache reuse without gold access, holdout dispatch gate, persistent budget stops, and the heading/fallback fixes. Tuning run/score and HTTP smoke loading now use explicit split-specific shard lists; tests prove they do not open holdout input or gold paths. Insufficient-context scoring counts both positive and negative definitive claims as overreach, with separate error/unsupported decision counts. These deterministic checks do not establish model accuracy.
+145 Python tests passed (24.25 seconds). Includes actual FastAPI routing with injected typed responses, multi-paragraph context, clean/insufficient/unsupported/error states, strict score joins, required detector/prompt/backend provenance and malformed outputs, cache reuse without gold access, holdout dispatch gate, persistent budget stops, and the heading/fallback fixes. Tuning run/score and HTTP smoke loading now use explicit split-specific shard lists; tests prove they do not open holdout input or gold paths. Insufficient-context scoring counts both positive and negative definitive claims as overreach, with separate error/unsupported decision counts. Typed rule-reason confirmation is now explicit in prompt version defects-1.1; an unsubstantiated reason cannot become a present finding. These deterministic checks do not establish model accuracy.
 
 The existing self-test entry point successfully invokes the corpus validator. Final corpus acceptance remains pending authoring/review. Compact live scorecards are in live-scorecards.json; raw provider outputs remain ignored locally.
 
@@ -29,3 +29,7 @@ Total across the initial probe and both HTTP checks: 34 requests, 161,210 report
 ## Remaining
 
 Complete 1,560-case corpus, sole-reviewer acceptance, final quota/source/offset/split/duplicate checks, final delivery. No publication or production deployment performed.
+
+## Typed-reason follow-up pending
+
+A requirement audit added typed confirmation of the rule-specific defect reason, alongside existing evidence choices. A two-case development HTTP follow-up (A-0004 and B-0071, tuning only) is preflighted at a conservative aggregate upper bound of $3.651413892 including prior usage, at most14 additional provider requests, using the same ledger and original $5/60-request caps. No retries or holdout evaluation. Preflight evidence: .cache/contract-eval/reason-preflight.json.

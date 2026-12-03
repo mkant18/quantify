@@ -8,7 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from pipeline.eval.common import ROOT, clauses, digest, input_hash, read_json
 
-PROMPT_VERSION = "defects-1.0"
+PROMPT_VERSION = "defects-1.1"
 THRESHOLD = 0.5
 
 
@@ -157,12 +157,23 @@ class DefectDetector:
                         f"For defect {rule['id']} on target {part['id']}, select an additional clause needed to establish the defect "
                         "(for example the contradictory cross-reference or exception), or none if the primary clause suffices.",
                         [p["id"] for p in parts] + ["none"])
+                    locations[key + "_reason"] = choice(
+                        f"Confirm the precise reason for candidate defect {rule['id']} on target {part['id']}, "
+                        "using the entire document, brief, facts and authority exceptions. Select rule_reason only when "
+                        "that reason is established; otherwise select unsubstantiated. Do not infer a reason from clause type alone.",
+                        ["rule_reason", "unsubstantiated"],
+                        {"rule_reason": rule["reason"], "unsubstantiated": "The supplied context does not establish this reason."})
             evidence = self.ask(state, locations) if locations else {}
-            raw.append({"stage": "evidence", "answers": evidence})
+            raw.append({"stage": "evidence_and_reason", "answers": evidence})
             if set(evidence) != set(locations):
                 raise ValueError("missing or unexpected evidence answers")
             by_id = {p["id"]: p for p in parts}
             for key, (rule, part, item) in positives.items():
+                reason, reason_p = selected(evidence[key + "_reason"], {"rule_reason", "unsubstantiated"})
+                if reason != "rule_reason" or reason_p < THRESHOLD:
+                    findings.append({**item, "status": "insufficient_context", "probability": None,
+                                     "reason": "The candidate defect reason is not established by the supplied context."})
+                    continue
                 location, p = selected(evidence[key], set(by_id) | {"missing_protection", "ungrounded"})
                 if location == "ungrounded" or p < THRESHOLD:
                     findings.append({**item, "status": "insufficient_context", "probability": None,
@@ -177,7 +188,7 @@ class DefectDetector:
                         spans.append(extra)
                 findings.append({**item, "status": "present", "evidence": spans,
                                  "evidence_kind": "omission_scope" if location == "missing_protection" else "clause",
-                                 "reason": rule["reason"]})
+                                 "reason_code": rule["id"], "reason": rule["reason"]})
             status = "completed"
         except Exception as exc:
             existing = {(x["rule_id"], x["clause_id"]) for x in findings}

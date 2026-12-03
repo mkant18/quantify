@@ -37,10 +37,12 @@ class Client:
         result = {}
         for k, q in questions.items():
             if q["type"] == "noul":
-                result[k] = {"noul": .9 if self.mode == "positive" else .1}
+                result[k] = {"noul": .9 if self.mode in {"positive", "reason_missing"} else .1}
             else:
                 choices = q["criteria"]
                 picked = ("insufficient_context" if self.mode == "missing" else "assessable") if "assessable" in choices else "c1"
+                if "rule_reason" in choices:
+                    picked = "unsubstantiated" if self.mode == "reason_missing" else "rule_reason"
                 result[k] = {"choice": picked, "probabilities": {v: float(v == picked) for v in choices}}
         return result
 
@@ -74,6 +76,7 @@ def test_api_real_route_and_complete_context(registry, monkeypatch):
     assert len(client.seen[0]["clauses"]) == 2
     assert client.seen[0]["text"] == payload["text"] and "raw" not in r
     assert r["findings"][0]["evidence"] == [{"start": 0, "end": 35}]
+    assert r["findings"][0]["reason_code"] == "NOTICE"
     assert TestClient(main.app).post("/defects", json={**payload, "labels": []}).status_code == 422
 
 
@@ -81,6 +84,14 @@ def test_api_real_route_and_complete_context(registry, monkeypatch):
 def test_clean_and_missing_context(registry, mode, status):
     r = DefectDetector(Client(mode), registry).analyze(DefectInput(text="A clause", brief="A brief"))
     assert r["status"] == "completed" and r["findings"][0]["status"] == status
+
+
+def test_positive_probability_cannot_bypass_typed_reason(registry):
+    r = DefectDetector(Client("reason_missing"), registry).analyze(DefectInput(text="A clause", brief="A brief"))
+    assert r["status"] == "completed"
+    assert r["findings"][0]["status"] == "insufficient_context"
+    assert r["findings"][0]["probability"] is None
+    assert r["raw"][-1]["answers"]["q0_reason"]["choice"] == "unsubstantiated"
 
 
 def test_failures_are_errors_not_clean(registry, monkeypatch):

@@ -52,7 +52,7 @@ doppler run -p quantify -c dev -- python -m uvicorn api.main:app --host 127.0.0.
 python -m pipeline.eval.smoke_http --ids A-0004,A-0016,A-0019
 ```
 
-The detector first resolves applicability and context per rule/clause, then decides defect presence, then selects typed evidence locations. Every stage receives full supplied document context. Legal checks use the shared source catalogue and supplied facts, not hidden case answers. Results are bounded synthetic-rule assessments, not general enforceability opinions or dispute-risk estimates.
+The detector first resolves applicability and context per rule/clause, then decides defect presence, then confirms a typed rule-specific reason and selects typed evidence locations. A positive probability alone cannot bypass reason confirmation; an unsubstantiated reason produces an explicit abstention. Present findings include a stable reason_code. Every stage receives full supplied document context. Legal checks use the shared source catalogue and supplied facts, not hidden case answers. Results are bounded synthetic-rule assessments, not general enforceability opinions or dispute-risk estimates.
 
 ## Integration limits
 

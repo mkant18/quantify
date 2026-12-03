@@ -70,6 +70,7 @@ def test_score_through_postgres_patterns_and_estimates(db):
             self.label = label
 
         def classify(self, text, labels=None):
+            assert labels is None  # Do not force out-of-scope clauses into one of the indexed types.
             return {"label": self.label, "score": 0.9, "backend": "stub"}
 
     cap = {"text": "In no event shall liability exceed the fees paid in the prior 12 months."}
@@ -90,6 +91,12 @@ def test_score_through_postgres_patterns_and_estimates(db):
     r = c.post("/score", json=cap).json()
     assert r["matched"] and r["pattern_id"] == pid and "encoder_classification" not in r
     assert not c.post("/score", json={"text": "The total liability of the supplier shall not exceed the fees."}).json()["matched"]
+    main._repo._embedder = False
+    result = c.post("/score", json=cap).json()
+    assert result["matched"] and result["matching_method"] == "keyword" and "similarity" not in result
+    assert result["verification"]["status"] == "single_model"
+    uncapped = c.post("/score", json={"text": "Nothing in this agreement shall limit liability for gross negligence; the aggregate liability cap shall not apply."}).json()
+    assert not uncapped["matched"]  # No estimates for that type in this scratch DB: never fall through to Cap On Liability.
 
 
 def test_review_flow_on_postgres(db):
@@ -201,3 +208,56 @@ def test_overview_patterns_and_analyze_postgres(db):
     res = c.post("/analyze", json={"text": contract}).json()
     assert res["total_clauses"] == 2 and res["flagged_count"] == 1 and res["abstained_count"] == 1
     assert res["clauses"][0]["flag"]["clause_type"] == "Cap On Liability"
+
+
+
+def test_graph_memory_repo():
+    main._repo = MemoryRepo()
+    c = TestClient(main.app)
+    g = c.get("/graph").json()
+    assert "nodes" in g and "edges" in g and any(n["kind"] == "family" for n in g["nodes"])
+
+
+def test_review_write_gating(monkeypatch, c):
+    monkeypatch.setenv("REVIEW_WRITE_TOKEN", "secret-demo-token")
+    assert c.get("/health").json()["write_gated"] is True
+    assert c.post("/review/1/approve").status_code == 401
+    assert c.post("/review/1/approve", headers={"X-Review-Token": "wrong"}).status_code == 401
+    r = c.post("/review/1/approve", headers={"X-Review-Token": "secret-demo-token"})
+    assert r.status_code == 200 and r.json()["status"] == "approved"
+    assert c.post("/review/1/reopen").status_code == 401
+    assert c.get("/review?status=approved").json()[0]["id"] == 1
+    reopened = c.post("/review/1/reopen", headers={"Authorization": "Bearer secret-demo-token"})
+    assert reopened.status_code == 200 and reopened.json()["status"] == "proposed"
+    assert c.get("/review/summary").json() == {"proposed": 2, "approved": 0, "rejected": 0, "edited": 0}
+
+
+def test_hosted_writes_fail_closed_without_token(monkeypatch, c):
+    monkeypatch.delenv("REVIEW_WRITE_TOKEN", raising=False)
+    monkeypatch.setenv("VERCEL", "1")
+    for action in ("approve", "reject", "edit", "reopen"):
+        assert c.post(f"/review/1/{action}", json={}).status_code == 503
+    assert c.get("/review").json()[0]["status"] == "proposed"
+
+
+def test_review_invalid_evidence_does_not_mutate(c):
+    assert c.post("/review/1/edit", json={"evidence_text": "  ", "role": "primary"}).status_code == 422
+    assert c.post("/review/1/edit", json={"evidence_start": 9, "evidence_end": 2}).status_code == 422
+    assert c.get("/review").json()[0]["status"] == "proposed"
+
+
+def test_vercel_api_prefix_stripping(c):
+    from api.index import app as vercel_app
+    vc = TestClient(vercel_app)
+    assert vc.get("/api/health").json()["status"] == "ok"
+    assert vc.get("/health").json()["status"] == "ok"
+    assert vc.get("/api/index.py?__vpath=/review&status=rejected").json() == []
+    assert vc.get("/api/index.py?__vpath=/patterns/nonexistent-id").status_code == 404
+
+
+def test_memory_fallback_does_not_invent_vector_similarity(c):
+    result = c.post("/score", json={"text": "Aggregate liability shall not exceed fees paid."}).json()
+    assert result["matched"] and result["clause_type"] == "Cap On Liability"
+    assert result["matching_method"] == "keyword" and "similarity" not in result
+    assert result["model_run"] == "SYNTHETIC-fallback"
+    assert "invented" in result["explanation"]

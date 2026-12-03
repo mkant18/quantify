@@ -1,4 +1,23 @@
-export const API = import.meta.env.VITE_API_URL ?? 'http://localhost:8000'
+export const API = import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? 'http://localhost:8000' : '/api')
+
+const REVIEW_TOKEN_KEY = 'quantify_review_token'
+
+export function getReviewToken(): string {
+  try {
+    return sessionStorage.getItem(REVIEW_TOKEN_KEY) ?? ''
+  } catch {
+    return ''
+  }
+}
+
+export function setReviewToken(token: string): void {
+  try {
+    if (token) sessionStorage.setItem(REVIEW_TOKEN_KEY, token)
+    else sessionStorage.removeItem(REVIEW_TOKEN_KEY)
+  } catch {
+    // ignore storage errors
+  }
+}
 
 export type AlternativePattern = {
   pattern_id: number | string
@@ -16,6 +35,8 @@ export type Score = {
   clause_type?: string
   pattern_label?: string
   similarity?: number
+  matching_method?: 'keyword' | 'embedding'
+  margin?: number | null
   exemplar?: string | null
   explanation?: string
   model_run?: string
@@ -26,6 +47,7 @@ export type Score = {
   sources?: { disputes: number; contracts: number }
   alternatives?: AlternativePattern[]
   encoder_classification?: { label: string; score: number; backend: string }
+  verification?: { status: 'verified' | 'divergent' | 'single_model'; summary: string }
   unusual_wording?: boolean
 }
 
@@ -55,6 +77,16 @@ export type SpecialistExtraction = {
 export type SpecialistsResponse = {
   classifications: SpecialistClassification[]
   extractions: SpecialistExtraction[]
+  consensus?: {
+    top_label: string | null
+    agreement_count: number
+    active_models: number
+    total_models: number
+    amounts_verified: number
+    amounts_total: number
+    dates_verified: number
+    dates_total: number
+  }
   note?: string
 }
 
@@ -116,7 +148,71 @@ export type ReviewItem = {
   severity_confidence?: number | null
   severity_model?: string | null
   severity_uncertain?: boolean
+  contract_title?: string | null
+  clause_type?: string | null
+  created_by?: string | null
+  pattern_id?: number | string | null
+  pattern_label?: string | null
 }
+
+export const MODEL_GUIDE: { id: string; name: string; kind: string; job: string; details: string }[] = [
+  {
+    id: 'qwen3-embed',
+    name: 'Qwen3-Embedding-0.6B',
+    kind: 'Local Embedding',
+    job: 'Matches your draft clause to known CUAD wording families',
+    details: 'Retrieves a wording family within the classifier-selected clause type. Local matching abstains below 0.40 similarity and marks results below 0.60 as unusual. Without the classifier, retrieval requires 0.60. The hosted demo uses keywords when no embedding worker is configured.',
+  },
+  {
+    id: 'legal-bert-cuad',
+    name: 'legal-bert-base-cuad',
+    kind: 'Local Fine-Tuned Encoder',
+    job: 'Selects the clause type before family retrieval',
+    details: 'A Legal-BERT encoder fine-tuned on CUAD clauses. It selects from all CUAD types; types without indexed families abstain. Its output guides retrieval and is not independent verification of that retrieval.',
+  },
+  {
+    id: 'roberta-cuad',
+    name: 'roberta-large-cuad',
+    kind: 'Local Fine-Tuned Encoder',
+    job: 'High-capacity CUAD clause-type classification',
+    details: 'A larger RoBERTa-Large model fine-tuned on CUAD clauses. Cross-checks Legal-BERT and the embedding matcher on ambiguous or multi-part clauses.',
+  },
+  {
+    id: 'jev',
+    name: 'Jev (jev-1.14.0)',
+    kind: 'TypeSafe API',
+    job: 'Typed legal classification, dispute linking & severity banding',
+    details: 'TypeSafe structured legal model that classifies clauses, proposes links between ASBCA/court disputes and contract clauses, and estimates dollar severity bands.',
+  },
+  {
+    id: 'scaledown',
+    name: 'ScaleDown Classify & Extract',
+    kind: 'OpenRouter API',
+    job: 'Hosted typed classification & verbatim fact extraction',
+    details: 'Classifies clause types and extracts verbatim parties, dates, and dollar amounts from text—verifying every extracted amount actually appears in the source.',
+  },
+  {
+    id: 'laya',
+    name: 'Laya (laya-typed-decisions)',
+    kind: 'Local Fallback',
+    job: 'Zero-egress typed-decision classification',
+    details: 'Runs locally without external API calls when a firm requires 100% on-premises inference for typed decisions.',
+  },
+  {
+    id: 'gliner2',
+    name: 'GLiNER2 (fastino/gliner2-base-v1)',
+    kind: 'Local Extractor',
+    job: 'Zero-egress entity extraction (parties, dates, amounts)',
+    details: 'Extracts structured entities locally from clauses and dispute opinions without sending text to any external LLM.',
+  },
+  {
+    id: 'pymc',
+    name: 'PyMC Hierarchical Model',
+    kind: 'Local Bayesian Stats',
+    job: 'Computes dispute rates & dollar intervals with uncertainty',
+    details: 'Fits hierarchical Bayesian estimates (currently on synthetic outcomes) with 90% and 95% credible intervals so rare wording families shrink toward their clause-type baseline.',
+  },
+]
 
 export type ReviewSummary = Record<'proposed' | 'approved' | 'rejected' | 'edited', number>
 
@@ -143,9 +239,14 @@ export const pct = (x: number) => `${(x * 100).toFixed(1)}%`
 export const usd = (x: number) => `$${Math.round(x).toLocaleString()}`
 
 export async function callApi<T>(path: string, body?: unknown): Promise<T> {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' }
+  const tok = getReviewToken()
+  if (tok && path.startsWith('/review/')) {
+    headers['X-Review-Token'] = tok
+  }
   const r = await fetch(API + path, {
     method: body === undefined ? 'GET' : 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: body === undefined ? undefined : JSON.stringify(body),
   })
   if (!r.ok) throw new Error(`${r.status} ${r.statusText}`)

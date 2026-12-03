@@ -17,7 +17,7 @@ def _head(text: str, at: int, token_end: int) -> str:
 
 
 def split_clauses(text: str) -> list[dict]:
-    """One clause per numbered heading, at a line start or inline after a sentence end. No nesting, no unnumbered headings."""
+    """One clause per numbered heading, at a line start or inline after a sentence end. Without numbered headings, blank lines delimit paragraphs."""
     starts, pos = {}, 0
     for line in text.splitlines(keepends=True):
         m = HEADING.match(line.rstrip("\r\n"))
@@ -32,6 +32,18 @@ def split_clauses(text: str) -> list[dict]:
     if starts and text[:starts[0][0]].strip() == "":
         starts[0] = (0, starts[0][1])  # leading whitespace belongs to the first clause
     if not starts:
+        paras = [m for m in re.finditer(r"[^\n](?:[^\n]|\n(?!\s*\n))*", text) if m.group(0).strip()]
+        if len(paras) > 1:
+            return [
+                {
+                    "position": i,
+                    "heading": m.group(0).split(".", 1)[0].strip()[:80] if "." in m.group(0)[:85] else None,
+                    "text": m.group(0).strip(),
+                    "start": m.start(),
+                    "end": m.end(),
+                }
+                for i, m in enumerate(paras)
+            ]
         return [{"position": 0, "heading": None, "text": text.strip(), "start": 0, "end": len(text)}] if text.strip() else []
     return [
         {"position": i, "heading": head, "text": text[s:e].strip(), "start": s, "end": e}

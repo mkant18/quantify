@@ -1,10 +1,13 @@
 import { useEffect, useState, type ChangeEvent } from 'react'
-import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, NavLink, Route, Routes, useSearchParams } from 'react-router-dom'
 import {
   CLAUSE_PRESETS,
+  MODEL_GUIDE,
   SAMPLE_US_CONTRACT,
   callApi,
+  getReviewToken,
   pct,
+  setReviewToken,
   usd,
   type AnalyzeResponse,
   type Overview,
@@ -17,6 +20,7 @@ import {
 } from './api'
 import { FlagCard } from './components/FlagCard'
 import { GraphView } from './components/GraphView'
+import { HowToUse } from './components/HowToUse'
 
 function DraftAnalyzer() {
   const [mode, setMode] = useState<'single' | 'contract'>('single')
@@ -85,9 +89,33 @@ function DraftAnalyzer() {
     <section>
       <h2>Draft Analyzer</h2>
       <p className="lead">
-        Check a single clause or scan an entire US commercial contract draft against 166 real CUAD wording families
-        using local embeddings. Unrelated clauses abstain honestly instead of forcing a flag.
+        Check a single clause or scan an entire US commercial contract draft against real CUAD wording families.
+        Unrelated clauses abstain honestly instead of forcing a flag.
       </p>
+
+      <details className="card" style={{ padding: '0.85rem 1.25rem' }}>
+        <summary style={{ cursor: 'pointer', fontWeight: 600 }}>
+          What happens when you click Check vs. Run Live Specialist Panel?
+        </summary>
+        <div className="split-grid" style={{ marginTop: '0.75rem' }}>
+          <div className="metric-box">
+            <div className="metric-title">1. Check / Analyze full contract (Primary Pipeline)</div>
+            <p className="muted" style={{ marginBottom: 0 }}>
+              When local models are available, <code>legal-bert-base-cuad</code> selects the clause type and
+              <code> Qwen3-Embedding-0.6B</code> retrieves a family within that type. The hosted demo uses a
+              labeled keyword fallback when those models are unavailable. All risk and loss figures are synthetic.
+            </p>
+          </div>
+          <div className="metric-box">
+            <div className="metric-title">2. Run Live Specialist Panel (Multi-Model Cross-Check)</div>
+            <p className="muted" style={{ marginBottom: 0 }}>
+              Runs all available specialist models side-by-side: local CUAD encoders (<code>legal-bert-base-cuad</code>{' '}
+              and <code>roberta-large-cuad</code>), local typed-decision &amp; entity models (<code>Laya</code>,{' '}
+              <code>GLiNER2</code>), and keyed APIs (<code>Jev</code>, <code>ScaleDown</code>) for verbatim fact extraction.
+            </p>
+          </div>
+        </div>
+      </details>
 
       <div className="card">
         <div className="toolbar">
@@ -213,9 +241,24 @@ function DraftAnalyzer() {
             </div>
             <h3>Live Multi-Model Consensus &amp; Fact Extraction</h3>
             <p className="muted">
-              Real-time execution across keyed APIs (<code>Jev</code>, <code>ScaleDown</code>) and local fine-tuned weights (<code>legal-bert-base-cuad</code>, <code>Laya</code>, <code>GLiNER2</code>).
+              Side-by-side execution across local fine-tuned CUAD encoders (<code>legal-bert-base-cuad</code>,{' '}
+              <code>roberta-large-cuad</code>), local fallback/extractors (<code>Laya</code>, <code>GLiNER2</code>),
+              and keyed APIs (<code>Jev</code>, <code>ScaleDown</code>).
             </p>
             {specRes.note && <p className="muted">{specRes.note}</p>}
+            {specRes.consensus && specRes.consensus.active_models > 0 && (
+              <div className="verification-ok" style={{ marginBottom: '0.85rem' }}>
+                <strong>Verification Summary:</strong>{' '}
+                {specRes.consensus.agreement_count}/{specRes.consensus.active_models} active classifiers agree on{' '}
+                <strong>{specRes.consensus.top_label}</strong>
+                {specRes.consensus.amounts_total > 0 && (
+                  <> · {specRes.consensus.amounts_verified}/{specRes.consensus.amounts_total} extracted amounts verified verbatim in source</>
+                )}
+                {specRes.consensus.dates_total > 0 && (
+                  <> · {specRes.consensus.dates_verified}/{specRes.consensus.dates_total} dates verified verbatim</>
+                )}
+              </div>
+            )}
             {specRes.classifications.length > 0 && (
               <>
                 <h4>Clause Classification Consensus</h4>
@@ -224,20 +267,40 @@ function DraftAnalyzer() {
                     <thead>
                       <tr>
                         <th>Model</th>
+                        <th>Role in Quantify</th>
                         <th>Predicted Type</th>
                         <th>Score / Conf</th>
                         <th>Latency</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {specRes.classifications.map((c) => (
-                        <tr key={c.model}>
-                          <td><code>{c.model}</code></td>
-                          <td>{c.ok ? <strong>{c.label}</strong> : <span className="err-text">{c.error}</span>}</td>
-                          <td>{c.ok && c.score != null ? `${(c.score * 100).toFixed(1)}%` : '—'}</td>
-                          <td>{c.seconds != null ? `${c.seconds}s` : '—'}</td>
-                        </tr>
-                      ))}
+                      {specRes.classifications.map((c) => {
+                        const roleHint =
+                          c.model.includes('legal-bert') ? 'Local Legal-BERT fine-tuned on CUAD clauses' :
+                          c.model.includes('roberta-large') ? 'Local RoBERTa-Large fine-tuned on CUAD clauses' :
+                          c.model.includes('jev') ? 'TypeSafe legal classifier & dispute linker' :
+                          c.model.includes('scaledown') ? 'Hosted OpenRouter typed clause classifier' :
+                          c.model.includes('laya') ? 'Local zero-egress typed-decision fallback' :
+                          'Specialist classifier'
+                        const missingKey = !c.ok && c.error?.includes('not set')
+                        return (
+                          <tr key={c.model}>
+                            <td><code>{c.model}</code></td>
+                            <td className="muted">{roleHint}</td>
+                            <td>
+                              {c.ok ? (
+                                <strong>{c.label}</strong>
+                              ) : missingKey ? (
+                                <span className="badge badge-muted">Key not configured</span>
+                              ) : (
+                                <span className="err-text">{c.error}</span>
+                              )}
+                            </td>
+                            <td>{c.ok && c.score != null ? `${(c.score * 100).toFixed(1)}%` : '—'}</td>
+                            <td>{c.seconds != null ? `${c.seconds}s` : '—'}</td>
+                          </tr>
+                        )
+                      })}
                     </tbody>
                   </table>
                 </div>
@@ -272,28 +335,65 @@ function DraftAnalyzer() {
           </div>
         )}
       </div>
+      <details className="card" style={{ marginTop: '1rem' }}>
+        <summary style={{ cursor: 'pointer', fontWeight: 600 }}>
+          Model Guide: What each specialist model does (including Legal-BERT CUAD &amp; RoBERTa-Large CUAD)
+        </summary>
+        <div className="table-wrap" style={{ marginTop: '0.75rem' }}>
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Type</th>
+                <th>Role in Quantify</th>
+              </tr>
+            </thead>
+            <tbody>
+              {MODEL_GUIDE.map((m) => (
+                <tr key={m.id}>
+                  <td><strong>{m.name}</strong></td>
+                  <td><span className="badge badge-muted">{m.kind}</span></td>
+                  <td>{m.job} — <span className="muted">{m.details}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
     </section>
   )
 }
 
 function WordingExplorer() {
+  const [searchParams, setSearchParams] = useSearchParams()
+  const clauseType = searchParams.get('clause_type') ?? ''
+  const setClauseType = (ct: string) => {
+    setLoading(true)
+    if (ct) setSearchParams({ clause_type: ct })
+    else setSearchParams({})
+  }
+
   const [patterns, setPatterns] = useState<PatternSummary[]>([])
-  const [clauseType, setClauseType] = useState('')
+  const [types, setTypes] = useState<string[]>([])
   const [compareIds, setCompareIds] = useState<(number | string)[]>([])
   const [selected, setSelected] = useState<PatternDetail | null>(null)
   const [err, setErr] = useState('')
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    setLoading(true)
+    callApi<Overview>('/overview').then((overview) => setTypes(overview.clause_types.map((t) => t.clause_type)), (e) => setErr(String(e)))
+  }, [])
+
+  useEffect(() => {
+    let active = true
     const q = clauseType ? `?clause_type=${encodeURIComponent(clauseType)}` : ''
     callApi<PatternSummary[]>(`/patterns${q}`)
-      .then((rows) => { setPatterns(rows); setErr('') })
-      .catch((e) => setErr(String(e)))
-      .finally(() => setLoading(false))
+      .then((rows) => { if (active) { setPatterns(rows); setErr('') } })
+      .catch((e) => { if (active) setErr(String(e)) })
+      .finally(() => { if (active) setLoading(false) })
+    return () => { active = false }
   }, [clauseType])
 
-  const types = Array.from(new Set(patterns.map((p) => p.clause_type)))
   const toggleCompare = (id: number | string) => {
     setCompareIds((prev) =>
       prev.includes(id) ? prev.filter((x) => x !== id) : prev.length < 2 ? [...prev, id] : [prev[1], id],
@@ -313,8 +413,8 @@ function WordingExplorer() {
     <section>
       <h2>Wording Explorer &amp; Comparison</h2>
       <p className="lead">
-        Browse real CUAD wording families, inspect their underlying SEC-filed contracts, and compare two wordings
-        side-by-side by their dispute rate and exposure intervals.
+        Browse real CUAD wording families (clauses clustered by semantic similarity using <code>Qwen3-Embedding-0.6B</code>),
+        inspect their underlying SEC-filed contracts, and compare two wordings side-by-side by their dispute rate and exposure intervals.
       </p>
 
       {err && <p className="error" role="alert">{err}</p>}
@@ -461,48 +561,138 @@ function WordingExplorer() {
 }
 
 function ReviewQueue() {
-  const [status, setStatus] = useState<'proposed' | 'approved' | 'rejected' | 'edited'>('proposed')
+  const [searchParams, setSearchParams] = useSearchParams()
+  const rawStatus = searchParams.get('status')
+  const status: 'proposed' | 'approved' | 'rejected' | 'edited' =
+    rawStatus === 'approved' || rawStatus === 'rejected' || rawStatus === 'edited' ? rawStatus : 'proposed'
+  const setStatus = (st: 'proposed' | 'approved' | 'rejected' | 'edited') => {
+    if (st === 'proposed') setSearchParams({})
+    else setSearchParams({ status: st })
+  }
+
   const [items, setItems] = useState<ReviewItem[]>([])
   const [summary, setSummary] = useState<ReviewSummary | null>(null)
   const [err, setErr] = useState('')
+  const [editErr, setEditErr] = useState('')
+  const [lastAction, setLastAction] = useState<{ id: number; dispute: string; action: string } | null>(null)
   const [editing, setEditing] = useState<number | null>(null)
   const [draft, setDraft] = useState('')
   const [roleDraft, setRoleDraft] = useState('primary')
+  const [writeGated, setWriteGated] = useState(false)
+  const [tokenInput, setTokenInput] = useState(() => getReviewToken())
 
   const load = (st = status) => {
     callApi<ReviewItem[]>(`/review?status=${st}`).then(setItems, (e) => setErr(String(e)))
     callApi<ReviewSummary>('/review/summary').then(setSummary, () => {})
   }
 
+  useEffect(() => {
+    callApi<{ write_gated?: boolean }>('/health').then((h) => setWriteGated(Boolean(h.write_gated)), () => {})
+  }, [])
+
   useEffect(() => { load(status) }, [status])
 
-  const act = (id: number, action: string, body: unknown = {}) =>
-    callApi(`/review/${id}/${action}`, body).then(() => { setEditing(null); load(status) }, (e) => setErr(String(e)))
+  const act = (id: number, action: string, body: unknown = {}, disputeLabel?: string) => {
+    if (action === 'edit' && roleDraft !== 'none' && !draft.trim()) {
+      setEditErr('Please provide an evidence span from the decision (or set role to "none").')
+      return
+    }
+    setEditErr('')
+    callApi(`/review/${id}/${action}`, body).then(
+      () => {
+        setEditing(null)
+        setErr('')
+        if (disputeLabel && action !== 'reopen') setLastAction({ id, dispute: disputeLabel, action })
+        else if (action === 'reopen') setLastAction(null)
+        load(status)
+      },
+      (e) => setErr(String(e)),
+    )
+  }
 
   return (
     <section>
       <h2>Review queue ({items.length} {status === 'proposed' ? 'pending' : status})</h2>
-      <p>Model proposals linking real ASBCA decisions to contract clauses. None has been checked by a lawyer yet.</p>
+      <p className="lead">
+        Review AI-proposed links between <strong>ASBCA contract disputes</strong> and similarly worded
+        <strong> corpus clauses</strong>. The source contracts were not necessarily involved in the dispute.
+        Review decisions update the graph; displayed risk baselines remain synthetic.
+      </p>
 
-      <div className="card" style={{ padding: '0.75rem 1rem' }}>
-        <div className="segmented" role="tablist" aria-label="Review status filter">
-          {(['proposed', 'approved', 'rejected', 'edited'] as const).map((st) => (
-            <button
-              key={st}
-              type="button"
-              role="tab"
-              aria-selected={status === st}
-              className={status === st ? 'active' : ''}
-              onClick={() => setStatus(st)}
-            >
-              {st[0].toUpperCase() + st.slice(1)}
-              {summary ? ` (${summary[st] ?? 0})` : ''}
-            </button>
-          ))}
+      <div className="card" style={{ borderLeft: '4px solid var(--accent)', background: 'var(--accent-soft)' }}>
+        <h3 style={{ marginTop: 0 }}>What you are being asked to decide</h3>
+        <p style={{ marginTop: 0 }}>
+          For each item below, an AI model read a real dispute decision and proposed that a specific{' '}
+          <strong>similar corpus clause</strong> could help identify the wording at issue (<code>primary</code>, <code>contributing</code>,{' '}
+          <code>mentioned</code>, or <code>none</code>). This is a candidate wording link, not proof that its source contract was litigated.
+          Your decision updates the graph; it does not retrain a model:
+        </p>
+        <div className="decision-legend">
+          <div>
+            <span className="badge badge-real">Approve</span> Confirm the clause really played this role in the dispute based on the quoted evidence.
+          </div>
+          <div>
+            <span className="badge badge-synth">Reject</span> Mark as a false positive (this clause did not cause the dispute); excludes it from baselines.
+          </div>
+          <div>
+            <span className="badge badge-sim">Edit</span> Keep the link, but fix the causal role (e.g. primary &rarr; contributing) or refine the evidence span.
+          </div>
         </div>
       </div>
 
+      <div className="card" style={{ padding: '0.75rem 1rem' }}>
+        <div className="toolbar" style={{ marginBottom: 0 }}>
+          <div className="segmented" role="tablist" aria-label="Review status filter">
+            {(['proposed', 'approved', 'rejected', 'edited'] as const).map((st) => (
+              <button
+                key={st}
+                type="button"
+                role="tab"
+                aria-selected={status === st}
+                className={status === st ? 'active' : ''}
+                onClick={() => setStatus(st)}
+              >
+                {st[0].toUpperCase() + st.slice(1)}
+                {summary ? ` (${summary[st] ?? 0})` : ''}
+              </button>
+            ))}
+          </div>
+          {writeGated && (
+            <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.85rem' }}>
+              <span>Reviewer token:</span>
+              <input
+                type="password"
+                aria-label="Reviewer token"
+                placeholder="Enter token to unlock edits"
+                value={tokenInput}
+                onChange={(e) => {
+                  setTokenInput(e.target.value)
+                  setReviewToken(e.target.value)
+                }}
+                style={{ width: '13rem', padding: '0.25rem 0.5rem' }}
+              />
+              {tokenInput && <span className="badge badge-muted">Token entered</span>}
+            </label>
+          )}
+        </div>
+        {writeGated && !tokenInput && (
+          <p className="muted" style={{ margin: '0.5rem 0 0', fontSize: '0.85rem' }}>
+            Read-only preview — browse all proposals and ASBCA decision context freely, or enter the reviewer token above to approve, reject, or edit items.
+          </p>
+        )}
+      </div>
+
       {err && <p className="error" role="alert">{err}</p>}
+      {lastAction && (
+        <div className="verification-ok toolbar" role="status" aria-live="polite" style={{ marginBottom: '1rem' }}>
+          <span>
+            Marked <strong>{lastAction.dispute}</strong> as <strong>{lastAction.action}</strong>.
+          </span>
+          <button type="button" className="chip" onClick={() => act(lastAction.id, 'reopen')}>
+            Return to pending
+          </button>
+        </div>
+      )}
       {items.length === 0 && (
         <div className="empty-state">
           <p className="muted">Nothing {status === 'proposed' ? 'pending' : status}.</p>
@@ -516,12 +706,22 @@ function ReviewQueue() {
           <li key={i.id}>
             <div className="badge-row">
               {i.forum && <span className="badge badge-real">{i.forum}</span>}
-              <span className="badge badge-sim">role: {i.role}</span>
+              {i.clause_type && <span className="badge badge-real">{i.clause_type}</span>}
+              <span className="badge badge-sim">proposed role: {i.role}</span>
               <span className="badge badge-muted">confidence {i.confidence ?? 'n/a'}</span>
+              {i.created_by && <span className="badge badge-muted">proposed by {i.created_by}</span>}
             </div>
-            <p style={{ marginTop: 0 }}>
-              <strong>{i.dispute}</strong> ({i.role}, confidence {i.confidence ?? 'n/a'})
-            </p>
+
+            <div className="decision-prompt">
+              <strong>Decision context:</strong> Does{' '}
+              <strong>{i.dispute}</strong>
+              {i.contract_title ? (
+                <> (candidate wording from <em>{i.contract_title}</em>{i.pattern_label ? ` · ${i.pattern_label}` : ''})</>
+              ) : null}{' '}
+              support attributing a <strong>{i.role}</strong> role to this{' '}
+              {i.clause_type ? <strong>{i.clause_type}</strong> : 'contract'} clause?
+            </div>
+
             {i.severity_band && (
               <p className="severity">
                 Money at stake:{' '}
@@ -529,11 +729,21 @@ function ReviewQueue() {
                 (model {i.severity_model}, confidence {i.severity_confidence?.toFixed(2) ?? 'n/a'}; unchecked)
               </p>
             )}
-            <blockquote>{i.clause_text}</blockquote>
-            <p>Evidence span: <mark>{i.evidence_text}</mark></p>
+
+            <div className="split-grid" style={{ margin: '0.6rem 0' }}>
+              <div className="metric-box">
+                <div className="metric-title">Contract Clause Under Review</div>
+                <blockquote style={{ margin: 0 }}>{i.clause_text ?? 'No clause text linked (role: none).'}</blockquote>
+              </div>
+              <div className="metric-box">
+                <div className="metric-title">Evidence Span Quoted from Decision</div>
+                <p style={{ margin: 0 }}><mark>{i.evidence_text ?? 'No evidence span'}</mark></p>
+              </div>
+            </div>
+
             {i.decision_excerpt && (
               <details>
-                <summary>Read ASBCA decision context</summary>
+                <summary>Read broader {i.forum ?? 'ASBCA'} decision context</summary>
                 <blockquote>{i.decision_excerpt}</blockquote>
               </details>
             )}
@@ -547,24 +757,31 @@ function ReviewQueue() {
                   <option value="none">none (not attributable)</option>
                 </select>
                 <label htmlFor={`ev-${i.id}`} style={{ marginTop: '0.6rem' }}>Edited evidence span</label>
-                <input id={`ev-${i.id}`} name="evidence_text" autoComplete="off" value={draft} onChange={(e) => setDraft(e.target.value)} />
+                <input id={`ev-${i.id}`} name="evidence_text" autoComplete="off" value={draft} onChange={(e) => { setDraft(e.target.value); setEditErr('') }} />
+                {editErr && <p className="error" role="alert" style={{ marginTop: '0.4rem', marginBottom: 0 }}>{editErr}</p>}
                 <div className="actions-row">
-                  <button type="button" className="primary" onClick={() => act(i.id, 'edit', { evidence_text: draft, role: roleDraft })}>
+                  <button type="button" className="primary" onClick={() => act(i.id, 'edit', { evidence_text: draft, role: roleDraft }, i.dispute)}>
                     Save edit
                   </button>
-                  <button type="button" onClick={() => setEditing(null)}>Cancel</button>
+                  <button type="button" onClick={() => { setEditing(null); setEditErr('') }}>Cancel</button>
                 </div>
               </div>
             ) : (
-              status === 'proposed' && (
+              status === 'proposed' ? (
                 <div className="actions-row">
-                  <button type="button" className="approve" onClick={() => act(i.id, 'approve')}>Approve</button>
-                  <button type="button" className="reject" onClick={() => act(i.id, 'reject')}>Reject</button>
+                  <button type="button" className="approve" onClick={() => act(i.id, 'approve', {}, i.dispute)}>Approve</button>
+                  <button type="button" className="reject" onClick={() => act(i.id, 'reject', {}, i.dispute)}>Reject</button>
                   <button
                     type="button"
-                    onClick={() => { setEditing(i.id); setDraft(i.evidence_text ?? ''); setRoleDraft(i.role) }}
+                    onClick={() => { setEditing(i.id); setDraft(i.evidence_text ?? ''); setRoleDraft(i.role); setEditErr('') }}
                   >
                     Edit
+                  </button>
+                </div>
+              ) : (
+                <div className="actions-row">
+                  <button type="button" className="chip" onClick={() => act(i.id, 'reopen')}>
+                    Reopen to pending
                   </button>
                 </div>
               )
@@ -736,6 +953,7 @@ export default function App() {
             <NavLink to="/graph">Graph</NavLink>
             <NavLink to="/review">Review queue</NavLink>
             <NavLink to="/pilot">Firm Beta &amp; Graph</NavLink>
+            <NavLink to="/guide">How to use this</NavLink>
           </nav>
         </div>
       </header>
@@ -746,6 +964,7 @@ export default function App() {
           <Route path="/graph" element={<GraphView />} />
           <Route path="/review" element={<ReviewQueue />} />
           <Route path="/pilot" element={<FirmBeta />} />
+          <Route path="/guide" element={<HowToUse />} />
         </Routes>
       </main>
     </BrowserRouter>

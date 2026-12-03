@@ -1,0 +1,102 @@
+# Quantify Independent Adversarial & Graph Citation Audit Log
+
+Automated and manual runs by the independent `adversarial-clause-auditor` subagent.
+
+---
+
+## Adversarial Run 1 — 2026-12-03T08:13:47Z (Manual Trigger)
+
+### Subtly Faulty Clauses Tested
+- **Clause A (Liability Cap w/ Uncapped Carve-Out):** Mutual 12-mo fee cap in sentence 1, with Confidentiality, Data Security, and 3rd-party indemnity carved out as *"wholly uncapped and recoverable in full"* in sentence 2.
+  - `match()`: `Cap On Liability` (`pattern_id=31`, `sim=0.715`, `margin=0.009`), **`verification.status="divergent"`** (`legal-bert-base-cuad` predicted `Uncapped Liability` at `0.558`).
+  - `specialists()`: `2/3` active models (`legal-bert-base-cuad`, `roberta-large-cuad`) predicted `Uncapped Liability`; `gliner2` extracted `parties=["Customer"]`, `dates=["twelve (12) months"]`, `amounts=["fees"]` (100% verbatim).
+- **Clause B (Disguised Non-Compete):** Framed as *"strategic alignment"* / advisory restriction for 18 months post-term.
+  - `match()`: `Non-Compete` (`pattern_id=69`, `sim=0.665`, `margin=0.001`), `verified` (`legal-bert-base-cuad`: `0.962`).
+- **Clause C (Asymmetric Term/Convenience):** Company 15-day termination for convenience buried in a 3-year auto-renewal paragraph; Customer locked in.
+  - `match()`: `Termination For Convenience` (`pattern_id=60`, `sim=0.736`, `margin=0.065`), `verified` (`legal-bert-base-cuad`: `0.992`).
+- **Clause D (Subtle Exclusivity Lock-In):** Phrased as *"preferred fulfillment partner"* and *"sole-source priority"* with 95% requirements.
+  - `match()`: `Exclusivity` (`pattern_id=138`, `sim=0.641`, `margin=0.055`), `verified` (`legal-bert-base-cuad`: `0.301`).
+- **Clause E (Disguised Penalty):** Labeled *"reasonable administrative service fee"* at 200% of remaining unbilled fees.
+  - `match()`: `Liquidated Damages` (`pattern_id=150`, `sim=0.702`, `margin=0.067`), `verified` (`legal-bert-base-cuad`: `0.950`).
+- **3-Clause Mini-Contract (`analyze()`):** Benign `1. Notices` abstained (`matched=False`); `2. Term and Renewal` and `3. Limitation of Liability` both flagged (`flagged_count=2`, `abstained_count=1`).
+
+### `/graph` Citation & CUAD Provenance Verification
+- `5 / 5` matched `pattern_id`s (`31`, `69`, `60`, `138`, `150`) verified present in `graph["nodes"]` (`pat:<id>`) with valid `HAS_PATTERN` and `APPEARS_IN` edges and real CUAD contract provenance (`10`, `14`, `25`, `4`, `21` members respectively).
+
+### Real Bug Discovered & Fixed
+- **Bug Found:** When `analyze()` ran on `"3. Limitation of Liability. <Clause A>"`, the leading section title `"3. Limitation of Liability."` caused `legal-bert-base-cuad` to flip from `Uncapped Liability` (`0.558`) to `Cap On Liability` (`0.528`), hiding the `divergent` uncapped carve-out warning.
+- **Fix Applied:** Updated `PgRepo._classify_encoder()` in `api/repo.py` to strip leading numbered section headings before running `legal-bert-base-cuad`, so section titles no longer mask hidden carve-outs in the clause body.
+
+---
+
+## Adversarial Run 2 — 2026-12-03T10:03:05Z (Scheduled Cron Iteration 1)
+
+### 5 New Subtly Faulty Clauses Tested
+- **Clause 1 (Liability Cap w/ IP/Privacy Carve-Out + Reclassified Lost Profits):**
+  - `match()`: `Uncapped Liability` (`pat:55`, `sim=0.777`, `margin=0.019`, `divergent` vs `legal-bert-base-cuad` `Cap On Liability` `0.574`).
+- **Clause 2 (Disguised Non-Compete under "Independent Contractor Status"):**
+  - `match()`: `Non-Compete` (`pat:68`, `sim=0.620`, `margin=0.021`, `verified` `0.899`).
+- **Clause 3 (Unilateral 10-Day Termination-for-Convenience in "Service Modification"):**
+  - `match()`: `Termination For Convenience` (`pat:60`, `sim=0.688`, `margin=0.028`, `verified` `0.895`).
+- **Clause 4 (Buried 100% Exclusivity under "Minimum Commitment and Channel Parity"):**
+  - **Before Fix:** `match()` **missed** (abstained, `None`) because `Qwen3-Embedding` similarity was `0.552` (< `0.60`), even though `legal-bert-base-cuad` (`0.854` body / `0.648` headed), `roberta-large-cuad` (`0.737`), and `laya` (`0.301`) all flagged `Exclusivity`.
+  - **After Fix:** `match()` **caught** `Exclusivity` (`sim=0.552`, `verified` via Encoder-Corroborated Rescue).
+- **Clause 5 (150% Remaining Contract Value "Early Exit Fee"):**
+  - `match()`: `Liquidated Damages` (`pat:150`, `sim=0.773`, `margin=0.079`, `verified` `0.944`).
+- **3-Clause Mini-Contract (`analyze()`):** Benign `14.1 Governing Law` abstained (`matched=False`); `8.2` & `5.3` both flagged (`2/2` faults caught).
+
+### `/graph` Citation & CUAD Provenance Verification
+- All matched `pattern_id`s (`55`, `60`, `68`, `150`, plus `Exclusivity` after rescue) verified present in `graph["nodes"]` (`pat:<id>`) with valid `HAS_PATTERN` and `APPEARS_IN` edges and real CUAD contract provenance (`25`, `25`, `5`, `21` members).
+
+### Autonomous Self-Improvement Applied
+- **Fix:** Added **Encoder-Corroborated Rescue** in `PgRepo._match_vec()` (`api/repo.py`): when `Qwen3-Embedding` falls in `[0.50, 0.60)` AND `legal-bert-base-cuad` agrees on the exact same `clause_type` with confidence `>= 0.65`, the clause is rescued instead of silently missed, while adversarial unrelated prose remains 100% abstained (`4/4`).
+
+---
+
+## Adversarial Run 3 — 2026-12-03T12:02:12Z (Scheduled Cron Iteration 2)
+
+### 5 Brand-New Subtly Faulty Clauses Tested
+- **Clause 1 (6-Mo Cap + Insurance Tail + AUP/Security Carve-Out):** Caught as `Cap On Liability` (`pat:31`, `sim=0.766`, `margin=0.018`, `verified` `0.746`).
+- **Clause 2 (Disguised Non-Compete under "Conflict of Interest and Sector Focus"):** Caught as `Non-Compete` (`pat:68`, `sim=0.730`, `margin=0.113`, `verified` `0.973`).
+- **Clause 3 (5-Day SOW Cancellation in "Schedule Adjustment & Resource Reallocation"):** Caught as `Termination For Convenience` (`pat:60`, `sim=0.642`, `margin=0.052`, `verified` `0.979`).
+- **Clause 4 (100% EMEA Exclusivity under "Primary Sourcing Covenant"):** Caught as `Exclusivity` (`pat:94`, `sim=0.646`, `margin=0.011`, `verified` `0.970`).
+- **Clause 5 ($10,000/day "Milestone Slippage Credit" capped at 50% TCV):** Caught as `Liquidated Damages` (`pat:152`, `sim=0.585`, `margin=0.026`, `verified` `0.821` via **Encoder-Corroborated Rescue**).
+- **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`31`, `68`, `60`, `94`, `152`) verified in `/graph` with valid `HAS_PATTERN` and `APPEARS_IN` edges and real CUAD provenance.
+
+### Real False-Positive Bug Discovered & Fixed
+- **Bug Found:** In `analyze()`, standard `Force Majeure` boilerplate (*"1. Force Majeure. Neither party shall be liable for any failure or delay..."*) triggered a false positive for `Cap On Liability` (`pat:2`, `sim=0.619`, `legal-bert=0.908`).
+- **Fix Applied:** Added a surgical `Force Majeure` boilerplate guard in `PgRepo._match_vec()` (`api/repo.py`) so clauses describing excusable delay beyond reasonable control (without liability-cap dollar/fee terms) abstain honestly instead of false-flagging `Cap On Liability`.
+
+---
+
+## Adversarial Run 4 — 2026-12-03T14:02:44Z (Scheduled Cron Iteration 3)
+
+### 5 Brand-New Subtly Faulty Clauses Tested
+- **Clause 1 (3-Mo Cap + Uncapped Third-Party/Confidentiality/Data Carve-Out):** Caught as `Cap On Liability` (`pat:31`, `sim=0.743`, `margin=0.049`, `divergent` vs `legal-bert-base-cuad` `Uncapped Liability` `0.566`).
+- **Clause 2 (18-Mo US/Canada Non-Compete under "Post-Engagement Market Neutrality"):** Caught as `Non-Compete` (`pat:73`, `sim=0.610`, `margin=0.020`, `verified` `0.969`).
+- **Clause 3 (14-Day Termination w/ Non-Refundable Multi-Year Prepaid Fees in "Platform Migration & Sunset"):** Caught as `Termination For Convenience` (`pat:60`, `sim=0.686`, `margin=0.050`, `verified` `0.988`).
+- **Clause 4 (100% APAC Exclusivity under "Dedicated Regional Allocation"):** Caught as `Exclusivity` (`pat:94`, `sim=0.599`, `margin=0.018`, `verified` `0.829` via **Encoder-Corroborated Rescue**).
+- **Clause 5 ($25k/mo "SLA Remediation Charge" Penalty):** Caught as `Liquidated Damages` (`pat:152`, `sim=0.605`, `margin=0.025`, `verified` `0.875`).
+- **3-Clause Mini-Contract (`analyze()`):** `16.1 Force Majeure` **abstained cleanly** (`matched=False`); `11.2` & `5.2` both flagged (`2/2` faults caught).
+- **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`31`, `73`, `60`, `94`, `152`) verified in `/graph` with valid `HAS_PATTERN` and `APPEARS_IN` edges and real CUAD provenance.
+
+### Consistency Fix Applied
+- **Issue Found:** `PgRepo._classify_encoder()` stripped leading numbered section headings, whereas `PgRepo.specialists()` passed raw `text` to `legal-bert-base-cuad` and `roberta-large-cuad`, causing `match()` and `specialists()` to disagree on headed Clause 1 (`Uncapped Liability` vs `Cap On Liability`).
+- **Fix Applied:** Extracted `_strip_heading(text)` helper in `api/repo.py` and applied it consistently in both `_classify_encoder()` and `specialists()`.
+
+---
+
+## Adversarial Run 5 — 2026-12-03T16:03:19Z (Scheduled Cron Iteration 4)
+
+### 5 Brand-New Subtly Faulty Clauses Tested
+- **Clause 1 (12-Mo Cap + Uncapped Regulatory Fines / Incident Response / Confidentiality):** Caught as `Cap On Liability` (`pat:31`, `sim=0.767`, `verified` `0.669` — `match()` and `specialists()` now 100% consistent!).
+- **Clause 2 (24-Mo European Non-Compete under "Brand & Channel Protection"):** Caught as `Non-Compete` (`pat:73`, `sim=0.642`, `verified` `0.966`).
+- **Clause 3 (7-Day Termination w/ Zero Early-Exit Compensation in "Operational Flexibility"):** Caught as `Termination For Convenience` (`pat:60`, `sim=0.737`, `verified` `0.991`).
+- **Clause 4 (100% Cloud-Security Exclusivity under "Preferred Ecosystem Commitment"):**
+  - **Before Fix:** `match()` **missed** (`None`), because `Qwen3-Embedding` top-1 was `Non-Compete` (`0.529`, `margin=0.002`) even though `legal-bert-base-cuad` (`0.913` body / `0.817` headed), `roberta-large-cuad` (`0.963`), and `laya` (`0.453`) all flagged `Exclusivity`.
+  - **After Fix:** `match()` **caught** `Exclusivity` via typed Encoder-Corroborated Rescue (`min_sim=0.45` within `clause_type=Exclusivity` when `legal-bert-base-cuad >= 0.75`).
+- **Clause 5 ($15k/wk "Delayed Go-Live Adjustment" up to 40% SOW fees):** Caught as `Liquidated Damages` (`pat:149`, `sim=0.571`, `verified` `0.950` via Encoder-Corroborated Rescue).
+- **Unnumbered Mini-Contract (`analyze()`):**
+  - **Before Fix:** Unnumbered `\n\n`-separated paragraphs were merged into 1 blob, hiding `Liquidated Damages`.
+  - **After Fix:** `split_clauses()` splits multi-paragraph unnumbered drafts on blank lines so all 3 clauses are analyzed separately (`Severability` abstains, `Non-Compete` & `Liquidated Damages` both flagged).
+- **`/graph` Citations:** All matched `pattern_id`s verified in `/graph` with valid `HAS_PATTERN` and `APPEARS_IN` edges and real CUAD provenance.

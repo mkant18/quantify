@@ -81,17 +81,28 @@ def build(conn, embedder, types: list[str], threshold: float, version: int, min_
 
 
 def match(conn, vec: np.ndarray, version: int, min_sim: float = -1.0, clause_type: str | None = None) -> dict | None:
-    """Closest pattern by centroid (within `clause_type` if given), with its most typical member clause as `exemplar`;
-    None if below min_sim or no patterns."""
+    """Closest pattern by centroid, with its most typical member clause as `exemplar`; None if below min_sim or no patterns."""
     register_vector(conn)
-    r = conn.execute("""SELECT pattern_id, label, clause_type, 1 - (centroid <=> %s) FROM clause_pattern WHERE version = %s
-                        AND (%s::text IS NULL OR clause_type = %s) ORDER BY centroid <=> %s LIMIT 1""",
-                     (vec, version, clause_type, clause_type, vec)).fetchone()
-    if r is None or r[3] < min_sim:
+    if clause_type:
+        rows = conn.execute(
+            """SELECT pattern_id, label, clause_type, 1 - (centroid <=> %s) FROM clause_pattern
+               WHERE version = %s AND clause_type = %s ORDER BY centroid <=> %s LIMIT 2""",
+            (vec, version, clause_type, vec),
+        ).fetchall()
+    else:
+        rows = conn.execute(
+            """SELECT pattern_id, label, clause_type, 1 - (centroid <=> %s) FROM clause_pattern
+               WHERE version = %s ORDER BY centroid <=> %s LIMIT 2""",
+            (vec, version, vec),
+        ).fetchall()
+    if not rows or rows[0][3] < min_sim:
         return None
+    r = rows[0]
+    margin = float(r[3] - rows[1][3]) if len(rows) > 1 else None
     ex = conn.execute("""SELECT c.text FROM clause_pattern_member m JOIN clause_instance c ON c.id = m.clause_instance_id
                          WHERE m.pattern_id = %s AND m.pattern_version = %s ORDER BY m.similarity DESC LIMIT 1""", (r[0], version)).fetchone()
     return {"pattern_id": r[0], "pattern_version": version, "label": r[1], "clause_type": r[2], "similarity": float(r[3]),
+            "margin": round(margin, 3) if margin is not None else None,
             "exemplar": ex[0] if ex else None}
 
 

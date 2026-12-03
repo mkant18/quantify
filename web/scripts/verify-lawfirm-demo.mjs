@@ -5,7 +5,6 @@ import fs from 'node:fs'
 const out = process.argv[2] ?? 'evidence-lawfirm'
 fs.mkdirSync(out, { recursive: true })
 const APP = process.env.APP_URL ?? 'http://localhost:5173'
-const API = process.env.API_URL ?? 'http://localhost:8000'
 let n = 0
 const shot = (page, name, fullPage = false) =>
   page.screenshot({ path: `${out}/${String(++n).padStart(2, '0')}-${name}.png`, fullPage })

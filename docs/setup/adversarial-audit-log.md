@@ -83,3 +83,20 @@ Automated and manual runs by the independent `adversarial-clause-auditor` subage
 ### Consistency Fix Applied
 - **Issue Found:** `PgRepo._classify_encoder()` stripped leading numbered section headings, whereas `PgRepo.specialists()` passed raw `text` to `legal-bert-base-cuad` and `roberta-large-cuad`, causing `match()` and `specialists()` to disagree on headed Clause 1 (`Uncapped Liability` vs `Cap On Liability`).
 - **Fix Applied:** Extracted `_strip_heading(text)` helper in `api/repo.py` and applied it consistently in both `_classify_encoder()` and `specialists()`.
+
+---
+
+## Adversarial Run 5 — 2026-12-03T16:03:19Z (Scheduled Cron Iteration 4)
+
+### 5 Brand-New Subtly Faulty Clauses Tested
+- **Clause 1 (12-Mo Cap + Uncapped Regulatory Fines / Incident Response / Confidentiality):** Caught as `Cap On Liability` (`pat:31`, `sim=0.767`, `verified` `0.669` — `match()` and `specialists()` now 100% consistent!).
+- **Clause 2 (24-Mo European Non-Compete under "Brand & Channel Protection"):** Caught as `Non-Compete` (`pat:73`, `sim=0.642`, `verified` `0.966`).
+- **Clause 3 (7-Day Termination w/ Zero Early-Exit Compensation in "Operational Flexibility"):** Caught as `Termination For Convenience` (`pat:60`, `sim=0.737`, `verified` `0.991`).
+- **Clause 4 (100% Cloud-Security Exclusivity under "Preferred Ecosystem Commitment"):**
+  - **Before Fix:** `match()` **missed** (`None`), because `Qwen3-Embedding` top-1 was `Non-Compete` (`0.529`, `margin=0.002`) even though `legal-bert-base-cuad` (`0.913` body / `0.817` headed), `roberta-large-cuad` (`0.963`), and `laya` (`0.453`) all flagged `Exclusivity`.
+  - **After Fix:** `match()` **caught** `Exclusivity` via typed Encoder-Corroborated Rescue (`min_sim=0.45` within `clause_type=Exclusivity` when `legal-bert-base-cuad >= 0.75`).
+- **Clause 5 ($15k/wk "Delayed Go-Live Adjustment" up to 40% SOW fees):** Caught as `Liquidated Damages` (`pat:149`, `sim=0.571`, `verified` `0.950` via Encoder-Corroborated Rescue).
+- **Unnumbered Mini-Contract (`analyze()`):**
+  - **Before Fix:** Unnumbered `\n\n`-separated paragraphs were merged into 1 blob, hiding `Liquidated Damages`.
+  - **After Fix:** `split_clauses()` splits multi-paragraph unnumbered drafts on blank lines so all 3 clauses are analyzed separately (`Severability` abstains, `Non-Compete` & `Liquidated Damages` both flagged).
+- **`/graph` Citations:** All matched `pattern_id`s verified in `/graph` with valid `HAS_PATTERN` and `APPEARS_IN` edges and real CUAD provenance.

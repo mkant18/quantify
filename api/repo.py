@@ -442,6 +442,11 @@ class PgRepo(MemoryRepo):
             if m_soft and m_soft["clause_type"] == enc_cls["label"]:
                 m = m_soft
                 corroborated = True
+            elif enc_cls["score"] >= 0.75:
+                m_typed = patterns.match(self.conn, vec, self.version, min_sim=0.45, clause_type=enc_cls["label"])
+                if m_typed:
+                    m = m_typed
+                    corroborated = True
         f = m and self._estimates().get(m["pattern_id"])
         if not f:
             return None

@@ -1,8 +1,8 @@
-# Complete locally: contract defect corpus and detector
+# Complete: contract defect corpus and detector
 
-Objective: deliver1,560 independently reviewed synthetic contract cases, structured defect detection, reusable scoring/self-test integration and GitHub-ready artifacts. Implementation and verification are complete. Final GitHub push and remote-SHA verification remain the last delivery step; do not report publication until that succeeds.
+Objective: deliver1,560 independently reviewed synthetic contract cases, structured defect detection, reusable scoring/self-test integration and GitHub-ready artifacts. Implementation, verification and GitHub publication are complete. Data/code delivery commit c29483c15beeeb3baaa54ad492faab31a4da6ead is pushed to origin/codex/contract-benchmark and its remote SHA was verified. This final state-only commit records the completed delivery.
 
-Worktree: M:/Coding_Projects/quantify/.worktrees/contract-benchmark. Branch codex/contract-benchmark, base e86aa05e387a86900403f740a230c0623a9446b6. Owner checkout was not modified by this task; its earlier merge is no longer active and it has independent ongoing work. Do not transfer, clean, merge or overwrite that work. Prior published checkpoint d92299a. Use Python M:/Coding_Projects/quantify/.venv/Scripts/python.exe.
+Worktree: M:/Coding_Projects/quantify/.worktrees/contract-benchmark. Branch codex/contract-benchmark, base e86aa05e387a86900403f740a230c0623a9446b6. Owner checkout was not modified by this task; its earlier merge is no longer active and it has independent ongoing work. Do not transfer, clean, merge or overwrite that work. Published delivery: c29483c15beeeb3baaa54ad492faab31a4da6ead. Prior pause checkpoint: d92299a. Use Python M:/Coding_Projects/quantify/.venv/Scripts/python.exe.
 
 ## Delivered
 
@@ -30,4 +30,4 @@ Original same ledger.cache/contract-eval/budget.sqlite:47 requests,220800 report
 
 Source-checked synthetic benchmark labels, not lawyer certification. Legal scope is four NY/DE Article2 rules for domestic B2B goods; services/licensing mostly drafting and explicit briefs. Authority matches measure source consistency, not independent research or complete free-form legal reasoning. No retraining, threshold sweep, improvement cycle, deployment or production database writes. Holdout stays unrun until separately authorized evaluation mode.
 
-Read docs/setup/contract-benchmark.md for usage and docs/evidence/contract-benchmark/VERIFY.md for measured outcomes/limits. Historical staging scripts can be stale or contain placeholders; do not rerun them blindly. No outstanding authoring, review, implementation or verification work. Finish commit/push and verify remote SHA/clean isolated worktree, then report completion. Do not resume model improvement automatically.
+Read docs/setup/contract-benchmark.md for usage and docs/evidence/contract-benchmark/VERIFY.md for measured outcomes/limits. Historical staging scripts can be stale or contain placeholders; do not rerun them blindly. No outstanding authoring, review, implementation or verification work. No remaining implementation or delivery work. Do not resume model improvement or run holdout automatically; those require a new user instruction.

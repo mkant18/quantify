@@ -1,0 +1,8 @@
+{
+  "pid": 90920,
+  "command": "\"C:\\Users\\micha\\AppData\\Roaming\\uv\\python\\cpython-3.13-windows-x86_64-none\\python.exe\"  -B -m eval.implementation_server --manifest \"M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runs\\runtime-frozen-ui-accounting-01\\manifest.json\" --port 8877 --receipt \"M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runtime\\api-ui-accounting-01\\receipt.json\"",
+  "restore_policy": "frozen",
+  "free_memory_kib": 20172980,
+  "old_manifest": "runtime-frozen-ui-accounting-01",
+  "reason": "Serialize local weighted evaluation; preserve Vite and other viewers"
+}

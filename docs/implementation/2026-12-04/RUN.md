@@ -1,6 +1,6 @@
 # Isolated exposed runner
 
-Current viewer: http://127.0.0.1:5176, API http://127.0.0.1:8877. The final API receipt binds application 162c048f3f6f65d2341956caa7d8e2b65b0ce3ae and policy frozen. Current process identity is recorded in runtime/api-ui-accounting-01/final-process.json. This is local to this computer. Current-head desktop/mobile Check, heading, natural-contract and error rendering passed through headless Playwright with real HTTP and console capture. No computer-use or desktop-control tools were used. The source-opinion popup remained externally gated (403).
+Current viewer: http://127.0.0.1:5176, API http://127.0.0.1:8877. The frozen API receipt binds evidence-only commit92b61ab, application implementation6ddd2e2 and preflightdd4ec62. Current process identity and real rollback are in runtime/grounded-ui-01/verification.json; the API listener was PID76940 at verification. This is local to this computer. Three actual grounded journeys (two Check inputs and the two-clause full-contract sentinel) produced partial reference checks and complete zero-cost receipts. Their same responses were rendered at desktop/mobile sizes. Frozen was restored and the same contract returned its expected baseline Vernor reference. No computer-use or desktop-control tools. Earlier heading/natural-agreement/error/source-popup evidence remains at162c048; the source popup was403, not access success.
 
 Use the isolated implementation worktree as the working directory. Commit the application/evaluator first, including new files. Use a new lowercase run name on every attempt. The first command creates its entire directory exclusively. Verification precedes any model import or endpoint call. A failed attempt retains its marker, log and partial data. Every paired arm runs in its own CPU-only process through the real root ASGI entry point, with a loopback-only connection guard and temporary PostgreSQL logging tables. The production database/index is read only. Evidence-only descendant commits can replay the package if the frozen app, evaluator, manifests, dependencies, model, DB and Git-blob checks still match.
 
@@ -33,7 +33,7 @@ The current viewer is already running. For another local viewer, select unused p
 ```powershell
 Set-Location -LiteralPath 'M:/Coding_Projects/quantify/.worktrees/substantial-improvement'
 & ./eval/implementation_launch.ps1 `
-  -Manifest 'docs/implementation/2026-12-04/runs/runtime-frozen-ui-accounting-01/manifest.json' `
+  -Manifest 'docs/implementation/2026-12-04/runs/runtime-frozen-grounded-rollback-01/manifest.json' `
   -OutputDirectory 'docs/implementation/2026-12-04/runtime/viewer-replay-01' `
   -ApiPort 8878 -WebPort 5177
 ```
@@ -44,11 +44,25 @@ Rollback was exercised by verifying the actual 8877 listener PID and full comman
 
 ```powershell
 & 'M:/Coding_Projects/quantify/.venv/Scripts/python.exe' -B -m eval.implementation_server `
-  --manifest 'docs/implementation/2026-12-04/runs/runtime-frozen-ui-accounting-01/manifest.json' `
+  --manifest 'docs/implementation/2026-12-04/runs/runtime-frozen-grounded-rollback-01/manifest.json' `
   --port 8877 --receipt 'docs/implementation/2026-12-04/runtime/frozen-replay-01-receipt.json'
 ```
 
 Run this only when port 8877 is free; it stays in the terminal until stopped. For a background process use Start-Process with -WindowStyle Hidden and separate stdout/stderr files, as the provided launcher does. Keep all ledger migrations, receipts, source locks and failed evidence. The retention test's disposable PostgreSQL schema remains available in the owned quantify-accounting-20261204-sol container on port 55634; its nonzero costs are simulated, not paid calls. Never print its credentials.
 
 Exact HTTP/runtime commands and immutable helpers are retained under runtime/admission-helpers-01; runtime/source-agreement-v1.txt is the already-charged source agreement. It is authorized only for runtime checks, excluded from semantic accuracy and tuning. The production chunker divides it into two parts and the structural fixture into nine parts. Helpers retain the original contract_id/part/parts metadata and never retry by changing the envelope.
+
+## Grounded continuation replay
+
+The grounded policy failed its gates and is not enabled in the delivered viewer. These commands recreate its explicit isolated experiment on the same exposed inputs. They require the exact cached model and committed unchanged source/configuration; no download or provider fallback exists. Do not run while a weighted viewer or another evaluation is active. Use a fresh run name every time. Both endpoints run, with one65-second physical-request budget and no automatic retries. A valid JSON span attribution is not proof of legal relevance.
+
+```powershell
+& $py -B -m eval.preflight --run wording-grounded-replay-01 --split wording_dev --policy grounded `
+  --ids wd_001,wd_002,wd_003,wd_004,wd_005,wd_007,wd_009 `
+  --index 'docs/implementation/2026-12-04/runs/prepare-fields-01/index.npz'
+& $py -B -m eval.implementation_regression `
+  --manifest 'docs/implementation/2026-12-04/runs/wording-grounded-replay-01/manifest.json'
+```
+
+For the registered two-case contract use a new run name with `--split dev --ids ex_113`. Structural CPU feasibility is reproducible with the committed helper under next-policy/prefill-feasibility-01 and a fresh result filename. Its measured45.490–66.480-second prefill batches already fail the3-second warm Check target before generation. Retain all failed outputs and preserve the original gates.
 

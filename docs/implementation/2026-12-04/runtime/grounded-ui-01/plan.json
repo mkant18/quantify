@@ -1,0 +1,27 @@
+{
+  "helper_sha256": "3fa03e2fef8a0df59f66978e222c918db4d79d49fdbfee2d7eae996b65790e2d",
+  "sources": {
+    "eval/wording_dev.json": "564f9c88038aa0db1854e067756c6cad622cf184bbc410c8e4cf03b8f43eff73",
+    "eval/manifest.json": "b97d5e00903aca2157ad93db7f943b4166f40f607cd7dd286c01f23560c5e772"
+  },
+  "phases": {
+    "wording": {
+      "manifest": "docs/implementation/2026-12-04/runs/runtime-wording-grounded-ui-01/manifest.json",
+      "manifest_sha256": "f7776f91b6bf7de4784e99221ac1ae82bfe8e427d1e62d9b3a808bb9f1bc9234",
+      "receipt": "docs/implementation/2026-12-04/runtime/grounded-ui-01/wording-api-receipt.json",
+      "input_sha256": {
+        "wd_001": "4abbceb06393a1d59ad56023055aef4f295320a8ded4b196cc63e179e4f97395",
+        "wd_002": "176e45f52584bf2accaf596ed88f6af46ffba6e296380f79b6f71a690c50369f"
+      }
+    },
+    "multicase": {
+      "manifest": "docs/implementation/2026-12-04/runs/runtime-multicase-grounded-ui-01/manifest.json",
+      "manifest_sha256": "81deed90b48b8279c4b079d281f987e9bdedca9359a6bee7c2904ab9db5c3a9c",
+      "receipt": "docs/implementation/2026-12-04/runtime/grounded-ui-01/multicase-api-receipt.json",
+      "input_sha256": {
+        "ex_113": "73c2936d7b5f04253dee7dae6dfb223eca41cceb2540d4989530ce2ef27d76bc"
+      }
+    }
+  },
+  "scope": "One request each wd_001, wd_002 and ex_113; each response displayed at two widths. ex_113 is exact registered input; parser count observed."
+}

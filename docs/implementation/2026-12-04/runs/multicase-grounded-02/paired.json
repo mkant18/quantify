@@ -1,0 +1,86 @@
+{
+  "candidate_exact_reference_recall": [
+    {
+      "all_required": true,
+      "depth": 3,
+      "endpoint": "/analyze",
+      "exact_eligible_hits": 2,
+      "id": "ex_113",
+      "mode": "embedding",
+      "observed": true,
+      "required_cases": 2
+    },
+    {
+      "all_required": true,
+      "depth": 6,
+      "endpoint": "/analyze",
+      "exact_eligible_hits": 2,
+      "id": "ex_113",
+      "mode": "embedding",
+      "observed": true,
+      "required_cases": 2
+    },
+    {
+      "all_required": true,
+      "depth": 12,
+      "endpoint": "/analyze",
+      "exact_eligible_hits": 2,
+      "id": "ex_113",
+      "mode": "embedding",
+      "observed": true,
+      "required_cases": 2
+    },
+    {
+      "all_required": true,
+      "depth": 3,
+      "endpoint": "/score",
+      "exact_eligible_hits": 2,
+      "id": "ex_113",
+      "mode": "embedding",
+      "observed": true,
+      "required_cases": 2
+    },
+    {
+      "all_required": true,
+      "depth": 6,
+      "endpoint": "/score",
+      "exact_eligible_hits": 2,
+      "id": "ex_113",
+      "mode": "embedding",
+      "observed": true,
+      "required_cases": 2
+    },
+    {
+      "all_required": true,
+      "depth": 12,
+      "endpoint": "/score",
+      "exact_eligible_hits": 2,
+      "id": "ex_113",
+      "mode": "embedding",
+      "observed": true,
+      "required_cases": 2
+    }
+  ],
+  "grouped": [
+    {
+      "baseline_success": 0,
+      "candidate_success": 0,
+      "endpoint": "/analyze",
+      "groups": 1,
+      "lane": "indexed_precedent_lookup",
+      "mode": "embedding",
+      "paired_gain": 0
+    },
+    {
+      "baseline_success": 0,
+      "candidate_success": 0,
+      "endpoint": "/score",
+      "groups": 1,
+      "lane": "indexed_precedent_lookup",
+      "mode": "embedding",
+      "paired_gain": 0
+    }
+  ],
+  "new_safety_errors": [],
+  "scope": "exposed development or validation only"
+}

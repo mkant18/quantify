@@ -1,0 +1,445 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-04",
+  "scope": "metadata and installed-code inventory only; no model weights loaded, no inference, no data/evaluation/custody opened",
+  "workspace": "M:/Coding_Projects/quantify/.worktrees/substantial-improvement",
+  "hf_cache": "M:/Coding_Projects/quantify/data/hf_cache/hub",
+  "question": "Local paths toward source-span-grounded actor/object/trigger/effect/exception extraction and compatible/incompatible/uncertain decisions, excluding semantic similarity scores.",
+  "verdict": {
+    "current_pipeline": "No current backend emits the requested relational record. extract_local.py returns parties/dates/amounts/outcome and verifies limited verbatim/source-presence conditions; rerankers emit relevance/yes-no scores only.",
+    "candidate_approach": [
+      "Use NuExtract or Qwen3 structured generation for typed slots plus a quoted source span per slot/claim. Deterministically check quote exactness, offsets, and relation links against the source; abstain if evidence is missing or ambiguous. This is an implementation option, not an evaluated result.",
+      "For comparison, produce a separately typed compatible/incompatible/uncertain judgment with evidence-span references from both source clauses and explicit unknown handling. Do not map reranker logits/similarity into this label.",
+      "Use GLiNER2 as a span proposal baseline for each slot label; it does not provide relation binding or compatibility by itself."
+    ],
+    "best_fit_for_grounded_fields": "NuExtract (purpose-built structured extraction template path already implemented) and Qwen3-1.7B (autoregressive structured generation already implemented) are plausible candidates; schema expansion plus exact evidence-span validation required. Neither has been evaluated for this task.",
+    "not_qualified": "Qwen/BGE reranker scores and Laya choices lack source-span evidence in their current local interfaces. Legal-BERT snapshot is a base pretraining model with no applicable task head."
+  },
+  "installed_dependencies": {
+    "torch": "2.14.1+cu126",
+    "transformers": "5.25.0",
+    "accelerate": "1.16.0",
+    "gliner2": "2.2.0",
+    "sentence-transformers": "6.3.0",
+    "numpy": "2.5.5",
+    "huggingface_hub": "2.5.0",
+    "safetensors": "0.8.0"
+  },
+  "models": [
+    {
+      "repo": "Qwen/Qwen3-1.7B",
+      "snapshot_path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--Qwen--Qwen3-1.7B\\snapshots\\70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "role_assessment": "generative_structured_extraction_candidate",
+      "cached_files": [
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--Qwen--Qwen3-1.7B\\snapshots\\70d244cc86ccca08cf5af4e1e306ecf908b1ad5e\\config.json",
+          "bytes": 726
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--Qwen--Qwen3-1.7B\\snapshots\\70d244cc86ccca08cf5af4e1e306ecf908b1ad5e\\generation_config.json",
+          "bytes": 239
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--Qwen--Qwen3-1.7B\\snapshots\\70d244cc86ccca08cf5af4e1e306ecf908b1ad5e\\merges.txt",
+          "bytes": 1671853
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--Qwen--Qwen3-1.7B\\snapshots\\70d244cc86ccca08cf5af4e1e306ecf908b1ad5e\\model-00001-of-00002.safetensors",
+          "bytes": 3441185608
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--Qwen--Qwen3-1.7B\\snapshots\\70d244cc86ccca08cf5af4e1e306ecf908b1ad5e\\model-00002-of-00002.safetensors",
+          "bytes": 622329984
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--Qwen--Qwen3-1.7B\\snapshots\\70d244cc86ccca08cf5af4e1e306ecf908b1ad5e\\model.safetensors.index.json",
+          "bytes": 25605
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--Qwen--Qwen3-1.7B\\snapshots\\70d244cc86ccca08cf5af4e1e306ecf908b1ad5e\\tokenizer.json",
+          "bytes": 11422654
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--Qwen--Qwen3-1.7B\\snapshots\\70d244cc86ccca08cf5af4e1e306ecf908b1ad5e\\tokenizer_config.json",
+          "bytes": 9732
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--Qwen--Qwen3-1.7B\\snapshots\\70d244cc86ccca08cf5af4e1e306ecf908b1ad5e\\vocab.json",
+          "bytes": 2776833
+        }
+      ],
+      "total_cached_bytes": 4079423234,
+      "config_architecture": "Qwen3ForCausalLM",
+      "configured_dtype": "bfloat16",
+      "local_evidence": "Cached tokenizer plus two safetensors shards and index. Existing extract_local Qwen path uses Transformers AutoModelForCausalLM + AutoTokenizer, offline cache guard, JSON schema by prompt, then validates source presence for parties/dates/amounts. It has no actor/object/trigger/effect/exception/evidence fields.",
+      "source_files": [
+        "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\pipeline\\models\\extract_local.py"
+      ],
+      "required_files_checked": [
+        "config.json",
+        "model.safetensors.index.json",
+        "model-00001-of-00002.safetensors",
+        "model-00002-of-00002.safetensors",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "generation_config.json"
+      ],
+      "missing_required_files": [],
+      "file_set_status": "complete_by_required_file_presence",
+      "verification_boundary": "Only path/file presence and byte size checked; no deserialization, tokenizer/model load, hashes, or inference."
+    },
+    {
+      "repo": "numind/NuExtract-2.0-2B",
+      "snapshot_path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--numind--NuExtract-2.0-2B\\snapshots\\5eb4a99746edc2ac44900f56a5c9431d3c03b16d",
+      "revision": "5eb4a99746edc2ac44900f56a5c9431d3c03b16d",
+      "role_assessment": "generative_structured_extraction_candidate",
+      "cached_files": [
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--numind--NuExtract-2.0-2B\\snapshots\\5eb4a99746edc2ac44900f56a5c9431d3c03b16d\\added_tokens.json",
+          "bytes": 605
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--numind--NuExtract-2.0-2B\\snapshots\\5eb4a99746edc2ac44900f56a5c9431d3c03b16d\\chat_template.json",
+          "bytes": 6056
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--numind--NuExtract-2.0-2B\\snapshots\\5eb4a99746edc2ac44900f56a5c9431d3c03b16d\\config.json",
+          "bytes": 1195
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--numind--NuExtract-2.0-2B\\snapshots\\5eb4a99746edc2ac44900f56a5c9431d3c03b16d\\generation_config.json",
+          "bytes": 261
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--numind--NuExtract-2.0-2B\\snapshots\\5eb4a99746edc2ac44900f56a5c9431d3c03b16d\\merges.txt",
+          "bytes": 1671853
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--numind--NuExtract-2.0-2B\\snapshots\\5eb4a99746edc2ac44900f56a5c9431d3c03b16d\\model.safetensors",
+          "bytes": 4418050848
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--numind--NuExtract-2.0-2B\\snapshots\\5eb4a99746edc2ac44900f56a5c9431d3c03b16d\\preprocessor_config.json",
+          "bytes": 579
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--numind--NuExtract-2.0-2B\\snapshots\\5eb4a99746edc2ac44900f56a5c9431d3c03b16d\\special_tokens_map.json",
+          "bytes": 613
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--numind--NuExtract-2.0-2B\\snapshots\\5eb4a99746edc2ac44900f56a5c9431d3c03b16d\\tokenizer.json",
+          "bytes": 11422064
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--numind--NuExtract-2.0-2B\\snapshots\\5eb4a99746edc2ac44900f56a5c9431d3c03b16d\\tokenizer_config.json",
+          "bytes": 10962
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--numind--NuExtract-2.0-2B\\snapshots\\5eb4a99746edc2ac44900f56a5c9431d3c03b16d\\vocab.json",
+          "bytes": 2776833
+        }
+      ],
+      "total_cached_bytes": 4433941869,
+      "config_architecture": "Qwen2VLForConditionalGeneration",
+      "configured_dtype": "bfloat16",
+      "local_evidence": "Cached processor/tokenizer and safetensors. Existing code uses AutoModelForImageTextToText + AutoProcessor with a chat template that carries a JSON output template; currently only parties/dates/amounts/outcome. Can represent requested fields and quoted evidence in output schema, but generated claims need exact-span validation.",
+      "source_files": [
+        "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\pipeline\\models\\extract_local.py"
+      ],
+      "required_files_checked": [
+        "config.json",
+        "model.safetensors",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "chat_template.json",
+        "preprocessor_config.json"
+      ],
+      "missing_required_files": [],
+      "file_set_status": "complete_by_required_file_presence",
+      "verification_boundary": "Only path/file presence and byte size checked; no deserialization, tokenizer/model load, hashes, or inference."
+    },
+    {
+      "repo": "fastino/gliner2-base-v1",
+      "snapshot_path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--fastino--gliner2-base-v1\\snapshots\\f9634218e53580c56edf0de97ca1a7d3f1c2354e",
+      "revision": "f9634218e53580c56edf0de97ca1a7d3f1c2354e",
+      "role_assessment": "span_extraction_candidate",
+      "cached_files": [
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--fastino--gliner2-base-v1\\snapshots\\f9634218e53580c56edf0de97ca1a7d3f1c2354e\\added_tokens.json",
+          "bytes": 230
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--fastino--gliner2-base-v1\\snapshots\\f9634218e53580c56edf0de97ca1a7d3f1c2354e\\config.json",
+          "bytes": 236
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--fastino--gliner2-base-v1\\snapshots\\f9634218e53580c56edf0de97ca1a7d3f1c2354e\\encoder_config\\config.json",
+          "bytes": 823
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--fastino--gliner2-base-v1\\snapshots\\f9634218e53580c56edf0de97ca1a7d3f1c2354e\\model.safetensors",
+          "bytes": 833938108
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--fastino--gliner2-base-v1\\snapshots\\f9634218e53580c56edf0de97ca1a7d3f1c2354e\\special_tokens_map.json",
+          "bytes": 2414
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--fastino--gliner2-base-v1\\snapshots\\f9634218e53580c56edf0de97ca1a7d3f1c2354e\\spm.model",
+          "bytes": 2464616
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--fastino--gliner2-base-v1\\snapshots\\f9634218e53580c56edf0de97ca1a7d3f1c2354e\\tokenizer.json",
+          "bytes": 8650701
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--fastino--gliner2-base-v1\\snapshots\\f9634218e53580c56edf0de97ca1a7d3f1c2354e\\tokenizer_config.json",
+          "bytes": 3240
+        }
+      ],
+      "total_cached_bytes": 845060368,
+      "config_architecture": "GLiNER2 extractor",
+      "configured_dtype": "unknown",
+      "local_evidence": "Cached safetensors, tokenizer, model config and encoder config. Existing installed gliner2 package and code request arbitrary labels (party/date/money/outcome), threshold 0.4. Candidate for independent actor/object/trigger/effect/exception spans; no native relation structure or three-way compatibility judgment in current wrapper.",
+      "source_files": [
+        "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\pipeline\\models\\extract_local.py"
+      ],
+      "required_files_checked": [
+        "config.json",
+        "encoder_config/config.json",
+        "model.safetensors",
+        "tokenizer.json",
+        "tokenizer_config.json"
+      ],
+      "missing_required_files": [],
+      "file_set_status": "complete_by_required_file_presence",
+      "verification_boundary": "Only path/file presence and byte size checked; no deserialization, tokenizer/model load, hashes, or inference."
+    },
+    {
+      "repo": "Qwen/Qwen3-Reranker-0.6B",
+      "snapshot_path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--Qwen--Qwen3-Reranker-0.6B\\snapshots\\e61197ed45024b0ed8a2d74b80b4d909f1255473",
+      "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+      "role_assessment": "not_sufficient_for_acceptance_shape",
+      "cached_files": [
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--Qwen--Qwen3-Reranker-0.6B\\snapshots\\e61197ed45024b0ed8a2d74b80b4d909f1255473\\1_LogitScore\\config.json",
+          "bytes": 57
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--Qwen--Qwen3-Reranker-0.6B\\snapshots\\e61197ed45024b0ed8a2d74b80b4d909f1255473\\config.json",
+          "bytes": 727
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--Qwen--Qwen3-Reranker-0.6B\\snapshots\\e61197ed45024b0ed8a2d74b80b4d909f1255473\\config_sentence_transformers.json",
+          "bytes": 325
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--Qwen--Qwen3-Reranker-0.6B\\snapshots\\e61197ed45024b0ed8a2d74b80b4d909f1255473\\generation_config.json",
+          "bytes": 214
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--Qwen--Qwen3-Reranker-0.6B\\snapshots\\e61197ed45024b0ed8a2d74b80b4d909f1255473\\merges.txt",
+          "bytes": 1671853
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--Qwen--Qwen3-Reranker-0.6B\\snapshots\\e61197ed45024b0ed8a2d74b80b4d909f1255473\\model.safetensors",
+          "bytes": 1191588280
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--Qwen--Qwen3-Reranker-0.6B\\snapshots\\e61197ed45024b0ed8a2d74b80b4d909f1255473\\modules.json",
+          "bytes": 280
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--Qwen--Qwen3-Reranker-0.6B\\snapshots\\e61197ed45024b0ed8a2d74b80b4d909f1255473\\sentence_bert_config.json",
+          "bytes": 362
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--Qwen--Qwen3-Reranker-0.6B\\snapshots\\e61197ed45024b0ed8a2d74b80b4d909f1255473\\tokenizer.json",
+          "bytes": 11422654
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--Qwen--Qwen3-Reranker-0.6B\\snapshots\\e61197ed45024b0ed8a2d74b80b4d909f1255473\\tokenizer_config.json",
+          "bytes": 9706
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--Qwen--Qwen3-Reranker-0.6B\\snapshots\\e61197ed45024b0ed8a2d74b80b4d909f1255473\\vocab.json",
+          "bytes": 2776833
+        }
+      ],
+      "total_cached_bytes": 1207471291,
+      "config_architecture": "Qwen3ForCausalLM",
+      "configured_dtype": "bfloat16",
+      "local_evidence": "Pinned complete local snapshot, 1.19 GB weight file. Existing wrapper formats query/document and returns yes probability or yes-minus-no; no evidence spans or structured compatibility record. Do not use its semantic score as acceptance.",
+      "source_files": [
+        "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\pipeline\\models\\rerank.py"
+      ],
+      "required_files_checked": [
+        "config.json",
+        "model.safetensors",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "modules.json"
+      ],
+      "missing_required_files": [],
+      "file_set_status": "complete_by_required_file_presence",
+      "verification_boundary": "Only path/file presence and byte size checked; no deserialization, tokenizer/model load, hashes, or inference."
+    },
+    {
+      "repo": "BAAI/bge-reranker-v2-m3",
+      "snapshot_path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--BAAI--bge-reranker-v2-m3\\snapshots\\953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "role_assessment": "not_sufficient_for_acceptance_shape",
+      "cached_files": [
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--BAAI--bge-reranker-v2-m3\\snapshots\\953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e\\config.json",
+          "bytes": 795
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--BAAI--bge-reranker-v2-m3\\snapshots\\953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e\\model.safetensors",
+          "bytes": 2271071852
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--BAAI--bge-reranker-v2-m3\\snapshots\\953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e\\sentencepiece.bpe.model",
+          "bytes": 5069051
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--BAAI--bge-reranker-v2-m3\\snapshots\\953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e\\special_tokens_map.json",
+          "bytes": 964
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--BAAI--bge-reranker-v2-m3\\snapshots\\953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e\\tokenizer.json",
+          "bytes": 17098273
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--BAAI--bge-reranker-v2-m3\\snapshots\\953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e\\tokenizer_config.json",
+          "bytes": 1173
+        }
+      ],
+      "total_cached_bytes": 2293242108,
+      "config_architecture": "XLMRobertaForSequenceClassification",
+      "configured_dtype": "float32",
+      "local_evidence": "Complete cached snapshot, 2.27 GB weights. Existing CrossEncoder wrapper returns relevance scores, without grounded slots or evidence. Not an acceptance mechanism by itself.",
+      "source_files": [
+        "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\pipeline\\models\\rerank.py"
+      ],
+      "required_files_checked": [
+        "config.json",
+        "model.safetensors",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "sentencepiece.bpe.model"
+      ],
+      "missing_required_files": [],
+      "file_set_status": "complete_by_required_file_presence",
+      "verification_boundary": "Only path/file presence and byte size checked; no deserialization, tokenizer/model load, hashes, or inference."
+    },
+    {
+      "repo": "convaiinnovations/laya",
+      "snapshot_path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--convaiinnovations--laya\\snapshots\\f2a2644799bd06e89079b984c1a91fc23f0cb96e",
+      "revision": "f2a2644799bd06e89079b984c1a91fc23f0cb96e",
+      "role_assessment": "structured_decision_candidate_not_grounded",
+      "cached_files": [
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--convaiinnovations--laya\\snapshots\\f2a2644799bd06e89079b984c1a91fc23f0cb96e\\README.md",
+          "bytes": 28184
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--convaiinnovations--laya\\snapshots\\f2a2644799bd06e89079b984c1a91fc23f0cb96e\\typed-decisions\\encoder\\config.json",
+          "bytes": 2084
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--convaiinnovations--laya\\snapshots\\f2a2644799bd06e89079b984c1a91fc23f0cb96e\\typed-decisions\\model.safetensors",
+          "bytes": 842609220
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--convaiinnovations--laya\\snapshots\\f2a2644799bd06e89079b984c1a91fc23f0cb96e\\typed-decisions\\rl_agent_config.json",
+          "bytes": 847
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--convaiinnovations--laya\\snapshots\\f2a2644799bd06e89079b984c1a91fc23f0cb96e\\typed-decisions\\tokenizer\\tokenizer.json",
+          "bytes": 3583228
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--convaiinnovations--laya\\snapshots\\f2a2644799bd06e89079b984c1a91fc23f0cb96e\\typed-decisions\\tokenizer\\tokenizer_config.json",
+          "bytes": 337
+        }
+      ],
+      "total_cached_bytes": 846223900,
+      "config_architecture": "custom ModernBERT-large decision head",
+      "configured_dtype": "configured in rl_agent_config.json",
+      "local_evidence": "Complete typed-decisions variant including encoder config, tokenizer and safetensors. Local adapter supports fixed choice, score, and binary noul. Does not emit source spans/evidence. Cached README states Apache-2.0; adapter is for decision questions, not demonstrated evidence extraction.",
+      "source_files": [
+        "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\pipeline\\models\\laya.py"
+      ],
+      "cached_license_evidence": "README.md states Apache-2.0 (cache contents only; no independent verification).",
+      "required_files_checked": [
+        "typed-decisions/rl_agent_config.json",
+        "typed-decisions/model.safetensors",
+        "typed-decisions/encoder/config.json",
+        "typed-decisions/tokenizer/tokenizer.json",
+        "typed-decisions/tokenizer/tokenizer_config.json"
+      ],
+      "missing_required_files": [],
+      "file_set_status": "complete_by_required_file_presence",
+      "verification_boundary": "Only path/file presence and byte size checked; no deserialization, tokenizer/model load, hashes, or inference."
+    },
+    {
+      "repo": "nlpaueb/legal-bert-base-uncased",
+      "snapshot_path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--nlpaueb--legal-bert-base-uncased\\snapshots\\15b570cbf88259610b082a167dacc190124f60f6",
+      "revision": "15b570cbf88259610b082a167dacc190124f60f6",
+      "role_assessment": "not_sufficient_for_acceptance_shape",
+      "cached_files": [
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--nlpaueb--legal-bert-base-uncased\\snapshots\\15b570cbf88259610b082a167dacc190124f60f6\\config.json",
+          "bytes": 1017
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--nlpaueb--legal-bert-base-uncased\\snapshots\\15b570cbf88259610b082a167dacc190124f60f6\\pytorch_model.bin",
+          "bytes": 440474526
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--nlpaueb--legal-bert-base-uncased\\snapshots\\15b570cbf88259610b082a167dacc190124f60f6\\special_tokens_map.json",
+          "bytes": 112
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--nlpaueb--legal-bert-base-uncased\\snapshots\\15b570cbf88259610b082a167dacc190124f60f6\\tokenizer_config.json",
+          "bytes": 48
+        },
+        {
+          "path": "M:\\Coding_Projects\\quantify\\data\\hf_cache\\hub\\models--nlpaueb--legal-bert-base-uncased\\snapshots\\15b570cbf88259610b082a167dacc190124f60f6\\vocab.txt",
+          "bytes": 221793
+        }
+      ],
+      "total_cached_bytes": 440697496,
+      "config_architecture": "BertForPreTraining",
+      "configured_dtype": "unknown",
+      "local_evidence": "Complete base encoder/tokenizer cache; 512-position config. No task head for requested slot extraction or compatibility judgment is evidenced in this snapshot. Separate CUAD-finetuned assets exist in project, but excluded from this capability inventory.",
+      "source_files": [
+        "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\pipeline\\models\\encoder_cls.py"
+      ],
+      "required_files_checked": [
+        "config.json",
+        "pytorch_model.bin",
+        "tokenizer_config.json",
+        "vocab.txt"
+      ],
+      "missing_required_files": [],
+      "file_set_status": "complete_by_required_file_presence",
+      "verification_boundary": "Only path/file presence and byte size checked; no deserialization, tokenizer/model load, hashes, or inference."
+    }
+  ],
+  "resource_caveats": [
+    "Cached weight size is disk size only; not measured runtime memory or latency. No timing claims.",
+    "Qwen3-1.7B and NuExtract snapshots contain approximately 4.08 GB and 4.43 GB of files respectively; loading also needs tokenizer/activations/runtime memory.",
+    "GLiNER2 ~845 MB, Laya ~846 MB, Qwen reranker ~1.21 GB, BGE reranker ~2.29 GB, legal-BERT ~441 MB cached file totals.",
+    "NuExtract config declares Qwen2-VL architecture and bfloat16; the extraction path is text-only in this project and no inference/resource suitability was tested.",
+    "License/model-card evidence: cached Laya README explicitly says Apache-2.0. Other listed snapshots had no cached README/model card or license field in inspected config; license is therefore unverified here."
+  ],
+  "limitations": [
+    "Directory and required-file presence do not establish that weights load successfully.",
+    "No model/tokenizer loading or inference was attempted.",
+    "No case-specific heuristics, outputs, custody files, reserved data, or evaluation gold were inspected.",
+    "No retrieval acceptance behavior or accuracy is established."
+  ]
+}

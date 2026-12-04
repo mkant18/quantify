@@ -1,0 +1,59 @@
+# Grounded retrieval continuation
+
+The next approach is implemented in the real application and tested against the unchanged frozen control. It has not qualified for activation. The four earlier policies failed relevance safety; the grounded policy additionally fails processing completeness, positive retention and useful latency. Zero returned references from malformed or unfinished work is not a safety improvement or a semantic abstention.
+
+Application implementation: `6ddd2e2dcd14abe4e5a7b741bd24e0fbbb981655`. Preflight correction: `dd4ec62859ceae80aedf9d21e1bb21fc5a3d7ee3`. Subsequent commits contain evidence only. Policy remains opt-in for explicit isolated experiments; the default stays `frozen`. No paid application/provider calls, production writes, merge, push, deployment, training, model downloads or computer-use tools. No additional semantic inputs selected: allocation remains 40 charged, 160 remaining, combined historical/new total 240. Historical campaigns were not rerun.
+
+## Why the earlier four policies failed
+
+The required eligible references already appeared within candidate depth three on the exposed positive cases. The observed bottleneck was acceptance, not missing candidate generation. Similarity and reranker scores rewarded shared language without reliably distinguishing who may act, what triggers the provision, the direction of the obligation or permission, and exceptions. The joint arm's forbidden Wood match scored 4.836, above the available Wood positive 1.290 and JMD positive 0.931. A common stricter cutoff cannot remove that observed error while retaining either gain. No new cutoff was fitted.
+
+Source eligibility establishes a reviewed published record, not relevance to the new draft. The blind source-only audit found explicit direction/trigger conflicts and incomplete source facts. Some records pair a court issue with a quoted clause from a different agreement. JMD's issue concerns revolving credit, while its comparison clause concerns Microsoft/Inktomi hosting termination; issue-level facts cannot fill absent draft or quoted-clause facts. Conversely, requiring identical detailed facts can reject a legitimate analogy across contexts. The original labels remain unchanged; the audit is diagnostic, not replacement gold.
+
+The previous acceptance paths also started with inherited eligible results. The new branch clears those results before assessment, so no returned analogy can bypass the new gate or survive an early assessment failure merely because the old path returned it. Exact agreement lookup and protected family/classification/risk behavior remain separate.
+
+Evidence: `prior-failure-audit-01.json`, `source-observability-inputs-01.json`, `source-observability-audit-01.json`, the preserved earlier runs and parent `EXPERIMENTS.md`.
+
+## Implemented approach
+
+The `grounded` policy keeps the reviewed 20-row index, union of six candidates per dense/typed lane, case deduplication and three-result cap. Cached Qwen3-1.7B assesses five facets: actor/role, object, trigger, operative effect and qualifications. Support must cite exact draft and source span selectors; issue and differences can restrict or conflict but cannot supply sole affirmative support. Unknown essential facets abstain, contradictions reject, and only fully supported or expressly narrower justified relations can return. The validator checks JSON structure, fields, selectors and original offsets; it cannot certify legal entailment or a model's explanation.
+
+The model sees original draft/reference fields, without query IDs, gold labels, case-name metadata, candidate ranks or result flags. Runtime traces retain attributed offsets and statuses; raw output is confined to the controlled evaluation sidecar. CPU float32, batch one, greedy non-thinking generation, 2048 total tokens, 192 output tokens, no truncation and no retries were registered before inference. A shared 65-second physical-request budget includes earlier work and model startup. One owner holds the model through late native computation; a late answer cannot become an accepted reference. Missing, malformed, truncated, busy and timed-out work remains explicitly incomplete.
+
+## Matched development results
+
+`runs/wording-grounded-02` contains seven exposed inputs through both actual endpoints; `runs/multicase-grounded-02` contains canonical ex_113 through both endpoints. They are eight existing inputs, not sixteen independent observations. Both runners completed with hash-bound raw output, source/model/index hashes and unchanged judgments. Earlier `*-grounded-01` freeze failures occurred before inference and remain recorded.
+
+The candidate returned no cases. Fully judged wording positives fell from 1/3 to 0/3 on each endpoint. The four negative inputs still satisfy the scorer's empty-return condition, but incomplete processing prevents a useful complete-negative claim. The scorer's `judgment_complete` describes judgments for returned references; it does not certify that retrieval ran successfully. Wording group-weighted success fell from 0.75 to 0.4167 on both endpoints, a descriptive -33.3 percentage-point change over three dependent mechanism groups. This is not the reserved-positive primary metric.
+
+For ex_113, frozen returns one of the two required cases; grounded returns neither. All-required success remains zero. Required references remain visible in candidate diagnostics, so failure to generate candidates does not explain the missed results. Protected response fields, clause order/counts and risk/classification fields match the paired control under the recorded projection. This does not establish equality of every response field.
+
+The wording sidecar contains 21 attempted-pair failures: 11 malformed completed outputs and 10 deadline failures. Ex_113 adds one malformed output and two deadline failures. No pair produced a valid assessment. Several outputs copy example selector syntax, substitute party names for span IDs, or use the requested row examples as object keys. Strict rejection is correct. These outputs cannot establish whether the model would reason correctly with a valid interface. Skipped busy/unassessed work is accounted for separately from attempted-pair sidecars in `grounded-results-audit-01.json`.
+
+All 16 candidate requests returned HTTP 200; the longest took 65.780 seconds. This meets the provisional 80-second controlled-completion bound on this small sample, but every reference check is partial. Ten wording requests reached the deadline; four returned busy. Warm Check median is 65.013 seconds versus the three-second target. No additional fully judged positive, positive retention, complete processing or useful Check latency gate passes. No fresh reserved comparison or confidence interval exists; the original +20-point gain, paired 95% lower bound, mechanism coverage, source review and independent custody requirements remain unmet. No policy promotion.
+
+## Why a decoder-only repair stopped
+
+Astra required a smaller discriminating test before implementing constrained JSON decoding. Evidence-only commit `92b61abe5dd07bf30a5c426e4e723a5853986dca` preregistered a structural, placeholder-only prefill benchmark. It reused the exact pinned CPU model, environment, tokenizer and loader, serial batch one, with one warmup and three six-candidate trials at each of 700 and 941 tokens. No answers were generated, no legal text was authored and no semantic slots were charged. Network connections were blocked.
+
+The three 700-token batches took 48.559, 45.490 and 49.039 seconds. The 941-token batches took 66.480, 66.447 and 64.801 seconds. The fastest measured prefill alone is over fifteen times the entire three-second Check target, before embedding, ranking or answer generation. A format repair cannot qualify this sampled serial CPU configuration. This does not establish a lower bound for other hardware, quantization, batching or another architecture. No generation limits, safety gates or thresholds were weakened to obtain a passing result. `prefill-feasibility-01/result-01.jsonl` retains all timings, input-token hashes, native thread settings, memory and model/source identities. `finaldecision.md` records Astra's independent selection review.
+
+## Engineering verification and remaining qualification
+
+At the application implementation, 566 integrated tests passed, alongside 26 focused grounded checks and frontend build/lint. The isolated fake-provider fixtures use an explicit test cap with a network guard; actual runs enforce USD 0. The preflight repair passed 27 focused tests and verified all five pinned ONNX asset hashes against the previously committed frozen runtime manifest. It exempts only those exact existing ignored binary assets from Git tracking; all new source/configuration remains committed and byte-bound.
+
+Failed structural runs, the first full-test environment failure and the first freeze failures remain on disk. The first full-test log had scratch-database credentials redacted; passing logs were checked. No original historical evidence was edited. The original reserved-custody key loss and source coverage limitations remain unresolved; no sealed inputs were reconstructed or replaced.
+
+`preservation-grounded-01.json` rehashes all 241 historical artifacts and frozen source files and verifies the prepared checkout HEAD unchanged.
+
+## Actual UI and rollback
+
+Terra exercised the real viewer using headless Playwright, without computer-use tools. Fixed before the runs: wd_001 and wd_002 through Check, then canonical ex_113 through Full contract draft. Each scenario made one real request; the same response was rendered at1440x1000 and375x812. These are three requests and six inspected captures, not six independent requests. Manifests bind the current code, index, model, source and helper; `runtime/grounded-ui-01/plan.json`, response captures and API receipts preserve provenance.
+
+Check completed in66.311 and65.430 seconds, both showing none/partial with malformed-output and time-limit reasons. Full-contract analysis completed in66.163 seconds with two ordered clauses, offsets[0,131) and[133,384), whose hashes match the canonical text. Both clause reference checks were partial. All three requests displayed complete USD0 accounting. No console errors, page exceptions, failed requests or document-level horizontal overflow were observed. All six screenshots were inspected; full-page captures do not prove every expanded detail is readable at viewport scale, and mobile diagnostic identifiers sit close to card edges.
+
+This verifies partial status through a normal valid experimental server. It does not retry or pass the earlier rejected auxiliary missing-index UI fault scenario. No new source-opinion popup was available to verify; the earlier403 result remains unresolved.
+
+Rollback stopped only identity-verified experimental listeners, then started the current-code frozen manifest. The same ex_113 request returned200 in10.319 seconds with complete reference checks, the expected baseline Vernor reference, frozen policy in both clause traces and complete USD0 accounting. It still lacks the other required case; rollback is an operational success, not an accuracy gain. The prior additive ledger migration and retention schema were retained unchanged.
+
+The usable local viewer remains at http://127.0.0.1:5176 with API8877. `runtime/grounded-ui-01/verification.json` records listenerPID76940, full command and frozen manifest hash; `frozen-api-receipt.json` binds92b61ab, an evidence-only descendant of the code changes. Current frozen manifest: `runs/runtime-frozen-grounded-rollback-01/manifest.json`. See parent `RUN.md` for fresh launcher/replay commands. This address is local to the computer, not phone-accessible. No hosted qualification or deployment. Subsequent documentation commits preserve the same application/evaluator/model bytes.

@@ -1,6 +1,8 @@
 # Quantify isolated implementation and evidence
 
-Candidate application: 162c048f3f6f65d2341956caa7d8e2b65b0ce3ae, branch codex/substantial-improvement. Report/evidence commits are descendants containing only documentation and evidence. No merge, push, deployment or production mutation. Application/provider spend: USD 0. The candidate delivers independently verified correctness, accounting and request-limit fixes. It remains on the frozen retrieval policy: none of the four experimental policies qualified for promotion, and substantial semantic improvement has not been established.
+Current implementation: grounded policy6ddd2e2 with preflight correctiondd4ec62, branch codex/substantial-improvement. See [the continuation report](next-policy/REPORT.md) for the five-facet implementation, matched failures, CPU feasibility, current runtime and rollback. Subsequent report/evidence commits do not change application bytes. No merge, push, deployment or production mutation. Application/provider spend: USD0. None of the five experimental policies qualified for promotion; frozen remains the default and substantial semantic improvement has not been established.
+
+The earlier correctness, accounting and request-limit delivery below was verified at162c048f3f6f65d2341956caa7d8e2b65b0ce3ae. Its evidence is retained as history; current-head verification and viewer receipts are in the continuation report.
 
 ## Delivered code
 

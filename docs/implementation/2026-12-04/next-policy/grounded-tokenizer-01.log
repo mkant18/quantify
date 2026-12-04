@@ -1,0 +1,1 @@
+{"scope": "offline tokenizer only, fixture text, no model weights or inference", "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e", "fixture_tokens": 414, "escaped_chat_delimiter": true, "thinking_disabled": true}

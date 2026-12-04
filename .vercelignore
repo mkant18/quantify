@@ -13,3 +13,4 @@ pipeline/tests/
 web/node_modules/
 web/dist/
 *.png
+benchmarks/

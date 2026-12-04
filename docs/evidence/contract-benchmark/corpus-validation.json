@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "records": 1560,
+  "bytes": 3568940,
+  "counts": {
+    "holdout/clean": 36,
+    "holdout/faulty": 250,
+    "holdout/insufficient_context": 24,
+    "tune/clean": 150,
+    "tune/faulty": 1000,
+    "tune/insufficient_context": 100
+  },
+  "errors": [],
+  "warnings": [],
+  "near_duplicate_pairs": [],
+  "multiple_defect_cases": {
+    "tune": 234,
+    "holdout": 75
+  },
+  "paired_clean_controls": {
+    "tune": 66,
+    "holdout": 25
+  },
+  "limits": "Mechanical checks do not certify independent scenario conception or legal correctness; see review ledger."
+}

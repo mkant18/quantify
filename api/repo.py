@@ -168,6 +168,10 @@ class RemoteEmbedder:
 
 _MAX_CROSSCHECKS = 40
 _MIN_WORDS = 6  # segments under this are headings or section numbers
+
+
+def meaningful_segment(text: str) -> bool:
+    return len(text.split()) >= _MIN_WORDS
 _MIN_ENC_SCORE = 0.15  # near-random across 34 CUAD labels (1/34 ~= 0.03) should abstain
 _JEV_WAIT_S = 12  # seconds to wait for the Jev cross-check
 _KEY_TERMS_WAIT_S = 15
@@ -285,7 +289,7 @@ class MemoryRepo:
             else:
                 flag = {"matched": False, "message": "No known clause pattern matched this text closely enough."}
             with trace.clause(i):
-                if len(c["text"].split()) < _MIN_WORDS:
+                if not meaningful_segment(c["text"]):
                     search = _reference_result([], "not_checked", ["too_short"])
                 else:
                     search = self.search_precedents(c["text"])
@@ -451,13 +455,17 @@ class PgRepo(MemoryRepo):
         self._est, self._est_at, self._lookups = None, 0.0, {}
         self._analogies, self._analogies_at = None, 0.0
         self._reference_policy = os.getenv("QUANTIFY_RETRIEVAL_POLICY", "frozen")
-        if self._reference_policy not in {"frozen", "simple", "bge"}:
+        if self._reference_policy not in {"frozen", "simple", "bge", "qwen_pair"}:
             raise ValueError("Unknown reference retrieval policy")
         self._reference_index = None
+        self._reference_reranker = None
         if self._reference_policy != "frozen":
-            from .reference_index import IndexCache, ReferenceReranker
+            from .reference_index import IndexCache, QWEN_PAIR_RERANKER, ReferenceReranker
             self._reference_index = IndexCache()
-            self._reference_reranker = ReferenceReranker() if self._reference_policy == "bge" else None
+            if self._reference_policy == "bge":
+                self._reference_reranker = ReferenceReranker()
+            elif self._reference_policy == "qwen_pair":
+                self._reference_reranker = QWEN_PAIR_RERANKER
         self._encoder = None
         self._roberta_encoder = None
         self._gliner = None
@@ -692,7 +700,7 @@ class PgRepo(MemoryRepo):
         emb = self._paid_embedder()
         if not isinstance(emb, Local) or getattr(emb, "name", None) != "qwen3-0.6b":
             return results, False, problems + ["local_qwen3_embedder_required"]
-        maximum = ri.BGE_MAX_CLAUSES if self._reference_reranker else ri.MAX_CLAUSES
+        maximum = ri.RERANKER_MAX_CLAUSES if self._reference_reranker else ri.MAX_CLAUSES
         if not ri.admit_clause(spend._RUN.get(), maximum):
             return results, False, problems + ["reference_budget_exhausted"]
         try:
@@ -711,14 +719,16 @@ class PgRepo(MemoryRepo):
             raise _unavailable("embedding", "reviewed-reference scoring failed", exc) from exc
 
         basis, priority = "reviewed_reference_fields", "support"
-        if self._reference_reranker:
-            basis, priority = "reviewed_reference_cross_encoder", "bge_support"
+        reranker = self._reference_reranker
+        if reranker:
+            basis, priority = "reviewed_reference_cross_encoder", reranker.support_key
             for *_, evidence in ranking:
                 evidence["accepted"] = False
             try:
-                with trace.timed("reference_reranker", model="bge-reranker-v2-m3", max_tokens=ri.BGE_MAX_TOKENS,
-                                 device="cpu", dtype="float32", activation="identity", batch=ri.BGE_BATCH):
-                    problems.extend(self._reference_reranker.assess(text, candidates, spend._RUN.get()))
+                with trace.timed("reference_reranker", model=reranker.name, max_tokens=reranker.max_tokens,
+                                 device="cpu", dtype="float32", batch=reranker.batch,
+                                 activation="yes_minus_no" if reranker.is_qwen else "identity") as timing:
+                    problems.extend(reranker.assess(text, candidates, spend._RUN.get(), timing))
             except (RuntimeError, ImportError, OSError, ValueError, MemoryError) as exc:
                 problems.append("reference_reranker_unavailable")
                 trace.step("reference_reranker_failure", error_class=type(exc).__name__)
@@ -730,9 +740,9 @@ class PgRepo(MemoryRepo):
                 break
             if key not in kept:
                 hit = self._precedent_output(item, similarity, basis)
-                if self._reference_reranker:
-                    hit["reranker_logit"] = round(evidence["bge_support"], 4)
-                    hit["reranker_evidence_gap"] = round(evidence["bge_gap"], 4)
+                if reranker:
+                    hit["reranker_logit"] = round(evidence[reranker.support_key], 4)
+                    hit["reranker_evidence_gap"] = round(evidence[reranker.gap_key], 4)
                 results.append(hit)
                 kept.add(key)
         trace.step("reviewed_reference_candidates", policy=self._reference_policy, index_inventory=identity,
@@ -1277,7 +1287,7 @@ class PgRepo(MemoryRepo):
             trace.set_run(fallback_reason=embedding_reason)
         # Segments under 6 words are headings or bare section numbers ("12."); Legal-BERT typed 6 of 240 such fragments as a
         # flaggable type in a long test contract. Skipping them also saves CPU.
-        real = [len(c["text"].split()) >= _MIN_WORDS for c in clauses]
+        real = [meaningful_segment(c["text"]) for c in clauses]
         idx = [i for i, ok in enumerate(real) if ok]
         for i, (c, ok) in enumerate(zip(clauses, real)):
             trace.meta(i, c["text"], c["start"], c["end"])

@@ -13,12 +13,12 @@ from eval import api_eval as ae
 from eval import preflight as pf
 
 
-def restrict_process(root, policy, index):
+def restrict_process(root, policy, index, environment):
     ae.configure(root)
-    os.environ.update(pf.ENV)
-    os.environ["QUANTIFY_RETRIEVAL_POLICY"] = policy
-    for key in ("QUANTIFY_REFERENCE_INDEX", "QUANTIFY_REFERENCE_INDEX_SHA256"):
+    for key in ("QUANTIFY_REFERENCE_INDEX", "QUANTIFY_REFERENCE_INDEX_SHA256", *pf.QWEN_ENV_KEYS):
         os.environ.pop(key, None)
+    os.environ.update(environment)
+    os.environ["QUANTIFY_RETRIEVAL_POLICY"] = policy
     if index:
         os.environ["QUANTIFY_REFERENCE_INDEX"] = index["path"]
         os.environ["QUANTIFY_REFERENCE_INDEX_SHA256"] = index["sha256"]
@@ -86,7 +86,8 @@ def worker(path, role):
         raise ValueError("preparation uses candidate code only")
     pf.write_new(folder / f"{role}-started.json", {"manifest": ae.file_hash(path), "role": role})
     policy = manifest["policy"] if role == "candidate" else "frozen"
-    restrict_process(root, policy, manifest["prepared_index"] if role == "candidate" else None)
+    environment = manifest["environment"] if role == "candidate" else manifest["baseline_environment"]
+    restrict_process(root, policy, manifest["prepared_index"] if role == "candidate" else None, environment)
     # The first application import is after the source, environment, input plan, model, DB and artifact checks.
     from api import main
     from api.repo import PgRepo

@@ -58,11 +58,42 @@ def test_reranker_uses_independent_evidence_and_abstains_on_truncation(monkeypat
 
 
 def test_browser_parts_share_bounded_work():
-    seen = 0
-    for part in range(1, 10):
-        run = SimpleNamespace(trace=SimpleNamespace(contract={"part": part, "parts": 9}))
-        seen += sum(ri.admit_clause(run) for _ in range(40))
-    assert seen == ri.MAX_CLAUSES
+    for limit in (ri.MAX_CLAUSES, ri.RERANKER_MAX_CLAUSES):
+        seen = 0
+        for part in range(1, 10):
+            run = SimpleNamespace(trace=SimpleNamespace(contract={"part": part, "parts": 9}))
+            seen += sum(ri.admit_clause(run, limit) for _ in range(40))
+        assert seen == limit
+
+
+def test_qwen_pair_keeps_comparisons_thresholds_and_actual_token_guard():
+    class Model:
+        device, dtype = "cpu", "float32"
+
+        def pair_inputs(self, query, docs):
+            for doc in docs:
+                prefix = [2] if "Reviewed similarity basis" in doc else [3] if doc == "equal" else [4]
+                yield prefix * (1025 if doc == "long" else 1024)
+
+        def pair_logits(self, pairs):
+            assert len(pairs) <= 2 and all(len(seq) == 1024 for seq in pairs)
+            return np.array([0.0 if seq[0] in (2, 3) else -0.1 for seq in pairs])
+
+    ranker = ri.ReferenceReranker("qwen_pair")
+    ranker.model = Model()
+    entries = [dict(item("a", 1), material_differences="short"),
+               dict(item("b", 2), material_differences="equal"),
+               dict(item("c", 3), material_differences="long")]
+    candidates = [(0.7, ri.reference_key(it), it, {"accepted": True}) for it in entries]
+    timing = {}
+    assert ranker.assess("0", candidates, None, timing) == ["reference_reranker_truncated"]
+    outcomes = [r[3] for r in candidates]
+    assert [r["accepted"] for r in outcomes] == [True, False, False]
+    assert outcomes[0]["qwen_support"] == 0 and outcomes[0]["qwen_gap"] == pytest.approx(0.1)
+    assert outcomes[1]["qwen_gap"] == 0
+    assert outcomes[2]["qwen_gap"] is None and outcomes[2]["difference_tokens"] == 1025
+    assert timing == {"pairs": 4, "scored_pairs": 3, "longest_pair_tokens": 1025, "oversize_pairs": 1,
+                      "device": "cpu", "dtype": "float32"}
 
 
 def test_index_round_trip_checks_bytes_source_and_order(tmp_path, monkeypatch):
@@ -90,7 +121,7 @@ def test_index_round_trip_checks_bytes_source_and_order(tmp_path, monkeypatch):
         ri.build([a, b], Local(), path)
 
 
-@pytest.mark.parametrize("policy", ["simple", "bge"])
+@pytest.mark.parametrize("policy", ["simple", "bge", "qwen_pair"])
 def test_real_routes_return_multiple_reviewed_candidates_even_after_family_abstains(monkeypatch, policy):
     from fastapi.testclient import TestClient
     from api import main
@@ -116,6 +147,17 @@ def test_real_routes_return_multiple_reviewed_candidates_even_after_family_absta
             def logits(self, query, docs):
                 return np.array([1.0 if "Issue:" in doc else 2.0 if doc == "confounder" else 0.0 for doc in docs])
         repo._reference_reranker.model = CrossEncoder()
+    if policy == "qwen_pair":
+        class PairModel:
+            device, dtype = "cpu", "float32"
+
+            def pair_inputs(self, query, docs):
+                return [[1 if "Issue:" in doc else 2 if doc == "confounder" else 0] for doc in docs]
+
+            def pair_logits(self, pairs):
+                return np.array([seq[0] for seq in pairs])
+
+        monkeypatch.setattr(repo._reference_reranker, "model", PairModel())
     for record in records:
         record.update({k: "fixture" for k in ("case_name", "court", "docket", "decision_date", "holding", "limitations")})
         record["amounts"] = []
@@ -140,3 +182,34 @@ def test_real_routes_return_multiple_reviewed_candidates_even_after_family_absta
             assert result["retrieval_status"] == {"result": "found", "coverage": "complete", "reasons": []}
             steps = body["trace"]["clauses"][0]["steps"]
             assert sum(s["step"] == "retrieval_status" for s in steps) == 1
+            if policy == "qwen_pair":
+                timing = next(s for s in steps if s["step"] == "reference_reranker")
+                assert timing["activation"] == "yes_minus_no" and timing["scored_pairs"] == 3
+                assert all(r["reranker_logit"] == 1 and r["reranker_evidence_gap"] == 1 for r in result["precedents"])
+
+
+def test_score_short_segments_skip_match_and_search_up_to_six_word_boundary(monkeypatch):
+    from fastapi.testclient import TestClient
+    from api import main
+    from api.repo import MemoryRepo
+
+    repo = MemoryRepo()
+    calls = []
+    monkeypatch.setattr(repo, "match", lambda text: calls.append(("match", text)))
+    monkeypatch.setattr(repo, "search_precedents", lambda text, **kw: calls.append(("search", text)) or {
+        "precedents": [], "retrieval_status": {"result": "none", "coverage": "complete", "reasons": []},
+    })
+    monkeypatch.setattr(main, "_repo", repo)
+    with TestClient(main.app) as client:
+        for text in ("1.", "0 1 2 3 4"):
+            response = client.post("/score", json={"text": text})
+            assert response.status_code == 200
+            result = response.json()
+            assert result["retrieval_status"] == {"result": "none", "coverage": "not_checked", "reasons": ["too_short"]}
+            assert result["trace"]["clauses"][0]["outcome"]["abstain_reason"] == "too_short"
+            assert result["spend"]["attempts"] == 0
+            assert not calls
+        text = "0 1 2 3 4 5"
+        result = client.post("/score", json={"text": text}).json()
+        assert result["retrieval_status"]["coverage"] == "complete"
+        assert calls == [("match", text), ("search", text)]

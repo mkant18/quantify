@@ -218,7 +218,7 @@ def test_memory_repo_trace_and_plain(client):
             "result": "none", "coverage": "unavailable", "reasons": ["reference_store_unavailable"],
         }
     assert a["clauses"][0]["flag"]["plain"] == a["clauses"][0]["plain"]
-    s = client.post("/score", json={"text": "Supplier shall use best efforts."}).json()
+    s = client.post("/score", json={"text": a["clauses"][0]["text"]}).json()
     assert s["trace"]["path"] == "memory_keyword" and s["plain_run"]["headline"] == "Running on key words only" and s["plain"]["headline"]
     assert s["plain"]["retrieval_status"] == s["retrieval_status"] == a["clauses"][0]["retrieval_status"]
     # The built-in sample flag has no model_run; its figures are invented, so the made-up notice must still show.

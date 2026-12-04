@@ -7,6 +7,7 @@ import importlib.metadata
 import json
 import os
 import re
+import runpy
 import subprocess
 import sys
 from pathlib import Path
@@ -24,7 +25,8 @@ SPLITS = ("prepare-index", "wording_dev", "extra_dev", "dev", "val")
 ENV = {**ae.SETTINGS, "CUDA_VISIBLE_DEVICES": "-1", "HF_HUB_DISABLE_TELEMETRY": "1",
        "HF_HUB_CACHE": str(Path(ae.SETTINGS["HF_HOME"]) / "hub"),
        "TOKENIZERS_PARALLELISM": "false", "OMP_NUM_THREADS": "4", "MKL_NUM_THREADS": "4"}
-POLICIES = ("frozen", "simple", "bge")
+POLICIES = ("frozen", "simple", "bge", "qwen_pair")
+QWEN_ENV_KEYS = ("QUANTIFY_QWEN_RERANKER_SNAPSHOT", "QUANTIFY_QWEN_RERANKER_SHA256")
 DEPLOYMENT = ("requirements.txt", "vercel.json", "vercel-build.sh", ".env.example", "web/index.html",
               "web/vite.config.ts", "web/eslint.config.js", "web/tsconfig.json", "web/tsconfig.app.json",
               ".gitattributes", ".gitignore", "web/package-lock.json", "api/requirements.txt")
@@ -160,6 +162,21 @@ def bge_fingerprint():
             "libraries": {p: importlib.metadata.version(p) for p in ("huggingface-hub", "safetensors")}}
 
 
+def qwen_fingerprint():
+    # Read the candidate's standard-library configuration without importing any candidate
+    # pipeline modules into the process that will subsequently load the baseline.
+    cfg = runpy.run_path(str(ROOT / "pipeline/models/qwen_reranker_config.py"))
+    directory = Path(ENV["HF_HUB_CACHE"]) / "models--Qwen--Qwen3-Reranker-0.6B" / "snapshots" / cfg["REVISION"]
+    identity = cfg["snapshot_identity"](directory)
+    if (cfg["SNAPSHOT_ENV"], cfg["DIGEST_ENV"]) != QWEN_ENV_KEYS:
+        raise ValueError("Unexpected Qwen reranker environment keys")
+    return {**identity, "snapshot": str(directory), "device": "cpu", "dtype": "float32",
+            "token_limit": cfg["MAX_PAIR_TOKENS"], "batch": 2, "logits_to_keep": 1, "use_cache": False,
+            "raw_margins": "yes_minus_no", "truncated_pairs": "abstain", "max_clauses": 4, "local_only": True,
+            "license": "Apache-2.0", "card": "https://huggingface.co/Qwen/Qwen3-Reranker-0.6B",
+            "libraries": {p: importlib.metadata.version(p) for p in ("huggingface-hub", "safetensors", "transformers", "torch")}}
+
+
 def snapshot(split, ids, modes, policy, index, directory):
     if split not in SPLITS or policy not in POLICIES or not modes or tuple(modes) != ae.parse_modes(",".join(modes)):
         raise ValueError("invalid evaluation configuration")
@@ -178,13 +195,17 @@ def snapshot(split, ids, modes, policy, index, directory):
     if models != historical["models"] or db != historical["index"]:
         raise ValueError("installed model or reviewed database inventory mismatch")
     packages = {p: importlib.metadata.version(p) for p in (*historical["packages"], "psutil")}
+    reranker = bge_fingerprint() if policy == "bge" else qwen_fingerprint() if policy == "qwen_pair" else None
+    environment = dict(ENV)
+    if policy == "qwen_pair":
+        environment.update(dict(zip(QWEN_ENV_KEYS, (reranker["snapshot"], reranker["sha256"]), strict=True)))
     return {"schema": 1, "directory": str(directory), "split": split, "ids": ids, "modes": modes,
             "policy": policy, "prepared_index": safe_index(index), "baseline": baseline,
             "candidate": application(ROOT), "historical_evaluator_sha256": HISTORICAL_EVALUATOR,
             "frozen_application_commit": BASE_COMMIT, "evaluator": evaluator(), "database_index": db,
             "models": models, "python": {"path": sys.executable, "version": sys.version},
-            "packages": packages, "platform": sysconfig.get_platform(), "environment": ENV,
-            "reranker": bge_fingerprint() if policy == "bge" else None,
+            "packages": packages, "platform": sysconfig.get_platform(), "environment": environment,
+            "baseline_environment": ENV, "reranker": reranker,
             "network": "loopback connections only; database read only; provider credentials removed",
             "vectors": {"model": "Qwen/Qwen3-Embedding-0.6B", "dimensions": 1024, "normalization": "L2",
                         "query_mode": "doc", "device": "CPU", "model_dtype": "float32", "max_tokens": 1024},

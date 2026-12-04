@@ -16,7 +16,7 @@ from pydantic import BaseModel, Field, model_validator
 from pipeline import spend, trace
 
 from . import plain
-from .repo import ModelUnavailable, _format_flag, get_repo
+from .repo import ModelUnavailable, _format_flag, _reference_result, get_repo, meaningful_segment
 
 _extra_origins = [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()]
 app = FastAPI(title="Quantify demo API")
@@ -243,6 +243,11 @@ def score(body: ScoreIn, user=Depends(current_user)):
 def _score(text: str):
     trace.meta(0, text)
     with trace.clause(0):
+        if not meaningful_segment(text):
+            trace.step("segment", result="abstain", why="too_short")
+            trace.outcome(0, None, abstain_reason="too_short")
+            return {"matched": False, "message": "This segment is too short to check.",
+                    **_reference_result([], "not_checked", ["too_short"])}
         r = repo()
         f = r.match(text)
         trace.outcome(0, f)

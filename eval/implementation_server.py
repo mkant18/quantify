@@ -12,7 +12,7 @@ a = p.parse_args()
 manifest = pf.verify(a.manifest.resolve())
 root = Path(manifest['candidate']['root'])
 pf.write_new(a.receipt, {'manifest_sha256': ae.file_hash(a.manifest), 'port': a.port, 'policy': manifest['policy'], 'candidate': manifest['candidate']['commit']})
-restrict_process(root, manifest['policy'], manifest['prepared_index'])
+restrict_process(root, manifest['policy'], manifest['prepared_index'], manifest['environment'])
 from api import main
 from api.repo import PgRepo
 from api.index import app

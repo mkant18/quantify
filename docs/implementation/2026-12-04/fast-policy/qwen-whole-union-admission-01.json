@@ -1,0 +1,18 @@
+{
+  "state": "admitted_prefill_only",
+  "weights_loaded": false,
+  "decoded_tokens": 0,
+  "required_free_bytes": 8053063680,
+  "paid_cap_usd": 0,
+  "prereg_sha256": "920ab8600ab3d772373da94db21a89629032581ee9534cf10d06c5ad4965957b",
+  "probe_sha256": "18aabce7233ee4fc653cdb17b8deba39eb46a1fd55fface8fd22ad04fd0535f0",
+  "torch_version": "2.14.1+cu126",
+  "cuda_version": "12.6",
+  "cuda_free_bytes": 15792603136,
+  "physical_free_bytes": 8134852608,
+  "effective_free_bytes": 8134852608,
+  "reserved_bytes": 0,
+  "total_bytes": 17170956288,
+  "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+  "checked_at_unix": 1796395348.4670281
+}

@@ -8,7 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from pipeline.eval.common import ROOT, clauses, digest, input_hash, read_json
 
-PROMPT_VERSION = "defects-1.1"
+PROMPT_VERSION = "defects-1.2"
 THRESHOLD = 0.5
 
 
@@ -168,6 +168,7 @@ class DefectDetector:
             if set(evidence) != set(locations):
                 raise ValueError("missing or unexpected evidence answers")
             by_id = {p["id"]: p for p in parts}
+            placed = {}
             for key, (rule, part, item) in positives.items():
                 reason, reason_p = selected(evidence[key + "_reason"], {"rule_reason", "unsubstantiated"})
                 if reason != "rule_reason" or reason_p < THRESHOLD:
@@ -189,6 +190,16 @@ class DefectDetector:
                 findings.append({**item, "status": "present", "evidence": spans,
                                  "evidence_kind": "omission_scope" if location == "missing_protection" else "clause",
                                  "reason_code": rule["id"], "reason": rule["reason"]})
+                placed[rule["id"], part["id"]] = (findings[-1], location)
+            # One defect, one finding: when a rule fires on two targets and this target's own evidence answer points at
+            # the other, which grounds itself, the defect belongs to the other clause.
+            for (rule_id, clause_id), (finding, location) in placed.items():
+                owner = placed.get((rule_id, location))
+                if location != clause_id and owner and owner[1] == location:
+                    for field in ("evidence_kind", "reason_code"):
+                        del finding[field]
+                    finding.update(status="absent", probability=None, evidence=[],
+                                   reason=f"Same defect is located in {location}, which is reported.")
             status = "completed"
         except Exception as exc:
             existing = {(x["rule_id"], x["clause_id"]) for x in findings}

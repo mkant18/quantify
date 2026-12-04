@@ -46,3 +46,11 @@ Read as reversing decision 2: this session did step 0.
 
 ## Next action
 Phase 4: diagnose on dev-fast only (gold from `dev-fast-gold.jsonl`), one candidate changing only `pipeline/defects.py`, run dev-fast, then val if dev-fast improves, judge, packet, stop.
+
+## Notes for phase 4 (read before starting)
+- Baseline commit: if PR 10 is merged first, cut the candidate from that merge commit and use it as `--baseline-commit` too; otherwise the probe and docs show up outside the allow-list and rule 14 fails. Then re-record pytest there (probe adds 3 tests: expect 456 passed) and confirm the detector fingerprint is still 8bda3c71... with a cached `run --limit 1` that makes no new call.
+- Ledger: caps are passed per run, not stored in the ledger (`budget.py`). 1,561 calls used; one candidate on dev-fast plus val is about 1,560 more. Raise `--max-calls` (for example 12,000) and `--budget-usd` (up to the $5 code ceiling) for phases 4 and 5, inside Michael's $10.
+- Hand-off caveat: `origin/codex/contract-benchmark` still has unmerged commits and its own `defects.py`. If that session lands a detector change on main, the fingerprint moves and this baseline is void.
+- The baseline-against-itself gate run was a tooling check, not a val judging.
+- Baseline prediction hashes are in `ri-campaign-2026-12-04/baseline.json`; a copy of the files is in `C:/Users/micha/quantify-ri-backup/`.
+- Michael's last message was cut off at "I don't"; ask for the rest.

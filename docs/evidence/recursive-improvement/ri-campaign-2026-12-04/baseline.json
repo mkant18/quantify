@@ -79,5 +79,15 @@
     "basis": "the ledger's own estimate from reported input tokens; not checked against a provider invoice"
   },
   "holdout_access_rows": 0,
-  "gate_self_check": "baseline val run judged against itself with these thresholds: fails rules 1 and 2 only"
+  "gate_self_check": "baseline val run judged against itself with these thresholds: fails rules 1 and 2 only",
+  "prediction_files_sha256": {
+    "baseline-dev.predictions.jsonl": "364855f62e0af89928697f57e0ad314614b9e844cd2e75d34ec825862c31af8e",
+    "baseline-val.predictions.jsonl": "7c8747a121aa34fa630e387112fae344d7433546bf39bd5d6eb8f319514ef7e2",
+    "repeat.predictions.jsonl": "b9255201b14f4867207d2161ba2a2065d9e2a436931379a0e199c6e67c4e0a10"
+  },
+  "prediction_files_at": [
+    "M:/Coding_Projects/quantify-ri/out/",
+    "C:/Users/micha/quantify-ri-backup/out/ (copy)"
+  ],
+  "why_hashes": "The detector is not deterministic, so a re-run would not reproduce these files; every later judgement is paired against them."
 }

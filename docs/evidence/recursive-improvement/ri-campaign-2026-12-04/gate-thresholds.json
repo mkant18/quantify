@@ -25,7 +25,8 @@
       "insufficient_context->absent": 7,
       "insufficient_context->present": 1
     },
-    "max_probability_difference": 0.11
+    "max_probability_difference": 0.11,
+    "the_one_change_to_present": "In a faulty case that was already not exact in both runs: an extra finding on a pair with no gold label (false positives 0 -> 1). No clean or insufficient-context case was involved, so rules 3 and 4 counters did not move."
   },
   "largest_family_val_cases": 60,
   "regressions_listed": 0,

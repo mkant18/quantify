@@ -887,7 +887,7 @@ class PgRepo(MemoryRepo):
                 r = fn()
                 return {**r, "ok": True, "seconds": round(time.time() - t0, 2)}
             except Exception as e:
-                return {"ok": False, "error": str(e), "seconds": round(time.time() - t0, 2)}
+                return {"ok": False, "error": type(e).__name__, "seconds": round(time.time() - t0, 2)}
 
         def run_ext(name, fn):
             t0 = time.time()
@@ -895,7 +895,7 @@ class PgRepo(MemoryRepo):
                 r = fn()
                 return {**r, "ok": True, "seconds": round(time.time() - t0, 2)}
             except Exception as e:
-                return {"backend": name, "ok": False, "error": str(e), "seconds": round(time.time() - t0, 2)}
+                return {"backend": name, "ok": False, "error": type(e).__name__, "seconds": round(time.time() - t0, 2)}
 
         def cls_jev():
             return SystemOneClassifier(get_client("jev")).classify(text, labels)

@@ -74,6 +74,7 @@ function DraftAnalyzer() {
     if (!q.trim()) return
     setLoading(true)
     setErr(null)
+    setRes(null)
     setContractRes(null)
     setProgress(progressText(0, 1))
     try {
@@ -258,6 +259,7 @@ function DraftAnalyzer() {
       {err != null && <FailureBlock err={err} />}
       <div role="status" aria-live="polite" aria-busy={loading || loadingSpec}>
         {loading && progress && <p className="muted">{progress}</p>}
+        {mode === 'single' && res?.plain_run && <RunBanner run={res.plain_run} />}
         {mode === 'single' && res && <FlagCard res={res} trace={singleTrace(res)} />}
 
         {mode === 'contract' && contractRes && (

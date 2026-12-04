@@ -117,13 +117,26 @@ def test_model_outage_is_503_with_run_id_and_plain(pgc):
     conn_repo._encoder = Broken()
     r = c.post("/analyze", json={"text": TEXT})
     body = r.json()
-    assert r.status_code == 503 and body["detail"].startswith("A clause-type model is unavailable, so no type was guessed: ")
+    assert r.status_code == 503 and body["detail"].startswith("A clause-type model is unavailable, so no type was guessed.")
     assert str(uuid.UUID(body["run_id"])) == body["run_id"]
     assert body["plain"]["headline"] and body["plain"]["text"] and body["plain"]["next"]
     (row,) = [x for x in rows(conn) if str(x[0]) == body["run_id"]]
     assert row[5] == "model_unavailable"
-    msg = body["detail"].split(": ", 1)[1]
-    assert msg not in json.dumps(row[8]) and "secret-onnx-explosion-text" not in json.dumps(row[8])
+    assert "secret-onnx-explosion-text" not in json.dumps(body) + json.dumps(row[8])
+
+
+def test_trace_includes_models_loaded_during_first_request(pgc, monkeypatch):
+    c, pg = pgc
+    pg._encoder = None
+
+    def load():
+        pg._encoder = Enc()
+        return pg._encoder
+
+    monkeypatch.setattr(pg, "_get_encoder", load)
+    result = c.post("/score", json={"text": CAPTXT}).json()
+    assert result["trace"]["models"]["type"] == "encoder:stub"
+    assert result["trace"]["models"]["estimates_run"] == "SYNTHETIC-test"
 
 
 def test_unhandled_error_is_a_plain_500_and_logs_no_exception_text(pgc, monkeypatch, caplog, capsys):

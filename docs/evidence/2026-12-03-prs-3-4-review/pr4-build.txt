@@ -1,0 +1,14 @@
+
+> web@0.0.0 build
+> tsc -b && vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 30 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   1.00 kB │ gzip:   0.55 kB
+dist/assets/index-DucrpUPA.css   16.31 kB │ gzip:   4.10 kB
+dist/assets/index-DTnImiu4.js   339.39 kB │ gzip: 105.06 kB
+
+✓ built in 105ms

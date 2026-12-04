@@ -62,7 +62,7 @@ app.add_middleware(_QuietServerErrors)
 
 @app.exception_handler(ModelUnavailable)
 def _model_unavailable(request: Request, exc: ModelUnavailable):
-    content = {"detail": f"A clause-type model is unavailable, so no type was guessed: {exc}"}
+    content = {"detail": "A clause-type model is unavailable, so no type was guessed. Please try again later."}
     content.update({k: getattr(exc, k) for k in ("run_id", "plain") if hasattr(exc, k)})
     return JSONResponse(status_code=503, content=content)
 _repo = None
@@ -143,7 +143,7 @@ def _type_model_check() -> dict:
         r = _canary_classifier(_ONNX_DIR).classify(_CANARY)
         return {"bundled": True, "canary_ok": r["label"] == "Cap On Liability", "canary": r["label"], "score": round(r["score"], 3)}
     except Exception as e:
-        return {"bundled": True, "canary_ok": False, "error": str(e)[:200]}
+        return {"bundled": True, "canary_ok": False, "error": type(e).__name__}
 
 
 @app.get("/overview")
@@ -181,6 +181,10 @@ def _metered(route: str, fn, body: ScoreIn):
             trace.set_run(input={"chars": len(body.text), "sha256": hashlib.sha256(body.text.encode("utf-8")).hexdigest()},
                           contract={"id": str(body.contract_id) if body.contract_id else None, "part": body.part, "parts": body.parts}, **ctx)
             out = fn()
+            try:
+                trace.set_run(**r.trace_context())  # include models and estimates loaded by this cold run
+            except Exception:
+                pass
         except ModelUnavailable as exc:
             if run.trace.error is None:
                 trace.fail("unknown", exc)  # class names only, never the message

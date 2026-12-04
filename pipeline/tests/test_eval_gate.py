@@ -36,7 +36,7 @@ DEGRADED = [{**p, "findings": []} if i % 3 == 0 else p for i, p in enumerate(PER
 
 
 def failed(base, cand, **kw):
-    result = gate.judge(CASES, GOLD, base, cand, rule_version="x", external=PASS, freeze=OK, **kw)
+    result = gate.judge(CASES, GOLD, base, cand, rule_version="x", **{"external": PASS, "freeze": OK, **kw})
     return result["pass"], {int(n) for n, r in result["rules"].items() if r["status"] == "fail"}
 
 
@@ -45,8 +45,7 @@ def test_identical_runs_fail_rules_1_and_2_only():
 
 
 def test_flag_everything_fails_the_no_regression_rules():
-    ok, rules = failed(PERFECT, FLAG_ALL)
-    assert not ok and {3, 4} <= rules
+    assert failed(PERFECT, FLAG_ALL) == (False, {1, 2, 3, 4, 6})
 
 
 def test_gold_against_degraded_baseline_passes():
@@ -63,6 +62,7 @@ def test_missing_external_check_or_freeze_fails():
     result = gate.judge(CASES, GOLD, DEGRADED, PERFECT, rule_version="x",
                         external={**PASS, "13": {"status": "not applicable"}, "8": None})
     assert {n for n, r in result["rules"].items() if r["status"] == "fail"} == {"8", "14"}
+    assert 9 in failed(DEGRADED, PERFECT, external={**PASS, "9": {"status": "not applicable"}})[1]
 
 
 def test_regression_list_needs_a_dev_run_and_exact_cases():
@@ -114,8 +114,9 @@ def repo(tmp_path):
 def test_freeze_allows_only_the_detector_and_new_tests(repo):
     path, base, commit = repo
     good = commit({"pipeline/defects.py": "2", "pipeline/tests/test_new.py": "1"})
-    assert gate.freeze_checks(base, good, repo=path)["status"] == "pass"
-    assert gate.freeze_checks(base, good, repo=path, dev_gold_ok=False)["status"] == "fail"
+    assert gate.freeze_checks(base, good, repo=path, holdout_access_grew=False)["status"] == "pass"
+    assert gate.freeze_checks(base, good, repo=path)["failures"] == ["holdout access not checked"]
+    assert gate.freeze_checks(base, good, repo=path, dev_gold_ok=False, holdout_access_grew=False)["status"] == "fail"
     assert gate.freeze_checks(base, good, repo=path, holdout_access_grew=True)["status"] == "fail"
     bad = commit({"benchmarks/contracts/f": "2", "pipeline/eval/f": "2", "pipeline/tests/test_old.py": "2", "api/main.py": "2"})
     failures = gate.freeze_checks(base, bad, repo=path)["failures"]
@@ -136,6 +137,7 @@ def test_judge_command_end_to_end(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(sys, "argv", ["gate", "judge", "--evidence", str(tmp_path), "--baseline-commit", "HEAD",
                                       "--candidate-commit", "HEAD", "--baseline-predictions", str(tmp_path / "base.jsonl"),
                                       "--candidate-predictions", str(tmp_path / "cand.jsonl"),
-                                      "--external", str(tmp_path / "external.json"), "--output", str(tmp_path / "gate.json")])
+                                      "--external", str(tmp_path / "external.json"), "--output", str(tmp_path / "gate.json"),
+                                      "--cache", str(tmp_path), "--holdout-access-rows", "0"])
     assert gate.main() == 0 and json.loads(capsys.readouterr().out) == {"pass": True, "failed": []}
     assert read_json(tmp_path / "gate.json")["rules"]["14"]["status"] == "pass"

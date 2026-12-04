@@ -17,10 +17,10 @@
 | R2 | validate ok on step 0 head and gate head, clean checkouts, no keys | exit 0, `ok: true`, 1,560 records, 0 errors, 0 warnings | pass |
 | R3 | Split is 150 / 300 / 800, whole scenarios, no id in two sets; dev-fast gold matches the shards | `test_eval_gate.py::test_split_is_whole_scenarios_and_dev_gold_matches_the_shards` | pass |
 | R4a | Identical runs fail rules 1 and 2 and only those | `::test_identical_runs_fail_rules_1_and_2_only` | pass |
-| R4b | Flag-everything against gold fails the no-regression rules (3 and 4 asserted) | `::test_flag_everything_fails_the_no_regression_rules` | pass |
+| R4b | Flag-everything against gold fails rules 1, 2, 3, 4 and 6, exactly (5 holds because every true defect is still found and grounded) | `::test_flag_everything_fails_the_no_regression_rules` | pass |
 | R4c | Gold against a degraded baseline passes every rule | `::test_gold_against_degraded_baseline_passes` | pass |
 | R4d | Freeze checks, rule 7, missing external checks, bootstrap, and the `judge` command end to end | the other six tests in the file | pass |
-| R5 | Gate PR open, stacked on PR 8 | see STATE.md for the number | pass |
+| R5 | Gate PR open, stacked on PR 8 | PR 9, base `claude/ri-step0-benchmark-subset` | pass |
 | R6 | pytest: 443 passed, 1 failed, 0 skipped at bf2b40d; 453 passed, 1 failed, 0 skipped at 42e51a5 | `baseline-main/pytest-baselines.json`, `pytest-tail-step0.txt`, `pytest-tail-gate.txt` | partial: branch heads, not main |
 | R7 | Phase 3, 4, 5 | none | not run: plan requires the gate on origin/main first; no paid call was made |
 
@@ -41,9 +41,12 @@ No screenshots: nothing here has a user interface.
 | Silent fallbacks | none; a missing external check or freeze result is a fail |
 | Feature flags or config | `benchmarks/` added to `.vercelignore`; `.gitattributes` JSONL rule added |
 | Files the request did not need | `pipeline/eval/smoke_http.py` and the benchmark evidence docs came with the subset as the plan lists them |
-| Requirements not implemented | R7. Rules 8 to 13 are not run by the gate; their results are passed in with `--external`. Rule 13's direction for rejected clauses is still open. |
+| Requirements not implemented | R7. Rules 8 to 13 are not run by the gate; their results are passed in with `--external`. Rule 13's direction for rejected clauses is still open. The gate does not count or enforce the 10-judging cap on val: `val_judgings` in `splits.json` is written as 0 and kept by hand. |
 
 ## Not verified
+- PR 8 carries no packet in its own tree; this packet, in PR 9, covers both.
+- After the last gate change (only rules 12 and 13 may be "not applicable"; an unchecked holdout-access log fails rule 14) the gate test file was re-run (10 passed); the full suite was not.
+- The 2b done-check (gate on origin/main) is not met until both PRs are merged.
 - The `judge` command on real val predictions (none exist until phase 3).
 - The detector against the live Jev API on main; only its imports were checked without keys.
 - The sparse-checkout layer for agents (section 6).

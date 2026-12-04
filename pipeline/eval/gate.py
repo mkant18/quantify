@@ -80,7 +80,8 @@ def paired_bootstrap(cases, base_exact, cand_exact, *, resamples=2000, seed=0) -
 def judge(cases, gold, base_preds, cand_preds, *, rule_version, rule_hash=None, thresholds=None, regressions=(),
           dev=None, external=None, freeze=None) -> dict:
     """Rules 1 to 14 of section 7. `dev` is (cases, gold, candidate predictions) on dev-fast, needed for rule 7.
-    `external` maps rule number to {"status": "pass" | "fail" | "not applicable", ...}; a missing one fails."""
+    `external` maps rule number to {"status": "pass" | "fail" | "not applicable", ...}; a missing one fails,
+    and only rules 12 and 13 may be "not applicable"."""
     t = {**START, **(thresholds or {})}
     rules = {"rule_version": rule_version, "rule_hash": rule_hash}
     (base, base_exact), (cand, cand_exact) = _report(cases, gold, base_preds, **rules), _report(cases, gold, cand_preds, **rules)
@@ -112,7 +113,8 @@ def judge(cases, gold, base_preds, cand_preds, *, rule_version, rule_hash=None, 
         rule(7, broken <= t["regression_allowance"], listed=len(regressions), not_exact=broken, allowance=t["regression_allowance"])
     for n, what in EXTERNAL.items():
         got = (external or {}).get(str(n)) or {"status": "fail", "reason": "not run"}
-        out[str(n)] = {"check": what, **got, "status": got["status"] if got.get("status") in ("pass", "not applicable") else "fail"}
+        fine = got.get("status") == "pass" or (n in (12, 13) and got.get("status") == "not applicable")
+        out[str(n)] = {"check": what, **got, "status": got["status"] if fine else "fail"}
     out["14"] = freeze or {"status": "fail", "reason": "freeze checks not run"}
     return {"pass": all(r["status"] != "fail" for r in out.values()), "cases": len(cases), "thresholds": t, "rules": out}
 
@@ -135,8 +137,8 @@ def freeze_checks(base: str, cand: str, *, repo=REPO, dev_gold_ok: bool | None =
             failures.append(f"outside the allow-list: {path}")
     if dev_gold_ok is False:
         failures.append("dev-fast-gold.jsonl no longer matches the shards")
-    if holdout_access_grew:
-        failures.append("holdout-access.jsonl has grown")
+    if holdout_access_grew is not False:  # None means nobody looked, which is not a pass
+        failures.append("holdout-access.jsonl has grown" if holdout_access_grew else "holdout access not checked")
     return {"status": "fail" if failures else "pass", "baseline": base, "candidate": cand, "failures": sorted(set(failures))}
 
 
@@ -174,17 +176,17 @@ def main() -> int:
                                  "counts": counts, "dev_fast_gold_sha256": digest(rows), "val_judgings": 0, "ids": ids})
         print(json.dumps({"counts": counts, "dev_fast_gold_rows": len(rows)}, indent=2))
         return 0
-    for need in ("baseline_commit", "candidate_commit", "baseline_predictions", "candidate_predictions", "output"):
-        if not getattr(args, need):
+    for need in ("baseline_commit", "candidate_commit", "baseline_predictions", "candidate_predictions", "output",
+                 "cache", "holdout_access_rows"):
+        if getattr(args, need) is None:
             ap.error(f"judge requires --{need.replace('_', '-')}")
     splits = read_json(splits_path)
     registry, authorities = read_json(args.root / "rules.json"), read_json(args.root / "authorities.json")
     rules = {"rule_version": registry["version"], "rule_hash": digest({"rules": registry, "authorities": authorities})}
     dev_ids = splits["ids"]["dev-fast"]
     gold_ok = digest(dev_gold(args.root, dev_ids)) == splits["dev_fast_gold_sha256"] == digest(read_jsonl(gold_path))
-    access = args.cache / "holdout-access.jsonl" if args.cache else None
-    grew = None if args.holdout_access_rows is None or access is None else \
-        (len(read_jsonl(access)) if access.exists() else 0) > args.holdout_access_rows
+    access = args.cache / "holdout-access.jsonl"
+    grew = (len(read_jsonl(access)) if access.exists() else 0) > args.holdout_access_rows
     regress_path = args.evidence / "regressions.jsonl"
     regressions = [r["id"] for r in read_jsonl(regress_path)] if regress_path.exists() else []
     dev = (*select(args.root, dev_ids), read_jsonl(args.dev_predictions)) if args.dev_predictions else None

@@ -477,7 +477,8 @@ class PgRepo(MemoryRepo):
         self._est, self._est_at, self._lookups = None, 0.0, {}
         self._analogies, self._analogies_at = None, 0.0
         self._reference_policy = os.getenv("QUANTIFY_RETRIEVAL_POLICY", "frozen")
-        if self._reference_policy not in {"frozen", "simple", "bge", "qwen_pair", "qwen_joint", "grounded", "span_relation"}:
+        if self._reference_policy not in {"frozen", "simple", "bge", "qwen_pair", "qwen_joint", "grounded",
+                                         "span_relation", "grounded_constrained"}:
             raise ValueError("Unknown reference retrieval policy")
         self._reference_index = None
         self._reference_reranker = None
@@ -485,6 +486,8 @@ class PgRepo(MemoryRepo):
         self._grounded_diagnostics = None
         self._span_relation_assessor = None
         self._span_relation_diagnostics = None
+        self._grounded_constrained_assessor = None
+        self._grounded_constrained_diagnostics = None
         if self._reference_policy != "frozen":
             from .reference_index import IndexCache, QWEN_JOINT_RERANKER, QWEN_PAIR_RERANKER, ReferenceReranker
             self._reference_index = IndexCache()
@@ -500,13 +503,16 @@ class PgRepo(MemoryRepo):
             elif self._reference_policy == "span_relation":
                 from pipeline.models.span_relation import SPAN_RELATION_ASSESSOR
                 self._span_relation_assessor = SPAN_RELATION_ASSESSOR
+            elif self._reference_policy == "grounded_constrained":
+                from pipeline.models.grounded_constrained import ASSESSOR
+                self._grounded_constrained_assessor = ASSESSOR
         self._encoder = None
         self._roberta_encoder = None
         self._gliner = None
         self._laya = None
 
     def _local_device_options(self):
-        return {"device": "cpu"} if self._reference_policy == "span_relation" else {}
+        return {"device": "cpu"} if self._reference_policy in {"span_relation", "grounded_constrained"} else {}
 
     def _get_embedder(self):
         if self._embedder is None:
@@ -715,7 +721,8 @@ class PgRepo(MemoryRepo):
                 problems.extend(missing)
             if self._reference_policy != "frozen" and items and limit > 0:
                 results, completed, missing = self._retrieve_candidate(text, vec, items, results, limit, clause_type)
-                searched = completed if self._grounded_assessor or self._span_relation_assessor else searched or completed
+                vetted = self._grounded_assessor or self._span_relation_assessor or self._grounded_constrained_assessor
+                searched = completed if vetted else searched or completed
                 problems.extend(missing)
             timing["result"] = "found" if results else "empty"
             coverage = "partial" if problems and searched else "unavailable" if problems else "complete"
@@ -727,7 +734,7 @@ class PgRepo(MemoryRepo):
         from pipeline.link.patterns import normalise
 
         run = spend._RUN.get()
-        assessor = self._grounded_assessor or self._span_relation_assessor
+        assessor = self._grounded_assessor or self._span_relation_assessor or self._grounded_constrained_assessor
         previous_keys = {(r["case_key"], r["clause_id"]) for r in previous} if assessor else set()
 
         def record_omissions(union):
@@ -758,6 +765,9 @@ class PgRepo(MemoryRepo):
         elif self._span_relation_assessor:
             from pipeline.models import span_relation_config as sc
             assessor_config = sc
+        elif self._grounded_constrained_assessor:
+            from pipeline.models import grounded_constrained as cc
+            assessor_config = cc
         if assessor:
             maximum = assessor_config.MAX_CLAUSES
         if not ri.admit_clause(run, maximum):
@@ -791,8 +801,8 @@ class PgRepo(MemoryRepo):
             assessments = [(key, {"Q": item["clause_quote"], "B": item["similarity_basis"],
                                   "I": item["issue"], "M": item["material_differences"]}, evidence)
                            for _, key, item, evidence in candidates]
-            diagnostics = self._grounded_diagnostics if self._grounded_assessor else self._span_relation_diagnostics
-            bounds = {"output_tokens": cfg.OUTPUT_TOKENS} if self._grounded_assessor else {"max_width": cfg.MAX_WIDTH}
+            diagnostics = getattr(self, f"_{policy}_diagnostics")
+            bounds = {"max_width": cfg.MAX_WIDTH} if self._span_relation_assessor else {"output_tokens": cfg.OUTPUT_TOKENS}
             with trace.timed(f"reference_{policy}", model=cfg.REPO, device=cfg.DEVICE, dtype=cfg.DTYPE,
                              context_tokens=cfg.CONTEXT_TOKENS, batch=cfg.BATCH, **bounds) as timing:
                 extra = assessor.assess(text, assessments, request_started=getattr(run, "started", None),
@@ -839,8 +849,8 @@ class PgRepo(MemoryRepo):
                              for k, v in evidence.items()}}
                          for position, (_, (key, cid), item, evidence) in enumerate(ranking, start=1)
                          if position <= 12 or (evidence["typed_rank"] or 13) <= 12])
-        completed = not self._span_relation_assessor or any(
-            "decision" in evidence.get("span_relation", {}) for _, _, _, evidence in candidates
+        completed = not (self._span_relation_assessor or self._grounded_constrained_assessor) or any(
+            "decision" in evidence.get(self._reference_policy, {}) for _, _, _, evidence in candidates
         )
         return results, completed or not problems, problems
 

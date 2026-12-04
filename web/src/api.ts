@@ -110,7 +110,7 @@ export type PrecedentMatch = {
   similarity: number
   retrieval_basis?: 'clause_embedding' | 'reviewed_mechanism_embedding'
     | 'reviewed_reference_fields' | 'reviewed_reference_cross_encoder' | 'reviewed_reference_grounded'
-    | 'reviewed_reference_span_relation'
+    | 'reviewed_reference_span_relation' | 'reviewed_reference_grounded_constrained'
   reranker_logit?: number
   reranker_evidence_gap?: number
   reranker_margin?: number

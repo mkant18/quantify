@@ -49,3 +49,13 @@ No screenshots: nothing here has a user interface.
 python -m pipeline.eval.gate judge --baseline-commit ede5742 --candidate-commit 208f175 --baseline-predictions <baseline-val> --candidate-predictions <iter01-val> --dev-predictions <iter01-dev> --thresholds docs/evidence/recursive-improvement/ri-campaign-2026-12-04/gate-thresholds.json --external iter-01/external.json --cache <campaign dir> --holdout-access-rows 0 --output gate.json
 python -m pytest pipeline/tests/test_defect_dedupe.py -q
 ```
+
+## Addendum: second judging (re-run approved by Michael, "Yes, re-run val")
+| Claim | Evidence | Status |
+|---|---|---|
+| Re-run completed 300 of 300 at 208f175, empty cache, own ledger, 1,061 calls, about $0.24 | `rerun1.json` | pass |
+| Gate on the re-run fails rules 1 and 4: exact 143 of 300 (47.7%), lower bound -1.0 points; overreach 6 against 5 | `gate-rerun1.json` | fail |
+| Candidate 01 is dropped; nothing promoted or merged | branch `claude/ri-iter01-dedupe` left unmerged | pass |
+| The same code changed exact status on 22 of 300 val cases between its two runs | `rerun1.json` | pass |
+
+Not verified: why the two runs differ so much (model non-determinism is the working explanation; provider-side changes between runs were not ruled out). External rules 8 to 13 were not re-run for the second judging; the candidate commit is the same. The baseline is itself a single run, so its 136 carries the same uncertainty.

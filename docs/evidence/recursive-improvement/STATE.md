@@ -48,9 +48,17 @@ Read as reversing decision 2: this session did step 0.
 - Val judgings used: 1 of 10. Spend so far about $0.71 (campaign ledger 3,127 calls, $0.695; repeat ledger $0.015).
 - Machine note: new checkouts get CRLF line endings (system git `core.autocrlf=true`), which breaks `verify-package.py` byte hashes; run rule 9 on `git -c core.autocrlf=false archive` output.
 
+## Update 2026-12-04: candidate 01, second judging
+- Michael approved one val re-run. Result: exact 143 of 300 (run 1 was 155; baseline 136). Gate fails rules 1 and 4. Candidate 01 dropped, not promoted.
+- Same code, two runs: 22 of 300 val cases change exact status. Phase 3's noise figure (0, from 30 cases) is far too low; thresholds NOT changed.
+- Val judgings used: 2 of 10. Spend about $0.95 across three ledgers (campaign $0.695, repeat $0.015, rerun1 $0.237).
+
 ## Waiting on Michael
-1. Candidate 01 failed the gate on rule 4. Choices: (a) pay about $0.25 to re-run candidate 01 on val once (a second judging) and promote only if every rule passes; (b) drop it and try a different candidate; (c) stop.
-2. PR for the evidence branch.
+1. The gate cannot judge gains of a few points with one run per side. Choices:
+   (a) Re-measure noise properly: re-run the baseline on val once more (about $0.24), set rule 2's noise and the rule 3/4/7 allowances from 300 cases, and re-fix `gate-thresholds.json` once. Changing thresholds is his decision under the plan.
+   (b) For candidates that only post-process the model's answers (like candidate 01), judge by replaying the stored baseline answers through the candidate: free and free of run-to-run variation. This changes the gate procedure, so it is also his decision.
+   (c) Stop the campaign here.
+2. PR 11 (evidence) is open.
 
 ## Next action
-On (a): re-run val for 208f175 with the cache bypassed (new cache dir, same ledger caps), judge again, record judging 2.
+Wait for Michael's choice. Do not start iteration 02 against thresholds known to be wrong.

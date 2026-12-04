@@ -16,11 +16,16 @@ from pipeline.models import grounded_constrained as arm
 from pipeline.models.grounded_constraint_protocol import RATIONALE
 
 DECODER_PREREG = "docs/implementation/2026-12-04/fast-policy/qwen-decoder-prereg-01.md"
+WHOLE_UNION = "docs/implementation/2026-12-04/fast-policy/qwen-whole-union-prereg-01.md"
+ADMISSION = "docs/implementation/2026-12-04/fast-policy/qwen-whole-union-admission-01.json"
+ADMISSION_PROBE = "docs/implementation/2026-12-04/fast-policy/check_whole_union_admission.py"
+PREVIOUS_SEAL_SHA256 = "a2c8190b2de2a55a70cffa711cce741f938e8efc023632103f1180ac1844a186"
+FOOTPRINT = (12, 972)
 PREFILL_RUN = "qwen-prefill-cuda-01"
 PREFILL_SEAL = "qwen-prefill-seal-01"
 RECEIPT_NAME = "qwen-decoder-receipt.json"
 QUALIFICATION = pf.EVIDENCE / "fast-policy" / RECEIPT_NAME
-SOURCES = (*prefill.SOURCE, DECODER_PREREG, "eval/implementation_qwen_decoder.py",
+SOURCES = (*prefill.SOURCE, DECODER_PREREG, WHOLE_UNION, ADMISSION, ADMISSION_PROBE, "eval/implementation_qwen_decoder.py",
            "pipeline/models/grounded_constrained.py", "pipeline/models/grounded_constraint_protocol.py",
            "pipeline/tests/test_grounded_constrained.py")
 
@@ -46,6 +51,28 @@ def read_prefill():
         raise ValueError("passing prefill evidence required")
     paths = (outcome, manifest_path, shapes_path)
     return json.loads(shapes_path.read_bytes()), {p.relative_to(pf.ROOT).as_posix(): pf.ae.file_hash(p) for p in paths}
+
+
+def whole_union_inputs():
+    admission = json.loads((pf.ROOT / ADMISSION).read_bytes())
+    required = arm.ALLOCATOR + arm.HEADROOM
+    if (admission["state"] != "admitted_prefill_only" or admission["weights_loaded"] is not False
+            or admission["decoded_tokens"] != 0 or admission["paid_cap_usd"] != 0 or admission["reserved_bytes"] != 0
+            or admission["required_free_bytes"] != required
+            or admission["effective_free_bytes"] != min(admission["cuda_free_bytes"], admission["physical_free_bytes"])
+            or admission["effective_free_bytes"] < required or admission["total_bytes"] != arm.GPU_BYTES
+            or admission["prereg_sha256"] != pf.ae.file_hash(pf.ROOT / WHOLE_UNION)
+            or admission["probe_sha256"] != pf.ae.file_hash(pf.ROOT / ADMISSION_PROBE)):
+        raise ValueError("one-shot whole-union admission evidence is invalid")
+    previous = pf.run_dir("qwen-decoder-seal-01") / "manifest.json"
+    outcome = pf.run_dir("qwen-decoder-cuda-01") / RECEIPT_NAME
+    old = json.loads(previous.read_bytes())
+    receipt = json.loads(outcome.read_bytes())
+    if (pf.ae.file_hash(previous) != PREVIOUS_SEAL_SHA256 or receipt["manifest_sha256"] != PREVIOUS_SEAL_SHA256
+            or receipt["state"] != "failed" or old["runtime_identity"]["runtime"]["batch"] != 2):
+        raise ValueError("original two-row decoder experiment identity is invalid")
+    hashes = {p.relative_to(pf.ROOT).as_posix(): pf.ae.file_hash(p) for p in (previous, outcome)}
+    return admission, old["routes"], hashes
 
 
 def native_identity(protocol, checkpoint):
@@ -111,15 +138,21 @@ def seal(folder):
     folder.mkdir(exist_ok=False)
     sources = committed()
     original, source_hash = read_prefill()
+    _, previous_routes, previous_hashes = whole_union_inputs()
     tok, protocol = arm.tokenizer_and_protocol(prefill.SNAPSHOT)
     prefill.verify_prompts(tok, original)
     identity = native_identity(protocol, arm.grounded.cfg.snapshot_identity(prefill.SNAPSHOT))
     routes = {"unions": original["unions"], "input_coverage": exposed_shapes(tok, original["unions"])}
+    if routes != previous_routes or routes["input_coverage"]["boundary"]["prompt_tokens"] != FOOTPRINT[1]:
+        raise ValueError("whole-union screen must reuse the exact prior layouts and 972-token boundary")
     for shape in routes["unions"].values():
         for row in shape:
             if pf.ae.digest(arm.prompt(tok, row["fields"])[0]) != row["input_ids_sha256"]:
                 raise ValueError("decoder prompt differs from registered prefill tokenizer IDs")
     manifest = {"source_sha256": sources, "prefill_evidence_sha256": source_hash, "routes": routes,
+                "previous_decoder_sha256": previous_hashes, "whole_union_prefill_shape": list(FOOTPRINT),
+                "code_commit": subprocess.check_output(["git", "-C", str(pf.ROOT), "rev-parse", "HEAD"],
+                                                       text=True).strip(),
                 "runtime_identity": identity, "runtime_sha256": arm.hash_json(identity),
                 "platform": platform_identity(), "snapshot": str(prefill.SNAPSHOT)}
     path = folder / "manifest.json"
@@ -135,7 +168,15 @@ def verified(name):
         raise ValueError("decoder manifest seal mismatch")
     manifest = json.loads(path.read_bytes())
     original, prefill_hash = read_prefill()
-    if (manifest["source_sha256"] != committed() or manifest["prefill_evidence_sha256"] != prefill_hash
+    admission, previous_routes, previous_hashes = whole_union_inputs()
+    # Evidence can be committed after sealing. Bound source bytes must stay at the sealed revision.
+    source_diff = subprocess.run(["git", "-C", str(pf.ROOT), "diff", "--quiet", manifest["code_commit"],
+                                  "HEAD", "--", *SOURCES], check=False)
+    if (source_diff.returncode or manifest["source_sha256"] != committed()
+            or manifest["prefill_evidence_sha256"] != prefill_hash
+            or manifest["previous_decoder_sha256"] != previous_hashes or manifest["routes"] != previous_routes
+            or manifest["whole_union_prefill_shape"] != list(FOOTPRINT)
+            or manifest["platform"]["packages"]["torch"] != admission["torch_version"]
             or manifest["routes"]["unions"] != original["unions"] or manifest["platform"] != platform_identity()):
         raise ValueError("sealed decoder inputs changed")
     snapshot = Path(manifest["snapshot"])
@@ -152,7 +193,7 @@ def verified(name):
         if (pf.ae.digest(ids) != row["input_ids_sha256"] or len(ids) != row["prompt_tokens"]
                 or len(spans) != row["span_count"]):
             raise ValueError("sealed decoder input shape changed")
-    return manifest, digest, tokenizer, protocol
+    return manifest, digest, tokenizer, protocol, admission
 
 
 def checked_route(raw, data, fields, forced):
@@ -191,6 +232,61 @@ def measured(engine, layout, forced):
             "rows": [{**row, "raw_structural_output": raw} for raw, row in results]}
 
 
+def footprint_trial(engine, boundary):
+    engine.synchronize()
+    torch = engine.torch
+    torch.cuda.reset_peak_memory_stats(arm.DEVICE)
+    first = len(engine.memory.samples)
+    start = time.perf_counter()
+    deadline = time.monotonic() + arm.DEADLINE_S
+    record = {"completed": 0, "decoded_tokens": 0}
+    ids, _ = arm.prompt(engine.tokenizer, boundary["fields"])
+    try:
+        if len(ids) != FOOTPRINT[1] or pf.ae.digest(ids) != boundary["input_ids_sha256"]:
+            raise ValueError("whole-union source prompt differs from the sealed boundary")
+        engine.memory.check("before_full_width_prefill", physical=True, admit=True)
+        with torch.inference_mode():
+            logits, mask, cache = engine.dispatch([ids] * FOOTPRINT[0], None, None, deadline, admitted=True)
+            masks = mask.sum(dim=1).tolist()
+            cache_shape = (FOOTPRINT[0], 8, FOOTPRINT[1], 128)
+            if (tuple(mask.shape) != FOOTPRINT or masks != [FOOTPRINT[1]] * FOOTPRINT[0]
+                    or len(cache.layers) != 28 or cache.get_seq_length() != FOOTPRINT[1]
+                    or not bool(torch.isfinite(logits).all())
+                    or any(str(t.device) != arm.DEVICE or t.dtype != torch.bfloat16 or tuple(t.shape) != cache_shape
+                           for layer in cache.layers for t in (layer.keys, layer.values))):
+                raise ValueError("whole-union native CUDA BF16 prefill coverage is incomplete")
+            engine.synchronize()
+            engine.memory.check("after_full_width_prefill", physical=True)
+            arm.require_time(deadline)
+        record.update(completed=FOOTPRINT[0], mask_lengths=masks, padded_shape=list(FOOTPRINT),
+                      key_value_shape=list(cache_shape), cache_layers=len(cache.layers), device=arm.DEVICE, dtype=arm.DTYPE)
+    except Exception as exc:
+        record["error"] = {"class": type(exc).__name__, "message": str(exc)[:500]}
+    record.update(wall_s=time.perf_counter() - start, memory=engine.memory.samples[first:])
+    return record
+
+
+def footprint_screen(engine, boundary, record):
+    record["warmup"] = footprint_trial(engine, boundary)
+    if record["warmup"]["completed"] != FOOTPRINT[0]:
+        raise ValueError("whole-union native prefill warmup failed")
+    record["timed"] = []
+    for _ in range(prefill.REPETITIONS):
+        trial = footprint_trial(engine, boundary)
+        record["timed"].append(trial)
+        if trial["completed"] != FOOTPRINT[0]:
+            raise ValueError("whole-union native prefill incomplete")
+    if any(not 0 <= t["wall_s"] <= prefill.LIMIT_S for t in record["timed"]):
+        raise ValueError("whole-union native prefill latency gate failed")
+    record["passed"] = True
+
+
+def live_gpu_uuid():
+    import torch
+
+    return str(torch.cuda.get_device_properties(arm.DEVICE).uuid).lower().removeprefix("gpu-")
+
+
 def qualification(receipt):
     highest = 0
     required = receipt["source_coverage"]["max_original_prompt_tokens"]
@@ -218,15 +314,23 @@ def run(folder, seal_name):
     folder.mkdir(exist_ok=False)
     result = {"state": "failed", "timed": {}, "warmups": {}, "boundary": {}}
     try:
-        manifest, seal_hash, tokenizer, protocol = verified(seal_name)
+        manifest, seal_hash, tokenizer, protocol, admission = verified(seal_name)
         result.update(manifest_sha256=seal_hash, runtime_sha256=manifest["runtime_sha256"],
                       source_sha256=manifest["source_sha256"], platform=manifest["platform"],
                       source_coverage=manifest["routes"]["input_coverage"])
+        expected_uuid = admission["gpu_uuid"].lower().removeprefix("gpu-")
+        if live_gpu_uuid() != expected_uuid:
+            raise ValueError("runtime GPU differs from the one-shot admission GPU")
         start = time.perf_counter()
         engine = arm.LocalEngine(prefill.SNAPSHOT, tokenizer, protocol, time.monotonic() + arm.DEADLINE_S)
+        if engine.memory.uuid != expected_uuid:
+            raise ValueError("runtime GPU differs from the one-shot admission GPU")
         result["cold"] = {"wall_s": time.perf_counter() - start, "memory": engine.memory.samples.copy(),
                           "torch_threads": engine.torch.get_num_threads(),
                           "torch_interop_threads": engine.torch.get_num_interop_threads()}
+        boundary = result["source_coverage"]["boundary"]
+        result["whole_union_prefill"] = {"passed": False}
+        footprint_screen(engine, boundary, result["whole_union_prefill"])
         for route, forced in (("unforced", False), ("fully_cited", True)):
             result["timed"][route] = {}
             result["warmups"][route] = {}
@@ -236,7 +340,6 @@ def run(folder, seal_name):
                 trials = result["timed"][route].setdefault(size, [])
                 for _ in range(prefill.REPETITIONS):
                     trials.append(measured(engine, rows, forced))
-            boundary = result["source_coverage"]["boundary"]
             if boundary:
                 result["boundary"][route] = measured(engine, [boundary, boundary], forced)
         result["qualified_prompt_tokens"] = qualification(result)

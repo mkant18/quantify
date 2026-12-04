@@ -229,3 +229,103 @@ def test_oversize_rejected_before_decode_and_malformed_is_incomplete():
     assert arm.assess_batch(engine, [FIELDS], deadline)[0][1]["problem"] == arm.CONTEXT
     engine.max_prompt_tokens = 100
     assert arm.assess_batch(engine, [FIELDS], deadline)[0][1]["problem"] == arm.INVALID
+
+
+@pytest.mark.parametrize("size", [2, 6, 12])
+def test_whole_union_is_one_native_batch_without_padding_rows(size):
+    calls = []
+
+    class Fake:
+        tokenizer = Characters()
+
+        def decode(self, prepared, deadline, *, forced):
+            calls.append(len(prepared))
+            return [('[["U"],["U"],["U"],["U"],["U"]]', {}) for _ in prepared]
+
+    assert arm.BATCH == arm.MAX_PAIRS == 12 and arm.ALLOCATOR == 11 * arm.GIB // 2
+    output = arm.assess_batch(Fake(), [FIELDS] * size, time.monotonic() + 5)
+    assert calls == [size]
+    assert all(row["problem"] is None for _, row in output)
+
+
+@pytest.mark.parametrize("valid_cache", [True, False])
+def test_footprint_prefill_checks_all_twelve_original_masks_and_native_cache(monkeypatch, valid_cache):
+    from types import SimpleNamespace
+    import torch
+    from eval import implementation_qwen_decoder as gate
+
+    monkeypatch.setattr(arm, "DEVICE", "cpu")
+    ids = [7] * 972
+    calls = []
+    records = []
+    monkeypatch.setattr(arm, "prompt", lambda tok, fields: (ids, {}))
+
+    def dispatch(rows, mask, cache, deadline, *, admitted):
+        calls.append(len(rows))
+        assert rows == [ids] * 12 and mask is None and cache is None and admitted
+        value = torch.zeros(1, dtype=torch.bfloat16 if valid_cache else torch.float32).expand(12, 8, 972, 128)
+        layer = SimpleNamespace(keys=value, values=value)
+        cache = SimpleNamespace(layers=[layer] * 28, get_seq_length=lambda: 972)
+        return torch.zeros(12, 2), torch.ones(12, 972, dtype=torch.long), cache
+
+    memory = SimpleNamespace(samples=records, check=lambda phase, **kw: records.append({"phase": phase, **kw}))
+    engine = SimpleNamespace(torch=SimpleNamespace(cuda=SimpleNamespace(reset_peak_memory_stats=lambda *_: None),
+                                                   inference_mode=torch.inference_mode, isfinite=torch.isfinite,
+                                                   bfloat16=torch.bfloat16),
+                             synchronize=lambda: None, memory=memory, dispatch=dispatch, tokenizer=None)
+    boundary = {"fields": FIELDS, "input_ids_sha256": gate.pf.ae.digest(ids)}
+    result = gate.footprint_trial(engine, boundary)
+    assert calls == [12] and result["decoded_tokens"] == 0
+    assert result["completed"] == (12 if valid_cache else 0)
+    if valid_cache:
+        assert result["mask_lengths"] == [972] * 12 and result["cache_layers"] == 28
+        assert [record["phase"] for record in records] == ["before_full_width_prefill", "after_full_width_prefill"]
+    else:
+        assert result["error"]["message"] == "whole-union native CUDA BF16 prefill coverage is incomplete"
+
+
+@pytest.mark.parametrize(("samples", "runs"), [
+    ([(0, 0.2)], 1),
+    ([(12, 0.2), (0, 0.2)], 2),
+    ([(12, 0.2), (12, 0.4), (12, 3.01), (12, 0.4)], 4),
+])
+def test_footprint_gate_blocks_all_decoding_if_any_required_prefill_fails(tmp_path, monkeypatch, samples, runs):
+    from types import SimpleNamespace
+    from eval import implementation_qwen_decoder as gate
+
+    manifest = {"runtime_sha256": "test", "source_sha256": {}, "platform": {},
+                "routes": {"input_coverage": {"boundary": {"fields": FIELDS}}}}
+    admission = {"gpu_uuid": "GPU-fixture"}
+    monkeypatch.setattr(gate, "verified", lambda name: (manifest, "manifest", None, None, admission))
+    monkeypatch.setattr(gate, "live_gpu_uuid", lambda: "fixture")
+    memory = SimpleNamespace(uuid="fixture", samples=[])
+    torch = SimpleNamespace(get_num_threads=lambda: 1, get_num_interop_threads=lambda: 1)
+    monkeypatch.setattr(arm, "LocalEngine", lambda *args: SimpleNamespace(memory=memory, torch=torch))
+    output = iter(samples)
+    calls = []
+
+    def trial(*args):
+        completed, wall_s = next(output)
+        calls.append(completed)
+        return {"completed": completed, "wall_s": wall_s, "decoded_tokens": 0}
+
+    monkeypatch.setattr(gate, "footprint_trial", trial)
+    monkeypatch.setattr(gate, "measured", lambda *args: pytest.fail("decoder dispatched after failed prefill"))
+    folder = tmp_path / "finish"
+    gate.run(folder, "sealed")
+    receipt = json.loads((folder / gate.RECEIPT_NAME).read_bytes())
+    assert len(calls) == runs
+    assert not receipt["whole_union_prefill"]["passed"] and receipt["timed"] == {} and receipt["state"] == "failed"
+
+
+def test_mismatched_admitted_gpu_stops_before_weight_load(tmp_path, monkeypatch):
+    from eval import implementation_qwen_decoder as gate
+
+    manifest = {"runtime_sha256": "test", "source_sha256": {}, "platform": {}, "routes": {"input_coverage": {}}}
+    monkeypatch.setattr(gate, "verified", lambda name: (manifest, "manifest", None, None, {"gpu_uuid": "GPU-sealed"}))
+    monkeypatch.setattr(gate, "live_gpu_uuid", lambda: "different")
+    monkeypatch.setattr(arm, "LocalEngine", lambda *args: pytest.fail("weights loaded on mismatched GPU"))
+    folder = tmp_path / "wrong-gpu"
+    gate.run(folder, "sealed")
+    receipt = json.loads((folder / gate.RECEIPT_NAME).read_bytes())
+    assert receipt["state"] == "failed" and "one-shot admission GPU" in receipt["failure"]["message"]

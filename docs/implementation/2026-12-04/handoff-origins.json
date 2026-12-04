@@ -1,0 +1,57 @@
+[
+  {
+    "target": "docs/plans/quantify-substantial-improvement-prompt.md",
+    "sha256": "32e720a41fa88739225455d2f5cb85d8899d7c410dfb29b4622ca7aedaf92911",
+    "source": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\docs\\plans\\quantify-substantial-improvement-prompt.md"
+  },
+  {
+    "target": "docs/plans/quantify-implementation-plan.md",
+    "sha256": "1186117a13a157327cbdc92c865ee673853b5b61de829fcdb492e3ff7d3d4de3",
+    "source": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\docs\\plans\\quantify-implementation-plan.md"
+  },
+  {
+    "target": "docs/plans/investigation-2026-12-04/accounting.md",
+    "sha256": "8eba948b80f1431ca3763e6014ed3743bf7908cb32fe6e10173daa870ed85b5a",
+    "source": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\docs\\plans\\investigation-2026-12-04\\accounting.md"
+  },
+  {
+    "target": "docs/plans/investigation-2026-12-04/baseline-verification.json",
+    "sha256": "11a80e2eae62e513b6c65bb02b96aff44cbc21af21f8fa4878285ff4226617d6",
+    "source": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\docs\\plans\\investigation-2026-12-04\\baseline-verification.json"
+  },
+  {
+    "target": "docs/plans/investigation-2026-12-04/final-verification.json",
+    "sha256": "28fa6217497100f881af3f7978a002b90212e5ad34e0fa4653b54bc53fed395c",
+    "source": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\docs\\plans\\investigation-2026-12-04\\final-verification.json"
+  },
+  {
+    "target": "docs/plans/investigation-2026-12-04/plan-review.md",
+    "sha256": "9fa8f927c6d826f5b08ae2892280b1846be7d454746c68c57e14e4cb0c38b14a",
+    "source": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\docs\\plans\\investigation-2026-12-04\\plan-review.md"
+  },
+  {
+    "target": "docs/plans/investigation-2026-12-04/product-and-runtime.md",
+    "sha256": "85e1c1a9ceb6b08cc5d27e7a21e6fc2a25f2a5501b7840810bcb98da74ef9ccd",
+    "source": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\docs\\plans\\investigation-2026-12-04\\product-and-runtime.md"
+  },
+  {
+    "target": "docs/plans/investigation-2026-12-04/retrieval-and-judgments.md",
+    "sha256": "e3c9792c353417f525888d46beddab7d14aaa3183eb63b9253aca1ff7fc242ff",
+    "source": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\docs\\plans\\investigation-2026-12-04\\retrieval-and-judgments.md"
+  },
+  {
+    "target": "docs/plans/investigation-2026-12-04/saved-retrieval-matrix.md",
+    "sha256": "7d64579e86b980928886a4c1ee563527b7b7548c630aeaf0313d28d942fc94fd",
+    "source": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\docs\\plans\\investigation-2026-12-04\\saved-retrieval-matrix.md"
+  },
+  {
+    "target": "docs/plans/investigation-2026-12-04/verify_planning.py",
+    "sha256": "5b18ab5d85f464379e14fc67ce25f0590afc0863e01efc34b1d72be5dd8603a1",
+    "source": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\docs\\plans\\investigation-2026-12-04\\verify_planning.py"
+  },
+  {
+    "target": "docs/implementation/2026-12-04/prepared-source-task-state.md",
+    "sha256": "d3b99014ca94e101a62e1c904f949e1d531a0488f55e6988c993e5447099f7a7",
+    "source": "M:/Coding_Projects/quantify/.worktrees/wording-retrieval/task-state.md"
+  }
+]

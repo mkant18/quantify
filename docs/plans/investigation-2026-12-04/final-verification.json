@@ -1,0 +1,49 @@
+{
+  "scope": "Document/static preservation verification only; no application tests, inference, providers or browser requests.",
+  "checks": {
+    "application_hash_preserved": true,
+    "evaluator_hash_preserved": true,
+    "all_custody_hashes_preserved": true,
+    "only_planning_and_state_changes": true,
+    "local_links_resolve": true,
+    "whitespace_clean": true,
+    "independent_review_record_present": true,
+    "completed_plan_and_state_present": true
+  },
+  "application_sha256": "db7fb366e30654240e6bc9585b12c59182503818f20c6b55ac123f56e2f40304",
+  "evaluator_sha256": "bb85c43d9053e7de32b64a0d6776a1b1123db64eb39638418ef89624bce258c0",
+  "custody_checks": {
+    "docs\\evidence\\2026-12-04-wording\\budget.json": true,
+    "docs\\evidence\\2026-12-04-wording\\challenge-lock.json": true,
+    "docs\\evidence\\2026-12-04-wording\\challenge-lock-repaired.json": true,
+    "docs\\evidence\\2026-12-04-wording\\challenge-resume-history.json": true,
+    "docs\\evidence\\2026-12-04-wording\\challenge.started": true,
+    "docs\\evidence\\2026-12-04-wording\\challenge-resumed.started": true,
+    "docs\\evidence\\2026-12-04-wording\\challenge-baseline.started": true,
+    "docs\\evidence\\2026-12-04-wording\\challenge-candidate.started": true,
+    "eval\\results\\final-baseline.started": true,
+    "eval\\results\\final-candidate.started": true,
+    "docs\\evidence\\2026-12-04-continuation\\final-lock.json": true
+  },
+  "documents_checked": 6,
+  "local_links_checked": 35,
+  "broken_links": [],
+  "unexpected_changes": [],
+  "tracked_changes": [
+    "task-state.md"
+  ],
+  "new_files": [
+    "docs/plans/investigation-2026-12-04/accounting.md",
+    "docs/plans/investigation-2026-12-04/baseline-verification.json",
+    "docs/plans/investigation-2026-12-04/plan-review.md",
+    "docs/plans/investigation-2026-12-04/product-and-runtime.md",
+    "docs/plans/investigation-2026-12-04/retrieval-and-judgments.md",
+    "docs/plans/investigation-2026-12-04/saved-retrieval-matrix.md",
+    "docs/plans/investigation-2026-12-04/verify_planning.py",
+    "docs/plans/quantify-implementation-plan.md"
+  ],
+  "whitespace_errors": [],
+  "git_diff_check_exit": 0,
+  "plan_sha256": "1186117a13a157327cbdc92c865ee673853b5b61de829fcdb492e3ff7d3d4de3",
+  "review_sha256": "9fa8f927c6d826f5b08ae2892280b1846be7d454746c68c57e14e4cb0c38b14a"
+}

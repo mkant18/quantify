@@ -2,3 +2,9 @@
 docs/research/litigation-2026-12-03/** -text
 # run by sh on Vercel (Linux), also when uploaded from a Windows checkout by the CLI
 *.sh text eol=lf
+# These authored datasets are bound by exact-byte custody hashes.
+eval/cohort.json -text
+eval/new_queries.json -text
+eval/full_contracts.json -text
+eval/wording*.json -text
+docs/evidence/2026-12-04-wording/reserved/*.json -text

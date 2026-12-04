@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "quarantined": {
+    "wd_006": "JMD's reviewed link expressly identifies a commercial-lending early-termination fee measured as a percentage of loan or credit exposure. A base difference (outstanding principal versus maximum commitment) is recorded as material, but does not justify labeling this close termination-fee variant irrelevant.",
+    "wd_008": "JMD's reviewed link concerns a percentage-based commercial-lending early-termination fee and records payor/trigger differences as material. Reversing the party receiving the fee and the termination actor still leaves this close mechanism; source metadata does not support an irrelevant label.",
+    "wd_010": "PPG's accepted clause 59913 comparison is itself a trademark-license consent-to-transfer clause, with patent/trademark differences recorded as limitations. The source review accepts PPG as a comparison despite that subject difference; trademark wording alone cannot support forbidding PPG.",
+    "wd_011": "A successor's direct grant differs from a transfer of an existing license, but the PPG source review discusses merger transfer exceptions and the separate successor-license drafting path. The record does not establish that PPG is irrelevant to this variant; leave unjudged.",
+    "wd_012": "The owner-side merger reverses which party changes, but the PPG source review concerns a statutory merger and transfer of licensed rights. The role difference is insufficient under the reviewed metadata to label PPG irrelevant; leave unjudged."
+  }
+}

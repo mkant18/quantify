@@ -69,7 +69,7 @@ function PrecedentsList({ precedents }: { precedents?: Score['precedents'] }) {
                 ? 'Analogous case · different agreement'
                 : p.different_agreement ? 'Different agreement' : 'Agreement not marked different'}
             </span>
-            <span className="badge badge-sim">retrieval similarity {p.similarity.toFixed(2)}</span>
+            <span className="badge badge-sim">{p.retrieval_basis === 'reviewed_mechanism_embedding' ? 'reviewed-mechanism similarity' : 'retrieval similarity'} {p.similarity.toFixed(2)}</span>
             <span className="badge badge-muted">{p.clause_type}</span>
           </div>
           <strong>{p.case_name}</strong>

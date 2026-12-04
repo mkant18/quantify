@@ -1,0 +1,23 @@
+[
+  {
+    "file": "eval/cohort.json",
+    "before_sha256": "7f916e736962f03e81c38969f55e9779276d2e87f4f640dfea380ea7a2a4cbea",
+    "restored_sha256": "42e1576f376f667af57564baed5eea2410985e2ea0f982f88f0d76d585a3506d",
+    "source": "locked candidate exact bytes",
+    "semantic_content_changed": false
+  },
+  {
+    "file": "eval/new_queries.json",
+    "before_sha256": "a2b1385e7bc6b92f21d59bc1e670ccc326f63563cf1d9366da9f2f65f2480862",
+    "restored_sha256": "cd4b624179f29642cd14b4eac1d753a900acdf7e66c14fbe7cf895995dca95b2",
+    "source": "locked candidate exact bytes",
+    "semantic_content_changed": false
+  },
+  {
+    "file": "eval/full_contracts.json",
+    "before_sha256": "4a2d21d859e893a03920617c24a1bb841cbdd92d916c1523c1d4a6ceb58cb035",
+    "restored_sha256": "3a300eb15eb009af21eefb06bfcc0c5030fe91e16ee220c782c0e2f8bc3b9852",
+    "source": "locked candidate exact bytes",
+    "semantic_content_changed": false
+  }
+]

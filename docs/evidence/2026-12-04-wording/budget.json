@@ -1,0 +1,47 @@
+{
+  "ceiling": 200,
+  "historical_charged": 173,
+  "historical_components": {
+    "manifest_rows": 167,
+    "wording_probes": 4,
+    "contract_compositions": 2
+  },
+  "new_charged": 27,
+  "new_excluded_but_charged": 8,
+  "total_charged": 200,
+  "remaining": 0,
+  "datasets": [
+    {
+      "path": "eval/wording_dev.json",
+      "sha256": "564f9c88038aa0db1854e067756c6cad622cf184bbc410c8e4cf03b8f43eff73",
+      "split": "development",
+      "charged": 12,
+      "scored": 7,
+      "excluded": 5,
+      "overlay": "eval/wording_label_overlay.json",
+      "overlay_sha256": "cf2622bf062b5d5fa1c3a4863727423ff6589406eedf78b25a8fbee2b6655155"
+    },
+    {
+      "path": "eval/wording_extra_dev.json",
+      "sha256": "a978e25cd9fddab1a704061b7553576297bce3f7806fd1300b9d474e0ddcda0e",
+      "split": "development",
+      "charged": 3,
+      "scored": 3,
+      "excluded": 0,
+      "overlay": "eval/wording_extra_dev_overlay.json",
+      "overlay_sha256": "1f3af2c965868ebf44f02bcc4c48d18321c196dae7e93be0097085a3296b8e1a"
+    },
+    {
+      "path": "docs/evidence/2026-12-04-wording/reserved/queries.json",
+      "sha256": "5709e0e5e9370f7897a900c44e49272cfe9fc9e50a3ee87aaa9f8b79dce33d20",
+      "split": "reserved_challenge",
+      "charged": 12,
+      "scored": 9,
+      "excluded": 3,
+      "count_evidence": "independent author custody record; contents unopened before lock"
+    }
+  ],
+  "no_reclaimed_duplicates_or_quarantines": true,
+  "historical_final": "consumed; no requests in follow-up",
+  "semantic_unit_tests": "reuse charged wording or nonsemantic structural fixtures"
+}

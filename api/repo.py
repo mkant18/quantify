@@ -406,6 +406,8 @@ class PgRepo(MemoryRepo):
     """Review queue from `attribution`; patterns and estimates from Postgres once pipeline.link.patterns and
     pipeline.stats.estimates have run (until then, the SYNTHETIC seed flags and keyword match)."""
     name = "postgres"
+    _REVIEWED_MECHANISM_MIN_SIM = 0.60
+    _REVIEWED_MECHANISM_MIN_MARGIN = 0.03
 
     def __init__(self, conn, embedder=None):
         super().__init__()
@@ -561,6 +563,36 @@ class PgRepo(MemoryRepo):
             self._analogies_at = time.time()
         return self._analogies
 
+    @staticmethod
+    def _precedent_output(item, similarity, retrieval_basis, retrieval_margin=None, clause_similarity=None):
+        result = {
+            "case_key": item["case_key"],
+            "clause_id": item["reference_clause"]["clause_id"],
+            "case_name": item["case_name"],
+            "court": item["court"],
+            "docket": item["docket"],
+            "decision_date": item["decision_date"],
+            "clause_type": item["clause_type"],
+            "similarity": round(similarity, 3),
+            "retrieval_basis": retrieval_basis,
+            "relationship": "analogous_different_agreement",
+            "different_agreement": True,
+            "similarity_basis": item["similarity_basis"],
+            "material_differences": item["material_differences"],
+            "holding": item["holding"],
+            "amounts": item["amounts"],
+            "sources": item["sources"],
+            "limitations": item["limitations"],
+            "reference_clause": item["reference_clause"],
+            "comparison_scope": "reviewed_reference_clause",
+            "draft_analysis": False,
+        }
+        if retrieval_margin is not None:
+            result["retrieval_margin"] = round(retrieval_margin, 3)
+        if clause_similarity is not None:
+            result["clause_similarity"] = round(clause_similarity, 3)
+        return result
+
     def retrieve_precedents(
         self,
         text: str,
@@ -569,11 +601,178 @@ class PgRepo(MemoryRepo):
         min_sim: float = 0.72,
         limit: int = 3,
     ) -> list[dict]:
-        """Retrieve published analogous case comparisons by embedding similarity and clause-type compatibility."""
+        """Prefer clause-text retrieval; fall back to a conservative local reviewed-mechanism search."""
         with trace.timed("precedent_retrieval") as timing:
+            items = self._published_analogies()
+            if items and clause_type is None:
+                enc_cls = self._classify_encoder(text)
+                clause_type = enc_cls["label"] if enc_cls else None
             results = self._retrieve_precedents(text, vec, clause_type, min_sim, limit)
+            if not results and items and limit > 0:
+                results = self._retrieve_reviewed_mechanisms(text, vec, clause_type, items)
             timing["result"] = "found" if results else "empty"
             return results
+
+    def _retrieve_reviewed_mechanisms(self, text, vec, clause_type, items):
+        """Search reviewed mechanism documents only after clause-text retrieval abstains."""
+        import numpy as np
+        import re
+        from pipeline.link import patterns
+        from pipeline.models.embed import Local
+
+        def skipped(reason, **details):
+            trace.step("reviewed_mechanism_retrieval", result="skipped", why=reason, **details)
+            return []
+
+        if clause_type is None:
+            return skipped("clause_type_unavailable")
+        # Development exposed false positives outside this qualified mechanism.
+        # Keep all other types on the original clause-text retrieval path.
+        license_types = {"Anti-Assignment", "Non-Transferable License"}
+        if clause_type not in license_types:
+            return skipped("outside_qualified_license_transfer_types")
+
+        def license_transfer_context(value):
+            return (
+                isinstance(value, str)
+                and re.search(r"\blicen[cs]\w*", value, re.I)
+                and re.search(r"\b(?:(?:non[- ]?)?transfer|assign|consent)\w*", value, re.I)
+            )
+
+        if not license_transfer_context(text):
+            return skipped("license_transfer_query_context_unavailable")
+        emb = self._paid_embedder()
+        if not isinstance(emb, Local) or getattr(emb, "name", None) != "qwen3-0.6b":
+            return skipped("local_qwen3_embedder_required")
+
+        if vec is None:
+            try:
+                batch = np.asarray(self._embed(emb, [patterns.normalise(text)]), dtype=np.float32)
+            except EmbeddingCreditOut:
+                return skipped("credit_out_402")
+            except (TypeError, ValueError, OverflowError) as exc:
+                raise _unavailable("embedding", "embedding service returned an invalid query vector", exc) from exc
+            if batch.shape != (1, 1024) or not np.isfinite(batch).all():
+                cause = ValueError("invalid query embedding batch")
+                raise _unavailable("embedding", "embedding service returned an invalid query vector", cause) from cause
+            vec = batch[0]
+        try:
+            query_vec = np.asarray(vec, dtype=np.float32)
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise _unavailable("embedding", "embedding service returned an invalid query vector", exc) from exc
+        if query_vec.ndim != 1 or query_vec.shape != (1024,) or not np.isfinite(query_vec).all():
+            cause = ValueError("invalid query vector")
+            raise _unavailable("embedding", "embedding service returned an invalid query vector", cause) from cause
+
+        documents = []
+        for item in items:
+            issue = item.get("issue")
+            basis = item.get("similarity_basis")
+            quote = item.get("clause_quote") or item.get("text")
+            if not all(isinstance(value, str) and value.strip() for value in (issue, basis, quote)):
+                continue
+            item["_reviewed_mechanism_document"] = (
+                f"Issue: {issue}\nReviewed similarity basis: {basis}\nReference clause: {quote}"
+            )
+            if item.get("_reviewed_mechanism_embedder") is not emb:
+                item["_reviewed_mechanism_embedder"] = emb
+                item["_reviewed_mechanism_embedding"] = None
+            if item.get("_reviewed_mechanism_embedding") is None:
+                documents.append(item)
+
+        if not any(item.get("_reviewed_mechanism_document") for item in items):
+            return skipped("reviewed_mechanism_metadata_unavailable")
+        if documents:
+            try:
+                vectors = np.asarray(self._embed(
+                    emb,
+                    [patterns.normalise(item["_reviewed_mechanism_document"]) for item in documents],
+                ), dtype=np.float32)
+                if vectors.shape != (len(documents), 1024) or not np.isfinite(vectors).all():
+                    cause = ValueError("invalid reviewed mechanism embedding batch")
+                    raise _unavailable("embedding", "reviewed reference embedding is invalid", cause) from cause
+                for item, vector in zip(documents, vectors):
+                    item["_reviewed_mechanism_embedding"] = vector
+            except EmbeddingCreditOut:
+                return skipped("credit_out_402")
+            except (TypeError, ValueError, OverflowError) as exc:
+                raise _unavailable("embedding", "reviewed reference embedding is invalid", exc) from exc
+
+        by_case = {}
+        for item in items:
+            vector = item.get("_reviewed_mechanism_embedding")
+            if vector is None or not item.get("_reviewed_mechanism_document"):
+                continue
+            try:
+                ref_vec = np.asarray(vector, dtype=np.float32)
+            except (TypeError, ValueError, OverflowError) as exc:
+                raise _unavailable("embedding", "reviewed reference embedding is invalid", exc) from exc
+            if ref_vec.shape != query_vec.shape or not np.isfinite(ref_vec).all():
+                cause = ValueError("invalid reviewed mechanism vector")
+                raise _unavailable("embedding", "reviewed reference embedding is invalid", cause) from cause
+            similarity = float(query_vec @ ref_vec)
+            if not np.isfinite(similarity):
+                cause = ValueError("nonfinite similarity")
+                raise _unavailable("embedding", "reviewed reference similarity is invalid", cause) from cause
+            case_key = item.get("case_key")
+            if not isinstance(case_key, str) or not case_key:
+                continue
+            candidate = {"item": item, "similarity": similarity}
+            previous = by_case.get(case_key)
+            if previous is None or (similarity, -int(item["clause_id"])) > (
+                previous["similarity"], -int(previous["item"]["clause_id"])
+            ):
+                by_case[case_key] = candidate
+
+        ranked = sorted(by_case.values(), key=lambda x: (-x["similarity"], x["item"]["case_key"]))
+        if len(ranked) < 2:
+            return skipped("insufficient_distinct_cases", candidate_cases=len(ranked))
+        top, runner_up = ranked[:2]
+        margin = top["similarity"] - runner_up["similarity"]
+        details = {
+            "retrieval_basis": "reviewed_mechanism_embedding",
+            "score": round(top["similarity"], 3),
+            "minimum_score": self._REVIEWED_MECHANISM_MIN_SIM,
+            "runner_up_case_key": runner_up["item"]["case_key"],
+            "runner_up_score": round(runner_up["similarity"], 3),
+            "margin": round(margin, 3),
+            "minimum_margin": self._REVIEWED_MECHANISM_MIN_MARGIN,
+            "candidate_cases": len(ranked),
+        }
+        if top["item"].get("clause_type") not in license_types:
+            return skipped("top_case_type_mismatch", **details, top_case_type=top["item"].get("clause_type"))
+        if not all(license_transfer_context(top["item"].get(field)) for field in ("issue", "similarity_basis")):
+            return skipped("reviewed_license_transfer_context_unavailable", **details)
+        details["type_compatibility"] = (
+            "exact" if top["item"]["clause_type"] == clause_type else "reviewed_license_transfer_context"
+        )
+        if top["similarity"] < self._REVIEWED_MECHANISM_MIN_SIM:
+            return skipped("below_minimum_score", **details)
+        if margin < self._REVIEWED_MECHANISM_MIN_MARGIN:
+            return skipped("insufficient_case_margin", **details)
+
+        item = top["item"]
+        clause_similarity = None
+        raw_emb = item.get("embedding")
+        if raw_emb is not None:
+            try:
+                if hasattr(raw_emb, "to_numpy"):
+                    raw_emb = raw_emb.to_numpy()
+                clause_vec = np.asarray(raw_emb, dtype=np.float32)
+            except (TypeError, ValueError, OverflowError) as exc:
+                raise _unavailable("embedding", "stored precedent embedding is invalid", exc) from exc
+            if clause_vec.shape != query_vec.shape or not np.isfinite(clause_vec).all():
+                cause = ValueError("invalid precedent vector")
+                raise _unavailable("embedding", "stored precedent embedding is invalid", cause) from cause
+            clause_similarity = float(query_vec @ clause_vec)
+            if not np.isfinite(clause_similarity):
+                cause = ValueError("nonfinite similarity")
+                raise _unavailable("embedding", "precedent similarity is invalid", cause) from cause
+        trace.step("reviewed_mechanism_retrieval", result="pass", **details)
+        return [self._precedent_output(
+            item, top["similarity"], "reviewed_mechanism_embedding", retrieval_margin=margin,
+            clause_similarity=clause_similarity,
+        )]
 
     def _retrieve_precedents(self, text, vec, clause_type, min_sim, limit):
         import numpy as np
@@ -586,10 +785,6 @@ class PgRepo(MemoryRepo):
         items = self._published_analogies()
         if not items:
             return skipped("no_published_references")
-        if clause_type is None:
-            enc_cls = self._classify_encoder(text)
-            if enc_cls:
-                clause_type = enc_cls["label"]
         if clause_type is None:
             return skipped("clause_type_unavailable")
         items = [it for it in items if it.get("clause_type") == clause_type]
@@ -658,27 +853,7 @@ class PgRepo(MemoryRepo):
                 continue
             ck = it["case_key"]
             if ck not in scored or sim > scored[ck]["similarity"]:
-                scored[ck] = {
-                    "case_key": ck,
-                    "clause_id": it["reference_clause"]["clause_id"],
-                    "case_name": it["case_name"],
-                    "court": it["court"],
-                    "docket": it["docket"],
-                    "decision_date": it["decision_date"],
-                    "clause_type": it["clause_type"],
-                    "similarity": round(sim, 3),
-                    "relationship": "analogous_different_agreement",
-                    "different_agreement": True,
-                    "similarity_basis": it["similarity_basis"],
-                    "material_differences": it["material_differences"],
-                    "holding": it["holding"],
-                    "amounts": it["amounts"],
-                    "sources": it["sources"],
-                    "limitations": it["limitations"],
-                    "reference_clause": it["reference_clause"],
-                    "comparison_scope": "reviewed_reference_clause",
-                    "draft_analysis": False,
-                }
+                scored[ck] = self._precedent_output(it, sim, "clause_embedding")
         results = sorted(scored.values(), key=lambda x: x["similarity"], reverse=True)[:limit]
         if not results:
             trace.step("precedents", result="empty", why="no_compatible_reference_above_threshold")

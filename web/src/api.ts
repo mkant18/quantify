@@ -75,6 +75,7 @@ export type PrecedentMatch = {
   decision_date?: string | null
   clause_type: string
   similarity: number
+  retrieval_basis?: 'clause_embedding' | 'reviewed_mechanism_embedding'
   relationship: string
   different_agreement: boolean
   similarity_basis?: string | null

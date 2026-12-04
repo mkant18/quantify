@@ -1,0 +1,1682 @@
+{
+  "split": "val",
+  "conditions_matched": true,
+  "lanes": [
+    {
+      "lane": "clause_typing",
+      "mode": "embedding",
+      "endpoint": "/analyze",
+      "examples": 16,
+      "groups": 10,
+      "baseline_pass": 11,
+      "candidate_pass": 11,
+      "baseline_group_mean": 0.6833,
+      "candidate_group_mean": 0.6833,
+      "paired_group_delta": 0.0,
+      "paired_cluster_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "warning": "Small purposive groups; interval is descriptive, not a population accuracy guarantee.",
+      "baseline": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "ex_009",
+          "ex_010",
+          "ex_047",
+          "ex_054",
+          "ex_055"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 140.47,
+        "request_ms_max": 882.85,
+        "retrieval_ms_total": 76,
+        "steady_request_ms_median": 140.47,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 16,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      },
+      "candidate": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "ex_009",
+          "ex_010",
+          "ex_047",
+          "ex_054",
+          "ex_055"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 144.93,
+        "request_ms_max": 485.19,
+        "retrieval_ms_total": 70,
+        "steady_request_ms_median": 144.93,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 16,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      }
+    },
+    {
+      "lane": "clause_typing",
+      "mode": "embedding",
+      "endpoint": "/score",
+      "examples": 16,
+      "groups": 10,
+      "baseline_pass": 10,
+      "candidate_pass": 10,
+      "baseline_group_mean": 0.65,
+      "candidate_group_mean": 0.65,
+      "paired_group_delta": 0.0,
+      "paired_cluster_bootstrap_95": [
+        0.0,
+        0
+      ],
+      "warning": "Small purposive groups; interval is descriptive, not a population accuracy guarantee.",
+      "baseline": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "ex_009",
+          "ex_010",
+          "ex_043",
+          "ex_047",
+          "ex_054",
+          "ex_055"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 99.04,
+        "request_ms_max": 7882.67,
+        "retrieval_ms_total": 229,
+        "steady_request_ms_median": 98.32,
+        "cold_or_first_request_ms": [
+          7882.674
+        ],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 16,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      },
+      "candidate": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "ex_009",
+          "ex_010",
+          "ex_043",
+          "ex_047",
+          "ex_054",
+          "ex_055"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 104.11,
+        "request_ms_max": 8054.78,
+        "retrieval_ms_total": 219,
+        "steady_request_ms_median": 101.91,
+        "cold_or_first_request_ms": [
+          8054.782
+        ],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 16,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      }
+    },
+    {
+      "lane": "clause_typing",
+      "mode": "keyword",
+      "endpoint": "/analyze",
+      "examples": 16,
+      "groups": 10,
+      "baseline_pass": 5,
+      "candidate_pass": 5,
+      "baseline_group_mean": 0.2833,
+      "candidate_group_mean": 0.2833,
+      "paired_group_delta": 0.0,
+      "paired_cluster_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "warning": "Small purposive groups; interval is descriptive, not a population accuracy guarantee.",
+      "baseline": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "ex_006",
+          "ex_009",
+          "ex_010",
+          "ex_014",
+          "ex_015",
+          "ex_029",
+          "ex_031",
+          "ex_043",
+          "ex_047",
+          "ex_054",
+          "ex_065"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 2.87,
+        "request_ms_max": 3.27,
+        "retrieval_ms_total": 0,
+        "steady_request_ms_median": 2.87,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 16,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      },
+      "candidate": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "ex_006",
+          "ex_009",
+          "ex_010",
+          "ex_014",
+          "ex_015",
+          "ex_029",
+          "ex_031",
+          "ex_043",
+          "ex_047",
+          "ex_054",
+          "ex_065"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 2.63,
+        "request_ms_max": 2.82,
+        "retrieval_ms_total": 0,
+        "steady_request_ms_median": 2.63,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 16,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      }
+    },
+    {
+      "lane": "clause_typing",
+      "mode": "keyword",
+      "endpoint": "/score",
+      "examples": 16,
+      "groups": 10,
+      "baseline_pass": 5,
+      "candidate_pass": 5,
+      "baseline_group_mean": 0.2833,
+      "candidate_group_mean": 0.2833,
+      "paired_group_delta": 0.0,
+      "paired_cluster_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "warning": "Small purposive groups; interval is descriptive, not a population accuracy guarantee.",
+      "baseline": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "ex_006",
+          "ex_009",
+          "ex_010",
+          "ex_014",
+          "ex_015",
+          "ex_029",
+          "ex_031",
+          "ex_043",
+          "ex_047",
+          "ex_054",
+          "ex_065"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 2.93,
+        "request_ms_max": 32.94,
+        "retrieval_ms_total": 3,
+        "steady_request_ms_median": 2.83,
+        "cold_or_first_request_ms": [
+          32.936
+        ],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 16,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      },
+      "candidate": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "ex_006",
+          "ex_009",
+          "ex_010",
+          "ex_014",
+          "ex_015",
+          "ex_029",
+          "ex_031",
+          "ex_043",
+          "ex_047",
+          "ex_054",
+          "ex_065"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 2.69,
+        "request_ms_max": 30.92,
+        "retrieval_ms_total": 4,
+        "steady_request_ms_median": 2.67,
+        "cold_or_first_request_ms": [
+          30.92
+        ],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 16,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      }
+    },
+    {
+      "lane": "clause_typing",
+      "mode": "type_only",
+      "endpoint": "/analyze",
+      "examples": 16,
+      "groups": 10,
+      "baseline_pass": 11,
+      "candidate_pass": 11,
+      "baseline_group_mean": 0.6833,
+      "candidate_group_mean": 0.6833,
+      "paired_group_delta": 0.0,
+      "paired_cluster_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "warning": "Small purposive groups; interval is descriptive, not a population accuracy guarantee.",
+      "baseline": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "ex_009",
+          "ex_010",
+          "ex_047",
+          "ex_054",
+          "ex_055"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 15.38,
+        "request_ms_max": 50.07,
+        "retrieval_ms_total": 0,
+        "steady_request_ms_median": 15.38,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 16,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      },
+      "candidate": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "ex_009",
+          "ex_010",
+          "ex_047",
+          "ex_054",
+          "ex_055"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 11.93,
+        "request_ms_max": 45.63,
+        "retrieval_ms_total": 0,
+        "steady_request_ms_median": 11.93,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 16,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      }
+    },
+    {
+      "lane": "clause_typing",
+      "mode": "type_only",
+      "endpoint": "/score",
+      "examples": 16,
+      "groups": 10,
+      "baseline_pass": 10,
+      "candidate_pass": 10,
+      "baseline_group_mean": 0.65,
+      "candidate_group_mean": 0.65,
+      "paired_group_delta": 0.0,
+      "paired_cluster_bootstrap_95": [
+        0.0,
+        0
+      ],
+      "warning": "Small purposive groups; interval is descriptive, not a population accuracy guarantee.",
+      "baseline": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "ex_009",
+          "ex_010",
+          "ex_043",
+          "ex_047",
+          "ex_054",
+          "ex_055"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 17.8,
+        "request_ms_max": 51.11,
+        "retrieval_ms_total": 59,
+        "steady_request_ms_median": 17.31,
+        "cold_or_first_request_ms": [
+          51.108
+        ],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 16,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      },
+      "candidate": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "ex_009",
+          "ex_010",
+          "ex_043",
+          "ex_047",
+          "ex_054",
+          "ex_055"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 14.85,
+        "request_ms_max": 42.43,
+        "retrieval_ms_total": 55,
+        "steady_request_ms_median": 14.69,
+        "cold_or_first_request_ms": [
+          42.434
+        ],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 16,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      }
+    },
+    {
+      "lane": "indexed_contract_lookup",
+      "mode": "embedding",
+      "endpoint": "/lookup",
+      "examples": 4,
+      "groups": 3,
+      "baseline_pass": 4,
+      "candidate_pass": 4,
+      "baseline_group_mean": 1,
+      "candidate_group_mean": 1,
+      "paired_group_delta": 0,
+      "paired_cluster_bootstrap_95": [
+        0,
+        0
+      ],
+      "warning": "Small purposive groups; interval is descriptive, not a population accuracy guarantee.",
+      "baseline": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 3.39,
+        "request_ms_max": 5.65,
+        "retrieval_ms_total": 0,
+        "steady_request_ms_median": 3.39,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 4,
+        "spend_completeness": {
+          "complete": 0,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 4,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      },
+      "candidate": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 3.29,
+        "request_ms_max": 5.9,
+        "retrieval_ms_total": 0,
+        "steady_request_ms_median": 3.29,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 4,
+        "spend_completeness": {
+          "complete": 0,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 4,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      }
+    },
+    {
+      "lane": "indexed_contract_lookup",
+      "mode": "keyword",
+      "endpoint": "/lookup",
+      "examples": 4,
+      "groups": 3,
+      "baseline_pass": 4,
+      "candidate_pass": 4,
+      "baseline_group_mean": 1,
+      "candidate_group_mean": 1,
+      "paired_group_delta": 0,
+      "paired_cluster_bootstrap_95": [
+        0,
+        0
+      ],
+      "warning": "Small purposive groups; interval is descriptive, not a population accuracy guarantee.",
+      "baseline": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 3.48,
+        "request_ms_max": 3.78,
+        "retrieval_ms_total": 0,
+        "steady_request_ms_median": 3.48,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 4,
+        "spend_completeness": {
+          "complete": 0,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 4,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      },
+      "candidate": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 3.12,
+        "request_ms_max": 3.41,
+        "retrieval_ms_total": 0,
+        "steady_request_ms_median": 3.12,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 4,
+        "spend_completeness": {
+          "complete": 0,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 4,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      }
+    },
+    {
+      "lane": "indexed_contract_lookup",
+      "mode": "type_only",
+      "endpoint": "/lookup",
+      "examples": 4,
+      "groups": 3,
+      "baseline_pass": 4,
+      "candidate_pass": 4,
+      "baseline_group_mean": 1,
+      "candidate_group_mean": 1,
+      "paired_group_delta": 0,
+      "paired_cluster_bootstrap_95": [
+        0,
+        0
+      ],
+      "warning": "Small purposive groups; interval is descriptive, not a population accuracy guarantee.",
+      "baseline": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 3.09,
+        "request_ms_max": 3.17,
+        "retrieval_ms_total": 0,
+        "steady_request_ms_median": 3.09,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 4,
+        "spend_completeness": {
+          "complete": 0,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 4,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      },
+      "candidate": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 3.46,
+        "request_ms_max": 4.08,
+        "retrieval_ms_total": 0,
+        "steady_request_ms_median": 3.46,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 4,
+        "spend_completeness": {
+          "complete": 0,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 4,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      }
+    },
+    {
+      "lane": "indexed_precedent_lookup",
+      "mode": "embedding",
+      "endpoint": "/analyze",
+      "examples": 6,
+      "groups": 4,
+      "baseline_pass": 4,
+      "candidate_pass": 4,
+      "baseline_group_mean": 0.625,
+      "candidate_group_mean": 0.625,
+      "paired_group_delta": 0.0,
+      "paired_cluster_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "warning": "Small purposive groups; interval is descriptive, not a population accuracy guarantee.",
+      "baseline": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "ex_109",
+          "ex_116"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 3,
+        "judged_relevant": 3,
+        "unjudged_cases": 0,
+        "precision_bounds": [
+          1.0,
+          1.0
+        ],
+        "request_ms_median": 162.35,
+        "request_ms_max": 459.0,
+        "retrieval_ms_total": 59,
+        "steady_request_ms_median": 162.35,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 6,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      },
+      "candidate": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "ex_109",
+          "ex_116"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 3,
+        "judged_relevant": 3,
+        "unjudged_cases": 0,
+        "precision_bounds": [
+          1.0,
+          1.0
+        ],
+        "request_ms_median": 144.22,
+        "request_ms_max": 461.3,
+        "retrieval_ms_total": 52,
+        "steady_request_ms_median": 144.22,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 6,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      }
+    },
+    {
+      "lane": "indexed_precedent_lookup",
+      "mode": "embedding",
+      "endpoint": "/score",
+      "examples": 6,
+      "groups": 4,
+      "baseline_pass": 3,
+      "candidate_pass": 3,
+      "baseline_group_mean": 0.5,
+      "candidate_group_mean": 0.5,
+      "paired_group_delta": 0,
+      "paired_cluster_bootstrap_95": [
+        0,
+        0
+      ],
+      "warning": "Small purposive groups; interval is descriptive, not a population accuracy guarantee.",
+      "baseline": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "ex_108",
+          "ex_109",
+          "ex_116"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 2,
+        "judged_relevant": 2,
+        "unjudged_cases": 0,
+        "precision_bounds": [
+          1.0,
+          1.0
+        ],
+        "request_ms_median": 109.08,
+        "request_ms_max": 112.15,
+        "retrieval_ms_total": 49,
+        "steady_request_ms_median": 109.08,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 6,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      },
+      "candidate": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "ex_108",
+          "ex_109",
+          "ex_116"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 2,
+        "judged_relevant": 2,
+        "unjudged_cases": 0,
+        "precision_bounds": [
+          1.0,
+          1.0
+        ],
+        "request_ms_median": 94.62,
+        "request_ms_max": 101.72,
+        "retrieval_ms_total": 42,
+        "steady_request_ms_median": 94.62,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 6,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      }
+    },
+    {
+      "lane": "indexed_precedent_lookup",
+      "mode": "keyword",
+      "endpoint": "/analyze",
+      "examples": 6,
+      "groups": 4,
+      "baseline_pass": 1,
+      "candidate_pass": 1,
+      "baseline_group_mean": 0.25,
+      "candidate_group_mean": 0.25,
+      "paired_group_delta": 0,
+      "paired_cluster_bootstrap_95": [
+        0,
+        0
+      ],
+      "warning": "Small purposive groups; interval is descriptive, not a population accuracy guarantee.",
+      "baseline": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "ex_105",
+          "ex_106",
+          "ex_108",
+          "ex_109",
+          "ex_116"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 3.28,
+        "request_ms_max": 3.59,
+        "retrieval_ms_total": 0,
+        "steady_request_ms_median": 3.28,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 6,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      },
+      "candidate": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "ex_105",
+          "ex_106",
+          "ex_108",
+          "ex_109",
+          "ex_116"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 2.87,
+        "request_ms_max": 2.94,
+        "retrieval_ms_total": 0,
+        "steady_request_ms_median": 2.87,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 6,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      }
+    },
+    {
+      "lane": "indexed_precedent_lookup",
+      "mode": "keyword",
+      "endpoint": "/score",
+      "examples": 6,
+      "groups": 4,
+      "baseline_pass": 1,
+      "candidate_pass": 1,
+      "baseline_group_mean": 0.25,
+      "candidate_group_mean": 0.25,
+      "paired_group_delta": 0,
+      "paired_cluster_bootstrap_95": [
+        0,
+        0
+      ],
+      "warning": "Small purposive groups; interval is descriptive, not a population accuracy guarantee.",
+      "baseline": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "ex_105",
+          "ex_106",
+          "ex_108",
+          "ex_109",
+          "ex_116"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 2.89,
+        "request_ms_max": 2.97,
+        "retrieval_ms_total": 0,
+        "steady_request_ms_median": 2.89,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 6,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      },
+      "candidate": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "ex_105",
+          "ex_106",
+          "ex_108",
+          "ex_109",
+          "ex_116"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 2.51,
+        "request_ms_max": 2.89,
+        "retrieval_ms_total": 0,
+        "steady_request_ms_median": 2.51,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 6,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      }
+    },
+    {
+      "lane": "indexed_precedent_lookup",
+      "mode": "type_only",
+      "endpoint": "/analyze",
+      "examples": 6,
+      "groups": 4,
+      "baseline_pass": 1,
+      "candidate_pass": 1,
+      "baseline_group_mean": 0.25,
+      "candidate_group_mean": 0.25,
+      "paired_group_delta": 0,
+      "paired_cluster_bootstrap_95": [
+        0,
+        0
+      ],
+      "warning": "Small purposive groups; interval is descriptive, not a population accuracy guarantee.",
+      "baseline": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "ex_105",
+          "ex_106",
+          "ex_108",
+          "ex_109",
+          "ex_116"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 13.91,
+        "request_ms_max": 38.72,
+        "retrieval_ms_total": 0,
+        "steady_request_ms_median": 13.91,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 6,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      },
+      "candidate": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "ex_105",
+          "ex_106",
+          "ex_108",
+          "ex_109",
+          "ex_116"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 16.26,
+        "request_ms_max": 37.4,
+        "retrieval_ms_total": 0,
+        "steady_request_ms_median": 16.26,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 6,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      }
+    },
+    {
+      "lane": "indexed_precedent_lookup",
+      "mode": "type_only",
+      "endpoint": "/score",
+      "examples": 6,
+      "groups": 4,
+      "baseline_pass": 1,
+      "candidate_pass": 1,
+      "baseline_group_mean": 0.25,
+      "candidate_group_mean": 0.25,
+      "paired_group_delta": 0,
+      "paired_cluster_bootstrap_95": [
+        0,
+        0
+      ],
+      "warning": "Small purposive groups; interval is descriptive, not a population accuracy guarantee.",
+      "baseline": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "ex_105",
+          "ex_106",
+          "ex_108",
+          "ex_109",
+          "ex_116"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 23.08,
+        "request_ms_max": 32.88,
+        "retrieval_ms_total": 51,
+        "steady_request_ms_median": 23.08,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 6,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      },
+      "candidate": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "ex_105",
+          "ex_106",
+          "ex_108",
+          "ex_109",
+          "ex_116"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 23.76,
+        "request_ms_max": 28.69,
+        "retrieval_ms_total": 48,
+        "steady_request_ms_median": 23.76,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 6,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      }
+    },
+    {
+      "lane": "new_wording_retrieval",
+      "mode": "embedding",
+      "endpoint": "/analyze",
+      "examples": 2,
+      "groups": 2,
+      "baseline_pass": 0,
+      "candidate_pass": 1,
+      "baseline_group_mean": 0,
+      "candidate_group_mean": 0.5,
+      "paired_group_delta": 0.5,
+      "paired_cluster_bootstrap_95": [
+        0,
+        1
+      ],
+      "warning": "Small purposive groups; interval is descriptive, not a population accuracy guarantee.",
+      "baseline": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "nw_003",
+          "nw_004"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 150.27,
+        "request_ms_max": 155.64,
+        "retrieval_ms_total": 13,
+        "steady_request_ms_median": 150.27,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 2,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      },
+      "candidate": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "nw_003"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 1,
+        "judged_relevant": 1,
+        "unjudged_cases": 0,
+        "precision_bounds": [
+          1.0,
+          1.0
+        ],
+        "request_ms_median": 138.86,
+        "request_ms_max": 144.0,
+        "retrieval_ms_total": 8,
+        "steady_request_ms_median": 138.86,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 2,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      }
+    },
+    {
+      "lane": "new_wording_retrieval",
+      "mode": "embedding",
+      "endpoint": "/score",
+      "examples": 2,
+      "groups": 2,
+      "baseline_pass": 0,
+      "candidate_pass": 1,
+      "baseline_group_mean": 0,
+      "candidate_group_mean": 0.5,
+      "paired_group_delta": 0.5,
+      "paired_cluster_bootstrap_95": [
+        0,
+        1
+      ],
+      "warning": "Small purposive groups; interval is descriptive, not a population accuracy guarantee.",
+      "baseline": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "nw_003",
+          "nw_004"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 93.88,
+        "request_ms_max": 102.31,
+        "retrieval_ms_total": 10,
+        "steady_request_ms_median": 93.88,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 2,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      },
+      "candidate": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "nw_003"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 1,
+        "judged_relevant": 1,
+        "unjudged_cases": 0,
+        "precision_bounds": [
+          1.0,
+          1.0
+        ],
+        "request_ms_median": 239.66,
+        "request_ms_max": 392.41,
+        "retrieval_ms_total": 300,
+        "steady_request_ms_median": 239.66,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 2,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      }
+    },
+    {
+      "lane": "new_wording_retrieval",
+      "mode": "keyword",
+      "endpoint": "/analyze",
+      "examples": 2,
+      "groups": 2,
+      "baseline_pass": 0,
+      "candidate_pass": 0,
+      "baseline_group_mean": 0,
+      "candidate_group_mean": 0,
+      "paired_group_delta": 0,
+      "paired_cluster_bootstrap_95": [
+        0,
+        0
+      ],
+      "warning": "Small purposive groups; interval is descriptive, not a population accuracy guarantee.",
+      "baseline": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "nw_003",
+          "nw_004"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 3.12,
+        "request_ms_max": 3.13,
+        "retrieval_ms_total": 0,
+        "steady_request_ms_median": 3.12,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 2,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      },
+      "candidate": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "nw_003",
+          "nw_004"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 2.63,
+        "request_ms_max": 2.64,
+        "retrieval_ms_total": 0,
+        "steady_request_ms_median": 2.63,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 2,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      }
+    },
+    {
+      "lane": "new_wording_retrieval",
+      "mode": "keyword",
+      "endpoint": "/score",
+      "examples": 2,
+      "groups": 2,
+      "baseline_pass": 0,
+      "candidate_pass": 0,
+      "baseline_group_mean": 0,
+      "candidate_group_mean": 0,
+      "paired_group_delta": 0,
+      "paired_cluster_bootstrap_95": [
+        0,
+        0
+      ],
+      "warning": "Small purposive groups; interval is descriptive, not a population accuracy guarantee.",
+      "baseline": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "nw_003",
+          "nw_004"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 2.84,
+        "request_ms_max": 3.01,
+        "retrieval_ms_total": 0,
+        "steady_request_ms_median": 2.84,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 2,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      },
+      "candidate": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "nw_003",
+          "nw_004"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 2.54,
+        "request_ms_max": 2.68,
+        "retrieval_ms_total": 0,
+        "steady_request_ms_median": 2.54,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 2,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      }
+    },
+    {
+      "lane": "new_wording_retrieval",
+      "mode": "type_only",
+      "endpoint": "/analyze",
+      "examples": 2,
+      "groups": 2,
+      "baseline_pass": 0,
+      "candidate_pass": 0,
+      "baseline_group_mean": 0,
+      "candidate_group_mean": 0,
+      "paired_group_delta": 0,
+      "paired_cluster_bootstrap_95": [
+        0,
+        0
+      ],
+      "warning": "Small purposive groups; interval is descriptive, not a population accuracy guarantee.",
+      "baseline": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "nw_003",
+          "nw_004"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 12.89,
+        "request_ms_max": 14.28,
+        "retrieval_ms_total": 0,
+        "steady_request_ms_median": 12.89,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 2,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      },
+      "candidate": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "nw_003",
+          "nw_004"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 13.59,
+        "request_ms_max": 13.67,
+        "retrieval_ms_total": 0,
+        "steady_request_ms_median": 13.59,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 2,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      }
+    },
+    {
+      "lane": "new_wording_retrieval",
+      "mode": "type_only",
+      "endpoint": "/score",
+      "examples": 2,
+      "groups": 2,
+      "baseline_pass": 0,
+      "candidate_pass": 0,
+      "baseline_group_mean": 0,
+      "candidate_group_mean": 0,
+      "paired_group_delta": 0,
+      "paired_cluster_bootstrap_95": [
+        0,
+        0
+      ],
+      "warning": "Small purposive groups; interval is descriptive, not a population accuracy guarantee.",
+      "baseline": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "nw_003",
+          "nw_004"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 18.85,
+        "request_ms_max": 21.92,
+        "retrieval_ms_total": 9,
+        "steady_request_ms_median": 18.85,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 2,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      },
+      "candidate": {
+        "http_errors": [],
+        "critical_errors": {},
+        "failures": [
+          "nw_003",
+          "nw_004"
+        ],
+        "incomplete_judgment_rows": [],
+        "retrieved_cases": 0,
+        "judged_relevant": 0,
+        "unjudged_cases": 0,
+        "precision_bounds": null,
+        "request_ms_median": 16.8,
+        "request_ms_max": 20.64,
+        "retrieval_ms_total": 7,
+        "steady_request_ms_median": 16.8,
+        "cold_or_first_request_ms": [],
+        "paid_spend_usd": 0,
+        "paid_calls": 0,
+        "unmetered_responses": 0,
+        "spend_completeness": {
+          "complete": 2,
+          "incomplete": 0,
+          "legacy_unreported": 0,
+          "not_applicable": 0,
+          "missing": 0
+        },
+        "missing_spend_observations": 0
+      }
+    }
+  ],
+  "limits": "Indexed lookup is integration; four new wording probes are dependent constructed tests. No actual litigation risk inferred."
+}

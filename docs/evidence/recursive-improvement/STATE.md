@@ -40,17 +40,17 @@ Read as reversing decision 2: this session did step 0.
 - Runner checkout: `.worktrees/ri-runner` (detached at main). Run with `doppler run --project quantify --config dev --only-secrets TYPESAFE_API_KEY -- env JEV_MODEL=jev-1.14.0 python -m pipeline.eval run ...`.
 - val_judgings: 0 (the baseline is not a judging).
 
+## Update 2026-12-04: phase 4, iteration 01
+- PR 10 merged; main ede5742; pytest baseline there 456 passed, 1 failed, 0 skipped. Evidence branch now `claude/ri-campaign-2026-12-04-evidence` (this worktree).
+- Candidate 01: branch `claude/ri-iter01-dedupe` (208f175, worktree `.worktrees/ri-cand-01`). One finding per defect, placed by the evidence answer.
+- dev-fast 64 -> 77 exact; val 136 -> 155 exact (45.3% -> 51.7%), lower bound +2.7 points.
+- Gate: FAIL on rule 4 only (overreach 5 -> 6 of 23, allowance 0). Possible noise failure; not promoted. Details: `ri-campaign-2026-12-04/iter-01/`.
+- Val judgings used: 1 of 10. Spend so far about $0.71 (campaign ledger 3,127 calls, $0.695; repeat ledger $0.015).
+- Machine note: new checkouts get CRLF line endings (system git `core.autocrlf=true`), which breaks `verify-package.py` byte hashes; run rule 9 on `git -c core.autocrlf=false archive` output.
+
 ## Waiting on Michael
-1. Sight of the phase 3 thresholds before any candidate is judged (plan, section 7). Phases 4 and 5 are approved but phase 4 has not started.
-2. PR for this branch (probe, rule 13 baseline, campaign evidence) to reach main.
+1. Candidate 01 failed the gate on rule 4. Choices: (a) pay about $0.25 to re-run candidate 01 on val once (a second judging) and promote only if every rule passes; (b) drop it and try a different candidate; (c) stop.
+2. PR for the evidence branch.
 
 ## Next action
-Phase 4: diagnose on dev-fast only (gold from `dev-fast-gold.jsonl`), one candidate changing only `pipeline/defects.py`, run dev-fast, then val if dev-fast improves, judge, packet, stop.
-
-## Notes for phase 4 (read before starting)
-- Baseline commit: if PR 10 is merged first, cut the candidate from that merge commit and use it as `--baseline-commit` too; otherwise the probe and docs show up outside the allow-list and rule 14 fails. Then re-record pytest there (probe adds 3 tests: expect 456 passed) and confirm the detector fingerprint is still 8bda3c71... with a cached `run --limit 1` that makes no new call.
-- Ledger: caps are passed per run, not stored in the ledger (`budget.py`). 1,561 calls used; one candidate on dev-fast plus val is about 1,560 more. Raise `--max-calls` (for example 12,000) and `--budget-usd` (up to the $5 code ceiling) for phases 4 and 5, inside Michael's $10.
-- Hand-off caveat: `origin/codex/contract-benchmark` still has unmerged commits and its own `defects.py`. If that session lands a detector change on main, the fingerprint moves and this baseline is void.
-- The baseline-against-itself gate run was a tooling check, not a val judging.
-- Baseline prediction hashes are in `ri-campaign-2026-12-04/baseline.json`; a copy of the files is in `C:/Users/micha/quantify-ri-backup/`.
-- Michael's last message was cut off at "I don't"; ask for the rest.
+On (a): re-run val for 208f175 with the cache bypassed (new cache dir, same ledger caps), judge again, record judging 2.

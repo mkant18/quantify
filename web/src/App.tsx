@@ -11,6 +11,8 @@ import {
   setReviewToken,
   usd,
   type AnalyzeResponse,
+  type ClauseTrace,
+  type PlainRun,
   type Overview,
   type PatternDetail,
   type PatternSummary,
@@ -19,9 +21,42 @@ import {
   type Score,
   type SpecialistsResponse,
 } from './api'
+import { failureText, PartError, progressText } from './clientPlain'
 import { FlagCard } from './components/FlagCard'
 import { GraphView } from './components/GraphView'
 import { HowToUse } from './components/HowToUse'
+
+// api/plain.py NOTICE, with "for flagged clauses" in place of "for this clause".
+const CONTRACT_NOTICE =
+  'The dispute and loss figures for flagged clauses are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision.'
+
+function FailureBlock({ err, context = 'check' }: { err: unknown; context?: 'check' | 'page' }) {
+  const f = failureText(err, context)
+  return (
+    <div className="error failure" role="alert">
+      <p className="failure-head">{f.headline}</p>
+      <p>{f.text}</p>
+      <p>{f.next}</p>
+      {f.reference && <p className="muted">Reference: {f.reference}</p>}
+    </div>
+  )
+}
+
+function RunBanner({ run }: { run: PlainRun }) {
+  return (
+    <div className="run-banner" role="note">
+      <p className="failure-head">{run.headline}</p>
+      <p>{run.text}</p>
+      {run.next && <p>{run.next}</p>}
+    </div>
+  )
+}
+
+// /score returns one trace for one clause; give it the same shape as a merged clause's trace.
+function singleTrace(res: Score): ClauseTrace | undefined {
+  const c = res.trace?.clauses?.[0]
+  return res.trace && c ? { run_id: res.trace.run_id, part: 1, sha256: c.sha256, steps: c.steps, outcome: c.outcome } : undefined
+}
 
 function DraftAnalyzer() {
   const [mode, setMode] = useState<'single' | 'contract'>('single')
@@ -32,20 +67,23 @@ function DraftAnalyzer() {
   const [progress, setProgress] = useState('')
   const [specRes, setSpecRes] = useState<SpecialistsResponse | null>(null)
   const [loadingSpec, setLoadingSpec] = useState(false)
-  const [err, setErr] = useState('')
+  const [err, setErr] = useState<unknown>(null)
 
   const runSingle = async (override?: string) => {
     const q = override ?? text
     if (!q.trim()) return
     setLoading(true)
-    setErr('')
+    setErr(null)
+    setRes(null)
     setContractRes(null)
+    setProgress(progressText(0, 1))
     try {
       setRes(await callApi<Score>('/score', { text: q }))
     } catch (e) {
-      setErr(String(e))
+      setErr(e)
     } finally {
       setLoading(false)
+      setProgress('')
     }
   }
 
@@ -53,31 +91,38 @@ function DraftAnalyzer() {
     const q = override ?? text
     if (!q.trim()) return
     setLoading(true)
-    setErr('')
+    setErr(null)
     setRes(null)
     setContractRes(null)
     try {
       const parts = chunkContract(q)
-      setProgress(parts.length > 1 ? `0 of ${parts.length} parts` : '')
-      const results = await runParts(parts, (part) => callApi<AnalyzeResponse>('/analyze', { text: part }), (done) => {
-        if (parts.length > 1) setProgress(`${done} of ${parts.length} parts`)
-      })
+      const contract_id = crypto.randomUUID?.() // undefined on a non-secure http origin; the API treats it as optional
+      setProgress(progressText(0, parts.length))
+      const results = await runParts(
+        parts,
+        (part, i) =>
+          callApi<AnalyzeResponse>('/analyze', { text: part, ...(contract_id ? { contract_id } : {}), part: i + 1, parts: parts.length }).catch((e) => {
+            throw new PartError(i + 1, parts.length, e)
+          }),
+        (done) => setProgress(progressText(done, parts.length)),
+      )
       setContractRes(mergeAnalyses(results))
     } catch (e) {
-      setErr(String(e))
+      setErr(e)
     } finally {
       setLoading(false)
+      setProgress('')
     }
   }
 
   const runSpecialists = async () => {
     if (!text.trim()) return
     setLoadingSpec(true)
-    setErr('')
+    setErr(null)
     try {
       setSpecRes(await callApi<SpecialistsResponse>('/specialists', { text }))
     } catch (e) {
-      setErr(String(e))
+      setErr(e)
     } finally {
       setLoadingSpec(false)
     }
@@ -132,7 +177,7 @@ function DraftAnalyzer() {
               type="button"
               aria-pressed={mode === 'single'}
               className={mode === 'single' ? 'active' : ''}
-              onClick={() => { setMode('single'); setContractRes(null); setErr('') }}
+              onClick={() => { setMode('single'); setContractRes(null); setErr(null) }}
             >
               Single clause
             </button>
@@ -140,7 +185,7 @@ function DraftAnalyzer() {
               type="button"
               aria-pressed={mode === 'contract'}
               className={mode === 'contract' ? 'active' : ''}
-              onClick={() => { setMode('contract'); setRes(null); setErr('') }}
+              onClick={() => { setMode('contract'); setRes(null); setErr(null) }}
             >
               Full contract draft
             </button>
@@ -159,7 +204,7 @@ function DraftAnalyzer() {
                 key={p.label}
                 type="button"
                 className="chip"
-                onClick={() => { setText(p.text); setRes(null); setErr('') }}
+                onClick={() => { setText(p.text); setRes(null); setErr(null) }}
               >
                 {p.label}
               </button>
@@ -168,7 +213,7 @@ function DraftAnalyzer() {
             <button
               type="button"
               className="chip"
-              onClick={() => { setText(SAMPLE_US_CONTRACT); setContractRes(null); setErr('') }}
+              onClick={() => { setText(SAMPLE_US_CONTRACT); setContractRes(null); setErr(null) }}
             >
               US Master Services Agreement (5 clauses)
             </button>
@@ -197,67 +242,111 @@ function DraftAnalyzer() {
             </button>
           ) : (
             <button type="button" className="primary" onClick={() => runContract()} disabled={!text.trim() || loading}>
-              {loading ? `Analyzing contract…${progress ? ` (${progress})` : ''}` : 'Analyze full contract'}
+              {loading ? 'Analyzing contract…' : 'Analyze full contract'}
             </button>
           )}
           <button type="button" onClick={runSpecialists} disabled={!text.trim() || loadingSpec}>
             {loadingSpec ? 'Running live models…' : 'Run Live Specialist Panel'}
           </button>
           {text && (
-            <button type="button" onClick={() => { setText(''); setRes(null); setContractRes(null); setSpecRes(null); setErr('') }}>
+            <button type="button" onClick={() => { setText(''); setRes(null); setContractRes(null); setSpecRes(null); setErr(null) }}>
               Clear
             </button>
           )}
         </div>
       </div>
 
+      {err != null && <FailureBlock err={err} />}
       <div role="status" aria-live="polite" aria-busy={loading || loadingSpec}>
-        {err && <p className="error">{err}</p>}
-        {mode === 'single' && res && !res.matched && (
-          <article className="flag abstained">
-            <p>{res.message}</p>
-          </article>
-        )}
-        {mode === 'single' && res?.matched && <FlagCard res={res} />}
+        {loading && progress && <p className="muted">{progress}</p>}
+        {mode === 'single' && res?.plain_run && <RunBanner run={res.plain_run} />}
+        {mode === 'single' && res && <FlagCard res={res} trace={singleTrace(res)} />}
 
         {mode === 'contract' && contractRes && (
           <>
+            {contractRes.plain_run && <RunBanner run={contractRes.plain_run} />}
+            <p className="plain-text">
+              We checked {contractRes.total_clauses} {contractRes.total_clauses === 1 ? 'clause' : 'clauses'}. {contractRes.flagged_count} {contractRes.flagged_count === 1 ? 'is' : 'are'} flagged for a closer look and {contractRes.abstained_count} {contractRes.abstained_count === 1 ? 'is' : 'are'} not.
+            </p>
+            {contractRes.flagged_count > 0 && (
+              <p className="plain-text contract-guide">Each flagged clause below shows a confidence level and the reason for it.</p>
+            )}
+            {contractRes.clauses.some((c) => c.plain?.notice) && (
+              <div role="note" className="notice-fake contract-notice">{CONTRACT_NOTICE}</div>
+            )}
             <div className="summary-strip">
               <div className="stat-card">
                 <div className="num">{contractRes.total_clauses}</div>
-                <div className="lbl">Clauses segmented</div>
+                <div className="lbl">Clauses checked</div>
               </div>
               <div className="stat-card">
                 <div className="num">{contractRes.flagged_count}</div>
-                <div className="lbl">Clauses flagged</div>
+                <div className="lbl">Flagged for a closer look</div>
               </div>
               <div className="stat-card">
                 <div className="num">{contractRes.abstained_count}</div>
-                <div className="lbl">Unflagged / abstained</div>
+                <div className="lbl">Not flagged</div>
               </div>
             </div>
             {contractRes.key_terms && (
               <div className="card" style={{ marginBottom: '1rem' }}>
-                <h3 style={{ marginTop: 0 }}>Key terms</h3>
+                <h3 style={{ marginTop: 0 }}>Names, dates and amounts</h3>
                 {contractRes.key_terms.ok ? (
                   <dl className="key-terms">
                     <dt>Parties</dt>
-                    <dd>{contractRes.key_terms.parties.join('; ') || 'none found verbatim'}</dd>
+                    <dd>{contractRes.key_terms.parties.join('; ') || 'None found'}</dd>
                     <dt>Dates</dt>
-                    <dd>{contractRes.key_terms.dates.map((d) => (d.kind ? `${d.value} (${d.kind})` : d.value)).join('; ') || 'none found verbatim'}</dd>
+                    <dd>{contractRes.key_terms.dates.map((d) => (d.kind ? `${d.value} (${d.kind})` : d.value)).join('; ') || 'None found'}</dd>
                     <dt>Amounts</dt>
-                    <dd>{contractRes.key_terms.amounts.map((a) => a.value).join('; ') || 'none found verbatim'}</dd>
+                    <dd>{contractRes.key_terms.amounts.map((a) => a.value).join('; ') || 'None found'}</dd>
                   </dl>
                 ) : (
-                  <p className="muted">Key-term extraction was unavailable for this contract.</p>
+                  <p className="muted">We could not pick out the names, dates and amounts for this contract.</p>
                 )}
                 <p className="muted" style={{ marginBottom: 0 }}>
-                  Extracted by ScaleDown; only terms that appear word for word in the contract are shown.
+                  We only show words that appear exactly as written in your contract.
                 </p>
               </div>
             )}
+            <details className="contract-detail">
+              <summary>Show the detail for the whole contract</summary>
+              <div className="detail-strip">
+                <div className="stat-card">
+                  <div className="num">{contractRes.total_clauses}</div>
+                  <div className="lbl">Clauses segmented</div>
+                </div>
+                <div className="stat-card">
+                  <div className="num">{contractRes.flagged_count}</div>
+                  <div className="lbl">Clauses flagged</div>
+                </div>
+                <div className="stat-card">
+                  <div className="num">{contractRes.abstained_count}</div>
+                  <div className="lbl">Unflagged / abstained</div>
+                </div>
+              </div>
+              {contractRes.key_terms && (
+                <div className="card" style={{ marginBottom: '1rem' }}>
+                  <h3 style={{ marginTop: 0 }}>Key terms</h3>
+                  {contractRes.key_terms.ok ? (
+                    <dl className="key-terms">
+                      <dt>Parties</dt>
+                      <dd>{contractRes.key_terms.parties.join('; ') || 'none found verbatim'}</dd>
+                      <dt>Dates</dt>
+                      <dd>{contractRes.key_terms.dates.map((d) => (d.kind ? `${d.value} (${d.kind})` : d.value)).join('; ') || 'none found verbatim'}</dd>
+                      <dt>Amounts</dt>
+                      <dd>{contractRes.key_terms.amounts.map((a) => a.value).join('; ') || 'none found verbatim'}</dd>
+                    </dl>
+                  ) : (
+                    <p className="muted">Key-term extraction was unavailable for this contract.</p>
+                  )}
+                  <p className="muted" style={{ marginBottom: 0 }}>
+                    Extracted by ScaleDown; only terms that appear word for word in the contract are shown.
+                  </p>
+                </div>
+              )}
+            </details>
             {contractRes.clauses.map((c) => (
-              <FlagCard key={c.position} res={c.flag} heading={c.heading ?? `Clause ${c.position + 1}`} />
+              <FlagCard key={c.position} res={c.flag} heading={c.heading ?? `Clause ${c.position + 1}`} trace={c.trace} />
             ))}
           </>
         )}
@@ -405,19 +494,19 @@ function WordingExplorer() {
   const [types, setTypes] = useState<string[]>([])
   const [compareIds, setCompareIds] = useState<(number | string)[]>([])
   const [selected, setSelected] = useState<PatternDetail | null>(null)
-  const [err, setErr] = useState('')
+  const [err, setErr] = useState<unknown>(null)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    callApi<Overview>('/overview').then((overview) => setTypes(overview.clause_types.map((t) => t.clause_type)), (e) => setErr(String(e)))
+    callApi<Overview>('/overview').then((overview) => setTypes(overview.clause_types.map((t) => t.clause_type)), (e) => setErr(e))
   }, [])
 
   useEffect(() => {
     let active = true
     const q = clauseType ? `?clause_type=${encodeURIComponent(clauseType)}` : ''
     callApi<PatternSummary[]>(`/patterns${q}`)
-      .then((rows) => { if (active) { setPatterns(rows); setErr('') } })
-      .catch((e) => { if (active) setErr(String(e)) })
+      .then((rows) => { if (active) { setPatterns(rows); setErr(null) } })
+      .catch((e) => { if (active) setErr(e) })
       .finally(() => { if (active) setLoading(false) })
     return () => { active = false }
   }, [clauseType])
@@ -430,7 +519,7 @@ function WordingExplorer() {
 
   const inspectPattern = (id: number | string) => {
     callApi<PatternDetail>(`/patterns/${id}`)
-      .then(setSelected, (e) => setErr(String(e)))
+      .then(setSelected, (e) => setErr(e))
   }
 
   const compared = compareIds
@@ -445,7 +534,7 @@ function WordingExplorer() {
         inspect their underlying SEC-filed contracts, and compare two wordings side-by-side by their dispute rate and exposure intervals.
       </p>
 
-      {err && <p className="error" role="alert">{err}</p>}
+      {err != null && <FailureBlock err={err} context="page" />}
 
       <div className="card">
         <div className="toolbar">
@@ -600,7 +689,7 @@ function ReviewQueue() {
 
   const [items, setItems] = useState<ReviewItem[]>([])
   const [summary, setSummary] = useState<ReviewSummary | null>(null)
-  const [err, setErr] = useState('')
+  const [err, setErr] = useState<unknown>(null)
   const [editErr, setEditErr] = useState('')
   const [lastAction, setLastAction] = useState<{ id: number; dispute: string; action: string } | null>(null)
   const [editing, setEditing] = useState<number | null>(null)
@@ -610,7 +699,7 @@ function ReviewQueue() {
   const [tokenInput, setTokenInput] = useState(() => getReviewToken())
 
   const load = (st = status) => {
-    callApi<ReviewItem[]>(`/review?status=${st}`).then(setItems, (e) => setErr(String(e)))
+    callApi<ReviewItem[]>(`/review?status=${st}`).then(setItems, (e) => setErr(e))
     callApi<ReviewSummary>('/review/summary').then(setSummary, () => {})
   }
 
@@ -629,12 +718,12 @@ function ReviewQueue() {
     callApi(`/review/${id}/${action}`, body).then(
       () => {
         setEditing(null)
-        setErr('')
+        setErr(null)
         if (disputeLabel && action !== 'reopen') setLastAction({ id, dispute: disputeLabel, action })
         else if (action === 'reopen') setLastAction(null)
         load(status)
       },
-      (e) => setErr(String(e)),
+      (e) => setErr(e),
     )
   }
 
@@ -710,7 +799,7 @@ function ReviewQueue() {
         )}
       </div>
 
-      {err && <p className="error" role="alert">{err}</p>}
+      {err != null && <FailureBlock err={err} context="page" />}
       {lastAction && (
         <div className="verification-ok toolbar" role="status" aria-live="polite" style={{ marginBottom: '1rem' }}>
           <span>
@@ -823,10 +912,10 @@ function ReviewQueue() {
 
 function FirmBeta() {
   const [ov, setOv] = useState<Overview | null>(null)
-  const [err, setErr] = useState('')
+  const [err, setErr] = useState<unknown>(null)
 
   useEffect(() => {
-    callApi<Overview>('/overview').then(setOv, (e) => setErr(String(e)))
+    callApi<Overview>('/overview').then(setOv, (e) => setErr(e))
   }, [])
 
   return (
@@ -837,7 +926,7 @@ function FirmBeta() {
         training, strict client-confidentiality controls, and Microsoft Word integration.
       </p>
 
-      {err && <p className="error" role="alert">{err}</p>}
+      {err != null && <FailureBlock err={err} context="page" />}
 
       {ov && (
         <>

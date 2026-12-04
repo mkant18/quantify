@@ -8,7 +8,7 @@ from copy import deepcopy
 
 from pathlib import Path
 
-from pipeline import config, spend
+from pipeline import config, spend, trace
 from pipeline.extract.parse import split_clauses
 
 _ONNX_DIR = Path(__file__).parent / "models" / "legal-bert-cuad-int8"  # built by pipeline.models.encoder_onnx export
@@ -142,6 +142,28 @@ class RemoteEmbedder:
 
 
 _MAX_CROSSCHECKS = 40
+_MIN_WORDS = 6  # segments under this are headings or section numbers
+_JEV_WAIT_S = 12  # seconds to wait for the Jev cross-check
+
+
+def _trace_crosscheck(v: dict | None, ms: int | None) -> None:
+    """Record the cross-check from its verification dict, so it works when a test stubs `_corroborate`."""
+    v = v if isinstance(v, dict) else {}
+    trace.step("crosscheck", status=v.get("status"), reason=v.get("reason"), votes=v.get("votes") or {},
+               held_out_accuracy=v.get("held_out_accuracy"), ms=ms)
+
+
+def _trace_weak(m: dict | None) -> bool:
+    rejected = _weak_and_rejected(m)
+    trace.step("gate_weak_and_rejected", **({"result": "abstain", "why": "crosscheck_rejected"} if rejected else {"result": "pass"}))
+    return rejected
+
+
+def _unavailable(stage: str, msg: str, cause: BaseException | None = None) -> "ModelUnavailable":
+    err = ModelUnavailable(msg)
+    err.__cause__ = cause
+    trace.fail(stage, err)
+    return err
 
 
 def _weak_and_rejected(m: dict | None) -> bool:
@@ -193,9 +215,11 @@ class MemoryRepo:
 
     def match(self, text: str) -> dict | None:
         """No-DB fallback: keyword match to a SYNTHETIC flag of the type, or a synthetic fallback template."""
+        trace.set_run(path="memory_keyword", fallback_reason="no_estimates")
         t = text.lower()
         for ctype, words in _KEYWORDS.items():
             if any(w in t for w in words):
+                trace.step("keyword_match", result="pass", clause_type=ctype)
                 found = next((f for f in self._flags if f["clause_type"] == ctype), None)
                 if found:
                     return found
@@ -213,14 +237,20 @@ class MemoryRepo:
                     },
                 })
                 return base
+        trace.step("keyword_match", result="abstain", why="no_keyword")
         return None
 
     def analyze(self, text: str) -> dict:
-        clauses = split_clauses(text)
+        with trace.run_timed("segment") as seg:
+            clauses = split_clauses(text)
+            seg["clauses"] = len(clauses)
         out = []
         flagged = 0
-        for c in clauses:
-            m = self.match(c["text"])
+        for i, c in enumerate(clauses):
+            trace.meta(i, c["text"], c["start"], c["end"])
+            with trace.clause(i):
+                m = self.match(c["text"])
+            trace.outcome(i, m)
             if m:
                 flagged += 1
                 flag = _format_flag(m)
@@ -240,7 +270,19 @@ class MemoryRepo:
             "clauses": out,
         }
 
+    def trace_context(self) -> dict:
+        """Models and thresholds for the trace header: the in-memory demo loads no model."""
+        first = self._flags[0] if self._flags else {}
+        return {"models": {"type": None, "embed": None, "crosscheck": None, "pattern_version": 0,
+                           "estimates_run": first.get("model_run"),
+                           "deployment": os.getenv("VERCEL_DEPLOYMENT_ID") or os.getenv("VERCEL_URL") or "local"},
+                "thresholds": {"floor_sim": None, "typical_sim": None, "min_words": None, "max_crosschecks": None,
+                               "crosscheck_wait_s": None}}
+
     def log_spend(self, run) -> None:  # the in-memory demo makes no paid calls
+        pass
+
+    def log_trace(self, record) -> None:
         pass
 
     def spend_cap_reached(self) -> bool:
@@ -385,9 +427,9 @@ class PgRepo(MemoryRepo):
                     from pipeline.models.encoder_onnx import OnnxEncoderClassifier
                     self._encoder = OnnxEncoderClassifier(_ONNX_DIR)
                 except Exception as e:  # bundled but broken: never fall back to an untyped match
-                    raise ModelUnavailable(f"Legal-BERT ONNX failed to load: {e}") from e
+                    raise _unavailable("type_model", f"Legal-BERT ONNX failed to load: {e}", e) from e
             elif os.getenv("VERCEL"):
-                raise ModelUnavailable("the Legal-BERT ONNX model was not bundled with this deployment")
+                raise _unavailable("type_model", "the Legal-BERT ONNX model was not bundled with this deployment")
             else:
                 self._encoder = False
         return self._encoder or None
@@ -395,12 +437,13 @@ class PgRepo(MemoryRepo):
     @staticmethod
     def _embed(emb, texts):
         try:
-            return emb.embed(texts)
+            with trace.run_timed("embed_batch", n=len(texts)):
+                return emb.embed(texts)
         except Exception as e:
             # AI Gateway answers 402 when prepaid credit or a budget runs out: drop to the labelled type-only path, never 503.
             if getattr(getattr(e, "response", None), "status_code", None) == 402:
                 raise EmbeddingCreditOut(str(e)) from e
-            raise ModelUnavailable(f"embedding service failed: {e}") from e
+            raise _unavailable("embedding", f"embedding service failed: {e}", e) from e
 
     def _type_labels(self) -> list[str]:
         enc = self._get_encoder()
@@ -413,24 +456,31 @@ class PgRepo(MemoryRepo):
         from concurrent.futures import wait
         from pipeline.models.systemone import SystemOneClassifier, get_client
         if self.spend_cap_reached():
-            return {"status": "single_model", "votes": {}, "summary": f"Legal-BERT typed this {label}. Cross-check skipped: monthly spend cap reached."}
+            return {"status": "single_model", "votes": {}, "reason": "spend_cap", "summary": f"Legal-BERT typed this {label}. Cross-check skipped: monthly spend cap reached."}
         labels, body = self._type_labels(), self._strip_heading(text)
         if not _paid_call_allowed():
-            return {"status": "single_model", "votes": {}, "summary": f"Legal-BERT typed this {label}. Cross-check skipped: rate limit reached."}
+            return {"status": "single_model", "votes": {}, "reason": "rate_limit", "summary": f"Legal-BERT typed this {label}. Cross-check skipped: rate limit reached."}
         pool = ThreadPoolExecutor(max_workers=1)
         fut = pool.submit(spend.carry(lambda: SystemOneClassifier(get_client("jev")).classify(body, labels)))
-        wait([fut], timeout=12)
+        wait([fut], timeout=_JEV_WAIT_S)
         pool.shutdown(wait=False, cancel_futures=True)
         try:
             vote = fut.result(timeout=0)["label"]
         except Exception as e:
-            logging.getLogger(__name__).warning("jev corroboration failed: %s", e)
-            return {"status": "single_model", "votes": {}, "summary": f"Legal-BERT typed this {label}. Cross-check incomplete (Jev did not answer)."}
+            logging.getLogger(__name__).warning("jev corroboration failed: %s (run %s)", type(e).__name__, getattr(spend._RUN.get(), "id", None))
+            return {"status": "single_model", "votes": {}, "reason": "no_answer", "summary": f"Legal-BERT typed this {label}. Cross-check incomplete (Jev did not answer)."}
         agree = vote == label
         acc = _AGREEMENT_ACCURACY["jev_agrees" if agree else "jev_differs"]
         summary = (f"Legal-BERT and Jev both typed this {label}: on held-out CUAD clauses Legal-BERT was right {acc:.0%} of the time when Jev agreed."
                    if agree else f"Legal-BERT typed this {label}; Jev says {vote}. When Jev differs, Legal-BERT was right {acc:.0%} of the time on held-out CUAD clauses.")
         return {"status": "verified" if agree else "divergent", "votes": {"jev": vote}, "agree": int(agree), "held_out_accuracy": acc, "summary": summary}
+
+    def _crosscheck(self, text: str, label: str) -> dict:
+        """`_corroborate`, timed, with the outcome recorded as a trace step."""
+        t0 = time.perf_counter()
+        v = self._corroborate(text, label)
+        _trace_crosscheck(v, int((time.perf_counter() - t0) * 1000))
+        return v
 
     def _get_roberta_encoder(self):
         if self._roberta_encoder is None:
@@ -518,32 +568,47 @@ class PgRepo(MemoryRepo):
         enc = self._get_encoder()
         if not enc:
             return None
-        try:
-            res = enc.classify(self._strip_heading(text))  # all CUAD labels, including out-of-scope types
-        except Exception as e:
-            raise ModelUnavailable(f"Legal-BERT failed: {e}") from e
-        return {"label": res["label"], "score": round(res["score"], 3), "backend": res["backend"]}
+        with trace.timed("type_model") as d:
+            try:
+                res = enc.classify(self._strip_heading(text))  # all CUAD labels, including out-of-scope types
+            except Exception as e:
+                raise _unavailable("type_model", f"Legal-BERT failed: {e}", e) from e
+            out = {"label": res["label"], "score": round(res["score"], 3), "backend": res["backend"]}
+            d.update(out)
+        return out
 
     def _match_vec(self, text: str, vec, corroborate: bool = True) -> dict | None:
         from pipeline.link import patterns
         from pipeline.models.explain import TemplateExplainer
         typical = float(os.getenv("MATCH_MIN_SIM", patterns.MIN_SIM))
         enc_cls = self._classify_encoder(text)
-        if enc_cls:
-            # The encoder decides the type (decision 39: 0.78 of in-scope held-out clauses right, against 0.49 for the nearest
-            # family); the family only supplies the exemplar and statistics. A type with no families abstains.
-            m = patterns.match(self.conn, vec, self.version, min_sim=patterns.FLOOR_SIM, clause_type=enc_cls["label"])
-        else:  # no encoder weights: nearest family of any type, above the cut
-            m = patterns.match(self.conn, vec, self.version, min_sim=typical)
+        with trace.timed("family_match") as d:
+            if enc_cls:
+                # The encoder decides the type (decision 39: 0.78 of in-scope held-out clauses right, against 0.49 for the nearest
+                # family); the family only supplies the exemplar and statistics. A type with no families abstains.
+                m = patterns.match(self.conn, vec, self.version, min_sim=patterns.FLOOR_SIM, clause_type=enc_cls["label"])
+            else:  # no encoder weights: nearest family of any type, above the cut
+                m = patterns.match(self.conn, vec, self.version, min_sim=typical)
+            if m:
+                mg = m.get("margin")
+                d.update(result="pass", pattern_id=m["pattern_id"], similarity=round(m["similarity"], 3), margin=None if mg is None else float(mg))
+            else:
+                d.update(result="abstain", why="no_family_of_type_at_floor" if enc_cls else "no_family_above_cut")
         f = m and self._estimates().get(m["pattern_id"])
         if not f:
+            if m:
+                trace.step("gate_estimate", result="abstain", why="no_estimate")
             return None
         # Guard against Force Majeure boilerplate falsely matching Cap On Liability ("neither party shall be liable for delay...")
         low = text.lower()
-        if m["clause_type"] == "Cap On Liability" and (
+        guarded = m["clause_type"] == "Cap On Liability" and (
             "force majeure" in low or "beyond its reasonable control" in low or "beyond the reasonable control" in low
-        ) and not any(k in low for k in ("fees paid", "aggregate liability", "maximum liability", "shall not exceed")):
+        ) and not any(k in low for k in ("fees paid", "aggregate liability", "maximum liability", "shall not exceed"))
+        trace.step("gate_force_majeure", **({"result": "abstain", "why": "force_majeure_guard"} if guarded else {"result": "pass"}))
+        if guarded:
             return None
+        unusual = m["similarity"] < typical
+        trace.step("gate_typical", result="pass", unusual_wording=bool(unusual))
         out = {
             **f,
             "pattern_label": m["label"],
@@ -552,13 +617,13 @@ class PgRepo(MemoryRepo):
             "exemplar": m["exemplar"],
             "explanation": TemplateExplainer().explain(text, m["exemplar"] or "")["text"],
             "alternatives": self._alternatives_for(m["clause_type"], m["pattern_id"], limit=2),
-            "unusual_wording": m["similarity"] < typical,  # right type, but no family is close: statistics may not apply
+            "unusual_wording": unusual,  # right type, but no family is close: statistics may not apply
             "matching_method": "embedding",
         }
         if enc_cls:
             out["encoder_classification"] = enc_cls
-            out["verification"] = self._corroborate(text, enc_cls["label"]) if corroborate else None
-            if corroborate and _weak_and_rejected(out):  # analyze() cross-checks later and applies the same rule
+            out["verification"] = self._crosscheck(text, enc_cls["label"]) if corroborate else None
+            if corroborate and _trace_weak(out):  # analyze() cross-checks later and applies the same rule
                 return None
         else:
             out["verification"] = {
@@ -573,15 +638,21 @@ class PgRepo(MemoryRepo):
         that type. No similarity is reported, because no wording was compared. Without Legal-BERT, last resort: keywords."""
         enc_cls = self._classify_encoder(text)
         if not enc_cls:
-            return self._match_keyword(text)
+            trace.set_run(path="keyword")
+            m = self._match_keyword(text)
+            trace.step("keyword_match", **({"result": "pass", "clause_type": m.get("clause_type")} if m else {"result": "abstain", "why": "no_keyword"}))
+            return m
+        trace.set_run(path="type_only")
         m = self._match_keyword(text, ctype=enc_cls["label"])
         if not m:
+            trace.step("family_pick", result="abstain", why="no_family_of_type")
             return None
-        verification = self._corroborate(text, enc_cls["label"]) if corroborate else None
+        trace.step("family_pick", result="pass", pattern_id=m.get("pattern_id"))
+        verification = self._crosscheck(text, enc_cls["label"]) if corroborate else None
         out = {**m, "matching_method": "type_only", "unusual_wording": False, "encoder_classification": enc_cls, "verification": verification,
                "explanation": f"Legal-BERT typed this {enc_cls['label']}. Wording was not compared (embedding service off, out of credit or over the monthly spend cap), so the "
                               "family shown is the largest of that type and its synthetic figures do not measure this draft."}
-        return None if corroborate and _weak_and_rejected(out) else out  # analyze() cross-checks later and applies the same rule
+        return None if corroborate and _trace_weak(out) else out  # analyze() cross-checks later and applies the same rule
 
     def _match_keyword(self, text: str, ctype: str | None = None) -> dict | None:
         t = text.lower()
@@ -623,18 +694,47 @@ class PgRepo(MemoryRepo):
             return super().match(text)
         emb = self._paid_embedder()
         if not emb:
+            trace.set_run(fallback_reason=self._no_embedder_reason())
             return self._match_typed(text)
         from pipeline.link import patterns
         try:
             vec = self._embed(emb, [patterns.normalise(text)])[0]
         except EmbeddingCreditOut:
+            trace.set_run(fallback_reason="credit_out_402")
             return self._match_typed(text)
+        trace.set_run(path="embedding")
         return self._match_vec(text, vec)
+
+    def _no_embedder_reason(self) -> str:
+        """Why `_paid_embedder` returned None: the spend cap removed a hosted embedder, or none is configured."""
+        return "spend_cap" if isinstance(self._get_embedder(), RemoteEmbedder) else "no_embedder"
+
+    def trace_context(self) -> dict:
+        """Models and thresholds for the trace header, from state already loaded (no model load, no query, no URLs or keys)."""
+        from pipeline.link import patterns
+        dep = os.getenv("VERCEL_DEPLOYMENT_ID") or os.getenv("VERCEL_URL") or "local"
+        enc, emb = self._encoder, self._embedder
+        name = getattr(enc, "name", None) if enc else None
+        est = self._est if isinstance(self._est, dict) else {}
+        run = next((f.get("model_run") for f in est.values() if isinstance(f, dict) and f.get("model_run")), None)
+        try:
+            typical = float(os.getenv("MATCH_MIN_SIM", patterns.MIN_SIM))
+        except ValueError:
+            typical = None
+        return {"models": {"type": f"encoder:{name}" if isinstance(name, str) else None,
+                           "embed": (getattr(emb, "model", None) if isinstance(emb, RemoteEmbedder)
+                                     else os.getenv("LOCAL_EMBED_MODEL", "qwen3-0.6b") if emb else None),
+                           "crosscheck": os.getenv("JEV_MODEL", "jev-1.14.0"), "pattern_version": self.version,
+                           "estimates_run": run, "deployment": dep},
+                "thresholds": {"floor_sim": patterns.FLOOR_SIM, "typical_sim": typical, "min_words": _MIN_WORDS,
+                               "max_crosschecks": _MAX_CROSSCHECKS, "crosscheck_wait_s": _JEV_WAIT_S}}
 
     def analyze(self, text: str) -> dict:
         if not self._estimates():
             return super().analyze(text)
-        clauses = split_clauses(text)
+        with trace.run_timed("segment") as seg:
+            clauses = split_clauses(text)
+            seg["clauses"] = len(clauses)
         if not clauses:
             return {"total_clauses": 0, "flagged_count": 0, "abstained_count": 0, "clauses": []}
         pool = ThreadPoolExecutor(max_workers=6)
@@ -648,39 +748,72 @@ class PgRepo(MemoryRepo):
         from pipeline.link import patterns
         terms = None if self.spend_cap_reached() else pool.submit(spend.carry(self._key_terms), text)  # one ScaleDown call for the whole contract, in parallel with matching
         emb = self._paid_embedder()
+        if not emb:
+            trace.set_run(fallback_reason=self._no_embedder_reason())
         # Segments under 6 words are headings or bare section numbers ("12."); Legal-BERT typed 6 of 240 such fragments as a
         # flaggable type in a long test contract. Skipping them also saves CPU.
-        real = [len(c["text"].split()) >= 6 for c in clauses]
+        real = [len(c["text"].split()) >= _MIN_WORDS for c in clauses]
         idx = [i for i, ok in enumerate(real) if ok]
+        for i, (c, ok) in enumerate(zip(clauses, real)):
+            trace.meta(i, c["text"], c["start"], c["end"])
+            with trace.clause(i):
+                trace.step("segment", **({"result": "pass"} if ok else {"result": "abstain", "why": "too_short"}))
         if emb:
             try:
                 vecs = self._embed(emb, [patterns.normalise(clauses[i]["text"]) for i in idx]) if idx else []
+                trace.set_run(path="embedding")
             except EmbeddingCreditOut:
+                trace.set_run(fallback_reason="credit_out_402")
                 emb = None
         if not emb:
-            matches = [self._match_typed(c["text"], corroborate=False) if ok else None for c, ok in zip(clauses, real)]
+            matches = []
+            for i, (c, ok) in enumerate(zip(clauses, real)):
+                with trace.clause(i):
+                    matches.append(self._match_typed(c["text"], corroborate=False) if ok else None)
         else:
             matches = [None] * len(clauses)
             for i, v in zip(idx, vecs):
-                # Below the floor for every family means below it within any type: abstain without running Legal-BERT.
-                if patterns.match(self.conn, v, self.version, min_sim=patterns.FLOOR_SIM) is not None:
-                    matches[i] = self._match_vec(clauses[i]["text"], v, corroborate=False)
+                with trace.clause(i):
+                    # Below the floor for every family means below it within any type: abstain without running Legal-BERT.
+                    if patterns.match(self.conn, v, self.version, min_sim=patterns.FLOOR_SIM) is not None:
+                        trace.step("prefilter_floor", result="pass")
+                        matches[i] = self._match_vec(clauses[i]["text"], v, corroborate=False)
+                    else:
+                        trace.step("prefilter_floor", result="abstain", why="below_floor_any_type")
         typed = [(c, m) for c, m in zip(clauses, matches) if m and m.get("encoder_classification")]
-        for _, m in typed[_MAX_CROSSCHECKS:]:  # spend guardrail on paid specialist calls per contract
-            m["verification"] = {"status": "single_model", "summary": f"Cross-check skipped: only the first {_MAX_CROSSCHECKS} flagged clauses are cross-checked."}
+        for c, m in typed[_MAX_CROSSCHECKS:]:  # spend guardrail on paid specialist calls per contract
+            m["verification"] = {"status": "single_model", "reason": "over_limit", "summary": f"Cross-check skipped: only the first {_MAX_CROSSCHECKS} flagged clauses are cross-checked."}
+            with trace.clause(c["position"]):
+                _trace_crosscheck(m["verification"], None)
         typed = typed[:_MAX_CROSSCHECKS]
-        checks = pool.map(spend.carry(lambda cm: self._corroborate(cm[0]["text"], cm[1]["encoder_classification"]["label"])), typed)
+
+        def check(cm):
+            with trace.clause(cm[0]["position"]):  # set here: the worker thread has its own copy of the context
+                return self._crosscheck(cm[0]["text"], cm[1]["encoder_classification"]["label"])
+        checks = pool.map(spend.carry(check), typed)
         for (_, m), v in zip(typed, checks):
             m["verification"] = v
-        unconfirmed = {i: m["matching_method"] for i, m in enumerate(matches) if _weak_and_rejected(m)}
+        unconfirmed = {}
+        for i, m in enumerate(matches):
+            if m and m.get("encoder_classification"):
+                with trace.clause(i):
+                    if _trace_weak(m):
+                        unconfirmed[i] = m["matching_method"]
+            elif _weak_and_rejected(m):
+                unconfirmed[i] = m["matching_method"]
         matches = [None if i in unconfirmed else m for i, m in enumerate(matches)]
         try:
             key_terms = terms.result(timeout=15) if terms else {"ok": False, "backend": "scaledown-extract", "parties": [], "dates": [], "amounts": []}
+            kt_reason = None if terms else "spend_cap"
         except FutureTimeout:
             key_terms = {"ok": False, "backend": "scaledown-extract", "parties": [], "dates": [], "amounts": []}
+            kt_reason = "timeout"
+        trace.run_step("key_terms", ok=bool(key_terms.get("ok")), parties=len(key_terms.get("parties") or []), dates=len(key_terms.get("dates") or []),
+                       amounts=len(key_terms.get("amounts") or []), reason=kt_reason)
         out = []
         flagged = 0
         for i, (c, m) in enumerate(zip(clauses, matches)):
+            trace.outcome(i, m)
             if m:
                 flagged += 1
                 flag = _format_flag(m)
@@ -711,7 +844,7 @@ class PgRepo(MemoryRepo):
             from pipeline.models.extract_local import ScaleDownExtractor
             r = ScaleDownExtractor().extract(text[:60000])  # shortcut: first 60k characters only; chunk if contracts run longer
         except Exception as e:
-            logging.getLogger(__name__).warning("ScaleDown extract failed: %s", e)
+            logging.getLogger(__name__).warning("ScaleDown extract failed: %s (run %s)", type(e).__name__, getattr(spend._RUN.get(), "id", None))
             return {"ok": False, "backend": "scaledown-extract", "parties": [], "dates": [], "amounts": []}
         return {"ok": bool(r.get("valid_json")), "backend": r["backend"],
                 "parties": [p for p, ok in zip(r["parties"], r["parties_verbatim"]) if ok],
@@ -720,6 +853,9 @@ class PgRepo(MemoryRepo):
 
     def log_spend(self, run) -> None:
         spend.write(self.conn, run)
+
+    def log_trace(self, record) -> None:
+        trace.write(self.conn, record)
 
     def spend_cap_reached(self) -> bool:
         """Hard monthly cap on all metered spend (SPEND_CAP_USD, default $10): past it, paid calls are skipped and labelled."""
@@ -751,7 +887,7 @@ class PgRepo(MemoryRepo):
                 r = fn()
                 return {**r, "ok": True, "seconds": round(time.time() - t0, 2)}
             except Exception as e:
-                return {"ok": False, "error": str(e), "seconds": round(time.time() - t0, 2)}
+                return {"ok": False, "error": type(e).__name__, "seconds": round(time.time() - t0, 2)}
 
         def run_ext(name, fn):
             t0 = time.time()
@@ -759,7 +895,7 @@ class PgRepo(MemoryRepo):
                 r = fn()
                 return {**r, "ok": True, "seconds": round(time.time() - t0, 2)}
             except Exception as e:
-                return {"backend": name, "ok": False, "error": str(e), "seconds": round(time.time() - t0, 2)}
+                return {"backend": name, "ok": False, "error": type(e).__name__, "seconds": round(time.time() - t0, 2)}
 
         def cls_jev():
             return SystemOneClassifier(get_client("jev")).classify(text, labels)
@@ -1088,5 +1224,5 @@ def get_repo():
         import psycopg
         return PgRepo(psycopg.connect(config.DATABASE_URL, connect_timeout=5, autocommit=True, prepare_threshold=None))  # reads never hold a transaction open
     except Exception as e:  # no DB: run on SYNTHETIC seed; /health reports which repo is live
-        logging.getLogger(__name__).warning("Postgres unavailable (%s); using in-memory SYNTHETIC repo", e)
+        logging.getLogger(__name__).warning("Postgres unavailable (%s); using in-memory SYNTHETIC repo", type(e).__name__)
         return MemoryRepo()

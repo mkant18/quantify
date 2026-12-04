@@ -148,3 +148,23 @@ def test_api_responses_carry_the_run_cost():
     for route in ("/score", "/analyze", "/specialists"):
         s = c.post(route, json={"text": "Supplier shall use best efforts to deliver."}).json()["spend"]
         assert s["cost_usd"] == 0 and s["calls"] == 0 and len(s["run_id"]) == 36
+
+
+def test_spend_failure_logs_name_the_exception_type_and_run_never_its_text(monkeypatch, caplog):
+    canary = "postgresql://u:CANARY-pw@h/db"
+
+    class Bad:
+        def execute(self, *a):
+            raise RuntimeError(canary)
+
+    monkeypatch.setattr(spend, "_MONTH", {"at": 0.0, "usd": 0.0})
+    with caplog.at_level("WARNING", logger="pipeline.spend"):
+        with spend.run("/analyze") as r:
+            spend.record("typesafe", "jev-1.14.0", {"input_tokens": 10})
+            spend.write(Bad(), r)
+            spend.month_to_date(Bad())
+    msgs = [m.getMessage() for m in caplog.records]
+    write = next(m for m in msgs if m.startswith("spend write failed"))
+    total = next(m for m in msgs if m.startswith("spend total unavailable"))
+    assert "RuntimeError" in write and r.id in write and "RuntimeError" in total and r.id in total
+    assert "CANARY" not in caplog.text

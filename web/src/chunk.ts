@@ -25,7 +25,15 @@ export function chunkContract(text: string, size = 12000): string[] {
 export function mergeAnalyses(rs: AnalyzeResponse[]): AnalyzeResponse {
   const clauses = rs.flatMap((r, k) => {
     const offset = rs.slice(0, k).reduce((n, x) => n + x.total_clauses, 0)
-    return r.clauses.map((c) => ({ ...c, position: c.position + offset }))
+    const t = r.trace?.clauses ?? []
+    return r.clauses.map((c) => {
+      const own = t.find((x) => x.position === c.position) // match by position inside the part, before the offset
+      return {
+        ...c,
+        position: c.position + offset,
+        ...(r.trace && own ? { trace: { run_id: r.trace.run_id, part: k + 1, sha256: own.sha256, steps: own.steps, outcome: own.outcome } } : {}),
+      }
+    })
   })
   const terms = rs.map((r) => r.key_terms).filter((t) => t !== undefined)
   const uniq = <T,>(xs: T[], key: (x: T) => string) => [...new Map(xs.map((x) => [key(x), x])).values()]
@@ -34,6 +42,9 @@ export function mergeAnalyses(rs: AnalyzeResponse[]): AnalyzeResponse {
     flagged_count: rs.reduce((n, r) => n + r.flagged_count, 0),
     abstained_count: rs.reduce((n, r) => n + r.abstained_count, 0),
     clauses,
+    run_ids: rs.flatMap((r) => (r.trace?.run_id ? [r.trace.run_id] : [])),
+    // key-words banner is the weaker warning: prefer it, judged from the trace path code
+    plain_run: (rs.find((r) => r.plain_run && ['keyword', 'memory_keyword'].includes(r.trace?.path as string)) ?? rs.find((r) => r.plain_run))?.plain_run ?? null,
     key_terms: terms.length
       ? {
           ok: terms.some((t) => t.ok),
@@ -46,8 +57,8 @@ export function mergeAnalyses(rs: AnalyzeResponse[]): AnalyzeResponse {
   }
 }
 
-// Runs `call` over parts with at most `limit` in flight; results in part order.
-export async function runParts<T>(parts: string[], call: (part: string) => Promise<T>, onDone?: (done: number) => void, limit = 4): Promise<T[]> {
+// Runs `call` over parts with at most `limit` in flight; results in part order. `call` also gets the 0-based part index.
+export async function runParts<T>(parts: string[], call: (part: string, index: number) => Promise<T>, onDone?: (done: number) => void, limit = 4): Promise<T[]> {
   const results: T[] = new Array(parts.length)
   let next = 0
   let done = 0
@@ -56,7 +67,7 @@ export async function runParts<T>(parts: string[], call: (part: string) => Promi
     while (!failed && next < parts.length) {
       const i = next++
       try {
-        results[i] = await call(parts[i])
+        results[i] = await call(parts[i], i)
       } catch (e) {
         failed = true
         throw e

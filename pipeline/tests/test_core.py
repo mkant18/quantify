@@ -32,7 +32,7 @@ def db():
 
     conn = _try_connect()
     if isinstance(conn, Exception):
-        pytest.skip(f"no Postgres at {config.DATABASE_URL} (start Docker: docker compose -f infra/docker-compose.yml up -d): {conn}")
+        pytest.skip(f"no Postgres (start Docker: docker compose -f infra/docker-compose.yml up -d): {type(conn).__name__}")
     conn.execute("CREATE SCHEMA scratch")
     conn.execute("SET search_path = scratch, public")
     migrate(conn)

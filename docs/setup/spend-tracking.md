@@ -2,6 +2,7 @@
 
 Every paid model call the live API makes is metered and written to Supabase, so spend can be reviewed without opening each
 provider's console. For what each provider charges and where its own dashboard is, see `spend-map.md`.
+For how each run reached its result (steps, timings, fallbacks), keyed by the same `run_id`, see `run-trace.md`.
 
 ## What is recorded
 

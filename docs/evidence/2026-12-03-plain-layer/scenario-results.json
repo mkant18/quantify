@@ -1,0 +1,214 @@
+{
+  "app": "http://localhost:5193",
+  "broken_api": "http://127.0.0.1:8013",
+  "results": [
+    {
+      "scenario": "A plain view, single flagged clause",
+      "pass": true,
+      "values": {
+        "headline": "Change of control",
+        "confidence": "Confidence: Moderate",
+        "path": "type_only",
+        "fallback_reason": "no_embedder",
+        "held_out_accuracy": null,
+        "run_id": "5a79f0cd-6ff0-4b43-b397-810dc94cad40"
+      }
+    },
+    {
+      "scenario": "B plain view, single clause not flagged",
+      "pass": true,
+      "values": {
+        "headline": "Nothing flagged",
+        "confidence": null,
+        "notice": null,
+        "run_id": "20e434ac-5aba-4919-a74e-53b0f2d1ea00"
+      }
+    },
+    {
+      "scenario": "C detail view, single flagged clause",
+      "pass": true,
+      "values": {
+        "run_id": "8b057c70-d2c0-49ea-8fd9-e22a2754cc6b",
+        "steps": 4,
+        "fingerprint": "652c6450078e",
+        "stepLabels": [
+          "Clause type model: Change Of Control (score 0.92, 27 ms)",
+          "Largest family of this type used (wording not compared) (154)",
+          "Second check: not completed, no answer (0 ms)",
+          "Final check: kept"
+        ]
+      }
+    },
+    {
+      "scenario": "D full contract, plain view",
+      "pass": true,
+      "values": {
+        "contract_id": "392cc738-fdc4-495c-88f7-a04464cead12",
+        "total": 4,
+        "flagged": 3,
+        "abstained": 1,
+        "plain_run": {
+          "headline": "Running with fewer checks",
+          "text": "The wording comparison is not available right now, so clauses were identified by type only. Results are less certain.",
+          "next": null
+        },
+        "headlines": [
+          "Exclusivity",
+          "Change of control",
+          "Cap on liability",
+          "Nothing flagged"
+        ],
+        "run_id": "44a5735c-3590-49e8-8098-b38eea4b110e",
+        "key_terms_ok": false,
+        "strip_labels": [
+          "Clauses checked",
+          "Flagged for a closer look",
+          "Not flagged"
+        ]
+      }
+    },
+    {
+      "scenario": "N full contract, nothing flagged",
+      "pass": true,
+      "values": {
+        "total": 1,
+        "flagged": 0,
+        "run_id": "3d7afe3a-59a1-46c0-9f35-9d50854a4746",
+        "source": "real local /analyze response, nothing patched"
+      }
+    },
+    {
+      "scenario": "E progress wording, long contract",
+      "pass": true,
+      "values": {
+        "chars": 46128,
+        "parts": 4,
+        "progress_line": "Checking your contract: 0 of 4 sections done. Long contracts take about a minute."
+      }
+    },
+    {
+      "scenario": "F failed part 3 of a long contract",
+      "pass": true,
+      "values": {
+        "contract_id": "996c8781-8e1d-40c5-9cbd-9459c8cb5972",
+        "parts": 4,
+        "run_id_503": "fecf958b-3714-40df-89f3-00f4f4a71d59",
+        "detail": "A clause-type model is unavailable, so no type was guessed: embedding service failed: [WinError 10061] No connection could be made because the target machine actively refused it",
+        "plain": {
+          "headline": "We could not check this text",
+          "text": "A service we rely on to read the text is not available right now, so nothing was guessed.",
+          "next": "Please try again in a few minutes."
+        }
+      }
+    },
+    {
+      "scenario": "H key terms shown in plain words (key_terms patched in the response)",
+      "pass": true,
+      "values": {
+        "patched": "key_terms only; every other field is the real local /analyze response",
+        "real_key_terms_ok": false,
+        "total": 4,
+        "flagged": 3,
+        "run_id": "c83b9a7f-3510-402c-a95e-2a287de5de2f"
+      }
+    },
+    {
+      "scenario": "Z no page errors",
+      "pass": true,
+      "values": {
+        "page_errors": 0
+      }
+    },
+    {
+      "scenario": "G stored trace",
+      "pass": true,
+      "values": {
+        "query_by_run_id": [
+          {
+            "run_id": "8b057c70-d2c0-49ea-8fd9-e22a2754cc6b",
+            "route": "/score",
+            "outcome": "ok",
+            "clauses": 1,
+            "flagged": 1,
+            "part": null,
+            "parts": null
+          }
+        ],
+        "query_by_contract_id": [
+          {
+            "part": 1,
+            "parts": 4,
+            "outcome": "ok",
+            "clauses": 60,
+            "flagged": 30
+          },
+          {
+            "part": 2,
+            "parts": 4,
+            "outcome": "ok",
+            "clauses": 60,
+            "flagged": 30
+          },
+          {
+            "part": 3,
+            "parts": 4,
+            "outcome": "model_unavailable",
+            "clauses": 60,
+            "flagged": 0
+          },
+          {
+            "part": 4,
+            "parts": 4,
+            "outcome": "ok",
+            "clauses": 52,
+            "flagged": 26
+          }
+        ],
+        "rows_checked_for_clause_text": 14,
+        "run_ids_seen": 14,
+        "prefixes_tested": 17
+      }
+    }
+  ],
+  "samples": {
+    "reading": {
+      "flagged": "Change of control\n\nConfidence: Moderate\n\nThis looks like a change of control clause (terms that apply when ownership or control of a party changes), but a second, independent reading of the clause type did not finish this time, so this rests on one reading only. We could not compare its wording this time, so the sample wording in the details is the most common wording of this type, not a match to your draft.\n\nThe dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision.\n\nThe figures show a pattern across contracts, not that this clause causes disputes or losses.\n\nShow the detail and how we got here",
+      "notFlagged": "Nothing flagged\n\nNothing flagged here. It reads as a volume restriction clause (terms that add a fee or need consent once use passes a set level), and we have no similar real clause of that type on file to compare it with.\n\nShow the detail and how we got here",
+      "contract": "Running with fewer checks\n\nThe wording comparison is not available right now, so clauses were identified by type only. Results are less certain.\n\nWe checked 4 clauses. 3 are flagged for a closer look and 1 is not.\n\nEach flagged clause below shows a confidence level and the reason for it.\n\nThe dispute and loss figures for flagged clauses are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision.\n4\nClauses checked\n3\nFlagged for a closer look\n1\nNot flagged\nNames, dates and amounts\n\nWe could not pick out the names, dates and amounts for this contract.\n\nWe only show words that appear exactly as written in your contract.\n\nShow the detail for the whole contract\n\nSection: 1. Term\n\nExclusivity\n\nConfidence: Moderate\n\nThis looks like an exclusivity clause (terms that require a party to deal only with the other party, or bar it from dealing with others), but a second, independent reading of the clause type did not finish this time, so this rests on one reading only. We could not compare its wording this time, so the sample wording in the details is the most common wording of this type, not a match to your draft.\n\nThe dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision.\n\nThe figures show a pattern across contracts, not that this clause causes disputes or losses.\n\nShow the detail and how we got here\n\nSection: 2. Change of Control\n\nChange of control\n\nConfidence: Moderate\n\nThis looks like a change of control clause (terms that apply when ownership or control of a party changes), but a second, independent reading of the clause type did not finish this time, so this rests on one reading only. We could not compare its wording this time, so the sample wording in the details is the most common wording of this type, not a match to your draft.\n\nThe dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision.\n\nThe figures show a pattern across contracts, not that this clause causes disputes or losses.\n\nShow the detail and how we got here\n\nSection: 3. Liability\n\nCap on liability\n\nConfidence: Moderate\n\nThis looks like a cap on liability clause (terms that limit how much a party can be made to pay if something goes wrong), but a second, independent reading of the clause type did not finish this time, so this rests on one reading only. We could not compare its wording this time, so the sample wording in the details is the most common wording of this type, not a match to your draft.\n\nThe dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision.\n\nThe figures show a pattern across contracts, not that this clause causes disputes or losses.\n\nShow the detail and how we got here\n\n4. Cafeteria\n\nNothing flagged\n\nNothing flagged here. It reads as a volume restriction clause (terms that add a fee or need consent once use passes a set level), and we have no similar real clause of that type on file to compare it with.\n\nShow the detail and how we got here"
+    },
+    "flagged": {
+      "headline": "Change of control",
+      "confidence": "Confidence: Moderate",
+      "text": "This looks like a change of control clause (terms that apply when ownership or control of a party changes), but a second, independent reading of the clause type did not finish this time, so this rests on one reading only. We could not compare its wording this time, so the sample wording in the details is the most common wording of this type, not a match to your draft.",
+      "notice": "The dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision."
+    },
+    "notFlagged": {
+      "headline": "Nothing flagged",
+      "confidence": null,
+      "text": "Nothing flagged here. It reads as a volume restriction clause (terms that add a fee or need consent once use passes a set level), and we have no similar real clause of that type on file to compare it with.",
+      "notice": null
+    },
+    "contractNothingFlagged": "Running with fewer checks\n\nThe wording comparison is not available right now, so clauses were identified by type only. Results are less certain.\n\nWe checked 1 clause. 0 are flagged for a closer look and 1 is not.\n\n1\nClauses checked\n0\nFlagged for a closer look\n1\nNot flagged\nNames, dates and amounts\n\nWe could not pick out the names, dates and amounts for this contract.\n\nWe only show words that appear exactly as written in your contract.\n\nShow the detail for the whole contract\n\n1. Cafeteria\n\nNothing flagged\n\nNothing flagged here. It reads as a volume restriction clause (terms that add a fee or need consent once use passes a set level), and we have no similar real clause of that type on file to compare it with.\n\nShow the detail and how we got here",
+    "failedPart": {
+      "alertLines": [
+        "We could not finish checking this contract",
+        "We check a long contract in sections, and section 3 of 4 could not be checked, so we stopped and show no results, because a partly checked contract could be mistaken for a full one. A service we rely on to read the text is not available right now, so nothing was guessed.",
+        "Please try again in a few minutes.",
+        "Reference: fecf958b-3714-40df-89f3-00f4f4a71d59"
+      ],
+      "headline": "We could not finish checking this contract",
+      "paragraphs": [
+        "We could not finish checking this contract",
+        "We check a long contract in sections, and section 3 of 4 could not be checked, so we stopped and show no results, because a partly checked contract could be mistaken for a full one. A service we rely on to read the text is not available right now, so nothing was guessed.",
+        "Please try again in a few minutes.",
+        "Reference: fecf958b-3714-40df-89f3-00f4f4a71d59"
+      ]
+    }
+  },
+  "page_errors": [],
+  "ids": {
+    "contractD": "392cc738-fdc4-495c-88f7-a04464cead12",
+    "contractF": "996c8781-8e1d-40c5-9cbd-9459c8cb5972",
+    "brokenRunId": "fecf958b-3714-40df-89f3-00f4f4a71d59"
+  }
+}

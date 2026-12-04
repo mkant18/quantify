@@ -12,6 +12,8 @@ import time
 import uuid
 from contextlib import contextmanager
 
+from pipeline import trace
+
 # USD per million tokens: (input, output). None = price not stated anywhere we can cite; such tokens are counted, not priced.
 PRICES = {
     ("vercel-ai-gateway", "alibaba/qwen3-embedding-0.6b"): (0.01, 0.0),  # vercel.com/ai-gateway/models/qwen3-embedding-0.6b
@@ -28,6 +30,7 @@ class Run:
     def __init__(self, route: str):
         self.id, self.route, self.started = str(uuid.uuid4()), route, time.time()
         self.lines: dict[tuple[str, str], dict] = {}
+        self.trace = trace.Trace()
         self._lock = threading.Lock()
 
     def add(self, provider: str, model: str, tin: int, tout: int, cost: float, basis: str):
@@ -107,7 +110,7 @@ def write(conn, r: Run) -> None:
                           x["cost_basis"], dep))
         _MONTH["at"] = 0.0  # the next cap check re-reads the total
     except Exception as e:
-        logging.getLogger(__name__).warning("spend write failed (run %s): %s", r.id, e)
+        logging.getLogger(__name__).warning("spend write failed (run %s): %s", r.id, type(e).__name__)
 
 
 _MONTH = {"at": 0.0, "usd": 0.0}
@@ -121,6 +124,6 @@ def month_to_date(conn, max_age: float = 60.0) -> float:
                 "SELECT coalesce(sum(cost_usd), 0) FROM spend_event WHERE at >= date_trunc('month', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'"
             ).fetchone()[0])
         except Exception as e:  # keep the last total: a blip must not reopen the cap; never read (no table before 0008) stays 0 = no cap
-            logging.getLogger(__name__).warning("spend total unavailable: %s", e)
+            logging.getLogger(__name__).warning("spend total unavailable: %s (run %s)", type(e).__name__, getattr(_RUN.get(), "id", None))
         _MONTH["at"] = time.time()
     return _MONTH["usd"]

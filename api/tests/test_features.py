@@ -78,7 +78,7 @@ def test_health_type_model_canary_ok_and_broken(c, monkeypatch, tmp_path):
     main._canary_classifier.cache_clear()
     monkeypatch.setattr(encoder_onnx, "OnnxEncoderClassifier", Dead)
     tm = c.get("/health").json()["type_model"]
-    assert tm["bundled"] is True and tm["canary_ok"] is False and "corrupt weights" in tm["error"]
+    assert tm["bundled"] is True and tm["canary_ok"] is False and tm["error"] == "RuntimeError"
     main._canary_classifier.cache_clear()  # don't leak a stub into later tests
 
 
@@ -236,7 +236,8 @@ def test_model_unavailable_maps_to_503_on_every_model_route(c):
     main._repo = Down()
     for path in ("/score", "/analyze", "/specialists"):
         r = c.post(path, json={"text": "Supplier shall use best efforts."})
-        assert r.status_code == 503 and "no type was guessed" in r.json()["detail"] and "encoder offline" in r.json()["detail"]
+        assert r.status_code == 503 and "no type was guessed" in r.json()["detail"]
+        assert "encoder offline" not in r.text
 
 
 # ---- pure helpers ----
@@ -587,7 +588,8 @@ def test_specialists_consensus_and_failures(monkeypatch):
     out = r.specialists("1. Cap. Liability shall not exceed $5.")
     by = {c["model"].split(":")[0] + ":" + c["model"].split(":")[1]: c for c in out["classifications"]}
     assert by["jev:jev-1.14.0"]["ok"] and by["scaledown-classify:scaledown/classify-1"]["ok"] is False
-    assert "quota" in by["scaledown-classify:scaledown/classify-1"]["error"]
+    assert by["scaledown-classify:scaledown/classify-1"]["error"] == "RuntimeError"
+    assert "quota" not in str(out)
     assert by["encoder:legal-bert-base-cuad"]["ok"] and by["encoder:roberta-large-cuad"]["ok"] is False
     assert by["laya:laya-typed-decisions"]["ok"] is False
     assert out["extractions"][0]["ok"] and out["extractions"][1]["ok"] is False and out["extractions"][1]["backend"] == "gliner2"

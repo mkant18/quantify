@@ -157,7 +157,8 @@ def test_score_through_postgres_patterns_and_estimates(db):
             raise RuntimeError("gateway down")
     main._repo._embedder = DeadEmbedder()
     resp = c.post("/score", json=cap)
-    assert resp.status_code == 503 and "embedding service failed" in resp.json()["detail"]
+    assert resp.status_code == 503 and "no type was guessed" in resp.json()["detail"]
+    assert "gateway down" not in resp.text
     # Gateway out of prepaid credit (402): stay up on the labelled type-only path, never 503, never a cosine.
     import httpx
 

@@ -120,8 +120,8 @@ def main(argv=None):
             probs[b] = [ask(c, t) for t, _ in CASES]
             usage[b] = {**c.usage, "served_by": getattr(c, "served_by", None)}
         except (BackendUnavailable, RuntimeError, KeyError, ValueError) as e:  # a failed backend is reported, not scored
-            print(f"{b}: skipped: {str(e)[:300]}")
-            usage[b] = {"skipped": str(e)[:300]}
+            print(f"{b}: skipped: {type(e).__name__}")
+            usage[b] = {"skipped": type(e).__name__}
     if {"jev", "scaledown-classify"} <= probs.keys():
         probs["mean(jev, scaledown-classify)"] = [[(x + y) / 2 for x, y in zip(r1, r2)]
                                                   for r1, r2 in zip(probs["jev"], probs["scaledown-classify"])]

@@ -3,7 +3,8 @@
   "framework": "vite",
   "git": {
     "deploymentEnabled": {
-      "main": false
+      "main": false,
+      "codex/improve-wording-retrieval": false
     }
   },
   "buildCommand": "sh vercel-build.sh",

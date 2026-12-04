@@ -105,7 +105,16 @@
       "checks_done": "2026-12-04T01:07:51Z",
       "packet_updated": "2026-12-04T01:11:57Z",
       "workers": "one sonnet worker under the orchestrator, no lead",
-      "questions": 0
+      "questions": 0,
+      "servers_stopped": "2026-12-04T01:12:10Z",
+      "packet_corrected": "2026-12-04T01:15:17Z",
+      "skip_message_run_by_hand": "pipeline/tests/test_core.py with DATABASE_URL on a dead local port: 8 passed, 5 skipped, each 'no Postgres (start Docker: ...): ConnectionTimeout'",
+      "independent_review": false,
+      "found_and_left": [
+        "pipeline/models/bakeoff_cls.py:59",
+        "pipeline/models/systemone.py:55",
+        "pipeline/models/systemone.py:57"
+      ]
     }
   },
   "ports": {

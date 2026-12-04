@@ -3,7 +3,8 @@
 Branch `plain-layer-run-trace`, base `e216b2c` (origin/main), code head `4c87dc5`. **23 pass, 3 partial, 1 not run,
 0 fail** (27 claim rows). The partials: only the "Moderate" confidence level was seen in a browser; the
 "Names, dates and amounts" card was seen filled in only with a patched response (the real extraction service needs a
-key); and the offline print fixes were checked by reading and compiling, not by a test.
+key); and the offline print fixes were checked by reading and compiling (the skip message was also seen once), not by a
+committed test.
 
 `4c87dc5` is the last commit that touches anything outside `docs/evidence`; every later commit is this packet.
 
@@ -74,7 +75,7 @@ Requirements derived from the request and the approved design:
 | R7 | `render` is pure and total: same trace, same text; malformed traces do not raise; a render failure cannot turn a 200 or 503 into a 500 | `test_plain.py`, `test_trace_api.py` | n/a | pass |
 | R8 | A stored row contains none of the clause text, headings, key terms or exception text | `test_trace_api.py` (canary tests), `pipeline/tests/test_trace.py`; scenario G (16 text prefixes against 13 stored rows) | n/a | pass |
 | R8 | Five API log lines that used to print the exception's text now print its type, and the run id on four of them (`api/repo.py:1227` runs at start-up, outside any run, and prints the type only) | `test_trace_paths.py::test_n_jev_failure_log_has_exception_type_and_run_not_text`, `::test_n_scaledown_extract_failure_log_has_exception_type_and_run_not_text`, `::test_n_postgres_unavailable_log_has_exception_type_not_text`, `pipeline/tests/test_spend.py::test_spend_failure_logs_name_the_exception_type_and_run_never_its_text` | n/a | pass (red at `119fe08`, section 4; not run against base `e216b2c`) |
-| R8 | Ten offline command-line prints, the "skipped" values four of those scripts store, and one test skip message now show the exception's class name, not its text or the database URL | none. Checked by reading the 13-line diff of commit `4c87dc5`, compiling the eight files and a grep for leftover `{e}` / `str(e)` | n/a | partial: no test runs these lines. The scripts need paid or networked backends and were not run; the skip message did not fire (Postgres was up, 0 skipped) |
+| R8 | Ten offline command-line prints, the "skipped" values four of those scripts store, and one test skip message now show the exception's class name, not its text or the database URL | none. Checked by reading the 13-line diff of commit `4c87dc5` and compiling the eight files. The skip message was run once by hand: `pipeline/tests/test_core.py` with `DATABASE_URL` set to a dead local port gave `8 passed, 5 skipped`, each skip reading "no Postgres (start Docker: …): ConnectionTimeout". A grep of `api`, `pipeline` and `worker` for exception text in f-strings, `str()`/`repr()`, logging calls and tracebacks returns only the sites section 9 still lists | n/a | partial: no committed test runs these lines. The seven scripts need paid or networked backends and were not run |
 | R9 | One row per run is written; concurrent requests on the shared connection lose none; a failed write never fails the request | `pipeline/tests/test_trace.py` (thread test, write-failure test), `test_trace_api.py`; scenario G | n/a | pass (local Postgres). Scenario G found 13 rows for the 13 run ids the browser saw (counts in `scenario-results.json`; the script itself asserts only that rows exist and hold no clause text). A grep of both API logs by hand found no "trace write failed" line |
 | R10 | Rows for one contract are found by contract id with their part numbers | `test_trace_api.py`; scenario G `query_by_contract_id` returns parts 1 to 4 of the failed contract, part 3 `model_unavailable` | n/a | pass |
 | R11 | Flagging, thresholds and existing strings are unchanged | the 210 pre-existing tests all pass; hunk-by-hunk audit of `api/repo.py` (section 9); since `119fe08` the only changes to `api/repo.py` and `pipeline/` code are the five log lines and the thirteen offline print lines of `4c87dc5` | n/a | pass |
@@ -89,8 +90,8 @@ R16 was checked by reading the strings; there is no automated check.
 ## 3. Screenshots
 
 All from `web/scripts/verify-plain.mjs` against the local build at `4c87dc5`, in one run (`ok: 9 scenarios passed`, no
-rerun needed). Images 01, 02, 04, 07 and 08 came out byte-identical to the run at `52ac8ca`; 03, 05 and 06 differ (new run
-ids and timings); each is taken after its assertions pass. Captions written from the images.
+rerun needed). Images 01, 02, 04, 07 and 08 came out byte-identical to the run at `52ac8ca`; 03, 05 and 06 differ in
+bytes (03 and 06 show new run references and timings; 05 shows the same text); each is taken after its assertions pass. Captions written from the images.
 
 | File | What the image shows | Asserted first |
 |---|---|---|
@@ -197,7 +198,10 @@ Not verified:
 - The Word add-in (receives the new fields; shows nothing new).
 - An unexpected error (HTTP 500): the stored trace for that path has a unit test only, and the response carries no trace.
   A 503 carries `run_id` and `plain` but not the trace.
-- The offline print fixes of `4c87dc5` were not exercised: the scripts were not run, and the skip message did not fire.
+- The offline print fixes of `4c87dc5` were not exercised: the seven scripts were not run. The skip message was seen
+  once by hand with a dead local database port (not a committed test); in the full run Postgres was up, so 0 skipped.
+- Wave 2b had no lead and no independent review: commit `4c87dc5` and these packet edits were checked by the
+  orchestrator only.
 - Response fields that carry exception text are unchanged (section 9 lists them). This is a conflict between two of
   the rules: existing response strings must stay byte-identical, and exception text must not be shown or logged. It
   is left for Michael to decide.
@@ -347,6 +351,9 @@ can mask a failure. Caveat: a nearby `toContainText` never checked visibility, b
 - Still listed, unchanged: `pipeline/db/export_supabase.py:58` lets a connection error surface as a traceback (not a
   log line); whether that can include a password was not checked.
 - Found in wave 2b, unchanged: `pipeline/models/bakeoff_cls.py:59` (see section 6).
+- Found in wave 2b, unchanged: `pipeline/models/systemone.py:55`, `:57` put up to 200 or 300 characters of a provider's
+  HTTP response body into the exception message. It is not printed there; it is the source of exception text that
+  the response fields above can carry. Not changed on this branch. Whether a provider echoes a key was not checked.
 - The stored trace cannot receive exception text or draft text by any committed path.
 
 **Second review of this packet.** A read-only reviewer checked this packet against the code and the images. It could not run
@@ -379,6 +386,8 @@ writer per file. All three leads could dispatch their own workers; no fallback w
 | Wave 2b: worker back, diff read, commit `4c87dc5` | 01:06:09 |
 | Wave 2b: servers restarted; all checks and the browser run done on `4c87dc5` (379 passed, 0 skipped; 9 scenarios) | 01:07:51 |
 | Wave 2b: packet updated | 01:11:57 |
+| Wave 2b: local servers stopped | 01:12:10 |
+| Wave 2b: skip message run by hand, wider grep, packet corrected | 01:15:17 |
 
 Questions the leads raised: wave 1, audit 3, wording 2, web view 1; wave 2, audit 0, design doc 1 (an escalation), browser check 2
 observations. Seven were settled from the task and the repo. Four points were passed up. Decided since: the

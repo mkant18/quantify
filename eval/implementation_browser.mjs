@@ -21,6 +21,7 @@ const commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding:
 if (commit !== args.commit) throw Error('HEAD differs from explicitly supplied source commit')
 const manifestBytes = await readFile(path.resolve(args.manifest))
 const manifest = JSON.parse(manifestBytes)
+if (manifest.candidate?.commit !== commit) throw Error('Manifest candidate commit differs from HEAD')
 const output = path.resolve(args.output)
 await mkdir(output, { recursive: false }) // exclusive; never overwrite historical evidence
 const sha256 = value => createHash('sha256').update(value).digest('hex')
@@ -86,6 +87,28 @@ try {
   for (const summary of await page.locator('.precedents-block details > summary').all()) if (!await summary.evaluate(e => e.parentElement.open)) await summary.click()
   report.reference_text = await page.locator('.precedents-block').allInnerTexts()
   report.source_links = await page.locator('.precedents-block a[href^="http"]').evaluateAll(a => a.map(x => x.href))
+  if (report.source_links.length) {
+    const link = page.locator('.precedents-block a[href^="http"]').first()
+    const requested = await link.getAttribute('href')
+    const navigations = []
+    const onResponse = r => { if (r.request().isNavigationRequest()) navigations.push(r) }
+    context.on('response', onResponse)
+    try {
+      const popupPromise = page.waitForEvent('popup', { timeout: 12000 })
+      await link.click()
+      const popup = await popupPromise
+      await popup.waitForLoadState('domcontentloaded', { timeout: 20000 }).catch(() => {})
+      const navigation = navigations.filter(r => r.frame().page() === popup).at(-1)
+      const finalUrl = popup.url()
+      const title = await popup.title().catch(() => '')
+      const gated = /just a moment|verify|captcha|access denied|blocked/i.test(title)
+      report.source_navigation = { requested, final_url: finalUrl, status: navigation?.status() ?? null, title,
+        outcome: gated ? 'gated' : !navigation ? 'no_navigation_response' : navigation.status() >= 400 ? 'http_error' : finalUrl !== requested ? 'redirected' : 'loaded' }
+      await popup.close()
+    } catch (error) { report.source_navigation = { requested, outcome: 'failed', error: String(error) } }
+    finally { context.off('response', onResponse) }
+    check('source_navigation_recorded', ['loaded', 'redirected'].includes(report.source_navigation.outcome), report.source_navigation)
+  } else report.source_navigation = { outcome: 'no_displayed_source_link' }
   for (const width of [1440, 375]) {
     await page.setViewportSize({ width, height: width === 375 ? 812 : 1000 })
     const fits = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)

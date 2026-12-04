@@ -168,6 +168,7 @@ class RemoteEmbedder:
 
 _MAX_CROSSCHECKS = 40
 _MIN_WORDS = 6  # segments under this are headings or section numbers
+_MAX_ANALYZE_CLAUSES = 32
 
 
 def meaningful_segment(text: str) -> bool:
@@ -231,6 +232,26 @@ class ModelUnavailable(RuntimeError):
     """A configured hosted model failed; the API answers 503 instead of guessing a clause type."""
 
 
+class AnalyzeAdmissionError(ValueError):
+    reason = "too_many_meaningful_clauses"
+
+    def __init__(self, count: int, limit: int):
+        super().__init__(self.reason)
+        self.count = count
+        self.limit = limit
+
+
+def _segment_analysis(text: str) -> tuple[list[dict], list[bool]]:
+    with trace.run_timed("segment") as seg:
+        clauses = split_clauses(text)
+        meaningful = [meaningful_segment(c["text"]) for c in clauses]
+        seg["clauses"] = len(clauses)
+        count = sum(meaningful)
+        if count > _MAX_ANALYZE_CLAUSES:
+            raise AnalyzeAdmissionError(count, _MAX_ANALYZE_CLAUSES)
+    return clauses, meaningful
+
+
 # Measured on the 1,799 held-out CUAD spans (34 types): share right for the Legal-BERT type, by agreement with Jev.
 _AGREEMENT_ACCURACY = {"jev_agrees": 0.894, "jev_differs": 0.453}  # held-out CUAD, 1,799 spans; Jev agrees on 78%
 
@@ -273,12 +294,13 @@ class MemoryRepo:
         return None
 
     def analyze(self, text: str) -> dict:
-        with trace.run_timed("segment") as seg:
-            clauses = split_clauses(text)
-            seg["clauses"] = len(clauses)
+        clauses, meaningful = _segment_analysis(text)
+        return self._analyze_memory(clauses, meaningful)
+
+    def _analyze_memory(self, clauses: list[dict], meaningful: list[bool]) -> dict:
         out = []
         flagged = 0
-        for i, c in enumerate(clauses):
+        for i, (c, ok) in enumerate(zip(clauses, meaningful)):
             trace.meta(i, c["text"], c["start"], c["end"])
             with trace.clause(i):
                 m = self.match(c["text"])
@@ -289,7 +311,7 @@ class MemoryRepo:
             else:
                 flag = {"matched": False, "message": "No known clause pattern matched this text closely enough."}
             with trace.clause(i):
-                if not meaningful_segment(c["text"]):
+                if not ok:
                     search = _reference_result([], "not_checked", ["too_short"])
                 else:
                     search = self.search_precedents(c["text"])
@@ -1273,21 +1295,19 @@ class PgRepo(MemoryRepo):
                                "max_crosschecks": _MAX_CROSSCHECKS, "crosscheck_wait_s": _JEV_WAIT_S}}
 
     def analyze(self, text: str) -> dict:
+        clauses, meaningful = _segment_analysis(text)
         if not self._estimates():
-            return super().analyze(text)
-        with trace.run_timed("segment") as seg:
-            clauses = split_clauses(text)
-            seg["clauses"] = len(clauses)
+            return self._analyze_memory(clauses, meaningful)
         if not clauses:
             return {"total_clauses": 0, "flagged_count": 0, "abstained_count": 0, "clauses": []}
         pool = ThreadPoolExecutor(max_workers=6)
         try:
             with spend.stage_scope("analysis"):
-                return self._analyze(text, clauses, pool)
+                return self._analyze(text, clauses, meaningful, pool)
         finally:
             pool.shutdown(wait=False, cancel_futures=True)
 
-    def _analyze(self, text: str, clauses: list[dict], pool) -> dict:
+    def _analyze(self, text: str, clauses: list[dict], meaningful: list[bool], pool) -> dict:
         from concurrent.futures import TimeoutError as FutureTimeout
         from pipeline.link import patterns
         terms_stage, terms = (None, None) if self.spend_cap_reached() else spend.submit(pool, "key_terms", self._key_terms, text)
@@ -1295,11 +1315,9 @@ class PgRepo(MemoryRepo):
         embedding_reason = None if emb else self._no_embedder_reason()
         if embedding_reason:
             trace.set_run(fallback_reason=embedding_reason)
-        # Segments under 6 words are headings or bare section numbers ("12."); Legal-BERT typed 6 of 240 such fragments as a
-        # flaggable type in a long test contract. Skipping them also saves CPU.
-        real = [meaningful_segment(c["text"]) for c in clauses]
-        idx = [i for i, ok in enumerate(real) if ok]
-        for i, (c, ok) in enumerate(zip(clauses, real)):
+        # Short headings can resemble a flaggable clause type to Legal-BERT. Skip them.
+        idx = [i for i, ok in enumerate(meaningful) if ok]
+        for i, (c, ok) in enumerate(zip(clauses, meaningful)):
             trace.meta(i, c["text"], c["start"], c["end"])
             with trace.clause(i):
                 trace.step("segment", **({"result": "pass"} if ok else {"result": "abstain", "why": "too_short"}))
@@ -1314,7 +1332,7 @@ class PgRepo(MemoryRepo):
         if not emb:
             vec_by_idx = {}
             matches = []
-            for i, (c, ok) in enumerate(zip(clauses, real)):
+            for i, (c, ok) in enumerate(zip(clauses, meaningful)):
                 with trace.clause(i):
                     matches.append(self._match_typed(c["text"], corroborate=False) if ok else None)
         else:
@@ -1376,7 +1394,7 @@ class PgRepo(MemoryRepo):
             else:
                 flag = {"matched": False, "message": "No known clause pattern matched this text closely enough."}
             with trace.clause(i):
-                if not real[i]:
+                if not meaningful[i]:
                     search = _reference_result([], "not_checked", ["too_short"])
                 elif embedding_reason:
                     search = _reference_result([], "unavailable", [embedding_reason])

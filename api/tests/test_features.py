@@ -541,6 +541,7 @@ def test_analyze_crosschecks_only_the_first_forty_flagged(monkeypatch):
     checked = []
     monkeypatch.setattr(r, "_corroborate", lambda text, label: checked.append(text) or {"status": "verified", "agree": 2, "summary": "ok"})
     n = R._MAX_CROSSCHECKS + 5
+    monkeypatch.setattr(R, "_MAX_ANALYZE_CLAUSES", n)
     text = "\n".join(f"{i}. Clause number {i} says liability shall not exceed the fees paid." for i in range(1, n + 1))
     a = r.analyze(text)
     assert a["total_clauses"] == n and a["flagged_count"] == n and len(checked) == R._MAX_CROSSCHECKS

@@ -16,7 +16,7 @@ from pydantic import BaseModel, Field, model_validator
 from pipeline import spend, trace
 
 from . import plain
-from .repo import ModelUnavailable, _format_flag, _reference_result, get_repo, meaningful_segment
+from .repo import AnalyzeAdmissionError, ModelUnavailable, _format_flag, _reference_result, get_repo, meaningful_segment
 
 _extra_origins = [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()]
 app = FastAPI(title="Quantify demo API")
@@ -176,6 +176,7 @@ def _metered(route: str, fn, body: ScoreIn):
     record = None
     summary = None
     model_unavailable = None
+    rejection = None
     outcome = "ok"
     with spend.run(route, ledger=getattr(r, "spend_ledger", None)) as run:
         try:
@@ -190,6 +191,13 @@ def _metered(route: str, fn, body: ScoreIn):
                 trace.set_run(**r.trace_context())  # include models and estimates loaded by this cold run
             except Exception:
                 pass
+        except AnalyzeAdmissionError as exc:
+            outcome = "error"
+            rejection = {"reason": exc.reason, "meaningful_clauses": exc.count, "limit": exc.limit, "clauses_checked": 0}
+            trace.run_step("analyze_admission", **rejection)
+            status = {"result": "none", "coverage": "not_checked", "reasons": [exc.reason]}
+            trace.run_step("retrieval_status", **status)
+            rejection["retrieval_status"] = status
         except ModelUnavailable as exc:
             if run.trace.error is None:
                 trace.fail("unknown", exc)  # class names only, never the message
@@ -213,6 +221,15 @@ def _metered(route: str, fn, body: ScoreIn):
                 r.log_trace(record)
             except Exception:  # a repo double without log_trace, or a failed write: the answer still goes out
                 pass
+    if rejection is not None:
+        return JSONResponse(status_code=413, content={
+            "detail": "This request has too many clauses to check.",
+            **rejection,
+            "run_id": record["run_id"],
+            "plain": _render(record)["run"],
+            "spend": summary,
+            "trace": record,
+        })
     if isinstance(out, dict):
         if route == "/score":
             out.setdefault("precedents", [])

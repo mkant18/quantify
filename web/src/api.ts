@@ -109,6 +109,10 @@ export type PrecedentMatch = {
   clause_type: string
   similarity: number
   retrieval_basis?: 'clause_embedding' | 'reviewed_mechanism_embedding'
+    | 'reviewed_reference_fields' | 'reviewed_reference_cross_encoder'
+  reranker_logit?: number
+  reranker_evidence_gap?: number
+  reranker_margin?: number
   relationship: string
   different_agreement: boolean
   similarity_basis?: string | null

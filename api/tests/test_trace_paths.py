@@ -213,8 +213,9 @@ def test_f_rate_limit(pg, monkeypatch):
     assert step(rec, "crosscheck")["reason"] == "rate_limit" and a["flagged_count"] == 1
 
 
-def test_f_over_forty_skip_reason(pg):
+def test_f_over_forty_skip_reason(pg, monkeypatch):
     n = R._MAX_CROSSCHECKS + 1
+    monkeypatch.setattr(R, "_MAX_ANALYZE_CLAUSES", n)
     a, rec = analyze(pg, "\n".join(f"{i}. Cap. {CAP[0]}" for i in range(1, n + 1)))
     assert a["flagged_count"] == n
     last = step(rec, "crosscheck", n - 1)

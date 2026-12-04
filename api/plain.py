@@ -203,6 +203,12 @@ def _run(t):
     if outcome == "model_unavailable":
         return {"headline": _RUN_ERR, "text": "A service we rely on to read the text is not available right "
                 "now, so nothing was guessed.", "next": "Please try again in a few minutes."}
+    if admission := _step(t.get("run_steps") or [], "analyze_admission"):
+        count, limit = admission["meaningful_clauses"], admission["limit"]
+        return {"headline": "This section has too many clauses",
+                "text": f"This section has {count} clauses to check and one request supports up to {limit}. "
+                        "We checked none of this section.",
+                "next": "Split this section at complete clause boundaries, then check each piece separately."}
     if outcome != "ok":
         return {"headline": _RUN_ERR, "text": "Something went wrong on our side before the check finished, "
                 "so nothing was guessed.", "next": "Please try again. If it keeps happening, send us the "

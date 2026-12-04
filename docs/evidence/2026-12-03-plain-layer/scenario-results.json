@@ -11,7 +11,7 @@
         "path": "type_only",
         "fallback_reason": "no_embedder",
         "held_out_accuracy": null,
-        "run_id": "4259028b-aff5-4073-89dc-53acb6f7a7a0"
+        "run_id": "7221edfe-29eb-4536-90fb-7134cc84d7be"
       }
     },
     {
@@ -21,18 +21,18 @@
         "headline": "Nothing flagged",
         "confidence": null,
         "notice": null,
-        "run_id": "165c3c0d-f54d-4be2-a5f2-00aae7e6579c"
+        "run_id": "542ef53d-e923-4b20-ad24-dafae2aae002"
       }
     },
     {
       "scenario": "C detail view, single flagged clause",
       "pass": true,
       "values": {
-        "run_id": "39631a02-6407-4ba4-aa59-522698d03b61",
+        "run_id": "159fdbbd-b2cd-4fdd-b771-650a3da95735",
         "steps": 4,
         "fingerprint": "652c6450078e",
         "stepLabels": [
-          "Clause type model: Change Of Control (score 0.92, 32 ms)",
+          "Clause type model: Change Of Control (score 0.92, 33 ms)",
           "Largest family of this type used (wording not compared) (154)",
           "Second check: not completed, no answer (0 ms)",
           "Final check: kept"
@@ -43,7 +43,7 @@
       "scenario": "D full contract, plain view",
       "pass": true,
       "values": {
-        "contract_id": "f3bd2ec0-ce3d-48d1-854a-94481c72de8b",
+        "contract_id": "a01818ce-a030-447e-a6bb-cf19aa4d7df5",
         "total": 4,
         "flagged": 3,
         "abstained": 1,
@@ -58,7 +58,7 @@
           "Cap on liability",
           "Nothing flagged"
         ],
-        "run_id": "5dd9827c-c7ec-4cc7-8b9f-4bab85c1dfa4",
+        "run_id": "c506e90f-a155-4067-8b8b-dcf96591c916",
         "key_terms_ok": false,
         "strip_labels": [
           "Clauses checked",
@@ -80,9 +80,9 @@
       "scenario": "F failed part 3 of a long contract",
       "pass": true,
       "values": {
-        "contract_id": "8b677d2c-f49d-47f1-ac3b-a012fa2c6b06",
+        "contract_id": "0edd3594-5058-4563-9bdb-bb10d65d7495",
         "parts": 4,
-        "run_id_503": "190f5aff-7dd3-45d1-8371-6069ff14ee7a",
+        "run_id_503": "b420d65b-88fc-4f1a-9592-d62146cdba45",
         "detail": "A clause-type model is unavailable, so no type was guessed: embedding service failed: [WinError 10061] No connection could be made because the target machine actively refused it",
         "plain": {
           "headline": "We could not check this text",
@@ -99,7 +99,7 @@
         "real_key_terms_ok": false,
         "total": 4,
         "flagged": 3,
-        "run_id": "163fddb7-7ec0-4e54-bdc4-99cbd251cf57"
+        "run_id": "deb50bad-7cf1-4e82-9600-b1c77e2d1f02"
       }
     },
     {
@@ -115,7 +115,7 @@
       "values": {
         "query_by_run_id": [
           {
-            "run_id": "39631a02-6407-4ba4-aa59-522698d03b61",
+            "run_id": "159fdbbd-b2cd-4fdd-b771-650a3da95735",
             "route": "/score",
             "outcome": "ok",
             "clauses": 1,
@@ -183,21 +183,21 @@
         "We could not finish checking this contract",
         "We check a long contract in sections, and section 3 of 4 could not be checked, so we stopped and show no results, because a partly checked contract could be mistaken for a full one. A service we rely on to read the text is not available right now, so nothing was guessed.",
         "Please try again in a few minutes.",
-        "Reference: 190f5aff-7dd3-45d1-8371-6069ff14ee7a"
+        "Reference: b420d65b-88fc-4f1a-9592-d62146cdba45"
       ],
       "headline": "We could not finish checking this contract",
       "paragraphs": [
         "We could not finish checking this contract",
         "We check a long contract in sections, and section 3 of 4 could not be checked, so we stopped and show no results, because a partly checked contract could be mistaken for a full one. A service we rely on to read the text is not available right now, so nothing was guessed.",
         "Please try again in a few minutes.",
-        "Reference: 190f5aff-7dd3-45d1-8371-6069ff14ee7a"
+        "Reference: b420d65b-88fc-4f1a-9592-d62146cdba45"
       ]
     }
   },
   "page_errors": [],
   "ids": {
-    "contractD": "f3bd2ec0-ce3d-48d1-854a-94481c72de8b",
-    "contractF": "8b677d2c-f49d-47f1-ac3b-a012fa2c6b06",
-    "brokenRunId": "190f5aff-7dd3-45d1-8371-6069ff14ee7a"
+    "contractD": "a01818ce-a030-447e-a6bb-cf19aa4d7df5",
+    "contractF": "0edd3594-5058-4563-9bdb-bb10d65d7495",
+    "brokenRunId": "b420d65b-88fc-4f1a-9592-d62146cdba45"
   }
 }

@@ -1,12 +1,14 @@
 # Review packet: plain layer and run trace (2026-12-03)
 
-Branch `plain-layer-run-trace`, base `e216b2c` (origin/main), code head `4c87dc5`. **25 pass, 2 partial, 0 not run,
-0 fail** (27 claim rows). The partials: the "Fairly high", "Low" and "Very low" confidence levels were not seen in a
+Branch `plain-layer-run-trace`, base `e216b2c` (origin/main), code head `eafff3f`. **26 pass, 2 partial, 0 not run,
+0 fail** (28 claim rows). The partials: the "Fairly high", "Low" and "Very low" confidence levels were not seen in a
 browser ("Moderate" was seen locally and "High" live); and the offline print fixes were checked by reading and
 compiling (the skip message was also seen once), not by a committed test.
 
-`4c87dc5` is the last commit that touches code, tests or scripts; every later commit is this packet, plus two
-sentences in `docs/setup/run-trace.md` brought up to date after the release.
+`eafff3f` is the last commit that touches code, tests or scripts (`git diff 4c87dc5 eafff3f` outside this folder:
+`api/main.py`, `api/tests/test_trace_api.py`, and two sentences in `docs/setup/run-trace.md` brought up to date after
+the release). Every commit after `eafff3f` is this packet only. Production runs `4c87dc5`, so it does not have the
+wave 2c fix (section 11).
 
 Release (section 11), each step done after Michael's yes on 2026-12-04 UTC: migration 0009 applied to hosted Supabase
 and confirmed there; production deployed by CLI from this worktree; one paid live `/analyze` run and its stored row
@@ -14,8 +16,9 @@ read back. The PR is not merged. Sections 2 to 10 ran on a local, keyless stack 
 Postgres only), except where rows R1, R2 and R17 cite the live run of section 11.
 
 This packet replaces the one written at `119fe08`. Since then a second pass (sections 9 and 10) audited the earlier
-work, reworded the plain texts, changed the contract view, fixed five log lines and then (wave 2b) fixed the offline
-prints. Every check below was rerun on `4c87dc5`, with both local APIs restarted on that head first.
+work, reworded the plain texts, changed the contract view, fixed five log lines, then (wave 2b) fixed the offline
+prints, then (wave 2c) stopped an unhandled API error from reaching the server's traceback with its text. Every check
+below was rerun on `eafff3f`, with both local APIs restarted on that head first.
 
 ## 1. Request
 
@@ -78,11 +81,12 @@ Requirements derived from the request and the approved design:
 | R8 | A stored row contains none of the clause text, headings, key terms or exception text | `test_trace_api.py` (canary tests), `pipeline/tests/test_trace.py`; scenario G (16 text prefixes against 13 stored rows) | n/a | pass |
 | R8 | Five API log lines that used to print the exception's text now print its type, and the run id on four of them (`api/repo.py:1227` runs at start-up, outside any run, and prints the type only) | `test_trace_paths.py::test_n_jev_failure_log_has_exception_type_and_run_not_text`, `::test_n_scaledown_extract_failure_log_has_exception_type_and_run_not_text`, `::test_n_postgres_unavailable_log_has_exception_type_not_text`, `pipeline/tests/test_spend.py::test_spend_failure_logs_name_the_exception_type_and_run_never_its_text` | n/a | pass (red at `119fe08`, section 4; not run against base `e216b2c`) |
 | R8 | Ten offline command-line prints, the "skipped" values four of those scripts store, and one test skip message now show the exception's class name, not its text or the database URL | none. Checked by reading the 13-line diff of commit `4c87dc5` and compiling the eight files. The skip message was run once by hand: `pipeline/tests/test_core.py` with `DATABASE_URL` set to a dead local port gave `8 passed, 5 skipped`, each skip reading "no Postgres (start Docker: …): ConnectionTimeout". A grep of `api`, `pipeline` and `worker` for exception text in f-strings, `str()`/`repr()`, logging calls and tracebacks returns only the sites section 9 still lists | n/a | partial: no committed test runs these lines. The seven scripts need paid or networked backends and were not run |
+| R8 | An unhandled API error (not `ModelUnavailable`, not `HTTPException`) no longer leaves the app, so the server no longer prints a traceback ending with the exception's text. One error record is logged with the class name and stack frames only. The client still gets the same plain 500 | `test_trace_api.py::test_unhandled_error_is_a_plain_500_and_logs_no_exception_text` (status, body, content type, no CORS header with an allowed origin sent, one `api.main` error record with the class and a `File "` line, canary absent from the log, stdout and stderr, stored row `error` without the canary). By hand: a real uvicorn server through the `api/index.py` entry, before and after (section 4) | n/a | pass (red on the code of `4c87dc5`, section 4). Local only: not deployed, and the Vercel runtime was not observed (section 6) |
 | R9 | One row per run is written; concurrent requests on the shared connection lose none; a failed write never fails the request | `pipeline/tests/test_trace.py` (thread test, write-failure test), `test_trace_api.py`; scenario G | n/a | pass (local Postgres). Scenario G found 13 rows for the 13 run ids the browser saw (counts in `scenario-results.json`; the script itself asserts only that rows exist and hold no clause text). A grep of both API logs by hand found no "trace write failed" line |
 | R10 | Rows for one contract are found by contract id with their part numbers | `test_trace_api.py`; scenario G `query_by_contract_id` returns parts 1 to 4 of the failed contract, part 3 `model_unavailable` | n/a | pass |
-| R11 | Flagging, thresholds and existing strings are unchanged | the 210 pre-existing tests all pass; hunk-by-hunk audit of `api/repo.py` (section 9); since `119fe08` the only changes to `api/repo.py` and `pipeline/` code are the five log lines and the thirteen offline print lines of `4c87dc5` | n/a | pass |
-| R12 | 379 passed, 0 skipped at `4c87dc5` (210 on base, 334 at `119fe08`); chunk checks, plain check, build and lint pass | commands in section 7 | n/a | pass |
-| R13 | No dependency, lockfile or config file changed | `git diff --name-only e216b2c 4c87dc5` lists no package, lock, requirements or config file; the only migration is 0009 | n/a | pass |
+| R11 | Flagging, thresholds and existing strings are unchanged | the 210 pre-existing tests all pass; hunk-by-hunk audit of `api/repo.py` (section 9); since `119fe08` the only changes to `api/repo.py` and `pipeline/` code are the five log lines and the thirteen offline print lines of `4c87dc5`; `api/main.py` gained only the wave 2c middleware (`eafff3f`), which changes logging and not the response | n/a | pass |
+| R12 | 380 passed, 0 skipped at `eafff3f` (210 on base, 334 at `119fe08`, 379 at `4c87dc5`); chunk checks, plain check, build and lint pass | commands in section 7 | n/a | pass |
+| R13 | No dependency, lockfile or config file changed | `git diff --name-only e216b2c eafff3f` lists no package, lock, requirements or config file; the only migration is 0009 | n/a | pass |
 | R14 | Guide, decisions row 46 and cross-reference exist | scenario G runs two of the guide's five queries; the other three were run by hand at `119fe08` and not repeated (the guide is unchanged since) | n/a | pass |
 | R15 | A reader with no context answered 3 of 3 correctly | section 8 | n/a | pass |
 | R17 | Hosted Supabase write and RLS; production behaviour; embedding and paid cross-check paths in a browser | section 11: destination queries on the hosted project; `/api/health`; `verify-plain-live.mjs` (one live `/analyze`) | 09 | pass (the 30-day prune has not fired on the hosted table: no row is old enough) |
@@ -91,9 +95,9 @@ R16 was checked by reading the strings; there is no automated check.
 
 ## 3. Screenshots
 
-All from `web/scripts/verify-plain.mjs` against the local build at `4c87dc5`, in one run (`ok: 9 scenarios passed`, no
-rerun needed). Images 01, 02, 04, 07 and 08 came out byte-identical to the run at `52ac8ca`; 03, 05 and 06 differ in
-bytes (03 and 06 show new run references and timings; 05 shows the same text); each is taken after its assertions pass. Captions written from the images.
+All from `web/scripts/verify-plain.mjs` against the local build at `eafff3f`, in one run (`ok: 9 scenarios passed`, no
+rerun needed). Images 01, 05, 07 and 08 came out byte-identical to the run at `4c87dc5`; 02, 03, 04 and 06 differ in
+bytes (03 and 06 show new run references and timings; 02 and 04 show the same text); the four were viewed again. Image 09 is from the live run of section 11 and was not retaken. Each is taken after its assertions pass. Captions written from the images.
 
 | File | What the image shows | Asserted first |
 |---|---|---|
@@ -128,6 +132,24 @@ The log-line failure shows the defect itself: on `119fe08` the log line printed 
 reverted only the five-line patch on the branch and saw the same four tests fail, then pass with the patch back.
 `verify-plain.mjs` was not run against `119fe08`.
 
+Wave 2c. The new test was copied onto a copy of the code before the fix (`git archive` of `a32d239`, whose code equals
+`4c87dc5`), then run on the branch:
+
+```
+before:  E       RuntimeError: ZEBRA-QUARTZ-7731
+         api\tests\test_trace_api.py:134: RuntimeError
+         FAILED api/tests/test_trace_api.py::test_unhandled_error_is_a_plain_500_and_logs_no_exception_text
+         1 failed, 13 deselected in 3.91s
+after:   1 passed, 13 deselected in 2.07s
+```
+
+It fails before because the exception escapes the app into the test client. By hand, not committed: a real uvicorn
+server running the `api/index.py` entry with an in-memory repo whose `analyze` raises `RuntimeError` with that canary,
+one `POST /api/analyze` with an allowed `Origin`. Before the fix the server log held the canary (1 line, at the end of
+uvicorn's traceback); after it, 0 lines, and one "Unhandled RuntimeError" record with frames. The response was
+the same both times: status 500, `content-type: text/plain; charset=utf-8`, `content-length: 21`, body
+`Internal Server Error`, no CORS header.
+
 First pass (unchanged from the earlier packet). New tests copied onto base `e216b2c`:
 
 ```
@@ -139,30 +161,31 @@ They fail at import because the feature does not exist on base; that is a weaker
 thread test in `pipeline/tests/test_trace.py` has true red-green proof (it failed on the first write implementation and
 passes after commit 434979b).
 
-On the branch at `4c87dc5`:
+On the branch at `eafff3f`:
 
 ```
-379 passed in 44.16s          (base e216b2c: 210 passed; 119fe08: 334 passed; no skip lines in any run)
+380 passed in 44.41s          (base e216b2c: 210 passed; 119fe08: 334 passed; 4c87dc5: 379 passed; no skip lines in any run)
 chunk self-check ok
 chunk edge self-check ok
 plain self-check ok
-✓ built in 100ms              (npm run build, 30 modules)
+✓ built in 122ms              (npm run build, same two asset hashes as at 4c87dc5)
 oxlint: no output, exit 0
 verify-plain.mjs: ok: 9 scenarios passed
 ```
 
 ## 5. Diff audit
 
-`git diff --shortstat e216b2c 4c87dc5`: 45 files, 3976 insertions, 125 deletions (this includes the evidence folder).
-Second pass alone, leaving out `docs/evidence` (`119fe08..4c87dc5`): 21 files, 548 insertions, 136 deletions.
+`git diff --shortstat e216b2c eafff3f`: 49 files, 4775 insertions, 126 deletions (this includes the evidence folder).
+Second pass alone, leaving out `docs/evidence` (`119fe08..eafff3f`): 24 files, 606 insertions, 140 deletions.
+Commit `eafff3f` alone: 2 files, 54 insertions, 1 deletion.
 
 | Check | Answer |
 |---|---|
-| Tests or assertions deleted or loosened | none loosened. Against base, five test files show additions only (`git diff --numstat e216b2c 4c87dc5 -- api/tests pipeline/tests`; `pipeline/tests/test_spend.py`, which existed on base, gained one test). The sixth, `pipeline/tests/test_core.py`, has one line changed: the fixture's skip message (no assertion). In the second pass five assertion lines were replaced one for one with the new wording, each as strict or stricter: `test_plain.py` (`"an exclusivity clause"` became `"an exclusivity clause ("`; the "agreed" sentence), `check-plain.ts` (two exact failed-part texts), `verify-plain.mjs` (the failed-part sentence). 76 assertion lines were added |
+| Tests or assertions deleted or loosened | none loosened. Against base, five test files show additions only (`git diff --numstat e216b2c eafff3f -- api/tests pipeline/tests`; `pipeline/tests/test_spend.py`, which existed on base, gained one test). The sixth, `pipeline/tests/test_core.py`, has one line changed: the fixture's skip message (no assertion). In the second pass five assertion lines were replaced one for one with the new wording, each as strict or stricter: `test_plain.py` (`"an exclusivity clause"` became `"an exclusivity clause ("`; the "agreed" sentence), `check-plain.ts` (two exact failed-part texts), `verify-plain.mjs` (the failed-part sentence). 76 assertion lines were added. Wave 2c added one test (20 lines) to `test_trace_api.py` and changed no existing test: no test relied on an exception escaping the app (every `pytest.raises` in `api/tests` and `pipeline/tests` wraps a direct call, none wraps a client request, and no test sets `raise_server_exceptions`) |
 | skip, only, xfail, ts-ignore, lint disables, `any` | none added in the second pass (grep of the diff). From the first pass: `pipeline/tests/test_trace.py` has one `pytest.skip("no Postgres…")` in a fixture, the same pattern as the existing `test_core.db` fixture; it did not fire (0 skipped). `# noqa: F401/F811` on fixture imports in the new test files, as the existing tests do |
 | Fixtures or expected values edited to match new output | yes, by design: the second pass reworded the plain texts, so the exact sentences in `test_plain.py`, `check-plain.ts` and two strings in `verify-plain.mjs` were updated to the new wording. Those texts were all added on this branch; no string that existed on base changed. `web/scripts/verify-specialist-models.mjs:32` and `verify-lawfirm-demo.mjs:21` each gained one line that opens the detail before clicking a button that now sits inside it; no assertion changed |
 | Behaviour stubbed where the real thing could run | Path tests stub the type model, embedder and paid clients (no keys, no spend allowed). The browser run used the real local API and Postgres; the 503 in scenario F came from a real API pointed at an unreachable embedding URL, routed for part 3 only. Scenario H replaces `key_terms` in a real response (the extraction service needs a key) |
-| Error swallowing or silent fallbacks | none added in the second pass. From the first pass: `pipeline/trace.py::write` and `log_trace` swallow a failed trace write and log the run id and exception class (by design: tracing must not fail a request). `api/main.py::_render` returns no plain text if the renderer raises, instead of a 500. The plain notice fails closed twice over |
+| Error swallowing or silent fallbacks | one added in wave 2c, by design: `api/main.py::_QuietServerErrors` catches an unhandled `Exception`, logs its class and frames at error level, answers the same plain 500 and does not re-raise. The message is no longer in any log, so a 500 is diagnosed from the class, the frames and the stored trace row. Nothing else added in the second pass. From the first pass: `pipeline/trace.py::write` and `log_trace` swallow a failed trace write and log the run id and exception class (by design: tracing must not fail a request). `api/main.py::_render` returns no plain text if the renderer raises, instead of a 500. The plain notice fails closed twice over |
 | Flags, env or config diverging from production | none changed. The local run had no provider keys, so it took the type-only path |
 | Files the request did not need | the two one-line verify script edits above (kept so those scripts still work with the collapsed detail) |
 | Requirements not implemented | none known. Deviations are in section 6 |
@@ -173,7 +196,9 @@ literal on a removed line of `api/repo.py` and `api/main.py` is still present by
 the `_metered` docstring, so existing `message`, `summary`, `explanation` and `detail` strings are unchanged. In the
 second pass the only edits to `api/repo.py` and `pipeline/spend.py` are the five logging calls. Commit `4c87dc5` changes
 thirteen lines in seven offline scripts and one test fixture: each swaps an exception's text for its class name, and
-nothing else on the line changes. It stands alone so it can be reverted if the old developer output is wanted.
+nothing else on the line changes. It stands alone so it can be reverted if the old developer output is wanted. Commit `eafff3f` adds one middleware class
+and its registration to `api/main.py` and one test; `_metered`, the handlers and every response string are untouched,
+and it too can be reverted alone.
 
 ## Independent review
 
@@ -182,7 +207,7 @@ sample flag had no model run name, so its invented figures were not marked as si
 Fixed in fc04bb3 with a test that failed before and passes after. It also found overstated rows, corrected at the time.
 
 Second pass: three audits by a separate reviewer are in section 9, and a second read-only review of this packet is
-recorded at the end of section 9. That review was done at `52ac8ca`; commit `4c87dc5` was read by the orchestrator only.
+recorded at the end of section 9. That review was done at `52ac8ca`; commits `4c87dc5` and `eafff3f` were read by the orchestrator only.
 
 ## 6. Not verified, and deviations
 
@@ -203,6 +228,16 @@ Not verified:
 - The Word add-in (receives the new fields; shows nothing new).
 - An unexpected error (HTTP 500): the stored trace for that path has a unit test only, and the response carries no trace.
   A 503 carries `run_id` and `plain` but not the trace.
+- The wave 2c fix (`eafff3f`) is not in production, which runs `4c87dc5`. What the Vercel Python runtime itself
+  prints on a 500 was not observed, before or after: the function log was not read. The local check used uvicorn
+  through the same `api/index.py` entry.
+- `worker/embed_app.py` (a separate FastAPI app, the embedding worker) has no such guard: an unhandled error there
+  still reaches its server's traceback with the exception text. It was in the wave 2b grep for prints and logging
+  calls (no hits) but was not swept for this path and is unchanged.
+- The guard covers errors raised inside the app. An error raised outside it (in the `api/index.py` wrapper itself,
+  or at import or start-up) prints as before. The logged frames show source code lines, not values.
+- Wave 2c had no lead and no independent review: the leak was found by the launcher in review, and the fix was
+  checked by the orchestrator only.
 - The offline print fixes of `4c87dc5` were not exercised: the seven scripts were not run. The skip message was seen
   once by hand with a dead local database port (not a committed test); in the full run Postgres was up, so 0 skipped.
 - Wave 2b had no lead and no independent review: commit `4c87dc5` and these packet edits were checked by the
@@ -257,7 +292,7 @@ Deviations from the approved design:
 Resolved since the earlier packet: three-sentence texts (now at most two, with a test); the alert inside the status
 region (now a sibling, with an assertion); internal words on the contract tiles and key-terms card (now behind the
 contract detail); the log lines that printed exception text (five, not two as the earlier packet said; all fixed); the ten offline prints
-and the test skip message (fixed in `4c87dc5`).
+and the test skip message (fixed in `4c87dc5`); the traceback an unhandled API error left in the server log (fixed in `eafff3f`).
 
 Seen and left alone (pre-existing, and changing them would change what gets flagged): on the keyless type-only path
 "1. Term" is flagged as Exclusivity, and the cafeteria line reads as a volume restriction clause. One older alert
@@ -316,8 +351,8 @@ three are about what the screen leaves out (the confidence scale, the figures, a
 flagged), and the last two are the user's own contract headings. The 3 of 3 is the orchestrator's grading of the
 reader's answers. The prompt added one framing sentence (text copied from a web page after pasting contract text) and
 three questions (what was found, how sure, what to do). No rewording was done after this test. It was not
-repeated at `4c87dc5`: no plain-view string changed, and `samples.reading` from the run at `4c87dc5` is identical to the
-text the reader was given.
+repeated at `4c87dc5` or `eafff3f`: no plain-view string changed, and `samples.reading` from each of those runs is
+identical to the text the reader was given.
 
 ## 9. Second pass: audits of the earlier work
 
@@ -340,6 +375,12 @@ can mask a failure. Caveat: a nearby `toContainText` never checked visibility, b
 
 - Five API log lines, all older than this branch, now fixed (type only, plus the run id on four; `api/repo.py:1227` has no run): `api/repo.py:470`, `:847`, `:1227`;
   `pipeline/spend.py:113`, `:127`. The earlier packet said two.
+- A sixth API-runtime leak, found by the launcher in review and not by the sweep. The audit and the wave 2b grep
+  looked only at prints and logging calls. An exception that is not `ModelUnavailable` or `HTTPException` left
+  `_metered` and the app; Starlette's `ServerErrorMiddleware` sent the 500 and re-raised, so the server printed a
+  traceback ending with the exception's text (which can hold a provider body from `systemone.py:55`, `:57`, or a
+  database error). Fixed in `eafff3f` by `api/main.py::_QuietServerErrors`; local evidence in section 4; not yet
+  deployed.
 - Ten offline command-line prints, older than this branch, fixed in `4c87dc5` (class name only; the stored "skipped"
   values at `bakeoff_cls.py:142`, `:164`, `bakeoff_flaws.py:124` and `bakeoff_rerank.py:83` get the same, which covers
   the two indirect prints): `pipeline/models/bakeoff.py:260`;
@@ -393,16 +434,23 @@ writer per file. All three leads could dispatch their own workers; no fallback w
 | Wave 2b: packet updated | 01:11:57 |
 | Wave 2b: local servers stopped | 01:12:10 |
 | Wave 2b: skip message run by hand, wider grep, packet corrected | 01:15:17 |
+| Wave 2c: start (one more leak, found by the launcher in review); one worker dispatched | 01:27:46 |
+| Wave 2c: worker back, diff read, red and green runs, commit `eafff3f` | 01:30:32 |
+| Wave 2c: servers restarted; all checks and the browser run done on `eafff3f` (380 passed, 0 skipped; 9 scenarios) | 01:32:07 |
+| Wave 2c: packet updated | 01:34:05 |
 
 Questions the leads raised: wave 1, audit 3, wording 2, web view 1; wave 2, audit 0, design doc 1 (an escalation), browser check 2
 observations. Seven were settled from the task and the repo. Four points were passed up. Decided since: the
 offline prints and the test skip message are fixed (wave 2b); the "one-line" wording in the design's decision 2 stays
 as written; sentence length is an open point with no rewording now; the legal review of the clause-type explanations
-stays with Michael. Wave 2b used one worker directly under the orchestrator, with no lead and no questions. Fix cycles: none
+stays with Michael. Waves 2b and 2c each used one worker directly under the orchestrator, with no lead and no questions (in 2c the same
+kind of worker made one further one-line test edit). Fix cycles: none
 were needed after the leads' own reviews; each lead caught one worker slip itself (a missed indirect print, a missing
 digit rule, a dropped sentence in the design doc).
 
 ## 11. Release (2026-12-04 UTC)
+
+Production was deployed from code `4c87dc5` and does not include the wave 2c fix (`eafff3f`, unhandled API errors no longer print exception text) until it is redeployed.
 
 Each step ran only after Michael's explicit yes to that step. Nothing else was changed: no Vercel variable or setting,
 no other table, no merge.

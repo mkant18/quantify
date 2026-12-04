@@ -2,8 +2,8 @@
   "date": "2026-12-03",
   "branch": "plain-layer-run-trace",
   "base": "e216b2c",
-  "head": "4c87dc5 (the last commit that touches anything outside docs/evidence); the packet itself is committed after it",
-  "note": "Screenshots and scenario-results.json are from one run of web/scripts/verify-plain.mjs on the code at 4c87dc5, with both local APIs restarted at that head. Keyless local stack: no paid model call (responses report cost_usd 0, calls 0), no hosted database. Images 01, 02, 04, 07 and 08 are byte-identical to the run at 52ac8ca.",
+  "head": "eafff3f (the last commit that touches code, tests or scripts); the packet itself is committed after it. Production runs 4c87dc5.",
+  "note": "Screenshots and scenario-results.json are from one run of web/scripts/verify-plain.mjs on the code at eafff3f, with both local APIs restarted at that head. Keyless local stack: no paid model call (responses report cost_usd 0, calls 0), no hosted database. Images 01, 05, 07 and 08 are byte-identical to the run at 4c87dc5. Image 09 and live-check.json are from the live run of section 11 and were not retaken.",
   "not_done": [
     "PR 4 is not merged (Michael's to do)"
   ],
@@ -32,7 +32,7 @@
       "verify_plain": "ok: 9 scenarios passed (A, B, C, D, E, F, H, Z, G), exit 0, no rerun",
       "trace_write_failed_log_lines": 0
     },
-    "final_4c87dc5": {
+    "at_4c87dc5": {
       "pytest": "379 passed, 0 skipped (44.16s)",
       "check_chunk": "chunk self-check ok",
       "check_chunk_edges": "chunk edge self-check ok",
@@ -42,7 +42,20 @@
       "verify_plain": "ok: 9 scenarios passed (A, B, C, D, E, F, H, Z, G), exit 0, no rerun",
       "trace_write_failed_log_lines": 0,
       "reading_samples_identical_to_52ac8ca_run": true
-    }
+    },
+    "final_eafff3f": {
+      "pytest": "380 passed, 0 skipped (44.41s)",
+      "check_chunk": "chunk self-check ok",
+      "check_chunk_edges": "chunk edge self-check ok",
+      "check_plain": "plain self-check ok",
+      "build": "ok (same asset hashes as at 4c87dc5)",
+      "oxlint": "exit 0",
+      "verify_plain": "ok: 9 scenarios passed (A, B, C, D, E, F, H, Z, G), exit 0, no rerun",
+      "trace_write_failed_log_lines": 0,
+      "unhandled_error_log_lines": 0,
+      "reading_samples_identical_to_4c87dc5_run": true
+    },
+    "new_test_on_code_of_4c87dc5": "test_unhandled_error_is_a_plain_500_and_logs_no_exception_text: 1 failed (RuntimeError escapes the app); 1 passed at eafff3f"
   },
   "reading_test": {
     "reader": "small model, no tools, no project context",
@@ -113,6 +126,18 @@
         "pipeline/models/systemone.py:55",
         "pipeline/models/systemone.py:57"
       ]
+    },
+    "wave_2c": {
+      "start": "2026-12-04T01:27:46Z",
+      "commit_eafff3f": "2026-12-04T01:30:32Z",
+      "checks_done": "2026-12-04T01:32:07Z",
+      "packet_updated": "2026-12-04T01:34:05Z",
+      "workers": "one sonnet worker under the orchestrator, no lead; a second sonnet worker for a one-line test edit",
+      "questions": 0,
+      "independent_review": false,
+      "existing_tests_changed": 0,
+      "deployed": false,
+      "hand_check": "real uvicorn through api/index.py, canary in server log: 1 line before the fix, 0 after; response identical"
     }
   },
   "ports": {

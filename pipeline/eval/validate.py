@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections import Counter, defaultdict
+import hashlib
 from pathlib import Path
 import re
 
@@ -52,7 +53,19 @@ def validate(root: Path = ROOT, *, require_complete=True) -> dict:
     if manifest.get("rule_version") != registry["version"]:
         errors.append("manifest rule version differs from registry")
     rules = indexed(registry["rules"])
-    authorities = indexed(read_json(root / "authorities.json")["authorities"])
+    source_catalogue = read_json(root / "authorities.json")
+    authorities = indexed(source_catalogue["authorities"])
+    if source_catalogue.get("version") != registry["version"]:
+        errors.append("authority catalogue version differs from registry")
+    frozen = manifest.get("frozen_holdout_sha256", {})
+    holdout_files = {p for files in manifest.get("split_files", {}).get("holdout", {}).values() for p in files}
+    if holdout_files and set(frozen) != holdout_files:
+        errors.append("frozen holdout hashes must cover exactly the holdout shards")
+    for path, expected_hash in frozen.items():
+        if path not in holdout_files:
+            continue
+        if hashlib.sha256((root / path).read_bytes()).hexdigest() != expected_hash:
+            errors.append(f"frozen holdout hash differs: {path}")
     if inputs.keys() != gold.keys() or inputs.keys() != reviews.keys():
         errors.append("inputs, gold and accepted review IDs must match exactly")
     for split in ("tune", "holdout"):
@@ -101,7 +114,11 @@ def validate(root: Path = ROOT, *, require_complete=True) -> dict:
                 assert label["status"] in {"present", "absent", "insufficient_context"}
                 assert label["reason"] and isinstance(label["repair"], str)
                 assert all(valid_span(s, case["text"]) for s in label["evidence"]), "invalid evidence offsets"
+                assert all(any(p["start"] <= s["start"] < s["end"] <= p["end"] for p in parts.values())
+                           for s in label["evidence"]), "evidence crosses paragraph boundaries"
                 assert set(label["authority_ids"]) <= authorities.keys()
+                assert set(label["authority_ids"]) <= set(rules[label["rule_id"]].get("authority_ids", [])), "authority outside rule"
+                assert all(authorities[a]["jurisdiction"] == case["jurisdiction"] for a in label["authority_ids"]), "authority jurisdiction differs"
                 if label["status"] == "present":
                     assert label["evidence"] and label["repair"], "positive needs evidence and repair"
                     if rules[label["rule_id"]]["basis"] == "legal":
@@ -123,6 +140,8 @@ def validate(root: Path = ROOT, *, require_complete=True) -> dict:
             review = reviews[cid]
             assert review["input_sha256"] == expected_hash and review["decision"] == "accepted"
             assert review["reviewer"] and review["independent_labels"] and review["checks"]
+            label_keys = lambda rows: sorted((l["rule_id"], l["clause_id"], l["status"]) for l in rows)
+            assert label_keys(review["independent_labels"]) == label_keys(labels), "accepted review labels differ from gold"
         except (KeyError, AssertionError, ValueError, TypeError) as exc:
             errors.append(f"{cid}: {exc}")
     if any(len(s) != 1 for s in scenarios.values()):

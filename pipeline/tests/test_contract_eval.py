@@ -383,3 +383,59 @@ def test_one_character_evidence_overlap_is_not_grounded():
     p["findings"][0]["evidence"] = [{"start": 0, "end": 1}]
     r = score([c], [g], [p], rule_version="1")["summary"]
     assert r["tp"] == 1 and r["grounded_tp"] == 0 and r["exact_cases"] == 0
+
+
+@pytest.mark.parametrize("fault,expected", [
+    (None, None), ("review", "review labels differ"), ("span", "paragraph boundaries"),
+    ("jurisdiction", "authority jurisdiction"), ("rule_source", "authority outside rule"),
+    ("source_version", "catalogue version"), ("freeze", "frozen holdout hash differs"),
+    ("freeze_coverage", "cover exactly"),
+])
+def test_corpus_acceptance_rejects_custody_and_label_mismatches(registry, fault, expected):
+    import hashlib
+    from pipeline.eval.validate import validate
+
+    c, g, _ = examples()
+    g.update(primary_basis="legal")
+    g["labels"][0].update(reason="Fixture reason", repair="Fixture repair", authority_ids=["NY_TEST"])
+    review = {"id": c["id"], "input_sha256": input_hash(c), "reviewer": "fixture",
+              "decision": "accepted", "checks": ["fixture"],
+              "independent_labels": [{k: g["labels"][0][k] for k in ("rule_id", "clause_id", "status")} ]}
+    rules = json.loads((registry / "rules.json").read_text())
+    rules["rules"][0].update(basis="legal", authority_ids=["NY_TEST"])
+    source = {"id": "NY_TEST", "jurisdiction": "NY", "url": "https://example.invalid/statute",
+              "pinpoint": "1", "rule_summary": "fixture", "applicability": "fixture",
+              "exceptions": "fixture", "effective_version": "fixture", "accessed_on": "2026-12-03"}
+    sources = {"version": "test-1", "authorities": [source]}
+    if fault == "review":
+        review["independent_labels"][0]["status"] = "absent"
+    elif fault == "span":
+        g["labels"][0]["evidence"] = [{"start": 0, "end": len(c["text"])}]
+    elif fault == "jurisdiction":
+        source["jurisdiction"] = "DE"
+    elif fault == "rule_source":
+        rules["rules"][0]["authority_ids"] = ["OTHER"]
+        sources["authorities"].append({**source, "id": "OTHER"})
+    elif fault == "source_version":
+        sources["version"] = "stale"
+    for filename, data in (("rules.json", rules), ("authorities.json", sources)):
+        (registry / filename).write_text(json.dumps(data), encoding="utf-8")
+    partitions = {s: {k: [f"{s}-{k}.jsonl"] for k in ("inputs", "gold", "reviews")} for s in ("tune", "holdout")}
+    frozen = {}
+    for kind, row in (("inputs", c), ("gold", g), ("reviews", review)):
+        (registry / f"tune-{kind}.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
+        path = f"holdout-{kind}.jsonl"
+        (registry / path).write_bytes(b"")
+        frozen[path] = hashlib.sha256(b"").hexdigest()
+    if fault == "freeze":
+        (registry / "holdout-inputs.jsonl").write_bytes(b"\n")
+    elif fault == "freeze_coverage":
+        del frozen["holdout-gold.jsonl"]
+    manifest = {"rule_version": "test-1", "counts": {"total": 1, "tune": {"faulty": 1}},
+                "split_files": partitions, "frozen_holdout_sha256": frozen,
+                "files": {k: partitions["tune"][k] + partitions["holdout"][k] for k in ("inputs", "gold", "reviews")}}
+    (registry / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    result = validate(registry, require_complete=False)
+    assert result["ok"] == (fault is None)
+    if expected:
+        assert any(expected in error for error in result["errors"])

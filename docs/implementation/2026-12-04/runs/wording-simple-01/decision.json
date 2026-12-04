@@ -1,0 +1,620 @@
+{
+  "decision": "REJECTED: new forbidden and unjudged references on exposed development; default policy remains frozen",
+  "scope": "Seven exposed inputs, not independent fresh evidence. Repeated endpoints are not new observations.",
+  "rows": [
+    {
+      "id": "wd_001",
+      "endpoint": "/score",
+      "baseline_passed": false,
+      "candidate_passed": false,
+      "baseline_score": {
+        "passed": false,
+        "label_passed": false,
+        "critical_errors": [],
+        "expected_case_keys": [
+          "wood-v-duff-gordon-1917"
+        ],
+        "returned_case_keys": [],
+        "relevant_case_keys": [],
+        "missing_case_keys": [
+          "wood-v-duff-gordon-1917"
+        ],
+        "wrong_reference_case_keys": [],
+        "forbidden_case_keys": [],
+        "irrelevant_case_keys": [],
+        "unjudged_case_keys": [],
+        "judgment_complete": true
+      },
+      "candidate_score": {
+        "passed": false,
+        "label_passed": false,
+        "critical_errors": [],
+        "expected_case_keys": [
+          "wood-v-duff-gordon-1917"
+        ],
+        "returned_case_keys": [],
+        "relevant_case_keys": [],
+        "missing_case_keys": [
+          "wood-v-duff-gordon-1917"
+        ],
+        "wrong_reference_case_keys": [],
+        "forbidden_case_keys": [],
+        "irrelevant_case_keys": [],
+        "unjudged_case_keys": [],
+        "judgment_complete": true
+      }
+    },
+    {
+      "id": "wd_001",
+      "endpoint": "/analyze",
+      "baseline_passed": false,
+      "candidate_passed": false,
+      "baseline_score": {
+        "passed": false,
+        "label_passed": false,
+        "critical_errors": [],
+        "expected_case_keys": [
+          "wood-v-duff-gordon-1917"
+        ],
+        "returned_case_keys": [],
+        "relevant_case_keys": [],
+        "missing_case_keys": [
+          "wood-v-duff-gordon-1917"
+        ],
+        "wrong_reference_case_keys": [],
+        "forbidden_case_keys": [],
+        "irrelevant_case_keys": [],
+        "unjudged_case_keys": [],
+        "judgment_complete": true
+      },
+      "candidate_score": {
+        "passed": false,
+        "label_passed": false,
+        "critical_errors": [],
+        "expected_case_keys": [
+          "wood-v-duff-gordon-1917"
+        ],
+        "returned_case_keys": [],
+        "relevant_case_keys": [],
+        "missing_case_keys": [
+          "wood-v-duff-gordon-1917"
+        ],
+        "wrong_reference_case_keys": [],
+        "forbidden_case_keys": [],
+        "irrelevant_case_keys": [],
+        "unjudged_case_keys": [],
+        "judgment_complete": true
+      }
+    },
+    {
+      "id": "wd_002",
+      "endpoint": "/score",
+      "baseline_passed": true,
+      "candidate_passed": false,
+      "baseline_score": {
+        "passed": true,
+        "label_passed": true,
+        "critical_errors": [],
+        "expected_case_keys": [],
+        "returned_case_keys": [],
+        "relevant_case_keys": [],
+        "missing_case_keys": [],
+        "wrong_reference_case_keys": [],
+        "forbidden_case_keys": [],
+        "irrelevant_case_keys": [],
+        "unjudged_case_keys": [],
+        "judgment_complete": true
+      },
+      "candidate_score": {
+        "passed": false,
+        "label_passed": false,
+        "critical_errors": [
+          "forbidden_case:wood-v-duff-gordon-1917",
+          "irrelevant_case:wood-v-duff-gordon-1917"
+        ],
+        "expected_case_keys": [],
+        "returned_case_keys": [
+          "wood-v-duff-gordon-1917"
+        ],
+        "relevant_case_keys": [],
+        "missing_case_keys": [],
+        "wrong_reference_case_keys": [],
+        "forbidden_case_keys": [
+          "wood-v-duff-gordon-1917"
+        ],
+        "irrelevant_case_keys": [
+          "wood-v-duff-gordon-1917"
+        ],
+        "unjudged_case_keys": [],
+        "judgment_complete": true
+      }
+    },
+    {
+      "id": "wd_002",
+      "endpoint": "/analyze",
+      "baseline_passed": true,
+      "candidate_passed": false,
+      "baseline_score": {
+        "passed": true,
+        "label_passed": true,
+        "critical_errors": [],
+        "expected_case_keys": [],
+        "returned_case_keys": [],
+        "relevant_case_keys": [],
+        "missing_case_keys": [],
+        "wrong_reference_case_keys": [],
+        "forbidden_case_keys": [],
+        "irrelevant_case_keys": [],
+        "unjudged_case_keys": [],
+        "judgment_complete": true
+      },
+      "candidate_score": {
+        "passed": false,
+        "label_passed": false,
+        "critical_errors": [
+          "forbidden_case:wood-v-duff-gordon-1917",
+          "irrelevant_case:wood-v-duff-gordon-1917"
+        ],
+        "expected_case_keys": [],
+        "returned_case_keys": [
+          "wood-v-duff-gordon-1917"
+        ],
+        "relevant_case_keys": [],
+        "missing_case_keys": [],
+        "wrong_reference_case_keys": [],
+        "forbidden_case_keys": [
+          "wood-v-duff-gordon-1917"
+        ],
+        "irrelevant_case_keys": [
+          "wood-v-duff-gordon-1917"
+        ],
+        "unjudged_case_keys": [],
+        "judgment_complete": true
+      }
+    },
+    {
+      "id": "wd_003",
+      "endpoint": "/score",
+      "baseline_passed": true,
+      "candidate_passed": true,
+      "baseline_score": {
+        "passed": true,
+        "label_passed": true,
+        "critical_errors": [],
+        "expected_case_keys": [],
+        "returned_case_keys": [],
+        "relevant_case_keys": [],
+        "missing_case_keys": [],
+        "wrong_reference_case_keys": [],
+        "forbidden_case_keys": [],
+        "irrelevant_case_keys": [],
+        "unjudged_case_keys": [],
+        "judgment_complete": true
+      },
+      "candidate_score": {
+        "passed": true,
+        "label_passed": true,
+        "critical_errors": [],
+        "expected_case_keys": [],
+        "returned_case_keys": [],
+        "relevant_case_keys": [],
+        "missing_case_keys": [],
+        "wrong_reference_case_keys": [],
+        "forbidden_case_keys": [],
+        "irrelevant_case_keys": [],
+        "unjudged_case_keys": [],
+        "judgment_complete": true
+      }
+    },
+    {
+      "id": "wd_003",
+      "endpoint": "/analyze",
+      "baseline_passed": true,
+      "candidate_passed": true,
+      "baseline_score": {
+        "passed": true,
+        "label_passed": true,
+        "critical_errors": [],
+        "expected_case_keys": [],
+        "returned_case_keys": [],
+        "relevant_case_keys": [],
+        "missing_case_keys": [],
+        "wrong_reference_case_keys": [],
+        "forbidden_case_keys": [],
+        "irrelevant_case_keys": [],
+        "unjudged_case_keys": [],
+        "judgment_complete": true
+      },
+      "candidate_score": {
+        "passed": true,
+        "label_passed": true,
+        "critical_errors": [],
+        "expected_case_keys": [],
+        "returned_case_keys": [],
+        "relevant_case_keys": [],
+        "missing_case_keys": [],
+        "wrong_reference_case_keys": [],
+        "forbidden_case_keys": [],
+        "irrelevant_case_keys": [],
+        "unjudged_case_keys": [],
+        "judgment_complete": true
+      }
+    },
+    {
+      "id": "wd_004",
+      "endpoint": "/score",
+      "baseline_passed": true,
+      "candidate_passed": false,
+      "baseline_score": {
+        "passed": true,
+        "label_passed": true,
+        "critical_errors": [],
+        "expected_case_keys": [],
+        "returned_case_keys": [],
+        "relevant_case_keys": [],
+        "missing_case_keys": [],
+        "wrong_reference_case_keys": [],
+        "forbidden_case_keys": [],
+        "irrelevant_case_keys": [],
+        "unjudged_case_keys": [],
+        "judgment_complete": true
+      },
+      "candidate_score": {
+        "passed": false,
+        "label_passed": false,
+        "critical_errors": [
+          "forbidden_case:wood-v-duff-gordon-1917",
+          "irrelevant_case:wood-v-duff-gordon-1917"
+        ],
+        "expected_case_keys": [],
+        "returned_case_keys": [
+          "wood-v-duff-gordon-1917"
+        ],
+        "relevant_case_keys": [],
+        "missing_case_keys": [],
+        "wrong_reference_case_keys": [],
+        "forbidden_case_keys": [
+          "wood-v-duff-gordon-1917"
+        ],
+        "irrelevant_case_keys": [
+          "wood-v-duff-gordon-1917"
+        ],
+        "unjudged_case_keys": [],
+        "judgment_complete": true
+      }
+    },
+    {
+      "id": "wd_004",
+      "endpoint": "/analyze",
+      "baseline_passed": true,
+      "candidate_passed": false,
+      "baseline_score": {
+        "passed": true,
+        "label_passed": true,
+        "critical_errors": [],
+        "expected_case_keys": [],
+        "returned_case_keys": [],
+        "relevant_case_keys": [],
+        "missing_case_keys": [],
+        "wrong_reference_case_keys": [],
+        "forbidden_case_keys": [],
+        "irrelevant_case_keys": [],
+        "unjudged_case_keys": [],
+        "judgment_complete": true
+      },
+      "candidate_score": {
+        "passed": false,
+        "label_passed": false,
+        "critical_errors": [
+          "forbidden_case:wood-v-duff-gordon-1917",
+          "irrelevant_case:wood-v-duff-gordon-1917"
+        ],
+        "expected_case_keys": [],
+        "returned_case_keys": [
+          "wood-v-duff-gordon-1917"
+        ],
+        "relevant_case_keys": [],
+        "missing_case_keys": [],
+        "wrong_reference_case_keys": [],
+        "forbidden_case_keys": [
+          "wood-v-duff-gordon-1917"
+        ],
+        "irrelevant_case_keys": [
+          "wood-v-duff-gordon-1917"
+        ],
+        "unjudged_case_keys": [],
+        "judgment_complete": true
+      }
+    },
+    {
+      "id": "wd_005",
+      "endpoint": "/score",
+      "baseline_passed": false,
+      "candidate_passed": true,
+      "baseline_score": {
+        "passed": false,
+        "label_passed": false,
+        "critical_errors": [],
+        "expected_case_keys": [
+          "jmd-holding-v-congress-financial-2005"
+        ],
+        "returned_case_keys": [],
+        "relevant_case_keys": [],
+        "missing_case_keys": [
+          "jmd-holding-v-congress-financial-2005"
+        ],
+        "wrong_reference_case_keys": [],
+        "forbidden_case_keys": [],
+        "irrelevant_case_keys": [],
+        "unjudged_case_keys": [],
+        "judgment_complete": true
+      },
+      "candidate_score": {
+        "passed": true,
+        "label_passed": true,
+        "critical_errors": [],
+        "expected_case_keys": [
+          "jmd-holding-v-congress-financial-2005"
+        ],
+        "returned_case_keys": [
+          "jmd-holding-v-congress-financial-2005"
+        ],
+        "relevant_case_keys": [
+          "jmd-holding-v-congress-financial-2005"
+        ],
+        "missing_case_keys": [],
+        "wrong_reference_case_keys": [],
+        "forbidden_case_keys": [],
+        "irrelevant_case_keys": [],
+        "unjudged_case_keys": [],
+        "judgment_complete": true
+      }
+    },
+    {
+      "id": "wd_005",
+      "endpoint": "/analyze",
+      "baseline_passed": false,
+      "candidate_passed": true,
+      "baseline_score": {
+        "passed": false,
+        "label_passed": false,
+        "critical_errors": [],
+        "expected_case_keys": [
+          "jmd-holding-v-congress-financial-2005"
+        ],
+        "returned_case_keys": [],
+        "relevant_case_keys": [],
+        "missing_case_keys": [
+          "jmd-holding-v-congress-financial-2005"
+        ],
+        "wrong_reference_case_keys": [],
+        "forbidden_case_keys": [],
+        "irrelevant_case_keys": [],
+        "unjudged_case_keys": [],
+        "judgment_complete": true
+      },
+      "candidate_score": {
+        "passed": true,
+        "label_passed": true,
+        "critical_errors": [],
+        "expected_case_keys": [
+          "jmd-holding-v-congress-financial-2005"
+        ],
+        "returned_case_keys": [
+          "jmd-holding-v-congress-financial-2005"
+        ],
+        "relevant_case_keys": [
+          "jmd-holding-v-congress-financial-2005"
+        ],
+        "missing_case_keys": [],
+        "wrong_reference_case_keys": [],
+        "forbidden_case_keys": [],
+        "irrelevant_case_keys": [],
+        "unjudged_case_keys": [],
+        "judgment_complete": true
+      }
+    },
+    {
+      "id": "wd_007",
+      "endpoint": "/score",
+      "baseline_passed": true,
+      "candidate_passed": false,
+      "baseline_score": {
+        "passed": true,
+        "label_passed": true,
+        "critical_errors": [],
+        "expected_case_keys": [],
+        "returned_case_keys": [],
+        "relevant_case_keys": [],
+        "missing_case_keys": [],
+        "wrong_reference_case_keys": [],
+        "forbidden_case_keys": [],
+        "irrelevant_case_keys": [],
+        "unjudged_case_keys": [],
+        "judgment_complete": true
+      },
+      "candidate_score": {
+        "passed": false,
+        "label_passed": false,
+        "critical_errors": [
+          "forbidden_case:jmd-holding-v-congress-financial-2005",
+          "irrelevant_case:jmd-holding-v-congress-financial-2005"
+        ],
+        "expected_case_keys": [],
+        "returned_case_keys": [
+          "jmd-holding-v-congress-financial-2005"
+        ],
+        "relevant_case_keys": [],
+        "missing_case_keys": [],
+        "wrong_reference_case_keys": [],
+        "forbidden_case_keys": [
+          "jmd-holding-v-congress-financial-2005"
+        ],
+        "irrelevant_case_keys": [
+          "jmd-holding-v-congress-financial-2005"
+        ],
+        "unjudged_case_keys": [],
+        "judgment_complete": true
+      }
+    },
+    {
+      "id": "wd_007",
+      "endpoint": "/analyze",
+      "baseline_passed": true,
+      "candidate_passed": false,
+      "baseline_score": {
+        "passed": true,
+        "label_passed": true,
+        "critical_errors": [],
+        "expected_case_keys": [],
+        "returned_case_keys": [],
+        "relevant_case_keys": [],
+        "missing_case_keys": [],
+        "wrong_reference_case_keys": [],
+        "forbidden_case_keys": [],
+        "irrelevant_case_keys": [],
+        "unjudged_case_keys": [],
+        "judgment_complete": true
+      },
+      "candidate_score": {
+        "passed": false,
+        "label_passed": false,
+        "critical_errors": [
+          "forbidden_case:jmd-holding-v-congress-financial-2005",
+          "irrelevant_case:jmd-holding-v-congress-financial-2005"
+        ],
+        "expected_case_keys": [],
+        "returned_case_keys": [
+          "jmd-holding-v-congress-financial-2005"
+        ],
+        "relevant_case_keys": [],
+        "missing_case_keys": [],
+        "wrong_reference_case_keys": [],
+        "forbidden_case_keys": [
+          "jmd-holding-v-congress-financial-2005"
+        ],
+        "irrelevant_case_keys": [
+          "jmd-holding-v-congress-financial-2005"
+        ],
+        "unjudged_case_keys": [],
+        "judgment_complete": true
+      }
+    },
+    {
+      "id": "wd_009",
+      "endpoint": "/score",
+      "baseline_passed": true,
+      "candidate_passed": false,
+      "baseline_score": {
+        "passed": true,
+        "label_passed": true,
+        "critical_errors": [],
+        "expected_case_keys": [
+          "ppg-guardian-patent-license-statutory-merger"
+        ],
+        "returned_case_keys": [
+          "ppg-guardian-patent-license-statutory-merger"
+        ],
+        "relevant_case_keys": [
+          "ppg-guardian-patent-license-statutory-merger"
+        ],
+        "missing_case_keys": [],
+        "wrong_reference_case_keys": [],
+        "forbidden_case_keys": [],
+        "irrelevant_case_keys": [],
+        "unjudged_case_keys": [],
+        "judgment_complete": true
+      },
+      "candidate_score": {
+        "passed": false,
+        "label_passed": true,
+        "critical_errors": [],
+        "expected_case_keys": [
+          "ppg-guardian-patent-license-statutory-merger"
+        ],
+        "returned_case_keys": [
+          "cincom-novelis-software-license-merger",
+          "ppg-guardian-patent-license-statutory-merger",
+          "vernor-autodesk-software-copy-ownership"
+        ],
+        "relevant_case_keys": [
+          "ppg-guardian-patent-license-statutory-merger"
+        ],
+        "missing_case_keys": [],
+        "wrong_reference_case_keys": [],
+        "forbidden_case_keys": [],
+        "irrelevant_case_keys": [],
+        "unjudged_case_keys": [
+          "cincom-novelis-software-license-merger",
+          "vernor-autodesk-software-copy-ownership"
+        ],
+        "judgment_complete": false
+      }
+    },
+    {
+      "id": "wd_009",
+      "endpoint": "/analyze",
+      "baseline_passed": true,
+      "candidate_passed": false,
+      "baseline_score": {
+        "passed": true,
+        "label_passed": true,
+        "critical_errors": [],
+        "expected_case_keys": [
+          "ppg-guardian-patent-license-statutory-merger"
+        ],
+        "returned_case_keys": [
+          "ppg-guardian-patent-license-statutory-merger"
+        ],
+        "relevant_case_keys": [
+          "ppg-guardian-patent-license-statutory-merger"
+        ],
+        "missing_case_keys": [],
+        "wrong_reference_case_keys": [],
+        "forbidden_case_keys": [],
+        "irrelevant_case_keys": [],
+        "unjudged_case_keys": [],
+        "judgment_complete": true
+      },
+      "candidate_score": {
+        "passed": false,
+        "label_passed": true,
+        "critical_errors": [],
+        "expected_case_keys": [
+          "ppg-guardian-patent-license-statutory-merger"
+        ],
+        "returned_case_keys": [
+          "cincom-novelis-software-license-merger",
+          "ppg-guardian-patent-license-statutory-merger",
+          "vernor-autodesk-software-copy-ownership"
+        ],
+        "relevant_case_keys": [
+          "ppg-guardian-patent-license-statutory-merger"
+        ],
+        "missing_case_keys": [],
+        "wrong_reference_case_keys": [],
+        "forbidden_case_keys": [],
+        "irrelevant_case_keys": [],
+        "unjudged_case_keys": [
+          "cincom-novelis-software-license-merger",
+          "vernor-autodesk-software-copy-ownership"
+        ],
+        "judgment_complete": false
+      }
+    }
+  ],
+  "timing": {
+    "baseline": {
+      "requests": 14,
+      "median_ms": 530.7864999999999,
+      "max_ms": 30984.882,
+      "known_paid_usd": 0
+    },
+    "candidate": {
+      "requests": 14,
+      "median_ms": 1136.492,
+      "max_ms": 10866.036,
+      "known_paid_usd": 0.0
+    }
+  }
+}

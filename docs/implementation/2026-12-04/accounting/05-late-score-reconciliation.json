@@ -1,0 +1,147 @@
+{
+  "provider_sends": 1,
+  "real_provider_sends": 0,
+  "before_reply_columns": [
+    "run_id",
+    "attempt_id",
+    "stage",
+    "state",
+    "cost_usd",
+    "admitted_at"
+  ],
+  "committed_attempt_visible_before_fake_provider_reply": [
+    [
+      "e540bf64-a6ac-4e5c-a15a-1f51b900910d",
+      "f9feb7f6-df0e-495e-82a9-2dea83a0bbcb",
+      "jev",
+      "pending",
+      null,
+      "2026-12-04 09:29:23.039030+00:00"
+    ]
+  ],
+  "http_status": 200,
+  "response_snapshot": {
+    "run_id": "e540bf64-a6ac-4e5c-a15a-1f51b900910d",
+    "cost_usd": 0.0,
+    "calls": 0,
+    "by_model": [],
+    "cost_complete": false,
+    "accounting_status": "pending",
+    "attempts": 1,
+    "pending_stages": [
+      "jev"
+    ],
+    "pending_attempts": 1,
+    "unknown_stages": [],
+    "unknown_attempts": 0
+  },
+  "persisted_trace_snapshot_after_late_settlement": {
+    "calls": 0,
+    "run_id": "e540bf64-a6ac-4e5c-a15a-1f51b900910d",
+    "attempts": 1,
+    "by_model": [],
+    "cost_usd": 0.0,
+    "cost_complete": false,
+    "pending_stages": [
+      "jev"
+    ],
+    "unknown_stages": [],
+    "pending_attempts": 1,
+    "unknown_attempts": 0,
+    "accounting_status": "pending"
+  },
+  "terminal_attempt_columns": [
+    "run_id",
+    "attempt_id",
+    "stage",
+    "provider",
+    "model",
+    "state",
+    "reason",
+    "input_tokens",
+    "output_tokens",
+    "cost_usd",
+    "cost_basis",
+    "admitted_at",
+    "finished_at"
+  ],
+  "terminal_attempt": [
+    "e540bf64-a6ac-4e5c-a15a-1f51b900910d",
+    "f9feb7f6-df0e-495e-82a9-2dea83a0bbcb",
+    "jev",
+    "typesafe",
+    "jev-1.14.0",
+    "accounted",
+    "usage",
+    1000000,
+    null,
+    "0.042",
+    "list_price",
+    "2026-12-04 09:29:23.039030+00:00",
+    "2026-12-04 09:29:23.075134+00:00"
+  ],
+  "rollup_columns": [
+    "run_id",
+    "calls",
+    "input_tokens",
+    "cost_usd"
+  ],
+  "rollup_after_settlement_replay": [
+    "e540bf64-a6ac-4e5c-a15a-1f51b900910d",
+    1,
+    "1000000",
+    "0.042"
+  ],
+  "security_columns": [
+    "relation",
+    "rls",
+    "view_options"
+  ],
+  "security": [
+    [
+      "spend_attempt",
+      true,
+      null
+    ],
+    [
+      "spend_attempt_activity",
+      false,
+      [
+        "security_invoker=true"
+      ]
+    ],
+    [
+      "spend_attempt_status",
+      false,
+      [
+        "security_invoker=true"
+      ]
+    ],
+    [
+      "spend_daily",
+      false,
+      [
+        "security_invoker=true"
+      ]
+    ],
+    [
+      "spend_event",
+      true,
+      null
+    ],
+    [
+      "spend_run",
+      false,
+      [
+        "security_invoker=true"
+      ]
+    ],
+    [
+      "spend_usage",
+      false,
+      [
+        "security_invoker=true"
+      ]
+    ]
+  ]
+}

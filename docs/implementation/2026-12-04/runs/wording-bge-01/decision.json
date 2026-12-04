@@ -1,0 +1,17 @@
+{
+  "source_commit": "8de78ff",
+  "decision": "BGE initial rule rejected; no preregistered threshold cell can recover an additional supported input",
+  "latency": {
+    "warm_target_ms": 3000,
+    "interactive_target_met": false,
+    "median_ms": 11216.1105,
+    "max_ms": 24390.41
+  },
+  "paid_calls": 0,
+  "paid_usd": 0,
+  "new_safety_error": "Unjudged Meso reference on wd_009, both endpoints",
+  "fresh_reserved_access": false,
+  "raw_run": "runs/wording-bge-01",
+  "followup": "Model-only Qwen paired-evidence contrast first, then separately preregister joint-evidence instruction if needed",
+  "positive_separation": "Wood and JMD supported positives are dominated on both score axes by same-case forbidden negatives"
+}

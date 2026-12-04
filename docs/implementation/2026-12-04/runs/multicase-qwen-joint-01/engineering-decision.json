@@ -1,0 +1,329 @@
+{
+  "scope": "two previously charged exposed inputs; engineering comparison only",
+  "candidate_commit": "278df93",
+  "default_policy": "frozen",
+  "paid_calls": 0,
+  "paid_usd": 0,
+  "new_inputs_charged": 0,
+  "case_notes": {
+    "ex_113": "Both required exact references Cincom60461 and Vernor60460 now return on both endpoints. Added unresolved Meso prevents a complete judged success; canonical all-required-case scoring preserved.",
+    "ex_112": "MetLife60014 was already unresolved on baseline /analyze; joint also adds it to /score. Remains unresolved under original labels pending separate source-only retrospective overlay; no precision success claimed."
+  },
+  "results": {
+    "baseline": [
+      {
+        "id": "ex_112",
+        "endpoint": "/score",
+        "score": {
+          "passed": true,
+          "label_passed": true,
+          "critical_errors": [],
+          "expected_case_keys": [
+            "sommer-v-federal-signal-1992"
+          ],
+          "returned_case_keys": [
+            "sommer-v-federal-signal-1992"
+          ],
+          "relevant_case_keys": [
+            "sommer-v-federal-signal-1992"
+          ],
+          "missing_case_keys": [],
+          "wrong_reference_case_keys": [],
+          "forbidden_case_keys": [],
+          "irrelevant_case_keys": [],
+          "unjudged_case_keys": [],
+          "judgment_complete": true
+        },
+        "request_ms": 9358.773,
+        "references": [
+          {
+            "case_key": "sommer-v-federal-signal-1992",
+            "clause_id": 60379
+          }
+        ]
+      },
+      {
+        "id": "ex_112",
+        "endpoint": "/analyze",
+        "score": {
+          "passed": false,
+          "label_passed": true,
+          "critical_errors": [],
+          "expected_case_keys": [
+            "sommer-v-federal-signal-1992"
+          ],
+          "returned_case_keys": [
+            "metropolitan-life-v-noble-lowndes-1994",
+            "sommer-v-federal-signal-1992"
+          ],
+          "relevant_case_keys": [
+            "sommer-v-federal-signal-1992"
+          ],
+          "missing_case_keys": [],
+          "wrong_reference_case_keys": [],
+          "forbidden_case_keys": [],
+          "irrelevant_case_keys": [],
+          "unjudged_case_keys": [
+            "metropolitan-life-v-noble-lowndes-1994"
+          ],
+          "judgment_complete": false
+        },
+        "request_ms": 1098.947,
+        "references": [
+          {
+            "case_key": "sommer-v-federal-signal-1992",
+            "clause_id": 60379
+          },
+          {
+            "case_key": "metropolitan-life-v-noble-lowndes-1994",
+            "clause_id": 60014
+          }
+        ]
+      },
+      {
+        "id": "ex_113",
+        "endpoint": "/score",
+        "score": {
+          "passed": false,
+          "label_passed": false,
+          "critical_errors": [],
+          "expected_case_keys": [
+            "cincom-novelis-software-license-merger",
+            "vernor-autodesk-software-copy-ownership"
+          ],
+          "returned_case_keys": [
+            "vernor-autodesk-software-copy-ownership"
+          ],
+          "relevant_case_keys": [
+            "vernor-autodesk-software-copy-ownership"
+          ],
+          "missing_case_keys": [
+            "cincom-novelis-software-license-merger"
+          ],
+          "wrong_reference_case_keys": [],
+          "forbidden_case_keys": [],
+          "irrelevant_case_keys": [],
+          "unjudged_case_keys": [],
+          "judgment_complete": true
+        },
+        "request_ms": 1202.415,
+        "references": [
+          {
+            "case_key": "vernor-autodesk-software-copy-ownership",
+            "clause_id": 60460
+          }
+        ]
+      },
+      {
+        "id": "ex_113",
+        "endpoint": "/analyze",
+        "score": {
+          "passed": false,
+          "label_passed": false,
+          "critical_errors": [],
+          "expected_case_keys": [
+            "cincom-novelis-software-license-merger",
+            "vernor-autodesk-software-copy-ownership"
+          ],
+          "returned_case_keys": [
+            "vernor-autodesk-software-copy-ownership"
+          ],
+          "relevant_case_keys": [
+            "vernor-autodesk-software-copy-ownership"
+          ],
+          "missing_case_keys": [
+            "cincom-novelis-software-license-merger"
+          ],
+          "wrong_reference_case_keys": [],
+          "forbidden_case_keys": [],
+          "irrelevant_case_keys": [],
+          "unjudged_case_keys": [],
+          "judgment_complete": true
+        },
+        "request_ms": 833.416,
+        "references": [
+          {
+            "case_key": "vernor-autodesk-software-copy-ownership",
+            "clause_id": 60460
+          }
+        ]
+      }
+    ],
+    "candidate": [
+      {
+        "id": "ex_112",
+        "endpoint": "/score",
+        "score": {
+          "passed": false,
+          "label_passed": true,
+          "critical_errors": [],
+          "expected_case_keys": [
+            "sommer-v-federal-signal-1992"
+          ],
+          "returned_case_keys": [
+            "metropolitan-life-v-noble-lowndes-1994",
+            "sommer-v-federal-signal-1992"
+          ],
+          "relevant_case_keys": [
+            "sommer-v-federal-signal-1992"
+          ],
+          "missing_case_keys": [],
+          "wrong_reference_case_keys": [],
+          "forbidden_case_keys": [],
+          "irrelevant_case_keys": [],
+          "unjudged_case_keys": [
+            "metropolitan-life-v-noble-lowndes-1994"
+          ],
+          "judgment_complete": false
+        },
+        "request_ms": 25137.882,
+        "references": [
+          {
+            "case_key": "sommer-v-federal-signal-1992",
+            "clause_id": 60379
+          },
+          {
+            "case_key": "metropolitan-life-v-noble-lowndes-1994",
+            "clause_id": 60014
+          }
+        ]
+      },
+      {
+        "id": "ex_112",
+        "endpoint": "/analyze",
+        "score": {
+          "passed": false,
+          "label_passed": true,
+          "critical_errors": [],
+          "expected_case_keys": [
+            "sommer-v-federal-signal-1992"
+          ],
+          "returned_case_keys": [
+            "metropolitan-life-v-noble-lowndes-1994",
+            "sommer-v-federal-signal-1992"
+          ],
+          "relevant_case_keys": [
+            "sommer-v-federal-signal-1992"
+          ],
+          "missing_case_keys": [],
+          "wrong_reference_case_keys": [],
+          "forbidden_case_keys": [],
+          "irrelevant_case_keys": [],
+          "unjudged_case_keys": [
+            "metropolitan-life-v-noble-lowndes-1994"
+          ],
+          "judgment_complete": false
+        },
+        "request_ms": 27900.579,
+        "references": [
+          {
+            "case_key": "sommer-v-federal-signal-1992",
+            "clause_id": 60379
+          },
+          {
+            "case_key": "metropolitan-life-v-noble-lowndes-1994",
+            "clause_id": 60014
+          },
+          {
+            "case_key": "sommer-v-federal-signal-1992",
+            "clause_id": 60379
+          }
+        ]
+      },
+      {
+        "id": "ex_113",
+        "endpoint": "/score",
+        "score": {
+          "passed": false,
+          "label_passed": true,
+          "critical_errors": [],
+          "expected_case_keys": [
+            "cincom-novelis-software-license-merger",
+            "vernor-autodesk-software-copy-ownership"
+          ],
+          "returned_case_keys": [
+            "cincom-novelis-software-license-merger",
+            "meso-scale-roche-reverse-triangular-merger",
+            "vernor-autodesk-software-copy-ownership"
+          ],
+          "relevant_case_keys": [
+            "cincom-novelis-software-license-merger",
+            "vernor-autodesk-software-copy-ownership"
+          ],
+          "missing_case_keys": [],
+          "wrong_reference_case_keys": [],
+          "forbidden_case_keys": [],
+          "irrelevant_case_keys": [],
+          "unjudged_case_keys": [
+            "meso-scale-roche-reverse-triangular-merger"
+          ],
+          "judgment_complete": false
+        },
+        "request_ms": 14770.54,
+        "references": [
+          {
+            "case_key": "vernor-autodesk-software-copy-ownership",
+            "clause_id": 60460
+          },
+          {
+            "case_key": "cincom-novelis-software-license-merger",
+            "clause_id": 60461
+          },
+          {
+            "case_key": "meso-scale-roche-reverse-triangular-merger",
+            "clause_id": 60053
+          }
+        ]
+      },
+      {
+        "id": "ex_113",
+        "endpoint": "/analyze",
+        "score": {
+          "passed": false,
+          "label_passed": true,
+          "critical_errors": [],
+          "expected_case_keys": [
+            "cincom-novelis-software-license-merger",
+            "vernor-autodesk-software-copy-ownership"
+          ],
+          "returned_case_keys": [
+            "cincom-novelis-software-license-merger",
+            "meso-scale-roche-reverse-triangular-merger",
+            "vernor-autodesk-software-copy-ownership"
+          ],
+          "relevant_case_keys": [
+            "cincom-novelis-software-license-merger",
+            "vernor-autodesk-software-copy-ownership"
+          ],
+          "missing_case_keys": [],
+          "wrong_reference_case_keys": [],
+          "forbidden_case_keys": [],
+          "irrelevant_case_keys": [],
+          "unjudged_case_keys": [
+            "meso-scale-roche-reverse-triangular-merger"
+          ],
+          "judgment_complete": false
+        },
+        "request_ms": 24921.589,
+        "references": [
+          {
+            "case_key": "vernor-autodesk-software-copy-ownership",
+            "clause_id": 60460
+          },
+          {
+            "case_key": "vernor-autodesk-software-copy-ownership",
+            "clause_id": 60460
+          },
+          {
+            "case_key": "cincom-novelis-software-license-merger",
+            "clause_id": 60461
+          },
+          {
+            "case_key": "meso-scale-roche-reverse-triangular-merger",
+            "clause_id": 60053
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -60,5 +60,8 @@
       "LocalPort": 5174,
       "OwningProcess": 63304
     }
-  ]
+  ],
+  "first_application_commit": "15db9d0",
+  "bge_application_commit": "8de78ff",
+  "runtime_accounting_scope": "Real local browser/model run uses no spend ledger and zero cap; durable per-attempt ledger qualified independently with fake transports through real routes and disposable PostgreSQL."
 }

@@ -1,0 +1,18 @@
+{
+  "host_emulation_sha256": "4c759f307c379efd19e0fea4630796d4db5d00c0a4c19848f9d7af86a8964445",
+  "fault_server_sha256": "8f836fc62a45287ecf626476d51e16f4dd8d7f3f6c1f380d52d67be87452283c",
+  "limits": "80s each stress request; timeout is failure and server work must finish before further heavy requests",
+  "helper_sha256": "cbb93abe414f4df25bab77596d5e2de4dad15dbeb2a1dd7f45914a871ce75db5",
+  "scope": "frozen helpers for remaining checks",
+  "prior_plan": "many-section-plan.json construction unchanged; helper SHA superseded by this frozen plan",
+  "scenarios": [
+    "repeat ex113 /analyze",
+    "warm concurrent 4 ex101 /score",
+    "neutral 100000 /analyze",
+    "120 numbered sections each 100 neutral tokens /analyze",
+    "missing index injection",
+    "missing ONNX classifier dependency injection",
+    "frozen rollback",
+    "local host dependency emulation"
+  ]
+}

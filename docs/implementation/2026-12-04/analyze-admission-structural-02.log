@@ -1,0 +1,11 @@
+........................................................................ [ 28%]
+......................................ssssssssss........................ [ 57%]
+........................................................................ [ 86%]
+..................................                                       [100%]
+=========================== short test summary info ===========================
+SKIPPED [6] api\tests\test_spend_api.py:48: QUANTIFY_TEST_ACCOUNTING_DSN must name an isolated loopback PostgreSQL database
+SKIPPED [1] api\tests\test_spend_api.py:145: QUANTIFY_TEST_ACCOUNTING_DSN must name an isolated loopback PostgreSQL database
+SKIPPED [1] api\tests\test_spend_api.py:188: QUANTIFY_TEST_ACCOUNTING_DSN must name an isolated loopback PostgreSQL database
+SKIPPED [1] api\tests\test_spend_api.py:247: QUANTIFY_TEST_ACCOUNTING_DSN must name an isolated loopback PostgreSQL database
+SKIPPED [1] api\tests\test_spend_api.py:275: QUANTIFY_TEST_ACCOUNTING_DSN must name an isolated loopback PostgreSQL database
+240 passed, 10 skipped in 12.01s

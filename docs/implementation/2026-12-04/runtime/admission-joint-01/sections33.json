@@ -1,0 +1,150 @@
+{
+  "manifest_sha256": "4199d19b1e40ce26fc7702970057267e497e80652035424ce70c3f595749e979",
+  "probe_sha256": "3bb35fe410ee00de957f799fd7dcf7a4be4abcd27b0d6554c175d76150e6e18f",
+  "policy": "qwen_joint",
+  "endpoint": "/analyze",
+  "case": "sections33",
+  "server_pid": 93212,
+  "server_command": [
+    "C:\\Users\\micha\\AppData\\Roaming\\uv\\python\\cpython-3.13-windows-x86_64-none\\python.exe",
+    "-B",
+    "-m",
+    "eval.implementation_server",
+    "--manifest",
+    "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runs\\runtime-qwen-joint-admission-01\\manifest.json",
+    "--port",
+    "8877",
+    "--receipt",
+    "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runtime\\admission-joint-01\\receipt.json"
+  ],
+  "receipt": {
+    "candidate": "df7fd00e66e747027f5a657656754d2905daafd6",
+    "manifest_sha256": "4199d19b1e40ce26fc7702970057267e497e80652035424ce70c3f595749e979",
+    "policy": "qwen_joint",
+    "port": 8877
+  },
+  "memory_before": {
+    "server_rss_bytes": 71974912,
+    "system_available_bytes": 22641328128
+  },
+  "memory_after": {
+    "server_rss_bytes": 73494528,
+    "system_available_bytes": 22636040192
+  },
+  "concurrency_scope": null,
+  "id": null,
+  "input_chars": 26556,
+  "input_sha256": "1ee002ef4196477749a12f5714695fb94669ba649250f30567c224e573ea91ec",
+  "wall_ms": 75.918,
+  "results": [
+    {
+      "elapsed_ms": 73.737,
+      "status": 413,
+      "body": {
+        "detail": "This request has too many clauses to check.",
+        "reason": "too_many_meaningful_clauses",
+        "meaningful_clauses": 33,
+        "limit": 32,
+        "clauses_checked": 0,
+        "retrieval_status": {
+          "result": "none",
+          "coverage": "not_checked",
+          "reasons": [
+            "too_many_meaningful_clauses"
+          ]
+        },
+        "run_id": "bf4c821c-5f93-4c7f-bbaf-4e86aacb4912",
+        "plain": {
+          "headline": "This section has too many clauses",
+          "text": "This section has 33 clauses to check and one request supports up to 32. We checked none of this section.",
+          "next": "Split this section at complete clause boundaries, then check each piece separately."
+        },
+        "spend": {
+          "run_id": "bf4c821c-5f93-4c7f-bbaf-4e86aacb4912",
+          "cost_usd": 0.0,
+          "calls": 0,
+          "by_model": [],
+          "cost_complete": true,
+          "accounting_status": "complete",
+          "attempts": 0,
+          "pending_stages": [],
+          "pending_attempts": 0,
+          "unknown_stages": [],
+          "unknown_attempts": 0
+        },
+        "trace": {
+          "schema": 1,
+          "run_id": "bf4c821c-5f93-4c7f-bbaf-4e86aacb4912",
+          "route": "/analyze",
+          "outcome": "error",
+          "error": null,
+          "contract": {
+            "id": null,
+            "part": null,
+            "parts": null
+          },
+          "input": {
+            "chars": 26556,
+            "sha256": "1ee002ef4196477749a12f5714695fb94669ba649250f30567c224e573ea91ec"
+          },
+          "models": {
+            "type": null,
+            "embed": null,
+            "crosscheck": "jev-1.14.0",
+            "pattern_version": 1,
+            "estimates_run": null,
+            "deployment": "local"
+          },
+          "thresholds": {
+            "floor_sim": 0.4,
+            "typical_sim": 0.6,
+            "min_words": 6,
+            "max_crosschecks": 40,
+            "crosscheck_wait_s": 12
+          },
+          "path": null,
+          "fallback_reason": null,
+          "ms_total": 9,
+          "cost_complete": true,
+          "pending_stages": [],
+          "spend": {
+            "run_id": "bf4c821c-5f93-4c7f-bbaf-4e86aacb4912",
+            "cost_usd": 0.0,
+            "calls": 0,
+            "by_model": [],
+            "cost_complete": true,
+            "accounting_status": "complete",
+            "attempts": 0,
+            "pending_stages": [],
+            "pending_attempts": 0,
+            "unknown_stages": [],
+            "unknown_attempts": 0
+          },
+          "run_steps": [
+            {
+              "step": "segment",
+              "clauses": 33,
+              "ms": 1
+            },
+            {
+              "step": "analyze_admission",
+              "reason": "too_many_meaningful_clauses",
+              "meaningful_clauses": 33,
+              "limit": 32,
+              "clauses_checked": 0
+            },
+            {
+              "step": "retrieval_status",
+              "result": "none",
+              "coverage": "not_checked",
+              "reasons": [
+                "too_many_meaningful_clauses"
+              ]
+            }
+          ],
+          "clauses": []
+        }
+      }
+    }
+  ]
+}

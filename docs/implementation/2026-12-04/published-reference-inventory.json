@@ -1,0 +1,781 @@
+{
+  "scope": "Published reference/source metadata only; zero query or system-output/ranking content; read-only source export for blind reviewers",
+  "inventory_sha256": "5e66ca66425b1aee66016ef8321d07ac1b8487a252a578b723c916033f7f34f2",
+  "rows": [
+    {
+      "dispute_id": 2522906,
+      "clause_id": 61158,
+      "case_key": "american-broadcasting-v-wolf-1981",
+      "case_name": "American Broadcasting Companies, Inc. v. Wolf",
+      "court": "New York Court of Appeals",
+      "docket": null,
+      "decision_date": "1981-04-02",
+      "clause_type": "Renewal Term",
+      "issue": "Whether ABC could obtain equitable relief for breach of good-faith renewal talks and a first-refusal clause after sportscaster Wolf's agreement expired.",
+      "similarity_basis": "Both concern good-faith negotiations to extend or renew a term after a party elects not to renew.",
+      "clause_quote": "If either party elects not to renew the Agreement and the other party wishes to continue the Agreement, the Parties shall attempt in good faith to negotiate an amendment to the Agreement to renew the Term on such terms as may be negotiated by the Parties.",
+      "material_differences": "ABC involved employment, a 90-day negotiation window, an initial 45-day exclusivity window, and a three-month post-expiration first-refusal restriction. The CUAD clause requires an attempt to negotiate a renewal amendment but states no fixed window or first refusal. ABC found breach but did not decide damages.",
+      "holding": "The court found breach of the good-faith negotiation obligation but denied an injunction after employment expired; it left monetary relief open.",
+      "amounts": [],
+      "sources": [
+        {
+          "url": "https://www.neochart.com/catalog/cases/ny-2d/volume_52/0394_01/index.html",
+          "kind": "opinion",
+          "title": "American Broadcasting Companies, Inc. v. Wolf, 52 N.Y.2d 394",
+          "locator": "sections I and IV"
+        }
+      ],
+      "limitations": "Full opinion text accessed through a secondary case-text host, not an official New York reporter site. No monetary award or payment is established; analogy only. Original court-hosted text was not retrieved; the retained full text is a nonofficial transcription. No judicial quotation is published pending stronger provenance. The official Lafarge2010 opinion corroborates and distinguishes the detailed negotiation mechanism.",
+      "text": "If either party elects not to renew the Agreement and the other party wishes to continue the Agreement, the Parties shall attempt in good faith to negotiate an amendment to the Agreement to renew the Term on such terms as may be negotiated by the Parties.",
+      "reference_clause": {
+        "clause_id": 61158,
+        "text": "If either party elects not to renew the Agreement and the other party wishes to continue the Agreement, the Parties shall attempt in good faith to negotiate an amendment to the Agreement to renew the Term on such terms as may be negotiated by the Parties."
+      },
+      "reviewed_source_url": "https://www.neochart.com/catalog/cases/ny-2d/volume_52/0394_01/index.html",
+      "reviewed_record_sha256": "051576b6387cd1111fa12204a4f0c6ef973fcb5a0ce3e30e5828e7568e8f055f"
+    },
+    {
+      "dispute_id": 2522905,
+      "clause_id": 59657,
+      "case_key": "bloor-v-falstaff-1979",
+      "case_name": "Bloor, as Reorganization Trustee of Balco Properties Corp. v. Falstaff Brewing Corp.",
+      "court": "United States Court of Appeals for the Second Circuit",
+      "docket": "Nos. 555, 558; Dockets 78-7451, 78-7465",
+      "decision_date": "1979-05-15",
+      "clause_type": "Exclusivity",
+      "issue": "Whether Falstaff breached a best-efforts covenant to promote acquired Ballantine brands and triggered a separate liquidated-damages clause by substantially discontinuing distribution.",
+      "similarity_basis": "This clause combines an exclusive distribution right with an express efforts duty to promote sales, directly paralleling Bloor's express best-efforts promotion covenant for branded products.",
+      "clause_quote": "NTC hereby grants to ALFA AESAR, and its subsidiaries and affiliates, the exclusive right to market, sell and distribute Research Quantities of the Products within the Territory, ALFA AESAR hereby accepts such right and agrees to use its reasonable efforts to promote the marketing, sale and distribution of Research Quantities of the Products throughout the Territory in accordance with the terms and conditions of this Agreement using normal and standard practices.",
+      "material_differences": "Bloor required best efforts to promote and maintain high volume and paid royalties per barrel on all branded-product sales; this clause uses reasonable efforts in an exclusive research-quantity distributor agreement. The linked clause 59660 adds a sales-based commission only on referred customers. Bloor's judgment does not decide this agreement.",
+      "holding": "The Second Circuit affirmed breach of the best-efforts covenant and the trial court's lost-royalty damages methodology, but rejected the trustee's claim that the separate discontinuance clause was triggered.",
+      "amounts": [],
+      "sources": [
+        {
+          "url": "https://openjurist.org/601/f2d/609/bloor-v-falstaff-brewing-corporation",
+          "kind": "opinion",
+          "title": "Bloor v. Falstaff Brewing Corp., 601 F.2d 609",
+          "locator": "paras. 1-4, 18-27"
+        }
+      ],
+      "limitations": "The prior 30% advertising revenue-share clause was replaced because it lacked any promotion or sales-efforts duty. This pair is a closer mechanism analogy but still does not make CUAD contract 90 the subject of Bloor or prove any breach.",
+      "text": "NTC hereby grants to ALFA AESAR, and its subsidiaries and affiliates, the exclusive right to market, sell and distribute Research Quantities of the Products within the Territory, ALFA AESAR hereby accepts such right and agrees to use its reasonable efforts to promote the marketing, sale and distribution of Research Quantities of the Products throughout the Territory in accordance with the terms and conditions of this Agreement using normal and standard practices.",
+      "reference_clause": {
+        "clause_id": 59657,
+        "text": "NTC hereby grants to ALFA AESAR, and its subsidiaries and affiliates, the exclusive right to market, sell and distribute Research Quantities of the Products within the Territory, ALFA AESAR hereby accepts such right and agrees to use its reasonable efforts to promote the marketing, sale and distribution of Research Quantities of the Products throughout the Territory in accordance with the terms and conditions of this Agreement using normal and standard practices."
+      },
+      "reviewed_source_url": "https://openjurist.org/601/f2d/609/bloor-v-falstaff-brewing-corporation",
+      "reviewed_record_sha256": "0a09e1c1fff41632a9b6742635e6d2f091d267927b4c1146a52425768d01ae6f"
+    },
+    {
+      "dispute_id": 2522905,
+      "clause_id": 59660,
+      "case_key": "bloor-v-falstaff-1979",
+      "case_name": "Bloor, as Reorganization Trustee of Balco Properties Corp. v. Falstaff Brewing Corp.",
+      "court": "United States Court of Appeals for the Second Circuit",
+      "docket": "Nos. 555, 558; Dockets 78-7451, 78-7465",
+      "decision_date": "1979-05-15",
+      "clause_type": "Revenue/Profit Sharing",
+      "issue": "Whether Falstaff breached a best-efforts covenant to promote acquired Ballantine brands and triggered a separate liquidated-damages clause by substantially discontinuing distribution.",
+      "similarity_basis": "The paired agreement links a promotion obligation with remuneration calculated as a percentage of sales for referred accounts, analogous to Bloor's promotion duty and per-unit sales royalty.",
+      "clause_quote": "For all referrals under Section 6.1, except where NTC has evidence that it referral the customer (including its affiliates) to ALFA AESAR to purchase a prior sample of the Product in question, or where NTC has made sales to the customer (including its affiliates) referred to NTC by ALFA AESAR within a period of twelve (12) months before ALFA AESAR's referral under Section 6.1, NTC shall pay ALFA AESAR a commission at the rate of [***] on the Net Sales made to each such customer so referred to NTC under Section 6.",
+      "material_differences": "Bloor's royalty accrued per barrel on all Ballantine sales, while this commission applies only to eligible referred customers and the percentage is redacted. Bloor also had a discontinuance liquidated-damages clause absent from these linked provisions.",
+      "holding": "The Second Circuit affirmed breach of the best-efforts covenant and the trial court's lost-royalty damages methodology, but rejected the trustee's claim that the separate discontinuance clause was triggered.",
+      "amounts": [],
+      "sources": [
+        {
+          "url": "https://openjurist.org/601/f2d/609/bloor-v-falstaff-brewing-corporation",
+          "kind": "opinion",
+          "title": "Bloor v. Falstaff Brewing Corp., 601 F.2d 609",
+          "locator": "paras. 1-4, 18-27"
+        }
+      ],
+      "limitations": "The prior 30% advertising revenue-share clause was replaced because it lacked any promotion or sales-efforts duty. This pair is a closer mechanism analogy but still does not make CUAD contract 90 the subject of Bloor or prove any breach.",
+      "text": "For all referrals under Section 6.1, except where NTC has evidence that it referral the customer (including its affiliates) to ALFA AESAR to purchase a prior sample of the Product in question, or where NTC has made sales to the customer (including its affiliates) referred to NTC by ALFA AESAR within a period of twelve (12) months before ALFA AESAR's referral under Section 6.1, NTC shall pay ALFA AESAR a commission at the rate of [***] on the Net Sales made to each such customer so referred to NTC under Section 6.",
+      "reference_clause": {
+        "clause_id": 59660,
+        "text": "For all referrals under Section 6.1, except where NTC has evidence that it referral the customer (including its affiliates) to ALFA AESAR to purchase a prior sample of the Product in question, or where NTC has made sales to the customer (including its affiliates) referred to NTC by ALFA AESAR within a period of twelve (12) months before ALFA AESAR's referral under Section 6.1, NTC shall pay ALFA AESAR a commission at the rate of [***] on the Net Sales made to each such customer so referred to NTC under Section 6."
+      },
+      "reviewed_source_url": "https://openjurist.org/601/f2d/609/bloor-v-falstaff-brewing-corporation",
+      "reviewed_record_sha256": "0a09e1c1fff41632a9b6742635e6d2f091d267927b4c1146a52425768d01ae6f"
+    },
+    {
+      "dispute_id": 2522907,
+      "clause_id": 62450,
+      "case_key": "brown-v-cara-2005",
+      "case_name": "Brown v. Cara",
+      "court": "United States Court of Appeals for the Second Circuit",
+      "docket": "No. 04-5968-cv",
+      "decision_date": "2005-07-28",
+      "clause_type": "Post-Termination Services",
+      "issue": "Whether a signed real-estate development MOU created an enforceable obligation to negotiate open terms in good faith despite not binding the parties to complete the project.",
+      "similarity_basis": "Both texts impose good-faith negotiation toward a later agreement about open commercial terms within a defined framework.",
+      "clause_quote": "In case of termination on the basis of Article 14.1 (b) if CERES is the breaching Party, Article 14.1 (c) if CERES ceases substantially all  activities in the COLLABORATION CROPS, Article 14.1 (d) (i), (ii) or (iii) or Article 14.1. (e) (iii), at or about the effective date of termination, the  Parties will negotiate in good faith to reach agreement as to the rights to use and commercially exploit JOINT INTELLECTUAL PROPERTY not  covered by any relevant license/commercialization agreement between the Parties, which rights will be addressed in one or more written  agreements.",
+      "material_differences": "Brown concerned a real-estate development MOU with substantial partial performance and open project terms; this clause is triggered by specified termination events and concerns joint-IP exploitation. Brown remanded on disputed facts and did not determine damages.",
+      "holding": "The Second Circuit held the MOU bound the parties to negotiate in good faith within its defined framework, but not to achieve the ultimate project; disputed facts required remand.",
+      "amounts": [],
+      "sources": [
+        {
+          "url": "https://openjurist.org/420/f3d/148/brown-v-cara-04-5968-cv",
+          "kind": "opinion",
+          "title": "Brown v. Cara, 420 F.3d 148",
+          "locator": "paras. 1, 45-56; reporter pages 148, 159-60"
+        }
+      ],
+      "limitations": "Opinion text accessed through OpenJurist. It concerns preliminary-agreement doctrine and a real-estate project, not post-termination IP rights or CUAD contract 192.",
+      "text": "In case of termination on the basis of Article 14.1 (b) if CERES is the breaching Party, Article 14.1 (c) if CERES ceases substantially all  activities in the COLLABORATION CROPS, Article 14.1 (d) (i), (ii) or (iii) or Article 14.1. (e) (iii), at or about the effective date of termination, the  Parties will negotiate in good faith to reach agreement as to the rights to use and commercially exploit JOINT INTELLECTUAL PROPERTY not  covered by any relevant license/commercialization agreement between the Parties, which rights will be addressed in one or more written  agreements.",
+      "reference_clause": {
+        "clause_id": 62450,
+        "text": "In case of termination on the basis of Article 14.1 (b) if CERES is the breaching Party, Article 14.1 (c) if CERES ceases substantially all  activities in the COLLABORATION CROPS, Article 14.1 (d) (i), (ii) or (iii) or Article 14.1. (e) (iii), at or about the effective date of termination, the  Parties will negotiate in good faith to reach agreement as to the rights to use and commercially exploit JOINT INTELLECTUAL PROPERTY not  covered by any relevant license/commercialization agreement between the Parties, which rights will be addressed in one or more written  agreements."
+      },
+      "reviewed_source_url": "https://openjurist.org/420/f3d/148/brown-v-cara-04-5968-cv",
+      "reviewed_record_sha256": "bb7df8152bd9190468bbc7f139867c08d6edad69c420917fb79a167bfbede253"
+    },
+    {
+      "dispute_id": 2522890,
+      "clause_id": 60461,
+      "case_key": "cincom-novelis-software-license-merger",
+      "case_name": "Cincom Systems, Inc. v. Novelis Corp.",
+      "court": "United States Court of Appeals for the Sixth Circuit",
+      "docket": "No. 07-4142",
+      "decision_date": "2009-09-25",
+      "clause_type": "Non-Transferable License",
+      "issue": "Whether a corporate restructuring and statutory merger transferred a nonexclusive software license to a surviving entity without the licensor’s consent, violating the license and copyright law.",
+      "similarity_basis": "Both are software licenses with a restriction on transferring the license rights; Cincom held that a corporate merger into a new entity transferred the original nonexclusive license.",
+      "clause_quote": "Except as otherwise expressly provided under this Agreement, Customer shall have no right, and Customer specifically agrees not to:\n\n(i) transfer, assign or sublicense its license rights to any other person or entity, or use the Software on unauthorized or secondhand Cisco equipment, and Customer acknowledges that any attempted transfer, assignment, sublicense or use shall be void;",
+      "material_differences": "The Cisco clause expressly bars assignment/transfer/sublicense and unauthorized or secondhand hardware use, while Cincom's quoted text required prior written approval and did not expressly mention operation of law. Different software systems and jurisdiction; no same-contract claim.",
+      "holding": "The Sixth Circuit held the license was nontransferable without Cincom’s approval; after the licensed entity ceased to exist, Novelis’s possession of the software license constituted an unauthorized transfer and infringement. It affirmed summary judgment for Cincom.",
+      "amounts": [
+        {
+          "kind": "awarded",
+          "basis": "Court-approved stipulated damages equal the initial licensing fee, approved August2,2007 (opinionpp3-4), and final judgment affirmed on appeal. Actual payment and later review are not established.",
+          "value": 459530,
+          "status": "affirmed",
+          "currency": "USD",
+          "source_url": "https://www.opn.ca6.uscourts.gov/opinions.pdf/09a0346p-06.pdf"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.opn.ca6.uscourts.gov/opinions.pdf/09a0346p-06.pdf",
+          "kind": "opinion",
+          "title": "Cincom Systems, Inc. v. Novelis Corp.",
+          "locator": "Pages 1–11; particularly pp. 9–11."
+        }
+      ],
+      "limitations": "The opinion establishes a stipulated damages judgment and appellate affirmance; it does not establish actual payment or a complete subsequent-history audit.",
+      "text": "Except as otherwise expressly provided under this Agreement, Customer shall have no right, and Customer specifically agrees not to:\n\n(i) transfer, assign or sublicense its license rights to any other person or entity, or use the Software on unauthorized or secondhand Cisco equipment, and Customer acknowledges that any attempted transfer, assignment, sublicense or use shall be void;",
+      "reference_clause": {
+        "clause_id": 60461,
+        "text": "Except as otherwise expressly provided under this Agreement, Customer shall have no right, and Customer specifically agrees not to:\n\n(i) transfer, assign or sublicense its license rights to any other person or entity, or use the Software on unauthorized or secondhand Cisco equipment, and Customer acknowledges that any attempted transfer, assignment, sublicense or use shall be void;"
+      },
+      "reviewed_source_url": "https://www.opn.ca6.uscourts.gov/opinions.pdf/09a0346p-06.pdf",
+      "reviewed_record_sha256": "6e481101d80070c06637cb74cccd3f6147508098f32c51486e756e1b7e1b87a1"
+    },
+    {
+      "dispute_id": 2522888,
+      "clause_id": 60047,
+      "case_key": "jmd-holding-v-congress-financial-2005",
+      "case_name": "JMD Holding Corp. v. Congress Financial Corp.",
+      "court": "New York Court of Appeals",
+      "docket": null,
+      "decision_date": "2005-03-31",
+      "clause_type": "Liquidated Damages",
+      "issue": "Whether a $600,000 early-termination fee in a $40 million asset-based revolving credit agreement was an enforceable liquidation of damages or a penalty, and whether lender could retain a separate cash collateral reserve after repayment.",
+      "similarity_basis": "Both provisions prescribe a monetary early-termination fee in the context of commercial lending and express it as a percentage-based amount tied to loan/credit exposure.",
+      "clause_quote": "Notwithstanding anything contained herein to the contrary, should Microsoft exercise its termination right pursuant to this Section 10.2, then Inktomi will have the right to elect, in writing within fifteen (15) days after receipt of Microsoft's notice of termination hereunder, either one of the following two options for a early termination penalty:\n\n                (a)   Inktomi may require Microsoft to pay to Inktomi, in  [*] immediately following the effective termination date, an amount equal to [*] ([*]) of all outstanding principal, interest and other amounts owed or owing to Microsoft by Inktomi on the date of termination under the Loan Agreement (and outstanding Promissory Notes issued thereunder); or\n\n               (b)    Inktomi may deliver that portion of the Collateral (as defined in the Loan Agreement) which was purchased with Advances evidenced by the then-outstanding Promissory Notes (as defined in the Loan Agreement) (the \"Returned Collateral\") to Microsoft, and assign all right, title and interest in\n\n\n\n\n\nand to said Returned Collateral to Microsoft, and promptly upon such delivery and assignment Inktomi may require Microsoft to pay to Inktomi, in [*]  immediately following the effective date of termination, an amount equal to [*] ([*]) of all outstanding principal, interest and other amounts owed or owing to Microsoft by Inktomi on the date of termination under the Loan Agreement (and outstanding Promissory Notes issued thereunder)",
+      "material_differences": "JMD involved a lender's early termination after borrower defaults and a fee of 1–2% of maximum credit; CUAD clause 60047 gives a software-hoster a penalty election if its customer terminates and redacts the percentage and timing, with an alternative collateral transfer. The analogous CUAD agreement is dated 1998 and is unrelated to JMD.",
+      "holding": "The Court held borrower JMD had not established the fee was a penalty: the lender's commitment costs and foregone lending opportunities were hard to quantify ex ante, and the sliding fee (1–2% of maximum credit) was not shown disproportionate. Separately, lender lacked contractual authority to retain and charge a cash reserve for its attorneys' fees after the debt was paid.",
+      "amounts": [
+        {
+          "kind": "termination_fee",
+          "basis": "Early-termination fee charged to JMD and held not shown to be an unenforceable penalty; fee equaled 1.5% of $40 million maximum credit. Not an amount found paid to lender by the opinion.",
+          "value": 600000,
+          "status": "contract_term",
+          "currency": "USD",
+          "source_url": "https://www.nycourts.gov/reporter/files/bv/04NY3d.pdf#page=437"
+        },
+        {
+          "kind": "awarded",
+          "basis": "Supreme Court's pre-appeal total damages judgment, described in the Court of Appeals summary; Court of Appeals modified the Appellate Division ruling and remitted, so this is not the final recoverable award.",
+          "value": 1098090.41,
+          "status": "historical",
+          "currency": "USD",
+          "source_url": "https://www.nycourts.gov/reporter/files/bv/04NY3d.pdf#page=437"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.nycourts.gov/reporter/files/bv/04NY3d.pdf#page=437",
+          "kind": "opinion",
+          "title": "JMD Holding Corp. v. Congress Financial Corp., 4 N.Y.3d 373 (2005), official New York Reports",
+          "locator": "pp. 373–386; facts and lower award pp. 378–379; liquidated-damages analysis pp. 380–384; disposition p. 386"
+        }
+      ],
+      "limitations": "The Court of Appeals decision did not establish that the $1,098,090.41 lower judgment remained payable after modification, and did not state a final returned-reserve amount or prove what sums were ultimately paid. The CUAD clause redacts its percentage.",
+      "text": "Notwithstanding anything contained herein to the contrary, should Microsoft exercise its termination right pursuant to this Section 10.2, then Inktomi will have the right to elect, in writing within fifteen (15) days after receipt of Microsoft's notice of termination hereunder, either one of the following two options for a early termination penalty:\n\n                (a)   Inktomi may require Microsoft to pay to Inktomi, in  [*] immediately following the effective termination date, an amount equal to [*] ([*]) of all outstanding principal, interest and other amounts owed or owing to Microsoft by Inktomi on the date of termination under the Loan Agreement (and outstanding Promissory Notes issued thereunder); or\n\n               (b)    Inktomi may deliver that portion of the Collateral (as defined in the Loan Agreement) which was purchased with Advances evidenced by the then-outstanding Promissory Notes (as defined in the Loan Agreement) (the \"Returned Collateral\") to Microsoft, and assign all right, title and interest in\n\n\n\n\n\nand to said Returned Collateral to Microsoft, and promptly upon such delivery and assignment Inktomi may require Microsoft to pay to Inktomi, in [*]  immediately following the effective date of termination, an amount equal to [*] ([*]) of all outstanding principal, interest and other amounts owed or owing to Microsoft by Inktomi on the date of termination under the Loan Agreement (and outstanding Promissory Notes issued thereunder)",
+      "reference_clause": {
+        "clause_id": 60047,
+        "text": "Notwithstanding anything contained herein to the contrary, should Microsoft exercise its termination right pursuant to this Section 10.2, then Inktomi will have the right to elect, in writing within fifteen (15) days after receipt of Microsoft's notice of termination hereunder, either one of the following two options for a early termination penalty:\n\n                (a)   Inktomi may require Microsoft to pay to Inktomi, in  [*] immediately following the effective termination date, an amount equal to [*] ([*]) of all outstanding principal, interest and other amounts owed or owing to Microsoft by Inktomi on the date of termination under the Loan Agreement (and outstanding Promissory Notes issued thereunder); or\n\n               (b)    Inktomi may deliver that portion of the Collateral (as defined in the Loan Agreement) which was purchased with Advances evidenced by the then-outstanding Promissory Notes (as defined in the Loan Agreement) (the \"Returned Collateral\") to Microsoft, and assign all right, title and interest in\n\n\n\n\n\nand to said Returned Collateral to Microsoft, and promptly upon such delivery and assignment Inktomi may require Microsoft to pay to Inktomi, in [*]  immediately following the effective date of termination, an amount equal to [*] ([*]) of all outstanding principal, interest and other amounts owed or owing to Microsoft by Inktomi on the date of termination under the Loan Agreement (and outstanding Promissory Notes issued thereunder)"
+      },
+      "reviewed_source_url": "https://www.nycourts.gov/reporter/files/bv/04NY3d.pdf#page=437",
+      "reviewed_record_sha256": "ce85c155025ac942d7028cb99e155fb2eaa2e10a89473078cb4a31b7695be147"
+    },
+    {
+      "dispute_id": 2522894,
+      "clause_id": 60350,
+      "case_key": "kamco-supply-v-on-the-right-track-2017",
+      "case_name": "Kamco Supply Corp. v. On the Right Track, LLC",
+      "court": "New York Supreme Court, Appellate Division, Second Department",
+      "docket": "2013-06065 (Index No. 34030/06)",
+      "decision_date": "2017-03-22",
+      "clause_type": "Minimum Commitment",
+      "issue": "Whether distribution-agreement minimum purchase commitments remained enforceable after the manufacturers repeatedly accepted shortfalls without timely reservation or notice of default, and whether the no-oral-waiver text prevented prospective waiver.",
+      "similarity_basis": "Both set an aggregate calendar-year purchase minimum and specify a response to a shortfall; the Kamco dispute turned on failure to meet annual/monthly minimums and enforcement after the nonbreacher tolerated the shortfalls.",
+      "clause_quote": "In the event Bellicum's aggregate purchases of Miltenyi Products from Miltenyi under this Agreement in any Calendar Year during the Term is less than [...***...]% of the Rolling Monthly Forecast subject to Sections 5.1 and 5.3, at the beginning of that Calendar Year or €[...***...] ([...***...] Euros), whatever is higher, (the \"Minimum Purchase\"), then Miltenyi shall provide written notice to Bellicum of such shortfall.",
+      "material_differences": "Kamco involved a construction-products distribution relationship, numeric requirements, ongoing acceptance, and waiver/estoppel; CUAD clause 60350 concerns a biotech supply contract, redacts its thresholds, and requires notice before a separate cure-purchase provision applies. No finding about the CUAD agreement is implied.",
+      "holding": "The Second Department affirmed dismissal of the manufacturers' counterclaims and third-party complaint. Their ongoing acceptance of shortfalls, lack of timely default notice, and agreement to accept returned inventory evinced an unmistakable prospective waiver of the remaining 2006 minimum purchase requirements; estoppel defeated reliance on the no-oral-waiver clause on these facts.",
+      "amounts": [],
+      "sources": [
+        {
+          "url": "https://www.nycourts.gov/REPORTER/3dseries/2017/2017_02025.htm",
+          "kind": "opinion",
+          "title": "Kamco Supply Corp. v. On the Right Track, LLC, 2017 NY Slip Op 02025",
+          "locator": "facts and disposition at 149 A.D.3d 277–286; especially annual minimum and waiver findings at 283–286"
+        }
+      ],
+      "limitations": "No monetary damages amount for minimum-purchase shortfalls was adjudicated in this appellate decision. Its waiver finding is fact-specific to repeated acceptance and the timing of notice; it does not establish that a minimum commitment is inherently unenforceable.",
+      "text": "In the event Bellicum's aggregate purchases of Miltenyi Products from Miltenyi under this Agreement in any Calendar Year during the Term is less than [...***...]% of the Rolling Monthly Forecast subject to Sections 5.1 and 5.3, at the beginning of that Calendar Year or €[...***...] ([...***...] Euros), whatever is higher, (the \"Minimum Purchase\"), then Miltenyi shall provide written notice to Bellicum of such shortfall.",
+      "reference_clause": {
+        "clause_id": 60350,
+        "text": "In the event Bellicum's aggregate purchases of Miltenyi Products from Miltenyi under this Agreement in any Calendar Year during the Term is less than [...***...]% of the Rolling Monthly Forecast subject to Sections 5.1 and 5.3, at the beginning of that Calendar Year or €[...***...] ([...***...] Euros), whatever is higher, (the \"Minimum Purchase\"), then Miltenyi shall provide written notice to Bellicum of such shortfall."
+      },
+      "reviewed_source_url": "https://www.nycourts.gov/REPORTER/3dseries/2017/2017_02025.htm",
+      "reviewed_record_sha256": "9d46e2f698bdefa73e6f98db19e671791368a1e85be7912834a4e52aed01ce3c"
+    },
+    {
+      "dispute_id": 2522908,
+      "clause_id": 61158,
+      "case_key": "lafarge-pozament-renewal-negotiations-2010",
+      "case_name": "Lafarge Building Materials, Inc. v. Pozament Corporation",
+      "court": "Supreme Court of New York, Albany County",
+      "docket": "3333-04",
+      "decision_date": "2010-08-24",
+      "clause_type": "Renewal Term",
+      "issue": "Whether a promise to discuss continuation of an expiring agreement supported a tortious-interference counterclaim, distinguished from the detailed exclusive negotiation and first-refusal arrangement in ABC v Wolf.",
+      "similarity_basis": "Both provisions contemplate good-faith discussions or negotiations toward continuing an expiring agreement while leaving renewal terms for later agreement. This is the closer factual comparator to a bare renewal-negotiation promise; ABC v Wolf had additional definite exclusivity and first-refusal terms.",
+      "clause_quote": "If either party elects not to renew the Agreement and the other party wishes to continue the Agreement, the Parties shall attempt in good faith to negotiate an amendment to the Agreement to renew the Term on such terms as may be negotiated by the Parties.",
+      "material_differences": "The disputed Lafarge provision required discussion at least three months before expiry; this CUAD clause is triggered by one party declining renewal and the other wishing to continue. Lafarge was a New York trial-level tortious-interference counterclaim about a third-party supply contract; it does not determine enforceability of this CUAD agreement or override SIGA/Brown under different facts and law.",
+      "holding": "The trial court dismissed the interference counterclaim: the bare continuation-discussion provision was an unenforceable agreement to agree, unlike the definite arrangement in ABC v Wolf. The court also gave independent reasons based on lack of procurement and damages. Separate payment and supply-contract claims were decided on other grounds.",
+      "amounts": [],
+      "sources": [
+        {
+          "url": "https://www.nycourts.gov/reporter/3dseries/2010/2010_51531.htm",
+          "kind": "opinion",
+          "title": "Lafarge v Pozament, decision and order",
+          "locator": "Analysis B.2, printed pp17-18; conclusion"
+        }
+      ],
+      "limitations": "Trial-level uncorrected opinion, with no subsequent-history audit. The separate tipping-fee claim is not treated as money lost because of the renewal clause. This comparative link does not identify the CUAD parties as litigants or establish a drafting defect.",
+      "text": "If either party elects not to renew the Agreement and the other party wishes to continue the Agreement, the Parties shall attempt in good faith to negotiate an amendment to the Agreement to renew the Term on such terms as may be negotiated by the Parties.",
+      "reference_clause": {
+        "clause_id": 61158,
+        "text": "If either party elects not to renew the Agreement and the other party wishes to continue the Agreement, the Parties shall attempt in good faith to negotiate an amendment to the Agreement to renew the Term on such terms as may be negotiated by the Parties."
+      },
+      "reviewed_source_url": "https://www.nycourts.gov/reporter/3dseries/2010/2010_51531.htm",
+      "reviewed_record_sha256": "19237386921a6808466665502f952befeca602d36bf6d0aeb1e4833d0b5d3a8f"
+    },
+    {
+      "dispute_id": 2522895,
+      "clause_id": 60466,
+      "case_key": "landsman-packing-v-continental-can-1989",
+      "case_name": "Landsman Packing Co., Inc. v. Continental Can Co., Inc.",
+      "court": "United States Court of Appeals for the Eleventh Circuit",
+      "docket": "No. 87-5998",
+      "decision_date": "1989-01-30",
+      "clause_type": "Warranty Duration",
+      "issue": "Whether a 12-month machine warranty period beginning at original shipment was a reasonable contract warranty duration and could be extended by a jury because it had expired before a later lease renewal and discovery of the defect.",
+      "similarity_basis": "Both define the warranty coverage period by reference to shipment and specify which defects or product components are covered during that time.",
+      "clause_quote": "Cisco warrants that commencing from the date of shipment to Customer (but in case of resale by an authorized Cisco reseller, commencing not more than ninety (90) days after original shipment by Cisco), and continuing for a period of the longer of (a) ninety (90) days or (b) the software warranty period (if any) set forth in the warranty card accompanying the Product (if any): (a) the media on which the Software is furnished will be free of defects in materials and workmanship under normal use; and (b) the Software substantially conforms to its published specifications.",
+      "material_differences": "Landsman applied New York law to a 12-month warranty for a capping machine, with disputes about a 1981 renewal not restarting a 1972 shipment-based term; CUAD clause 60466 covers software media/specifications, uses a 90-day-or-longer external software-card period, and has a separate reseller start-date rule. Landsman did not address this particular software formulation.",
+      "holding": "Applying New York law, the Eleventh Circuit held that the 12-month term defined the duration of warranty coverage, rather than shortening the time to sue. The warranty ran from the machine's original shipment in 1972 and was not restarted by the 1981 lease renewal; the jury could not extend it under a generic reasonable-time instruction. Other contractual service obligations remained independently enforceable.",
+      "amounts": [
+        {
+          "kind": "awarded",
+          "basis": "Original jury direct-damages verdict before the district court's remittitur; the Eleventh Circuit later vacated the contract-damages verdict. Not a final award or evidence of payment.",
+          "value": 500490,
+          "status": "historical",
+          "currency": "USD",
+          "source_url": "https://law.resource.org/pub/us/case/reporter/F2/864/864.F2d.721.87-5998.html"
+        },
+        {
+          "kind": "awarded",
+          "basis": "Original jury consequential-damages verdict; the Eleventh Circuit later vacated the contract-damages verdict and remanded. Not a final award or evidence of payment.",
+          "value": 5332500,
+          "status": "historical",
+          "currency": "USD",
+          "source_url": "https://law.resource.org/pub/us/case/reporter/F2/864/864.F2d.721.87-5998.html"
+        },
+        {
+          "kind": "awarded",
+          "basis": "District court's remittitur reduction of direct damages before the Eleventh Circuit vacated the award. Not a final award or evidence of payment.",
+          "value": 8710,
+          "status": "historical",
+          "currency": "USD",
+          "source_url": "https://law.resource.org/pub/us/case/reporter/F2/864/864.F2d.721.87-5998.html"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://law.resource.org/pub/us/case/reporter/F2/864/864.F2d.721.87-5998.html",
+          "kind": "opinion",
+          "title": "Landsman Packing Co., Inc. v. Continental Can Co., Inc., 864 F.2d 721",
+          "locator": "paras. 5–14, 23–28, 51–52"
+        }
+      ],
+      "limitations": "The opinion is a judicial opinion reproduced by law.resource.org, not an official circuit-hosted copy. The warranty holding was part of a broader contract appeal; the damages verdict was vacated for instructional error, not finally assessed under the warranty period alone.",
+      "text": "Cisco warrants that commencing from the date of shipment to Customer (but in case of resale by an authorized Cisco reseller, commencing not more than ninety (90) days after original shipment by Cisco), and continuing for a period of the longer of (a) ninety (90) days or (b) the software warranty period (if any) set forth in the warranty card accompanying the Product (if any): (a) the media on which the Software is furnished will be free of defects in materials and workmanship under normal use; and (b) the Software substantially conforms to its published specifications.",
+      "reference_clause": {
+        "clause_id": 60466,
+        "text": "Cisco warrants that commencing from the date of shipment to Customer (but in case of resale by an authorized Cisco reseller, commencing not more than ninety (90) days after original shipment by Cisco), and continuing for a period of the longer of (a) ninety (90) days or (b) the software warranty period (if any) set forth in the warranty card accompanying the Product (if any): (a) the media on which the Software is furnished will be free of defects in materials and workmanship under normal use; and (b) the Software substantially conforms to its published specifications."
+      },
+      "reviewed_source_url": "https://law.resource.org/pub/us/case/reporter/F2/864/864.F2d.721.87-5998.html",
+      "reviewed_record_sha256": "d13e2ce29d4adbc4dee3d900b6013498c5c77da794401e750444b500828d7edf"
+    },
+    {
+      "dispute_id": 2522889,
+      "clause_id": 60053,
+      "case_key": "meso-scale-roche-reverse-triangular-merger",
+      "case_name": "Meso Scale Diagnostics, LLC v. Roche Diagnostics GmbH",
+      "court": "Court of Chancery of the State of Delaware",
+      "docket": "C.A. No. 5589-VCP",
+      "decision_date": "2013-02-22",
+      "clause_type": "Change Of Control",
+      "issue": "Whether Roche’s reverse triangular merger with BioVeris transferred BioVeris’s license rights by operation of law under an anti-assignment clause, thereby requiring Meso’s consent.",
+      "similarity_basis": "Both address whether a merger or control transaction transfers licensed rights under anti-assignment language. CUAD clause 60053 expressly defines mergers, indirect control acquisitions, and substantial asset transfers as transfers.",
+      "clause_quote": "Except as expressly permitted hereunder or in Exhibit F hereto, neither party may transfer, assign or sublicense this Agreement, or any rights or obligations hereunder, whether by contract or by operation of law, except with the express written consent of the other party, and any attempted transfer, assignment or sublicense by a party in violation of this Section shall be void. For purposes of this Agreement, an \"transfer\" under this Section shall be deemed to include, without limitation, the following: (a) a merger or any other combination of an entity with another party (other than a reincorporation of Inktomi from the State of California to the State of Delaware), whether or not the entity is the surviving entity; (b) any transaction or series of transactions whereby a third party acquires direct or indirect power to control the management and policies of an entity, whether through the acquisition of voting securities, by contract, or otherwise; (c) in the case of Inktomi, the sale or other transfer of Inktomi's search engine business or any other substantial portion of Inktomi's assets (whether in a single transaction or series of transactions), or (d) the transfer of any rights or obligations in the course of a liquidation or other similar reorganization of an entity (other than a reincorporation of Inktomi from the State of California to the State of Delaware).",
+      "material_differences": "Meso’s §5.08 barred assignment by operation of law but lacked a change-of-control provision; the CUAD clause expressly enumerates mergers and control acquisitions. Meso concerned patent licenses and a reverse triangular merger in which the target survived; this example is an Inktomi–Microsoft software hosting agreement. The case is an analogy, not litigation of contract 107.",
+      "holding": "The court granted Roche summary judgment on Count I: the reverse triangular merger did not constitute an assignment by operation of law or otherwise under §5.08. The clause did not include a change-of-control trigger. Summary judgment on the separate field-of-use Count II was denied because the license was ambiguous and factual issues remained.",
+      "amounts": [],
+      "sources": [
+        {
+          "url": "https://courts.delaware.gov/opinions/download.aspx?ID=185600",
+          "kind": "opinion",
+          "title": "Meso Scale Diagnostics, LLC v. Roche Diagnostics GmbH, revised opinion",
+          "locator": "Pages 2 and 48–49 (summary judgment on Count I and interpretation of §5.08)."
+        }
+      ],
+      "limitations": "The 2013 opinion is a primary Delaware court source. Its ruling on Count I is distinct from the unresolved field-of-use claim; do not treat this as a universal merger rule.",
+      "text": "Except as expressly permitted hereunder or in Exhibit F hereto, neither party may transfer, assign or sublicense this Agreement, or any rights or obligations hereunder, whether by contract or by operation of law, except with the express written consent of the other party, and any attempted transfer, assignment or sublicense by a party in violation of this Section shall be void. For purposes of this Agreement, an \"transfer\" under this Section shall be deemed to include, without limitation, the following: (a) a merger or any other combination of an entity with another party (other than a reincorporation of Inktomi from the State of California to the State of Delaware), whether or not the entity is the surviving entity; (b) any transaction or series of transactions whereby a third party acquires direct or indirect power to control the management and policies of an entity, whether through the acquisition of voting securities, by contract, or otherwise; (c) in the case of Inktomi, the sale or other transfer of Inktomi's search engine business or any other substantial portion of Inktomi's assets (whether in a single transaction or series of transactions), or (d) the transfer of any rights or obligations in the course of a liquidation or other similar reorganization of an entity (other than a reincorporation of Inktomi from the State of California to the State of Delaware).",
+      "reference_clause": {
+        "clause_id": 60053,
+        "text": "Except as expressly permitted hereunder or in Exhibit F hereto, neither party may transfer, assign or sublicense this Agreement, or any rights or obligations hereunder, whether by contract or by operation of law, except with the express written consent of the other party, and any attempted transfer, assignment or sublicense by a party in violation of this Section shall be void. For purposes of this Agreement, an \"transfer\" under this Section shall be deemed to include, without limitation, the following: (a) a merger or any other combination of an entity with another party (other than a reincorporation of Inktomi from the State of California to the State of Delaware), whether or not the entity is the surviving entity; (b) any transaction or series of transactions whereby a third party acquires direct or indirect power to control the management and policies of an entity, whether through the acquisition of voting securities, by contract, or otherwise; (c) in the case of Inktomi, the sale or other transfer of Inktomi's search engine business or any other substantial portion of Inktomi's assets (whether in a single transaction or series of transactions), or (d) the transfer of any rights or obligations in the course of a liquidation or other similar reorganization of an entity (other than a reincorporation of Inktomi from the State of California to the State of Delaware)."
+      },
+      "reviewed_source_url": "https://courts.delaware.gov/opinions/download.aspx?ID=185600",
+      "reviewed_record_sha256": "c364d52aac9e7f0d79c739f3b6b003814f6a7f68d8526f7450ff63db3e27e64d"
+    },
+    {
+      "dispute_id": 2522897,
+      "clause_id": 60014,
+      "case_key": "metropolitan-life-v-noble-lowndes-1994",
+      "case_name": "Metropolitan Life Insurance Co. v. Noble Lowndes International, Inc.",
+      "court": "New York Court of Appeals",
+      "docket": null,
+      "decision_date": "1994-10-25",
+      "clause_type": "Cap On Liability",
+      "issue": "Whether a software vendor's consequential-damages limitation and carveout for intentional misrepresentations, willful acts, or gross negligence allowed a customer to recover its large lost-savings and lost-profit claim after deliberate nonperformance motivated by the vendor's economic self-interest.",
+      "similarity_basis": "Both are negotiated commercial-contract exclusions of consequential damages and lost profits, including when a party was aware of the possibility of such loss.",
+      "clause_quote": "IN NO EVENT SHALL EITHER PARTY BE LIABLE TO THE OTHER PARTY FOR ANY INCIDENTAL, CONSEQUENTIAL, INDIRECT, SPECIAL, OR PUNITIVE DAMAGES (INCLUDING, BUT NOT LIMITED TO, LOST PROFITS, BUSINESS INTERRUPTION, LOSS OF BUSINESS INFORMATION OR OTHER PECUNIARY LOSS) REGARDLESS OF WHETHER SUCH LIABILITY IS BASED ON BREACH OF CONTRACT, TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY, BREACH OF WARRANTIES, FAILURE OF ESSENTIAL PURPOSE OR OTHERWISE AND EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.",
+      "material_differences": "Noble Lowndes concerned a software customization contract, an exception for intentional misrepresentations/willful acts/gross negligence, and intentional abandonment motivated by economic self-interest; CUAD clause 60014 expressly excludes lost profits and covers several theories but does not state that exception. Noble Lowndes construed its own contract under New York law; no outcome is inferred for CUAD clause 60014.",
+      "holding": "The Court of Appeals held ordinary intentional nonperformance for economic self-interest did not trigger the contract's willful-acts exception; the consequential-damages limitation remained enforceable. It affirmed the Appellate Division's reduction of the jury's $3.961 million verdict to the $204,000 paid for partial performance, plus interest and costs.",
+      "amounts": [
+        {
+          "kind": "awarded",
+          "basis": "Jury verdict including $581,000 cover damages and $2,807,000 lost savings; Appellate Division reduced it, and the Court of Appeals affirmed the reduction. Not a final recovery or evidence of payment.",
+          "value": 3961000,
+          "status": "historical",
+          "currency": "USD",
+          "source_url": "https://openjurist.org/84/ny2d/430/metropolitan-life-insurance-v-noble-lowndes-international-inc-2252995"
+        },
+        {
+          "kind": "awarded",
+          "basis": "Appellate Division reduced the award to the $204,000 actually paid to the vendor for partial performance, plus interest, costs and disbursements; Court of Appeals affirmed. Payment of the judgment itself is unknown.",
+          "value": 204000,
+          "status": "affirmed",
+          "currency": "USD",
+          "source_url": "https://openjurist.org/84/ny2d/430/metropolitan-life-insurance-v-noble-lowndes-international-inc-2252995"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://openjurist.org/84/ny2d/430/metropolitan-life-insurance-v-noble-lowndes-international-inc-2252995",
+          "kind": "opinion",
+          "title": "84 N.Y.2d 430, Metropolitan Life Insurance Co. v. Noble Lowndes International, Inc.",
+          "locator": "paras. 3–9, 15–21; especially damages and outcome at paras. 7–9, 18–21"
+        }
+      ],
+      "limitations": "The opinion is a public-domain judicial text reproduced by OpenJurist, not an official court-hosted copy. The Court upheld the damages limitation against intentional economic nonperformance on this record; it did not establish a universal rule that all willfulness or gross-negligence exceptions are ineffective. No payment evidence identified.",
+      "text": "IN NO EVENT SHALL EITHER PARTY BE LIABLE TO THE OTHER PARTY FOR ANY INCIDENTAL, CONSEQUENTIAL, INDIRECT, SPECIAL, OR PUNITIVE DAMAGES (INCLUDING, BUT NOT LIMITED TO, LOST PROFITS, BUSINESS INTERRUPTION, LOSS OF BUSINESS INFORMATION OR OTHER PECUNIARY LOSS) REGARDLESS OF WHETHER SUCH LIABILITY IS BASED ON BREACH OF CONTRACT, TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY, BREACH OF WARRANTIES, FAILURE OF ESSENTIAL PURPOSE OR OTHERWISE AND EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.",
+      "reference_clause": {
+        "clause_id": 60014,
+        "text": "IN NO EVENT SHALL EITHER PARTY BE LIABLE TO THE OTHER PARTY FOR ANY INCIDENTAL, CONSEQUENTIAL, INDIRECT, SPECIAL, OR PUNITIVE DAMAGES (INCLUDING, BUT NOT LIMITED TO, LOST PROFITS, BUSINESS INTERRUPTION, LOSS OF BUSINESS INFORMATION OR OTHER PECUNIARY LOSS) REGARDLESS OF WHETHER SUCH LIABILITY IS BASED ON BREACH OF CONTRACT, TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY, BREACH OF WARRANTIES, FAILURE OF ESSENTIAL PURPOSE OR OTHERWISE AND EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES."
+      },
+      "reviewed_source_url": "https://openjurist.org/84/ny2d/430/metropolitan-life-insurance-v-noble-lowndes-international-inc-2252995",
+      "reviewed_record_sha256": "64d0a914d28013a0ec0ed41a074cf555e36dd26cb0eba474f29b0ee83f93bc15"
+    },
+    {
+      "dispute_id": 2522900,
+      "clause_id": 59913,
+      "case_key": "ppg-guardian-patent-license-statutory-merger",
+      "case_name": "PPG Industries, Inc. v. Guardian Industries Corp.",
+      "court": "United States Court of Appeals for the Sixth Circuit",
+      "docket": "Nos. 77-3166, 77-3167",
+      "decision_date": "1979-05-04",
+      "clause_type": "Anti-Assignment",
+      "issue": "Whether a surviving corporation in a statutory merger acquired nontransferable patent-license rights of the constituent licensee, and whether a separate stock-control termination clause applied.",
+      "similarity_basis": "Both require licensor consent to transfer a license/agreement, which frames whether an organizational transaction shifts license rights.",
+      "clause_quote": "This Agreement may not be assigned by Licensee without the consent of Licensor which consent shall not be unreasonably withheld.",
+      "material_differences": "PPG involved statutory merger of patent licensee and a separately worded stock-control termination trigger; this CUAD text is a trademark license and lacks merger/operation-of-law language.",
+      "holding": "The Sixth Circuit held the patent license rights personal and nontransferable; merger into Guardian transferred them in violation of the agreement, and the separate change-of-control clause applied to the two PPG patents. It reversed the dismissal of PPG’s infringement case and affirmed rejection of Guardian’s defense under a different equipment license.",
+      "amounts": [],
+      "sources": [
+        {
+          "url": "https://law.resource.org/pub/us/case/reporter/F2/597/597.F2d.1090.77-3167.77-3166.html",
+          "kind": "opinion",
+          "title": "PPG Industries, Inc. v. Guardian Industries Corp., 597 F.2d 1090 (6th Cir. 1979)",
+          "locator": "Opinion text, paras. 9–14, 25–36, 38–40; especially paras. 30–36 and disposition."
+        }
+      ],
+      "limitations": "The full opinion is available in a Public.Resource.Org case-law reproduction; this search did not locate an official-host Sixth Circuit PDF. It reproduces the court's opinion, including caption, docket, decision date, reasoning and mandate. No later proceedings or recovery are asserted.",
+      "text": "This Agreement may not be assigned by Licensee without the consent of Licensor which consent shall not be unreasonably withheld.",
+      "reference_clause": {
+        "clause_id": 59913,
+        "text": "This Agreement may not be assigned by Licensee without the consent of Licensor which consent shall not be unreasonably withheld."
+      },
+      "reviewed_source_url": "https://law.resource.org/pub/us/case/reporter/F2/597/597.F2d.1090.77-3167.77-3166.html",
+      "reviewed_record_sha256": "615207f0ee8cfa95e9d901de6d2f352a2988e6a3ae8315608523ad74b2a319c7"
+    },
+    {
+      "dispute_id": 2522900,
+      "clause_id": 59914,
+      "case_key": "ppg-guardian-patent-license-statutory-merger",
+      "case_name": "PPG Industries, Inc. v. Guardian Industries Corp.",
+      "court": "United States Court of Appeals for the Sixth Circuit",
+      "docket": "Nos. 77-3166, 77-3167",
+      "decision_date": "1979-05-04",
+      "clause_type": "Change Of Control",
+      "issue": "Whether a surviving corporation in a statutory merger acquired nontransferable patent-license rights of the constituent licensee, and whether a separate stock-control termination clause applied.",
+      "similarity_basis": "Both address the consequences of ownership/control changes: PPG applied a narrow majority-stock termination provision; this clause has a conditional consent exception for a licensee change of control.",
+      "clause_quote": "Notwithstanding the foregoing, no such consent of Licensor is required under this Agreement in the event of a Change of Control of Licensee so long as: (a) the resulting, surviving or transferee Person assumes all the obligations of the Licensee by operation of Law or pursuant to an agreement in form and substance reasonably satisfactory to the Licensor; and (b) the licenses granted herein shall not be transferrable or sublicensable to Affiliates of such Person unless such Affiliates were Affiliates of Licensee prior to such Change of Control.",
+      "material_differences": "PPG's trigger was a majority stock shift to specified automotive/glass manufacturers; clause 59914 allows change of control if the successor assumes obligations and affiliate license rights remain constrained. Different patent/trademark rights and jurisdictions.",
+      "holding": "The Sixth Circuit held the patent license rights personal and nontransferable; merger into Guardian transferred them in violation of the agreement, and the separate change-of-control clause applied to the two PPG patents. It reversed the dismissal of PPG’s infringement case and affirmed rejection of Guardian’s defense under a different equipment license.",
+      "amounts": [],
+      "sources": [
+        {
+          "url": "https://law.resource.org/pub/us/case/reporter/F2/597/597.F2d.1090.77-3167.77-3166.html",
+          "kind": "opinion",
+          "title": "PPG Industries, Inc. v. Guardian Industries Corp., 597 F.2d 1090 (6th Cir. 1979)",
+          "locator": "Opinion text, paras. 9–14, 25–36, 38–40; especially paras. 30–36 and disposition."
+        }
+      ],
+      "limitations": "The full opinion is available in a Public.Resource.Org case-law reproduction; this search did not locate an official-host Sixth Circuit PDF. It reproduces the court's opinion, including caption, docket, decision date, reasoning and mandate. No later proceedings or recovery are asserted.",
+      "text": "Notwithstanding the foregoing, no such consent of Licensor is required under this Agreement in the event of a Change of Control of Licensee so long as: (a) the resulting, surviving or transferee Person assumes all the obligations of the Licensee by operation of Law or pursuant to an agreement in form and substance reasonably satisfactory to the Licensor; and (b) the licenses granted herein shall not be transferrable or sublicensable to Affiliates of such Person unless such Affiliates were Affiliates of Licensee prior to such Change of Control.",
+      "reference_clause": {
+        "clause_id": 59914,
+        "text": "Notwithstanding the foregoing, no such consent of Licensor is required under this Agreement in the event of a Change of Control of Licensee so long as: (a) the resulting, surviving or transferee Person assumes all the obligations of the Licensee by operation of Law or pursuant to an agreement in form and substance reasonably satisfactory to the Licensor; and (b) the licenses granted herein shall not be transferrable or sublicensable to Affiliates of such Person unless such Affiliates were Affiliates of Licensee prior to such Change of Control."
+      },
+      "reviewed_source_url": "https://law.resource.org/pub/us/case/reporter/F2/597/597.F2d.1090.77-3167.77-3166.html",
+      "reviewed_record_sha256": "615207f0ee8cfa95e9d901de6d2f352a2988e6a3ae8315608523ad74b2a319c7"
+    },
+    {
+      "dispute_id": 2522904,
+      "clause_id": 62861,
+      "case_key": "rolland-rang-v-valleau-1999",
+      "case_name": "Rolland Rang and Irene Rang v. Robert J. Valleau, Jr. and Sandra K. Valleau",
+      "court": "Michigan Court of Appeals",
+      "docket": "Court of Appeals No. 205235; Cheboygan Circuit Court No. 96-005658 CH",
+      "decision_date": "1999-02-23",
+      "clause_type": "Rofr/Rofo/Rofn",
+      "issue": "Whether sellers breached an addendum's right of first refusal by failing to disclose the bona fide terms of a property exchange, and whether $30,000 damages were supported.",
+      "similarity_basis": "Both grant a pre-sale election right keyed to a bona fide offer and disclosure of actual economic terms.",
+      "clause_quote": "If you or your owners propose to sell the Franchised Restaurant (or its assets) or a controlling interest in the ownership of you as defined in Paragraph XVIII, you or your owners will obtain and deliver a bona fide, executed written offer to purchase same to us, which shall, for a period of thirty (30) days from the date of delivery of such offer to us, have the right, exercisable by written notice to you or your owners, to purchase the Franchised Restaurant, (its assets) or an ownership interest in you for the price and on the terms and conditions contained in such offer, provided that we may substitute cash for any form of payment proposed in such offer.",
+      "material_differences": "Rang concerned nondisclosure of a real-property exchange under an addendum; this CUAD clause governs a franchise business or ownership sale, gives a 30-day election window, and permits cash substitution. Rang was not a franchise dispute.",
+      "holding": "The court affirmed a bench-trial finding that sellers failed to present a bona fide offer reflecting the actual transaction and affirmed $30,000 damages based on testimony valuing the remaining property.",
+      "amounts": [
+        {
+          "kind": "awarded",
+          "basis": "Trial damages award affirmed on appeal; not evidence of payment.",
+          "value": 30000,
+          "status": "affirmed",
+          "currency": "USD",
+          "source_url": "https://www.courts.michigan.gov/siteassets/case-documents/uploads/opinions/final/coa/19990223_C205235%280029%29_205235.OPN.PDF"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.courts.michigan.gov/siteassets/case-documents/uploads/opinions/final/coa/19990223_C205235%280029%29_205235.OPN.PDF",
+          "kind": "opinion",
+          "title": "Rolland Rang v. Valleau, Court of Appeals No. 205235",
+          "locator": "pp. 1-2"
+        }
+      ],
+      "limitations": "Unpublished, Michigan-specific opinion. It establishes an affirmed award, not payment. Analogy only; no CUAD contract litigation claim.",
+      "text": "If you or your owners propose to sell the Franchised Restaurant (or its assets) or a controlling interest in the ownership of you as defined in Paragraph XVIII, you or your owners will obtain and deliver a bona fide, executed written offer to purchase same to us, which shall, for a period of thirty (30) days from the date of delivery of such offer to us, have the right, exercisable by written notice to you or your owners, to purchase the Franchised Restaurant, (its assets) or an ownership interest in you for the price and on the terms and conditions contained in such offer, provided that we may substitute cash for any form of payment proposed in such offer.",
+      "reference_clause": {
+        "clause_id": 62861,
+        "text": "If you or your owners propose to sell the Franchised Restaurant (or its assets) or a controlling interest in the ownership of you as defined in Paragraph XVIII, you or your owners will obtain and deliver a bona fide, executed written offer to purchase same to us, which shall, for a period of thirty (30) days from the date of delivery of such offer to us, have the right, exercisable by written notice to you or your owners, to purchase the Franchised Restaurant, (its assets) or an ownership interest in you for the price and on the terms and conditions contained in such offer, provided that we may substitute cash for any form of payment proposed in such offer."
+      },
+      "reviewed_source_url": "https://www.courts.michigan.gov/siteassets/case-documents/uploads/opinions/final/coa/19990223_C205235%280029%29_205235.OPN.PDF",
+      "reviewed_record_sha256": "e503411edb820f9f1fa4eed1a30d910ec990e7c14182e7774e9518564939bd83"
+    },
+    {
+      "dispute_id": 2522903,
+      "clause_id": 64061,
+      "case_key": "siga-v-pharmathene-2015",
+      "case_name": "SIGA Technologies, Inc. v. PharmAthene, Inc.",
+      "court": "Supreme Court of Delaware",
+      "docket": "No. 20, 2015; C.A. No. 2627-VCP",
+      "decision_date": "2015-12-23",
+      "clause_type": "Rofr/Rofo/Rofn",
+      "issue": "Whether lump-sum expectation damages could follow SIGA's bad-faith breach of contractual promises to negotiate a license consistent with an agreed term sheet.",
+      "similarity_basis": "Both require exclusive good-faith negotiations aimed at a later definitive commercial license agreement.",
+      "clause_quote": "Promptly upon receipt of notice from Pfizer, Exact and Pfizer shall engage in exclusive good faith negotiations to enter into a definitive written agreement for the Ex-US Commercial Rights.",
+      "material_differences": "SIGA involved signed agreements with a detailed license term sheet and an adjudicated bad-faith breach; the CUAD text establishes notice-triggered negotiations and shows no breach or litigation.",
+      "holding": "Supreme Court affirmed the remand award; expectation damages were available upon reasonable certainty that the parties would have reached agreement but for bad-faith negotiations.",
+      "amounts": [
+        {
+          "kind": "awarded",
+          "basis": "Approximate final Chancery judgment including prejudgment interest, affirmed; distinct from $113m damages component.",
+          "value": 195000000,
+          "status": "affirmed",
+          "currency": "USD",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1010086/000101008617000005/siga-20161231x10k.htm",
+          "approximate": true
+        },
+        {
+          "kind": "paid",
+          "basis": "Issuer reports aggregate payment fully satisfied judgment, including postjudgment interest.",
+          "value": 217000000,
+          "status": "reported_paid",
+          "currency": "USD",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1010086/000101008617000005/siga-20161231x10k.htm"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://courts.delaware.gov/opinions/download.aspx?ID=234170",
+          "kind": "opinion",
+          "title": "SIGA v. PharmAthene, No. 20, 2015",
+          "locator": "pp. 1-3"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1010086/000101008617000005/siga-20161231x10k.htm",
+          "kind": "sec_filing",
+          "title": "SIGA 2016 Form 10-K",
+          "locator": "Legal Proceedings, lines 219-222"
+        }
+      ],
+      "limitations": "Analogy only. Payment amount comes from issuer SEC filing, not inference from award.",
+      "text": "Promptly upon receipt of notice from Pfizer, Exact and Pfizer shall engage in exclusive good faith negotiations to enter into a definitive written agreement for the Ex-US Commercial Rights.",
+      "reference_clause": {
+        "clause_id": 64061,
+        "text": "Promptly upon receipt of notice from Pfizer, Exact and Pfizer shall engage in exclusive good faith negotiations to enter into a definitive written agreement for the Ex-US Commercial Rights."
+      },
+      "reviewed_source_url": "https://courts.delaware.gov/opinions/download.aspx?ID=234170",
+      "reviewed_record_sha256": "fc9926c989f53b85cbe8c3bee8b5643eeeaefa5e672caef40276fe590d901dd2"
+    },
+    {
+      "dispute_id": 2522896,
+      "clause_id": 60379,
+      "case_key": "sommer-v-federal-signal-1992",
+      "case_name": "Sommer v. Federal Signal Corp.",
+      "court": "New York Court of Appeals",
+      "docket": "No. 123",
+      "decision_date": "1992-05-12",
+      "clause_type": "Uncapped Liability",
+      "issue": "Whether contractual exculpation and a nominal liquidated-damages cap could bar claims arising from a fire-alarm company's alleged negligent and grossly negligent monitoring failure that let a skyscraper fire spread.",
+      "similarity_basis": "Both place gross negligence outside a damages-limitation protection: Sommer refused to apply the clause to grossly negligent conduct, and CUAD clause 60379 expressly makes gross negligence and willful misconduct exceptions to its consequential-damages exclusion.",
+      "clause_quote": "Except for liability for (i) breach of the confidentiality obligations described in Article 14, (ii) misappropriation or infringement by a Party of the other Party's Intellectual Property Rights, or (iii) gross negligence or willful misconduct:\n\n(a) IN NO EVENT SHALL A PARTY BE LIABLE FOR ANY PUNITIVE, EXEMPLARY, INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES OR EXPENSES, INCLUDING LOSS OF PROFITS, REVENUE, DATA, OR USE, WHETHER IN AN ACTION IN CONTRACT OR TORT (INCLUDING ERRORS OR OMISSIONS OR BREACH OF WARRANTY), EVEN IF SUCH PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES;",
+      "material_differences": "Sommer involved a life-safety alarm monitoring service, a fire, a clause purporting to exculpate negligence plus a $250-or-10%-fee liquidated-damages cap, and only a triable gross-negligence issue; CUAD clause 60379 is a biotech supply agreement's consequential-damages exclusion with explicit exceptions. Sommer did not determine liability or a recovery amount.",
+      "holding": "The Court of Appeals held that the clause would not bar recovery for grossly negligent conduct and that the evidence raised a triable issue, so summary judgment for the alarm company was properly denied. It also addressed contribution claims, distinguishing direct liability to the customer from contribution rights of other parties.",
+      "amounts": [
+        {
+          "kind": "cap",
+          "basis": "Holmes argued its liability should be limited to USD55.50 (sectionIII). This is a disputed contractual limit, not an award; gross negligence remained a triable issue.",
+          "value": 55.5,
+          "status": "contract_term",
+          "currency": "USD",
+          "source_url": "https://www.law.cornell.edu/nyctap/079_0540.htm"
+        },
+        {
+          "kind": "cap",
+          "basis": "One branch of the lesser-of USD250 or10percent of annual service charge formula (sectionI); not the actual asserted55.50limit or a payment. Non-additive.",
+          "value": 250,
+          "status": "contract_term",
+          "currency": "USD",
+          "source_url": "https://www.law.cornell.edu/nyctap/079_0540.htm"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.law.cornell.edu/nyctap/079_0540.htm",
+          "kind": "opinion",
+          "title": "Sommer v. Federal Signal Corp., 79 N.Y.2d 540",
+          "locator": "pp. 540–555; contract cap and procedural history at pp. 547–549; gross-negligence/public-policy discussion at pp. 553–555"
+        }
+      ],
+      "limitations": "This is a procedural gross-negligence exception case, not a damages verdict. The opinion's rule arose in a public-safety alarm context and should not be treated as categorical invalidation of all commercial caps or as a finding about the CUAD clause.",
+      "text": "Except for liability for (i) breach of the confidentiality obligations described in Article 14, (ii) misappropriation or infringement by a Party of the other Party's Intellectual Property Rights, or (iii) gross negligence or willful misconduct:\n\n(a) IN NO EVENT SHALL A PARTY BE LIABLE FOR ANY PUNITIVE, EXEMPLARY, INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES OR EXPENSES, INCLUDING LOSS OF PROFITS, REVENUE, DATA, OR USE, WHETHER IN AN ACTION IN CONTRACT OR TORT (INCLUDING ERRORS OR OMISSIONS OR BREACH OF WARRANTY), EVEN IF SUCH PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES;",
+      "reference_clause": {
+        "clause_id": 60379,
+        "text": "Except for liability for (i) breach of the confidentiality obligations described in Article 14, (ii) misappropriation or infringement by a Party of the other Party's Intellectual Property Rights, or (iii) gross negligence or willful misconduct:\n\n(a) IN NO EVENT SHALL A PARTY BE LIABLE FOR ANY PUNITIVE, EXEMPLARY, INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES OR EXPENSES, INCLUDING LOSS OF PROFITS, REVENUE, DATA, OR USE, WHETHER IN AN ACTION IN CONTRACT OR TORT (INCLUDING ERRORS OR OMISSIONS OR BREACH OF WARRANTY), EVEN IF SUCH PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES;"
+      },
+      "reviewed_source_url": "https://www.law.cornell.edu/nyctap/079_0540.htm",
+      "reviewed_record_sha256": "bf9c1f936ee9bdb05cfa2703676b823d27f45effad0786e7b26b501b359574cd"
+    },
+    {
+      "dispute_id": 2522887,
+      "clause_id": 60215,
+      "case_key": "truck-rent-a-center-v-puritan-farms-1977",
+      "case_name": "Truck Rent-A-Center, Inc. v. Puritan Farms 2nd, Inc.",
+      "court": "New York Court of Appeals",
+      "docket": null,
+      "decision_date": "1977-02-24",
+      "clause_type": "Liquidated Damages",
+      "issue": "Whether an early-termination lease damages formula based on remaining rent less a stipulated 50% re-rental value was an enforceable liquidated-damages clause or an unlawful penalty.",
+      "similarity_basis": "Both clauses fix a pre-agreed monetary consequence triggered by breach and expressly frame it as liquidated damages; both use a formula rather than post-breach proof of each loss.",
+      "clause_quote": "If HealthGate fails to complete the System development by the System             Completion Date, unless such failure results from the Publishers'             default in performing its obligations under this Agreement or from             an extension of time agreed in writing, the Publishers may in their             discretion notify HealthGate accordingly, and if such failure is not             remedied within 28 calendar days, HealthGate, recognising the loss             caused to the Publishers, will on demand from the Publishers pay to             the Publishers a sum calculated at the rate of 1% of the value of             the contract in respect of every 28 days which elapse from the             System Completion Date to the actual date of completion of the             System. Such sums of money will be paid by HealthGate to the             Publishers not as a penalty but as and for the ascertained and             liquidated damages owing and payable by HealthGate to the Publishers             by reason of such failure to meet the System Completion Date.",
+      "material_differences": "Truck Rent was a seven-year lease of 25 specialized milk trucks; its formula covered early termination and credited a stipulated 50% re-rental value. CUAD clause 60215 instead assesses delay damages at 1% of the contract value per 28 days after a cure window. Different commercial context and formula; this is an analogy only.",
+      "holding": "The Court of Appeals held the formula enforceable: expected loss was difficult to estimate at contracting, and the stipulated amount reasonably related to probable harm from idled, specialized trucks, uncertainty of re-rental/resale, storage, maintenance, and financing.",
+      "amounts": [
+        {
+          "kind": "awarded",
+          "basis": "Trial court liquidated-damages award at paragraph7, affirmed. Actual payment is not established.",
+          "value": 88677.6,
+          "status": "affirmed",
+          "currency": "USD",
+          "source_url": "https://openjurist.org/41/ny2d/420/truck-rent-a-center-inc-v-puritan-farms-2nd-inc-2592506"
+        },
+        {
+          "kind": "judicially_reported",
+          "basis": "Later court comparison figure at paragraph13; its difference from the paragraph7 award is not reconciled. Not an additional award or proof of payment.",
+          "value": 92341.79,
+          "status": "unreconciled",
+          "currency": "USD",
+          "source_url": "https://openjurist.org/41/ny2d/420/truck-rent-a-center-inc-v-puritan-farms-2nd-inc-2592506"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://openjurist.org/41/ny2d/420/truck-rent-a-center-inc-v-puritan-farms-2nd-inc-2592506",
+          "kind": "opinion",
+          "title": "41 N.Y.2d 420, Truck Rent-A-Center, Inc. v. Puritan Farms 2nd, Inc.",
+          "locator": "paras. 3, 7–15; opinion reproduces Article 16 at paras. 18–22"
+        }
+      ],
+      "limitations": "Opinion text is reproduced by OpenJurist rather than hosted on the New York courts site. Its reported trial calculation ($88,677.60) and its later comparison figure ($92,341.79) are separately recorded because the opinion contains both; neither establishes payment. No exhaustive later appellate-history audit was performed.",
+      "text": "If HealthGate fails to complete the System development by the System             Completion Date, unless such failure results from the Publishers'             default in performing its obligations under this Agreement or from             an extension of time agreed in writing, the Publishers may in their             discretion notify HealthGate accordingly, and if such failure is not             remedied within 28 calendar days, HealthGate, recognising the loss             caused to the Publishers, will on demand from the Publishers pay to             the Publishers a sum calculated at the rate of 1% of the value of             the contract in respect of every 28 days which elapse from the             System Completion Date to the actual date of completion of the             System. Such sums of money will be paid by HealthGate to the             Publishers not as a penalty but as and for the ascertained and             liquidated damages owing and payable by HealthGate to the Publishers             by reason of such failure to meet the System Completion Date.",
+      "reference_clause": {
+        "clause_id": 60215,
+        "text": "If HealthGate fails to complete the System development by the System             Completion Date, unless such failure results from the Publishers'             default in performing its obligations under this Agreement or from             an extension of time agreed in writing, the Publishers may in their             discretion notify HealthGate accordingly, and if such failure is not             remedied within 28 calendar days, HealthGate, recognising the loss             caused to the Publishers, will on demand from the Publishers pay to             the Publishers a sum calculated at the rate of 1% of the value of             the contract in respect of every 28 days which elapse from the             System Completion Date to the actual date of completion of the             System. Such sums of money will be paid by HealthGate to the             Publishers not as a penalty but as and for the ascertained and             liquidated damages owing and payable by HealthGate to the Publishers             by reason of such failure to meet the System Completion Date."
+      },
+      "reviewed_source_url": "https://openjurist.org/41/ny2d/420/truck-rent-a-center-inc-v-puritan-farms-2nd-inc-2592506",
+      "reviewed_record_sha256": "da70b628aa49c95540ae15024c6840f3ccef2ece53f4f0987978bcc99eaace8e"
+    },
+    {
+      "dispute_id": 2522901,
+      "clause_id": 60460,
+      "case_key": "vernor-autodesk-software-copy-ownership",
+      "case_name": "Vernor v. Autodesk, Inc.",
+      "court": "United States Court of Appeals for the Ninth Circuit",
+      "docket": "No. 09-35969; D.C. No. 2:07-cv-01189-RAJ",
+      "decision_date": "2010-09-10",
+      "clause_type": "Anti-Assignment",
+      "issue": "Whether Autodesk's customers were owners or licensees of software copies subject to use and transfer restrictions, affecting resale rights under copyright law.",
+      "similarity_basis": "Both contain express restrictions on transferring software-related rights and using the software in a secondhand context.",
+      "clause_quote": "Except as otherwise expressly provided under this Agreement, Customer shall have no right, and Customer specifically agrees not to:\n\n(i) transfer, assign or sublicense its license rights to any other person or entity, or use the Software on unauthorized or secondhand Cisco equipment, and Customer acknowledges that any attempted transfer, assignment, sublicense or use shall be void;",
+      "material_differences": "Vernor's suit involved resale of lawfully acquired physical copies; clause 60460 bars transfer of license rights and use on unauthorized or secondhand Cisco equipment. Distinct facts and no ruling on the CUAD clause.",
+      "holding": "The Ninth Circuit held Autodesk's direct customers were licensees rather than owners because Autodesk retained title and imposed significant use and transfer restrictions; it vacated the summary judgment for Vernor and remanded.",
+      "amounts": [],
+      "sources": [
+        {
+          "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2010/09/10/09-35969.pdf",
+          "kind": "opinion",
+          "title": "Vernor v. Autodesk, Inc.",
+          "locator": "Pages 1–3, 12–16; opening summary and licensee/ownership test."
+        }
+      ],
+      "limitations": "Official Ninth Circuit PDF reviewed. The opinion vacates and remands; it supplies no final dollar outcome.",
+      "text": "Except as otherwise expressly provided under this Agreement, Customer shall have no right, and Customer specifically agrees not to:\n\n(i) transfer, assign or sublicense its license rights to any other person or entity, or use the Software on unauthorized or secondhand Cisco equipment, and Customer acknowledges that any attempted transfer, assignment, sublicense or use shall be void;",
+      "reference_clause": {
+        "clause_id": 60460,
+        "text": "Except as otherwise expressly provided under this Agreement, Customer shall have no right, and Customer specifically agrees not to:\n\n(i) transfer, assign or sublicense its license rights to any other person or entity, or use the Software on unauthorized or secondhand Cisco equipment, and Customer acknowledges that any attempted transfer, assignment, sublicense or use shall be void;"
+      },
+      "reviewed_source_url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2010/09/10/09-35969.pdf",
+      "reviewed_record_sha256": "56c35271aa36c142f39e4e3892efbea48ef132873ea7728b848f9407b07d89f7"
+    },
+    {
+      "dispute_id": 2522891,
+      "clause_id": 57478,
+      "case_key": "wood-v-duff-gordon-1917",
+      "case_name": "Wood v. Lucy, Lady Duff-Gordon",
+      "court": "New York Court of Appeals",
+      "docket": null,
+      "decision_date": "1917-12-04",
+      "clause_type": "Exclusivity",
+      "issue": "Whether an exclusive endorsement and design-marketing arrangement was unenforceable because the agent did not expressly promise to market the designer's endorsements and designs.",
+      "similarity_basis": "Both instruments make endorsement rights exclusive and tie the commercial arrangement to marketing the endorser's identity or endorsement.",
+      "clause_quote": "CONSULTANT hereby gives and grants to ADAMS GOLF the exclusive right and license to use CONSULTANT'S ENDORSEMENT in connection with the manufacture, sale, distribution, advertising and promotion of PRODUCT in the CONTRACT TERRITORY.",
+      "material_differences": "Wood gave the agent exclusive rights subject to the designer's approval and shared one-half of profits/revenues; this CUAD clause grants a golfer's endorsement license directly to Adams Golf. Wood implied reasonable marketing efforts from the overall writing; the clause alone does not show this CUAD agreement's effort obligations or breach.",
+      "holding": "The court implied a reasonable-efforts promise from the exclusive agency and the designer's right to half of the profits and revenues; the pleading survived demurrer.",
+      "amounts": [],
+      "sources": [
+        {
+          "url": "https://www.nycourts.gov/reporter/archives/wood_lucy.htm",
+          "kind": "opinion",
+          "title": "Wood v. Duff-Gordon, 222 N.Y. 88",
+          "locator": "Opinion of the Court, 222 N.Y. at 90-91"
+        }
+      ],
+      "limitations": "Analogy concerns exclusivity and implied efforts in an endorsement arrangement, not the enforceability or performance of CUAD contract 10. Wood resolved only pleading sufficiency; it supplies no final money outcome.",
+      "text": "CONSULTANT hereby gives and grants to ADAMS GOLF the exclusive right and license to use CONSULTANT'S ENDORSEMENT in connection with the manufacture, sale, distribution, advertising and promotion of PRODUCT in the CONTRACT TERRITORY.",
+      "reference_clause": {
+        "clause_id": 57478,
+        "text": "CONSULTANT hereby gives and grants to ADAMS GOLF the exclusive right and license to use CONSULTANT'S ENDORSEMENT in connection with the manufacture, sale, distribution, advertising and promotion of PRODUCT in the CONTRACT TERRITORY."
+      },
+      "reviewed_source_url": "https://www.nycourts.gov/reporter/archives/wood_lucy.htm",
+      "reviewed_record_sha256": "1d8817ced9f4d2400eb60007a3f47f039f5fed9271ff9f4ca243f9f088442772"
+    },
+    {
+      "dispute_id": 2522891,
+      "clause_id": 57480,
+      "case_key": "wood-v-duff-gordon-1917",
+      "case_name": "Wood v. Lucy, Lady Duff-Gordon",
+      "court": "New York Court of Appeals",
+      "docket": null,
+      "decision_date": "1917-12-04",
+      "clause_type": "Exclusivity",
+      "issue": "Whether an exclusive endorsement and design-marketing arrangement was unenforceable because the agent did not expressly promise to market the designer's endorsements and designs.",
+      "similarity_basis": "This clause likewise restricts a professional endorser from giving competing manufacturers access to the endorser's name and likeness during an exclusive commercial relationship.",
+      "clause_quote": "During the term of this Agreement, unless otherwise authorized at the sole discretion of ADAMS GOLF in writing, CONSULTANT shall not:   A.give the right to use or permit the use of CONSULTANT'S name, facsimile signature, nickname, voice or likeness to any other manufacturer or seller of PRODUCT;\n\nB.sponsor or endorse PRODUCT made or sold by any other manufacturer or seller; or\n\nC.serve as a CONSULTANT or advisor of any other manufacturer or seller of PRODUCT.",
+      "material_differences": "Wood concerned the agent's implied promise to exploit an exclusive marketing opportunity, while this clause imposes an express restriction on the golfer's competing endorsements. Different products, transaction structure, governing law, and procedural posture; no same-contract claim.",
+      "holding": "The court implied a reasonable-efforts promise from the exclusive agency and the designer's right to half of the profits and revenues; the pleading survived demurrer.",
+      "amounts": [],
+      "sources": [
+        {
+          "url": "https://www.nycourts.gov/reporter/archives/wood_lucy.htm",
+          "kind": "opinion",
+          "title": "Wood v. Duff-Gordon, 222 N.Y. 88",
+          "locator": "Opinion of the Court, 222 N.Y. at 90-91"
+        }
+      ],
+      "limitations": "Analogy concerns exclusivity and implied efforts in an endorsement arrangement, not the enforceability or performance of CUAD contract 10. Wood resolved only pleading sufficiency; it supplies no final money outcome.",
+      "text": "During the term of this Agreement, unless otherwise authorized at the sole discretion of ADAMS GOLF in writing, CONSULTANT shall not:   A.give the right to use or permit the use of CONSULTANT'S name, facsimile signature, nickname, voice or likeness to any other manufacturer or seller of PRODUCT;\n\nB.sponsor or endorse PRODUCT made or sold by any other manufacturer or seller; or\n\nC.serve as a CONSULTANT or advisor of any other manufacturer or seller of PRODUCT.",
+      "reference_clause": {
+        "clause_id": 57480,
+        "text": "During the term of this Agreement, unless otherwise authorized at the sole discretion of ADAMS GOLF in writing, CONSULTANT shall not:   A.give the right to use or permit the use of CONSULTANT'S name, facsimile signature, nickname, voice or likeness to any other manufacturer or seller of PRODUCT;\n\nB.sponsor or endorse PRODUCT made or sold by any other manufacturer or seller; or\n\nC.serve as a CONSULTANT or advisor of any other manufacturer or seller of PRODUCT."
+      },
+      "reviewed_source_url": "https://www.nycourts.gov/reporter/archives/wood_lucy.htm",
+      "reviewed_record_sha256": "1d8817ced9f4d2400eb60007a3f47f039f5fed9271ff9f4ca243f9f088442772"
+    }
+  ]
+}

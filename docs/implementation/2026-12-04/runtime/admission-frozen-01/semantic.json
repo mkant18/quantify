@@ -1,0 +1,326 @@
+{
+  "manifest_sha256": "091f8433674f6d5b2bd4c222e7f07bd378fad103eb2d57d8e8c512dd6a131a12",
+  "probe_sha256": "3bb35fe410ee00de957f799fd7dcf7a4be4abcd27b0d6554c175d76150e6e18f",
+  "policy": "frozen",
+  "endpoint": "/score",
+  "case": "semantic",
+  "server_pid": 38472,
+  "server_command": [
+    "C:\\Users\\micha\\AppData\\Roaming\\uv\\python\\cpython-3.13-windows-x86_64-none\\python.exe",
+    "-B",
+    "-m",
+    "eval.implementation_server",
+    "--manifest",
+    "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runs\\runtime-frozen-admission-01\\manifest.json",
+    "--port",
+    "8877",
+    "--receipt",
+    "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runtime\\admission-frozen-01\\receipt.json"
+  ],
+  "receipt": {
+    "candidate": "df7fd00e66e747027f5a657656754d2905daafd6",
+    "manifest_sha256": "091f8433674f6d5b2bd4c222e7f07bd378fad103eb2d57d8e8c512dd6a131a12",
+    "policy": "frozen",
+    "port": 8877
+  },
+  "memory_before": {
+    "server_rss_bytes": 73916416,
+    "system_available_bytes": 21513412608
+  },
+  "memory_after": {
+    "server_rss_bytes": 3798069248,
+    "system_available_bytes": 17634828288
+  },
+  "concurrency_scope": null,
+  "id": "ex_101",
+  "input_chars": 232,
+  "input_sha256": "a1a1ad73c16fe4bcc00fab0e99b639e16afeb08d43b53a3e96c758cf200109a3",
+  "wall_ms": 8688.639,
+  "results": [
+    {
+      "elapsed_ms": 8686.416,
+      "status": 200,
+      "body": {
+        "matched": true,
+        "pattern_id": 96,
+        "clause_type": "Exclusivity",
+        "pattern_label": "Exclusivity: wording family 3 (14 clauses)",
+        "similarity": 0.775,
+        "margin": 0.093,
+        "exemplar": "As described in Section 1(b) above, the Professional          has granted the company an exclusive worldwide right and license          to use his name, autograph, likeness, photographs, electronic media          depiction, signature and any other words, symbols or depiction's          (hereinafter the \"Professional's Image\") which will identify the          Professional to the public in connection with the advertising,           promotion, publicizing, sale and distribution of Haley apparel.",
+        "explanation": "Differs from the baseline: \"As described in Section 1(b) above,\" became \"CONSULTANT hereby gives and grants to ADAMS GOLF\"; \"Professional has granted the company an\" was removed; \"worldwide\" was removed; \"his name, autograph, likeness, photographs, electronic media depiction, signature and any other words, symbols or depiction's (hereinafter the \"Professional's Image\") which will identify the Professional to the public\" became \"CONSULTANT'S ENDORSEMENT\"; \"advertising, promotion, publicizing, sale\" became \"manufacture, sale, distribution, advertising\" (+2 more changes).",
+        "model_run": "SYNTHETIC-outcomes:2026-12-03",
+        "alternatives": [
+          {
+            "pattern_id": 94,
+            "label": "Exclusivity: wording family 1 (39 clauses)",
+            "member_count": 39,
+            "rate_per_contract_year": 0.022938133562123052,
+            "rate_interval_90": [
+              0.01778691081555768,
+              0.028551579899383443
+            ],
+            "severity_median": 525763.53672933
+          },
+          {
+            "pattern_id": 127,
+            "label": "Exclusivity: wording family 34 (11 clauses)",
+            "member_count": 11,
+            "rate_per_contract_year": 0.024125923197830457,
+            "rate_interval_90": [
+              0.018601322629493117,
+              0.03031472482403758
+            ],
+            "severity_median": 339604.64240506286
+          }
+        ],
+        "encoder_classification": {
+          "label": "Exclusivity",
+          "score": 0.647,
+          "backend": "encoder:legal-bert-base-cuad"
+        },
+        "verification": {
+          "status": "single_model",
+          "votes": {},
+          "reason": "spend_cap",
+          "summary": "Legal-BERT typed this Exclusivity. Cross-check skipped: monthly spend cap reached."
+        },
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "precedents": [
+          {
+            "case_key": "wood-v-duff-gordon-1917",
+            "clause_id": 57478,
+            "case_name": "Wood v. Lucy, Lady Duff-Gordon",
+            "court": "New York Court of Appeals",
+            "docket": null,
+            "decision_date": "1917-12-04",
+            "clause_type": "Exclusivity",
+            "similarity": 1.0,
+            "retrieval_basis": "clause_embedding",
+            "relationship": "analogous_different_agreement",
+            "different_agreement": true,
+            "similarity_basis": "Both instruments make endorsement rights exclusive and tie the commercial arrangement to marketing the endorser's identity or endorsement.",
+            "material_differences": "Wood gave the agent exclusive rights subject to the designer's approval and shared one-half of profits/revenues; this CUAD clause grants a golfer's endorsement license directly to Adams Golf. Wood implied reasonable marketing efforts from the overall writing; the clause alone does not show this CUAD agreement's effort obligations or breach.",
+            "holding": "The court implied a reasonable-efforts promise from the exclusive agency and the designer's right to half of the profits and revenues; the pleading survived demurrer.",
+            "amounts": [],
+            "sources": [
+              {
+                "url": "https://www.nycourts.gov/reporter/archives/wood_lucy.htm",
+                "kind": "opinion",
+                "title": "Wood v. Duff-Gordon, 222 N.Y. 88",
+                "locator": "Opinion of the Court, 222 N.Y. at 90-91"
+              }
+            ],
+            "limitations": "Analogy concerns exclusivity and implied efforts in an endorsement arrangement, not the enforceability or performance of CUAD contract 10. Wood resolved only pleading sufficiency; it supplies no final money outcome.",
+            "reference_clause": {
+              "clause_id": 57478,
+              "text": "CONSULTANT hereby gives and grants to ADAMS GOLF the exclusive right and license to use CONSULTANT'S ENDORSEMENT in connection with the manufacture, sale, distribution, advertising and promotion of PRODUCT in the CONTRACT TERRITORY."
+            },
+            "comparison_scope": "reviewed_reference_clause",
+            "draft_analysis": false
+          }
+        ],
+        "retrieval_status": {
+          "result": "found",
+          "coverage": "complete",
+          "reasons": []
+        },
+        "rate": {
+          "per_contract_year": 0.0635432387067697,
+          "interval_90": [
+            0.05361085253695834,
+            0.07443581373032493
+          ],
+          "interval_95": [
+            0.05233836620113578,
+            0.07659618687967493
+          ]
+        },
+        "severity": {
+          "median": 248321.9368627253,
+          "interval_90": [
+            179904.93750267697,
+            332367.84713960683
+          ]
+        },
+        "caveats": [
+          "SYNTHETIC outcomes: no public data links these clauses to disputes yet. The wording family is real (CUAD).",
+          "Association, not causation; unmeasured confounders remain.",
+          "Median loss is at the reference deal-size band, for amounts on basis awarded/paid.",
+          "Undisclosed/unknown amounts are assumed missing at random given deal size (disclosure is modelled on size); if undisclosed settlements differ in size, the median is biased in an unknown direction.",
+          "Non-monetary outcomes and other amount bases (claimed, legal costs) are excluded from severity.",
+          "'estimated' amounts are treated like disclosed ones.",
+          "Most disputes have no disclosed amount."
+        ],
+        "covariates_adjusted": [
+          "deal_size_band",
+          "governing_law",
+          "industry"
+        ],
+        "sources": {
+          "disputes": 114,
+          "contracts": 253
+        },
+        "spend": {
+          "run_id": "6348c303-6a03-4bf8-9761-304799d2409d",
+          "cost_usd": 0.0,
+          "calls": 0,
+          "by_model": [],
+          "cost_complete": true,
+          "accounting_status": "complete",
+          "attempts": 0,
+          "pending_stages": [],
+          "pending_attempts": 0,
+          "unknown_stages": [],
+          "unknown_attempts": 0
+        },
+        "trace": {
+          "schema": 1,
+          "run_id": "6348c303-6a03-4bf8-9761-304799d2409d",
+          "route": "/score",
+          "outcome": "ok",
+          "error": null,
+          "contract": {
+            "id": null,
+            "part": null,
+            "parts": null
+          },
+          "input": {
+            "chars": 232,
+            "sha256": "a1a1ad73c16fe4bcc00fab0e99b639e16afeb08d43b53a3e96c758cf200109a3"
+          },
+          "models": {
+            "type": "encoder:legal-bert-base-cuad",
+            "embed": "Qwen/Qwen3-Embedding-0.6B",
+            "crosscheck": "jev-1.14.0",
+            "pattern_version": 1,
+            "estimates_run": "SYNTHETIC-outcomes:2026-12-03",
+            "deployment": "local"
+          },
+          "thresholds": {
+            "floor_sim": 0.4,
+            "typical_sim": 0.6,
+            "min_words": 6,
+            "max_crosschecks": 40,
+            "crosscheck_wait_s": 12
+          },
+          "path": "embedding",
+          "fallback_reason": null,
+          "ms_total": 8632,
+          "cost_complete": true,
+          "pending_stages": [],
+          "spend": {
+            "run_id": "6348c303-6a03-4bf8-9761-304799d2409d",
+            "cost_usd": 0.0,
+            "calls": 0,
+            "by_model": [],
+            "cost_complete": true,
+            "accounting_status": "complete",
+            "attempts": 0,
+            "pending_stages": [],
+            "pending_attempts": 0,
+            "unknown_stages": [],
+            "unknown_attempts": 0
+          },
+          "run_steps": [
+            {
+              "step": "embed_batch",
+              "n": 1,
+              "ms": 293
+            }
+          ],
+          "clauses": [
+            {
+              "position": 0,
+              "start": 0,
+              "end": 232,
+              "chars": 232,
+              "words": 33,
+              "sha256": "a1a1ad73c16fe4bcc00fab0e99b639e16afeb08d43b53a3e96c758cf200109a3",
+              "steps": [
+                {
+                  "step": "type_model",
+                  "label": "Exclusivity",
+                  "score": 0.647,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 51
+                },
+                {
+                  "step": "family_match",
+                  "result": "pass",
+                  "pattern_id": 96,
+                  "similarity": 0.775,
+                  "margin": 0.093,
+                  "ms": 55
+                },
+                {
+                  "step": "gate_force_majeure",
+                  "result": "pass"
+                },
+                {
+                  "step": "gate_typical",
+                  "result": "pass",
+                  "unusual_wording": false
+                },
+                {
+                  "step": "crosscheck",
+                  "status": "single_model",
+                  "reason": "spend_cap",
+                  "votes": {},
+                  "held_out_accuracy": null,
+                  "ms": 2
+                },
+                {
+                  "step": "gate_weak_and_rejected",
+                  "result": "pass"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "found",
+                  "coverage": "complete",
+                  "reasons": []
+                },
+                {
+                  "step": "precedents",
+                  "count": 1,
+                  "case_names": [
+                    "Wood v. Lucy, Lady Duff-Gordon"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "frozen",
+                  "result": "found",
+                  "ms": 7
+                }
+              ],
+              "outcome": {
+                "flagged": true,
+                "method": "embedding",
+                "clause_type": "Exclusivity",
+                "pattern_id": 96,
+                "unusual_wording": false,
+                "synthetic_outcomes": true,
+                "abstain_reason": null
+              }
+            }
+          ]
+        },
+        "plain_run": null,
+        "plain": {
+          "headline": "Exclusivity",
+          "confidence": "Moderate",
+          "text": "This looks like an exclusivity clause (terms that require a party to deal only with the other party, or bar it from dealing with others), but a second, independent reading of the clause type was skipped because this month's budget for paid checks is used up, so this rests on one reading only. Its wording is close to a known group of real clauses.",
+          "notice": "The dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision.",
+          "precedent_note": "This is retrieval only: a reviewed reference clause was found. It does not add or strengthen the clause flag.",
+          "retrieval_status": {
+            "result": "found",
+            "coverage": "complete",
+            "reasons": []
+          }
+        }
+      }
+    }
+  ]
+}

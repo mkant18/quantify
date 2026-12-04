@@ -1,0 +1,74 @@
+.....................................................................F.. [ 28%]
+.................F....................ssssssssss........................ [ 57%]
+........................................................................ [ 86%]
+..................................                                       [100%]
+================================== FAILURES ===================================
+____________ test_analyze_crosschecks_only_the_first_forty_flagged ____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000212966FEC10>
+
+    def test_analyze_crosschecks_only_the_first_forty_flagged(monkeypatch):
+        r, _ = _analysis_repo(monkeypatch)
+        checked = []
+        monkeypatch.setattr(r, "_corroborate", lambda text, label: checked.append(text) or {"status": "verified", "agree": 2, "summary": "ok"})
+        n = R._MAX_CROSSCHECKS + 5
+        text = "\n".join(f"{i}. Clause number {i} says liability shall not exceed the fees paid." for i in range(1, n + 1))
+>       a = r.analyze(text)
+            ^^^^^^^^^^^^^^^
+
+api\tests\test_features.py:545: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+api\repo.py:1298: in analyze
+    clauses, meaningful = _segment_analysis(text)
+                          ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+text = '1. Clause number 1 says liability shall not exceed the fees paid.\n2. Clause number 2 says liability shall not exceed...44 says liability shall not exceed the fees paid.\n45. Clause number 45 says liability shall not exceed the fees paid.'
+
+    def _segment_analysis(text: str) -> tuple[list[dict], list[bool]]:
+        with trace.run_timed("segment") as seg:
+            clauses = split_clauses(text)
+            meaningful = [meaningful_segment(c["text"]) for c in clauses]
+            seg["clauses"] = len(clauses)
+            count = sum(meaningful)
+            if count > _MAX_ANALYZE_CLAUSES:
+>               raise AnalyzeAdmissionError(count)
+E               api.repo.AnalyzeAdmissionError: too_many_meaningful_clauses
+
+api\repo.py:251: AnalyzeAdmissionError
+________________________ test_f_over_forty_skip_reason ________________________
+
+pg = <api.repo.PgRepo object at 0x00000212B24B9E50>
+
+    def test_f_over_forty_skip_reason(pg):
+        n = R._MAX_CROSSCHECKS + 1
+>       a, rec = analyze(pg, "\n".join(f"{i}. Cap. {CAP[0]}" for i in range(1, n + 1)))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+api\tests\test_trace_paths.py:218: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+api\tests\test_trace_paths.py:64: in analyze
+    out = repo.analyze(text)
+          ^^^^^^^^^^^^^^^^^^
+api\repo.py:1298: in analyze
+    clauses, meaningful = _segment_analysis(text)
+                          ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+text = '1. Cap. In no event shall liability exceed the fees paid in the prior twelve months.\n2. Cap. In no event shall liabi...aid in the prior twelve months.\n41. Cap. In no event shall liability exceed the fees paid in the prior twelve months.'
+
+    def _segment_analysis(text: str) -> tuple[list[dict], list[bool]]:
+        with trace.run_timed("segment") as seg:
+            clauses = split_clauses(text)
+            meaningful = [meaningful_segment(c["text"]) for c in clauses]
+            seg["clauses"] = len(clauses)
+            count = sum(meaningful)
+            if count > _MAX_ANALYZE_CLAUSES:
+>               raise AnalyzeAdmissionError(count)
+E               api.repo.AnalyzeAdmissionError: too_many_meaningful_clauses
+
+api\repo.py:251: AnalyzeAdmissionError
+=========================== short test summary info ===========================
+FAILED api/tests/test_features.py::test_analyze_crosschecks_only_the_first_forty_flagged
+FAILED api/tests/test_trace_paths.py::test_f_over_forty_skip_reason - api.rep...
+2 failed, 238 passed, 10 skipped in 21.83s

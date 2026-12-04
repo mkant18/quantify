@@ -1,0 +1,275 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- M:\Coding_Projects\quantify\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: M:\Coding_Projects\quantify\.worktrees\substantial-improvement
+configfile: pyproject.toml
+plugins: anyio-4.16.0, Faker-40.63.0, langsmith-0.16.4
+collecting ... collected 198 items
+
+pipeline/tests/test_spend.py::test_receipt_usage_validation[provider0-usage0-accounted-list_price-0] PASSED [  0%]
+pipeline/tests/test_spend.py::test_receipt_usage_validation[provider1-usage1-accounted-list_price-0.042] PASSED [  1%]
+pipeline/tests/test_spend.py::test_receipt_usage_validation[provider2-usage2-accounted-list_price-0] PASSED [  1%]
+pipeline/tests/test_spend.py::test_receipt_usage_validation[provider3-usage3-accounted-reported-0] PASSED [  2%]
+pipeline/tests/test_spend.py::test_receipt_usage_validation[provider4-usage4-accounted-reported-0.0123456712] PASSED [  2%]
+pipeline/tests/test_spend.py::test_receipt_usage_validation[provider5-usage5-unknown-unpriced-None] PASSED [  3%]
+pipeline/tests/test_spend.py::test_receipt_usage_validation[provider6-usage6-unknown-unpriced-None] PASSED [  3%]
+pipeline/tests/test_spend.py::test_receipt_usage_validation[provider7-usage7-unknown-unpriced-None] PASSED [  4%]
+pipeline/tests/test_spend.py::test_receipt_usage_validation[provider8-usage8-unknown-unpriced-None] PASSED [  4%]
+pipeline/tests/test_spend.py::test_receipt_usage_validation[provider9-usage9-unknown-partial-0] PASSED [  5%]
+pipeline/tests/test_spend.py::test_receipt_usage_validation[provider10-None-unknown-unpriced-None] PASSED [  5%]
+pipeline/tests/test_spend.py::test_receipt_usage_validation[provider11-usage11-unknown-unpriced-None] PASSED [  6%]
+pipeline/tests/test_spend.py::test_receipt_usage_validation[provider12-usage12-accounted-list_price-0.0000008] PASSED [  6%]
+pipeline/tests/test_spend.py::test_receipt_usage_validation[provider13-usage13-unknown-partial-0.04] PASSED [  7%]
+pipeline/tests/test_spend.py::test_receipt_usage_validation[provider14-usage14-unknown-partial-0.04] PASSED [  7%]
+pipeline/tests/test_spend.py::test_receipt_usage_validation[provider15-usage15-accounted-list_price-0.04] PASSED [  8%]
+pipeline/tests/test_spend.py::test_receipt_usage_validation[provider16-usage16-unknown-unpriced-None] PASSED [  8%]
+pipeline/tests/test_spend.py::test_physical_retries_commit_before_each_send[429] PASSED [  9%]
+pipeline/tests/test_spend.py::test_physical_retries_commit_before_each_send[503] PASSED [  9%]
+pipeline/tests/test_spend.py::test_exhausted_retry_never_waits_after_final_attempt PASSED [ 10%]
+pipeline/tests/test_spend.py::test_stopping_stage_interrupts_provider_backoff PASSED [ 10%]
+pipeline/tests/test_spend.py::test_unknown_and_unobserved_usage[timeout-transport_timeout] PASSED [ 11%]
+pipeline/tests/test_spend.py::test_unknown_and_unobserved_usage[lost_reply-transport_error] PASSED [ 11%]
+pipeline/tests/test_spend.py::test_unknown_and_unobserved_usage[malformed-malformed_response] PASSED [ 12%]
+pipeline/tests/test_spend.py::test_unknown_and_unobserved_usage[malformed_usage-usage_unavailable] PASSED [ 12%]
+pipeline/tests/test_spend.py::test_unknown_and_unobserved_usage[bad_status-provider_status] PASSED [ 13%]
+pipeline/tests/test_spend.py::test_usage_survives_bad_output_and_bad_usage_does_not_break_good_output PASSED [ 13%]
+pipeline/tests/test_spend.py::test_structured_output_repair_uses_a_new_physical_attempt PASSED [ 14%]
+pipeline/tests/test_spend.py::test_unconfirmed_admission_prevents_dispatch[False] PASSED [ 14%]
+pipeline/tests/test_spend.py::test_unconfirmed_admission_prevents_dispatch[True] PASSED [ 15%]
+pipeline/tests/test_spend.py::test_settlement_reuses_same_attempt_after_lost_ack[True] PASSED [ 15%]
+pipeline/tests/test_spend.py::test_settlement_reuses_same_attempt_after_lost_ack[False] PASSED [ 16%]
+pipeline/tests/test_spend.py::test_failed_settlement_pending_and_next_attempt_rechecks_database PASSED [ 16%]
+pipeline/tests/test_spend.py::test_first_and_later_total_failures_fail_closed PASSED [ 17%]
+pipeline/tests/test_spend.py::test_rollups_include_legacy_and_attribute_late_usage_to_admission_month PASSED [ 17%]
+pipeline/tests/test_spend.py::test_stale_pending_survives_process_death PASSED [ 18%]
+pipeline/tests/test_spend.py::test_closed_during_admission_settles_as_not_sent PASSED [ 18%]
+pipeline/tests/test_spend.py::test_carry_isolates_concurrent_runs PASSED [ 19%]
+pipeline/tests/test_spend.py::test_missing_ledger_blocks_only_provider_dispatch PASSED [ 19%]
+pipeline/tests/test_spend.py::test_zero_cap_blocks_transport_even_outside_a_run PASSED [ 20%]
+pipeline/tests/test_trace.py::test_everything_is_a_noop_outside_a_run PASSED [ 20%]
+pipeline/tests/test_trace.py::test_workers_record_under_their_own_clause_of_the_callers_run PASSED [ 21%]
+pipeline/tests/test_trace.py::test_meta_keeps_a_fingerprint_never_the_text PASSED [ 21%]
+pipeline/tests/test_trace.py::test_timed_records_int_ms_and_still_records_when_the_body_raises PASSED [ 22%]
+pipeline/tests/test_trace.py::test_set_run_first_write_wins_for_path_and_fallback PASSED [ 22%]
+pipeline/tests/test_trace.py::test_fail_stores_classes_and_status_never_the_message PASSED [ 23%]
+pipeline/tests/test_trace.py::test_fail_without_cause_or_status_and_other_errors_give_outcome_error PASSED [ 23%]
+pipeline/tests/test_trace.py::test_outcome_flagged_abstain_and_synthetic PASSED [ 24%]
+pipeline/tests/test_trace.py::test_abstain_reason_is_the_last_abstaining_step PASSED [ 24%]
+pipeline/tests/test_trace.py::test_finish_shape_is_exact_and_json_safe PASSED [ 25%]
+pipeline/tests/test_trace.py::test_run_has_a_trace PASSED                [ 25%]
+pipeline/tests/test_trace.py::test_write_inserts_one_row_and_prunes_old_ones_hourly PASSED [ 26%]
+pipeline/tests/test_trace.py::test_write_failure_is_swallowed_and_logs_only_run_and_class PASSED [ 26%]
+pipeline/tests/test_trace.py::test_data_keys_may_collide_with_parameter_names_and_never_mask_the_body_error PASSED [ 27%]
+pipeline/tests/test_trace.py::test_finish_never_stringifies_objects_and_keeps_non_builtin_numbers PASSED [ 27%]
+pipeline/tests/test_trace.py::test_write_leaves_the_callers_transaction_usable_after_a_failure PASSED [ 28%]
+pipeline/tests/test_trace.py::test_meta_none_and_write_never_raise PASSED [ 28%]
+pipeline/tests/test_trace.py::test_write_from_many_threads_on_one_autocommit_connection_keeps_every_row PASSED [ 29%]
+pipeline/tests/test_systemone.py::test_choice_question_shape_and_labels PASSED [ 29%]
+pipeline/tests/test_systemone.py::test_classifier_returns_label_score_backend_and_counts_tokens PASSED [ 30%]
+pipeline/tests/test_systemone.py::test_classifier_rejects_label_outside_list PASSED [ 30%]
+pipeline/tests/test_systemone.py::test_presence_is_noul_probability PASSED [ 31%]
+pipeline/tests/test_systemone.py::test_http_transports_skip_without_key PASSED [ 31%]
+pipeline/tests/test_systemone.py::test_laya_render_options_noul_is_false_then_true PASSED [ 32%]
+pipeline/tests/test_systemone.py::test_presence_scores PASSED            [ 32%]
+pipeline/tests/test_systemone.py::test_scaledown_state_unwraps_single_key_dict PASSED [ 33%]
+pipeline/tests/test_extract_local.py::test_names_match PASSED            [ 33%]
+pipeline/tests/test_extract_local.py::test_prf_counts PASSED             [ 34%]
+pipeline/tests/test_extract_local.py::test_iso_date[7th day of September, 1999.-1999-09-07] PASSED [ 34%]
+pipeline/tests/test_extract_local.py::test_iso_date[September 7, 1999-1999-09-07] PASSED [ 35%]
+pipeline/tests/test_extract_local.py::test_iso_date[Sept. 7th, 1999-1999-09-07] PASSED [ 35%]
+pipeline/tests/test_extract_local.py::test_iso_date[2001-02-03-2001-02-03] PASSED [ 36%]
+pipeline/tests/test_extract_local.py::test_iso_date[12/31/2004-2004-12-31] PASSED [ 36%]
+pipeline/tests/test_extract_local.py::test_iso_date[February 30, 2000-None] PASSED [ 37%]
+pipeline/tests/test_extract_local.py::test_iso_date[the Closing Date-None] PASSED [ 37%]
+pipeline/tests/test_extract_local.py::test_parse_json_reply PASSED       [ 38%]
+pipeline/tests/test_extract_local.py::test_check_flags PASSED            [ 38%]
+pipeline/tests/test_extract_local.py::test_failed_shape PASSED           [ 39%]
+pipeline/tests/test_extract_local.py::test_nuextract_nulls PASSED        [ 39%]
+pipeline/tests/test_extract_local.py::test_missing_weights PASSED        [ 40%]
+pipeline/tests/test_extract_local.py::test_scaledown_extract_checks_every_value_against_source PASSED [ 40%]
+pipeline/tests/test_extract_local.py::test_scaledown_payload_unwraps_structured_result_and_nulls PASSED [ 41%]
+pipeline/tests/test_extract_local.py::test_scaledown_extract_retries_once_then_fails_cleanly PASSED [ 41%]
+pipeline/tests/test_extract_local.py::test_scaledown_extract_needs_key PASSED [ 42%]
+api/tests/test_spend_api.py::test_routes_reuse_response_snapshot_and_settle_late_on_independent_connection[/score-expected_stages0-before_response] PASSED [ 42%]
+api/tests/test_spend_api.py::test_routes_reuse_response_snapshot_and_settle_late_on_independent_connection[/score-expected_stages0-after_response] PASSED [ 43%]
+api/tests/test_spend_api.py::test_routes_reuse_response_snapshot_and_settle_late_on_independent_connection[/analyze-expected_stages1-before_response] PASSED [ 43%]
+api/tests/test_spend_api.py::test_routes_reuse_response_snapshot_and_settle_late_on_independent_connection[/analyze-expected_stages1-after_response] PASSED [ 44%]
+api/tests/test_spend_api.py::test_routes_reuse_response_snapshot_and_settle_late_on_independent_connection[/specialists-expected_stages2-before_response] PASSED [ 44%]
+api/tests/test_spend_api.py::test_routes_reuse_response_snapshot_and_settle_late_on_independent_connection[/specialists-expected_stages2-after_response] PASSED [ 45%]
+api/tests/test_spend_api.py::test_specialists_queued_work_cancels_without_dispatch PASSED [ 45%]
+api/tests/test_spend_api.py::test_analyze_early_outer_failure_closes_nested_work PASSED [ 46%]
+api/tests/test_spend_api.py::test_metered_embedding_cache_and_missing_batch PASSED [ 46%]
+api/tests/test_spend_api.py::test_model_unavailable_has_safe_spend_and_retrieval_status PASSED [ 47%]
+api/tests/test_spend_api.py::test_memory_routes_report_zero_without_ledger_or_provider PASSED [ 47%]
+api/tests/test_features.py::test_health_reports_repo_and_embedding_mode PASSED [ 48%]
+api/tests/test_features.py::test_health_type_model_not_bundled PASSED    [ 48%]
+api/tests/test_features.py::test_health_type_model_canary_ok_and_broken PASSED [ 49%]
+api/tests/test_features.py::test_health_builds_canary_classifier_once_and_does_not_cache_failures PASSED [ 50%]
+api/tests/test_features.py::test_overview_counts_and_models PASSED       [ 50%]
+api/tests/test_features.py::test_overview_models_reflect_keys_and_hosted_embeddings PASSED [ 51%]
+api/tests/test_features.py::test_patterns_filter_and_detail PASSED       [ 51%]
+api/tests/test_features.py::test_graph_edges_connect_types_to_families PASSED [ 52%]
+api/tests/test_features.py::test_specialists_memory_fallback_is_empty_with_note PASSED [ 52%]
+api/tests/test_features.py::test_analyze_memory_counts_and_headings PASSED [ 53%]
+api/tests/test_features.py::test_request_body_limits PASSED              [ 53%]
+api/tests/test_features.py::test_cors_allows_localhost_only PASSED       [ 54%]
+api/tests/test_features.py::test_review_status_filter_and_validation PASSED [ 54%]
+api/tests/test_features.py::test_review_edit_variants PASSED             [ 55%]
+api/tests/test_features.py::test_write_auth_token_sources PASSED         [ 55%]
+api/tests/test_features.py::test_write_auth_open_locally_without_token PASSED [ 56%]
+api/tests/test_features.py::test_model_unavailable_maps_to_503_on_every_model_route PASSED [ 56%]
+api/tests/test_features.py::test_format_flag_shape_and_optional_keys PASSED [ 57%]
+api/tests/test_features.py::test_excerpt_window_and_fallbacks PASSED     [ 57%]
+api/tests/test_features.py::test_weak_and_rejected_gate[None-False] PASSED [ 58%]
+api/tests/test_features.py::test_weak_and_rejected_gate[m1-False] PASSED [ 58%]
+api/tests/test_features.py::test_weak_and_rejected_gate[m2-False] PASSED [ 59%]
+api/tests/test_features.py::test_weak_and_rejected_gate[m3-True] PASSED  [ 59%]
+api/tests/test_features.py::test_weak_and_rejected_gate[m4-True] PASSED  [ 60%]
+api/tests/test_features.py::test_weak_and_rejected_gate[m5-False] PASSED [ 60%]
+api/tests/test_features.py::test_weak_and_rejected_gate[m6-False] PASSED [ 61%]
+api/tests/test_features.py::test_weak_and_rejected_gate[m7-False] PASSED [ 61%]
+api/tests/test_features.py::test_weak_and_rejected_gate[m8-False] PASSED [ 62%]
+api/tests/test_features.py::test_paid_call_window_slides PASSED          [ 62%]
+api/tests/test_features.py::test_strip_heading PASSED                    [ 63%]
+api/tests/test_features.py::test_remote_embedder_token_precedence PASSED [ 63%]
+api/tests/test_features.py::test_remote_embedder_model_selection_ordering_and_unit_norm PASSED [ 64%]
+api/tests/test_features.py::test_remote_embedder_zero_vector_is_not_nan PASSED [ 64%]
+api/tests/test_features.py::test_remote_embedder_http_error_carries_status PASSED [ 65%]
+api/tests/test_features.py::test_embed_wrapper_402_vs_other_failures PASSED [ 65%]
+api/tests/test_features.py::test_get_embedder_selection PASSED           [ 66%]
+api/tests/test_features.py::test_corroborate_never_asks_scaledown PASSED [ 66%]
+api/tests/test_features.py::test_corroborate_jev_failing_is_incomplete PASSED [ 67%]
+api/tests/test_features.py::test_corroborate_strips_heading_before_asking PASSED [ 67%]
+api/tests/test_features.py::test_corroborate_rate_limit_skips_without_calling_models PASSED [ 68%]
+api/tests/test_features.py::test_corroborate_timeout_leaves_slow_specialist_out PASSED [ 68%]
+api/tests/test_features.py::test_key_terms_keeps_only_verbatim_values PASSED [ 69%]
+api/tests/test_features.py::test_key_terms_failure_and_invalid_json PASSED [ 69%]
+api/tests/test_features.py::test_estimates_cache_refresh_clears_family_lookups PASSED [ 70%]
+api/tests/test_features.py::test_analyze_skips_segments_under_six_words PASSED [ 70%]
+api/tests/test_features.py::test_analyze_empty_text_has_no_clauses PASSED [ 71%]
+api/tests/test_features.py::test_analyze_crosschecks_only_the_first_forty_flagged PASSED [ 71%]
+api/tests/test_features.py::test_analyze_drops_clauses_jev_rejects_when_wording_is_weak PASSED [ 72%]
+api/tests/test_features.py::test_specialists_consensus_and_failures PASSED [ 72%]
+api/tests/test_features.py::test_get_encoder_prefers_fp32_then_onnx_and_reports_broken_bundle PASSED [ 73%]
+api/tests/test_features.py::test_classify_encoder_wraps_failures_and_strips_heading PASSED [ 73%]
+api/tests/test_features.py::test_get_repo_falls_back_to_memory_when_postgres_is_down PASSED [ 74%]
+api/tests/test_trace_api.py::test_analyze_pg_embedding_trace_and_plain FAILED [ 74%]
+api/tests/test_trace_api.py::test_score_matched_and_unmatched FAILED     [ 75%]
+api/tests/test_trace_api.py::test_contract_fields_round_trip_and_validation PASSED [ 75%]
+api/tests/test_trace_api.py::test_row_per_run_matches_response PASSED    [ 76%]
+api/tests/test_trace_api.py::test_stored_row_and_response_hold_no_text_or_secrets PASSED [ 76%]
+api/tests/test_trace_api.py::test_model_outage_is_503_with_run_id_and_plain PASSED [ 77%]
+api/tests/test_trace_api.py::test_trace_includes_models_loaded_during_first_request PASSED [ 77%]
+api/tests/test_trace_api.py::test_unhandled_error_is_a_plain_500_and_logs_no_exception_text PASSED [ 78%]
+api/tests/test_trace_api.py::test_unhandled_error_after_the_response_started_sends_nothing_more_and_logs_no_text PASSED [ 78%]
+api/tests/test_trace_api.py::test_failing_trace_write_never_fails_the_request PASSED [ 79%]
+api/tests/test_trace_api.py::test_memory_repo_trace_and_plain FAILED     [ 79%]
+api/tests/test_trace_api.py::test_no_leak_into_repo_state PASSED         [ 80%]
+api/tests/test_trace_api.py::test_response_meaning_unchanged PASSED      [ 80%]
+api/tests/test_trace_api.py::test_specialists_has_trace_and_plain_run PASSED [ 81%]
+api/tests/test_trace_api.py::test_a_broken_plain_renderer_never_fails_or_masks_a_request PASSED [ 81%]
+api/tests/test_trace_api.py::test_plain_text_in_the_response_is_the_rendering_of_its_own_trace PASSED [ 82%]
+api/tests/test_trace_paths.py::test_a_embedding_match_verified PASSED    [ 82%]
+api/tests/test_trace_paths.py::test_a_score_path_records_the_same_steps PASSED [ 83%]
+api/tests/test_trace_paths.py::test_b_unusual_wording_is_flagged PASSED  [ 83%]
+api/tests/test_trace_paths.py::test_c_type_only_without_embedder PASSED  [ 84%]
+api/tests/test_trace_paths.py::test_d_keyword_last_resort PASSED         [ 84%]
+api/tests/test_trace_paths.py::test_e_too_short PASSED                   [ 85%]
+api/tests/test_trace_paths.py::test_e_below_floor_any_type PASSED        [ 85%]
+api/tests/test_trace_paths.py::test_e_no_family_of_type_at_floor PASSED  [ 86%]
+api/tests/test_trace_paths.py::test_e_no_family_above_cut_without_encoder PASSED [ 86%]
+api/tests/test_trace_paths.py::test_e_force_majeure_guard PASSED         [ 87%]
+api/tests/test_trace_paths.py::test_e_crosscheck_rejected_embedding_unusual_and_type_only PASSED [ 87%]
+api/tests/test_trace_paths.py::test_e_no_keyword PASSED                  [ 88%]
+api/tests/test_trace_paths.py::test_f_crosscheck_incomplete_when_jev_does_not_answer PASSED [ 88%]
+api/tests/test_trace_paths.py::test_f_rate_limit PASSED                  [ 89%]
+api/tests/test_trace_paths.py::test_f_over_forty_skip_reason PASSED      [ 89%]
+api/tests/test_trace_paths.py::test_g_over_spend_cap_with_hosted_embedder PASSED [ 90%]
+api/tests/test_trace_paths.py::test_h_embedding_402_falls_to_type_only PASSED [ 90%]
+api/tests/test_trace_paths.py::test_i_embedding_outage PASSED            [ 91%]
+api/tests/test_trace_paths.py::test_i_type_model_outage PASSED           [ 91%]
+api/tests/test_trace_paths.py::test_i_encoder_load_failures_are_type_model_errors PASSED [ 92%]
+api/tests/test_trace_paths.py::test_j_memory_repo_analyze PASSED         [ 92%]
+api/tests/test_trace_paths.py::test_j_pg_without_estimates_uses_memory_path PASSED [ 93%]
+api/tests/test_trace_paths.py::test_k_privacy_and_clause_fingerprints PASSED [ 93%]
+api/tests/test_trace_paths.py::test_l_timings PASSED                     [ 94%]
+api/tests/test_trace_paths.py::test_m_trace_context_has_no_urls_or_secrets PASSED [ 94%]
+api/tests/test_trace_paths.py::test_recording_does_not_change_results[2. Cap. In no event shall liability exceed the fees paid in the prior twelve months.] PASSED [ 95%]
+api/tests/test_trace_paths.py::test_recording_does_not_change_results[The total liability of the supplier shall not exceed the fees.] PASSED [ 95%]
+api/tests/test_trace_paths.py::test_recording_does_not_change_results[The cafeteria serves lunch from noon on weekdays.] PASSED [ 96%]
+api/tests/test_trace_paths.py::test_recording_does_not_change_results[1. Fees\n2. Cap. In no event shall liability exceed the fees paid in the prior twelve months.] PASSED [ 96%]
+api/tests/test_trace_paths.py::test_recording_does_not_change_results[1. Term. This Agreement starts on January 1, 2027.] PASSED [ 97%]
+api/tests/test_trace_paths.py::test_recording_does_not_change_memory_results PASSED [ 97%]
+api/tests/test_trace_paths.py::test_e_no_estimate_for_a_matched_family PASSED [ 98%]
+api/tests/test_trace_paths.py::test_n_jev_failure_log_has_exception_type_and_run_not_text PASSED [ 98%]
+api/tests/test_trace_paths.py::test_n_scaledown_extract_failure_log_has_exception_type_and_run_not_text PASSED [ 99%]
+api/tests/test_trace_paths.py::test_n_postgres_unavailable_log_has_exception_type_not_text PASSED [100%]
+
+================================== FAILURES ===================================
+__________________ test_analyze_pg_embedding_trace_and_plain __________________
+
+pgc = (<starlette.testclient.TestClient object at 0x00000293CF3B6140>, <api.repo.PgRepo object at 0x00000293C39628D0>)
+
+    def test_analyze_pg_embedding_trace_and_plain(pgc):
+        c, _ = pgc
+        a = c.post("/analyze", json={"text": TEXT}).json()
+        t = a["trace"]
+        assert t["schema"] == 1 and t["run_id"] == a["spend"]["run_id"] and t["route"] == "/analyze" and t["path"] == "embedding"
+        assert t["input"]["chars"] == len(TEXT) and re.fullmatch(r"[0-9a-f]{64}", t["input"]["sha256"])
+        assert t["models"]["type"] == "encoder:stub" and t["models"]["pattern_version"] == 1
+        assert all(v is not None for v in t["thresholds"].values())
+        assert a["plain_run"] is None
+        assert len(t["clauses"]) == a["total_clauses"] >= 2
+        for it in a["clauses"]:
+>           assert set(it["plain"]) == {"headline", "confidence", "text", "notice"}
+E           AssertionError: assert {'confidence'...atus', 'text'} == {'confidence'...tice', 'text'}
+E             
+E             Extra items in the left set:
+E             'retrieval_status'
+E             
+E             Full diff: (-: missing in left side, +: extra in left side)
+E               {
+E                   'confidence',...
+E             
+E             ...Full output truncated, use '-vv' to show
+
+api\tests\test_trace_api.py:55: AssertionError
+______________________ test_score_matched_and_unmatched _______________________
+
+pgc = (<starlette.testclient.TestClient object at 0x00000293EF97C8D0>, <api.repo.PgRepo object at 0x00000293EE8AA690>)
+
+    def test_score_matched_and_unmatched(pgc):
+        c, _ = pgc
+        for text, flagged in ((CAPTXT, True), (LUNCH, False)):
+            r = c.post("/score", json={"text": text}).json()
+>           assert set(r["plain"]) == {"headline", "confidence", "text", "notice"}
+E           AssertionError: assert {'confidence'...atus', 'text'} == {'confidence'...tice', 'text'}
+E             
+E             Extra items in the left set:
+E             'retrieval_status'
+E             
+E             Full diff: (-: missing in left side, +: extra in left side)
+E               {
+E                   'confidence',...
+E             
+E             ...Full output truncated, use '-vv' to show
+
+api\tests\test_trace_api.py:65: AssertionError
+______________________ test_memory_repo_trace_and_plain _______________________
+
+client = <starlette.testclient.TestClient object at 0x00000293EF97CF30>
+
+    def test_memory_repo_trace_and_plain(client):
+        a = client.post("/analyze", json={"text": "1. Efforts. Supplier shall use best efforts to deliver.\n2. Law. Governing law is Ontario."}).json()
+        assert a["trace"]["path"] == "memory_keyword" and a["plain_run"]["headline"] == "Running on key words only"
+>       assert len(a["clauses"]) == 2 and all(set(i["plain"]) == {"headline", "confidence", "text", "notice"} for i in a["clauses"])
+E       AssertionError: assert (2 == 2 and False)
+E        +  where 2 = len([{'position': 0, 'heading': '1. Efforts', 'text': '1. Efforts. Supplier shall use best efforts to deliver.', 'matched': True, ...}, {'position': 1, 'heading': '2. Law', 'text': '2. Law. Governing law is Ontario.', 'matched': False, ...}])
+E        +  and   False = all(<generator object test_memory_repo_trace_and_plain.<locals>.<genexpr> at 0x00000293EF99B680>)
+
+api\tests\test_trace_api.py:213: AssertionError
+=========================== short test summary info ===========================
+FAILED api/tests/test_trace_api.py::test_analyze_pg_embedding_trace_and_plain
+FAILED api/tests/test_trace_api.py::test_score_matched_and_unmatched - Assert...
+FAILED api/tests/test_trace_api.py::test_memory_repo_trace_and_plain - Assert...
+======================= 3 failed, 195 passed in 19.41s ========================

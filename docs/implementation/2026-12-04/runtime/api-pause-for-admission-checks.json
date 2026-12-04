@@ -1,0 +1,8 @@
+{
+  "browser_and_vite_preserved": true,
+  "restart_required": true,
+  "action": "pause owned stateless API for final checks",
+  "pid": 71044,
+  "candidate": "278df93",
+  "new_candidate": "df7fd00"
+}

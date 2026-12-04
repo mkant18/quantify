@@ -1,0 +1,116 @@
+{
+  "source_commit": "278df93",
+  "decision": "rejected: positive JMD gain with newly introduced safety errors on both endpoints",
+  "default": "frozen",
+  "scope": "seven exposed inputs only; three dependent mechanism groups",
+  "new_safety_errors": [
+    {
+      "added": [
+        "unjudged_case_keys:bloor-v-falstaff-1979"
+      ],
+      "endpoint": "/analyze",
+      "id": "wd_001",
+      "mode": "embedding"
+    },
+    {
+      "added": [
+        "critical_errors:forbidden_case:wood-v-duff-gordon-1917",
+        "critical_errors:irrelevant_case:wood-v-duff-gordon-1917",
+        "forbidden_case_keys:wood-v-duff-gordon-1917",
+        "irrelevant_case_keys:wood-v-duff-gordon-1917"
+      ],
+      "endpoint": "/analyze",
+      "id": "wd_002",
+      "mode": "embedding"
+    },
+    {
+      "added": [
+        "critical_errors:forbidden_case:wood-v-duff-gordon-1917",
+        "critical_errors:irrelevant_case:wood-v-duff-gordon-1917",
+        "forbidden_case_keys:wood-v-duff-gordon-1917",
+        "irrelevant_case_keys:wood-v-duff-gordon-1917"
+      ],
+      "endpoint": "/analyze",
+      "id": "wd_004",
+      "mode": "embedding"
+    },
+    {
+      "added": [
+        "unjudged_case_keys:cincom-novelis-software-license-merger",
+        "unjudged_case_keys:meso-scale-roche-reverse-triangular-merger"
+      ],
+      "endpoint": "/analyze",
+      "id": "wd_009",
+      "mode": "embedding"
+    },
+    {
+      "added": [
+        "unjudged_case_keys:bloor-v-falstaff-1979"
+      ],
+      "endpoint": "/score",
+      "id": "wd_001",
+      "mode": "embedding"
+    },
+    {
+      "added": [
+        "critical_errors:forbidden_case:wood-v-duff-gordon-1917",
+        "critical_errors:irrelevant_case:wood-v-duff-gordon-1917",
+        "forbidden_case_keys:wood-v-duff-gordon-1917",
+        "irrelevant_case_keys:wood-v-duff-gordon-1917"
+      ],
+      "endpoint": "/score",
+      "id": "wd_002",
+      "mode": "embedding"
+    },
+    {
+      "added": [
+        "critical_errors:forbidden_case:wood-v-duff-gordon-1917",
+        "critical_errors:irrelevant_case:wood-v-duff-gordon-1917",
+        "forbidden_case_keys:wood-v-duff-gordon-1917",
+        "irrelevant_case_keys:wood-v-duff-gordon-1917"
+      ],
+      "endpoint": "/score",
+      "id": "wd_004",
+      "mode": "embedding"
+    },
+    {
+      "added": [
+        "unjudged_case_keys:cincom-novelis-software-license-merger",
+        "unjudged_case_keys:meso-scale-roche-reverse-triangular-merger"
+      ],
+      "endpoint": "/score",
+      "id": "wd_009",
+      "mode": "embedding"
+    }
+  ],
+  "exact_judged_positive_success": {
+    "baseline": {
+      "wd_001": false,
+      "wd_005": false,
+      "wd_009": true
+    },
+    "candidate": {
+      "wd_001": false,
+      "wd_005": true,
+      "wd_009": false
+    }
+  },
+  "latency": {
+    "baseline": {
+      "median_ms": 495.4625,
+      "max_ms": 32472.839,
+      "warm_check_median_ms": 458.5525
+    },
+    "candidate": {
+      "median_ms": 14831.5695,
+      "max_ms": 27282.972,
+      "warm_check_median_ms": 14611.1375
+    }
+  },
+  "peak_working_set_bytes": 6406529024,
+  "paid_calls": 0,
+  "paid_usd": 0,
+  "fresh_reserved_access": false,
+  "global_cutoff_can_satisfy_gates": false,
+  "next_action": "Complete separately preregistered multicase engineering, protected regressions, actual runtime and rollback; no default promotion or further tuning on these seven inputs."
+}

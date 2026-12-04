@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "source-review-one-retrospective-lock",
+  "reviewer": "source_reviewer_one",
+  "lock_status": "locked_independently_before_reviewer_two_or_adjudicator_material",
+  "scope": ["ex_112 only in eval/manifest.json","wd_006 and wd_008 only in eval/wording_dev.json","wd_010-wd_012 quarantines as source-only review only"],
+  "bindings": {
+    "manifest_sha256":"b97d5e00903aca2157ad93db7f943b4166f40f607cd7dd286c01f23560c5e772",
+    "wording_dev_sha256":"564f9c88038aa0db1854e067756c6cad622cf184bbc410c8e4cf03b8f43eff73",
+    "wording_label_overlay_sha256":"cf2622bf062b5d5fa1c3a4863727423ff6589406eedf78b25a8fbee2b6655155",
+    "inventory_identity_sha256":"5e66ca66425b1aee66016ef8321d07ac1b8487a252a578b723c916033f7f34f2",
+    "inventory_raw_sha256":"d38709266b24198d45f8c6156a50e68ad9d1fca37c15215572bb973bd37396a5"
+  },
+  "entries": [
+    {"id":"ex_112","input_sha256":"270cdcf7b993e773e68f27d65bca4b0a9a4968adad2c3fd563b7b1e09c43ac00","recommendation":"retain Sommer 2522896:60379 core; MetLife 2522897:60014 is textually analogous but unknown/quarantined for source eligibility pending official primary copy","source_sha256":"d6d66a2d3f1cc8b8ed4fa5e043603d7d3b2baabb2f8cd3d97beb44064ae48dfb","source_url":"https://openjurist.org/84/ny2d/430/metropolitan-life-insurance-v-noble-lowndes-international-inc-2252995","basis":"Damages exclusion and exceptions; distinct software customization fact pattern. No outcome inference."},
+    {"id":"wd_006","input_sha256":"3f4e595e2a2f567a2197543c31a7f80f640e18b203f3967a2dc8cc244cb47c74","recommendation":"JMD 2522888:60047 relevant comparator, material base difference: outstanding principal vs maximum commitment","source_sha256":"0cde6ff424ddb8539cb6ba00e2b7e79b3fe7fb184e0188820cd1fbea3320fe98","source_url":"https://www.nycourts.gov/reporter/3dseries/2005/2005_02565.htm","basis":"JMD's context-specific early termination fee; no penalty/enforceability conclusion for wording."},
+    {"id":"wd_008","input_sha256":"b9a0da94453bfed116a7e39e15cd96145f0560596eed6dcadcf8f8abf0748738","recommendation":"JMD 2522888:60047 limited/uncertain analogy; retain unknown due reversed payment direction and role/trigger","source_sha256":"0cde6ff424ddb8539cb6ba00e2b7e79b3fe7fb184e0188820cd1fbea3320fe98","source_url":"https://www.nycourts.gov/reporter/3dseries/2005/2005_02565.htm","basis":"Same broad commitment/termination structure, but borrower-credit direction differs. No legal outcome inference."}
+  ],
+  "retrospective_quarantines": [
+    {"id":"wd_010","recommendation":"retain unknown/quarantined; closest possible 2522900:59913 only if primary source provenance upgraded; no exact requirement"},
+    {"id":"wd_011","recommendation":"retain unknown/quarantined; no exact required row"},
+    {"id":"wd_012","recommendation":"retain unknown/quarantined; no exact required row"}
+  ],
+  "limits": ["No consumed campaign, outputs, ranks, or other examples were reviewed.","Original labels remain unchanged; this is a separate retrospective overlay recommendation.","No lawyer-validated gold or contract outcome is claimed."]
+}

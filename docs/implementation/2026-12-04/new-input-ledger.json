@@ -6,9 +6,290 @@
     "charged": 200
   },
   "additional": {
-    "remaining": 200,
-    "entries": [],
-    "charged": 0,
+    "remaining": 160,
+    "entries": [
+      {
+        "input_id": "ni_001",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_002",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_003",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_004",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_005",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_006",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_007",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_008",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_009",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_010",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_011",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_012",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_013",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_014",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_015",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_016",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_017",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_018",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_019",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_020",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_021",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_022",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_023",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_024",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_025",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_026",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_027",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_028",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_029",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_030",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_031",
+        "split": "development",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_032",
+        "split": "reserved",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_033",
+        "split": "reserved",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_034",
+        "split": "reserved",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_035",
+        "split": "reserved",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_036",
+        "split": "reserved",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_037",
+        "split": "reserved",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_038",
+        "split": "reserved",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_039",
+        "split": "reserved",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      },
+      {
+        "input_id": "ni_040",
+        "split": "reserved",
+        "status": "charged_pending_blind_source_review",
+        "charged_at_utc": "2026-12-04T10:06:49.045774+00:00",
+        "source_details": "custodian-sealed; no public row-level mapping"
+      }
+    ],
+    "charged": 40,
     "selection_authorized_after": [
       "metadata-only feasibility",
       "preregistered sampling/grouping/allocation/metrics/stopping",
@@ -19,7 +300,7 @@
   },
   "combined": {
     "ceiling": 400,
-    "charged": 200
+    "charged": 240
   },
   "status": "No new semantic inputs selected or authored; only historical exposed development may be repeated under new run identities",
   "schema_version": 1,
@@ -33,5 +314,7 @@
       "charged_attrition": 50
     },
     "sha256": "6f2b2a2462e4f0781bbee780d905bbb3df59cac2488fb7ab498f027b41eaca29"
-  }
+  },
+  "last_custodian_update_utc": "2026-12-04T10:06:49.045774+00:00",
+  "custody_packet_status": "awaiting_two_independent_source_reviews"
 }

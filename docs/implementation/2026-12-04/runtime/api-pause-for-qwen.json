@@ -1,0 +1,7 @@
+{
+  "action": "pause owned stateless candidate API for local inference memory",
+  "stopped_at_utc": "2026-12-04T10:09:45.8015218Z",
+  "restart_required": true,
+  "preserve": "Browser/Vite and existing viewers remain open; browser drafts/results are client-side",
+  "pid": 89328
+}

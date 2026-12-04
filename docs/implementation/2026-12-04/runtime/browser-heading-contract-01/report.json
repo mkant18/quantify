@@ -1,0 +1,182 @@
+{
+  "status": 200,
+  "body": {
+    "total_clauses": 1,
+    "flagged_count": 0,
+    "abstained_count": 1,
+    "clauses": [
+      {
+        "position": 0,
+        "heading": null,
+        "text": "1.",
+        "matched": false,
+        "precedents": [],
+        "retrieval_status": {
+          "result": "none",
+          "coverage": "not_checked",
+          "reasons": [
+            "too_short"
+          ]
+        },
+        "flag": {
+          "matched": false,
+          "message": "No known clause pattern matched this text closely enough.",
+          "precedents": [],
+          "retrieval_status": {
+            "result": "none",
+            "coverage": "not_checked",
+            "reasons": [
+              "too_short"
+            ]
+          },
+          "plain": {
+            "headline": "Not checked",
+            "confidence": null,
+            "text": "This is a heading or a fragment too short to assess.",
+            "notice": null,
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "not_checked",
+              "reasons": [
+                "too_short"
+              ]
+            }
+          }
+        },
+        "plain": {
+          "headline": "Not checked",
+          "confidence": null,
+          "text": "This is a heading or a fragment too short to assess.",
+          "notice": null,
+          "retrieval_status": {
+            "result": "none",
+            "coverage": "not_checked",
+            "reasons": [
+              "too_short"
+            ]
+          }
+        }
+      }
+    ],
+    "key_terms": {
+      "ok": false,
+      "backend": "scaledown-extract",
+      "parties": [],
+      "dates": [],
+      "amounts": []
+    },
+    "spend": {
+      "run_id": "9ca06200-1030-4589-8e90-7ec6b766eebb",
+      "cost_usd": 0,
+      "calls": 0,
+      "by_model": [],
+      "cost_complete": true,
+      "accounting_status": "complete",
+      "attempts": 0,
+      "pending_stages": [],
+      "pending_attempts": 0,
+      "unknown_stages": [],
+      "unknown_attempts": 0
+    },
+    "trace": {
+      "schema": 1,
+      "run_id": "9ca06200-1030-4589-8e90-7ec6b766eebb",
+      "route": "/analyze",
+      "outcome": "ok",
+      "error": null,
+      "contract": {
+        "id": "be3c0480-04f7-41ab-8a68-1f44486d8a66",
+        "part": 1,
+        "parts": 1
+      },
+      "input": {
+        "chars": 2,
+        "sha256": "c977dbe785221d34114d345fdf8ff4e18bb4af66750751dbea29407f9738735f"
+      },
+      "models": {
+        "type": "encoder:legal-bert-base-cuad",
+        "embed": "Qwen/Qwen3-Embedding-0.6B",
+        "crosscheck": "jev-1.14.0",
+        "pattern_version": 1,
+        "estimates_run": "SYNTHETIC-outcomes:2026-12-03",
+        "deployment": "local"
+      },
+      "thresholds": {
+        "floor_sim": 0.4,
+        "typical_sim": 0.6,
+        "min_words": 6,
+        "max_crosschecks": 40,
+        "crosscheck_wait_s": 12
+      },
+      "path": "embedding",
+      "fallback_reason": null,
+      "ms_total": 0,
+      "cost_complete": true,
+      "pending_stages": [],
+      "spend": {
+        "run_id": "9ca06200-1030-4589-8e90-7ec6b766eebb",
+        "cost_usd": 0,
+        "calls": 0,
+        "by_model": [],
+        "cost_complete": true,
+        "accounting_status": "complete",
+        "attempts": 0,
+        "pending_stages": [],
+        "pending_attempts": 0,
+        "unknown_stages": [],
+        "unknown_attempts": 0
+      },
+      "run_steps": [
+        {
+          "step": "segment",
+          "clauses": 1,
+          "ms": 0
+        },
+        {
+          "step": "key_terms",
+          "ok": false,
+          "parties": 0,
+          "dates": 0,
+          "amounts": 0,
+          "reason": "spend_cap"
+        }
+      ],
+      "clauses": [
+        {
+          "position": 0,
+          "start": 0,
+          "end": 2,
+          "chars": 2,
+          "words": 1,
+          "sha256": "c977dbe785221d34114d345fdf8ff4e18bb4af66750751dbea29407f9738735f",
+          "steps": [
+            {
+              "step": "segment",
+              "result": "abstain",
+              "why": "too_short"
+            },
+            {
+              "step": "retrieval_status",
+              "result": "none",
+              "coverage": "not_checked",
+              "reasons": [
+                "too_short"
+              ]
+            }
+          ],
+          "outcome": {
+            "flagged": false,
+            "method": null,
+            "clause_type": null,
+            "pattern_id": null,
+            "unusual_wording": false,
+            "synthetic_outcomes": false,
+            "abstain_reason": "too_short"
+          }
+        }
+      ]
+    },
+    "plain_run": null
+  },
+  "visible": "Skip to content\nQuantify demo\nEmpirical Contract Risk & Wording Intelligence\nDraft Analyzer\nWording Explorer\nGraph\nReview queue\nFirm Beta & Graph\nHow to use this\nDraft Analyzer\n\nCheck a single clause or scan an entire US commercial contract draft against real CUAD wording families. Unrelated clauses abstain honestly instead of forcing a flag.\n\nWhat happens when you click Check vs. Run Live Specialist Panel?\nSingle clause\nFull contract draft\nLoad .txt / .md draft:\nPresets:\nUS Master Services Agreement (5 clauses)\nContract draft text\nAnalyze full contract\nRun Live Specialist Panel\nClear\n\nIncomplete reference search coverage\n\nAt least one reference search did not run. Reference searches by clause · 1 skipped\n\nKnown provider cost at response time was $0.00.\n\n0\nClauses checked for flags\n0\nFlagged for a closer look\n0\nChecked with no flag\n\n1 skipped in the wording check\n\nNames, dates and amounts\n\nWe could not pick out the names, dates and amounts for this contract.\n\nWe only show words that appear exactly as written in your contract.\n\nShow the detail for the whole contract\n\nClause 1\n\nNot checked\n\nThis is a heading or a fragment too short to assess.\n\nThe reference search did not run. The text is too short.\n\nShow the detail and how we got here\nModel Guide: What each specialist model does (including Legal-BERT CUAD & RoBERTa-Large CUAD)"
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "receipt_id": "runtime-source-provenance-v1",
+  "status": "source_provenance_verified_and_runtime_only_released",
+  "authorized_scope": "Use this one already-charged natural whole agreement only for the preregistered full-contract/browser chunking runtime journey. Do not use it for semantic relevance accuracy, tuning, thresholds, or positive/negative metrics.",
+  "semantics": "unknown_quarantined",
+  "ledger_binding": {
+    "ledger_path": "../new-input-ledger.json",
+    "charge_id": "ni_031",
+    "partition": "development",
+    "status_before_release": "charged_pending_blind_source_review",
+    "new_charge": false,
+    "historical_ledger_or_consumed_sets_changed": false
+  },
+  "source_input": {
+    "artifact_path": "source-agreement-v1.txt",
+    "file_sha256": "c9c939c124076c8aeec0cbdf6f0cd6f3328a1c3ce5f1afe90d11449172122a4c",
+    "utf8_bytes": 15706,
+    "unicode_characters": 15696,
+    "span": {"kind":"whole_contract","char_start":0,"char_end":15696},
+    "source_title": "GAINSCOINC_01_21_2010-EX-10.41-SPONSORSHIP AGREEMENT",
+    "cuad_contract_id": 324,
+    "cuad_archive_path": "M:/Coding_Projects/quantify/data/raw/cuad/data.zip",
+    "cuad_archive_member": "CUADv1.json",
+    "cuad_archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+    "hash_method": "SHA-256 over the parsed CUAD paragraph context encoded directly as UTF-8; no normalization or separators"
+  },
+  "official_primary_source": {
+    "exhibit_url": "https://www.sec.gov/Archives/edgar/data/786344/000119312510009727/dex1041.htm",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/786344/000119312510009727/d8k.htm",
+    "filing": "GAINSCO, Inc. Form 8-K, filed 2010-01-21",
+    "exhibit": "10.41, Sponsorship Agreement effective 2010-01-01 between Stallings Capital Group Consultants, Ltd. dba Bob Stallings Racing and GAINSCO, Inc.",
+    "identity_match": "Both independent source reviewers verified the exact title, parties, date, attached-exhibit index, whole-context length and CUAD context hash."
+  },
+  "metadata_group_binding": {
+    "group_id": "4a51b57264aa2d9cce46",
+    "derivation": "Recomputed deterministically for this already-charged record using the frozen source-grouping code over the frozen coverage metadata: SHA-256 of normalized party metadata + NUL + broad title marker, truncated to 20 hex characters.",
+    "title_type_marker": "unknown",
+    "coverage_sha256": "2f77d37b79303cb3e2d443b6909fb57564e2f89763433988deef1bcd279beb31",
+    "identity_map_sha256": "ad996e19152a69f52451df303af8685aacd02edb37a18abc4a433347d56010fa",
+    "grouping_code_sha256": "1409af82967cb689239cb5d87f2fb586926988f66f53a00a90bad65850f20584",
+    "recovery_limit": "Derived from the frozen deterministic metadata algorithm and matching frozen input hash; not read back from the inaccessible encrypted roster. No other group or selection was reconstructed."
+  },
+  "independent_source_locks": [
+    "source-locks/reviewer-one-runtime-provenance.json",
+    "source-locks/reviewer-two-runtime-provenance.json"
+  ],
+  "sealed_packet_limit": "The original AES key is unavailable, so this source proof confirms the unique CUAD source record and exact full-context hash, matching pre-loss custodian-observed batch metadata. It does not cryptographically reopen or prove the complete sealed packet payload.",
+  "other_charges": "The remaining 30 charged entries stay encrypted and unreleased; no source text, IDs, or labels reconstructed.",
+  "release_audit": "Append release event and hashes to ../custody/access-log.jsonl."
+}

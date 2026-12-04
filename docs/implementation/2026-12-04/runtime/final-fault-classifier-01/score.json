@@ -1,0 +1,77 @@
+{
+  "manifest_sha256": "34f401067683725aa18803d782bda5d1a9a626490e35c08be15a0463df3af605",
+  "probe_sha256": "cbb93abe414f4df25bab77596d5e2de4dad15dbeb2a1dd7f45914a871ce75db5",
+  "policy": "frozen",
+  "endpoint": "/score",
+  "case": "semantic",
+  "server_pid": 84240,
+  "server_command": [
+    "C:\\Users\\micha\\AppData\\Roaming\\uv\\python\\cpython-3.13-windows-x86_64-none\\python.exe",
+    "-B",
+    "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runtime\\final-helpers-01\\fault_server.py",
+    "--manifest",
+    "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runs\\runtime-frozen-final-01\\manifest.json",
+    "--port",
+    "8877",
+    "--receipt",
+    "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runtime\\final-fault-classifier-01\\receipt.json",
+    "--fault",
+    "missing_classifier_dependency"
+  ],
+  "receipt": {
+    "candidate": "278df938d00d044e023f49122a1caefd57db35a2",
+    "fault": "missing_classifier_dependency",
+    "fault_server_sha256": "8f836fc62a45287ecf626476d51e16f4dd8d7f3f6c1f380d52d67be87452283c",
+    "manifest_sha256": "34f401067683725aa18803d782bda5d1a9a626490e35c08be15a0463df3af605",
+    "policy": "frozen",
+    "port": 8877
+  },
+  "memory_before": {
+    "server_rss_bytes": 64638976,
+    "system_available_bytes": 20818788352
+  },
+  "memory_after": {
+    "server_rss_bytes": 764424192,
+    "system_available_bytes": 20107427840
+  },
+  "concurrency_scope": null,
+  "id": "ex_101",
+  "input_chars": 232,
+  "input_sha256": "a1a1ad73c16fe4bcc00fab0e99b639e16afeb08d43b53a3e96c758cf200109a3",
+  "wall_ms": 6482.874,
+  "results": [
+    {
+      "elapsed_ms": 6480.685,
+      "status": 503,
+      "body": {
+        "detail": "A clause-type model is unavailable, so no type was guessed. Please try again later.",
+        "run_id": "c68dbc41-95c9-495d-a70e-bbd2f135e8df",
+        "plain": {
+          "headline": "We could not check this text",
+          "text": "A service we rely on to read the text is not available right now, so nothing was guessed.",
+          "next": "Please try again in a few minutes."
+        },
+        "spend": {
+          "run_id": "c68dbc41-95c9-495d-a70e-bbd2f135e8df",
+          "cost_usd": 0.0,
+          "calls": 0,
+          "by_model": [],
+          "cost_complete": true,
+          "accounting_status": "complete",
+          "attempts": 0,
+          "pending_stages": [],
+          "pending_attempts": 0,
+          "unknown_stages": [],
+          "unknown_attempts": 0
+        },
+        "retrieval_status": {
+          "result": "none",
+          "coverage": "unavailable",
+          "reasons": [
+            "model_unavailable"
+          ]
+        }
+      }
+    }
+  ]
+}

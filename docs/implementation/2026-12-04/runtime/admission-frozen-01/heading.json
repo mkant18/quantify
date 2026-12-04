@@ -1,0 +1,168 @@
+{
+  "manifest_sha256": "091f8433674f6d5b2bd4c222e7f07bd378fad103eb2d57d8e8c512dd6a131a12",
+  "probe_sha256": "3bb35fe410ee00de957f799fd7dcf7a4be4abcd27b0d6554c175d76150e6e18f",
+  "policy": "frozen",
+  "endpoint": "/score",
+  "case": "heading",
+  "server_pid": 38472,
+  "server_command": [
+    "C:\\Users\\micha\\AppData\\Roaming\\uv\\python\\cpython-3.13-windows-x86_64-none\\python.exe",
+    "-B",
+    "-m",
+    "eval.implementation_server",
+    "--manifest",
+    "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runs\\runtime-frozen-admission-01\\manifest.json",
+    "--port",
+    "8877",
+    "--receipt",
+    "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runtime\\admission-frozen-01\\receipt.json"
+  ],
+  "receipt": {
+    "candidate": "df7fd00e66e747027f5a657656754d2905daafd6",
+    "manifest_sha256": "091f8433674f6d5b2bd4c222e7f07bd378fad103eb2d57d8e8c512dd6a131a12",
+    "policy": "frozen",
+    "port": 8877
+  },
+  "memory_before": {
+    "server_rss_bytes": 73908224,
+    "system_available_bytes": 21483077632
+  },
+  "memory_after": {
+    "server_rss_bytes": 73916416,
+    "system_available_bytes": 21469786112
+  },
+  "concurrency_scope": null,
+  "id": null,
+  "input_chars": 2,
+  "input_sha256": "c977dbe785221d34114d345fdf8ff4e18bb4af66750751dbea29407f9738735f",
+  "wall_ms": 47.74,
+  "results": [
+    {
+      "elapsed_ms": 45.258,
+      "status": 200,
+      "body": {
+        "matched": false,
+        "message": "This segment is too short to check.",
+        "precedents": [],
+        "retrieval_status": {
+          "result": "none",
+          "coverage": "not_checked",
+          "reasons": [
+            "too_short"
+          ]
+        },
+        "spend": {
+          "run_id": "beea675b-f11b-4cab-a1ce-f4a3f1d8879c",
+          "cost_usd": 0.0,
+          "calls": 0,
+          "by_model": [],
+          "cost_complete": true,
+          "accounting_status": "complete",
+          "attempts": 0,
+          "pending_stages": [],
+          "pending_attempts": 0,
+          "unknown_stages": [],
+          "unknown_attempts": 0
+        },
+        "trace": {
+          "schema": 1,
+          "run_id": "beea675b-f11b-4cab-a1ce-f4a3f1d8879c",
+          "route": "/score",
+          "outcome": "ok",
+          "error": null,
+          "contract": {
+            "id": null,
+            "part": null,
+            "parts": null
+          },
+          "input": {
+            "chars": 2,
+            "sha256": "c977dbe785221d34114d345fdf8ff4e18bb4af66750751dbea29407f9738735f"
+          },
+          "models": {
+            "type": null,
+            "embed": null,
+            "crosscheck": "jev-1.14.0",
+            "pattern_version": 1,
+            "estimates_run": null,
+            "deployment": "local"
+          },
+          "thresholds": {
+            "floor_sim": 0.4,
+            "typical_sim": 0.6,
+            "min_words": 6,
+            "max_crosschecks": 40,
+            "crosscheck_wait_s": 12
+          },
+          "path": null,
+          "fallback_reason": null,
+          "ms_total": 0,
+          "cost_complete": true,
+          "pending_stages": [],
+          "spend": {
+            "run_id": "beea675b-f11b-4cab-a1ce-f4a3f1d8879c",
+            "cost_usd": 0.0,
+            "calls": 0,
+            "by_model": [],
+            "cost_complete": true,
+            "accounting_status": "complete",
+            "attempts": 0,
+            "pending_stages": [],
+            "pending_attempts": 0,
+            "unknown_stages": [],
+            "unknown_attempts": 0
+          },
+          "run_steps": [],
+          "clauses": [
+            {
+              "position": 0,
+              "start": 0,
+              "end": 2,
+              "chars": 2,
+              "words": 1,
+              "sha256": "c977dbe785221d34114d345fdf8ff4e18bb4af66750751dbea29407f9738735f",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "abstain",
+                  "why": "too_short"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "not_checked",
+                  "reasons": [
+                    "too_short"
+                  ]
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "too_short"
+              }
+            }
+          ]
+        },
+        "plain_run": null,
+        "plain": {
+          "headline": "Not checked",
+          "confidence": null,
+          "text": "This is a heading or a fragment too short to assess.",
+          "notice": null,
+          "retrieval_status": {
+            "result": "none",
+            "coverage": "not_checked",
+            "reasons": [
+              "too_short"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

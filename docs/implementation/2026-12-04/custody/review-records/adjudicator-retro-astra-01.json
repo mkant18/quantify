@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "record_id": "RETRO-ASTRA-01",
+  "reviewer": "astra_source_adjudicator",
+  "lock_status": "locked_source_only_adjudication_after_two_independent_locks",
+  "scope": ["ex_112","wd_006","wd_008"],
+  "bindings": {
+    "manifest_sha256":"b97d5e00903aca2157ad93db7f943b4166f40f607cd7dd286c01f23560c5e772",
+    "wording_dev_sha256":"564f9c88038aa0db1854e067756c6cad622cf184bbc410c8e4cf03b8f43eff73",
+    "wording_label_overlay_sha256":"cf2622bf062b5d5fa1c3a4863727423ff6589406eedf78b25a8fbee2b6655155",
+    "inventory_identity_sha256":"5e66ca66425b1aee66016ef8321d07ac1b8487a252a578b723c916033f7f34f2",
+    "inventory_raw_sha256":"d38709266b24198d45f8c6156a50e68ad9d1fca37c15215572bb973bd37396a5"
+  },
+  "entries": [
+    {"id":"ex_112","input_sha256":"270cdcf7b993e773e68f27d65bca4b0a9a4968adad2c3fd563b7b1e09c43ac00","overlay_status":"supported_additional_analogy","required_pairs":["2522896:60379"],"permissible_additional_pairs":["2522897:60014"],"confidence":"medium","source_urls":["https://www.law.cornell.edu/nyctap/084_0430.htm","https://static.case.law/ny-2d/84/cases/0430-01.json","https://www.law.cornell.edu/nyctap/079_0540.htm","https://static.case.law/ny-2d/79/cases/0540-01.json"],"source_hashes":["73dd3c688f8dcb299a85cba5b4beb4d712444d12d99ff2ff62388059536fa289","d43053f97b7c8ee6c531558fc7ad6bdd3ebb10f0ff6a70fa54233437687c7ca7","666b2858b50497f979dc062690f47c28a7774960f6ca3329df9ba0828194f1e3","35c0e801a00097273b8d393a3418070e2c5c9f9e41b1b7f9a3b9bd384e04ffd8"],"basis":"Damages exclusion and exceptions in a different contract; MetLife interpretation is an analogy only. Its linked CUAD reference lacks these carveouts. Do not import an exception or outcome."},
+    {"id":"wd_006","input_sha256":"3f4e595e2a2f567a2197543c31a7f80f640e18b203f3967a2dc8cc244cb47c74","overlay_status":"supported_limited_comparator","required_pairs":["2522888:60047"],"confidence":"medium","source_url":"https://www.nycourts.gov/reporter/3dseries/2005/2005_02565.htm","source_sha256":"0cde6ff424ddb8539cb6ba00e2b7e79b3fe7fb184e0188820cd1fbea3320fe98","basis":"Termination-fee/commitment structure is comparable; source wording uses outstanding principal and excludes unused commitment, while JMD uses maximum commitment. No outcome, election, amount, or enforceability inferred."},
+    {"id":"wd_008","input_sha256":"b9a0da94453bfed116a7e39e15cd96145f0560596eed6dcadcf8f8abf0748738","overlay_status":"unknown_quarantined","required_pairs":[],"permissible_scoring_pairs":[],"contrast_only":["2522888:60047"],"confidence":"low","source_url":"https://www.nycourts.gov/reporter/3dseries/2005/2005_02565.htm","source_sha256":"0cde6ff424ddb8539cb6ba00e2b7e79b3fe7fb184e0188820cd1fbea3320fe98","basis":"Commitment/termination structure is similar but payment direction and allocation of termination risk differ. Do not classify as positive or irrelevant."}
+  ],
+  "limits": ["No original labels or overlay rows were changed.","wd_010-wd_012 are outside this two-reviewer scope and remain quarantined/unmodified.","No outputs, ranks, consumed campaigns, or other examples were consulted."]
+}

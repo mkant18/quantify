@@ -1,0 +1,22 @@
+{
+  "checked_files": 241,
+  "baseline_root": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval",
+  "baseline_head": "b14f84df01f4e76a14a02f46668fac80ae9013dc",
+  "frozen_source_expected_commit": "e355a47e1e3d955f1c6fba1df1efa2765581ead7",
+  "frozen_source_head": "b14f84df01f4e76a14a02f46668fac80ae9013dc",
+  "frozen_application_commit_exists": true,
+  "frozen_application_tree_matches_expected_commit": true,
+  "frozen_head_note": "Repository HEAD includes evaluator/evidence commits; application paths api/pipeline/web match the recorded frozen application commit.",
+  "prepared_worktree": "M:/Coding_Projects/quantify/.worktrees/substantial-improvement",
+  "prepared_branch": "codex/substantial-improvement",
+  "prepared_head": "df7fd00e66e747027f5a657656754d2905daafd6",
+  "expected_prepared_head": "df7fd00e66e747027f5a657656754d2905daafd6",
+  "changed": [],
+  "missing": [],
+  "frozen_source_changed": [],
+  "paid_calls": 0,
+  "historical_campaigns_rerun": false,
+  "hash_only": true,
+  "reserved_data_opened": false,
+  "passed": true
+}

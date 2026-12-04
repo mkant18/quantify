@@ -1,0 +1,24 @@
+...........................F..........................                   [100%]
+================================== FAILURES ===================================
+______________________ test_memory_repo_trace_and_plain _______________________
+
+client = <starlette.testclient.TestClient object at 0x000001D9D2A5C380>
+
+    def test_memory_repo_trace_and_plain(client):
+        a = client.post("/analyze", json={"text": "1. Efforts. Supplier shall use best efforts to deliver.\n2. Law. Governing law is Ontario."}).json()
+        assert a["trace"]["path"] == "memory_keyword" and a["plain_run"]["headline"] == "Running on key words only"
+        assert len(a["clauses"]) == 2
+        for clause in a["clauses"]:
+            assert set(clause["plain"]) == {"headline", "confidence", "text", "notice", "retrieval_status"}
+            assert clause["plain"]["retrieval_status"] == clause["retrieval_status"] == {
+                "result": "none", "coverage": "unavailable", "reasons": ["reference_store_unavailable"],
+            }
+        assert a["clauses"][0]["flag"]["plain"] == a["clauses"][0]["plain"]
+        s = client.post("/score", json={"text": "Supplier shall use best efforts."}).json()
+>       assert s["trace"]["path"] == "memory_keyword" and s["plain_run"]["headline"] == "Running on key words only" and s["plain"]["headline"]
+E       AssertionError: assert (None == 'memory_keyword')
+
+api\tests\test_trace_api.py:222: AssertionError
+=========================== short test summary info ===========================
+FAILED api/tests/test_trace_api.py::test_memory_repo_trace_and_plain - Assert...
+1 failed, 53 passed in 17.61s

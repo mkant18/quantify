@@ -1,0 +1,188 @@
+{
+  "scope": "Offline necessary-condition check from existing exposed Check logits only, no new inputs/inference. If no missing positive can be recovered, a cell cannot meet its preregistered selection gate regardless of safety. No cell is selected.",
+  "decision": "REJECT initial BGE arm for new unjudged extras; all nine preregistered cells fail the required additional-supported-group condition.",
+  "positive_evidence": [
+    {
+      "id": "wd_001",
+      "baseline_passed": false,
+      "required": {
+        "wood-v-duff-gordon-1917": [
+          57478,
+          57480
+        ]
+      },
+      "evidence": [
+        {
+          "case_key": "wood-v-duff-gordon-1917",
+          "clause_id": 57480,
+          "rank": 1,
+          "type_agrees": false,
+          "composite": 0.477618,
+          "issue": 0.52714,
+          "basis": 0.507106,
+          "quote": 0.43879,
+          "differences": 0.481881,
+          "support": 0.43879,
+          "accepted": false,
+          "typed_rank": null,
+          "typed_similarity": null,
+          "bge_support": -4.217936,
+          "bge_differences": -4.407445,
+          "bge_gap": 0.189509,
+          "support_tokens_capped": 268,
+          "difference_tokens_capped": 126
+        },
+        {
+          "case_key": "wood-v-duff-gordon-1917",
+          "clause_id": 57478,
+          "rank": 3,
+          "type_agrees": false,
+          "composite": 0.455517,
+          "issue": 0.52714,
+          "basis": 0.530395,
+          "quote": 0.475886,
+          "differences": 0.553248,
+          "support": 0.475886,
+          "accepted": false,
+          "typed_rank": null,
+          "typed_similarity": null,
+          "bge_support": -4.941513,
+          "bge_differences": -5.361803,
+          "bge_gap": 0.42029,
+          "support_tokens_capped": 196,
+          "difference_tokens_capped": 145
+        }
+      ]
+    },
+    {
+      "id": "wd_005",
+      "baseline_passed": false,
+      "required": {
+        "jmd-holding-v-congress-financial-2005": [
+          60047
+        ]
+      },
+      "evidence": [
+        {
+          "case_key": "jmd-holding-v-congress-financial-2005",
+          "clause_id": 60047,
+          "rank": 1,
+          "type_agrees": false,
+          "composite": 0.526994,
+          "issue": 0.565742,
+          "basis": 0.571294,
+          "quote": 0.448764,
+          "differences": 0.536355,
+          "support": 0.448764,
+          "accepted": false,
+          "typed_rank": null,
+          "typed_similarity": null,
+          "bge_support": -3.520407,
+          "bge_differences": -2.571215,
+          "bge_gap": -0.949192,
+          "support_tokens_capped": 495,
+          "difference_tokens_capped": 137
+        }
+      ]
+    },
+    {
+      "id": "wd_009",
+      "baseline_passed": true,
+      "required": {
+        "ppg-guardian-patent-license-statutory-merger": [
+          59913
+        ]
+      },
+      "evidence": [
+        {
+          "case_key": "ppg-guardian-patent-license-statutory-merger",
+          "clause_id": 59913,
+          "rank": 1,
+          "type_agrees": false,
+          "composite": 0.616807,
+          "issue": 0.642983,
+          "basis": 0.591206,
+          "quote": 0.610208,
+          "differences": 0.595119,
+          "support": 0.591206,
+          "accepted": true,
+          "typed_rank": null,
+          "typed_similarity": null,
+          "bge_support": 1.929552,
+          "bge_differences": -0.555169,
+          "bge_gap": 2.484722,
+          "support_tokens_capped": 174,
+          "difference_tokens_capped": 114
+        }
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "affirmative_cutoff": -3,
+      "strict_gap_cutoff": 0,
+      "newly_recoverable_supported_inputs": [],
+      "necessary_gain_gate_passes": false
+    },
+    {
+      "affirmative_cutoff": -3,
+      "strict_gap_cutoff": 1,
+      "newly_recoverable_supported_inputs": [],
+      "necessary_gain_gate_passes": false
+    },
+    {
+      "affirmative_cutoff": -3,
+      "strict_gap_cutoff": 3,
+      "newly_recoverable_supported_inputs": [],
+      "necessary_gain_gate_passes": false
+    },
+    {
+      "affirmative_cutoff": 0,
+      "strict_gap_cutoff": 0,
+      "newly_recoverable_supported_inputs": [],
+      "necessary_gain_gate_passes": false
+    },
+    {
+      "affirmative_cutoff": 0,
+      "strict_gap_cutoff": 1,
+      "newly_recoverable_supported_inputs": [],
+      "necessary_gain_gate_passes": false
+    },
+    {
+      "affirmative_cutoff": 0,
+      "strict_gap_cutoff": 3,
+      "newly_recoverable_supported_inputs": [],
+      "necessary_gain_gate_passes": false
+    },
+    {
+      "affirmative_cutoff": 3,
+      "strict_gap_cutoff": 0,
+      "newly_recoverable_supported_inputs": [],
+      "necessary_gain_gate_passes": false
+    },
+    {
+      "affirmative_cutoff": 3,
+      "strict_gap_cutoff": 1,
+      "newly_recoverable_supported_inputs": [],
+      "necessary_gain_gate_passes": false
+    },
+    {
+      "affirmative_cutoff": 3,
+      "strict_gap_cutoff": 3,
+      "newly_recoverable_supported_inputs": [],
+      "necessary_gain_gate_passes": false
+    }
+  ],
+  "timing": {
+    "baseline": {
+      "requests": 14,
+      "median_ms": 570.231,
+      "max_ms": 32944.187
+    },
+    "candidate": {
+      "requests": 14,
+      "median_ms": 11216.110499999999,
+      "max_ms": 24390.41
+    }
+  }
+}

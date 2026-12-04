@@ -1,0 +1,51 @@
+{
+  "structural_sha256": "1cf48608582b000b59c3316ad50e6e2661198d91d73c7955a66fef54d034774f",
+  "schema": 1,
+  "source_provenance_limitation": "source proof does not reopen encrypted packet",
+  "natural_part_characters": [
+    11228,
+    4467
+  ],
+  "manifests": [
+    "4199d19b1e40ce26fc7702970057267e497e80652035424ce70c3f595749e979",
+    "091f8433674f6d5b2bd4c222e7f07bd378fad103eb2d57d8e8c512dd6a131a12"
+  ],
+  "charge": "ni_031",
+  "tests": [
+    "32 meaningful sections admitted within 80s and represented",
+    "33 and original 120 rejected 413 with zero checked and closed accounting",
+    "responsive same-process after rejection",
+    "100000 and 100001 boundaries",
+    "normal /score",
+    "production chunkContract runParts mergeAnalyses structural and natural",
+    "frozen rollback and viewer",
+    "local host emulation"
+  ],
+  "max_concurrency": 4,
+  "fixture_sections_per_part": [
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    8
+  ],
+  "fixture_parts": 9,
+  "natural_sha256": "c9c939c124076c8aeec0cbdf6f0cd6f3328a1c3ce5f1afe90d11449172122a4c",
+  "helper_sha256": {
+    "multipart.mjs": "cfe0011003dc840fec721620a7778fa0c8274ce8d999ad59a2979a05dc493bab",
+    "host_emulation.py": "4c759f307c379efd19e0fea4630796d4db5d00c0a4c19848f9d7af86a8964445",
+    "http_probe.py": "3bb35fe410ee00de957f799fd7dcf7a4be4abcd27b0d6554c175d76150e6e18f"
+  },
+  "no_retry_changed_envelope": true,
+  "request_timeout_seconds": 80,
+  "scope": "natural source only for already-charged runtime journey; semantics unknown/quarantined, excluded from accuracy and tuning",
+  "multipart_helper_sha256": "cfe0011003dc840fec721620a7778fa0c8274ce8d999ad59a2979a05dc493bab",
+  "source_group": "4a51b57264aa2d9cce46",
+  "preserve_timeout_failure": true,
+  "production_chunker": "web/src/chunk.ts",
+  "provenance_sha256": "e55975128e1df757902a89aa86da19be2653831ccd6c932b155bf2fbe6242150"
+}

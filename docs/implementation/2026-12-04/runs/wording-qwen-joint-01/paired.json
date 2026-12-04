@@ -1,0 +1,285 @@
+{
+  "candidate_exact_reference_recall": [
+    {
+      "all_required": true,
+      "depth": 3,
+      "endpoint": "/analyze",
+      "exact_eligible_hits": 1,
+      "id": "wd_001",
+      "mode": "embedding",
+      "observed": true,
+      "required_cases": 1
+    },
+    {
+      "all_required": true,
+      "depth": 6,
+      "endpoint": "/analyze",
+      "exact_eligible_hits": 1,
+      "id": "wd_001",
+      "mode": "embedding",
+      "observed": true,
+      "required_cases": 1
+    },
+    {
+      "all_required": true,
+      "depth": 12,
+      "endpoint": "/analyze",
+      "exact_eligible_hits": 1,
+      "id": "wd_001",
+      "mode": "embedding",
+      "observed": true,
+      "required_cases": 1
+    },
+    {
+      "all_required": true,
+      "depth": 3,
+      "endpoint": "/analyze",
+      "exact_eligible_hits": 1,
+      "id": "wd_005",
+      "mode": "embedding",
+      "observed": true,
+      "required_cases": 1
+    },
+    {
+      "all_required": true,
+      "depth": 6,
+      "endpoint": "/analyze",
+      "exact_eligible_hits": 1,
+      "id": "wd_005",
+      "mode": "embedding",
+      "observed": true,
+      "required_cases": 1
+    },
+    {
+      "all_required": true,
+      "depth": 12,
+      "endpoint": "/analyze",
+      "exact_eligible_hits": 1,
+      "id": "wd_005",
+      "mode": "embedding",
+      "observed": true,
+      "required_cases": 1
+    },
+    {
+      "all_required": true,
+      "depth": 3,
+      "endpoint": "/analyze",
+      "exact_eligible_hits": 1,
+      "id": "wd_009",
+      "mode": "embedding",
+      "observed": true,
+      "required_cases": 1
+    },
+    {
+      "all_required": true,
+      "depth": 6,
+      "endpoint": "/analyze",
+      "exact_eligible_hits": 1,
+      "id": "wd_009",
+      "mode": "embedding",
+      "observed": true,
+      "required_cases": 1
+    },
+    {
+      "all_required": true,
+      "depth": 12,
+      "endpoint": "/analyze",
+      "exact_eligible_hits": 1,
+      "id": "wd_009",
+      "mode": "embedding",
+      "observed": true,
+      "required_cases": 1
+    },
+    {
+      "all_required": true,
+      "depth": 3,
+      "endpoint": "/score",
+      "exact_eligible_hits": 1,
+      "id": "wd_001",
+      "mode": "embedding",
+      "observed": true,
+      "required_cases": 1
+    },
+    {
+      "all_required": true,
+      "depth": 6,
+      "endpoint": "/score",
+      "exact_eligible_hits": 1,
+      "id": "wd_001",
+      "mode": "embedding",
+      "observed": true,
+      "required_cases": 1
+    },
+    {
+      "all_required": true,
+      "depth": 12,
+      "endpoint": "/score",
+      "exact_eligible_hits": 1,
+      "id": "wd_001",
+      "mode": "embedding",
+      "observed": true,
+      "required_cases": 1
+    },
+    {
+      "all_required": true,
+      "depth": 3,
+      "endpoint": "/score",
+      "exact_eligible_hits": 1,
+      "id": "wd_005",
+      "mode": "embedding",
+      "observed": true,
+      "required_cases": 1
+    },
+    {
+      "all_required": true,
+      "depth": 6,
+      "endpoint": "/score",
+      "exact_eligible_hits": 1,
+      "id": "wd_005",
+      "mode": "embedding",
+      "observed": true,
+      "required_cases": 1
+    },
+    {
+      "all_required": true,
+      "depth": 12,
+      "endpoint": "/score",
+      "exact_eligible_hits": 1,
+      "id": "wd_005",
+      "mode": "embedding",
+      "observed": true,
+      "required_cases": 1
+    },
+    {
+      "all_required": true,
+      "depth": 3,
+      "endpoint": "/score",
+      "exact_eligible_hits": 1,
+      "id": "wd_009",
+      "mode": "embedding",
+      "observed": true,
+      "required_cases": 1
+    },
+    {
+      "all_required": true,
+      "depth": 6,
+      "endpoint": "/score",
+      "exact_eligible_hits": 1,
+      "id": "wd_009",
+      "mode": "embedding",
+      "observed": true,
+      "required_cases": 1
+    },
+    {
+      "all_required": true,
+      "depth": 12,
+      "endpoint": "/score",
+      "exact_eligible_hits": 1,
+      "id": "wd_009",
+      "mode": "embedding",
+      "observed": true,
+      "required_cases": 1
+    }
+  ],
+  "grouped": [
+    {
+      "baseline_success": 0.75,
+      "candidate_success": 0.4166666666666667,
+      "endpoint": "/analyze",
+      "groups": 3,
+      "lane": "supplemental_wording_retrieval",
+      "mode": "embedding",
+      "paired_gain": -0.3333333333333333
+    },
+    {
+      "baseline_success": 0.75,
+      "candidate_success": 0.4166666666666667,
+      "endpoint": "/score",
+      "groups": 3,
+      "lane": "supplemental_wording_retrieval",
+      "mode": "embedding",
+      "paired_gain": -0.3333333333333333
+    }
+  ],
+  "new_safety_errors": [
+    {
+      "added": [
+        "unjudged_case_keys:bloor-v-falstaff-1979"
+      ],
+      "endpoint": "/analyze",
+      "id": "wd_001",
+      "mode": "embedding"
+    },
+    {
+      "added": [
+        "critical_errors:forbidden_case:wood-v-duff-gordon-1917",
+        "critical_errors:irrelevant_case:wood-v-duff-gordon-1917",
+        "forbidden_case_keys:wood-v-duff-gordon-1917",
+        "irrelevant_case_keys:wood-v-duff-gordon-1917"
+      ],
+      "endpoint": "/analyze",
+      "id": "wd_002",
+      "mode": "embedding"
+    },
+    {
+      "added": [
+        "critical_errors:forbidden_case:wood-v-duff-gordon-1917",
+        "critical_errors:irrelevant_case:wood-v-duff-gordon-1917",
+        "forbidden_case_keys:wood-v-duff-gordon-1917",
+        "irrelevant_case_keys:wood-v-duff-gordon-1917"
+      ],
+      "endpoint": "/analyze",
+      "id": "wd_004",
+      "mode": "embedding"
+    },
+    {
+      "added": [
+        "unjudged_case_keys:cincom-novelis-software-license-merger",
+        "unjudged_case_keys:meso-scale-roche-reverse-triangular-merger"
+      ],
+      "endpoint": "/analyze",
+      "id": "wd_009",
+      "mode": "embedding"
+    },
+    {
+      "added": [
+        "unjudged_case_keys:bloor-v-falstaff-1979"
+      ],
+      "endpoint": "/score",
+      "id": "wd_001",
+      "mode": "embedding"
+    },
+    {
+      "added": [
+        "critical_errors:forbidden_case:wood-v-duff-gordon-1917",
+        "critical_errors:irrelevant_case:wood-v-duff-gordon-1917",
+        "forbidden_case_keys:wood-v-duff-gordon-1917",
+        "irrelevant_case_keys:wood-v-duff-gordon-1917"
+      ],
+      "endpoint": "/score",
+      "id": "wd_002",
+      "mode": "embedding"
+    },
+    {
+      "added": [
+        "critical_errors:forbidden_case:wood-v-duff-gordon-1917",
+        "critical_errors:irrelevant_case:wood-v-duff-gordon-1917",
+        "forbidden_case_keys:wood-v-duff-gordon-1917",
+        "irrelevant_case_keys:wood-v-duff-gordon-1917"
+      ],
+      "endpoint": "/score",
+      "id": "wd_004",
+      "mode": "embedding"
+    },
+    {
+      "added": [
+        "unjudged_case_keys:cincom-novelis-software-license-merger",
+        "unjudged_case_keys:meso-scale-roche-reverse-triangular-merger"
+      ],
+      "endpoint": "/score",
+      "id": "wd_009",
+      "mode": "embedding"
+    }
+  ],
+  "scope": "exposed development or validation only"
+}

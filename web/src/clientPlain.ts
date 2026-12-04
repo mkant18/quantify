@@ -127,6 +127,18 @@ export function readAccounting(spend: unknown): AccountingSummary {
   return { status: complete ? 'complete' : 'unknown', knownCost }
 }
 
+export function failureAccounting(err: unknown): AccountingSummary {
+  const cause = err instanceof PartError ? err.cause : err
+  if (!cause || typeof cause !== 'object' || !('spend' in cause) || cause.spend == null) {
+    return { status: 'unavailable', knownCost: null }
+  }
+  const summary = readAccounting(cause.spend)
+  if (err instanceof PartError && err.parts > 1) {
+    return { status: 'unknown', knownCost: summary.knownCost }
+  }
+  return summary
+}
+
 export function accountingText({ status, knownCost }: AccountingSummary): string {
   const charge = knownCost === null ? null : knownCost.toLocaleString('en-US', {
     style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 20,

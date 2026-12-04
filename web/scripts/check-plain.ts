@@ -1,6 +1,6 @@
 // Self-check for web/src/clientPlain.ts and the trace/plain carry-through in chunk.ts. Run: node web/scripts/check-plain.ts
 import assert from 'node:assert/strict'
-import { accountingText, failureText as rawFailureText, PartError, progressText, readAccounting, referenceSearchText, stepLabel } from '../src/clientPlain.ts'
+import { accountingText, failureAccounting, failureText as rawFailureText, PartError, progressText, readAccounting, referenceSearchText, stepLabel } from '../src/clientPlain.ts'
 import { mergeAnalyses, summarizeChecks } from '../src/chunk.ts'
 import type { AnalyzedClause, AnalyzeResponse, RetrievalStatus, SpendSnapshot } from '../src/api.ts'
 
@@ -168,6 +168,19 @@ const receipt = (run_id: string, cost_usd: number, accounting_status: SpendSnaps
 })
 const complete = receipt('a', 0.01, 'complete')
 const pending = receipt('b', 0.02, 'pending')
+const zero = receipt('zero', 0, 'complete')
+const rejected = api(413, 'Payload Too Large', { spend: zero })
+assert.equal(accountingText(failureAccounting(rejected)), 'Known provider cost at response time was $0.00.')
+assert.deepEqual(failureAccounting(new PartError(1, 1, rejected)), { status: 'complete', knownCost: 0 })
+assert.deepEqual(failureAccounting(new PartError(1, 1, api(413, 'Payload Too Large'))),
+  { status: 'unavailable', knownCost: null })
+assert.deepEqual(failureAccounting(new PartError(1, 1, api(413, 'Payload Too Large', {
+  spend: receipt('unknown', 0, 'unknown'),
+}))), { status: 'unknown', knownCost: 0 })
+assert.equal(accountingText(failureAccounting(new PartError(1, 2, rejected))),
+  'Provider cost accounting was incomplete or unknown at response time.')
+assert.equal(accountingText(failureAccounting(new PartError(2, 2, api(503, 'Service Unavailable', { spend: complete })))),
+  'Known provider cost at response time was at least $0.01. Provider cost accounting was incomplete or unknown at response time.')
 const combined = mergeAnalyses([response([], complete), response([], pending), response([], complete)])
 assert.deepEqual(combined.spend_runs, [complete, pending])
 assert.deepEqual(combined.accounting, { status: 'pending', knownCost: 0.03 })
@@ -179,7 +192,17 @@ assert.deepEqual(readAccounting({ ...complete, accounting_status: undefined }), 
 assert.deepEqual(readAccounting({ ...complete, cost_usd: NaN }), { status: 'unknown', knownCost: null })
 assert.deepEqual(mergeAnalyses([response([], complete), response([], receipt('a', 0.02, 'unknown'))]).accounting,
   { status: 'unknown', knownCost: 0.02 })
-assert.throws(() => mergeAnalyses([response([], complete), {
+const modelUnavailable = {
   ...response([], pending), trace: { run_id: 'b', outcome: 'model_unavailable', clauses: [] },
-}]), PartError)
+}
+assert.throws(() => mergeAnalyses([modelUnavailable]), (error) => {
+  assert.ok(error instanceof PartError)
+  assert.deepEqual(failureAccounting(error), { status: 'pending', knownCost: 0.02 })
+  return true
+})
+assert.throws(() => mergeAnalyses([response([], complete), modelUnavailable]), (error) => {
+  assert.ok(error instanceof PartError)
+  assert.deepEqual(failureAccounting(error), { status: 'unknown', knownCost: 0.02 })
+  return true
+})
 console.log('plain self-check ok')

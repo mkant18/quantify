@@ -2,7 +2,6 @@ import { useEffect, useState, type ChangeEvent } from 'react'
 import { BrowserRouter, NavLink, Route, Routes, useSearchParams } from 'react-router-dom'
 import { chunkContract, mergeAnalyses, runParts, summarizeChecks } from './chunk'
 import {
-  ApiError,
   CLAUSE_PRESETS,
   MODEL_GUIDE,
   SAMPLE_US_CONTRACT,
@@ -23,7 +22,7 @@ import {
   type Score,
   type SpecialistsResponse,
 } from './api'
-import { accountingText, failureText, PartError, progressText, readAccounting } from './clientPlain'
+import { accountingText, failureAccounting, failureText, PartError, progressText, readAccounting } from './clientPlain'
 import { FlagCard } from './components/FlagCard'
 import { GraphView } from './components/GraphView'
 import { HowToUse } from './components/HowToUse'
@@ -285,8 +284,7 @@ function DraftAnalyzer() {
       {err != null && <FailureBlock err={err} />}
       <div role="status" aria-live="polite" aria-busy={loading || loadingSpec}>
         {loading && progress && <p className="muted">{progress}</p>}
-        {err != null && <AccountingNotice summary={err instanceof ApiError && err.spend
-          ? readAccounting(err.spend) : { status: 'unavailable', knownCost: null }} />}
+        {err != null && <AccountingNotice summary={failureAccounting(err)} />}
         {mode === 'single' && res?.plain_run && <RunBanner run={res.plain_run} />}
         {mode === 'single' && res && (
           <>

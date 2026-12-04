@@ -78,7 +78,7 @@ export function mergeAnalyses(rs: AnalyzeResponse[]): AnalyzeResponse {
   const failed = rs.findIndex((r) => r.trace?.outcome === 'error' || r.trace?.outcome === 'model_unavailable')
   if (failed !== -1) {
     const part = rs[failed]
-    throw new PartError(failed + 1, rs.length, { plain: part.plain_run, runId: part.trace?.run_id })
+    throw new PartError(failed + 1, rs.length, { plain: part.plain_run, runId: part.trace?.run_id, spend: part.spend })
   }
   const clauses = rs.flatMap((r, k) => {
     const offset = rs.slice(0, k).reduce((n, x) => n + x.total_clauses, 0)

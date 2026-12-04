@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
 import type { AnalyzeResponse } from '../src/api.ts'
 import { chunkContract, mergeAnalyses, runParts } from '../src/chunk.ts'
-import { failureText, PartError } from '../src/clientPlain.ts'
+import { accountingText, failureAccounting, failureText, PartError } from '../src/clientPlain.ts'
 
 const origin = new URL(process.argv[2])
 assert.equal(origin.protocol, 'http:')
@@ -50,6 +50,13 @@ try {
     }, undefined, 4)
   }
 
+  await assert.rejects(checkParts([dense], randomUUID()), (error) => {
+    assert.ok(error instanceof PartError && error.cause instanceof ApiError)
+    assert.equal(failureText(error).reference, error.cause.runId)
+    assert.equal(accountingText(failureAccounting(error)), 'Known provider cost at response time was $0.00.')
+    return true
+  })
+
   await assert.rejects(checkParts(['1. Neutral words for a separate sibling part.', dense], randomUUID()), (error) => {
     assert.ok(error instanceof PartError && error.cause instanceof ApiError)
     assert.equal(error.cause.status, 413)
@@ -58,6 +65,7 @@ try {
     assert.equal(message.headline, 'We could not finish checking this contract')
     assert.match(message.text, /section 2 of 2.*show no results.*33 clauses.*up to 32.*We checked none of this section\./)
     assert.match(message.next, /Split this section at complete clause boundaries/)
+    assert.equal(accountingText(failureAccounting(error)), 'Provider cost accounting was incomplete or unknown at response time.')
     return true
   })
 

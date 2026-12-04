@@ -1,0 +1,426 @@
+........................................F............................... [ 12%]
+................FFFF..FFFFF...F...F..................................... [ 25%]
+........................................................................ [ 37%]
+.................................................................F...... [ 50%]
+.....FF..................F.............................................. [ 62%]
+........................................................................ [ 75%]
+..............................................................F......... [ 87%]
+.......................................................................  [100%]
+================================== FAILURES ===================================
+____________ test_remote_embedder_openai_shape_and_dimension_check ____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F5FA25E190>
+
+    def test_remote_embedder_openai_shape_and_dimension_check(monkeypatch):
+        import httpx
+        import numpy as np
+        from api.repo import RemoteEmbedder
+    
+        sent = {}
+    
+        def fake_post(url, json, headers, timeout):
+            sent.update(url=url, body=json, headers=headers)
+            dim = 1024 if json["input"][0] != "short" else 8
+            data = [{"index": i, "embedding": [2.0] * dim} for i in reversed(range(len(json["input"])))]
+            return httpx.Response(200, json={"data": data}, request=httpx.Request("POST", url))
+    
+        monkeypatch.setattr(httpx, "post", fake_post)
+        monkeypatch.delenv("AI_GATEWAY_API_KEY", raising=False)
+        monkeypatch.setenv("VERCEL_OIDC_TOKEN", "oidc-test")
+        e = RemoteEmbedder("https://ai-gateway.vercel.sh/v1/")
+>       v = e.embed(["a clause", "another"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+api\tests\test_api.py:398: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+api\repo.py:154: in embed
+    r, body = spend.http_attempt(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+provider = 'vercel-ai-gateway', model = 'alibaba/qwen3-embedding-0.6b'
+send = <function RemoteEmbedder.embed.<locals>.<lambda> at 0x000001F5A6033240>
+stage = 'embedding'
+
+    def http_attempt(provider: str, model: str, send, *, stage: str = "provider"):
+        """Perform one physical request and settle its receipt before product-level output validation."""
+        import httpx
+    
+        r, current_stage = _RUN.get(), _STAGE.get()
+        if not _cap_enabled():
+>           raise AdmissionClosed("Monthly spend cap reached.")
+E           pipeline.spend.AdmissionClosed: Monthly spend cap reached.
+
+pipeline\spend.py:420: AdmissionClosed
+____________________ test_remote_embedder_token_precedence ____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F5FA5B1630>
+
+    def test_remote_embedder_token_precedence(monkeypatch):
+        sent = _capture(monkeypatch)
+        monkeypatch.setenv("AI_GATEWAY_API_KEY", "gw")
+        monkeypatch.setenv("VERCEL_OIDC_TOKEN", "oidc")
+>       R.RemoteEmbedder("https://h/v1", token="explicit").embed(["a"])
+
+api\tests\test_features.py:311: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+api\repo.py:154: in embed
+    r, body = spend.http_attempt(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+provider = 'other-embedding', model = 'alibaba/qwen3-embedding-0.6b'
+send = <function RemoteEmbedder.embed.<locals>.<lambda> at 0x000001F5A736C5E0>
+stage = 'embedding'
+
+    def http_attempt(provider: str, model: str, send, *, stage: str = "provider"):
+        """Perform one physical request and settle its receipt before product-level output validation."""
+        import httpx
+    
+        r, current_stage = _RUN.get(), _STAGE.get()
+        if not _cap_enabled():
+>           raise AdmissionClosed("Monthly spend cap reached.")
+E           pipeline.spend.AdmissionClosed: Monthly spend cap reached.
+
+pipeline\spend.py:420: AdmissionClosed
+_________ test_remote_embedder_model_selection_ordering_and_unit_norm _________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F5FA54A970>
+
+    def test_remote_embedder_model_selection_ordering_and_unit_norm(monkeypatch):
+        sent = _capture(monkeypatch)
+        monkeypatch.setenv("EMBED_MODEL", "env/model")
+        assert R.RemoteEmbedder("https://h/v1").model == "env/model"
+        e = R.RemoteEmbedder("https://h/v1/", model="explicit/model")
+>       v = e.embed(["one", "two", "three"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+api\tests\test_features.py:328: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+api\repo.py:154: in embed
+    r, body = spend.http_attempt(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+provider = 'other-embedding', model = 'explicit/model'
+send = <function RemoteEmbedder.embed.<locals>.<lambda> at 0x000001F5A734A7A0>
+stage = 'embedding'
+
+    def http_attempt(provider: str, model: str, send, *, stage: str = "provider"):
+        """Perform one physical request and settle its receipt before product-level output validation."""
+        import httpx
+    
+        r, current_stage = _RUN.get(), _STAGE.get()
+        if not _cap_enabled():
+>           raise AdmissionClosed("Monthly spend cap reached.")
+E           pipeline.spend.AdmissionClosed: Monthly spend cap reached.
+
+pipeline\spend.py:420: AdmissionClosed
+_________________ test_remote_embedder_zero_vector_is_not_nan _________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F5A749E7B0>
+
+    def test_remote_embedder_zero_vector_is_not_nan(monkeypatch):
+        monkeypatch.setattr(httpx, "post", lambda url, json, headers, timeout: httpx.Response(
+            200, json={"data": [{"index": 0, "embedding": [0.0] * 1024}]}, request=httpx.Request("POST", url)))
+>       v = R.RemoteEmbedder("https://h/v1").embed(["a"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+api\tests\test_features.py:337: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+api\repo.py:154: in embed
+    r, body = spend.http_attempt(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+provider = 'other-embedding', model = 'alibaba/qwen3-embedding-0.6b'
+send = <function RemoteEmbedder.embed.<locals>.<lambda> at 0x000001F5A7348A40>
+stage = 'embedding'
+
+    def http_attempt(provider: str, model: str, send, *, stage: str = "provider"):
+        """Perform one physical request and settle its receipt before product-level output validation."""
+        import httpx
+    
+        r, current_stage = _RUN.get(), _STAGE.get()
+        if not _cap_enabled():
+>           raise AdmissionClosed("Monthly spend cap reached.")
+E           pipeline.spend.AdmissionClosed: Monthly spend cap reached.
+
+pipeline\spend.py:420: AdmissionClosed
+_______________ test_remote_embedder_http_error_carries_status ________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F5A749E970>
+
+    def test_remote_embedder_http_error_carries_status(monkeypatch):
+        monkeypatch.setattr(httpx, "post", lambda url, json, headers, timeout: httpx.Response(402, json={}, request=httpx.Request("POST", url)))
+        with pytest.raises(httpx.HTTPStatusError) as ei:
+>           R.RemoteEmbedder("https://h/v1").embed(["a"])
+
+api\tests\test_features.py:344: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+api\repo.py:154: in embed
+    r, body = spend.http_attempt(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+provider = 'other-embedding', model = 'alibaba/qwen3-embedding-0.6b'
+send = <function RemoteEmbedder.embed.<locals>.<lambda> at 0x000001F5A7348720>
+stage = 'embedding'
+
+    def http_attempt(provider: str, model: str, send, *, stage: str = "provider"):
+        """Perform one physical request and settle its receipt before product-level output validation."""
+        import httpx
+    
+        r, current_stage = _RUN.get(), _STAGE.get()
+        if not _cap_enabled():
+>           raise AdmissionClosed("Monthly spend cap reached.")
+E           pipeline.spend.AdmissionClosed: Monthly spend cap reached.
+
+pipeline\spend.py:420: AdmissionClosed
+____________________ test_corroborate_never_asks_scaledown ____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F5A749D4E0>
+
+    def test_corroborate_never_asks_scaledown(monkeypatch):
+        _stub_clients(monkeypatch, {"jev": "Non-Compete", "scaledown-classify": lambda t: pytest.fail("ScaleDown is not a correctness check")})
+        v = _repo_with_encoder()._corroborate("x", "Change Of Control")
+>       assert v["status"] == "divergent" and v["agree"] == 0 and v["held_out_accuracy"] == 0.453 and "Jev says Non-Compete" in v["summary"]
+E       AssertionError: assert ('single_model' == 'divergent'
+E         
+E         - divergent
+E         + single_model)
+
+api\tests\test_features.py:407: AssertionError
+_________________ test_corroborate_jev_failing_is_incomplete __________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F5FA25D390>
+
+    def test_corroborate_jev_failing_is_incomplete(monkeypatch):
+        def boom(text):
+            raise TimeoutError("slow")
+        _stub_clients(monkeypatch, {"jev": boom})
+        v = _repo_with_encoder()._corroborate("x", "Change Of Control")
+>       assert v["status"] == "single_model" and v["votes"] == {} and "Jev did not answer" in v["summary"]
+E       AssertionError: assert ('single_model' == 'single_model'
+E         
+E           single_model and {} == {}
+E         
+E         Use -v to get more diff and 'Jev did not answer' in 'Legal-BERT typed this Change Of Control. Cross-check skipped: monthly spend cap reached.')
+
+api\tests\test_features.py:415: AssertionError
+________________ test_corroborate_strips_heading_before_asking ________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F5FA25E190>
+
+    def test_corroborate_strips_heading_before_asking(monkeypatch):
+        seen = []
+        _stub_clients(monkeypatch, {"jev": lambda t: seen.append(t) or {"label": "Non-Compete"}, "scaledown-classify": "Non-Compete"})
+        _repo_with_encoder()._corroborate("4. Restriction. The vendor shall not compete.", "Non-Compete")
+>       assert seen == ["The vendor shall not compete."]
+E       AssertionError: assert [] == ['The vendor ...not compete.']
+E         
+E         Right contains one more item: 'The vendor shall not compete.'
+E         Use -v to get more diff
+
+api\tests\test_features.py:423: AssertionError
+__________ test_corroborate_rate_limit_skips_without_calling_models ___________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F5A749CEC0>
+
+    def test_corroborate_rate_limit_skips_without_calling_models(monkeypatch):
+        _stub_clients(monkeypatch, {"jev": lambda t: pytest.fail("must not call"), "scaledown-classify": lambda t: pytest.fail("must not call")})
+        monkeypatch.setattr(R, "_paid_call_allowed", lambda *a, **k: False)
+        v = _repo_with_encoder()._corroborate("x", "Non-Compete")
+>       assert v["status"] == "single_model" and v["votes"] == {} and "rate limit" in v["summary"]
+E       AssertionError: assert ('single_model' == 'single_model'
+E         
+E           single_model and {} == {}
+E         
+E         Use -v to get more diff and 'rate limit' in 'Legal-BERT typed this Non-Compete. Cross-check skipped: monthly spend cap reached.')
+
+api\tests\test_features.py:430: AssertionError
+_____________ test_corroborate_timeout_leaves_slow_specialist_out _____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F5A749EF90>
+
+    def test_corroborate_timeout_leaves_slow_specialist_out(monkeypatch):
+        import concurrent.futures as cf
+        release = threading.Event()
+    
+        def slow(text):
+            release.wait(5)
+            return {"label": "Change Of Control"}
+    
+        _stub_clients(monkeypatch, {"jev": slow})
+        real_wait = cf.wait
+        monkeypatch.setattr(cf, "wait", lambda fs, timeout=None: real_wait(fs, timeout=0.3))  # shrink the 12 s budget
+        try:
+            v = _repo_with_encoder()._corroborate("x", "Change Of Control")
+        finally:
+            release.set()
+>       assert v["status"] == "single_model" and v["votes"] == {} and "incomplete" in v["summary"]
+E       AssertionError: assert ('single_model' == 'single_model'
+E         
+E           single_model and {} == {}
+E         
+E         Use -v to get more diff and 'incomplete' in 'Legal-BERT typed this Change Of Control. Cross-check skipped: monthly spend cap reached.')
+
+api\tests\test_features.py:448: AssertionError
+_________________ test_analyze_skips_segments_under_six_words _________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F5A749E970>
+
+    def test_analyze_skips_segments_under_six_words(monkeypatch):
+        r, embedded = _analysis_repo(monkeypatch)
+        monkeypatch.setattr(r, "_corroborate", lambda text, label: {"status": "verified", "agree": 2, "summary": "ok"})
+        text = "1. Fees\n2. Cap. Liability shall not exceed the fees paid in the prior year.\n3. Law\n"
+        a = r.analyze(text)
+        assert [c["matched"] for c in a["clauses"]] == [False, True, False] and a["flagged_count"] == 1 and a["abstained_count"] == 2
+        assert len(embedded) == 1 and "Liability" in embedded[0]  # headings were never embedded
+>       assert a["key_terms"]["backend"] == "stub"
+E       AssertionError: assert 'scaledown-extract' == 'stub'
+E         
+E         - stub
+E         + scaledown-extract
+
+api\tests\test_features.py:531: AssertionError
+___________________ test_specialists_consensus_and_failures ___________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F5FA54A970>
+
+    def test_specialists_consensus_and_failures(monkeypatch):
+        from pipeline.models import extract_local, systemone
+    
+        class Clf:
+            def __init__(self, client):
+                self.client = client
+    
+            def classify(self, text, labels):
+                assert labels[-1] == "Other / Unrelated"
+                if self.client == "scaledown-classify":
+                    raise RuntimeError("quota")
+                return {"label": "Cap On Liability", "score": 0.9, "backend": "jev"}
+    
+        class Ext:
+            def extract(self, text):
+                return {"backend": "scaledown-extract", "amounts": [{"value": "$5", "in_source": True}, {"value": "$7", "in_source": False}],
+                        "dates": [{"value": "d", "verbatim": True}]}
+    
+        class Enc:
+            def classify(self, text):
+                return {"label": "Cap On Liability", "score": 0.8, "backend": "encoder:stub"}
+    
+        monkeypatch.setattr(systemone, "get_client", lambda n: n)
+        monkeypatch.setattr(systemone, "SystemOneClassifier", Clf)
+        monkeypatch.setattr(extract_local, "ScaleDownExtractor", Ext)
+        r = PgRepo(conn=None)
+        r._encoder, r._roberta_encoder, r._laya, r._gliner = Enc(), False, False, False
+        out = r.specialists("1. Cap. Liability shall not exceed $5.")
+        by = {c["model"].split(":")[0] + ":" + c["model"].split(":")[1]: c for c in out["classifications"]}
+>       assert by["jev:jev-1.14.0"]["ok"] and by["scaledown-classify:scaledown/classify-1"]["ok"] is False
+E       assert (False)
+
+api\tests\test_features.py:592: AssertionError
+_______________________ test_a_embedding_match_verified _______________________
+
+pg = <api.repo.PgRepo object at 0x000001F5A9CF0910>
+
+    def test_a_embedding_match_verified(pg):
+        a, rec = analyze(pg, CAPTXT)
+        assert a["flagged_count"] == 1
+        assert names(rec) == ["segment", "prefilter_floor", "type_model", "family_match", "gate_force_majeure", "gate_typical",
+                              "crosscheck", "gate_weak_and_rejected", "precedents", "retrieval_status", "precedent_retrieval"]
+        assert step(rec, "family_match")["result"] == "pass" and step(rec, "crosscheck")["status"] == "verified"
+        assert step(rec, "crosscheck")["held_out_accuracy"] == 0.894 and step(rec, "gate_typical")["unusual_wording"] is False
+        assert out(rec)["flagged"] is True and out(rec)["method"] == "embedding" and out(rec)["abstain_reason"] is None
+        assert rec["path"] == "embedding" and rec["fallback_reason"] is None and rec["outcome"] == "ok"
+        kt = next(s for s in rec["run_steps"] if s["step"] == "key_terms")
+>       assert (kt["ok"], kt["parties"], kt["dates"], kt["amounts"], kt["reason"]) == (True, 2, 0, 1, None)
+E       AssertionError: assert (False, 0, 0, 0, 'spend_cap') == (True, 2, 0, 1, None)
+E         
+E         At index 0 diff: False != True
+E         Use -v to get more diff
+
+api\tests\test_trace_paths.py:98: AssertionError
+____________ test_f_crosscheck_incomplete_when_jev_does_not_answer ____________
+
+pg = <api.repo.PgRepo object at 0x000001F5A9CF0B90>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F5FA862200>
+
+    def test_f_crosscheck_incomplete_when_jev_does_not_answer(pg, monkeypatch):
+        from pipeline.models import systemone
+        del pg._corroborate  # the real one
+        monkeypatch.setattr(systemone, "get_client", lambda n: (_ for _ in ()).throw(RuntimeError("no key")))
+        a, rec = analyze(pg, CAPTXT)
+        c = step(rec, "crosscheck")
+>       assert (c["status"], c["reason"], c["votes"]) == ("single_model", "no_answer", {}) and a["flagged_count"] == 1
+E       AssertionError: assert (('single_mode...pend_cap', {}) == ('single_mode...o_answer', {})
+E         
+E         At index 1 diff: 'spend_cap' != 'no_answer'
+E         Use -v to get more diff)
+
+api\tests\test_trace_paths.py:203: AssertionError
+______________________________ test_f_rate_limit ______________________________
+
+pg = <api.repo.PgRepo object at 0x000001F5A9CF0690>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F5A9E33C40>
+
+    def test_f_rate_limit(pg, monkeypatch):
+        from pipeline.models import systemone
+        del pg._corroborate
+        monkeypatch.setattr(R, "_paid_call_allowed", lambda *a, **k: False)
+        monkeypatch.setattr(systemone, "get_client", lambda n: pytest.fail("must not call"))
+        a, rec = analyze(pg, CAPTXT)
+>       assert step(rec, "crosscheck")["reason"] == "rate_limit" and a["flagged_count"] == 1
+E       AssertionError: assert ('spend_cap' == 'rate_limit'
+E         
+E         - rate_limit
+E         + spend_cap)
+
+api\tests\test_trace_paths.py:213: AssertionError
+_________ test_n_jev_failure_log_has_exception_type_and_run_not_text __________
+
+pg = <api.repo.PgRepo object at 0x000001F5A9CF0050>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F5FA862A50>
+caplog = <_pytest.logging.LogCaptureFixture object at 0x000001F5A9CF0410>
+
+    def test_n_jev_failure_log_has_exception_type_and_run_not_text(pg, monkeypatch, caplog):
+        from pipeline.models import systemone
+        del pg._corroborate  # the real one
+        monkeypatch.setattr(systemone, "get_client", lambda n: (_ for _ in ()).throw(ValueError("CANARY clause text")))
+        with caplog.at_level("WARNING", logger="api.repo"):
+            with spend.run("/analyze") as run:
+                pg._corroborate(CAPTXT, "Cap On Liability")
+>       msg = next(m for m in _logged(caplog) if m.startswith("jev corroboration failed"))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+
+api\tests\test_trace_paths.py:412: StopIteration
+______________ test_missing_ledger_blocks_only_provider_dispatch ______________
+
+    def test_missing_ledger_blocks_only_provider_dispatch():
+        with spend.run("/score") as local:
+            pass
+        assert local.summary()["accounting_status"] == "complete"
+        with spend.run("/score") as r:
+>           with pytest.raises(spend.AdmissionClosed, match="accounting is unavailable"):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: Regex pattern did not match.
+E             Expected regex: 'accounting is unavailable'
+E             Actual message: 'Monthly spend cap reached.'
+
+pipeline\tests\test_spend.py:410: AssertionError
+=========================== short test summary info ===========================
+FAILED api/tests/test_api.py::test_remote_embedder_openai_shape_and_dimension_check
+FAILED api/tests/test_features.py::test_remote_embedder_token_precedence - pi...
+FAILED api/tests/test_features.py::test_remote_embedder_model_selection_ordering_and_unit_norm
+FAILED api/tests/test_features.py::test_remote_embedder_zero_vector_is_not_nan
+FAILED api/tests/test_features.py::test_remote_embedder_http_error_carries_status
+FAILED api/tests/test_features.py::test_corroborate_never_asks_scaledown - As...
+FAILED api/tests/test_features.py::test_corroborate_jev_failing_is_incomplete
+FAILED api/tests/test_features.py::test_corroborate_strips_heading_before_asking
+FAILED api/tests/test_features.py::test_corroborate_rate_limit_skips_without_calling_models
+FAILED api/tests/test_features.py::test_corroborate_timeout_leaves_slow_specialist_out
+FAILED api/tests/test_features.py::test_analyze_skips_segments_under_six_words
+FAILED api/tests/test_features.py::test_specialists_consensus_and_failures - ...
+FAILED api/tests/test_trace_paths.py::test_a_embedding_match_verified - Asser...
+FAILED api/tests/test_trace_paths.py::test_f_crosscheck_incomplete_when_jev_does_not_answer
+FAILED api/tests/test_trace_paths.py::test_f_rate_limit - AssertionError: ass...
+FAILED api/tests/test_trace_paths.py::test_n_jev_failure_log_has_exception_type_and_run_not_text
+FAILED pipeline/tests/test_spend.py::test_missing_ledger_blocks_only_provider_dispatch
+17 failed, 558 passed in 68.71s (0:01:08)

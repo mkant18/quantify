@@ -1,0 +1,117 @@
+{
+  "modules": {
+    "api": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\api\\__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "api.index": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\api\\index.py",
+      "sha256": "3f240588f508ce74fddaf7aed2494a0892456d6d4c50881a5e0f880dedc06f2c"
+    },
+    "api.litigation": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\api\\litigation.py",
+      "sha256": "5268a96a16d3c2ce1e26b00601bed77c0c2a75837506253551b9d94b2719d9b8"
+    },
+    "api.main": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\api\\main.py",
+      "sha256": "6bad7c2ff6d7c35bdda7035d9dbc61c416a96832d6e06d16a3b64cfd695d942f"
+    },
+    "api.plain": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\api\\plain.py",
+      "sha256": "2631de138b5bf425df0d3678fb9bfcf92dd0eb3969511e2c449badfb72ae6d6c"
+    },
+    "api.repo": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\api\\repo.py",
+      "sha256": "987c237090c23c3e993bb0adc09035e4ea1d316e42ce7877f96a07790f7de162"
+    },
+    "eval.api_eval": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\eval\\api_eval.py",
+      "sha256": "16447b7707307b9214029dd20e917a92626f94c6bdd2afb198dc1d588835a63a"
+    },
+    "eval.preflight": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\eval\\preflight.py",
+      "sha256": "a0318187dd1dfb6dba6e5c4c87346c3eaa42ddc08bd0cbd9ec94e23ec82c6639"
+    },
+    "eval.prepare_cohort": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\eval\\prepare_cohort.py",
+      "sha256": "1eb64fcc58eca0af4bc300cc2dc5cfeb40e05ce163bb3ef68f6117734d7d8d52"
+    },
+    "eval.scoring": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\eval\\scoring.py",
+      "sha256": "7077b3888df2971ca78db4231e53fe7a305b02e737d91a509ae240506e3be86e"
+    },
+    "eval.wording_eval": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\eval\\wording_eval.py",
+      "sha256": "a7590d7f29946d3aee6cc18991676e3d91a1310d723ce4b5f3ab1ce04f6f111c"
+    },
+    "pipeline": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\pipeline\\__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pipeline.config": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\pipeline\\config.py",
+      "sha256": "50591a6467daeed2da599acae917f1464ef291ce4fb797881396343c7ed6d6dd"
+    },
+    "pipeline.extract": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\pipeline\\extract\\__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pipeline.extract.parse": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\pipeline\\extract\\parse.py",
+      "sha256": "0d779f50b83ab71f38b1cd2a4592ea7d9c8911c3c68d680fd8e348e39e7622d5"
+    },
+    "pipeline.link": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\pipeline\\link\\__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pipeline.link.patterns": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\pipeline\\link\\patterns.py",
+      "sha256": "6e0ac424cdf60bb6eddf47c98f3922cce2c9a5df5832b850a01327329e956240"
+    },
+    "pipeline.models": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\pipeline\\models\\__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pipeline.models.embed": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\pipeline\\models\\embed.py",
+      "sha256": "ac349d657ed7b05d1ab1fd7311d392468d9b6e94ac39e468d9e045cc2f8d3d48"
+    },
+    "pipeline.models.encoder_cls": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\pipeline\\models\\encoder_cls.py",
+      "sha256": "cefaa6f30cb1e72298e383528249090d9417be91cf3462754ee2bbd323c876ff"
+    },
+    "pipeline.models.explain": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\pipeline\\models\\explain.py",
+      "sha256": "43a210b1673b4324698201edf85168fe4b9c5eebe7be608f38c94ffbfce68df4"
+    },
+    "pipeline.models.interfaces": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\pipeline\\models\\interfaces.py",
+      "sha256": "13157ce4dc558e14892fb61c316a2c9b4977109791a1eb2862d5a25957f35f3a"
+    },
+    "pipeline.models.systemone": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\pipeline\\models\\systemone.py",
+      "sha256": "d35fd63565b08abdb771d8b806ff16d914d29b424cf7076b88e9c41283255c9f"
+    },
+    "pipeline.spend": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\pipeline\\spend.py",
+      "sha256": "5058ef8b96773e36f2b8f5daafbd796b23944ae07bfbb83d7e5a2701d63e4b82"
+    },
+    "pipeline.stats": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\pipeline\\stats\\__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pipeline.stats.estimates": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\pipeline\\stats\\estimates.py",
+      "sha256": "3d7112ac48278c6fef9d68427d0d3ee2ecd907cd90b245580620cfc46e388ee3"
+    },
+    "pipeline.trace": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\pipeline\\trace.py",
+      "sha256": "3f7accb4e61f47b7baeb96c125d2b750dc896e46a0d529e92ad6a782bc0ddb36"
+    }
+  },
+  "raw_sha256": "d5627a04af7dd524d2d992f4e8d912d4c75196d7c25851f18d2e9d6976f157ea",
+  "requests": {
+    "embedding": 14
+  },
+  "seconds": 44.455898399988655
+}

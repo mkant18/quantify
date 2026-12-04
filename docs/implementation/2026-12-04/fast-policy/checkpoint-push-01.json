@@ -1,0 +1,12 @@
+{
+  "branch": "codex/quantify-grounded-checkpoint-20261204",
+  "commit": "60200b78db5b040e13de76fb611086f7c6988967",
+  "previous_delivery": "28aa48f",
+  "remote_commit_matches": true,
+  "url": "https://github.com/mkant18/quantify/tree/codex/quantify-grounded-checkpoint-20261204",
+  "deployment_disabled_in_pushed_config": true,
+  "deployment_configuration_source": "https://vercel.com/docs/project-configuration/git-configuration",
+  "github_push_workflow_runs_observed": [],
+  "github_commit_statuses_observed": [],
+  "merge_or_deploy_requested": false
+}

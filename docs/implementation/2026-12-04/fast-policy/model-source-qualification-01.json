@@ -1,0 +1,16 @@
+{
+  "model": "fastino/gliner2-base-v1",
+  "cached_revision": "f9634218e53580c56edf0de97ca1a7d3f1c2354e",
+  "model_card": "https://huggingface.co/fastino/gliner2-base-v1",
+  "official_repository": "https://github.com/fastino-ai/GLiNER2",
+  "current_official_card_license": "Apache-2.0",
+  "current_official_card_parameter_count": "205M",
+  "current_official_card_lists_relation_extraction": true,
+  "pinned_revision_readme": "The browser fetch tool could not access the exact cached revision README; current official card and actual local checkpoint/package were inspected separately.",
+  "installed_runtime": "GLiNER2 2.2.0 in the project virtual environment; actual native paired relation, batch and span interfaces inspected locally.",
+  "checkpoint_config": "Cached span model, max_width=8, DeBERTa-v3-base; relative positional configuration does not itself prove context coverage or relation quality.",
+  "qualification_scope": "Source and metadata only. Publisher efficiency claims do not qualify this host, these schemas or legal relevance. Use registered measured structural and semantic gates.",
+  "model_downloads": 0,
+  "provider_calls": 0,
+  "paid_cost_usd": 0
+}

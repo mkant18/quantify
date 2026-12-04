@@ -1,6 +1,7 @@
 // PAID live check of the plain layer: exactly ONE /analyze on the deployed site. Run only with Michael's yes.
 // Usage: copy into web/scripts/ (it needs web/node_modules), then from web/: APP_URL=https://quantify-demo-one.vercel.app node scripts/verify-plain-live.mjs <out-dir>
-// Saves the response's trace, spend and plain texts (no clause text) first, then asserts, then takes the screenshot.
+// Saves the response's trace, spend and plain texts (no clause text) first, then asserts the page, then takes the
+// screenshot; the one-request count is asserted after the screenshot.
 import { chromium, expect } from '@playwright/test'
 import { mkdirSync, writeFileSync } from 'node:fs'
 

@@ -11,7 +11,7 @@ sentences in `docs/setup/run-trace.md` brought up to date after the release.
 Release (section 11), each step done after Michael's yes on 2026-12-04 UTC: migration 0009 applied to hosted Supabase
 and confirmed there; production deployed by CLI from this worktree; one paid live `/analyze` run and its stored row
 read back. The PR is not merged. Sections 2 to 10 ran on a local, keyless stack (no paid model call, local Docker
-Postgres only).
+Postgres only), except where rows R1, R2 and R17 cite the live run of section 11.
 
 This packet replaces the one written at `119fe08`. Since then a second pass (sections 9 and 10) audited the earlier
 work, reworded the plain texts, changed the contract view, fixed five log lines and then (wave 2b) fixed the offline
@@ -428,7 +428,12 @@ Confirmed at the destination by query:
 **Step 3, the one paid live check, 01:19:58 to 01:20:06.** `verify-plain-live.mjs` (kept in this folder; it needs
 `web/node_modules`, so copy it into `web/scripts/` to run it) opened the live site in a browser, pasted the four-clause
 sample contract and clicked "Analyze full contract" once. The script blocks any second `/analyze` request. It saved the
-response's trace, spend and plain texts to `live-check.json` (no clause text), then asserted, then took image 09.
+response's trace, spend and plain texts to `live-check.json` (no clause text), then asserted what the page shows, then
+took image 09, and only after the image asserted that exactly one `/analyze` had been sent.
+
+The hosted queries behind steps 1 and 3, and the two production fetches behind step 2, are written out with the results
+that came back in `release-queries.md`. They were run through the Supabase connector and `curl` in the release session;
+nothing saved them automatically, so that file is the author's record and each query can be run again read-only.
 
 | What | Result |
 |---|---|
@@ -450,6 +455,6 @@ with their full stop) and for `postgres`, `password`, `sk-`, `Bearer`, `api key`
 
 | File | What the image shows | Asserted first |
 |---|---|---|
-| `09-live-contract.png` | The live site after the one run: "We checked 4 clauses. 2 are flagged for a closer look and 2 are not.", the three plain tiles, "Names, dates and amounts" with Parties "None found", Dates "January 1, 2027 (agreement date)", Amounts "$250,000", then four cards: "Nothing flagged" for 1. Term, "Change of control" and "Cap on liability" each with "Confidence: High", the made-up-figures notice and the pattern line, and "Nothing flagged" for 4. Cafeteria | response 200; one card per clause; each card's headline, text and chip equal the response; notice contains "made up" where the response has one; no detail open; exactly one `/analyze` sent |
+| `09-live-contract.png` | The live site after the one run: "We checked 4 clauses. 2 are flagged for a closer look and 2 are not.", the three plain tiles, "Names, dates and amounts" with Parties "None found", Dates "January 1, 2027 (agreement date)", Amounts "$250,000", then four cards: "Nothing flagged" for 1. Term, "Change of control" and "Cap on liability" each with "Confidence: High", the made-up-figures notice and the pattern line, and "Nothing flagged" for 4. Cafeteria | response 200; one card per clause; each card's headline, text and chip equal the response; notice contains "made up" where the response has one; no detail open. Asserted after the image was taken: exactly one `/analyze` sent |
 
 Launcher's own reruns on the pushed head before the release: 379 passed, 0 skipped; the three check scripts ok; build ok.

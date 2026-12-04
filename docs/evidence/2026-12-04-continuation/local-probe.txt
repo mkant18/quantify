@@ -1,0 +1,19 @@
+{'clause_pattern': {'rows': 166, 'sha256': '72d2ce617d0d70c8f93e26f57deaea23019b41c0a53c3a56a1de4524e8616c8d'}, 'analogous_litigation_evidence': {'rows': 21, 'sha256': '44253ddfa7397fa9e98647eb962c44d815e31a0ad05f6da26486a1fc54df3364'}, 'contract_litigation_evidence': {'rows': 15, 'sha256': 'e022541372ad85f89d895e0fbdf391367cc0542c3b44e12ba15d0a09b111fa7a'}, 'contract_litigation_research': {'rows': 510, 'sha256': '93e40ab28cd8c0144b8d5ccb1663330e363406b454cb1808b14ccad45559ef9b'}, 'retrieval_reference_clauses': {'rows': 20, 'sha256': '1799cc6ff996789624e9768dd293db884a2284691a8304b0ef74fca9994915f9'}}
+model_files 15
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights:  17%|#7        | 35/201 [00:00<00:00, 345.03it/s]
+Loading weights: 100%|##########| 201/201 [00:00<00:00, 1231.18it/s]
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'Qwen/Qwen3-Embedding-0.6B'.
+encoder EncoderClassifier legal-bert-base-cuad
+
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]
+Loading weights:  14%|#4        | 44/310 [00:00<00:00, 415.30it/s]
+Loading weights:  30%|##9       | 92/310 [00:00<00:00, 451.54it/s]
+Loading weights:  45%|####4     | 138/310 [00:00<00:00, 454.26it/s]
+Loading weights:  60%|######    | 186/310 [00:00<00:00, 456.51it/s]
+Loading weights:  75%|#######5  | 233/310 [00:00<00:00, 461.22it/s]
+Loading weights:  90%|######### | 280/310 [00:00<00:00, 459.89it/s]
+Loading weights: 100%|##########| 310/310 [00:00<00:00, 464.42it/s]
+embedder Local qwen3-0.6b
+readonly ('on',)

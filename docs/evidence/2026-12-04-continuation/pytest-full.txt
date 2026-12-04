@@ -1,0 +1,450 @@
+......................................................E................. [ 17%]
+........................................................................ [ 35%]
+........................................................................ [ 52%]
+.......................F.FF............................................. [ 70%]
+........................................................................ [ 87%]
+................F.....F............................                      [100%]
+=================================== ERRORS ====================================
+_ ERROR at setup of test_second_pass_requires_receipts_and_never_promotes_proposals _
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_and_report.<locals>.<lambda> at 0x000001DBEC3BEB60>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: Callable[[], TResult],
+        when: Literal["collect", "setup", "call", "teardown"],
+        reraise: type[BaseException] | tuple[type[BaseException], ...] | None = None,
+    ) -> CallInfo[TResult]:
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :type func: Callable[[], _pytest.runner.TResult]
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        instant = timing.Instant()
+        try:
+>           result: TResult | None = func()
+                                     ^^^^^^
+
+..\..\.venv\Lib\site-packages\_pytest\runner.py:361: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\.venv\Lib\site-packages\_pytest\runner.py:250: in <lambda>
+    lambda: runtest_hook(item=item, **kwds),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\.venv\Lib\site-packages\pluggy\_caller.py:197: in __call__
+    return self._hookexec(
+..\..\.venv\Lib\site-packages\pluggy\_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\.venv\Lib\site-packages\_pytest\logging.py:871: in pytest_runtest_setup
+    yield
+..\..\.venv\Lib\site-packages\_pytest\capture.py:901: in pytest_runtest_setup
+    return (yield)
+            ^^^^^
+..\..\.venv\Lib\site-packages\_pytest\runner.py:170: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+..\..\.venv\Lib\site-packages\_pytest\runner.py:536: in setup
+    col.setup()
+..\..\.venv\Lib\site-packages\_pytest\python.py:1801: in setup
+    self._request._fillfixtures()
+..\..\.venv\Lib\site-packages\_pytest\fixtures.py:877: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\.venv\Lib\site-packages\_pytest\fixtures.py:701: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\.venv\Lib\site-packages\_pytest\fixtures.py:797: in _get_active_fixturedef
+    fixturedef.execute(request=subrequest)
+..\..\.venv\Lib\site-packages\_pytest\fixtures.py:1301: in execute
+    result: FixtureValue = ihook.pytest_fixture_setup(
+..\..\.venv\Lib\site-packages\pluggy\_caller.py:197: in __call__
+    return self._hookexec(
+..\..\.venv\Lib\site-packages\pluggy\_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\.venv\Lib\site-packages\pluggy\_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+           ^^^^^^^^^^^^^^^^^^^
+..\..\.venv\Lib\site-packages\pluggy\_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+          ^^^^^
+..\..\.venv\Lib\site-packages\_pytest\setuponly.py:36: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\..\.venv\Lib\site-packages\_pytest\fixtures.py:1407: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\.venv\Lib\site-packages\_pytest\fixtures.py:1067: in call_fixture_func
+    fixture_result = next(generator)
+                     ^^^^^^^^^^^^^^^
+..\..\.venv\Lib\site-packages\_pytest\tmpdir.py:338: in tmp_path
+    path = _mk_tmp(request, tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\.venv\Lib\site-packages\_pytest\tmpdir.py:325: in _mk_tmp
+    return factory.mktemp(name, numbered=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\.venv\Lib\site-packages\_pytest\tmpdir.py:138: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\.venv\Lib\site-packages\_pytest\tmpdir.py:118: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+..\..\.venv\Lib\site-packages\_pytest\tmpdir.py:253: in getbasetemp
+    basetemp = make_numbered_dir_with_cleanup(
+..\..\.venv\Lib\site-packages\_pytest\pathlib.py:464: in make_numbered_dir_with_cleanup
+    raise e
+..\..\.venv\Lib\site-packages\_pytest\pathlib.py:445: in make_numbered_dir_with_cleanup
+    p = make_numbered_dir(root, prefix, mode)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\.venv\Lib\site-packages\_pytest\pathlib.py:272: in make_numbered_dir
+    max_existing = max(map(parse_num, find_suffixes(root, prefix)), default=-1)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\.venv\Lib\site-packages\_pytest\pathlib.py:231: in extract_suffixes
+    for entry in iter:
+                 ^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/micha/AppData/Local/Temp/pytest-of-micha')
+prefix = 'pytest-'
+
+    def find_prefixed(root: Path, prefix: str) -> Iterator[os.DirEntry[str]]:
+        """Find all elements in root that begin with the prefix, case-insensitive."""
+        l_prefix = prefix.lower()
+>       for x in os.scandir(root):
+                 ^^^^^^^^^^^^^^^^
+E       PermissionError: [WinError 5] Access is denied: 'C:\\Users\\micha\\AppData\\Local\\Temp\\pytest-of-micha'
+
+..\..\.venv\Lib\site-packages\_pytest\pathlib.py:219: PermissionError
+================================== FAILURES ===================================
+_________________ test_analyze_skips_segments_under_six_words _________________
+
+emb = <test_features._analysis_repo.<locals>.Emb object at 0x000001DC340E2CF0>
+texts = ['2. Cap. Liability shall not exceed the fees paid in the prior year.']
+
+    @staticmethod
+    def _embed(emb, texts):
+        import numpy as np
+    
+        run = spend._RUN.get()
+        cache = None
+        key = (id(emb), tuple(texts))
+        if run is not None:
+            cache = getattr(run, "_embedding_cache", None)
+            if cache is None:
+                cache = run._embedding_cache = {}
+            if key in cache:
+                trace.run_step("embed_cache", status="hit", texts=len(texts))
+                ok, value = cache[key]
+                if ok:
+                    return value
+                raise value
+        try:
+            with trace.run_timed("embed_batch", n=len(texts)):
+                value = np.asarray(emb.embed(texts), dtype=np.float32)
+            if value.shape != (len(texts), 1024) or not np.isfinite(value).all():
+>               raise ValueError("embedding provider returned invalid vectors")
+E               ValueError: embedding provider returned invalid vectors
+
+api\repo.py:475: ValueError
+
+The above exception was the direct cause of the following exception:
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001DBDD21A0B0>
+
+    def test_analyze_skips_segments_under_six_words(monkeypatch):
+        r, embedded = _analysis_repo(monkeypatch)
+        monkeypatch.setattr(r, "_corroborate", lambda text, label: {"status": "verified", "agree": 2, "summary": "ok"})
+        text = "1. Fees\n2. Cap. Liability shall not exceed the fees paid in the prior year.\n3. Law\n"
+>       a = r.analyze(text)
+            ^^^^^^^^^^^^^^^
+
+api\tests\test_features.py:527: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+api\repo.py:939: in analyze
+    return self._analyze(text, clauses, pool)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api\repo.py:960: in _analyze
+    vecs = self._embed(emb, [patterns.normalise(clauses[i]["text"]) for i in idx]) if idx else []
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+emb = <test_features._analysis_repo.<locals>.Emb object at 0x000001DC340E2CF0>
+texts = ['2. Cap. Liability shall not exceed the fees paid in the prior year.']
+
+    @staticmethod
+    def _embed(emb, texts):
+        import numpy as np
+    
+        run = spend._RUN.get()
+        cache = None
+        key = (id(emb), tuple(texts))
+        if run is not None:
+            cache = getattr(run, "_embedding_cache", None)
+            if cache is None:
+                cache = run._embedding_cache = {}
+            if key in cache:
+                trace.run_step("embed_cache", status="hit", texts=len(texts))
+                ok, value = cache[key]
+                if ok:
+                    return value
+                raise value
+        try:
+            with trace.run_timed("embed_batch", n=len(texts)):
+                value = np.asarray(emb.embed(texts), dtype=np.float32)
+            if value.shape != (len(texts), 1024) or not np.isfinite(value).all():
+                raise ValueError("embedding provider returned invalid vectors")
+            if cache is not None:
+                cache[key] = (True, value)
+            return value
+        except Exception as e:
+            # AI Gateway answers 402 when prepaid credit or a budget runs out: drop to the labelled type-only path, never 503.
+            if getattr(getattr(e, "response", None), "status_code", None) == 402:
+                error = EmbeddingCreditOut(str(e))
+                if cache is not None:
+                    cache[key] = (False, error)
+                raise error from e
+            error = _unavailable("embedding", f"embedding service failed: {e}", e)
+            if cache is not None:
+                cache[key] = (False, error)
+>           raise error from e
+E           api.repo.ModelUnavailable: embedding service failed: embedding provider returned invalid vectors
+
+api\repo.py:489: ModelUnavailable
+____________ test_analyze_crosschecks_only_the_first_forty_flagged ____________
+
+emb = <test_features._analysis_repo.<locals>.Emb object at 0x000001DC340E2A50>
+texts = ['1. Clause number 1 says liability shall not exceed the fees paid.', '2. Clause number 2 says liability shall not exc...s liability shall not exceed the fees paid.', '6. Clause number 6 says liability shall not exceed the fees paid.', ...]
+
+    @staticmethod
+    def _embed(emb, texts):
+        import numpy as np
+    
+        run = spend._RUN.get()
+        cache = None
+        key = (id(emb), tuple(texts))
+        if run is not None:
+            cache = getattr(run, "_embedding_cache", None)
+            if cache is None:
+                cache = run._embedding_cache = {}
+            if key in cache:
+                trace.run_step("embed_cache", status="hit", texts=len(texts))
+                ok, value = cache[key]
+                if ok:
+                    return value
+                raise value
+        try:
+            with trace.run_timed("embed_batch", n=len(texts)):
+                value = np.asarray(emb.embed(texts), dtype=np.float32)
+            if value.shape != (len(texts), 1024) or not np.isfinite(value).all():
+>               raise ValueError("embedding provider returned invalid vectors")
+E               ValueError: embedding provider returned invalid vectors
+
+api\repo.py:475: ValueError
+
+The above exception was the direct cause of the following exception:
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001DC3424F7E0>
+
+    def test_analyze_crosschecks_only_the_first_forty_flagged(monkeypatch):
+        r, _ = _analysis_repo(monkeypatch)
+        checked = []
+        monkeypatch.setattr(r, "_corroborate", lambda text, label: checked.append(text) or {"status": "verified", "agree": 2, "summary": "ok"})
+        n = R._MAX_CROSSCHECKS + 5
+        text = "\n".join(f"{i}. Clause number {i} says liability shall not exceed the fees paid." for i in range(1, n + 1))
+>       a = r.analyze(text)
+            ^^^^^^^^^^^^^^^
+
+api\tests\test_features.py:544: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+api\repo.py:939: in analyze
+    return self._analyze(text, clauses, pool)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api\repo.py:960: in _analyze
+    vecs = self._embed(emb, [patterns.normalise(clauses[i]["text"]) for i in idx]) if idx else []
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+emb = <test_features._analysis_repo.<locals>.Emb object at 0x000001DC340E2A50>
+texts = ['1. Clause number 1 says liability shall not exceed the fees paid.', '2. Clause number 2 says liability shall not exc...s liability shall not exceed the fees paid.', '6. Clause number 6 says liability shall not exceed the fees paid.', ...]
+
+    @staticmethod
+    def _embed(emb, texts):
+        import numpy as np
+    
+        run = spend._RUN.get()
+        cache = None
+        key = (id(emb), tuple(texts))
+        if run is not None:
+            cache = getattr(run, "_embedding_cache", None)
+            if cache is None:
+                cache = run._embedding_cache = {}
+            if key in cache:
+                trace.run_step("embed_cache", status="hit", texts=len(texts))
+                ok, value = cache[key]
+                if ok:
+                    return value
+                raise value
+        try:
+            with trace.run_timed("embed_batch", n=len(texts)):
+                value = np.asarray(emb.embed(texts), dtype=np.float32)
+            if value.shape != (len(texts), 1024) or not np.isfinite(value).all():
+                raise ValueError("embedding provider returned invalid vectors")
+            if cache is not None:
+                cache[key] = (True, value)
+            return value
+        except Exception as e:
+            # AI Gateway answers 402 when prepaid credit or a budget runs out: drop to the labelled type-only path, never 503.
+            if getattr(getattr(e, "response", None), "status_code", None) == 402:
+                error = EmbeddingCreditOut(str(e))
+                if cache is not None:
+                    cache[key] = (False, error)
+                raise error from e
+            error = _unavailable("embedding", f"embedding service failed: {e}", e)
+            if cache is not None:
+                cache[key] = (False, error)
+>           raise error from e
+E           api.repo.ModelUnavailable: embedding service failed: embedding provider returned invalid vectors
+
+api\repo.py:489: ModelUnavailable
+_________ test_analyze_drops_clauses_jev_rejects_when_wording_is_weak _________
+
+emb = <test_features._analysis_repo.<locals>.Emb object at 0x000001DC340E2CF0>
+texts = ['1. Clause one says liability shall not exceed the fees paid.']
+
+    @staticmethod
+    def _embed(emb, texts):
+        import numpy as np
+    
+        run = spend._RUN.get()
+        cache = None
+        key = (id(emb), tuple(texts))
+        if run is not None:
+            cache = getattr(run, "_embedding_cache", None)
+            if cache is None:
+                cache = run._embedding_cache = {}
+            if key in cache:
+                trace.run_step("embed_cache", status="hit", texts=len(texts))
+                ok, value = cache[key]
+                if ok:
+                    return value
+                raise value
+        try:
+            with trace.run_timed("embed_batch", n=len(texts)):
+                value = np.asarray(emb.embed(texts), dtype=np.float32)
+            if value.shape != (len(texts), 1024) or not np.isfinite(value).all():
+>               raise ValueError("embedding provider returned invalid vectors")
+E               ValueError: embedding provider returned invalid vectors
+
+api\repo.py:475: ValueError
+
+The above exception was the direct cause of the following exception:
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001DC342AC130>
+
+    def test_analyze_drops_clauses_jev_rejects_when_wording_is_weak(monkeypatch):
+        r, _ = _analysis_repo(monkeypatch)
+        monkeypatch.setattr(r, "_corroborate", lambda text, label: {"status": "divergent", "agree": 0, "summary": "both differ"})
+        monkeypatch.setattr(r, "_match_vec", lambda text, v, corroborate=True: {**_flag(), "encoder_classification": {"label": "x", "score": 0.9, "backend": "s"},
+                                                                              "matching_method": "embedding", "unusual_wording": True, "verification": None})
+>       a = r.analyze("1. Clause one says liability shall not exceed the fees paid.")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+api\tests\test_features.py:556: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+api\repo.py:939: in analyze
+    return self._analyze(text, clauses, pool)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api\repo.py:960: in _analyze
+    vecs = self._embed(emb, [patterns.normalise(clauses[i]["text"]) for i in idx]) if idx else []
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+emb = <test_features._analysis_repo.<locals>.Emb object at 0x000001DC340E2CF0>
+texts = ['1. Clause one says liability shall not exceed the fees paid.']
+
+    @staticmethod
+    def _embed(emb, texts):
+        import numpy as np
+    
+        run = spend._RUN.get()
+        cache = None
+        key = (id(emb), tuple(texts))
+        if run is not None:
+            cache = getattr(run, "_embedding_cache", None)
+            if cache is None:
+                cache = run._embedding_cache = {}
+            if key in cache:
+                trace.run_step("embed_cache", status="hit", texts=len(texts))
+                ok, value = cache[key]
+                if ok:
+                    return value
+                raise value
+        try:
+            with trace.run_timed("embed_batch", n=len(texts)):
+                value = np.asarray(emb.embed(texts), dtype=np.float32)
+            if value.shape != (len(texts), 1024) or not np.isfinite(value).all():
+                raise ValueError("embedding provider returned invalid vectors")
+            if cache is not None:
+                cache[key] = (True, value)
+            return value
+        except Exception as e:
+            # AI Gateway answers 402 when prepaid credit or a budget runs out: drop to the labelled type-only path, never 503.
+            if getattr(getattr(e, "response", None), "status_code", None) == 402:
+                error = EmbeddingCreditOut(str(e))
+                if cache is not None:
+                    cache[key] = (False, error)
+                raise error from e
+            error = _unavailable("embedding", f"embedding service failed: {e}", e)
+            if cache is not None:
+                cache[key] = (False, error)
+>           raise error from e
+E           api.repo.ModelUnavailable: embedding service failed: embedding provider returned invalid vectors
+
+api\repo.py:489: ModelUnavailable
+_______________________ test_a_embedding_match_verified _______________________
+
+pg = <api.repo.PgRepo object at 0x000001DC393911D0>
+
+    def test_a_embedding_match_verified(pg):
+        a, rec = analyze(pg, CAPTXT)
+        assert a["flagged_count"] == 1
+>       assert names(rec) == ["segment", "prefilter_floor", "type_model", "family_match", "gate_force_majeure", "gate_typical", "crosscheck",
+                              "gate_weak_and_rejected"]
+E       AssertionError: assert ['segment', '...typical', ...] == ['segment', '...typical', ...]
+E         
+E         At index 6 diff: 'precedents' != 'crosscheck'
+E         Left contains 2 more items, first extra item: 'crosscheck'
+E         Use -v to get more diff
+
+api\tests\test_trace_paths.py:91: AssertionError
+_________________________ test_e_below_floor_any_type _________________________
+
+pg = <api.repo.PgRepo object at 0x000001DC343EC750>
+
+    def test_e_below_floor_any_type(pg):
+        a, rec = analyze(pg, LUNCH)
+>       assert names(rec) == ["segment", "prefilter_floor"]
+E       AssertionError: assert ['segment', '...nt_retrieval'] == ['segment', 'prefilter_floor']
+E         
+E         Left contains 2 more items, first extra item: 'precedents'
+E         Use -v to get more diff
+
+api\tests\test_trace_paths.py:145: AssertionError
+=========================== short test summary info ===========================
+FAILED api/tests/test_features.py::test_analyze_skips_segments_under_six_words
+FAILED api/tests/test_features.py::test_analyze_crosschecks_only_the_first_forty_flagged
+FAILED api/tests/test_features.py::test_analyze_drops_clauses_jev_rejects_when_wording_is_weak
+FAILED api/tests/test_trace_paths.py::test_a_embedding_match_verified - Asser...
+FAILED api/tests/test_trace_paths.py::test_e_below_floor_any_type - Assertion...
+ERROR pipeline/tests/test_litigation_research.py::test_second_pass_requires_receipts_and_never_promotes_proposals
+5 failed, 405 passed, 1 error in 50.53s

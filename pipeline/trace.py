@@ -174,12 +174,12 @@ _PRUNED = 0.0
 
 def write(conn, record: dict) -> None:
     """One row per run, then drop rows older than 30 days (at most hourly). A failed write is logged by class, never raised."""
-    global _PRUNED
     try:
         c, rid = record.get("contract") or {}, record["run_id"]
         dep = (record.get("models") or {}).get("deployment") or os.getenv("VERCEL_DEPLOYMENT_ID") or os.getenv("VERCEL_URL") or "local"
         cl = record.get("clauses") or []
-        with conn.transaction():  # savepoint inside the caller's transaction, a commit otherwise
+        def insert():
+            global _PRUNED
             conn.execute("""INSERT INTO run_trace (run_id, route, contract_id, part, parts, outcome, clauses, flagged, ms_total, deployment, trace)
                             VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s::jsonb)""",
                          (rid, record["route"], c.get("id"), c.get("part"), c.get("parts"), record["outcome"], len(cl),
@@ -187,5 +187,12 @@ def write(conn, record: dict) -> None:
             if time.time() - _PRUNED > 3600:
                 conn.execute("DELETE FROM run_trace WHERE at < now() - interval '30 days'")
                 _PRUNED = time.time()
+        # The API shares one autocommit connection across request threads: each statement is its own transaction there, and
+        # a transaction block would interleave between threads (OutOfOrderTransactionNesting lost rows in the first browser run).
+        if getattr(conn, "autocommit", False):
+            insert()
+        else:
+            with conn.transaction():  # savepoint, so a failed insert cannot abort the caller's open transaction
+                insert()
     except Exception as e:
         logging.getLogger(__name__).warning("trace write failed (run %s): %s", record.get("run_id") if isinstance(record, dict) else None, type(e).__name__)

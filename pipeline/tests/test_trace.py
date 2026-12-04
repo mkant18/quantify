@@ -1,6 +1,7 @@
 """Run trace: recording into the current spend run, the schema-1 record, no clause text or exception text, and run_trace storage."""
 import json
 import logging
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 import pytest
@@ -211,6 +212,7 @@ def test_write_failure_is_swallowed_and_logs_only_run_and_class(db, caplog):
         rec = _record(r)
     db.execute("SAVEPOINT s")
     db.execute("DROP TABLE run_trace CASCADE")
+    db.execute("SET search_path = scratch")  # a dev database may hold its own public.run_trace; the savepoint restores the path
     with caplog.at_level(logging.WARNING):
         trace.write(db, rec)  # logged, not raised
     db.execute("ROLLBACK TO SAVEPOINT s")
@@ -262,3 +264,41 @@ def test_meta_none_and_write_never_raise():
     assert r.trace.finish(r)["clauses"][0]["chars"] == 0
     for bad in (None, 5, "x", [], {}):
         trace.write(None, bad)
+
+
+def test_write_from_many_threads_on_one_autocommit_connection_keeps_every_row(caplog):
+    """The API shares one autocommit connection across request threads."""
+    import uuid
+    from concurrent.futures import ThreadPoolExecutor
+
+    import psycopg
+
+    from pipeline import config
+    from pipeline.ingest.migrate import MIGRATIONS
+    try:
+        conn = psycopg.connect(config.DATABASE_URL, connect_timeout=3, autocommit=True)
+    except Exception as e:
+        pytest.skip(f"no Postgres: {type(e).__name__}")
+    schema = f"trace_threads_{uuid.uuid4().hex[:8]}"
+    try:
+        conn.execute(f"CREATE SCHEMA {schema}")
+        conn.execute(f"SET search_path = {schema}, public")
+        conn.execute((MIGRATIONS / "0009_run_trace.sql").read_text(encoding="utf-8"))
+        recs = [{"run_id": str(uuid.uuid4()), "route": "/analyze", "outcome": "ok", "ms_total": 1, "clauses": []} for _ in range(24)]
+
+        class Slow:  # widen the window between statements so overlapping writers really overlap
+            autocommit = True
+
+            def execute(self, *a):
+                time.sleep(0.005)
+                return conn.execute(*a)
+
+            def transaction(self):
+                return conn.transaction()
+        with ThreadPoolExecutor(8) as pool:
+            list(pool.map(lambda r: trace.write(Slow(), r), recs))
+        assert not [x.getMessage() for x in caplog.records if "trace write failed" in x.getMessage()]
+        assert conn.execute("SELECT count(*) FROM run_trace").fetchone()[0] == 24
+    finally:
+        conn.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
+        conn.close()

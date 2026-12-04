@@ -1,6 +1,6 @@
 # Isolated exposed runner
 
-Current viewer: http://127.0.0.1:5176, API http://127.0.0.1:8877. The final API receipt binds application df7fd00e66e747027f5a657656754d2905daafd6 and policy frozen. Current process identity is recorded in runtime/admission-frozen-01/final-process.json. This is local to this computer. Current-head HTTP/client verification is complete; current-head desktop/mobile rendering is still pending renewed browser permission after the user's earlier stop.
+Current viewer: http://127.0.0.1:5176, API http://127.0.0.1:8877. The final API receipt binds application 162c048f3f6f65d2341956caa7d8e2b65b0ce3ae and policy frozen. Current process identity is recorded in runtime/api-ui-accounting-01/final-process.json. This is local to this computer. Current-head desktop/mobile Check, heading, natural-contract and error rendering passed through headless Playwright with real HTTP and console capture. No computer-use or desktop-control tools were used. The source-opinion popup remained externally gated (403).
 
 Use the isolated implementation worktree as the working directory. Commit the application/evaluator first, including new files. Use a new lowercase run name on every attempt. The first command creates its entire directory exclusively. Verification precedes any model import or endpoint call. A failed attempt retains its marker, log and partial data. Every paired arm runs in its own CPU-only process through the real root ASGI entry point, with a loopback-only connection guard and temporary PostgreSQL logging tables. The production database/index is read only. Evidence-only descendant commits can replay the package if the frozen app, evaluator, manifests, dependencies, model, DB and Git-blob checks still match.
 
@@ -33,7 +33,7 @@ The current viewer is already running. For another local viewer, select unused p
 ```powershell
 Set-Location -LiteralPath 'M:/Coding_Projects/quantify/.worktrees/substantial-improvement'
 & ./eval/implementation_launch.ps1 `
-  -Manifest 'docs/implementation/2026-12-04/runs/runtime-frozen-admission-01/manifest.json' `
+  -Manifest 'docs/implementation/2026-12-04/runs/runtime-frozen-ui-accounting-01/manifest.json' `
   -OutputDirectory 'docs/implementation/2026-12-04/runtime/viewer-replay-01' `
   -ApiPort 8878 -WebPort 5177
 ```
@@ -44,7 +44,7 @@ Rollback was exercised by verifying the actual 8877 listener PID and full comman
 
 ```powershell
 & 'M:/Coding_Projects/quantify/.venv/Scripts/python.exe' -B -m eval.implementation_server `
-  --manifest 'docs/implementation/2026-12-04/runs/runtime-frozen-admission-01/manifest.json' `
+  --manifest 'docs/implementation/2026-12-04/runs/runtime-frozen-ui-accounting-01/manifest.json' `
   --port 8877 --receipt 'docs/implementation/2026-12-04/runtime/frozen-replay-01-receipt.json'
 ```
 

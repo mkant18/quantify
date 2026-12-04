@@ -5,3 +5,5 @@ runtime/admission-frozen-01/stdout.log
 runtime/admission-frozen-01/stderr.log
 runtime/viewer-frozen-01/web-out.log
 runtime/viewer-frozen-01/web-error.log
+runtime/api-ui-accounting-01/stdout.log
+runtime/api-ui-accounting-01/stderr.log

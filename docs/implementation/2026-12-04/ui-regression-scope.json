@@ -1,0 +1,20 @@
+{
+  "tested_backend_commit": "df7fd00e66e747027f5a657656754d2905daafd6",
+  "current_application_commit": "162c048f3f6f65d2341956caa7d8e2b65b0ce3ae",
+  "unchanged_component_git_trees": {
+    "api": {
+      "tested": "a4f895eb1ac1519ac5b70763698db08cebed25f9",
+      "current": "a4f895eb1ac1519ac5b70763698db08cebed25f9"
+    },
+    "pipeline": {
+      "tested": "2bec61aa6b30e58940cefd3ef22f9b0d57c94da4",
+      "current": "2bec61aa6b30e58940cefd3ef22f9b0d57c94da4"
+    },
+    "eval": {
+      "tested": "169e55e4a5d64bea6ee7af00d85fea1ab2cc7e51",
+      "current": "169e55e4a5d64bea6ee7af00d85fea1ab2cc7e51"
+    }
+  },
+  "scope": "Backend/evaluator code and tests identical; no new backend inference comparison claimed. Current frontend receives focused checks, build/lint/typecheck, real MemoryRepo transport and headless real-runtime journeys.",
+  "backend_integrated_log_sha256": "bf4c121bef65b7f809161fa48c33da62b6809539b777e8d5ea08bc5b3d7e81fe"
+}

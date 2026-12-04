@@ -1,0 +1,15 @@
+{
+  "scope": "Frozen copies of active final API logs; originals remain live and Git-ignored.",
+  "files": {
+    "stdout.log": {
+      "snapshot": "runtime/api-ui-accounting-01/stdout.snapshot.log",
+      "sha256": "3b0f57b9b652a67c1e45535bb716195e82dff60f17b4a6cfd4d92486f5b713c9",
+      "bytes": 884
+    },
+    "stderr.log": {
+      "snapshot": "runtime/api-ui-accounting-01/stderr.snapshot.log",
+      "sha256": "123241248ec0bf04f7d2d28c76f130a81963044f22f091363d227cd6dce5ad16",
+      "bytes": 986
+    }
+  }
+}

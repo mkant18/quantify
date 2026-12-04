@@ -1,0 +1,33 @@
+{
+  "scope": "static inspection of headless browser captures and captured DOM/network, source accessible only through explicit popup; no console log capture",
+  "browser_report_sha256": "1b313ddec9d1d70df95f84143f10c6ed19ab058c687a70a4b6a5a90acba69023",
+  "plan_sha256": "ed5397b5aefd186069deee287ae24111e376ce947b37514bb2ed9a07d6f31567",
+  "observations": [
+    "Desktop check: $0.00 accounting, reference source link, synthetic outcome warning and not-separately-reviewed note visibly rendered.",
+    "Mobile check: readable wrapped reference, cost and warnings; file-upload label wraps narrowly; no horizontal clipping observed.",
+    "Mobile 413: actionable 33/32 refusal, no check and run reference visible; incorrectly reports accounting unavailable although 413 body has complete $0.00 snapshot.",
+    "Natural screenshots contain very long expanded detail; full-page image downsizing limits overview readability, while individual viewport captures preserve rendered layout."
+  ],
+  "dom_scrollwidth_fits": {
+    "desktop-check": true,
+    "desktop-heading": true,
+    "desktop-dense": true,
+    "desktop-natural": true,
+    "mobile-check": true,
+    "mobile-heading": true,
+    "mobile-dense": true,
+    "mobile-natural": true
+  },
+  "screenshots": {
+    "desktop-check.png": "d9870f9e0ea37c151d6c5cc94fbe84dafa6188fc3155481bbe40c26705604622",
+    "desktop-dense.png": "1fa139bee4ea65d68ce1bfdff8159352349acc52f0367e828f2fbf242440259d",
+    "desktop-heading.png": "f527a451f2595d178ddef1381b07c631bd4dbca2c74e18c2dfd408d3e8ec194e",
+    "desktop-natural.png": "8c7dca9f25fcf6e36a2457911df69e030693539a734488817ae3e3fca3ce74ed",
+    "mobile-check.png": "4cf4579c99eb7bcfaa6c6fe140cb3731c29443a6a429a8025ae38d604b708001",
+    "mobile-dense.png": "26fcf85aae0a9e14f1bf64b1cffb5ed8e9e9938ca2a8e47015b732550f9c0e9c",
+    "mobile-heading.png": "50a4c48de2ebb06c7591da698ff7b0546842bf9ed8c78e8d2b78899e0d35829c",
+    "mobile-natural.png": "45fc4e76fc59de48b48267c7b5c86dc4b157a61fc4923bf1f15e9921ea387540"
+  },
+  "console_events": "not captured; no conclusion",
+  "source_navigation": "Wood opinion returned HTTP 403 Cloudflare challenge desktop and mobile; not accessible in this session"
+}

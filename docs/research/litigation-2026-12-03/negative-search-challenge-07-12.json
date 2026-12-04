@@ -1,0 +1,837 @@
+[
+  {
+    "contract_id": 315,
+    "prior_assessment": "no_public_match_after_expanded_search",
+    "challenge_date": "2026-12-03",
+    "appended_queries": [
+      "site:law.justia.com OR site:law.justia.com/cases \"Erchonia\" \"InnerScope\" lawsuit",
+      "site:sec.gov/Archives/edgar/data \"Erchonia\" \"InnerScope Hearing\" litigation OR settlement OR claim",
+      "\"Exclusive Distributor Agreement\" Erchonia InnerScope \"termination\" dispute"
+    ],
+    "search_steps": [
+      {
+        "query": "site:law.justia.com OR site:law.justia.com/cases \"Erchonia\" \"InnerScope\" lawsuit",
+        "channel": "web.search_query",
+        "search_scope": "docket_opinion_index",
+        "result_urls": [
+          "https://contracts.justia.com/companies/innerscope-hearing-technologies-inc-8338/contract/281031/",
+          "https://fintel.io/doc/sec-innd-innerscope-hearing-technologies-8k-2018-november-09-17975",
+          "https://rag-chunk-visualizer.modelpark.app/datasets/umarbutler/better-cuad/viewer/default/train",
+          "https://www.sec.gov/Archives/edgar/data/1609139/000155479518000326/innd1108form8kexh10_5.htm",
+          "https://www.sec.gov/Archives/edgar/data/1609139/000155479518000326/innd1108form8kexh10_6.htm",
+          "https://huggingface.co/datasets/orgrctera/legalbenchrag_cuad/viewer/default/default?p=3",
+          "https://www.wipo.int/amc/en/domains/decisions/pdf/2026/d2026-2992.pdf#page=4",
+          "https://www.sec.gov/Archives/edgar/data/1609139/000155479523000044/innd0217form10q.htm",
+          "https://www.lawinsider.com/contracts/f0oaRUARXy7",
+          "https://icsi-static.b-cdn.net/icsi-prod/media/cms_uploads/ga-g2-dec2025-pp2022-g2.pdf#page=59"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Three-query response for this contract; query-to-URL attribution is unavailable. Exclusive Distributor Agreement between Erchonia Corporation | INNERSCOPE HEARING TECHNOLOGIES, INC. | Business Contracts | Justia (https://contracts.justia.com/companies/innerscope-hearing-technologies-inc-8338/contract/281031/) citeturn1489search0 [wordlim: 200] Crawled: 2 months ago; During the term of this agreement, Distributor shall not market, sell advertise or promote the sale or use of any product or device which is competitive with or substantially similar to the Products, without the prior express written consent of Erchonia, nor shall they assist any third party in doing so. ... | Upon termination of this Agreement by either party, Distributor shall immediately cease using the Trademarks (defined below) and discontinue all representations that it is an authorized distributor of the Products or is in anyway affiliated with Erchonia. ... | Except upon termination due to Dist"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Erchonia\" \"InnerScope Hearing\" litigation OR settlement OR claim",
+        "channel": "web.search_query",
+        "search_scope": "issuer_disclosure",
+        "result_urls": [
+          "https://contracts.justia.com/companies/innerscope-hearing-technologies-inc-8338/contract/281031/",
+          "https://fintel.io/doc/sec-innd-innerscope-hearing-technologies-8k-2018-november-09-17975",
+          "https://rag-chunk-visualizer.modelpark.app/datasets/umarbutler/better-cuad/viewer/default/train",
+          "https://www.sec.gov/Archives/edgar/data/1609139/000155479518000326/innd1108form8kexh10_5.htm",
+          "https://www.sec.gov/Archives/edgar/data/1609139/000155479518000326/innd1108form8kexh10_6.htm",
+          "https://huggingface.co/datasets/orgrctera/legalbenchrag_cuad/viewer/default/default?p=3",
+          "https://www.wipo.int/amc/en/domains/decisions/pdf/2026/d2026-2992.pdf#page=4",
+          "https://www.sec.gov/Archives/edgar/data/1609139/000155479523000044/innd0217form10q.htm",
+          "https://www.lawinsider.com/contracts/f0oaRUARXy7",
+          "https://icsi-static.b-cdn.net/icsi-prod/media/cms_uploads/ga-g2-dec2025-pp2022-g2.pdf#page=59"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Three-query response for this contract; query-to-URL attribution is unavailable. Exclusive Distributor Agreement between Erchonia Corporation | INNERSCOPE HEARING TECHNOLOGIES, INC. | Business Contracts | Justia (https://contracts.justia.com/companies/innerscope-hearing-technologies-inc-8338/contract/281031/) citeturn1489search0 [wordlim: 200] Crawled: 2 months ago; During the term of this agreement, Distributor shall not market, sell advertise or promote the sale or use of any product or device which is competitive with or substantially similar to the Products, without the prior express written consent of Erchonia, nor shall they assist any third party in doing so. ... | Upon termination of this Agreement by either party, Distributor shall immediately cease using the Trademarks (defined below) and discontinue all representations that it is an authorized distributor of the Products or is in anyway affiliated with Erchonia. ... | Except upon termination due to Dist"
+      },
+      {
+        "query": "\"Exclusive Distributor Agreement\" Erchonia InnerScope \"termination\" dispute",
+        "channel": "web.search_query",
+        "search_scope": "exact_agreement_or_version",
+        "result_urls": [
+          "https://contracts.justia.com/companies/innerscope-hearing-technologies-inc-8338/contract/281031/",
+          "https://fintel.io/doc/sec-innd-innerscope-hearing-technologies-8k-2018-november-09-17975",
+          "https://rag-chunk-visualizer.modelpark.app/datasets/umarbutler/better-cuad/viewer/default/train",
+          "https://www.sec.gov/Archives/edgar/data/1609139/000155479518000326/innd1108form8kexh10_5.htm",
+          "https://www.sec.gov/Archives/edgar/data/1609139/000155479518000326/innd1108form8kexh10_6.htm",
+          "https://huggingface.co/datasets/orgrctera/legalbenchrag_cuad/viewer/default/default?p=3",
+          "https://www.wipo.int/amc/en/domains/decisions/pdf/2026/d2026-2992.pdf#page=4",
+          "https://www.sec.gov/Archives/edgar/data/1609139/000155479523000044/innd0217form10q.htm",
+          "https://www.lawinsider.com/contracts/f0oaRUARXy7",
+          "https://icsi-static.b-cdn.net/icsi-prod/media/cms_uploads/ga-g2-dec2025-pp2022-g2.pdf#page=59"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Three-query response for this contract; query-to-URL attribution is unavailable. Exclusive Distributor Agreement between Erchonia Corporation | INNERSCOPE HEARING TECHNOLOGIES, INC. | Business Contracts | Justia (https://contracts.justia.com/companies/innerscope-hearing-technologies-inc-8338/contract/281031/) citeturn1489search0 [wordlim: 200] Crawled: 2 months ago; During the term of this agreement, Distributor shall not market, sell advertise or promote the sale or use of any product or device which is competitive with or substantially similar to the Products, without the prior express written consent of Erchonia, nor shall they assist any third party in doing so. ... | Upon termination of this Agreement by either party, Distributor shall immediately cease using the Trademarks (defined below) and discontinue all representations that it is an authorized distributor of the Products or is in anyway affiliated with Erchonia. ... | Except upon termination due to Dist"
+      }
+    ],
+    "review_verdict": "no_public_match_after_expanded_search",
+    "findings": "2018 Erchonia–InnerScope agreement surfaced; no public proceeding found.",
+    "sources_examined": [
+      {
+        "url": "https://contracts.justia.com/companies/innerscope-hearing-technologies-inc-8338/contract/281031/",
+        "title": "Erchonia/InnerScope Exclusive Distributor Agreement",
+        "locator": "Agreement text and termination clauses",
+        "observation": "Search result returned exact agreement mirror, not a litigation source.",
+        "source_kind": "secondary_contract_mirror"
+      }
+    ],
+    "rejected_leads": [],
+    "correction_required": false,
+    "remaining_gap": "These free searches cannot establish absence of confidential arbitration or unindexed proceedings; no exact version-matched public outcome was verified."
+  },
+  {
+    "contract_id": 318,
+    "prior_assessment": "no_public_match_after_expanded_search",
+    "challenge_date": "2026-12-03",
+    "appended_queries": [
+      "site:law.justia.com OR site:casetext.com \"Cutanea Life Sciences\" \"Ferrer Internacional\" lawsuit",
+      "site:sec.gov/Archives/edgar/data \"Cutanea\" Ferrer \"legal proceedings\" OR litigation OR settlement",
+      "\"Cutanea Ferrer\" \"Supply Agreement\" termination dispute claim"
+    ],
+    "search_steps": [
+      {
+        "query": "site:law.justia.com OR site:casetext.com \"Cutanea Life Sciences\" \"Ferrer Internacional\" lawsuit",
+        "channel": "web.search_query",
+        "search_scope": "docket_opinion_index",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1858685/000149315221032428/form424b3.htm",
+          "https://www.sec.gov/Archives/edgar/data/1858685/000149315224000334/ex10-1.htm",
+          "https://www.sec.gov/Archives/edgar/data/1919246/000175392625001715/g084989_ex10-8.htm",
+          "https://www.sec.gov/Archives/edgar/data/1712641/000149315220006857/form20-f.htm",
+          "https://www.sec.gov/Archives/edgar/data/1712641/000149315219006059/ex4-17.htm",
+          "https://www.sec.gov/Archives/edgar/data/1858685/000149315224002533/R8.htm",
+          "https://ir.pelthos.com/sec-filings/all-sec-filings/content/0001753926-25-001715/0001753926-25-001715.pdf#page=194",
+          "https://huggingface.co/datasets/AgentPublic/evalap-legalbenchrag-evaluation-v1-111/viewer",
+          "https://www.sec.gov/Archives/edgar/data/1858685/000149315222009525/form424b3.htm",
+          "https://www.sec.gov/Archives/edgar/data/1858685/000149315223035275/ex99-2.htm"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Three-query response for this contract; query-to-URL attribution is unavailable.  (https://www.sec.gov/Archives/edgar/data/1858685/000149315221032428/form424b3.htm) citeturn1490search0 [wordlim: 200] Published: 4.9 years ago; Crawled: last month; When it became apparent there was a potential for a bargain purchase gain, we reviewed the Cutanea assets acquired and liabilities assumed as well as the assumptions utilized in estimating their fair values. ... Milestone payments with Ferrer Internacional S.A. ... We are a named party to a lawsuit filed March 23, 2018 in the United States District Court for the District of Massachusetts in which we are alleged to have infringed on certain patents and misappropriated certain trade secrets. ... We do not have contingency reserves established for any litigation liabilities as of December 31, 2019 or 2020 as we determined that the risk of potential exposure is remote. Cutanea earnout payments We are obligated to repay to Mar"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Cutanea\" Ferrer \"legal proceedings\" OR litigation OR settlement",
+        "channel": "web.search_query",
+        "search_scope": "issuer_disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1858685/000149315221032428/form424b3.htm",
+          "https://www.sec.gov/Archives/edgar/data/1858685/000149315224000334/ex10-1.htm",
+          "https://www.sec.gov/Archives/edgar/data/1919246/000175392625001715/g084989_ex10-8.htm",
+          "https://www.sec.gov/Archives/edgar/data/1712641/000149315220006857/form20-f.htm",
+          "https://www.sec.gov/Archives/edgar/data/1712641/000149315219006059/ex4-17.htm",
+          "https://www.sec.gov/Archives/edgar/data/1858685/000149315224002533/R8.htm",
+          "https://ir.pelthos.com/sec-filings/all-sec-filings/content/0001753926-25-001715/0001753926-25-001715.pdf#page=194",
+          "https://huggingface.co/datasets/AgentPublic/evalap-legalbenchrag-evaluation-v1-111/viewer",
+          "https://www.sec.gov/Archives/edgar/data/1858685/000149315222009525/form424b3.htm",
+          "https://www.sec.gov/Archives/edgar/data/1858685/000149315223035275/ex99-2.htm"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Three-query response for this contract; query-to-URL attribution is unavailable.  (https://www.sec.gov/Archives/edgar/data/1858685/000149315221032428/form424b3.htm) citeturn1490search0 [wordlim: 200] Published: 4.9 years ago; Crawled: last month; When it became apparent there was a potential for a bargain purchase gain, we reviewed the Cutanea assets acquired and liabilities assumed as well as the assumptions utilized in estimating their fair values. ... Milestone payments with Ferrer Internacional S.A. ... We are a named party to a lawsuit filed March 23, 2018 in the United States District Court for the District of Massachusetts in which we are alleged to have infringed on certain patents and misappropriated certain trade secrets. ... We do not have contingency reserves established for any litigation liabilities as of December 31, 2019 or 2020 as we determined that the risk of potential exposure is remote. Cutanea earnout payments We are obligated to repay to Mar"
+      },
+      {
+        "query": "\"Cutanea Ferrer\" \"Supply Agreement\" termination dispute claim",
+        "channel": "web.search_query",
+        "search_scope": "exact_agreement_or_version",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1858685/000149315221032428/form424b3.htm",
+          "https://www.sec.gov/Archives/edgar/data/1858685/000149315224000334/ex10-1.htm",
+          "https://www.sec.gov/Archives/edgar/data/1919246/000175392625001715/g084989_ex10-8.htm",
+          "https://www.sec.gov/Archives/edgar/data/1712641/000149315220006857/form20-f.htm",
+          "https://www.sec.gov/Archives/edgar/data/1712641/000149315219006059/ex4-17.htm",
+          "https://www.sec.gov/Archives/edgar/data/1858685/000149315224002533/R8.htm",
+          "https://ir.pelthos.com/sec-filings/all-sec-filings/content/0001753926-25-001715/0001753926-25-001715.pdf#page=194",
+          "https://huggingface.co/datasets/AgentPublic/evalap-legalbenchrag-evaluation-v1-111/viewer",
+          "https://www.sec.gov/Archives/edgar/data/1858685/000149315222009525/form424b3.htm",
+          "https://www.sec.gov/Archives/edgar/data/1858685/000149315223035275/ex99-2.htm"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Three-query response for this contract; query-to-URL attribution is unavailable.  (https://www.sec.gov/Archives/edgar/data/1858685/000149315221032428/form424b3.htm) citeturn1490search0 [wordlim: 200] Published: 4.9 years ago; Crawled: last month; When it became apparent there was a potential for a bargain purchase gain, we reviewed the Cutanea assets acquired and liabilities assumed as well as the assumptions utilized in estimating their fair values. ... Milestone payments with Ferrer Internacional S.A. ... We are a named party to a lawsuit filed March 23, 2018 in the United States District Court for the District of Massachusetts in which we are alleged to have infringed on certain patents and misappropriated certain trade secrets. ... We do not have contingency reserves established for any litigation liabilities as of December 31, 2019 or 2020 as we determined that the risk of potential exposure is remote. Cutanea earnout payments We are obligated to repay to Mar"
+      }
+    ],
+    "review_verdict": "no_public_match_after_expanded_search",
+    "findings": "SEC filing reports Ferrer Xepi-license milestones and separately a $22.5m patent/trade-secret settlement by Biofrontera parties; no link to assigned Cutanea–Ferrer supply agreement.",
+    "sources_examined": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1858685/000149315222013394/form424b3.htm",
+        "title": "Biofrontera SEC Form 424B3",
+        "locator": "Milestone payments with Ferrer; Legal Proceedings",
+        "observation": "Xepi LSA milestone obligations and separate patent/trade-secret litigation; no assigned Supply Agreement nexus.",
+        "source_kind": "sec_filing"
+      }
+    ],
+    "rejected_leads": [],
+    "correction_required": true,
+    "remaining_gap": "These free searches cannot establish absence of confidential arbitration or unindexed proceedings; no exact version-matched public outcome was verified."
+  },
+  {
+    "contract_id": 319,
+    "prior_assessment": "no_public_match_after_expanded_search",
+    "challenge_date": "2026-12-03",
+    "appended_queries": [
+      "site:law.justia.com OR site:canlii.org \"Coral Gold Resources\" \"Intermark Capital\" dispute",
+      "site:sedarplus.ca \"Coral Gold Resources\" \"Intermark Capital\" legal proceedings lawsuit",
+      "\"Coral Gold\" \"Intermark Capital\" consulting agreement termination breach"
+    ],
+    "search_steps": [
+      {
+        "query": "site:law.justia.com OR site:canlii.org \"Coral Gold Resources\" \"Intermark Capital\" dispute",
+        "channel": "web.search_query",
+        "search_scope": "docket_opinion_index",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/813639/000147793217002689/coral_20f.htm",
+          "https://www.sec.gov/Archives/edgar/data/813639/000147793216011007/coral_ex992.htm",
+          "https://www.sec.gov/Archives/edgar/data/813639/000147793220003094/coral_20f.htm",
+          "https://www.sec.gov/Archives/edgar/data/813639/000147793218003143/coral_ex992.htm",
+          "https://www.sec.gov/Archives/edgar/data/813639/000147793216010840/coral_20f.htm",
+          "https://www.sec.gov/Archives/edgar/data/813639/000147793220003094/coral_ex41.htm",
+          "https://www.sec.gov/Archives/edgar/data/813639/000147793215003875/coral_20f.htm",
+          "https://www.sec.gov/Archives/edgar/data/813639/000147793219003468/coral_20f.htm",
+          "https://www.sec.gov/Archives/edgar/data/316888/000147793226002994/avino_ex991.htm",
+          "https://www.sec.gov/Archives/edgar/data/813639/000147793220005866/coral_ex991.htm"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Three-query response for this contract; query-to-URL attribution is unavailable. coral_20f.htm (https://www.sec.gov/Archives/edgar/data/813639/000147793217002689/coral_20f.htm) citeturn1491search0 [wordlim: 200] Published: 9.5 years ago; Crawled: 2 months ago; On February 1, 2015, the Company entered into a consulting agreement with Intermark Capital Corporation, a company owned by David Wolfin (“Consultant”). The agreement contains certain provisions in connection with termination of employment or change of control. ... This Agreement is for a period 36 months from the date of this Agreement and can be extended by a decision of Coral’s Board of Directors. On February 1, 2015, the Company entered into a consulting agreement with Intermark Capital Corporation, a company owned by David Wolfin (“Consultant”). The agreement contains certain provisions in connection with termination of employment or change of control. This Agreement can be terminated at any time as fol"
+      },
+      {
+        "query": "site:sedarplus.ca \"Coral Gold Resources\" \"Intermark Capital\" legal proceedings lawsuit",
+        "channel": "web.search_query",
+        "search_scope": "issuer_disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/813639/000147793217002689/coral_20f.htm",
+          "https://www.sec.gov/Archives/edgar/data/813639/000147793216011007/coral_ex992.htm",
+          "https://www.sec.gov/Archives/edgar/data/813639/000147793220003094/coral_20f.htm",
+          "https://www.sec.gov/Archives/edgar/data/813639/000147793218003143/coral_ex992.htm",
+          "https://www.sec.gov/Archives/edgar/data/813639/000147793216010840/coral_20f.htm",
+          "https://www.sec.gov/Archives/edgar/data/813639/000147793220003094/coral_ex41.htm",
+          "https://www.sec.gov/Archives/edgar/data/813639/000147793215003875/coral_20f.htm",
+          "https://www.sec.gov/Archives/edgar/data/813639/000147793219003468/coral_20f.htm",
+          "https://www.sec.gov/Archives/edgar/data/316888/000147793226002994/avino_ex991.htm",
+          "https://www.sec.gov/Archives/edgar/data/813639/000147793220005866/coral_ex991.htm"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Three-query response for this contract; query-to-URL attribution is unavailable. coral_20f.htm (https://www.sec.gov/Archives/edgar/data/813639/000147793217002689/coral_20f.htm) citeturn1491search0 [wordlim: 200] Published: 9.5 years ago; Crawled: 2 months ago; On February 1, 2015, the Company entered into a consulting agreement with Intermark Capital Corporation, a company owned by David Wolfin (“Consultant”). The agreement contains certain provisions in connection with termination of employment or change of control. ... This Agreement is for a period 36 months from the date of this Agreement and can be extended by a decision of Coral’s Board of Directors. On February 1, 2015, the Company entered into a consulting agreement with Intermark Capital Corporation, a company owned by David Wolfin (“Consultant”). The agreement contains certain provisions in connection with termination of employment or change of control. This Agreement can be terminated at any time as fol"
+      },
+      {
+        "query": "\"Coral Gold\" \"Intermark Capital\" consulting agreement termination breach",
+        "channel": "web.search_query",
+        "search_scope": "exact_agreement_or_version",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/813639/000147793217002689/coral_20f.htm",
+          "https://www.sec.gov/Archives/edgar/data/813639/000147793216011007/coral_ex992.htm",
+          "https://www.sec.gov/Archives/edgar/data/813639/000147793220003094/coral_20f.htm",
+          "https://www.sec.gov/Archives/edgar/data/813639/000147793218003143/coral_ex992.htm",
+          "https://www.sec.gov/Archives/edgar/data/813639/000147793216010840/coral_20f.htm",
+          "https://www.sec.gov/Archives/edgar/data/813639/000147793220003094/coral_ex41.htm",
+          "https://www.sec.gov/Archives/edgar/data/813639/000147793215003875/coral_20f.htm",
+          "https://www.sec.gov/Archives/edgar/data/813639/000147793219003468/coral_20f.htm",
+          "https://www.sec.gov/Archives/edgar/data/316888/000147793226002994/avino_ex991.htm",
+          "https://www.sec.gov/Archives/edgar/data/813639/000147793220005866/coral_ex991.htm"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Three-query response for this contract; query-to-URL attribution is unavailable. coral_20f.htm (https://www.sec.gov/Archives/edgar/data/813639/000147793217002689/coral_20f.htm) citeturn1491search0 [wordlim: 200] Published: 9.5 years ago; Crawled: 2 months ago; On February 1, 2015, the Company entered into a consulting agreement with Intermark Capital Corporation, a company owned by David Wolfin (“Consultant”). The agreement contains certain provisions in connection with termination of employment or change of control. ... This Agreement is for a period 36 months from the date of this Agreement and can be extended by a decision of Coral’s Board of Directors. On February 1, 2015, the Company entered into a consulting agreement with Intermark Capital Corporation, a company owned by David Wolfin (“Consultant”). The agreement contains certain provisions in connection with termination of employment or change of control. This Agreement can be terminated at any time as fol"
+      }
+    ],
+    "review_verdict": "no_public_match_after_expanded_search",
+    "findings": "A 2015 Coral Gold/Intermark consulting contract appears in issuer reporting; it is a different instrument from assigned 2020 version and no case was found.",
+    "sources_examined": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/813639/000147793217002689/coral_20f.htm",
+        "title": "Coral Gold 2017 Form 20-F",
+        "locator": "Feb. 1, 2015 Intermark consulting agreement disclosure",
+        "observation": "Earlier, distinct consulting agreement; not evidence of litigation under the assigned 2020 contract.",
+        "source_kind": "sec_filing"
+      }
+    ],
+    "rejected_leads": [],
+    "correction_required": true,
+    "remaining_gap": "These free searches cannot establish absence of confidential arbitration or unindexed proceedings; no exact version-matched public outcome was verified."
+  },
+  {
+    "contract_id": 327,
+    "prior_assessment": "no_public_match_after_expanded_search",
+    "challenge_date": "2026-12-03",
+    "appended_queries": [
+      "\"PaperExchange.com, LLC\" VerticalNet \"court\" OR lawsuit OR litigation",
+      "site:sec.gov/Archives/edgar/data \"VerticalNet\" \"PaperExchange.com\" lawsuit OR litigation OR settlement",
+      "\"VerticalNet PaperExchange\" co-branding agreement breach litigation dispute"
+    ],
+    "search_steps": [
+      {
+        "query": "\"PaperExchange.com, LLC\" VerticalNet \"court\" OR lawsuit OR litigation",
+        "channel": "web.search_query",
+        "search_scope": "docket_opinion_index",
+        "result_urls": [
+          "https://www.scribd.com/document/928607180/PaperexchangeComInc-20000322-S-1A-EX-10-4-5202103-EX-10-4-Co-Branding-Agreement",
+          "https://www.lawinsider.com/contracts/2O1KlWgFJ58",
+          "https://huggingface.co/datasets/nguha/legalbench-staging/blob/ba389125bc3d51cc974ae6f640d2404c634f0385/data/cuad_non-compete/test.tsv",
+          "https://huggingface.co/datasets/nguha/legalbench/blame/e5aa34ff3af4cae599ecdeaba657baad79b28297/data/cuad_irrevocable_or_perpetual_license/test.tsv",
+          "https://www.lawinsider.com/contracts/similar/89GywhI6Gf6",
+          "https://huggingface.co/datasets/nguha/legalbench-staging/blame/69cd91ead4088a6f005d3adedf42c4778881edbf/data/cuad_governing_law/test.tsv",
+          "https://www.sec.gov/Archives/edgar/data/1085621/000095010900003179/0001.txt",
+          "https://huggingface.co/datasets/nguha/legalbench-staging/blob/fc2cb863056989fa81788d4433cae34444a4cc7b/data/cuad_minimum_commitment/test.tsv",
+          "https://www.sec.gov/Archives/edgar/data/1085621/000089322001500434/w50825e10-ka.txt",
+          "https://huggingface.co/datasets/nguha/legalbench/blob/e5aa34ff3af4cae599ecdeaba657baad79b28297/data/cuad_irrevocable_or_perpetual_license/test.tsv"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Three-query response for this contract; query-to-URL attribution is unavailable. Co-Branding Agreement Overview | PDF | Taxes | Arbitration (https://www.scribd.com/document/928607180/PaperexchangeComInc-20000322-S-1A-EX-10-4-5202103-EX-10-4-Co-Branding-Agreement) citeturn1492search0 [wordlim: 200] Published: 26.7 years ago; Crawled: last month; PaperExchange shall provide to VerticalNet an ID and a ... Agreement shall be construed as preventing PaperExchange from implementing ... VerticalNet Site on which the listings are posted, (b) Co-Branded Career Center ... breach of a material term of this Agreement by such other party that remains ... DISPUTE RESOLUTION ... other of the controversy or claim, either party may resort to arbitration under ... public enemy, civil commotion or any law, rule, regulation, order or other ... E-Commerce Products Group Title: Vice President Business Devel PaperExchange shall not now or in the future contest the validity of VerticalNe"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"VerticalNet\" \"PaperExchange.com\" lawsuit OR litigation OR settlement",
+        "channel": "web.search_query",
+        "search_scope": "issuer_disclosure",
+        "result_urls": [
+          "https://www.scribd.com/document/928607180/PaperexchangeComInc-20000322-S-1A-EX-10-4-5202103-EX-10-4-Co-Branding-Agreement",
+          "https://www.lawinsider.com/contracts/2O1KlWgFJ58",
+          "https://huggingface.co/datasets/nguha/legalbench-staging/blob/ba389125bc3d51cc974ae6f640d2404c634f0385/data/cuad_non-compete/test.tsv",
+          "https://huggingface.co/datasets/nguha/legalbench/blame/e5aa34ff3af4cae599ecdeaba657baad79b28297/data/cuad_irrevocable_or_perpetual_license/test.tsv",
+          "https://www.lawinsider.com/contracts/similar/89GywhI6Gf6",
+          "https://huggingface.co/datasets/nguha/legalbench-staging/blame/69cd91ead4088a6f005d3adedf42c4778881edbf/data/cuad_governing_law/test.tsv",
+          "https://www.sec.gov/Archives/edgar/data/1085621/000095010900003179/0001.txt",
+          "https://huggingface.co/datasets/nguha/legalbench-staging/blob/fc2cb863056989fa81788d4433cae34444a4cc7b/data/cuad_minimum_commitment/test.tsv",
+          "https://www.sec.gov/Archives/edgar/data/1085621/000089322001500434/w50825e10-ka.txt",
+          "https://huggingface.co/datasets/nguha/legalbench/blob/e5aa34ff3af4cae599ecdeaba657baad79b28297/data/cuad_irrevocable_or_perpetual_license/test.tsv"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Three-query response for this contract; query-to-URL attribution is unavailable. Co-Branding Agreement Overview | PDF | Taxes | Arbitration (https://www.scribd.com/document/928607180/PaperexchangeComInc-20000322-S-1A-EX-10-4-5202103-EX-10-4-Co-Branding-Agreement) citeturn1492search0 [wordlim: 200] Published: 26.7 years ago; Crawled: last month; PaperExchange shall provide to VerticalNet an ID and a ... Agreement shall be construed as preventing PaperExchange from implementing ... VerticalNet Site on which the listings are posted, (b) Co-Branded Career Center ... breach of a material term of this Agreement by such other party that remains ... DISPUTE RESOLUTION ... other of the controversy or claim, either party may resort to arbitration under ... public enemy, civil commotion or any law, rule, regulation, order or other ... E-Commerce Products Group Title: Vice President Business Devel PaperExchange shall not now or in the future contest the validity of VerticalNe"
+      },
+      {
+        "query": "\"VerticalNet PaperExchange\" co-branding agreement breach litigation dispute",
+        "channel": "web.search_query",
+        "search_scope": "exact_agreement_or_version",
+        "result_urls": [
+          "https://www.scribd.com/document/928607180/PaperexchangeComInc-20000322-S-1A-EX-10-4-5202103-EX-10-4-Co-Branding-Agreement",
+          "https://www.lawinsider.com/contracts/2O1KlWgFJ58",
+          "https://huggingface.co/datasets/nguha/legalbench-staging/blob/ba389125bc3d51cc974ae6f640d2404c634f0385/data/cuad_non-compete/test.tsv",
+          "https://huggingface.co/datasets/nguha/legalbench/blame/e5aa34ff3af4cae599ecdeaba657baad79b28297/data/cuad_irrevocable_or_perpetual_license/test.tsv",
+          "https://www.lawinsider.com/contracts/similar/89GywhI6Gf6",
+          "https://huggingface.co/datasets/nguha/legalbench-staging/blame/69cd91ead4088a6f005d3adedf42c4778881edbf/data/cuad_governing_law/test.tsv",
+          "https://www.sec.gov/Archives/edgar/data/1085621/000095010900003179/0001.txt",
+          "https://huggingface.co/datasets/nguha/legalbench-staging/blob/fc2cb863056989fa81788d4433cae34444a4cc7b/data/cuad_minimum_commitment/test.tsv",
+          "https://www.sec.gov/Archives/edgar/data/1085621/000089322001500434/w50825e10-ka.txt",
+          "https://huggingface.co/datasets/nguha/legalbench/blob/e5aa34ff3af4cae599ecdeaba657baad79b28297/data/cuad_irrevocable_or_perpetual_license/test.tsv"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Three-query response for this contract; query-to-URL attribution is unavailable. Co-Branding Agreement Overview | PDF | Taxes | Arbitration (https://www.scribd.com/document/928607180/PaperexchangeComInc-20000322-S-1A-EX-10-4-5202103-EX-10-4-Co-Branding-Agreement) citeturn1492search0 [wordlim: 200] Published: 26.7 years ago; Crawled: last month; PaperExchange shall provide to VerticalNet an ID and a ... Agreement shall be construed as preventing PaperExchange from implementing ... VerticalNet Site on which the listings are posted, (b) Co-Branded Career Center ... breach of a material term of this Agreement by such other party that remains ... DISPUTE RESOLUTION ... other of the controversy or claim, either party may resort to arbitration under ... public enemy, civil commotion or any law, rule, regulation, order or other ... E-Commerce Products Group Title: Vice President Business Devel PaperExchange shall not now or in the future contest the validity of VerticalNe"
+      }
+    ],
+    "review_verdict": "no_public_match_after_expanded_search",
+    "findings": "Exact contract text surfaced with arbitration clause; no public arbitration/court case identified.",
+    "sources_examined": [
+      {
+        "url": "https://www.scribd.com/document/928607180/PaperexchangeComInc-20000322-S-1A-EX-10-4-5202103-EX-10-4-Co-Branding-Agreement",
+        "title": "PaperExchange/VerticalNet agreement secondary copy",
+        "locator": "Dispute resolution paragraph (indexed)",
+        "observation": "Snippet indicates arbitration as a contractual process; not evidence that it occurred.",
+        "source_kind": "secondary_contract_mirror"
+      }
+    ],
+    "rejected_leads": [],
+    "correction_required": false,
+    "remaining_gap": "These free searches cannot establish absence of confidential arbitration or unindexed proceedings; no exact version-matched public outcome was verified."
+  },
+  {
+    "contract_id": 331,
+    "prior_assessment": "no_public_match_after_expanded_search",
+    "challenge_date": "2026-12-03",
+    "appended_queries": [
+      "\"Startec Global Communications Corporation\" \"Telenor Global Services\" lawsuit contract dispute",
+      "site:sec.gov/Archives/edgar/data \"Startec Global Communications Corporation\" \"legal proceedings\" carrier",
+      "\"Startec Global Communications Corporation\" \"Construction and Maintenance Agreement\" arbitration"
+    ],
+    "search_steps": [
+      {
+        "query": "\"Startec Global Communications Corporation\" \"Telenor Global Services\" lawsuit contract dispute",
+        "channel": "web.search_query",
+        "search_scope": "docket_opinion_index",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1043310/000104331001500006/q310q.htm",
+          "https://www.sec.gov/Archives/edgar/data/1113227/000103605000002029/0001.txt",
+          "https://www.sec.gov/Archives/edgar/data/1113227/000103605001500623/d10q.txt",
+          "https://docs.fcc.gov/public/attachments/DOC-272545A2.pdf#page=30",
+          "https://docs.fcc.gov/public/attachments/DOC-284321A2.pdf#page=34",
+          "https://www.sec.gov/Archives/edgar/data/1113227/000103605001500273/d10k.txt",
+          "https://www.sec.gov/Archives/edgar/data/1043310/000091205701509696/a2045904zex-10_62.txt",
+          "https://www.sec.gov/Archives/edgar/data/3906/000095013306003088/w22648e497.htm",
+          "https://www.sec.gov/Archives/edgar/data/1043310/000091205701509696/a2045904zex-10_60.txt",
+          "https://docs.fcc.gov/public/attachments/DOC-272545A2.pdf#page=38"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Three-query response for this contract; query-to-URL attribution is unavailable. Form 10q q2 2001 (https://www.sec.gov/Archives/edgar/data/1043310/000104331001500006/q310q.htm) citeturn1494search0 [wordlim: 200] Published: 25.1 years ago; Crawled: 4 weeks ago; The Company has filed a Motion to Dismiss the adversary proceeding on the grounds that (i) Startec Global Communications Corporation is the wrong entity to be sued in this matter and (ii) the summons was improperly served. ... Startec is not currently a party to any lawsuit or proceeding which, in the opinion of management, is likely to have a material adverse effect on the business, financial condition or results of operations. On or about June 22, 2001, TransGlobal Communications, Inc. and iGlobe, Inc., Chapter 11 Debtors in pending bankruptcy cases, filed an adversary proceeding in the United States Bankruptcy Court for the District of Delaware against the Company. Plaintiffs have alleged claims of $663,0"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Startec Global Communications Corporation\" \"legal proceedings\" carrier",
+        "channel": "web.search_query",
+        "search_scope": "issuer_disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1043310/000104331001500006/q310q.htm",
+          "https://www.sec.gov/Archives/edgar/data/1113227/000103605000002029/0001.txt",
+          "https://www.sec.gov/Archives/edgar/data/1113227/000103605001500623/d10q.txt",
+          "https://docs.fcc.gov/public/attachments/DOC-272545A2.pdf#page=30",
+          "https://docs.fcc.gov/public/attachments/DOC-284321A2.pdf#page=34",
+          "https://www.sec.gov/Archives/edgar/data/1113227/000103605001500273/d10k.txt",
+          "https://www.sec.gov/Archives/edgar/data/1043310/000091205701509696/a2045904zex-10_62.txt",
+          "https://www.sec.gov/Archives/edgar/data/3906/000095013306003088/w22648e497.htm",
+          "https://www.sec.gov/Archives/edgar/data/1043310/000091205701509696/a2045904zex-10_60.txt",
+          "https://docs.fcc.gov/public/attachments/DOC-272545A2.pdf#page=38"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Three-query response for this contract; query-to-URL attribution is unavailable. Form 10q q2 2001 (https://www.sec.gov/Archives/edgar/data/1043310/000104331001500006/q310q.htm) citeturn1494search0 [wordlim: 200] Published: 25.1 years ago; Crawled: 4 weeks ago; The Company has filed a Motion to Dismiss the adversary proceeding on the grounds that (i) Startec Global Communications Corporation is the wrong entity to be sued in this matter and (ii) the summons was improperly served. ... Startec is not currently a party to any lawsuit or proceeding which, in the opinion of management, is likely to have a material adverse effect on the business, financial condition or results of operations. On or about June 22, 2001, TransGlobal Communications, Inc. and iGlobe, Inc., Chapter 11 Debtors in pending bankruptcy cases, filed an adversary proceeding in the United States Bankruptcy Court for the District of Delaware against the Company. Plaintiffs have alleged claims of $663,0"
+      },
+      {
+        "query": "\"Startec Global Communications Corporation\" \"Construction and Maintenance Agreement\" arbitration",
+        "channel": "web.search_query",
+        "search_scope": "exact_agreement_or_version",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1043310/000104331001500006/q310q.htm",
+          "https://www.sec.gov/Archives/edgar/data/1113227/000103605000002029/0001.txt",
+          "https://www.sec.gov/Archives/edgar/data/1113227/000103605001500623/d10q.txt",
+          "https://docs.fcc.gov/public/attachments/DOC-272545A2.pdf#page=30",
+          "https://docs.fcc.gov/public/attachments/DOC-284321A2.pdf#page=34",
+          "https://www.sec.gov/Archives/edgar/data/1113227/000103605001500273/d10k.txt",
+          "https://www.sec.gov/Archives/edgar/data/1043310/000091205701509696/a2045904zex-10_62.txt",
+          "https://www.sec.gov/Archives/edgar/data/3906/000095013306003088/w22648e497.htm",
+          "https://www.sec.gov/Archives/edgar/data/1043310/000091205701509696/a2045904zex-10_60.txt",
+          "https://docs.fcc.gov/public/attachments/DOC-272545A2.pdf#page=38"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Three-query response for this contract; query-to-URL attribution is unavailable. Form 10q q2 2001 (https://www.sec.gov/Archives/edgar/data/1043310/000104331001500006/q310q.htm) citeturn1494search0 [wordlim: 200] Published: 25.1 years ago; Crawled: 4 weeks ago; The Company has filed a Motion to Dismiss the adversary proceeding on the grounds that (i) Startec Global Communications Corporation is the wrong entity to be sued in this matter and (ii) the summons was improperly served. ... Startec is not currently a party to any lawsuit or proceeding which, in the opinion of management, is likely to have a material adverse effect on the business, financial condition or results of operations. On or about June 22, 2001, TransGlobal Communications, Inc. and iGlobe, Inc., Chapter 11 Debtors in pending bankruptcy cases, filed an adversary proceeding in the United States Bankruptcy Court for the District of Delaware against the Company. Plaintiffs have alleged claims of $663,0"
+      }
+    ],
+    "review_verdict": "no_public_match_after_expanded_search",
+    "findings": "2001 SEC litigation exists, but the parties/claims concern other agreements and service accounts, not the assigned 1998 multicarrier agreement.",
+    "sources_examined": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1043310/000104331001500006/q310q.htm",
+        "title": "Startec Global Communications Form 10-Q",
+        "locator": "Note 9, lines 438–444",
+        "observation": "Capsule suit arose from a 2000 merger agreement; TransGlobal/iGlobe adversary alleged unpaid services; Startec asserted wrong entity/improper service.",
+        "source_kind": "sec_filing"
+      }
+    ],
+    "rejected_leads": [
+      {
+        "lead": "Startec v Capsule Communications",
+        "reason": "Capsule is not a counterparty to assigned 1998 multicarrier agreement; dispute arose from 2000 merger termination.",
+        "amount_observation": "$400,000 settlement; two installments paid, third missed; Oct. 2001 partial judgment about $118,000, remaining $230,000 set for trial. Not assigned to contract 331."
+      },
+      {
+        "lead": "TransGlobal/iGlobe bankruptcy adversary",
+        "reason": "Plaintiffs are not listed contract counterparties; issuer asserted Startec was wrong entity.",
+        "amount_observation": "$663,041 alleged for services and automatic-stay claim, not adjudicated recovery and not assigned to contract 331."
+      }
+    ],
+    "correction_required": true,
+    "remaining_gap": "These free searches cannot establish absence of confidential arbitration or unindexed proceedings; no exact version-matched public outcome was verified."
+  },
+  {
+    "contract_id": 347,
+    "prior_assessment": "no_public_match_after_expanded_search",
+    "challenge_date": "2026-12-03",
+    "appended_queries": [
+      "site:law.justia.com \"Certegy\" \"Equifax\" intellectual property contract dispute",
+      "site:sec.gov/Archives/edgar/data \"Equifax Inc.\" \"Certegy Inc.\" litigation 2001 spin-off",
+      "\"Equifax Certegy\" June 30 2001 intellectual property agreement lawsuit"
+    ],
+    "search_steps": [
+      {
+        "query": "site:law.justia.com \"Certegy\" \"Equifax\" intellectual property contract dispute",
+        "channel": "web.search_query",
+        "search_scope": "docket_opinion_index",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/vprr/0301/03019413.pdf#page=29",
+          "https://www.investor.fisglobal.com/static-files/31916c5c-94de-43a4-b220-ca08afdac6ca#page=164",
+          "https://investor.equifax.com/sec-filings/annual-reports/content/0000931763-02-000622/0000931763-02-000622.pdf#page=37",
+          "https://www.investor.fisglobal.com/static-files/31916c5c-94de-43a4-b220-ca08afdac6ca#page=197",
+          "https://www.investor.fisglobal.com/static-files/faa6aa01-e1b6-4bcf-9780-6d279fe87277#page=5",
+          "https://www.investor.fisglobal.com/static-files/faa6aa01-e1b6-4bcf-9780-6d279fe87277#page=2",
+          "https://www.sec.gov/Archives/edgar/data/33185/000093176301500831/d8k.txt",
+          "https://www.sec.gov/Archives/edgar/data/1136893/000093176301502209/d10q.txt",
+          "https://www.sec.gov/Archives/edgar/data/33185/000093176301501085/dex993.txt",
+          "https://www.sec.gov/Archives/edgar/data/1136893/000119312505048033/d10k.htm"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Three-query response for this contract; query-to-URL attribution is unavailable. # Notes to Consolidated Financial Statements (https://www.sec.gov/Archives/edgar/vprr/0301/03019413.pdf#page=29) citeturn1495search12 [wordlim: 200] Crawled: last week; (“Equifax”) announced its intent to spin off its Payment Services division, subject to certain conditions, into a separate publicly traded company with its own management and Board of Directors (the “Distribution”). ... Certegy was incorporated on March 2, 2001, under the name Equifax PS, Inc., as a wholly-owned subsidiary of Equifax. # Notes to Consolidated Financial Statements ## Note 1—Spin-Off and Basis of Presentation In October 2000, the Board of Directors of Equifax Inc. (“Equifax”) announced its intent to spin off its Payment Services division, subject to certain conditions, into a separate publicly traded company with its own management and Board of Directors (the “Distribution”). This Distribution occurred on"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Equifax Inc.\" \"Certegy Inc.\" litigation 2001 spin-off",
+        "channel": "web.search_query",
+        "search_scope": "issuer_disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/vprr/0301/03019413.pdf#page=29",
+          "https://www.investor.fisglobal.com/static-files/31916c5c-94de-43a4-b220-ca08afdac6ca#page=164",
+          "https://investor.equifax.com/sec-filings/annual-reports/content/0000931763-02-000622/0000931763-02-000622.pdf#page=37",
+          "https://www.investor.fisglobal.com/static-files/31916c5c-94de-43a4-b220-ca08afdac6ca#page=197",
+          "https://www.investor.fisglobal.com/static-files/faa6aa01-e1b6-4bcf-9780-6d279fe87277#page=5",
+          "https://www.investor.fisglobal.com/static-files/faa6aa01-e1b6-4bcf-9780-6d279fe87277#page=2",
+          "https://www.sec.gov/Archives/edgar/data/33185/000093176301500831/d8k.txt",
+          "https://www.sec.gov/Archives/edgar/data/1136893/000093176301502209/d10q.txt",
+          "https://www.sec.gov/Archives/edgar/data/33185/000093176301501085/dex993.txt",
+          "https://www.sec.gov/Archives/edgar/data/1136893/000119312505048033/d10k.htm"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Three-query response for this contract; query-to-URL attribution is unavailable. # Notes to Consolidated Financial Statements (https://www.sec.gov/Archives/edgar/vprr/0301/03019413.pdf#page=29) citeturn1495search12 [wordlim: 200] Crawled: last week; (“Equifax”) announced its intent to spin off its Payment Services division, subject to certain conditions, into a separate publicly traded company with its own management and Board of Directors (the “Distribution”). ... Certegy was incorporated on March 2, 2001, under the name Equifax PS, Inc., as a wholly-owned subsidiary of Equifax. # Notes to Consolidated Financial Statements ## Note 1—Spin-Off and Basis of Presentation In October 2000, the Board of Directors of Equifax Inc. (“Equifax”) announced its intent to spin off its Payment Services division, subject to certain conditions, into a separate publicly traded company with its own management and Board of Directors (the “Distribution”). This Distribution occurred on"
+      },
+      {
+        "query": "\"Equifax Certegy\" June 30 2001 intellectual property agreement lawsuit",
+        "channel": "web.search_query",
+        "search_scope": "exact_agreement_or_version",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/vprr/0301/03019413.pdf#page=29",
+          "https://www.investor.fisglobal.com/static-files/31916c5c-94de-43a4-b220-ca08afdac6ca#page=164",
+          "https://investor.equifax.com/sec-filings/annual-reports/content/0000931763-02-000622/0000931763-02-000622.pdf#page=37",
+          "https://www.investor.fisglobal.com/static-files/31916c5c-94de-43a4-b220-ca08afdac6ca#page=197",
+          "https://www.investor.fisglobal.com/static-files/faa6aa01-e1b6-4bcf-9780-6d279fe87277#page=5",
+          "https://www.investor.fisglobal.com/static-files/faa6aa01-e1b6-4bcf-9780-6d279fe87277#page=2",
+          "https://www.sec.gov/Archives/edgar/data/33185/000093176301500831/d8k.txt",
+          "https://www.sec.gov/Archives/edgar/data/1136893/000093176301502209/d10q.txt",
+          "https://www.sec.gov/Archives/edgar/data/33185/000093176301501085/dex993.txt",
+          "https://www.sec.gov/Archives/edgar/data/1136893/000119312505048033/d10k.htm"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Three-query response for this contract; query-to-URL attribution is unavailable. # Notes to Consolidated Financial Statements (https://www.sec.gov/Archives/edgar/vprr/0301/03019413.pdf#page=29) citeturn1495search12 [wordlim: 200] Crawled: last week; (“Equifax”) announced its intent to spin off its Payment Services division, subject to certain conditions, into a separate publicly traded company with its own management and Board of Directors (the “Distribution”). ... Certegy was incorporated on March 2, 2001, under the name Equifax PS, Inc., as a wholly-owned subsidiary of Equifax. # Notes to Consolidated Financial Statements ## Note 1—Spin-Off and Basis of Presentation In October 2000, the Board of Directors of Equifax Inc. (“Equifax”) announced its intent to spin off its Payment Services division, subject to certain conditions, into a separate publicly traded company with its own management and Board of Directors (the “Distribution”). This Distribution occurred on"
+      }
+    ],
+    "review_verdict": "no_public_match_after_expanded_search",
+    "findings": "SEC confirms Equifax/Certegy IP agreement formed part of the spin-off; no matching dispute/outcome identified.",
+    "sources_examined": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1136893/000093176301501083/dex995.txt",
+        "title": "Certegy Form 8-K Exhibit 99.5",
+        "locator": "June 30, 2001 Intellectual Property Agreement",
+        "observation": "Primary filing reproduces agreement; no case outcome in source.",
+        "source_kind": "sec_filing"
+      }
+    ],
+    "rejected_leads": [],
+    "correction_required": false,
+    "remaining_gap": "These free searches cannot establish absence of confidential arbitration or unindexed proceedings; no exact version-matched public outcome was verified."
+  },
+  {
+    "contract_id": 351,
+    "prior_assessment": "no_public_match_after_expanded_search",
+    "challenge_date": "2026-12-03",
+    "appended_queries": [
+      "site:law.justia.com OR site:law.justia.com/cases \"Tickets.com\" \"MP3.com\" breach",
+      "site:sec.gov/Archives/edgar/data \"Tickets.com\" \"MP3.com\" lawsuit OR litigation OR settlement",
+      "\"Sponsorship Agreement\" Tickets.com MP3.com February 17 1999 lawsuit"
+    ],
+    "search_steps": [
+      {
+        "query": "site:law.justia.com OR site:law.justia.com/cases \"Tickets.com\" \"MP3.com\" breach",
+        "channel": "web.search_query",
+        "search_scope": "docket_opinion_index",
+        "result_urls": [
+          "https://www.lawinsider.com/contracts/gWVxrwMVD9O",
+          "https://github.com/JsyPhil/paper-2-data/blob/main/project_6_dataset.jsonl",
+          "https://www.sec.gov/Archives/edgar/data/1038083/000089256999001754/0000892569-99-001754-index.htm",
+          "https://www.lawinsider.com/company/1078073/mp3-com-inc",
+          "https://contracts.onecle.com/type/62.shtml",
+          "https://webapp1.dlib.indiana.edu/virtual_disk_library/index.cgi/821003/FID1069/pubs/af/34/afi34-407/afi34-407.pdf#page=1",
+          "http://afpubs.hq.af.mil",
+          "https://www.sec.gov/Archives/edgar/data/1006637/000091205701516187/a2046320zex-10_4.htm",
+          "https://law.justia.com/cases/federal/district-courts/FSupp2/170/445/2402584/",
+          "https://www.sec.gov/Archives/edgar/data/819118/000081911801500007/conann.htm"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Three-query response for this contract; query-to-URL attribution is unavailable. EXHIBIT 10.22 [MP3.COM LETTERHEAD] SPONSORSHIP AGREEMENT This Sponsors... | Law Insider (https://www.lawinsider.com/contracts/gWVxrwMVD9O) citeturn1499search0 [wordlim: 200] Published: 27.5 years ago; Crawled: 4 weeks ago; * EXHIBIT 10.22 [MP3. ... COM LETTERHEAD] SPONSORSHIP AGREEMENT This Sponsorship Agreement (\"Agreement\") is made and entered into on February 17, 1999 (\"Effective Date\"), by and between Tickets.com, Inc., a Delaware corporation, located at 4061 Glencoe Ave.,... -------------------------------------------------------------------------------- paper-2-data/project_6_dataset.jsonl at main · JsyPhil/paper-2-data · GitHub (https://github.com/JsyPhil/paper-2-data/blob/main/project_6_dataset.jsonl) citeturn1499search1 [wordlim: 200] Crawled: last month; BOX 910091 San Diego, CA 92191 (619) 558-9390 SPONSORSHIP AGREEMENT This Sponsorship Agreement (\\\"Agreement\\\") is made "
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Tickets.com\" \"MP3.com\" lawsuit OR litigation OR settlement",
+        "channel": "web.search_query",
+        "search_scope": "issuer_disclosure",
+        "result_urls": [
+          "https://www.lawinsider.com/contracts/gWVxrwMVD9O",
+          "https://github.com/JsyPhil/paper-2-data/blob/main/project_6_dataset.jsonl",
+          "https://www.sec.gov/Archives/edgar/data/1038083/000089256999001754/0000892569-99-001754-index.htm",
+          "https://www.lawinsider.com/company/1078073/mp3-com-inc",
+          "https://contracts.onecle.com/type/62.shtml",
+          "https://webapp1.dlib.indiana.edu/virtual_disk_library/index.cgi/821003/FID1069/pubs/af/34/afi34-407/afi34-407.pdf#page=1",
+          "http://afpubs.hq.af.mil",
+          "https://www.sec.gov/Archives/edgar/data/1006637/000091205701516187/a2046320zex-10_4.htm",
+          "https://law.justia.com/cases/federal/district-courts/FSupp2/170/445/2402584/",
+          "https://www.sec.gov/Archives/edgar/data/819118/000081911801500007/conann.htm"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Three-query response for this contract; query-to-URL attribution is unavailable. EXHIBIT 10.22 [MP3.COM LETTERHEAD] SPONSORSHIP AGREEMENT This Sponsors... | Law Insider (https://www.lawinsider.com/contracts/gWVxrwMVD9O) citeturn1499search0 [wordlim: 200] Published: 27.5 years ago; Crawled: 4 weeks ago; * EXHIBIT 10.22 [MP3. ... COM LETTERHEAD] SPONSORSHIP AGREEMENT This Sponsorship Agreement (\"Agreement\") is made and entered into on February 17, 1999 (\"Effective Date\"), by and between Tickets.com, Inc., a Delaware corporation, located at 4061 Glencoe Ave.,... -------------------------------------------------------------------------------- paper-2-data/project_6_dataset.jsonl at main · JsyPhil/paper-2-data · GitHub (https://github.com/JsyPhil/paper-2-data/blob/main/project_6_dataset.jsonl) citeturn1499search1 [wordlim: 200] Crawled: last month; BOX 910091 San Diego, CA 92191 (619) 558-9390 SPONSORSHIP AGREEMENT This Sponsorship Agreement (\\\"Agreement\\\") is made "
+      },
+      {
+        "query": "\"Sponsorship Agreement\" Tickets.com MP3.com February 17 1999 lawsuit",
+        "channel": "web.search_query",
+        "search_scope": "exact_agreement_or_version",
+        "result_urls": [
+          "https://www.lawinsider.com/contracts/gWVxrwMVD9O",
+          "https://github.com/JsyPhil/paper-2-data/blob/main/project_6_dataset.jsonl",
+          "https://www.sec.gov/Archives/edgar/data/1038083/000089256999001754/0000892569-99-001754-index.htm",
+          "https://www.lawinsider.com/company/1078073/mp3-com-inc",
+          "https://contracts.onecle.com/type/62.shtml",
+          "https://webapp1.dlib.indiana.edu/virtual_disk_library/index.cgi/821003/FID1069/pubs/af/34/afi34-407/afi34-407.pdf#page=1",
+          "http://afpubs.hq.af.mil",
+          "https://www.sec.gov/Archives/edgar/data/1006637/000091205701516187/a2046320zex-10_4.htm",
+          "https://law.justia.com/cases/federal/district-courts/FSupp2/170/445/2402584/",
+          "https://www.sec.gov/Archives/edgar/data/819118/000081911801500007/conann.htm"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Three-query response for this contract; query-to-URL attribution is unavailable. EXHIBIT 10.22 [MP3.COM LETTERHEAD] SPONSORSHIP AGREEMENT This Sponsors... | Law Insider (https://www.lawinsider.com/contracts/gWVxrwMVD9O) citeturn1499search0 [wordlim: 200] Published: 27.5 years ago; Crawled: 4 weeks ago; * EXHIBIT 10.22 [MP3. ... COM LETTERHEAD] SPONSORSHIP AGREEMENT This Sponsorship Agreement (\"Agreement\") is made and entered into on February 17, 1999 (\"Effective Date\"), by and between Tickets.com, Inc., a Delaware corporation, located at 4061 Glencoe Ave.,... -------------------------------------------------------------------------------- paper-2-data/project_6_dataset.jsonl at main · JsyPhil/paper-2-data · GitHub (https://github.com/JsyPhil/paper-2-data/blob/main/project_6_dataset.jsonl) citeturn1499search1 [wordlim: 200] Crawled: last month; BOX 910091 San Diego, CA 92191 (619) 558-9390 SPONSORSHIP AGREEMENT This Sponsorship Agreement (\\\"Agreement\\\") is made "
+      }
+    ],
+    "review_verdict": "no_public_match_after_expanded_search",
+    "findings": "Exact Feb. 17, 1999 Tickets.com/MP3.com sponsorship agreement surfaced; no dispute between these parties tied to it.",
+    "sources_examined": [
+      {
+        "url": "https://www.lawinsider.com/contracts/gWVxrwMVD9O",
+        "title": "Tickets.com/MP3.com Sponsorship Agreement",
+        "locator": "Opening, effective date and parties",
+        "observation": "Secondary copy confirms version identity; no litigation described.",
+        "source_kind": "secondary_contract_mirror"
+      }
+    ],
+    "rejected_leads": [],
+    "correction_required": false,
+    "remaining_gap": "These free searches cannot establish absence of confidential arbitration or unindexed proceedings; no exact version-matched public outcome was verified."
+  },
+  {
+    "contract_id": 353,
+    "prior_assessment": "no_public_match_after_expanded_search",
+    "challenge_date": "2026-12-03",
+    "appended_queries": [
+      "site:law.justia.com OR site:law.justia.com/cases \"Metavante\" \"Oriental Financial Group\" lawsuit",
+      "site:sec.gov/Archives/edgar/data \"Oriental Financial Group\" \"Metavante\" legal proceedings dispute",
+      "\"Technology Outsourcing Agreement\" Metavante Oriental January 26 2007 termination lawsuit"
+    ],
+    "search_steps": [
+      {
+        "query": "site:law.justia.com OR site:law.justia.com/cases \"Metavante\" \"Oriental Financial Group\" lawsuit",
+        "channel": "web.search_query",
+        "search_scope": "docket_opinion_index",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1030469/000095014407002752/g06037exv10w23.htm",
+          "https://media.corporate-ir.net/media_files/irol/75/75099/SpecialMeetingofShareholdersMetavante.pdf#page=148",
+          "https://stocklight.com/stocks/us/nyse-ofg/ofg-bancorp/annual-reports/nyse-ofg-2007-10K-07723076.pdf#page=19",
+          "https://annualreport2020.orientalbank.com/pdf/OFG_Annual_Report_2020.pdf#page=197",
+          "https://www.sec.gov/Archives/edgar/data/1399768/000119312507120336/ds4.htm",
+          "https://www.sec.gov/Archives/edgar/data/1030469/000103046921000009/ofg10k12312020ex1011.htm",
+          "https://www.sec.gov/Archives/edgar/data/714712/000129993310000239/exhibit1.htm",
+          "https://annualreport2020.orientalbank.com/pdf/OFG_Annual_Report_2020.pdf#page=189",
+          "https://annualreport2021.orientalbank.com/pdf/OFG_Bancorp_Annual_Report_2021.pdf#page=169",
+          "https://annualreport2019.orientalbank.com/pdf/OFG_Annual_Report_2019.pdf#page=219"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Three-query response for this contract; query-to-URL attribution is unavailable. EX-10.23 TECHNOLOGY TRANSFER AGREEMENT (https://www.sec.gov/Archives/edgar/data/1030469/000095014407002752/g06037exv10w23.htm) citeturn1500search0 [wordlim: 200] Published: 19.9 years ago; Crawled: 2 months ago; This Master Agreement is made as of the 26 day of January, 2007 (the “Effective Date”), by and between Oriental Financial Group Inc., a Puerto Rico financial holding company (“Customer”), and Metavante Corporation, a Wisconsin corporation (“Metavante”). ... Customer may terminate this entire Agreement without payment of the Termination Fee by providing written notice to Metavante no later than thirty (30) days following the date that Metavante is subject to a formal cease and desist order duly and properly issued by either (a) the Federal Deposit Insurance Corporation, or (b) the Office of the Financial Institutions Commissioner for the Commonwealth of Puerto Rico, for knowing"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Oriental Financial Group\" \"Metavante\" legal proceedings dispute",
+        "channel": "web.search_query",
+        "search_scope": "issuer_disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1030469/000095014407002752/g06037exv10w23.htm",
+          "https://media.corporate-ir.net/media_files/irol/75/75099/SpecialMeetingofShareholdersMetavante.pdf#page=148",
+          "https://stocklight.com/stocks/us/nyse-ofg/ofg-bancorp/annual-reports/nyse-ofg-2007-10K-07723076.pdf#page=19",
+          "https://annualreport2020.orientalbank.com/pdf/OFG_Annual_Report_2020.pdf#page=197",
+          "https://www.sec.gov/Archives/edgar/data/1399768/000119312507120336/ds4.htm",
+          "https://www.sec.gov/Archives/edgar/data/1030469/000103046921000009/ofg10k12312020ex1011.htm",
+          "https://www.sec.gov/Archives/edgar/data/714712/000129993310000239/exhibit1.htm",
+          "https://annualreport2020.orientalbank.com/pdf/OFG_Annual_Report_2020.pdf#page=189",
+          "https://annualreport2021.orientalbank.com/pdf/OFG_Bancorp_Annual_Report_2021.pdf#page=169",
+          "https://annualreport2019.orientalbank.com/pdf/OFG_Annual_Report_2019.pdf#page=219"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Three-query response for this contract; query-to-URL attribution is unavailable. EX-10.23 TECHNOLOGY TRANSFER AGREEMENT (https://www.sec.gov/Archives/edgar/data/1030469/000095014407002752/g06037exv10w23.htm) citeturn1500search0 [wordlim: 200] Published: 19.9 years ago; Crawled: 2 months ago; This Master Agreement is made as of the 26 day of January, 2007 (the “Effective Date”), by and between Oriental Financial Group Inc., a Puerto Rico financial holding company (“Customer”), and Metavante Corporation, a Wisconsin corporation (“Metavante”). ... Customer may terminate this entire Agreement without payment of the Termination Fee by providing written notice to Metavante no later than thirty (30) days following the date that Metavante is subject to a formal cease and desist order duly and properly issued by either (a) the Federal Deposit Insurance Corporation, or (b) the Office of the Financial Institutions Commissioner for the Commonwealth of Puerto Rico, for knowing"
+      },
+      {
+        "query": "\"Technology Outsourcing Agreement\" Metavante Oriental January 26 2007 termination lawsuit",
+        "channel": "web.search_query",
+        "search_scope": "exact_agreement_or_version",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1030469/000095014407002752/g06037exv10w23.htm",
+          "https://media.corporate-ir.net/media_files/irol/75/75099/SpecialMeetingofShareholdersMetavante.pdf#page=148",
+          "https://stocklight.com/stocks/us/nyse-ofg/ofg-bancorp/annual-reports/nyse-ofg-2007-10K-07723076.pdf#page=19",
+          "https://annualreport2020.orientalbank.com/pdf/OFG_Annual_Report_2020.pdf#page=197",
+          "https://www.sec.gov/Archives/edgar/data/1399768/000119312507120336/ds4.htm",
+          "https://www.sec.gov/Archives/edgar/data/1030469/000103046921000009/ofg10k12312020ex1011.htm",
+          "https://www.sec.gov/Archives/edgar/data/714712/000129993310000239/exhibit1.htm",
+          "https://annualreport2020.orientalbank.com/pdf/OFG_Annual_Report_2020.pdf#page=189",
+          "https://annualreport2021.orientalbank.com/pdf/OFG_Bancorp_Annual_Report_2021.pdf#page=169",
+          "https://annualreport2019.orientalbank.com/pdf/OFG_Annual_Report_2019.pdf#page=219"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Three-query response for this contract; query-to-URL attribution is unavailable. EX-10.23 TECHNOLOGY TRANSFER AGREEMENT (https://www.sec.gov/Archives/edgar/data/1030469/000095014407002752/g06037exv10w23.htm) citeturn1500search0 [wordlim: 200] Published: 19.9 years ago; Crawled: 2 months ago; This Master Agreement is made as of the 26 day of January, 2007 (the “Effective Date”), by and between Oriental Financial Group Inc., a Puerto Rico financial holding company (“Customer”), and Metavante Corporation, a Wisconsin corporation (“Metavante”). ... Customer may terminate this entire Agreement without payment of the Termination Fee by providing written notice to Metavante no later than thirty (30) days following the date that Metavante is subject to a formal cease and desist order duly and properly issued by either (a) the Federal Deposit Insurance Corporation, or (b) the Office of the Financial Institutions Commissioner for the Commonwealth of Puerto Rico, for knowing"
+      }
+    ],
+    "review_verdict": "no_public_match_after_expanded_search",
+    "findings": "SEC agreement and focused searches confirm Jan. 26, 2007 outsourcing contract; no related public dispute identified.",
+    "sources_examined": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1030469/000095014407002752/g06037exv10w23.htm",
+        "title": "Oriental Financial Group SEC Exhibit 10.23",
+        "locator": "Technology Outsourcing Agreement, §9.4",
+        "observation": "Primary agreement copy includes a two-year claims limitation clause; no proceeding reported.",
+        "source_kind": "sec_filing"
+      }
+    ],
+    "rejected_leads": [],
+    "correction_required": false,
+    "remaining_gap": "These free searches cannot establish absence of confidential arbitration or unindexed proceedings; no exact version-matched public outcome was verified."
+  },
+  {
+    "contract_id": 356,
+    "prior_assessment": "no_public_match_after_expanded_search",
+    "challenge_date": "2026-12-03",
+    "appended_queries": [
+      "site:canlii.org OR site:law.justia.com \"Tribute Pharmaceuticals\" \"Dundee Securities\" litigation",
+      "site:sec.gov/Archives/edgar/data \"Tribute Pharmaceuticals\" \"Dundee Securities\" legal proceedings",
+      "\"Agency Agreement\" \"Tribute Pharmaceuticals Canada\" \"Dundee Securities\" May 21 2015 claim"
+    ],
+    "search_steps": [
+      {
+        "query": "site:canlii.org OR site:law.justia.com \"Tribute Pharmaceuticals\" \"Dundee Securities\" litigation",
+        "channel": "web.search_query",
+        "search_scope": "docket_opinion_index",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1159019/000135448815002759/tbuff_ex12.htm",
+          "https://www.sec.gov/Archives/edgar/data/1159019/000135448815002759/tbuff_8k.htm",
+          "https://www.sec.gov/Archives/edgar/data/1660719/000104746916009603/a2227050zex-1_2.htm",
+          "https://www.sec.gov/Archives/edgar/data/1660719/000104746916009604/a2227049zex-1_2.htm",
+          "https://contracts.justia.com/companies/tribute-pharmaceuticals-canada-inc-19644/contract/446948/",
+          "https://www.sec.gov/Archives/edgar/data/1648419/000110465915057790/a15-16894_3s1.htm",
+          "https://www.scribd.com/document/832860217/OLDAPIWIND-DOWNLTD-01-08-2016-EX-1-3-AGENCY-AGREEMENT1",
+          "https://contracts.justia.com/companies/tribute-pharmaceuticals-canada-inc-19644/",
+          "https://huggingface.co/datasets/Akhil-reddy/Legal_500/viewer",
+          "https://www.lawinsider.com/company/1660719/aralez-pharmaceuticals-inc"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Three-query response for this contract; query-to-URL attribution is unavailable. tbuff_ex12.htm (https://www.sec.gov/Archives/edgar/data/1159019/000135448815002759/tbuff_ex12.htm) citeturn1501search0 [wordlim: 200] Published: 11.5 years ago; Crawled: 2 months ago; Ltd. (collectively with the Lead Agent, the “Agents” and each individually an “Agent”) understand that Tribute Pharmaceuticals Canada Inc. (the “Corporation”) proposes to issue and sell up to 13,043,695 common shares of the Corporation (the “Offered Shares”) at a price of $0.92 per Offered Share (the “Offering Price”) for aggregate gross proceeds of up to $12,000,199.40. ... (h) | “Closing Date” means May 21, 2015 or such other date as the Corporation and the Agents may agree upon in writing, or as may be changed pursuant to this Agreement; ... In connection with the offer and sale in the United States of common shares (the “Securities”) of Tribute Pharmaceuticals Inc. (the “Corporation”) to Accredited I"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Tribute Pharmaceuticals\" \"Dundee Securities\" legal proceedings",
+        "channel": "web.search_query",
+        "search_scope": "issuer_disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1159019/000135448815002759/tbuff_ex12.htm",
+          "https://www.sec.gov/Archives/edgar/data/1159019/000135448815002759/tbuff_8k.htm",
+          "https://www.sec.gov/Archives/edgar/data/1660719/000104746916009603/a2227050zex-1_2.htm",
+          "https://www.sec.gov/Archives/edgar/data/1660719/000104746916009604/a2227049zex-1_2.htm",
+          "https://contracts.justia.com/companies/tribute-pharmaceuticals-canada-inc-19644/contract/446948/",
+          "https://www.sec.gov/Archives/edgar/data/1648419/000110465915057790/a15-16894_3s1.htm",
+          "https://www.scribd.com/document/832860217/OLDAPIWIND-DOWNLTD-01-08-2016-EX-1-3-AGENCY-AGREEMENT1",
+          "https://contracts.justia.com/companies/tribute-pharmaceuticals-canada-inc-19644/",
+          "https://huggingface.co/datasets/Akhil-reddy/Legal_500/viewer",
+          "https://www.lawinsider.com/company/1660719/aralez-pharmaceuticals-inc"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Three-query response for this contract; query-to-URL attribution is unavailable. tbuff_ex12.htm (https://www.sec.gov/Archives/edgar/data/1159019/000135448815002759/tbuff_ex12.htm) citeturn1501search0 [wordlim: 200] Published: 11.5 years ago; Crawled: 2 months ago; Ltd. (collectively with the Lead Agent, the “Agents” and each individually an “Agent”) understand that Tribute Pharmaceuticals Canada Inc. (the “Corporation”) proposes to issue and sell up to 13,043,695 common shares of the Corporation (the “Offered Shares”) at a price of $0.92 per Offered Share (the “Offering Price”) for aggregate gross proceeds of up to $12,000,199.40. ... (h) | “Closing Date” means May 21, 2015 or such other date as the Corporation and the Agents may agree upon in writing, or as may be changed pursuant to this Agreement; ... In connection with the offer and sale in the United States of common shares (the “Securities”) of Tribute Pharmaceuticals Inc. (the “Corporation”) to Accredited I"
+      },
+      {
+        "query": "\"Agency Agreement\" \"Tribute Pharmaceuticals Canada\" \"Dundee Securities\" May 21 2015 claim",
+        "channel": "web.search_query",
+        "search_scope": "exact_agreement_or_version",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1159019/000135448815002759/tbuff_ex12.htm",
+          "https://www.sec.gov/Archives/edgar/data/1159019/000135448815002759/tbuff_8k.htm",
+          "https://www.sec.gov/Archives/edgar/data/1660719/000104746916009603/a2227050zex-1_2.htm",
+          "https://www.sec.gov/Archives/edgar/data/1660719/000104746916009604/a2227049zex-1_2.htm",
+          "https://contracts.justia.com/companies/tribute-pharmaceuticals-canada-inc-19644/contract/446948/",
+          "https://www.sec.gov/Archives/edgar/data/1648419/000110465915057790/a15-16894_3s1.htm",
+          "https://www.scribd.com/document/832860217/OLDAPIWIND-DOWNLTD-01-08-2016-EX-1-3-AGENCY-AGREEMENT1",
+          "https://contracts.justia.com/companies/tribute-pharmaceuticals-canada-inc-19644/",
+          "https://huggingface.co/datasets/Akhil-reddy/Legal_500/viewer",
+          "https://www.lawinsider.com/company/1660719/aralez-pharmaceuticals-inc"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Three-query response for this contract; query-to-URL attribution is unavailable. tbuff_ex12.htm (https://www.sec.gov/Archives/edgar/data/1159019/000135448815002759/tbuff_ex12.htm) citeturn1501search0 [wordlim: 200] Published: 11.5 years ago; Crawled: 2 months ago; Ltd. (collectively with the Lead Agent, the “Agents” and each individually an “Agent”) understand that Tribute Pharmaceuticals Canada Inc. (the “Corporation”) proposes to issue and sell up to 13,043,695 common shares of the Corporation (the “Offered Shares”) at a price of $0.92 per Offered Share (the “Offering Price”) for aggregate gross proceeds of up to $12,000,199.40. ... (h) | “Closing Date” means May 21, 2015 or such other date as the Corporation and the Agents may agree upon in writing, or as may be changed pursuant to this Agreement; ... In connection with the offer and sale in the United States of common shares (the “Securities”) of Tribute Pharmaceuticals Inc. (the “Corporation”) to Accredited I"
+      }
+    ],
+    "review_verdict": "no_public_match_after_expanded_search",
+    "findings": "SEC Exhibit 1.2 confirms the May 21, 2015 agency agreement; May 22 U.S. subscription paperwork is distinct; no dispute outcome found.",
+    "sources_examined": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1159019/000135448815002759/tbuff_ex12.htm",
+        "title": "Tribute Pharmaceuticals SEC Exhibit 1.2",
+        "locator": "Agency Agreement dated May 21, 2015",
+        "observation": "Names Dundee Securities as lead agent; document also references separate May 22 U.S. subscription paperwork.",
+        "source_kind": "sec_filing"
+      }
+    ],
+    "rejected_leads": [],
+    "correction_required": false,
+    "remaining_gap": "These free searches cannot establish absence of confidential arbitration or unindexed proceedings; no exact version-matched public outcome was verified."
+  },
+  {
+    "contract_id": 323,
+    "prior_assessment": "no_public_match_after_expanded_search",
+    "challenge_date": "2026-12-03",
+    "appended_queries": [
+      "site:law.justia.com OR site:canlii.org \"HealthCentral.com\" \"MediaLinx Interactive\" lawsuit",
+      "site:sec.gov/Archives/edgar/data/1095016 \"MediaLinx Interactive\" litigation OR dispute lawsuit",
+      "\"Co-Branding Content Agreement\" HealthCentral MediaLinx breach litigation"
+    ],
+    "search_steps": [
+      {
+        "query": "site:law.justia.com OR site:canlii.org \"HealthCentral.com\" \"MediaLinx Interactive\" lawsuit",
+        "channel": "web.search_query",
+        "search_scope": "docket_opinion_index",
+        "result_urls": [
+          "https://huggingface.co/api/resolve-cache/datasets/theatticusproject/cuad/a3c393f5d103fd0c516374e4fdff676c8176dcb1/CUAD_v1%2Ffull_contract_pdf%2FPart_I%2FCo_Branding%2FHealthcentralCom_19991108_S-1A_EX-10.27_6623292_EX-10.27_Co-Branding%20Agreement.pdf?download=true&etag=%22c3516e18b17f079a170bc046fbd7e4ea73487891%22#page=1",
+          "https://www.scribd.com/document/928607171/HealthcentralCom-19991108-S-1A-EX-10-27-6623292-EX-10-27-Co-Branding-Agreement",
+          "https://www.sec.gov/Archives/edgar/data/1095016/000092962401000328/0004.txt",
+          "https://rag-chunk-visualizer.modelpark.app/datasets/umarbutler/better-cuad/viewer/default/train",
+          "https://www.sec.gov/Archives/edgar/data/1177167/000102670003000001/f1a_13103.txt",
+          "https://github.com/JsyPhil/paper-2-data/blob/main/project_6_dataset.jsonl",
+          "https://www.sec.gov/Archives/edgar/data/1177167/000102670002000311/f-1_121902.txt",
+          "https://huggingface.co/datasets/tanvitakavane/datanauts_cuad_deadline_ner_version2/viewer"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Three-query response for this contract; query-to-URL attribution is unavailable. EXHIBIT 10.27 (https://huggingface.co/api/resolve-cache/datasets/theatticusproject/cuad/a3c393f5d103fd0c516374e4fdff676c8176dcb1/CUAD_v1%2Ffull_contract_pdf%2FPart_I%2FCo_Branding%2FHealthcentralCom_19991108_S-1A_EX-10.27_6623292_EX-10.27_Co-Branding%20Agreement.pdf?download=true&etag=%22c3516e18b17f079a170bc046fbd7e4ea73487891%22#page=1) citeturn1502search12 [wordlim: 200] Crawled: last week; MediaLinx File No. ... # CO-BRANDING CONTENT AGREEMENT ... **HEALTHCENTRAL.COM INC. EXHIBIT 10.27 MediaLinx File No. 952 # CO-BRANDING CONTENT AGREEMENT THIS AGREEMENT made as of the 30th day of June 1999 BETWEEN: **MEDIALINX INTERACTIVE, L.P.,** represented herein by its general partner MediaLinx Interactive Inc. a corporation incorporated under the laws of the Province of Ontario 20 Richmond Street East Suite 600 Toronto, Ontario M5C 3B5 (hereinafter called \"MLX\", or \"Party\") - and - **HEALTHC"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data/1095016 \"MediaLinx Interactive\" litigation OR dispute lawsuit",
+        "channel": "web.search_query",
+        "search_scope": "issuer_disclosure",
+        "result_urls": [
+          "https://huggingface.co/api/resolve-cache/datasets/theatticusproject/cuad/a3c393f5d103fd0c516374e4fdff676c8176dcb1/CUAD_v1%2Ffull_contract_pdf%2FPart_I%2FCo_Branding%2FHealthcentralCom_19991108_S-1A_EX-10.27_6623292_EX-10.27_Co-Branding%20Agreement.pdf?download=true&etag=%22c3516e18b17f079a170bc046fbd7e4ea73487891%22#page=1",
+          "https://www.scribd.com/document/928607171/HealthcentralCom-19991108-S-1A-EX-10-27-6623292-EX-10-27-Co-Branding-Agreement",
+          "https://www.sec.gov/Archives/edgar/data/1095016/000092962401000328/0004.txt",
+          "https://rag-chunk-visualizer.modelpark.app/datasets/umarbutler/better-cuad/viewer/default/train",
+          "https://www.sec.gov/Archives/edgar/data/1177167/000102670003000001/f1a_13103.txt",
+          "https://github.com/JsyPhil/paper-2-data/blob/main/project_6_dataset.jsonl",
+          "https://www.sec.gov/Archives/edgar/data/1177167/000102670002000311/f-1_121902.txt",
+          "https://huggingface.co/datasets/tanvitakavane/datanauts_cuad_deadline_ner_version2/viewer"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Three-query response for this contract; query-to-URL attribution is unavailable. EXHIBIT 10.27 (https://huggingface.co/api/resolve-cache/datasets/theatticusproject/cuad/a3c393f5d103fd0c516374e4fdff676c8176dcb1/CUAD_v1%2Ffull_contract_pdf%2FPart_I%2FCo_Branding%2FHealthcentralCom_19991108_S-1A_EX-10.27_6623292_EX-10.27_Co-Branding%20Agreement.pdf?download=true&etag=%22c3516e18b17f079a170bc046fbd7e4ea73487891%22#page=1) citeturn1502search12 [wordlim: 200] Crawled: last week; MediaLinx File No. ... # CO-BRANDING CONTENT AGREEMENT ... **HEALTHCENTRAL.COM INC. EXHIBIT 10.27 MediaLinx File No. 952 # CO-BRANDING CONTENT AGREEMENT THIS AGREEMENT made as of the 30th day of June 1999 BETWEEN: **MEDIALINX INTERACTIVE, L.P.,** represented herein by its general partner MediaLinx Interactive Inc. a corporation incorporated under the laws of the Province of Ontario 20 Richmond Street East Suite 600 Toronto, Ontario M5C 3B5 (hereinafter called \"MLX\", or \"Party\") - and - **HEALTHC"
+      },
+      {
+        "query": "\"Co-Branding Content Agreement\" HealthCentral MediaLinx breach litigation",
+        "channel": "web.search_query",
+        "search_scope": "exact_agreement_or_version",
+        "result_urls": [
+          "https://huggingface.co/api/resolve-cache/datasets/theatticusproject/cuad/a3c393f5d103fd0c516374e4fdff676c8176dcb1/CUAD_v1%2Ffull_contract_pdf%2FPart_I%2FCo_Branding%2FHealthcentralCom_19991108_S-1A_EX-10.27_6623292_EX-10.27_Co-Branding%20Agreement.pdf?download=true&etag=%22c3516e18b17f079a170bc046fbd7e4ea73487891%22#page=1",
+          "https://www.scribd.com/document/928607171/HealthcentralCom-19991108-S-1A-EX-10-27-6623292-EX-10-27-Co-Branding-Agreement",
+          "https://www.sec.gov/Archives/edgar/data/1095016/000092962401000328/0004.txt",
+          "https://rag-chunk-visualizer.modelpark.app/datasets/umarbutler/better-cuad/viewer/default/train",
+          "https://www.sec.gov/Archives/edgar/data/1177167/000102670003000001/f1a_13103.txt",
+          "https://github.com/JsyPhil/paper-2-data/blob/main/project_6_dataset.jsonl",
+          "https://www.sec.gov/Archives/edgar/data/1177167/000102670002000311/f-1_121902.txt",
+          "https://huggingface.co/datasets/tanvitakavane/datanauts_cuad_deadline_ner_version2/viewer"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Three-query response for this contract; query-to-URL attribution is unavailable. EXHIBIT 10.27 (https://huggingface.co/api/resolve-cache/datasets/theatticusproject/cuad/a3c393f5d103fd0c516374e4fdff676c8176dcb1/CUAD_v1%2Ffull_contract_pdf%2FPart_I%2FCo_Branding%2FHealthcentralCom_19991108_S-1A_EX-10.27_6623292_EX-10.27_Co-Branding%20Agreement.pdf?download=true&etag=%22c3516e18b17f079a170bc046fbd7e4ea73487891%22#page=1) citeturn1502search12 [wordlim: 200] Crawled: last week; MediaLinx File No. ... # CO-BRANDING CONTENT AGREEMENT ... **HEALTHCENTRAL.COM INC. EXHIBIT 10.27 MediaLinx File No. 952 # CO-BRANDING CONTENT AGREEMENT THIS AGREEMENT made as of the 30th day of June 1999 BETWEEN: **MEDIALINX INTERACTIVE, L.P.,** represented herein by its general partner MediaLinx Interactive Inc. a corporation incorporated under the laws of the Province of Ontario 20 Richmond Street East Suite 600 Toronto, Ontario M5C 3B5 (hereinafter called \"MLX\", or \"Party\") - and - **HEALTHC"
+      }
+    ],
+    "review_verdict": "no_public_match_after_expanded_search",
+    "findings": "The MediaLinx co-brand deal is disclosed; the surfaced material-breach dispute in the same filing concerns AOL, not MediaLinx.",
+    "sources_examined": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1095016/000092962401000328/0004.txt",
+        "title": "HealthCentral SEC 8-K",
+        "locator": "Notes to financial statements, MediaLinx and AOL paragraphs",
+        "observation": "Search-indexed excerpt separates MediaLinx agreement from America Online dispute; direct open unavailable.",
+        "source_kind": "search_result"
+      }
+    ],
+    "rejected_leads": [],
+    "correction_required": true,
+    "remaining_gap": "These free searches cannot establish absence of confidential arbitration or unindexed proceedings; no exact version-matched public outcome was verified."
+  }
+]

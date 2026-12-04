@@ -894,6 +894,8 @@ blockquote {
 .g-edge { stroke: var(--border-strong); stroke-width: 0.8; }
 .g-edge-member { stroke: #94a3b8; }
 .g-edge-attribution { stroke: var(--g-dispute); stroke-width: 1.8; }
+.g-edge-litigation { stroke: #146b54; stroke-width: 1.8; }
+.g-edge-analogy { stroke: #8053a5; stroke-width: 1.8; stroke-dasharray: 3 4; }
 .g-edge.unreviewed { stroke-dasharray: 5 4; }
 .g-edge.lit { stroke: var(--navy); stroke-width: 2; }
 

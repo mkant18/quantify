@@ -1,0 +1,132 @@
+[
+  {
+    "case_key": "kamco-supply-v-on-the-right-track-2017",
+    "url": "https://www.nycourts.gov/REPORTER/3dseries/2017/2017_02025.htm",
+    "status": 200,
+    "bytes": 28317,
+    "original_sha256": "d08687825c747e1f34e0b70bf86558e00758649d541137dfb2aa16b8ed112b95",
+    "source_text_path": "verified-sources/kamco-supply-v-on-the-right-track-2017.txt",
+    "source_text_sha256": "ca82db94b745890474de40b405c61aed293be245caffb752c403347837a5e7f4",
+    "text_characters": 24184
+  },
+  {
+    "case_key": "landsman-packing-v-continental-can-1989",
+    "url": "https://law.resource.org/pub/us/case/reporter/F2/864/864.F2d.721.87-5998.html",
+    "status": 200,
+    "bytes": 57552,
+    "original_sha256": "d9acb752ced55b19efa18b280aac87e1d1e43937b5a128a7b7af12191f9a97ba",
+    "source_text_path": "verified-sources/landsman-packing-v-continental-can-1989.txt",
+    "source_text_sha256": "2dcd999721e5a6d93201b003a8f2ca658e91df180dabd9aa84c878d0fdb386b6",
+    "text_characters": 45937
+  },
+  {
+    "case_key": "sommer-v-federal-signal-1992",
+    "url": "https://www.law.cornell.edu/nyctap/079_0540.htm",
+    "status": 200,
+    "bytes": 34719,
+    "original_sha256": "666b2858b50497f979dc062690f47c28a7774960f6ca3329df9ba0828194f1e3",
+    "source_text_path": "verified-sources/sommer-v-federal-signal-1992.txt",
+    "source_text_sha256": "cfdc0a11d6af810b29c7be81f3816d93614a772a2f31bf49bebb17ff317319d1",
+    "text_characters": 31391
+  },
+  {
+    "case_key": "metropolitan-life-v-noble-lowndes-1994",
+    "url": "https://openjurist.org/84/ny2d/430/metropolitan-life-insurance-v-noble-lowndes-international-inc-2252995",
+    "status": 200,
+    "bytes": 388719,
+    "original_sha256": "f2aacd027d70fb760fea463d83ebc9c41bf3529d92c7066f63130384e3cc7ae4",
+    "source_text_path": "verified-sources/metropolitan-life-v-noble-lowndes-1994.txt",
+    "source_text_sha256": "d3007b0605f2218799c20fb66a0c2e51cd450d8647636a377ba8a9868495bb64",
+    "text_characters": 18360
+  },
+  {
+    "case_key": "kimble-marvel-post-patent-royalties",
+    "url": "https://www.supremecourt.gov/opinions/boundvolumes/576BV.pdf",
+    "status": 200,
+    "bytes": 6873992,
+    "original_sha256": "e21a09f3b239f034115a179c431654d2660abb961c503761a148aa8a95317de9",
+    "download_path": "M:\\Coding_Projects\\quantify\\.git\\litigation-downloads\\kimble-marvel-post-patent-royalties.pdf",
+    "pages": [
+      490,
+      517
+    ],
+    "source_text_path": "verified-sources/kimble-marvel-post-patent-royalties.txt",
+    "source_text_sha256": "61ff7c4e7d46d8e903ac943e32cd57ba8a58dd2f8b48b18eda40ab72500f7245",
+    "text_characters": 58582,
+    "extraction_note": "Complete Kimble case pages446-472 including majority and dissent; exclude next King v Burwell case."
+  },
+  {
+    "case_key": "ppg-guardian-patent-license-statutory-merger",
+    "url": "https://law.resource.org/pub/us/case/reporter/F2/597/597.F2d.1090.77-3167.77-3166.html",
+    "status": 200,
+    "bytes": 31685,
+    "original_sha256": "df82135dc463011587f3be23c817bcc1f2cbc00402f7ac4f92bb13db9ae90a3a",
+    "source_text_path": "verified-sources/ppg-guardian-patent-license-statutory-merger.txt",
+    "source_text_sha256": "3e6267a4faece4f1c061cc700bd62eaf32cf5f4191f71d708e9599733bcfc4df",
+    "text_characters": 26100
+  },
+  {
+    "case_key": "mdy-blizzard-license-scope-software-terms",
+    "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2011/02/17/09-15932.pdf",
+    "status": 200,
+    "bytes": 521010,
+    "original_sha256": "92bc9395070bb98ce368afc6d7f100b480a574879bf9bf250b039e34e47935f1",
+    "download_path": "M:\\Coding_Projects\\quantify\\.git\\litigation-downloads\\mdy-blizzard-license-scope-software-terms.pdf",
+    "source_text_path": "verified-sources/mdy-blizzard-license-scope-software-terms.txt",
+    "source_text_sha256": "6e5cda907b019f46bd7f30cc21bf047961315daae1a894cfc6e1ba775869a88d",
+    "text_characters": 89333
+  },
+  {
+    "case_key": "vernor-autodesk-software-copy-ownership",
+    "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2010/09/10/09-35969.pdf",
+    "status": 200,
+    "bytes": 121411,
+    "original_sha256": "d0b0bf44c42be2103d71a8179af2e0b605fd8cc9518b6abeaeaf5e515834eb74",
+    "download_path": "M:\\Coding_Projects\\quantify\\.git\\litigation-downloads\\vernor-autodesk-software-copy-ownership.pdf",
+    "source_text_path": "verified-sources/vernor-autodesk-software-copy-ownership.txt",
+    "source_text_sha256": "7a1bffeb380a5f3ee8ea3332d19377270469c0f1cd90c42080842c5a32abc3e8",
+    "text_characters": 46956
+  },
+  {
+    "case_key": "siga-v-pharmathene-2015",
+    "url": "https://courts.delaware.gov/opinions/download.aspx?ID=234170",
+    "status": 200,
+    "bytes": 323106,
+    "original_sha256": "085a0f779c9f4d4707eee309141d307b19e10877a0773f29e24fe9118e29cda7",
+    "download_path": "M:\\Coding_Projects\\quantify\\.git\\litigation-downloads\\siga-v-pharmathene-2015.pdf",
+    "source_text_path": "verified-sources/siga-v-pharmathene-2015.txt",
+    "source_text_sha256": "1f5519c60a1f2c167980bf802e4978f9ca5d7bfbee22a5276b6142816e712b89",
+    "text_characters": 166720
+  },
+  {
+    "case_key": "rolland-rang-v-valleau-1999",
+    "url": "https://www.courts.michigan.gov/siteassets/case-documents/uploads/opinions/final/coa/19990223_C205235%280029%29_205235.OPN.PDF",
+    "status": 200,
+    "bytes": 25921,
+    "original_sha256": "0f22324da8de6f91d6f51bbf23f564338ac28bea833c6533f78f30df16b384e0",
+    "download_path": "M:\\Coding_Projects\\quantify\\.git\\litigation-downloads\\rolland-rang-v-valleau-1999.pdf",
+    "source_text_path": "verified-sources/rolland-rang-v-valleau-1999.txt",
+    "source_text_sha256": "8a84b268cb7bd5eeb3c99eeefedf23870eb3ab2c7f74196660dd90271055fcee",
+    "text_characters": 4675
+  },
+  {
+    "case_key": "bloor-v-falstaff-1979",
+    "url": "https://openjurist.org/601/f2d/609/bloor-v-falstaff-brewing-corporation",
+    "status": 200,
+    "bytes": 425382,
+    "original_sha256": "5e164781e145b62d201f84896abf429c49c8acc5468340e6723d66d780c50120",
+    "source_text_path": "verified-sources/bloor-v-falstaff-1979.txt",
+    "source_text_sha256": "043cf52de860b6e575953c4f51e35e4cfb5cb4e8d116f9c0a9f7533df36c1917",
+    "text_characters": 27815
+  },
+  {
+    "case_key": "american-broadcasting-v-wolf-1981",
+    "url": "https://www.neochart.com/catalog/cases/ny-2d/volume_52/0394_01/index.html",
+    "status": 200,
+    "bytes": 33360,
+    "original_sha256": "bfd058c1c0e2853a94f86add91cfb0beb13da4f50107c2cb13554fa31f07356d",
+    "source_text_path": "verified-sources/american-broadcasting-v-wolf-1981.txt",
+    "source_text_sha256": "b3154c5e9244a0ef1d39b4589fb9e0d212464d6da62351c07d95d3c9541ebb39",
+    "text_characters": 28487
+  }
+]

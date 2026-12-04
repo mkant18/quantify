@@ -1,0 +1,1911 @@
+[
+  {
+    "contract_id": 26,
+    "status": "verified_match",
+    "search_notes": "Parent compared court-stamped CUAD Doc 632-1, agreement date and counterparties with SEC Form 8-K Items 1.03/8.01 and Exhibit 99.3. Bankruptcy started February 4 2018; agency approved April 18 and executed April 19. Administrative proceeding, not ensuing breach litigation; excluded sale consideration from monetary outcomes.",
+    "cases": [
+      {
+        "docket": "18-10248-MFW",
+        "limitations": [
+          "Transaction figures excluded because units were not verified and sale consideration is not recovery.",
+          "No breach judgment, judicial reasoning on a drafting defect, or final damages/payment recovery identified.",
+          "Approval order not separately downloaded; court-stamped source contract and SEC report establish identity and reported approval."
+        ],
+        "clause_links": [],
+        "sources": [
+          {
+            "accessed_at": "2026-12-03",
+            "url": "https://www.sec.gov/Archives/edgar/data/878079/000095014218001037/eh1800625_8k.htm",
+            "kind": "sec_filing",
+            "title": "Bon-Ton Stores Form 8-K, April 20, 2018",
+            "local_path": null
+          }
+        ],
+        "procedural_status": "Bankruptcy administration: approval of agency transaction April 18, execution April 19. Case commenced February 4 2018 before the agreement; no ensuing bilateral breach litigation established.",
+        "docket_url": "https://cases.primeclerk.com/bonton/",
+        "amounts": [],
+        "court": "U.S. Bankruptcy Court for the District of Delaware",
+        "contract_match_evidence": "CUAD source carries court stamp 18-10248-MFW Doc 632-1 filed April 18 2018 and exact April 18 Agency Agreement counterparties. SEC April 20 Form 8-K incorporates that Exhibit 99.3 and reports approval April 18, execution/closing April 19.",
+        "match_status": "verified",
+        "case_name": "In re The Bon-Ton Stores, Inc., et al.",
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1464790/000161577418003481/s109980_10q.htm",
+          "https://www.sec.gov/Archives/edgar/data/878079/000095014218001037/eh1800625_8k.htm"
+        ],
+        "decision_summary": "Contract was created and approved within Chapter 11 liquidation. This is a court-proceeding link, not proof that contract wording caused litigation or loss.",
+        "decision_date": "2018-04-18",
+        "judicial_language": [],
+        "filed_date": "2018-02-04",
+        "final_amount_status": "unknown",
+        "proceeding_kind": "bankruptcy_contract_administration",
+        "relationship": "bankruptcy_administration",
+        "agreement_scope": "exact_agreement",
+        "docket_verification": "court_filing_and_issuer_disclosure"
+      }
+    ]
+  },
+  {
+    "contract_id": 81,
+    "status": "verified_match",
+    "search_notes": "Parent independently verified F-1 exhibit index explicitly dates Exhibit 10.8 September 29 2017, while exhibit/CUAD retain blank February 2017 header. Settlement Deed names that Sept 2017 agreement as amendedJune 2021. SEC fulfillment disclosure confirms 8 millionUSDcash paid by year-end 2023; parts/deposits/accounting components retained separately. No court docket/judicial ruling established.",
+    "cases": [
+      {
+        "case_name": "ElectraMeccanica / Zongshen manufacturing contract dispute (private settlement)",
+        "court": "Private contract settlement; no court docket identified",
+        "docket": null,
+        "docket_url": null,
+        "match_status": "verified",
+        "contract_match_evidence": "CUAD contract 81 text matches the Manufacturing Agreement filed as SEC Form F-1 Exhibit 10.8. The F-1 exhibit index identifies Exhibit 10.8 as the agreement dated September 29, 2017; the attached agreement text and CUAD copy both retain the anomalous header “effective February ____, 2017.” The 2023 Settlement Deed independently identifies the Sept. 29, 2017 Manufacturing Agreement. This establishes the agreement lineage while preserving the unresolved header discrepancy.",
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1637736/000110465923059738/tm2315493d1_ex10-1.htm",
+          "https://www.sec.gov/Archives/edgar/data/1819493/000162828024039717/R68.htm",
+          "https://www.sec.gov/Archives/edgar/data/1637736/000165495418004101/manufacturingagreement.htm",
+          "https://www.sec.gov/Archives/edgar/data/1637736/000165495418000971/electrameccanicavehiclesc.htm",
+          "https://www.sec.gov/Archives/edgar/data/1637736/000165495418000971/manufacturingagreementexe.htm"
+        ],
+        "sources": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1637736/000110465923059738/tm2315493d1_ex10-1.htm",
+            "title": "ElectraMeccanica Form 8-K, Exhibit 10.1, Settlement Deed",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1819493/000162828024039717/R68.htm",
+            "title": "Xos 2024 Form 10-Q: ElectraMeccanica contract termination liability",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          },
+          {
+            "local_path": null,
+            "url": "https://www.sec.gov/Archives/edgar/data/1637736/000165495418000971/electrameccanicavehiclesc.htm",
+            "title": "ElectraMeccanica Form F-1, Exhibit Index identifying Exhibit 10.8 as dated September 29, 2017",
+            "accessed_at": "2026-12-03",
+            "kind": "sec_filing"
+          },
+          {
+            "local_path": null,
+            "url": "https://www.sec.gov/Archives/edgar/data/1637736/000165495418000971/manufacturingagreementexe.htm",
+            "title": "ElectraMeccanica Form F-1, Exhibit 10.8 Manufacturing Agreement",
+            "accessed_at": "2026-12-03",
+            "kind": "sec_filing"
+          }
+        ],
+        "decision_date": null,
+        "filed_date": null,
+        "procedural_status": "Private contract dispute settled by deed effective May 4, 2023. No public court or arbitration docket identified. Settlement performance reported complete by Dec. 31, 2023.",
+        "decision_summary": "SEC Exhibit 10.8 and its index identify the same Manufacturing Agreement later resolved by the May 2023 Settlement Deed. This was a private settlement, not a judicial decision or award. The disclosed outcome components are reported by kind and are not summed.",
+        "judicial_language": [],
+        "amounts": [
+          {
+            "value": "22800000",
+            "currency": "USD",
+            "kind": "claimed",
+            "date": "2022-12-20",
+            "is_final": false,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1819493/000162828024039717/R68.htm",
+            "locator": "Contract termination liability disclosure",
+            "description": "Zongshen claim relating to termination; claimed amount, not a final outcome."
+          },
+          {
+            "value": "15700000",
+            "currency": "USD",
+            "kind": "provision",
+            "date": "2022-12-31",
+            "is_final": false,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1819493/000162828024039717/R68.htm",
+            "locator": "Contract termination liability disclosure",
+            "description": "Company estimate/provision for expected settlement; not final amount."
+          },
+          {
+            "value": "9000000",
+            "currency": "USD",
+            "kind": "settled",
+            "date": "2023-05-04",
+            "is_final": true,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1637736/000110465923059738/tm2315493d1_ex10-1.htm",
+            "locator": "Settlement Deed paragraph 1",
+            "description": "Stated settlement value includes 8 millionUSDcash and 1 millionUSDparts; deed also transfers prior deposits. This overlaps component/payment events and is not an all-in cash loss."
+          },
+          {
+            "value": "8000000",
+            "currency": "USD",
+            "kind": "paid",
+            "date": null,
+            "is_final": true,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1819493/000162828024039717/R68.htm",
+            "locator": "Contract termination liability disclosure",
+            "description": "8 millionUSDcash paid by ElectraMeccanica to Zongshen by December 31 2023, per fulfillment disclosure. Exact payment date not given."
+          },
+          {
+            "value": "1000000",
+            "currency": "USD",
+            "kind": "settlement_component",
+            "date": "2023-05-04",
+            "is_final": true,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1637736/000110465923059738/tm2315493d1_ex10-1.htm",
+            "locator": "Settlement Deed, consideration",
+            "description": "Vehicle parts valued at 1 millionUSD transferred by ElectraMeccanica to Zongshen under deed paragraph 1; noncash component, not additional cash."
+          },
+          {
+            "value": "7167340",
+            "currency": "USD",
+            "kind": "settlement_component",
+            "date": "2023-12-31",
+            "is_final": true,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1819493/000162828024039717/R68.htm",
+            "locator": "Contract termination liability disclosure",
+            "description": "Previously paid deposits derecognized in settlement fulfillment; distinct accounting component, not new cash payment."
+          },
+          {
+            "value": "281462",
+            "currency": "USD",
+            "kind": "settlement_component",
+            "date": "2023-12-31",
+            "is_final": true,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1819493/000162828024039717/R68.htm",
+            "locator": "Contract termination liability disclosure",
+            "description": "Accounts payable to Zongshen derecognized in settlement; not new cash payment."
+          },
+          {
+            "value": "44244",
+            "currency": "USD",
+            "kind": "settlement_component",
+            "date": "2023-12-31",
+            "is_final": true,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1819493/000162828024039717/R68.htm",
+            "locator": "Contract termination liability disclosure",
+            "description": "Value of 129 SOLO vehicle inventories received from Zongshen."
+          },
+          {
+            "value": "858366",
+            "currency": "USD",
+            "kind": "accounting_gain",
+            "date": "2023-12-31",
+            "is_final": true,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1819493/000162828024039717/R68.htm",
+            "locator": "Contract termination liability disclosure",
+            "description": "Accounting gain on settlement of legal liabilities; not a payment or reduction to be summed with other components."
+          }
+        ],
+        "final_amount_status": "disclosed",
+        "clause_links": [],
+        "limitations": [
+          "The CUAD copy and the SEC Exhibit 10.8 itself contain an anomalous unfilled February 2017 effective-date header, while the filing exhibit index and settlement deed identify the agreement as dated September 29, 2017.",
+          "No actual court or arbitration docket identified; this is an out-of-court private contract settlement.",
+          "Claim, provision, cash, noncash settlement components, derecognized balances and accounting gain are different measures and are not an additive outcome."
+        ],
+        "proceeding_kind": "private_contract_settlement",
+        "relationship": "private_settlement",
+        "agreement_scope": "amended_agreement_lineage",
+        "docket_verification": "issuer_disclosure_no_docket"
+      }
+    ]
+  },
+  {
+    "contract_id": 91,
+    "status": "verified_match",
+    "search_notes": "Parent downloaded and read Doc 1018 pp 16-18, matching March 9 2015 ATR/Azul GMA issue 7 and reference 3957/14. Motion proposes assumption and amendment; unsigned proposed order pp 11-14. Bankruptcy began May 28 2025. No signed final order, damages or final payment verified. Original 2015 agreement linked as lineage, not proof original version remained operative unchanged.",
+    "cases": [
+      {
+        "case_name": "In re Azul S.A., et al.",
+        "court": "U.S. Bankruptcy Court for the Southern District of New York",
+        "docket": "25-11176 (SHL)",
+        "docket_url": "https://cases.stretto.com/public/x444/13716/PLEADINGS/1371612222580000000065.pdf#page=7",
+        "match_status": "verified",
+        "contract_match_evidence": "Azul filed a summary of principal terms for assumption of Global Maintenance Agreement Contract No. DS/C-3957/14 Issue 7 dated March 9, 2015, as amended, between Azul and Avions de Transport Regional, G.I.E./ATR Americas. Inventory contract is the underlying Global Maintenance Agreement.",
+        "source_urls": [
+          "https://cases.stretto.com/public/x444/13716/PLEADINGS/1371612222580000000065.pdf#page=7",
+          "https://www.sec.gov/Archives/edgar/data/1432364/000119312517069359/d278992dex103.htm"
+        ],
+        "sources": [
+          {
+            "url": "https://cases.stretto.com/public/x444/13716/PLEADINGS/1371612082580000000161.pdf#page=16",
+            "title": "Azul Chapter 11 Doc 1018: motion and proposed assumption terms, December 8 2025",
+            "kind": "party_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": "data\\research\\litigation-2026-12-03\\verified-sources\\azul-1018.pdf"
+          },
+          {
+            "url": "https://cases.stretto.com/public/x444/13716/PLEADINGS/1371612222580000000065.pdf",
+            "title": "Signed Judge Sean H. Lane order, Doc.1104, December22 2025, with Term Sheet",
+            "kind": "court_order",
+            "accessed_at": "2026-12-03",
+            "local_path": "data/research/litigation-2026-12-03/verified-sources/azul-1104-signed-order.pdf",
+            "access_status": "downloaded_and_read"
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1432364/000119312517069359/d278992dex103.htm",
+            "title": "Azul F-1/A, Exhibit 10.3, Global Maintenance Master Agreement",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          }
+        ],
+        "decision_date": "2025-12-22",
+        "filed_date": "2025-05-28",
+        "procedural_status": "Signed order Doc.1104 entered December22 2025 approves amendment and assumption, effective immediately. This is bankruptcy administration, not a merits damages award. Performance and subsequent appellate history remain unverified.",
+        "decision_summary": "Judge Sean H. Lane authorized amendment and assumption of the March9 2015 GMA, as amended. The signed order requires implementation and payments under its Term Sheet. Prepetition arrears receive general unsecured treatment with repayment waived; postpetition arrears are payable but amounts and dates are redacted. A conditional USD0 cure amount does not establish zero total loss.",
+        "judicial_language": [
+          {
+            "quote": "The Motion is granted as set forth herein",
+            "source_url": "https://cases.stretto.com/public/x444/13716/PLEADINGS/1371612222580000000065.pdf",
+            "locator": "Signed Doc.1104, PDFp2, paragraph1",
+            "clause_type": null
+          }
+        ],
+        "amounts": [],
+        "final_amount_status": "unknown",
+        "clause_links": [],
+        "limitations": [
+          "Assumption of the 2015 agreement as amended is established. The specific January2016 Amendment1 is not identified in the reviewed court papers; contract64 remains a candidate.",
+          "Court approval does not prove all payments occurred. Redacted arrears and payment timing prevent a final total-dollar outcome.",
+          "Signed order is effective on entry; subsequent appeals or modifications were not established.",
+          "The earlier Doc.1018 contains only proposed order language. Doc.1104 supersedes that uncertainty; its signature and relief were independently read."
+        ],
+        "proceeding_kind": "bankruptcy_contract_administration",
+        "relationship": "bankruptcy_administration",
+        "agreement_scope": "amended_agreement_lineage",
+        "docket_verification": "signed_court_order",
+        "independent_challenge": {
+          "contract_id": 91,
+          "linked_case": "In re Azul S.A., et al., Case No. 25-11176 (SHL), ATR GMA assumption order",
+          "verdict": "pass",
+          "identity": "pass",
+          "outcome_finality": "unresolved",
+          "findings": [
+            "Retained signed Doc. 1104 is a final court order entered Dec. 22, 2025, signed by Judge Sean H. Lane, approving amendment and assumption of the March 9, 2015 GMA Contract No. DS/C-3957/14 issue 7 with ATR; it is immediately effective.",
+            "The order approves assumption on amended terms and directs the parties to perform the term sheet. It distinguishes waived prepetition arrears from postpetition arrears payable in full, with amount/payment date not disclosed in the retained text.",
+            "The term sheet's $0.00 is the cure amount upon assumption only; it is not total loss, damages, or proof of zero payments. No payment execution or appeal history is established.",
+            "The order does not identify the specific January 2016 amendment associated with separate contract 64; do not extend this match to that amendment."
+          ],
+          "precise_limits": [
+            "A signed order proves authorization and effective assumption, not that all post-order payments were completed.",
+            "Prepetition arrears remain a general unsecured claim but repayment is waived; postpetition arrears must be repaid in full. The order redacts timing and provides no aggregate dollar amount.",
+            "Use the signed Doc. 1104 local text, not the earlier Doc. 1018 proposed order, for finality."
+          ],
+          "sources": [
+            {
+              "url": "https://cases.stretto.com/public/x444/13716/PLEADINGS/1371612222580000000065.pdf",
+              "title": "Signed Azul order Doc. 1104",
+              "locator": "Main document pp.1–5; attached term sheet pp.7–10"
+            },
+            {
+              "url": "https://cases.stretto.com/public/x444/13716/PLEADINGS/1371612082580000000161.pdf",
+              "title": "Azul Doc. 1018 motion and proposed terms",
+              "locator": "Superseded by signed Doc.1104"
+            },
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/1432364/000119312517069359/d278992dex103.htm",
+              "title": "Azul F-1/A Exhibit 10.3, GMA master agreement",
+              "locator": "Original agreement form"
+            }
+          ],
+          "retained_source": {
+            "path": "data/research/litigation-2026-12-03/verified-sources/azul-1104-signed-order.txt",
+            "sha256": "4c3c281a85d0ac0f5f5863951350b12853df80a00c5a689564de8e4813c2d544"
+          }
+        }
+      }
+    ],
+    "independent_challenge": {
+      "contract_id": 91,
+      "linked_case": "In re Azul S.A., et al., Case No. 25-11176 (SHL), ATR GMA assumption order",
+      "verdict": "pass",
+      "identity": "pass",
+      "outcome_finality": "unresolved",
+      "findings": [
+        "Retained signed Doc. 1104 is a final court order entered Dec. 22, 2025, signed by Judge Sean H. Lane, approving amendment and assumption of the March 9, 2015 GMA Contract No. DS/C-3957/14 issue 7 with ATR; it is immediately effective.",
+        "The order approves assumption on amended terms and directs the parties to perform the term sheet. It distinguishes waived prepetition arrears from postpetition arrears payable in full, with amount/payment date not disclosed in the retained text.",
+        "The term sheet's $0.00 is the cure amount upon assumption only; it is not total loss, damages, or proof of zero payments. No payment execution or appeal history is established.",
+        "The order does not identify the specific January 2016 amendment associated with separate contract 64; do not extend this match to that amendment."
+      ],
+      "precise_limits": [
+        "A signed order proves authorization and effective assumption, not that all post-order payments were completed.",
+        "Prepetition arrears remain a general unsecured claim but repayment is waived; postpetition arrears must be repaid in full. The order redacts timing and provides no aggregate dollar amount.",
+        "Use the signed Doc. 1104 local text, not the earlier Doc. 1018 proposed order, for finality."
+      ],
+      "sources": [
+        {
+          "url": "https://cases.stretto.com/public/x444/13716/PLEADINGS/1371612222580000000065.pdf",
+          "title": "Signed Azul order Doc. 1104",
+          "locator": "Main document pp.1–5; attached term sheet pp.7–10"
+        },
+        {
+          "url": "https://cases.stretto.com/public/x444/13716/PLEADINGS/1371612082580000000161.pdf",
+          "title": "Azul Doc. 1018 motion and proposed terms",
+          "locator": "Superseded by signed Doc.1104"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1432364/000119312517069359/d278992dex103.htm",
+          "title": "Azul F-1/A Exhibit 10.3, GMA master agreement",
+          "locator": "Original agreement form"
+        }
+      ],
+      "retained_source": {
+        "path": "data/research/litigation-2026-12-03/verified-sources/azul-1104-signed-order.txt",
+        "sha256": "4c3c281a85d0ac0f5f5863951350b12853df80a00c5a689564de8e4813c2d544"
+      }
+    }
+  },
+  {
+    "contract_id": 289,
+    "status": "verified_match",
+    "search_notes": "The exact January 1, 2000 Mossimo/David Duval Enterprises endorsement agreement was terminated effective November 1, 2000 through a contemporaneous Term Payment Agreement. SEC filings state the termination obligated Mossimo to pay $1,760,993; the agreement calls this settlement of all claims and sets payment terms. No underlying docket or proof of full payment found; amount is settlement obligation, not verified payment or court award.",
+    "cases": [
+      {
+        "case_name": "Term Payment Agreement with David Duval Enterprises, Inc. (no public court docket located)",
+        "court": "Private contract dispute; no court docket identified",
+        "docket": null,
+        "docket_url": null,
+        "match_status": "verified",
+        "contract_match_evidence": "The SEC-filed Term Payment Agreement identifies Mossimo, Inc. and David Duval Enterprises, Inc., says their January 1, 2000 agreement would terminate effective November 1, 2000, and resolves claims between them. SEC Form 10-K identifies this as termination of Mossimo's endorsement agreement with a PGA professional.",
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1005181/000101968701000563/0004.txt",
+          "https://www.sec.gov/Archives/edgar/data/1005181/000101968702000412/mossimo_10k-123101.txt"
+        ],
+        "sources": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1005181/000101968701000563/0004.txt",
+            "title": "Mossimo Form 10-K, Exhibit: Term Payment Agreement",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null,
+            "access_status": "not_retrievable_in_this_review"
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1005181/000101968702000412/mossimo_10k-123101.txt",
+            "title": "Mossimo Form 10-K for year ended Dec. 31, 2001",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1005181/000101968702000935/mossimo_10q-033102.txt",
+            "kind": "sec_filing",
+            "title": "Mossimo Q1 2002 Form10Q: termination obligation paid",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          },
+          {
+            "url": "https://contracts.justia.com/companies/mossimo-inc-59525/contract/1178542/",
+            "title": "Justia reproduction of SEC Exhibit10.15: Term Payment Agreement (original exhibit unavailable in this review)",
+            "kind": "secondary",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          }
+        ],
+        "decision_date": null,
+        "filed_date": null,
+        "procedural_status": "Private endorsement termination/payment agreement. SEC Q1 2002 confirms all amounts due paid by March31 2002. No court proceeding identified.",
+        "decision_summary": "January1 2000 endorsement terminated effective November1 2000. Termination principal USD1,760,993 plus interest; complete payment confirmed by March31 2002. No judicial decision or proof of drafting defect.",
+        "judicial_language": [],
+        "amounts": [
+          {
+            "value": "1760993",
+            "currency": "USD",
+            "kind": "settled",
+            "date": "2000-10-16",
+            "is_final": true,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1005181/000101968701000563/0004.txt",
+            "locator": "Term Payment Agreement, opening paragraph and payment schedule",
+            "description": "Gross settlement obligation to resolve claims; installments and 12% interest terms. Not evidence that the full amount was paid."
+          },
+          {
+            "value": "359000",
+            "currency": "USD",
+            "kind": "settlement_component",
+            "date": "2001-12-31",
+            "is_final": false,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1005181/000101968702000412/mossimo_10k-123101.txt",
+            "locator": "Form 10-K, endorsement termination paragraph",
+            "description": "Approximate principal balance outstanding under the termination agreement as of year-end; not an additional award or settlement."
+          },
+          {
+            "value": "1760993",
+            "currency": "USD",
+            "kind": "paid",
+            "date": null,
+            "as_of_date": "2002-03-31",
+            "is_final": true,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1005181/000101968702000935/mossimo_10q-033102.txt",
+            "locator": "Note Long-Term Accounts Payable, lines402–407",
+            "description": "USD1,760,993 termination principal paid by March31 2002. Filing states all amounts due paid; contract also required12percent interest, whose cumulative total is not quantified. This principal overlaps settled amount; do not sum."
+          }
+        ],
+        "final_amount_status": "disclosed",
+        "clause_links": [],
+        "limitations": [
+          "No court docket, opinion, or judgment identified; this is a private claims settlement, not a verified court case.",
+          "No judicial language available.",
+          "Cumulative interest and legal costs unquantified; principal alone is not total all-in expenditure. No court docket or judicial language established.",
+          "Original SEC termination exhibit could not be retrieved in this review. Exact named-party termination text was inspected in the Justia reproduction of that exhibit; later SEC filings independently corroborate agreement date, amount and full payment."
+        ],
+        "relationship": "private_termination",
+        "agreement_scope": "exact_agreement",
+        "docket_verification": "issuer_disclosure_no_docket"
+      }
+    ]
+  },
+  {
+    "contract_id": 336,
+    "status": "verified_match",
+    "search_notes": "Parent compared original July 23, 2003 CUAD Maintenance Agreement, Universal Access/CityNet, to executed October 28, 2003 SEC-filed termination letter, which expressly identifies that dated agreement. Section 2 sets 90000 USD termination fee; payment not proved. Section 3 allocates other financial responsibilities. Private contract termination/settlement, no court docket or finding of drafting defect.",
+    "cases": [
+      {
+        "case_name": "Private termination and settlement agreement with CityNet Telecommunications",
+        "court": "Private contract settlement; no court docket identified",
+        "docket": null,
+        "docket_url": null,
+        "match_status": "verified",
+        "contract_match_evidence": "The Oct. 28, 2003 SEC exhibit expressly references and terminates the July 23, 2003 Maintenance Agreement between Universal Access, Inc. and CityNet Telecommunications, Inc.",
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1070699/000110465904010112/a04-2906_1ex10d19.htm"
+        ],
+        "sources": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1070699/000110465904010112/a04-2906_1ex10d19.htm",
+            "title": "SEC-filed October 28, 2003 termination and settlement letter, Exhibit 10.19",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          }
+        ],
+        "decision_date": null,
+        "filed_date": null,
+        "procedural_status": "Private settlement dated Oct. 28, 2003; maintenance agreement terminated Nov. 30, 2003. Payment not independently verified.",
+        "decision_summary": "UAXS agreed to pay CityNet a $90,000 fee as full/final settlement of specified mutual amounts.",
+        "judicial_language": [],
+        "amounts": [
+          {
+            "value": "90000",
+            "currency": "USD",
+            "kind": "settled",
+            "date": "2003-10-28",
+            "is_final": true,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1070699/000110465904010112/a04-2906_1ex10d19.htm",
+            "locator": "Exhibit 10.19, § 2",
+            "description": "Settlement/termination fee; actual payment not confirmed."
+          }
+        ],
+        "final_amount_status": "disclosed",
+        "clause_links": [],
+        "limitations": [
+          "No court docket or judicial ruling identified.",
+          "Payment not independently verified."
+        ],
+        "proceeding_kind": "private_contract_settlement",
+        "relationship": "private_termination",
+        "agreement_scope": "exact_agreement",
+        "docket_verification": "issuer_disclosure_no_docket"
+      }
+    ]
+  },
+  {
+    "contract_id": 360,
+    "status": "verified_match",
+    "search_notes": "Parent compared CUAD July 26, 2013 Endorsement Licensing and Co-Branding Agreement with AS Parties (Marine MP, Arnold Schwarzenegger, Fitness Publications) to January 2017 SEC 8-K and 2017 10-K Note 9. Dispute involved competing termination notices, alleged breach/misappropriation of likeness and counterclaims. SEC Note 9 expressly reports 3 million USD settlement paid in full as of September 30, 2017; exact final installment date not given. No arbitral award or judicial language public. Third-party stock-sale proceeds are separate.",
+    "cases": [
+      {
+        "case_name": "Private arbitration between MusclePharm and AS Parties",
+        "court": "Private arbitration; no court docket identified",
+        "docket": null,
+        "docket_url": null,
+        "match_status": "verified",
+        "contract_match_evidence": "Assigned July 26, 2013 SEC Exhibit 10.38 is the exact contract named in 2017 SEC disclosures about arbitration and settlement of all disputes.",
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1415684/000114420414018989/v372213_ex10-38.htm",
+          "https://www.sec.gov/Archives/edgar/data/1415684/000141568417000003/mslp010420178k.htm",
+          "https://www.sec.gov/Archives/edgar/data/1415684/000165495418003486/mslp_10k.htm"
+        ],
+        "sources": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1415684/000114420414018989/v372213_ex10-38.htm",
+            "title": "MusclePharm 10-K Exhibit 10.38",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1415684/000141568417000003/mslp010420178k.htm",
+            "title": "MusclePharm 8-K settlement disclosure",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1415684/000165495418003486/mslp_10k.htm",
+            "title": "MusclePharm 10-K 2017",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          }
+        ],
+        "decision_date": null,
+        "filed_date": null,
+        "procedural_status": "AS Parties initiated arbitration; MusclePharm counterclaimed. Settlement effective Jan. 4, 2017; company reports full payment by Sept. 30, 2017. No arbitral award or judgment disclosed.",
+        "decision_summary": "Settlement totaled $3m and was paid in full. AS Parties valued claim at $4m; extra $1m was conditional on default and no default is reported.",
+        "judicial_language": [],
+        "amounts": [
+          {
+            "value": "4000000",
+            "currency": "USD",
+            "kind": "claimed",
+            "date": null,
+            "is_final": false,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1415684/000141568417000003/mslp010420178k.htm",
+            "locator": "Item 8.01",
+            "description": "AS Parties' claim valuation."
+          },
+          {
+            "value": "3000000",
+            "currency": "USD",
+            "kind": "settled",
+            "date": "2017-01-04",
+            "is_final": true,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1415684/000141568417000003/mslp010420178k.htm",
+            "locator": "Item 8.01",
+            "description": "Total settlement."
+          },
+          {
+            "value": "3000000",
+            "currency": "USD",
+            "kind": "paid",
+            "date": null,
+            "is_final": true,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1415684/000165495418003486/mslp_10k.htm",
+            "locator": "Note 9; paid in full as of Sept. 30, 2017",
+            "description": "Paid in full by the as-of date; installment dates partly unspecified.",
+            "as_of_date": "2017-09-30"
+          }
+        ],
+        "final_amount_status": "disclosed",
+        "clause_links": [],
+        "limitations": [
+          "Private arbitration; no award or judicial language disclosed.",
+          "Separate $1.677m third-party stock-sale proceeds excluded from settlement."
+        ],
+        "proceeding_kind": "arbitration_settlement",
+        "relationship": "arbitration",
+        "agreement_scope": "exact_agreement",
+        "docket_verification": "issuer_disclosure_no_public_award"
+      }
+    ]
+  },
+  {
+    "contract_id": 367,
+    "status": "candidate_match",
+    "search_notes": "Second-pass identity audit: lawsuit and payment confirmed, exact May14 1999 contract nexus unresolved. Direct agreement edge withheld pending complaint, executed settlement or explicit dated issuer disclosure.",
+    "cases": [
+      {
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1082923/000102140801510204/d10q.txt",
+          "https://www.sec.gov/Archives/edgar/data/1082923/000101706201500111/d10ka.txt",
+          "https://www.lawinsider.com/contracts/iobUaib2M5F"
+        ],
+        "case_name": "Intuit Inc. v. Stamps.com Inc.",
+        "filed_date": "2001-04-18",
+        "judicial_language": [],
+        "procedural_status": "The SEC filing reports a Sept. 11, 2001 settlement of all prior claims and a one-time $2.3 million payment to Intuit. No merits ruling, docket number, or settlement dismissal filing located.",
+        "contract_match_evidence": "SEC confirms an Intuit/Stamps.com contract lawsuit and USD2.3million payment, but does not identify the litigated contract date/type. The May14 1999 sponsorship agreement appears in the exhibit index; separate Quicken2001 integration was announced August23 2000. Neither proves which instrument was terminated. Exact agreement identity unresolved.",
+        "final_amount_status": "disclosed",
+        "clause_links": [],
+        "decision_date": null,
+        "decision_summary": "Intuit alleged that Stamps.com improperly terminated the May 14, 1999 Sponsorship Agreement and sought $4 million plus interest and costs. Stamps.com asserted that it terminated because Intuit failed to perform adequately. The dispute settled for a one-time $2.3 million payment; the contract claim was not adjudicated on the merits.",
+        "sources": [
+          {
+            "kind": "sec_filing",
+            "local_path": null,
+            "url": "https://www.sec.gov/Archives/edgar/data/1082923/000102140801510204/d10q.txt",
+            "title": "Stamps.com 2001 Form 10-Q, Intuit litigation and settlement disclosure",
+            "accessed_at": "2026-12-03"
+          },
+          {
+            "kind": "sec_filing",
+            "local_path": null,
+            "url": "https://www.sec.gov/Archives/edgar/data/1082923/000101706201500111/d10ka.txt",
+            "title": "Stamps.com 2000 Form 10-K/A, Exhibit 10.18 index",
+            "accessed_at": "2026-12-03"
+          },
+          {
+            "kind": "secondary",
+            "local_path": null,
+            "url": "https://www.lawinsider.com/contracts/iobUaib2M5F",
+            "title": "Sponsorship Agreement text, Exhibit 10.18",
+            "accessed_at": "2026-12-03"
+          }
+        ],
+        "court": "California Superior Court, County of Santa Clara",
+        "limitations": [
+          "No public docket number or court opinion located.",
+          "SEC disclosure reports payment but does not identify a dismissal order.",
+          "Second-pass review withheld the direct graph edge: party pair and an exhibit index alone do not identify the litigated contract version. USD2.3million paid is a real company dispute outcome, not yet attributable to CUAD367."
+        ],
+        "match_status": "candidate",
+        "docket": null,
+        "docket_url": null,
+        "amounts": [
+          {
+            "value": "4000000",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1082923/000102140801510204/d10q.txt",
+            "locator": "Item 9, Intuit, Inc. Lawsuit",
+            "description": "Claimed damages plus interest and costs; demand, not outcome.",
+            "currency": "USD",
+            "date": "2001-04-18",
+            "kind": "claimed",
+            "is_final": false
+          },
+          {
+            "value": "2300000",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1082923/000102140801510204/d10q.txt",
+            "locator": "Item 9, Intuit, Inc. Lawsuit",
+            "description": "SEC disclosure states one-time settlement payment to Intuit; reported as actual payment.",
+            "currency": "USD",
+            "date": "2001-09-11",
+            "kind": "paid",
+            "is_final": true
+          }
+        ],
+        "relationship": "court_litigation",
+        "agreement_scope": "version_unresolved",
+        "docket_verification": "issuer_disclosure_no_docket"
+      }
+    ]
+  },
+  {
+    "contract_id": 383,
+    "status": "verified_match",
+    "search_notes": "Parent source review corrected worker case caption, counterparties, exhibit identity and million-to-USD conversion. Exact 2019 Flotek Chemistry/Florida Chemical terpene agreement appears in official 2021 opinion; 2020 amendment acknowledged. Final all-claims settlement 1750000 USD was paid Jan 3 2022. No causation or clause-specific damages finding established.",
+    "cases": [
+      {
+        "case_name": "Florida Chemical Company, LLC and Archer-Daniels-Midland Company v. Flotek Industries, Inc. and Flotek Chemistry, LLC",
+        "court": "Delaware Court of Chancery",
+        "docket": "C.A. No. 2021-0288-JTL",
+        "docket_url": "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+        "match_status": "verified",
+        "contract_match_evidence": "CUAD contract 383 is the February 28 2019 Florida Chemical Company LLC/Flotek Chemistry LLC terpene Supply Agreement. Official opinion pp 7-11 identifies the same executed agreement, cost-plus pricing, minimum purchase, audit terms and closing date; SEC March 26 2021 notice expressly names that dated agreement as amended. Later litigation also involved the February 2020 amendment.",
+        "source_urls": [
+          "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+          "https://www.sec.gov/Archives/edgar/data/928054/000092805422000071/R23.htm",
+          "https://www.sec.gov/Archives/edgar/data/928054/000092805421000048/usgaap-20210326.htm",
+          "https://www.sec.gov/Archives/edgar/data/928054/000092805419000033/exhibit101-supplyagree.htm"
+        ],
+        "sources": [
+          {
+            "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+            "title": "Florida Chemical v Flotek, official August 17 2021 opinion",
+            "kind": "opinion",
+            "accessed_at": "2026-12-03",
+            "local_path": "data\\research\\litigation-2026-12-03\\verified-sources\\flotek-official-opinion.pdf"
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/928054/000092805422000071/R23.htm",
+            "title": "Flotek 2021 Form 10-K, Commitments and Contingencies: Terpene Supply Agreement",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": "data\\research\\litigation-2026-12-03\\verified-sources\\flotek-payment-excerpt.txt"
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/928054/000092805421000048/usgaap-20210326.htm",
+            "title": "Flotek March 26 2021 Form 8-K: termination and lawsuit",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/928054/000092805419000033/exhibit101-supplyagree.htm",
+            "title": "Executed February 28 2019 Supply Agreement, Exhibit 10.1",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          }
+        ],
+        "decision_date": "2021-08-17",
+        "filed_date": "2021-04-05",
+        "procedural_status": "August 17 2021 opinion granted an anti-suit injunction for claims covered by the SPA Delaware forum provision, not a merits damages judgment. October 29 2021 settlement resolved all claims among the parties and terminated the terpene agreement; Flotek SEC disclosure confirms 1750000 USD paid to ADM January 3 2022.",
+        "decision_summary": "The supply agreement lacked its own forum clause, but the court applied the broader forum clause in the related stock purchase agreement, including against the nonsignatory subsidiary. Minimum purchase requirements, price reporting and audit rights were background to the alleged underlying breaches. Settlement payment is a global resolution, not damages allocated to a drafting defect.",
+        "judicial_language": [
+          {
+            "quote": "The Terpene Agreement was a take-or-pay contract, meaning that Flotek Sub was required to pay for the annual minimum amount of terpene whether it needed the terpene or not.",
+            "source_url": "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+            "locator": "opinion printed p.7 (PDF page 8), factual background",
+            "clause_type": "Minimum Commitment"
+          },
+          {
+            "quote": "The Terpene Agreement did not contain a forum selection provision.",
+            "source_url": "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+            "locator": "opinion printed p.8 (PDF page 9)",
+            "clause_type": null
+          }
+        ],
+        "amounts": [
+          {
+            "value": "1750000",
+            "currency": "USD",
+            "kind": "settled",
+            "date": "2021-10-29",
+            "is_final": true,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/928054/000092805422000071/R23.htm",
+            "locator": "Commitments and Contingencies, Terpene Supply Agreement, settlement paragraph",
+            "description": "Global all-claims settlement due from Flotek to ADM; same obligation as the paid event below, not an additional amount."
+          },
+          {
+            "value": "1750000",
+            "currency": "USD",
+            "kind": "paid",
+            "date": "2022-01-03",
+            "is_final": true,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/928054/000092805422000071/R23.htm",
+            "locator": "Terpene Supply Agreement disclosure, final sentence",
+            "description": "SEC filing confirms Flotek paid ADM. This is actual cash payment, not claimed damages or the prelitigation amendment payment."
+          },
+          {
+            "value": "15750000",
+            "currency": "USD",
+            "kind": "settlement_component",
+            "date": null,
+            "is_final": false,
+            "source_url": "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+            "locator": "opinion printed pp 8-9 (PDF pages 9-10)",
+            "description": "Separate February 2020 renegotiation payment in exchange for reduced volume and pricing concessions; not the final 2021 litigation outcome and must not be added to it."
+          }
+        ],
+        "final_amount_status": "disclosed",
+        "clause_links": [
+          {
+            "clause_instance_id": 67773,
+            "role": "mentioned",
+            "evidence_text": "The Terpene Agreement was a take-or-pay contract",
+            "source_url": "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+            "locator": "printed p 7",
+            "explanation": "Minimum commitment appears as factual background; the reviewed opinion resolves forum selection, not merits or damages attributable to this clause."
+          }
+        ],
+        "limitations": [
+          "CUAD holds the original 2019 contract; the litigation involved that agreement as amended in 2020. Do not attribute the whole settlement to the original wording or any individual clause.",
+          "SEC payment disclosure is party-reported; it is not a court damages award. No payment allocation among underlying claims located.",
+          "Complete Texas docket and later Delaware docket entries were not downloaded; official 2021 opinion plus subsequent SEC settlement/payment disclosure establish the bounded findings."
+        ],
+        "relationship": "court_litigation",
+        "agreement_scope": "amended_agreement_lineage",
+        "docket_verification": "official_court_opinion",
+        "monetary_group": "flotek-adm-2021-global",
+        "independent_challenge": {
+          "contract_id": 383,
+          "linked_case": "Flotek Industries, Inc. and Flotek Chemistry, LLC v. ADM, Florida Chemical Company, LLC, and Joshua Snively, Texas companion action",
+          "verdict": "pass",
+          "identity": "pass",
+          "outcome_finality": "unresolved",
+          "findings": [
+            "The official Delaware Court of Chancery opinion states that on March 26, 2021 Flotek Parent and Flotek Sub sued the Company, ADM, and Joshua Snively in Harris County, Texas; it describes allegations focused on negotiation of the same terpene agreement.",
+            "The opinion and SEC Q1 disclosure establish the Texas companion action and the 2019 supply agreement as amended in 2020. The contract link is supportable as amended-agreement lineage.",
+            "The specific Texas cause number 2021-18037 appears only in a Trellis petition reproduction; leave the official docket field blank absent clerk confirmation.",
+            "The $1.75m global settlement and Jan. 3, 2022 payment are issuer-reported and include all claims/parties; record once across the Delaware/Texas pair, not as a Texas-specific recovery or clause damages."
+          ],
+          "precise_limits": [
+            "No Texas clerk docket, final dismissal order, or Texas merits decision retrieved; docket number and case-specific finality remain unresolved.",
+            "The Delaware companion opinion is a forum-selection decision, not a Texas damages judgment.",
+            "The global settlement amount is not allocated between the actions or tied to a drafting defect; do not duplicate the amount on this companion case."
+          ],
+          "sources": [
+            {
+              "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+              "title": "Florida Chemical v. Flotek, official Delaware Chancery opinion",
+              "locator": "Factual background states Texas action date, parties, and agreement; pp.7–11 identify 2019 agreement/2020 amendment"
+            },
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/928054/000092805421000085/R20.htm",
+              "title": "Flotek Q1 2021 SEC disclosure",
+              "locator": "Commitments and contingencies; Texas action and Delaware companion"
+            },
+            {
+              "url": "https://trellis.law/doc/59477971/plaintiffs-original-petition",
+              "title": "Trellis indexed petition reproduction",
+              "locator": "Reported cause number only; secondary source"
+            },
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/928054/000092805422000071/R23.htm",
+              "title": "Flotek 2021 Form 10-K",
+              "locator": "Terpene Supply Agreement settlement/payment paragraph; $1.75m paid Jan. 3, 2022"
+            }
+          ]
+        }
+      },
+      {
+        "case_name": "Flotek Industries, Inc. and Flotek Chemistry, LLC v. Archer-Daniels-Midland Company, Florida Chemical Company, LLC and Joshua Snively (Texas action)",
+        "court": "District Court of Harris County, Texas",
+        "docket": null,
+        "reported_docket": "2021-18037, 281st District Court (indexed petition reproduction; official clerk confirmation pending)",
+        "docket_url": "https://trellis.law/doc/59477971/plaintiffs-original-petition",
+        "match_status": "verified",
+        "contract_match_evidence": "Official Delaware opinion in C.A.2021-0288-JTL, printedpp9–11, expressly identifies the March26 2021 Texas action and describes claims about the same2019terpene supply agreement as amended2020. SEC Q1 2021 Note Commitments and Contingencies independently identifies sameplaintiffs/defendants and contract. Exactagreement lineage is established independently of the secondary docketnumber lead.",
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/928054/000092805421000085/R20.htm",
+          "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+          "https://trellis.law/doc/59477971/plaintiffs-original-petition"
+        ],
+        "sources": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/928054/000092805421000085/R20.htm",
+            "title": "Flotek Q1 2021 SEC disclosure: Texas action and Delaware companion",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          },
+          {
+            "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+            "title": "Florida Chemical v Flotek, official August 17 2021 opinion",
+            "kind": "opinion",
+            "accessed_at": "2026-12-03",
+            "local_path": "data\\research\\litigation-2026-12-03\\verified-sources\\flotek-official-opinion.pdf"
+          },
+          {
+            "url": "https://trellis.law/doc/59477971/plaintiffs-original-petition",
+            "title": "Indexed reproduction of original Texas petition header; reported cause2021-18037",
+            "kind": "secondary",
+            "accessed_at": "2026-12-03",
+            "access_status": "search_index_text_only_direct_open_failed",
+            "local_path": null
+          }
+        ],
+        "decision_date": null,
+        "filed_date": "2021-03-26",
+        "procedural_status": "Texas companion action confirmed by official Delaware opinion and issuer disclosure. Later global settlement encompasses all parties; actual Texas dismissal order and docket history not retrieved.",
+        "decision_summary": "Flotek sued ADM, FloridaChemical and JoshuaSnively in HarrisCounty over negotiation, minimum commitments and audit rights in the terpene supply agreement. The Delaware court later addressed forum/enforcement issues. USD1.75million was a shared global settlement paidJanuary3 2022; its sole monetary event record is attached to the Delaware companion to prevent double counting. No Texas-specific allocation or damages judgment established.",
+        "judicial_language": [],
+        "amounts": [],
+        "final_amount_status": "unknown",
+        "clause_links": [],
+        "limitations": [
+          "The precise Texas docketnumber2021-18037and281stDistrictCourt appear only in an indexed third-party petition reproduction; no official clerk confirmation obtained. The published docketfield is deliberately blank.",
+          "No Texas judicial wording, signed dismissal order, finality history or separate recovery retrieved.",
+          "USD1.75million is the same global settlement already recorded for Delaware companion; it is not another payment.",
+          "Official HarrisCounty records require registered login; no account or paid access used."
+        ],
+        "relationship": "court_litigation",
+        "agreement_scope": "amended_agreement_lineage",
+        "docket_verification": "official_companion_opinion_and_issuer_disclosure_docket_pending",
+        "monetary_group": "flotek-adm-2021-global",
+        "independent_challenge": {
+          "contract_id": 383,
+          "linked_case": "Flotek Industries, Inc. and Flotek Chemistry, LLC v. ADM, Florida Chemical Company, LLC, and Joshua Snively, Texas companion action",
+          "verdict": "pass",
+          "identity": "pass",
+          "outcome_finality": "unresolved",
+          "findings": [
+            "The official Delaware Court of Chancery opinion states that on March 26, 2021 Flotek Parent and Flotek Sub sued the Company, ADM, and Joshua Snively in Harris County, Texas; it describes allegations focused on negotiation of the same terpene agreement.",
+            "The opinion and SEC Q1 disclosure establish the Texas companion action and the 2019 supply agreement as amended in 2020. The contract link is supportable as amended-agreement lineage.",
+            "The specific Texas cause number 2021-18037 appears only in a Trellis petition reproduction; leave the official docket field blank absent clerk confirmation.",
+            "The $1.75m global settlement and Jan. 3, 2022 payment are issuer-reported and include all claims/parties; record once across the Delaware/Texas pair, not as a Texas-specific recovery or clause damages."
+          ],
+          "precise_limits": [
+            "No Texas clerk docket, final dismissal order, or Texas merits decision retrieved; docket number and case-specific finality remain unresolved.",
+            "The Delaware companion opinion is a forum-selection decision, not a Texas damages judgment.",
+            "The global settlement amount is not allocated between the actions or tied to a drafting defect; do not duplicate the amount on this companion case."
+          ],
+          "sources": [
+            {
+              "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+              "title": "Florida Chemical v. Flotek, official Delaware Chancery opinion",
+              "locator": "Factual background states Texas action date, parties, and agreement; pp.7–11 identify 2019 agreement/2020 amendment"
+            },
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/928054/000092805421000085/R20.htm",
+              "title": "Flotek Q1 2021 SEC disclosure",
+              "locator": "Commitments and contingencies; Texas action and Delaware companion"
+            },
+            {
+              "url": "https://trellis.law/doc/59477971/plaintiffs-original-petition",
+              "title": "Trellis indexed petition reproduction",
+              "locator": "Reported cause number only; secondary source"
+            },
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/928054/000092805422000071/R23.htm",
+              "title": "Flotek 2021 Form 10-K",
+              "locator": "Terpene Supply Agreement settlement/payment paragraph; $1.75m paid Jan. 3, 2022"
+            }
+          ]
+        }
+      }
+    ],
+    "independent_challenge": {
+      "contract_id": 383,
+      "linked_case": "Flotek Industries, Inc. and Flotek Chemistry, LLC v. ADM, Florida Chemical Company, LLC, and Joshua Snively, Texas companion action",
+      "verdict": "pass",
+      "identity": "pass",
+      "outcome_finality": "unresolved",
+      "findings": [
+        "The official Delaware Court of Chancery opinion states that on March 26, 2021 Flotek Parent and Flotek Sub sued the Company, ADM, and Joshua Snively in Harris County, Texas; it describes allegations focused on negotiation of the same terpene agreement.",
+        "The opinion and SEC Q1 disclosure establish the Texas companion action and the 2019 supply agreement as amended in 2020. The contract link is supportable as amended-agreement lineage.",
+        "The specific Texas cause number 2021-18037 appears only in a Trellis petition reproduction; leave the official docket field blank absent clerk confirmation.",
+        "The $1.75m global settlement and Jan. 3, 2022 payment are issuer-reported and include all claims/parties; record once across the Delaware/Texas pair, not as a Texas-specific recovery or clause damages."
+      ],
+      "precise_limits": [
+        "No Texas clerk docket, final dismissal order, or Texas merits decision retrieved; docket number and case-specific finality remain unresolved.",
+        "The Delaware companion opinion is a forum-selection decision, not a Texas damages judgment.",
+        "The global settlement amount is not allocated between the actions or tied to a drafting defect; do not duplicate the amount on this companion case."
+      ],
+      "sources": [
+        {
+          "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+          "title": "Florida Chemical v. Flotek, official Delaware Chancery opinion",
+          "locator": "Factual background states Texas action date, parties, and agreement; pp.7–11 identify 2019 agreement/2020 amendment"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/928054/000092805421000085/R20.htm",
+          "title": "Flotek Q1 2021 SEC disclosure",
+          "locator": "Commitments and contingencies; Texas action and Delaware companion"
+        },
+        {
+          "url": "https://trellis.law/doc/59477971/plaintiffs-original-petition",
+          "title": "Trellis indexed petition reproduction",
+          "locator": "Reported cause number only; secondary source"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/928054/000092805422000071/R23.htm",
+          "title": "Flotek 2021 Form 10-K",
+          "locator": "Terpene Supply Agreement settlement/payment paragraph; $1.75m paid Jan. 3, 2022"
+        }
+      ]
+    }
+  },
+  {
+    "contract_id": 394,
+    "status": "verified_match",
+    "search_notes": "Parent verified exact September 23 2016 Alliance Agreement in SEC litigation and July 2025 settlement disclosure. Corrected defendant to AdaptimmuneLLC, forum to Harris County DistrictCourt, and claim to OVER 21000000 USD. Settlement consideration/full payment/dismissal unknown; no damages inference.",
+    "cases": [
+      {
+        "docket": null,
+        "limitations": [
+          "No docket number or court opinion located.",
+          "Settlement consideration and completed payment/dismissal not disclosed in located filings.",
+          "Claimed amount is not a final recovery.",
+          "2025 Q 1 filing Note 16 uses September 26 while LegalProceedings and July 2025 8-K use September 23; originalCUAD is September 23. Court pleadings not retrieved to resolve reporting inconsistency. No final payment confirmation or judicial reasoning located.",
+          "Official Harris County public search requires a registered login. Anonymous source review could not obtain cause number or pleadings; this is an access gap, not evidence of no case."
+        ],
+        "procedural_status": "Settled July 16, 2025; SEC says dismissal conditioned on full payment. Public docket number, amount, and completed payment/dismissal not located.",
+        "docket_url": null,
+        "court": "District Court of Harris County, Texas",
+        "final_amount_status": "unknown",
+        "decision_date": null,
+        "decision_summary": "MD Anderson alleged claims exceeding $21 million excluding fees and costs. Adaptimmune denied and counterclaimed. Parties later settled and released claims; final settlement consideration unknown.",
+        "contract_match_evidence": "CUAD contract 394 is the September 23 2016 strategic alliance among MD Anderson, Adaptimmune LLC and Adaptimmune Limited. Company 2024 10-K and July 16 2025 8-K expressly identify litigation in Harris County concerning that dated Alliance Agreement. No court cause number located.",
+        "amounts": [
+          {
+            "value": "21000000",
+            "currency": "USD",
+            "kind": "claimed",
+            "date": null,
+            "is_final": false,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1621227/000155837025009278/adap-20250716x8k.htm",
+            "locator": "Item 8.01, paragraph 1",
+            "description": "MD Anderson sought OVER 21 millionUSD, excluding fees/costs;21000000 is a lower bound, not exact demand or final recovery. Settlement amount not specified in reviewed disclosure."
+          }
+        ],
+        "source_urls": [
+          "https://www.adaptimmune.com/investors-and-media/sec-filings/all-sec-filings/content/0001558370-25-007571/0001558370-25-007571.pdf",
+          "https://www.adaptimmune.com/investors-and-media/sec-filings/all-sec-filings/content/0001558370-25-011307/0001558370-25-011307.pdf",
+          "https://www.sec.gov/Archives/edgar/data/1621227/000110465916156035/a16-17244_1ex10d11.htm",
+          "https://www.sec.gov/Archives/edgar/data/1621227/000155837025009278/adap-20250716x8k.htm"
+        ],
+        "match_status": "verified",
+        "filed_date": null,
+        "judicial_language": [],
+        "sources": [
+          {
+            "accessed_at": "2026-12-03",
+            "kind": "sec_filing",
+            "url": "https://www.adaptimmune.com/investors-and-media/sec-filings/all-sec-filings/content/0001558370-25-007571/0001558370-25-007571.pdf",
+            "title": "Adaptimmune Q 1 2025 filing",
+            "local_path": null
+          },
+          {
+            "accessed_at": "2026-12-03",
+            "kind": "sec_filing",
+            "url": "https://www.adaptimmune.com/investors-and-media/sec-filings/all-sec-filings/content/0001558370-25-011307/0001558370-25-011307.pdf",
+            "title": "Adaptimmune Q 2 2025 filing",
+            "local_path": null
+          },
+          {
+            "accessed_at": "2026-12-03",
+            "kind": "sec_filing",
+            "url": "https://www.sec.gov/Archives/edgar/data/1621227/000110465916156035/a16-17244_1ex10d11.htm",
+            "title": "Strategic Alliance Agreement Exhibit 10.11",
+            "local_path": null
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1621227/000155837025009278/adap-20250716x8k.htm",
+            "title": "Adaptimmune July 16 2025 Form 8-K, Item 8.01: settlement of MD Anderson litigation",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          },
+          {
+            "url": "https://www.hcdistrictclerk.com/eDocs/Public/Search.aspx?Tab=tabDocket",
+            "title": "Official Harris County docket search: registered login required",
+            "kind": "docket",
+            "accessed_at": "2026-12-03",
+            "access_status": "login_required",
+            "local_path": null
+          }
+        ],
+        "case_name": "The University of Texas M.D. Anderson Cancer Center v. Adaptimmune LLC (SEC-reported litigation)",
+        "clause_links": [],
+        "relationship": "court_litigation",
+        "agreement_scope": "exact_agreement",
+        "docket_verification": "issuer_disclosure_no_docket"
+      }
+    ]
+  },
+  {
+    "contract_id": 494,
+    "status": "verified_match",
+    "search_notes": "Parent compared original CUAD January15 2008 ContentLicense/Marketing/SalesAgreement, Playboy.com/eFashion, with signed SEC FourthAmendment opening and section2.1 explicitly naming Playboy.com v eFashion,09-cv-03657,N.D.Ill. Amountsredacted; withoutprejudice dismissal promised afterpayment, withprejudice conditional on2009royalty paymentbyJan5 2010. No final performance/docketdisposition or dollar amountverified. Blank supplier template450 is not separately identified as litigated.",
+    "cases": [
+      {
+        "case_name": "Playboy.com, Inc. v. eFashion Solutions, LLC",
+        "court": "U.S. District Court, Northern District of Illinois",
+        "docket": "09-cv-03657",
+        "docket_url": "https://dockets.justia.com/docket/illinois/ilndce/1%3A2009cv03657/232478",
+        "match_status": "verified",
+        "contract_match_evidence": "SEC-filed Fourth Amendment expressly amends the January 15, 2008 Content License, Marketing and Sales Agreement and names Playboy.com, Inc. v. eFashion Solutions, LLC, Case No. 09-cv-03657 (N.D. Ill.).",
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1072341/000134100409000449/ex10-2.htm",
+          "https://www.sec.gov/Archives/edgar/data/1072341/000114036109025055/ex10_3.htm",
+          "https://dockets.justia.com/docket/illinois/ilndce/1%3A2009cv03657/232478"
+        ],
+        "sources": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1072341/000114036109025055/ex10_3.htm",
+            "title": "Fourth Amendment to Content License, Marketing and Sales Agreement",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1072341/000134100409000449/ex10-2.htm",
+            "title": "Underlying Jan. 15, 2008 content license, marketing and sales agreement",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          },
+          {
+            "url": "https://dockets.justia.com/docket/illinois/ilndce/1%3A2009cv03657/232478",
+            "title": "Playboy.com v. eFashion Solutions docket",
+            "kind": "docket",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          }
+        ],
+        "decision_date": null,
+        "filed_date": "2009-06-17",
+        "procedural_status": "SEC-filed August26 2009 amendment specifies conditional settlement/dismissal. Exact party/docket/court FJC administrative record reports filingJune17 and terminationSeptember8 2009 with dispositioncode13(settled under existing mapping); signed dismissal and finalpayment not retrieved.",
+        "decision_summary": "The SEC-filed settlement amendment ties the suit to the exact contract and provides for payment of specified past-due amounts and a conditional dismissal. Amounts are redacted. No final judicial decision or public award located.",
+        "judicial_language": [],
+        "amounts": [],
+        "final_amount_status": "undisclosed",
+        "clause_links": [],
+        "limitations": [
+          "Settlement schedule and minimum royalty amounts are omitted in the SEC exhibit under a confidential-treatment request.",
+          "Condition for dismissal with prejudice and final docket entry were not verified; do not treat settlement terms as a final adjudicated amount.",
+          "Parent directly read SEC Fourth Amendment sections1-2; direct docket-page retrieval failed. Filing date, complete docket and successful performance of payment/dismissal conditions were not independently verified.",
+          "FJC administrative metadata corroborates the case and reports termination, but is not a signed dismissal order. Its raw monetary zero is treated as unknown. The codebook mapping was not independently revalidated."
+        ],
+        "proceeding_kind": "court_litigation_settlement_terms",
+        "relationship": "court_litigation",
+        "agreement_scope": "amended_agreement_lineage",
+        "docket_verification": "issuer_disclosure_docket_named",
+        "administrative_docket_observation": {
+          "source": "Retained FJC IDB mirror; CourtListener bulk snapshot2026-09-30",
+          "raw_row_id": "21893508",
+          "court": "ilnd",
+          "office": "1",
+          "docket": "0903657",
+          "plaintiff": "PLAYBOY.COM, INC.",
+          "defendant": "EFASHION SOLUTIONS, LLC",
+          "date_filed": "2009-06-17",
+          "date_terminated": "2009-09-08",
+          "disposition_raw": "13",
+          "amount_received_raw": "0",
+          "amount_interpretation": "unknown",
+          "local_receipt": "data/research/litigation-2026-12-03/playboy-fjc-docket-observation.json"
+        }
+      }
+    ]
+  },
+  {
+    "contract_id": 206,
+    "status": "verified_match",
+    "search_notes": "Expanded review located a court-stamped complaint explicitly identifying the December 27, 2018 OMA and quoting section 1.4. The exact agreement is now linked as named in the complaint; no final damages or proven breach is attributed.",
+    "cases": [
+      {
+        "case_name": "Paul Capital Advisors, L.L.C., et al. v. Holland, et al.",
+        "court": "Delaware Court of Chancery",
+        "docket": "C.A. No. 2022-0167-SG",
+        "docket_url": "https://courts.delaware.gov/Opinions/Download.aspx?id=352450",
+        "match_status": "verified",
+        "contract_match_evidence": "Parent compared CUAD contract 206 and SEC Exhibit 10.3: the December 27, 2018 Orderly Marketing Agreement between GWG Holdings and the Trust Advisors, including section 1.4. The court-stamped complaint in C.A. No. 2022-0167-SG (public version filed March 4, 2022), paragraphs 147 and 150–152, PDF pages 45–46, repeatedly identifies that dated agreement and quotes section 1.4. It alleges failure to retain an investment bank. The official August 29, 2023 opinion concerns the same case and rules on pleading sufficiency across the broader contractual scheme. Agreement identity is established; breach and damages are not adjudicated by these records.",
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1522690/000121390019000219/f8k122818ex10-3_gwgholdings.htm",
+          "https://courts.delaware.gov/Opinions/Download.aspx?id=352450",
+          "https://kansasreflector.com/wp-content/uploads/2022/04/PCAlawsuit.pdf"
+        ],
+        "sources": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1522690/000121390019000219/f8k122818ex10-3_gwgholdings.htm",
+            "title": "GWG Holdings Form 8-K, Exhibit 10.3, Orderly Marketing Agreement",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          },
+          {
+            "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=352450",
+            "title": "Paul Capital Advisors, L.L.C. v. Holland, Letter Opinion",
+            "kind": "opinion",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          },
+          {
+            "url": "https://kansasreflector.com/wp-content/uploads/2022/04/PCAlawsuit.pdf",
+            "title": "Court-stamped public Verified Complaint, March4 2022, paragraphs146–152",
+            "kind": "party_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": "data/research/litigation-2026-12-03/verified-sources/paul-capital-public-complaint-2022.pdf"
+          }
+        ],
+        "decision_date": "2023-08-29",
+        "filed_date": null,
+        "procedural_status": "Letter opinion denied most motions to dismiss remaining contract and tort claims at the pleading stage; discovery and potential summary judgment remained. No final liability or damages outcome established by this opinion.",
+        "decision_summary": "Plaintiffs alleged that a complex transaction left them with $150 million cash for assets they valued at $500 million, after GWG stock and bonds retained by trusts failed to become liquid. The opinion allowed most remaining claims to proceed past dismissal; it did not determine recovery or specifically adjudicate liability under the OMA.",
+        "judicial_language": [
+          {
+            "quote": "I decline to dismiss the contract counts.",
+            "source_url": "https://courts.delaware.gov/Opinions/Download.aspx?id=352450",
+            "locator": "Printed p6 / PDFp6, contractclaims discussion",
+            "clause_type": null
+          }
+        ],
+        "amounts": [],
+        "final_amount_status": "unknown",
+        "clause_links": [],
+        "limitations": [
+          "Complaint allegations are not judicial factual findings. This exact agreement is named and criticized in the complaint, while the court opinion addresses a broader contractual scheme.",
+          "August2023opinion is a pleading-stage decision; final merits, appellate history and contract-specific recovery remain unresolved.",
+          "October2025GWG bankruptcy proposes a separate USD 1.9 million payment to Litigation Trust and withdrawal of USD 400 million proofs of claim. It is not an OMA damages award and is excluded from this case monetary outcomes.",
+          "GWGH was not itself a named defendant in the reviewed complaint; Trust Advisors and other transaction parties were. Agreement relationship does not imply both signatories were adverse parties.",
+          "Complaint paragraph 146 refers to December 31, 2018, while paragraphs 147 and 150–152 repeatedly identify December 27, 2018, matching the SEC agreement and section 1.4. This internal date discrepancy is retained."
+        ],
+        "relationship": "court_litigation",
+        "agreement_scope": "agreement_named_in_complaint",
+        "docket_verification": "court_stamped_complaint_and_official_opinion",
+        "independent_challenge": {
+          "contract_id": 206,
+          "linked_case": "Paul Capital Advisors, L.L.C., et al. v. Holland, et al., Del. Ch. C.A. No. 2022-0167-SG",
+          "verdict": "pass",
+          "identity": "pass",
+          "outcome_finality": "unresolved",
+          "findings": [
+            "Contract-206 opening and SEC Exhibit 10.3 identify the exact Dec. 27, 2018 Orderly Marketing Agreement between GWG Holdings, Inc. and Trust Advisors to Seller Trusts.",
+            "Court-stamped complaint paragraphs 147 and 150–152 name that agreement and quote §1.4; these are allegations that the OMA did not secure a bank, not judicial findings.",
+            "The Aug. 29, 2023 opinion declines dismissal of broader contract counts at the pleading stage and does not decide OMA breach, liability, or damages. GWG Holdings was not a named defendant in the reviewed complaint.",
+            "Current secondary docket index reports active litigation and filings through Apr. 13, 2026. No final merits resolution found in reviewed sources.",
+            "No amount is attributable to this OMA. The complaint's $150m cash and asserted illiquid-stock/bond transaction values are transaction context, not OMA damages or recovery."
+          ],
+          "precise_limits": [
+            "Complaint paragraphs 146–147 conflict on Dec. 31 vs Dec. 27; the executed SEC exhibit and paragraphs 147/150–152 support Dec. 27.",
+            "The complaint is a court-stamped filing mirrored on a non-court host. The official opinion addresses the broader contractual scheme, not the OMA's performance.",
+            "Docket status source is a commercial index, not an official docket extract; finality remains unresolved."
+          ],
+          "sources": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/1522690/000121390019000219/f8k122818ex10-3_gwgholdings.htm",
+              "title": "GWG Holdings 8-K, Exhibit 10.3, executed Orderly Marketing Agreement",
+              "locator": "Opening and §1.4"
+            },
+            {
+              "url": "https://kansasreflector.com/wp-content/uploads/2022/04/PCAlawsuit.pdf",
+              "title": "Court-stamped public Verified Complaint",
+              "locator": "¶¶146–152, PDF pp.45–46; party allegations"
+            },
+            {
+              "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=352450",
+              "title": "Paul Capital Advisors v. Holland, Aug. 29, 2023 Letter Opinion",
+              "locator": "Printed pp.5–7; pleading-stage contract claims"
+            },
+            {
+              "url": "https://www.docketalarm.com/cases/Delaware_State_Court_of_Chancery/2022-0167/Paul_Capital_Advisors_LLC_vs_Murray_T_Holland/",
+              "title": "Secondary docket index",
+              "locator": "Active status; last filing reported Apr. 13, 2026"
+            }
+          ]
+        }
+      }
+    ],
+    "independent_challenge": {
+      "contract_id": 206,
+      "linked_case": "Paul Capital Advisors, L.L.C., et al. v. Holland, et al., Del. Ch. C.A. No. 2022-0167-SG",
+      "verdict": "pass",
+      "identity": "pass",
+      "outcome_finality": "unresolved",
+      "findings": [
+        "Contract-206 opening and SEC Exhibit 10.3 identify the exact Dec. 27, 2018 Orderly Marketing Agreement between GWG Holdings, Inc. and Trust Advisors to Seller Trusts.",
+        "Court-stamped complaint paragraphs 147 and 150–152 name that agreement and quote §1.4; these are allegations that the OMA did not secure a bank, not judicial findings.",
+        "The Aug. 29, 2023 opinion declines dismissal of broader contract counts at the pleading stage and does not decide OMA breach, liability, or damages. GWG Holdings was not a named defendant in the reviewed complaint.",
+        "Current secondary docket index reports active litigation and filings through Apr. 13, 2026. No final merits resolution found in reviewed sources.",
+        "No amount is attributable to this OMA. The complaint's $150m cash and asserted illiquid-stock/bond transaction values are transaction context, not OMA damages or recovery."
+      ],
+      "precise_limits": [
+        "Complaint paragraphs 146–147 conflict on Dec. 31 vs Dec. 27; the executed SEC exhibit and paragraphs 147/150–152 support Dec. 27.",
+        "The complaint is a court-stamped filing mirrored on a non-court host. The official opinion addresses the broader contractual scheme, not the OMA's performance.",
+        "Docket status source is a commercial index, not an official docket extract; finality remains unresolved."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1522690/000121390019000219/f8k122818ex10-3_gwgholdings.htm",
+          "title": "GWG Holdings 8-K, Exhibit 10.3, executed Orderly Marketing Agreement",
+          "locator": "Opening and §1.4"
+        },
+        {
+          "url": "https://kansasreflector.com/wp-content/uploads/2022/04/PCAlawsuit.pdf",
+          "title": "Court-stamped public Verified Complaint",
+          "locator": "¶¶146–152, PDF pp.45–46; party allegations"
+        },
+        {
+          "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=352450",
+          "title": "Paul Capital Advisors v. Holland, Aug. 29, 2023 Letter Opinion",
+          "locator": "Printed pp.5–7; pleading-stage contract claims"
+        },
+        {
+          "url": "https://www.docketalarm.com/cases/Delaware_State_Court_of_Chancery/2022-0167/Paul_Capital_Advisors_LLC_vs_Murray_T_Holland/",
+          "title": "Secondary docket index",
+          "locator": "Active status; last filing reported Apr. 13, 2026"
+        }
+      ]
+    }
+  },
+  {
+    "contract_id": 266,
+    "status": "verified_match",
+    "search_notes": "Original March14 2016 endorsement is expressly identified in the 2022 royalty settlement. USD400,000 paid is confirmed by primary proxy disclosure. A later suit seeks repayment under the successor termination agreement; final net loss unknown.",
+    "cases": [
+      {
+        "case_name": "Lifeway Foods, Inc. / Ludmila Smolyansky endorsement royalty dispute and private settlement",
+        "court": "Private dispute and settlement; no tribunal docket identified",
+        "docket": null,
+        "docket_url": null,
+        "match_status": "verified",
+        "contract_match_evidence": "Original CUAD266 matches SEC Exhibit10.24: Endorsement Agreement dated March14 2016 between Lifeway Foods and Ludmila Smolyansky. Settlement Exhibit10.2, recitals and sections3–5, explicitly names that dated agreement, describes disputed royalty nonpayment, settles for USD400,000 and terminates it. The 2023 proxy separately confirms the lump sum was paid.",
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/814586/000107261316000724/exh10-24_17915.htm",
+          "https://www.sec.gov/Archives/edgar/data/814586/000168316822006336/lifeway_1002.htm",
+          "https://www.sec.gov/Archives/edgar/data/814586/000168316823002759/lifeway_def14a.htm"
+        ],
+        "sources": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/814586/000107261316000724/exh10-24_17915.htm",
+            "kind": "sec_filing",
+            "title": "Original March14 2016 Endorsement Agreement, Exhibit10.24",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/814586/000168316822006336/lifeway_1002.htm",
+            "kind": "sec_filing",
+            "title": "Settlement and Mutual General Release, dated August30 2022, Exhibit10.2",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/814586/000168316823002759/lifeway_def14a.htm",
+            "kind": "sec_filing",
+            "title": "Lifeway 2023 definitive proxy: USD400,000 paid and subsequent repayment suit",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1227847/000168316824005547/lifeway_prec14a.htm",
+            "title": "Concerned Shareholders preliminary consent statement, August13 2024 (non-issuer party filing)",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          }
+        ],
+        "decision_date": null,
+        "filed_date": null,
+        "procedural_status": "The exact original agreement dispute was privately settled and terminated in September 2022; payment of USD 400,000 is confirmed. An April 2023 action sought repayment under the successor termination agreement. An August 2024 shareholder filing reports voluntary dismissal, but a signed dismissal order and any repayment were not retrieved.",
+        "decision_summary": "Ludmila alleged unpaid royalties beginning April2022; Lifeway denied liability. The parties settled the royalty dispute and terminated the March14 2016 agreement for USD400,000. A 2023 proxy confirms payment, but also reports litigation seeking at least USD400,000 back for alleged breach of the successor termination agreement. No court adjudication of the 2016 endorsement terms or final net recovery established.",
+        "judicial_language": [],
+        "amounts": [
+          {
+            "value": "400000",
+            "currency": "USD",
+            "kind": "settled",
+            "date": "2022-09-06",
+            "is_final": false,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/814586/000168316822006336/lifeway_1002.htm",
+            "locator": "Recitals and sections3–5; proxy identifies entry September6 2022",
+            "description": "Settlement sum for disputed royalties and termination; agreement document dated August30 2022, issuer reports entering termination September6. Same obligation as paid event; later repayment suit prevents a final net-loss conclusion."
+          },
+          {
+            "value": "400000",
+            "currency": "USD",
+            "kind": "paid",
+            "date": null,
+            "is_final": false,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/814586/000168316823002759/lifeway_def14a.htm",
+            "locator": "Related-person transactions, Ludmila Endorsement Agreement, line1209",
+            "description": "2023 proxy reports actual lump sum paid; exact payment day unspecified. Later suit sought at least this amount back. Payment is documented; final retained/net amount unknown."
+          }
+        ],
+        "final_amount_status": "unknown",
+        "clause_links": [],
+        "limitations": [
+          "Private settlement text and issuer payment disclosure are not judicial findings. No tribunal docket for the original royalty dispute located.",
+          "April2023 lawsuit concerns successor termination and other agreements; its repayment demand is not another loss or recovery under the 2016 agreement.",
+          "USD400,000 settled and paid events overlap. Final net loss after any clawback is unresolved.",
+          "The August 13, 2024 voluntary-dismissal report comes from the Concerned Shareholders, including the defendants, not from Lifeway or a court order. Final repayment/net economic outcome remains unverified.",
+          "Effective-date discrepancy: the executed agreement and 2022 settlement identify March 14, 2016, while the 2023 proxy describes the same March 14 agreement as effective January 1, 2016. Agreement identity uses the executed agreement and express settlement recitals; the conflicting effective-date description is retained."
+        ],
+        "relationship": "private_settlement",
+        "agreement_scope": "exact_agreement",
+        "docket_verification": "issuer_disclosure_no_docket",
+        "independent_challenge": {
+          "contract_id": 266,
+          "linked_case": "Lifeway Foods, Inc. / Ludmila Smolyansky private royalty dispute and settlement",
+          "verdict": "pass",
+          "identity": "pass",
+          "outcome_finality": "unresolved",
+          "findings": [
+            "The executed March 14, 2016 Endorsement Agreement and Aug. 30, 2022 Settlement Agreement explicitly identify the same parties and agreement; the latter describes a royalty dispute, settles it for $400,000, and terminates the agreement.",
+            "Lifeway's 2022 8-K and 2023 definitive proxy confirm the $400,000 payment. This payment is established, but final net retention is unknown because a later repayment claim was reported.",
+            "The later Cook County action concerned the 2022 settlement/termination and other successor agreements, not a merits claim under the 2016 endorsement terms.",
+            "The 2024 voluntary-dismissal statement appears in a preliminary consent filing marked filed by a party other than the registrant, submitted by the Concerned Shareholders (CIK 1227847). It is not an issuer disclosure, docket record, or signed dismissal order."
+          ],
+          "precise_limits": [
+            "Original agreement and 2022 settlement state March 14, 2016 as the agreement date/effective date; Lifeway's 2023 proxy separately describes the endorsement agreement as effective Jan. 1, 2016. Preserve this source discrepancy while using the executed agreement/settlement for identity.",
+            "No public court docket or signed dismissal order for the successor action was retrieved; no repayment or final net amount is established.",
+            "Do not count the same $400,000 once as settled and again as paid, and do not treat the later repayment demand as an additional loss."
+          ],
+          "case_reviews": [
+            {
+              "case_name": "Private March 2022 royalty dispute and settlement",
+              "verdict": "pass",
+              "reason": "Exact agreement named in executed settlement; payment confirmed by issuer filing."
+            },
+            {
+              "case_name": "Lifeway Foods v. Smolyansky, reported April 2023 successor-agreement action",
+              "verdict": "unresolved",
+              "reason": "Issuer proxy reports filing; dissident preliminary consent filing reports voluntary dismissal, but no court disposition or repayment is verified."
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/814586/000107261316000724/exh10-24_17915.htm",
+              "title": "Lifeway Endorsement Agreement, Exhibit 10.24",
+              "locator": "Opening and §9"
+            },
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/814586/000168316822006336/lifeway_1002.htm",
+              "title": "Settlement Agreement and Mutual General Release",
+              "locator": "Recitals; §§3–5"
+            },
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/814586/000168316822006336/lifeway_8k.htm",
+              "title": "Lifeway 8-K, Sept. 2022",
+              "locator": "Items 1.02 and 9.01"
+            },
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/814586/000168316823002759/lifeway_def14a.htm",
+              "title": "Lifeway 2023 definitive proxy",
+              "locator": "Related-party transactions; reports $400,000 paid"
+            },
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/1227847/000168316824005547/lifeway_prec14a.htm",
+              "title": "Concerned Shareholders preliminary consent statement",
+              "locator": "Cover states filed by party other than registrant; body reports voluntary dismissal"
+            }
+          ]
+        }
+      },
+      {
+        "case_name": "Lifeway Foods, Inc. v. Ludmila Smolyansky and Edward Smolyansky",
+        "court": "Circuit Court of Cook County, Illinois",
+        "docket": null,
+        "docket_url": null,
+        "match_status": "candidate",
+        "contract_match_evidence": "SEC disclosures identify Lifeway's March 14, 2016 Endorsement Agreement with Ludmila Smolyansky and state that it was terminated September 6, 2022 by a separate Termination Agreement. The company filed suit in Cook County on April 14, 2023 alleging breaches of the Settlement Agreement and other separate termination/employment agreements; the original endorsement agreement is background/termination-linked, not shown as the direct claim instrument.",
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/814586/000168316823003074/lifeway_prec14a.htm",
+          "https://www.sec.gov/Archives/edgar/data/814586/000168316824005547/lifeway_prec14a.htm",
+          "https://www.sec.gov/Archives/edgar/data/814586/000168316822006336/lifeway_8k.htm"
+        ],
+        "sources": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/814586/000168316823003074/lifeway_prec14a.htm",
+            "title": "Lifeway Foods 2023 preliminary proxy statement",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/814586/000168316824005547/lifeway_prec14a.htm",
+            "title": "Smolyansky shareholder 2024 preliminary consent statement",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/814586/000168316822006336/lifeway_8k.htm",
+            "title": "Lifeway Foods Form 8-K, September 2022 agreements",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          }
+        ],
+        "decision_date": null,
+        "filed_date": "2023-04-14",
+        "procedural_status": "Lifeway reported that it voluntarily dismissed the April 14, 2023 claims; no merits judgment or damages award found. The assigned Endorsement Agreement had been terminated effective September 6, 2022 by separate agreement.",
+        "decision_summary": "The company alleged breaches of a 2022 Settlement Agreement and related termination/employment agreements. An SEC-filed 2024 consent statement says the company subsequently voluntarily dismissed its claims. No final amount disclosed in reviewed sources.",
+        "judicial_language": [],
+        "amounts": [],
+        "final_amount_status": "unknown",
+        "clause_links": [],
+        "limitations": [
+          "No court docket, opinion, or final order was located in the reviewed public sources.",
+          "The lawsuit's stated claims concerned different 2022 agreements; the 2016 Endorsement Agreement is linked as termination context only.",
+          "No monetary disposition identified.",
+          "The April2023 court action expressly alleges breach of the 2022 Endorsement Termination Agreement and seeks repayment of at least USD400,000. It is retained as a successor-agreement lead, not an adjudication under CUAD2016originalterms.",
+          "Effective-date discrepancy: the executed agreement and 2022 settlement identify March 14, 2016, while the 2023 proxy describes the same March 14 agreement as effective January 1, 2016. Agreement identity uses the executed agreement and express settlement recitals; the conflicting effective-date description is retained."
+        ],
+        "relationship": "successor_agreement_litigation",
+        "agreement_scope": "successor_settlement_agreement",
+        "independent_challenge": {
+          "contract_id": 266,
+          "linked_case": "Lifeway Foods, Inc. / Ludmila Smolyansky private royalty dispute and settlement",
+          "verdict": "pass",
+          "identity": "pass",
+          "outcome_finality": "unresolved",
+          "findings": [
+            "The executed March 14, 2016 Endorsement Agreement and Aug. 30, 2022 Settlement Agreement explicitly identify the same parties and agreement; the latter describes a royalty dispute, settles it for $400,000, and terminates the agreement.",
+            "Lifeway's 2022 8-K and 2023 definitive proxy confirm the $400,000 payment. This payment is established, but final net retention is unknown because a later repayment claim was reported.",
+            "The later Cook County action concerned the 2022 settlement/termination and other successor agreements, not a merits claim under the 2016 endorsement terms.",
+            "The 2024 voluntary-dismissal statement appears in a preliminary consent filing marked filed by a party other than the registrant, submitted by the Concerned Shareholders (CIK 1227847). It is not an issuer disclosure, docket record, or signed dismissal order."
+          ],
+          "precise_limits": [
+            "Original agreement and 2022 settlement state March 14, 2016 as the agreement date/effective date; Lifeway's 2023 proxy separately describes the endorsement agreement as effective Jan. 1, 2016. Preserve this source discrepancy while using the executed agreement/settlement for identity.",
+            "No public court docket or signed dismissal order for the successor action was retrieved; no repayment or final net amount is established.",
+            "Do not count the same $400,000 once as settled and again as paid, and do not treat the later repayment demand as an additional loss."
+          ],
+          "case_reviews": [
+            {
+              "case_name": "Private March 2022 royalty dispute and settlement",
+              "verdict": "pass",
+              "reason": "Exact agreement named in executed settlement; payment confirmed by issuer filing."
+            },
+            {
+              "case_name": "Lifeway Foods v. Smolyansky, reported April 2023 successor-agreement action",
+              "verdict": "unresolved",
+              "reason": "Issuer proxy reports filing; dissident preliminary consent filing reports voluntary dismissal, but no court disposition or repayment is verified."
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/814586/000107261316000724/exh10-24_17915.htm",
+              "title": "Lifeway Endorsement Agreement, Exhibit 10.24",
+              "locator": "Opening and §9"
+            },
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/814586/000168316822006336/lifeway_1002.htm",
+              "title": "Settlement Agreement and Mutual General Release",
+              "locator": "Recitals; §§3–5"
+            },
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/814586/000168316822006336/lifeway_8k.htm",
+              "title": "Lifeway 8-K, Sept. 2022",
+              "locator": "Items 1.02 and 9.01"
+            },
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/814586/000168316823002759/lifeway_def14a.htm",
+              "title": "Lifeway 2023 definitive proxy",
+              "locator": "Related-party transactions; reports $400,000 paid"
+            },
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/1227847/000168316824005547/lifeway_prec14a.htm",
+              "title": "Concerned Shareholders preliminary consent statement",
+              "locator": "Cover states filed by party other than registrant; body reports voluntary dismissal"
+            }
+          ]
+        }
+      }
+    ],
+    "independent_challenge": {
+      "contract_id": 266,
+      "linked_case": "Lifeway Foods, Inc. / Ludmila Smolyansky private royalty dispute and settlement",
+      "verdict": "pass",
+      "identity": "pass",
+      "outcome_finality": "unresolved",
+      "findings": [
+        "The executed March 14, 2016 Endorsement Agreement and Aug. 30, 2022 Settlement Agreement explicitly identify the same parties and agreement; the latter describes a royalty dispute, settles it for $400,000, and terminates the agreement.",
+        "Lifeway's 2022 8-K and 2023 definitive proxy confirm the $400,000 payment. This payment is established, but final net retention is unknown because a later repayment claim was reported.",
+        "The later Cook County action concerned the 2022 settlement/termination and other successor agreements, not a merits claim under the 2016 endorsement terms.",
+        "The 2024 voluntary-dismissal statement appears in a preliminary consent filing marked filed by a party other than the registrant, submitted by the Concerned Shareholders (CIK 1227847). It is not an issuer disclosure, docket record, or signed dismissal order."
+      ],
+      "precise_limits": [
+        "Original agreement and 2022 settlement state March 14, 2016 as the agreement date/effective date; Lifeway's 2023 proxy separately describes the endorsement agreement as effective Jan. 1, 2016. Preserve this source discrepancy while using the executed agreement/settlement for identity.",
+        "No public court docket or signed dismissal order for the successor action was retrieved; no repayment or final net amount is established.",
+        "Do not count the same $400,000 once as settled and again as paid, and do not treat the later repayment demand as an additional loss."
+      ],
+      "case_reviews": [
+        {
+          "case_name": "Private March 2022 royalty dispute and settlement",
+          "verdict": "pass",
+          "reason": "Exact agreement named in executed settlement; payment confirmed by issuer filing."
+        },
+        {
+          "case_name": "Lifeway Foods v. Smolyansky, reported April 2023 successor-agreement action",
+          "verdict": "unresolved",
+          "reason": "Issuer proxy reports filing; dissident preliminary consent filing reports voluntary dismissal, but no court disposition or repayment is verified."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/814586/000107261316000724/exh10-24_17915.htm",
+          "title": "Lifeway Endorsement Agreement, Exhibit 10.24",
+          "locator": "Opening and §9"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/814586/000168316822006336/lifeway_1002.htm",
+          "title": "Settlement Agreement and Mutual General Release",
+          "locator": "Recitals; §§3–5"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/814586/000168316822006336/lifeway_8k.htm",
+          "title": "Lifeway 8-K, Sept. 2022",
+          "locator": "Items 1.02 and 9.01"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/814586/000168316823002759/lifeway_def14a.htm",
+          "title": "Lifeway 2023 definitive proxy",
+          "locator": "Related-party transactions; reports $400,000 paid"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1227847/000168316824005547/lifeway_prec14a.htm",
+          "title": "Concerned Shareholders preliminary consent statement",
+          "locator": "Cover states filed by party other than registrant; body reports voluntary dismissal"
+        }
+      ]
+    }
+  },
+  {
+    "contract_id": 243,
+    "status": "candidate_match",
+    "search_notes": "Expanded primary-source review confirms reported JV settlement payments and accounting discrepancies. Exact November2002 versus July2003 contract identity remains unresolved; all monetary events are candidate-only and no agreement edge is published.",
+    "cases": [
+      {
+        "case_name": "Valence Technology, Inc.–Baoding Fengfan joint-venture dispute",
+        "court": "Private dispute; issuer said it was preparing for arbitration in Singapore; no tribunal/docket identified",
+        "docket": null,
+        "docket_url": null,
+        "match_status": "candidate",
+        "contract_match_evidence": "The SEC-filed Quantify contract version is signed Nov. 8, 2002 (https://www.sec.gov/Archives/edgar/data/885551/000101143803000057/exhibit_10-3.txt, signature lines 1574–1587). Valence 2004 Form 10-Q and 2005–2007 filings identify a Fengfan JV dispute/enforcement action and settlement, but refer generically to the joint venture agreement. SEC exhibit indexes separately list a Joint Venture Contract dated July 8, 2003 (https://www.sec.gov/Archives/edgar/data/885551/000101143803000317/form_10-q.txt, Exhibit 10.1). No source bridges the 2002 Quantify version to the dispute rather than that later contract.",
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/885551/000101143803000057/exhibit_10-3.txt",
+          "https://www.sec.gov/Archives/edgar/data/885551/000101143804000259/form_10-q.txt",
+          "https://www.sec.gov/Archives/edgar/data/885551/000092153005000435/valence_form10ka-062105.txt",
+          "https://www.sec.gov/Archives/edgar/data/885551/000101143807000340/form_10k-valence.txt"
+        ],
+        "sources": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/885551/000101143803000057/exhibit_10-3.txt",
+            "title": "Valence Technology 10-Q Ex. 10.3 Joint Venture Contract",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/885551/000101143804000259/form_10-q.txt",
+            "title": "Valence Technology Form 10-Q, Note 14",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/885551/000092153005000435/valence_form10ka-062105.txt",
+            "title": "Valence Technology Form 10-K/A",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/885551/000101143807000340/form_10k-valence.txt",
+            "title": "Valence Technology Form 10-K",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          }
+        ],
+        "decision_date": null,
+        "filed_date": null,
+        "procedural_status": "In March 2004 Valence notified Fengfan of termination for alleged breach; by June 30, 2004 Valence said it was preparing for arbitration in Singapore and liquidation under PRC law. Parties settled Nov. 17, 2004, agreeing to dissolve the JV and settle remaining obligations. No arbitration proceeding, award, court, or docket identified. The 2007 filing confirms final $67,325 compensation payment made and all equipment purchases completed.",
+        "decision_summary": "Contract dispute followed operational/control conflict in the joint venture. The parties settled and dissolved the JV before any located merits ruling; no award/damages recovery for Valence was reported.",
+        "judicial_language": [],
+        "amounts": [
+          {
+            "value": "224417",
+            "currency": "USD",
+            "kind": "settled",
+            "date": "2004-11-17",
+            "is_final": true,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/885551/000101143807000340/form_10k-valence.txt",
+            "locator": "MD&A, Joint Venture: compensation and dissolution paragraph",
+            "description": "Compensation payment obligation in JV settlement; later filing reports $157,092 plus $67,325 final amount paid."
+          },
+          {
+            "value": "157092",
+            "currency": "USD",
+            "kind": "paid",
+            "date": null,
+            "is_final": true,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/885551/000101143807000340/form_10k-valence.txt",
+            "locator": "MD&A, Joint Venture: compensation and dissolution paragraph",
+            "description": "Compensation payments reported made before final dissolution."
+          },
+          {
+            "value": "67325",
+            "currency": "USD",
+            "kind": "paid",
+            "date": null,
+            "is_final": true,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/885551/000101143807000340/form_10k-valence.txt",
+            "locator": "MD&A, Joint Venture: compensation and dissolution paragraph",
+            "description": "Final compensation payment reported made upon final dissolution."
+          },
+          {
+            "value": "275583",
+            "currency": "USD",
+            "kind": "settlement_component",
+            "date": null,
+            "is_final": false,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/885551/000101143807000340/form_10k-valence.txt",
+            "locator": "MD&A, Joint Venture: compensation and dissolution paragraph",
+            "description": "Equipment purchases required under settlement, reported completed; cash payment total is not separately confirmed and this is not damages or recovery."
+          },
+          {
+            "value": "224217",
+            "currency": "USD",
+            "kind": "accounting_charge",
+            "date": null,
+            "is_final": false,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/885551/000101143807000340/form_10k-valence.txt",
+            "locator": "MD&A, Joint Venture, compensation paragraph",
+            "description": "Reported fiscal2005 settlement charge; differs by USD200 from the disclosed compensation obligation. Accounting entry, not a second payment."
+          },
+          {
+            "value": "108075",
+            "currency": "USD",
+            "kind": "accounting_gain",
+            "date": null,
+            "is_final": false,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/885551/000101143807000340/form_10k-valence.txt",
+            "locator": "MD&A, Joint Venture, final dissolution paragraph",
+            "description": "Accounting credit reported for2006 dissolution. Not additional recovery or cash."
+          }
+        ],
+        "final_amount_status": "disclosed",
+        "clause_links": [],
+        "limitations": [
+          "No public docket, arbitration proceeding, tribunal, or judicial language located; Singapore arbitration was being prepared for, not reported as completed.",
+          "Settlement compensation is distinct from equipment purchases; do not sum them as damages/recovery.",
+          "SEC filing contains an accounting charge of $224,217 despite stated $224,417 compensation and later a $108,075 accounting credit; they are not additional payments.",
+          "Version ambiguity is material: the 2004 dispute/settlement may relate to the separately listed July 8, 2003 contract, not the Nov. 8, 2002 Quantify version. Payment facts remain candidate-only.",
+          "Payment sources independently checked, but no primary source bridges the 2002 inventory version to the separately indexed 2003 contract. No direct graph edge published."
+        ],
+        "relationship": "private_dispute_version_unresolved",
+        "agreement_scope": "version_unresolved",
+        "docket_verification": "issuer_disclosures_no_docket"
+      }
+    ]
+  },
+  {
+    "contract_id": 182,
+    "status": "verified_match",
+    "search_notes": "Executed SEC settlement expressly identifies the January 9, 2020 CDA and both federal proceedings. The program-transfer, ownership and lien dispute is verified. USD 32.9 million gross cash payment is confirmed, while the USD 120 million secured claim was satisfied with assets. Final net economic outcome remains unknown.",
+    "cases": [
+      {
+        "docket_url": null,
+        "match_status": "verified",
+        "contract_match_evidence": "CUAD182 identifies PhaseBio Pharmaceuticals Inc. and SFJ Pharmaceuticals X, Ltd., effective January 9, 2020. Executed January 13, 2023 SEC settlement recitals identify that exact CDA, sections 3.20, 7 and 11.1.1.4, the EDPA suit 2:22-cv-04027 and Delaware adversary 22-50456. The dispute concerned going-concern-triggered program transfer, trial-data ownership, lien validity and equity recharacterization; agreement identity does not establish a defective-clause finding.",
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1169245/000116924523000002/phasebio_sfj-settlementa.htm",
+          "https://www.sec.gov/Archives/edgar/data/1169245/000116924523000002/sfj-pbxprogramtransferag.htm",
+          "https://www.sec.gov/Archives/edgar/data/1169245/000119312524178615/d854608dex21.htm"
+        ],
+        "sources": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1169245/000116924523000002/phasebio_sfj-settlementa.htm",
+            "title": "Executed January 13, 2023 settlement; exact CDA and both proceedings",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1169245/000116924523000002/sfj-pbxprogramtransferag.htm",
+            "title": "Executed January 13, 2023 Program Transfer Agreement",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1169245/000119312524178615/d854608dex21.htm",
+            "title": "Court-filed 2024 plan, reproduced in SEC exhibit; closing and cash payment",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          }
+        ],
+        "decision_date": null,
+        "procedural_status": "Settlement and asset transfer closed January 13, 2023. The court-filed 2024 plan reports the adversary was jointly dismissed with prejudice January 23, 2023. The actual signed approval/dismissal orders have not yet been independently retrieved; later royalty and administrative-claim arrangements remain relevant.",
+        "decision_summary": "SFJ asserted a right to the bentracimab program after PhaseBio's going-concern notice under CDA section 3.20. PhaseBio disputed ownership, liens and enforceability, including an ipso-facto defense. Settlement recognized a USD 120 million secured claim satisfied by asset transfer and USD 32.9 million cash consideration from SFJ. The 2024 plan confirms that gross cash payment, including direct DIP-lender payoff. These figures are not additive damages; net cash retained by PhaseBio and future royalty economics remain unresolved.",
+        "judicial_language": [],
+        "amounts": [
+          {
+            "value": "120000000",
+            "currency": "USD",
+            "kind": "settlement_component",
+            "date": "2023-01-13",
+            "is_final": false,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1169245/000116924523000002/phasebio_sfj-settlementa.htm",
+            "locator": "Settlement section 1(a)(ii), 1(c)(i)",
+            "description": "Allowed secured claim recognized in the settlement and satisfied by asset transfer. This is not a damages award or cash payment."
+          },
+          {
+            "value": "32900000",
+            "currency": "USD",
+            "kind": "paid",
+            "date": "2023-01-13",
+            "is_final": false,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1169245/000119312524178615/d854608dex21.htm",
+            "locator": "Definition 222 (SFJ Consideration); sale-closing history; treatment of DIP claims",
+            "description": "The court-filed plan confirms SFJ cash consideration paid at closing, inclusive of the direct DIP-lender payoff. Gross transaction cash, not damages or net cash retained by PhaseBio. Interim funding and offsets overlap this amount; do not add them."
+          }
+        ],
+        "final_amount_status": "unknown",
+        "clause_links": [],
+        "limitations": [
+          "Executed SEC settlement and court-filed plan establish the exact agreement and proceedings. Party recitals are not judicial findings on the merits.",
+          "USD 120 million is a secured claim satisfied by assets, not a cash damages award. USD 32.9 million includes a direct DIP-lender payoff; it is not all cash retained by PhaseBio.",
+          "Later 2024 administrative-claim and royalty arrangements are not additional adjudicated damages under the 2020 CDA. Final net economic outcome is unquantified.",
+          "Signed approval and dismissal orders are not yet retrieved; no proposed-order language is quoted as a judge's decision."
+        ],
+        "relationship": "court_litigation",
+        "agreement_scope": "exact_agreement",
+        "docket_verification": "executed_settlement_and_court_filed_plan",
+        "monetary_group": "phasebio-sfj-2023-transaction",
+        "case_name": "SFJ Pharmaceuticals X, Ltd. v. PhaseBio Pharmaceuticals, Inc.",
+        "court": "U.S. District Court for the Eastern District of Pennsylvania",
+        "docket": "2:22-cv-04027",
+        "filed_date": "2022-10-07"
+      },
+      {
+        "docket_url": null,
+        "match_status": "verified",
+        "contract_match_evidence": "CUAD182 identifies PhaseBio Pharmaceuticals Inc. and SFJ Pharmaceuticals X, Ltd., effective January 9, 2020. Executed January 13, 2023 SEC settlement recitals identify that exact CDA, sections 3.20, 7 and 11.1.1.4, the EDPA suit 2:22-cv-04027 and Delaware adversary 22-50456. The dispute concerned going-concern-triggered program transfer, trial-data ownership, lien validity and equity recharacterization; agreement identity does not establish a defective-clause finding.",
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1169245/000116924523000002/phasebio_sfj-settlementa.htm",
+          "https://www.sec.gov/Archives/edgar/data/1169245/000116924523000002/sfj-pbxprogramtransferag.htm",
+          "https://www.sec.gov/Archives/edgar/data/1169245/000119312524178615/d854608dex21.htm"
+        ],
+        "sources": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1169245/000116924523000002/phasebio_sfj-settlementa.htm",
+            "title": "Executed January 13, 2023 settlement; exact CDA and both proceedings",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1169245/000116924523000002/sfj-pbxprogramtransferag.htm",
+            "title": "Executed January 13, 2023 Program Transfer Agreement",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1169245/000119312524178615/d854608dex21.htm",
+            "title": "Court-filed 2024 plan, reproduced in SEC exhibit; closing and cash payment",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          }
+        ],
+        "decision_date": null,
+        "procedural_status": "Settlement and asset transfer closed January 13, 2023. The court-filed 2024 plan reports the adversary was jointly dismissed with prejudice January 23, 2023. The actual signed approval/dismissal orders have not yet been independently retrieved; later royalty and administrative-claim arrangements remain relevant.",
+        "decision_summary": "SFJ asserted a right to the bentracimab program after PhaseBio's going-concern notice under CDA section 3.20. PhaseBio disputed ownership, liens and enforceability, including an ipso-facto defense. Settlement recognized a USD 120 million secured claim satisfied by asset transfer and USD 32.9 million cash consideration from SFJ. The 2024 plan confirms that gross cash payment, including direct DIP-lender payoff. These figures are not additive damages; net cash retained by PhaseBio and future royalty economics remain unresolved.",
+        "judicial_language": [],
+        "amounts": [],
+        "final_amount_status": "unknown",
+        "clause_links": [],
+        "limitations": [
+          "Executed SEC settlement and court-filed plan establish the exact agreement and proceedings. Party recitals are not judicial findings on the merits.",
+          "USD 120 million is a secured claim satisfied by assets, not a cash damages award. USD 32.9 million includes a direct DIP-lender payoff; it is not all cash retained by PhaseBio.",
+          "Later 2024 administrative-claim and royalty arrangements are not additional adjudicated damages under the 2020 CDA. Final net economic outcome is unquantified.",
+          "Signed approval and dismissal orders are not yet retrieved; no proposed-order language is quoted as a judge's decision."
+        ],
+        "relationship": "court_litigation",
+        "agreement_scope": "exact_agreement",
+        "docket_verification": "executed_settlement_and_court_filed_plan",
+        "monetary_group": "phasebio-sfj-2023-transaction",
+        "case_name": "PhaseBio Pharmaceuticals, Inc. v. SFJ Pharmaceuticals X, Ltd. (bankruptcy adversary)",
+        "court": "U.S. Bankruptcy Court for the District of Delaware",
+        "docket": "22-50456 (LSS)",
+        "filed_date": "2022-10-31"
+      }
+    ]
+  },
+  {
+    "contract_id": 309,
+    "status": "candidate_match",
+    "search_notes": "FJC caption search found a United National Bank/BISYS action, but the bank entity and underlying agreement remain unresolved. The corpus item is only a1999outsourcing announcement. This is retained as a candidate, not a direct graph link and not proof of absence.",
+    "cases": [
+      {
+        "case_name": "United National Bank v. BISYS, Inc. (bank identity unresolved)",
+        "court": "U.S. District Court for the Eastern District of North Carolina",
+        "docket": null,
+        "reported_docket": "FJC office5, raw0100119; normalized5:01-cv-00119, official case copy not retrieved",
+        "docket_url": null,
+        "match_status": "candidate",
+        "contract_match_evidence": "FJC raw row19997661 identifies United National Bank v BISYS in EDNC in2001. CUAD309 is a February18 1999 press release from Bridgewater,NJ United National Bancorp, not executed agreement text. A same-named bank also existed in Fayetteville,NC; that fact alone does not establish which bank was the plaintiff. No retrieved pleading or party address identifies the announced agreement as the subject of this suit.",
+        "sources": [
+          {
+            "url": "https://com-courtlistener-storage.s3-us-west-2.amazonaws.com/bulk-data/fjc-integrated-database-2026-09-30.csv.bz2",
+            "kind": "administrative_data",
+            "title": "FJC retained civil-case mirror, row19997661; caption and docket metadata",
+            "accessed_at": "2026-12-03",
+            "local_path": "data/research/litigation-2026-12-03/fjc-review-leads-07-12.json"
+          }
+        ],
+        "source_urls": [
+          "https://com-courtlistener-storage.s3-us-west-2.amazonaws.com/bulk-data/fjc-integrated-database-2026-09-30.csv.bz2"
+        ],
+        "decision_date": null,
+        "filed_date": "2001-02-15",
+        "procedural_status": "Administrative data reports terminationSeptember19 2001 and rawdisposition13; actual court docket, agreement identity and payment outcome not retrieved.",
+        "decision_summary": "Retained solely as an unresolved caption lead. Same-name bank entities and an announcement-only corpus document prevent exact linkage. No court finding or monetary recovery assigned.",
+        "judicial_language": [],
+        "amounts": [],
+        "final_amount_status": "unknown",
+        "clause_links": [],
+        "limitations": [
+          "Court location and an OCC record of a same-named NorthCarolina bank do not prove plaintiff domicile or identity in this particular case.",
+          "Original CUAD text is a press release; February18 1999 is its announcement date, not proven execution date.",
+          "Raw monetary0 is unknown, not zero loss. Required next evidence is the complaint, party address/charter or a dated contract exhibit."
+        ],
+        "relationship": "court_litigation_candidate",
+        "agreement_scope": "party_and_version_unresolved",
+        "docket_verification": "administrative_record_only"
+      }
+    ]
+  }
+]

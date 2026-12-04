@@ -1,0 +1,175 @@
+[
+  {
+    "case_key": "wood-v-duff-gordon-1917",
+    "search_groups": [
+      {
+        "queries": [
+          "Wood v Lucy Lady Duff-Gordon 118 N.E. 214 New York Court of Appeals opinion official best efforts exclusivity",
+          "Wood v Lucy Lady Duff-Gordon 118 N.E. 214 official opinion New York Court of Appeals 1917",
+          "Bloor v Falstaff Brewing Corp 601 F.2d 609 2d Cir 1979 opinion royalties damages primary",
+          "American Broadcasting Cos. v. Wolf 52 N.Y.2d 394 1981 opinion exclusive contract"
+        ],
+        "result_urls": [
+          "https://www.nycourts.gov/ctapps/news/1917-2017Brochure-website.pdf#page=7",
+          "https://www.nycourts.gov/ctapps/news/Wood%20v%20Lucy.pdf#page=43"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Merged web response exposed official New York Court of Appeals history and a court anniversary brochure describing Wood v. Lucy as an exclusive endorsement agreement. URLs retained as group leads; this group alone does not assign each URL to a particular query."
+      },
+      {
+        "queries": [
+          "site:nycourts.gov/reporter \"Wood v. Lucy, Lady Duff-Gordon\" 222 N.Y. 88",
+          "site:nycourts.gov/ctapps \"Wood, Plaintiff-Appellant\" \"Lady Duff-Gordon\" Court Appeals opinion",
+          "\"Wood v Lucy\" \"222 N.Y. 88\" official opinion text",
+          "Wood v Lucy Lady Duff-Gordon 118 N.E. 214 full text court opinion"
+        ],
+        "result_urls": [
+          "https://www.nycourts.gov/reporter/archives/wood_lucy.htm",
+          "https://sites.oxy.edu/whitney/xaccess/ec357/cases/contract/wood_v_duff-gordon.htm"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Merged web response returned the official New York Court of Appeals Reporter page (222 N.Y. 88) and a secondary text mirror. Official page confirms the Dec. 4, 1917 decision, exclusive agency and profit share. Results retained as group leads, not per-query proof."
+      }
+    ],
+    "opened_sources": [
+      {
+        "url": "https://www.nycourts.gov/reporter/archives/wood_lucy.htm",
+        "title": "Wood v. Duff-Gordon, 222 N.Y. 88",
+        "kind": "opinion",
+        "locator": "Lines 10-28; 222 N.Y. at 90-91",
+        "observation": "Official Court of Appeals reporter page confirms decision date and holding that reasonable efforts were implied from the exclusive agency and profit/revenue share; no damages were decided."
+      }
+    ]
+  },
+  {
+    "case_key": "siga-v-pharmathene-2015",
+    "search_groups": [
+      {
+        "queries": [
+          "site:courts.delaware.gov/opinions SIGA PharmAthene 2013 opinion good faith negotiation",
+          "site:courts.delaware.gov/opinions SIGA PharmAthene 2015 20 2015 opinion",
+          "site:sec.gov SIGA PharmAthene $83.9 million paid November 16 2016 fully satisfied judgment"
+        ],
+        "result_urls": [
+          "https://courts.delaware.gov/opinions/download.aspx?ID=189780",
+          "https://courts.delaware.gov/opinions/download.aspx?ID=234170",
+          "https://www.sec.gov/Archives/edgar/data/1010086/000101008617000005/siga-20161231x10k.htm"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Official Delaware opinions for 2013 and 2015 appeals surfaced; SEC Form 10-K reports approx. $195m judgment and $217m aggregate payment fully satisfying it. Grouped URLs are leads; no individual query attribution."
+      }
+    ],
+    "opened_sources": [
+      {
+        "url": "https://courts.delaware.gov/opinions/download.aspx?ID=234170",
+        "title": "SIGA v. PharmAthene, No. 20, 2015",
+        "kind": "opinion",
+        "locator": "pp. 1-3",
+        "observation": "Official Delaware Supreme Court opinion affirms Chancery remand award; describes $113m expectation damages component."
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1010086/000101008617000005/siga-20161231x10k.htm",
+        "title": "SIGA 2016 Form 10-K",
+        "kind": "sec_filing",
+        "locator": "Legal Proceedings, lines 219-222",
+        "observation": "Issuer reports approx. $195m final judgment including prejudgment interest and $217m aggregate paid through Nov. 16, 2016 including postjudgment interest."
+      }
+    ]
+  },
+  {
+    "case_key": "rolland-rang-v-valleau-1999",
+    "search_groups": [
+      {
+        "queries": [
+          "\"Rolland Rang\" \"Valleau\" Michigan Court of Appeals 30,000 right of first refusal"
+        ],
+        "result_urls": [
+          "https://www.courts.michigan.gov/siteassets/case-documents/uploads/opinions/final/coa/19990223_C205235%280029%29_205235.OPN.PDF"
+        ],
+        "result_scope": "attributed_search_result",
+        "observation": "Targeted search returned the official Michigan Court of Appeals No. 205235 opinion PDF."
+      }
+    ],
+    "opened_sources": [
+      {
+        "url": "https://www.courts.michigan.gov/siteassets/case-documents/uploads/opinions/final/coa/19990223_C205235%280029%29_205235.OPN.PDF",
+        "title": "Rolland Rang v. Valleau, Court of Appeals No. 205235",
+        "kind": "opinion",
+        "locator": "pp. 1-2",
+        "observation": "Official opinion states trial court found breach of the right-of-first-refusal addendum, awarded $30,000, and appellate court affirmed."
+      }
+    ]
+  },
+  {
+    "case_key": "bloor-v-falstaff-1979",
+    "search_groups": [
+      {
+        "queries": [
+          "Bloor v Falstaff Brewing 601 F.2d 609 2d Cir 1979 full opinion best efforts official"
+        ],
+        "result_urls": [
+          "https://openjurist.org/601/f2d/609/bloor-v-falstaff-brewing-corporation"
+        ],
+        "result_scope": "attributed_search_result",
+        "observation": "Search located full reported opinion text on OpenJurist, including original docket nos. 78-7451/7465; no court-hosted historical opinion surfaced."
+      }
+    ],
+    "opened_sources": [
+      {
+        "url": "https://openjurist.org/601/f2d/609/bloor-v-falstaff-brewing-corporation",
+        "title": "Bloor v. Falstaff Brewing Corp., 601 F.2d 609",
+        "kind": "opinion",
+        "locator": "paras. 1-4, 18-27",
+        "observation": "Opinion states asset purchase and royalty terms; affirms best-efforts breach and lost-royalty methodology, rejects separate discontinuance liquidated-damages theory, and concludes 'The judgment is affirmed.' It states no final award amount."
+      }
+    ]
+  },
+  {
+    "case_key": "american-broadcasting-v-wolf-1981",
+    "search_groups": [
+      {
+        "queries": [
+          "American Broadcasting Companies Inc v Wolf 52 N.Y.2d 394 full opinion court 1981"
+        ],
+        "result_urls": [
+          "https://www.neochart.com/catalog/cases/ny-2d/volume_52/0394_01/index.html"
+        ],
+        "result_scope": "attributed_search_result",
+        "observation": "Search located full opinion text on a secondary case-text host; page identifies the New York Court of Appeals, date 1981-04-02, and citation 52 N.Y.2d 394. No official reporter text found in the searches."
+      }
+    ],
+    "opened_sources": [
+      {
+        "url": "https://www.neochart.com/catalog/cases/ny-2d/volume_52/0394_01/index.html",
+        "title": "American Broadcasting Companies, Inc. v. Wolf, 52 N.Y.2d 394",
+        "kind": "opinion",
+        "locator": "sections I and IV",
+        "observation": "Text states the negotiation and right-of-first-refusal terms, finds breach of good-faith negotiations, denies injunction after expiration, and leaves monetary relief open; no damages determined."
+      }
+    ]
+  },
+  {
+    "case_key": "brown-v-cara-2005",
+    "search_groups": [
+      {
+        "queries": [
+          "Brown v Cara 420 F.3d 148 full opinion MOU negotiation good faith"
+        ],
+        "result_urls": [
+          "https://openjurist.org/420/f3d/148/brown-v-cara-04-5968-cv"
+        ],
+        "result_scope": "attributed_search_result",
+        "observation": "Search located full Second Circuit opinion text, citation, and docket on OpenJurist."
+      }
+    ],
+    "opened_sources": [
+      {
+        "url": "https://openjurist.org/420/f3d/148/brown-v-cara-04-5968-cv",
+        "title": "Brown v. Cara, 420 F.3d 148",
+        "kind": "opinion",
+        "locator": "paras. 1, 45-56",
+        "observation": "Opinion identifies docket No. 04-5968-CV and date; holds the MOU required good-faith negotiation within its framework, but remands on disputed facts. No breach damages resolved."
+      }
+    ]
+  }
+]

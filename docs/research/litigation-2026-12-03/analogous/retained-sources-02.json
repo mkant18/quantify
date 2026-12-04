@@ -1,0 +1,62 @@
+[
+  {
+    "retrieved_on": "2026-12-03",
+    "title": "meso-scale-roche-reverse-triangular-merger",
+    "host_note": "official Delaware courts PDF",
+    "url": "https://courts.delaware.gov/opinions/download.aspx?ID=185600",
+    "sha256": "BF60DA366BAA59A65BC004FD6137D51CD86ED2DFECAEEE5797426C9E24B071BD",
+    "bytes": 413556,
+    "local_path": "M:\\Coding_Projects\\quantify\\data\\research\\litigation-2026-12-03\\analogous\\verified-sources\\meso-scale-roche-reverse-triangular-merger.pdf",
+    "case_key": "meso-scale-roche-reverse-triangular-merger"
+  },
+  {
+    "retrieved_on": "2026-12-03",
+    "title": "cincom-novelis-software-license-merger",
+    "host_note": "official Sixth Circuit PDF",
+    "url": "https://www.opn.ca6.uscourts.gov/opinions.pdf/09a0346p-06.pdf",
+    "sha256": "8058E7B34180E933EA57B21077A1B0A3B7804C61DF02EED42B679873A6E8F410",
+    "bytes": 39836,
+    "local_path": "M:\\Coding_Projects\\quantify\\data\\research\\litigation-2026-12-03\\analogous\\verified-sources\\cincom-novelis-software-license-merger.pdf",
+    "case_key": "cincom-novelis-software-license-merger"
+  },
+  {
+    "retrieved_on": "2026-12-03",
+    "title": "kimble-marvel-post-patent-royalties",
+    "host_note": "official Supreme Court bound volume PDF",
+    "url": "https://www.supremecourt.gov/opinions/boundvolumes/576BV.pdf",
+    "sha256": "E21A09F3B239F034115A179C431654D2660ABB961C503761A148AA8A95317DE9",
+    "bytes": 6873992,
+    "local_path": "M:\\Coding_Projects\\quantify\\data\\research\\litigation-2026-12-03\\analogous\\verified-sources\\kimble-marvel-post-patent-royalties.pdf",
+    "case_key": "kimble-marvel-post-patent-royalties"
+  },
+  {
+    "retrieved_on": "2026-12-03",
+    "title": "ppg-guardian-patent-license-statutory-merger",
+    "host_note": "Public.Resource.Org opinion reproduction; official PDF not located",
+    "url": "https://law.resource.org/pub/us/case/reporter/F2/597/597.F2d.1090.77-3167.77-3166.html",
+    "sha256": "DF82135DC463011587F3BE23C817BCC1F2CBC00402F7AC4F92BB13DB9AE90A3A",
+    "bytes": 31685,
+    "local_path": "M:\\Coding_Projects\\quantify\\data\\research\\litigation-2026-12-03\\analogous\\verified-sources\\ppg-guardian-patent-license-statutory-merger.html",
+    "case_key": "ppg-guardian-patent-license-statutory-merger"
+  },
+  {
+    "retrieved_on": "2026-12-03",
+    "title": "mdy-blizzard-license-scope-software-terms",
+    "host_note": "official Ninth Circuit PDF",
+    "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2011/02/17/09-15932.pdf",
+    "sha256": "92BC9395070BB98CE368AFC6D7F100B480A574879BF9BF250B039E34E47935F1",
+    "bytes": 521010,
+    "local_path": "M:\\Coding_Projects\\quantify\\data\\research\\litigation-2026-12-03\\analogous\\verified-sources\\mdy-blizzard-license-scope-software-terms.pdf",
+    "case_key": "mdy-blizzard-license-scope-software-terms"
+  },
+  {
+    "retrieved_on": "2026-12-03",
+    "title": "vernor-autodesk-software-copy-ownership",
+    "host_note": "official Ninth Circuit PDF",
+    "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2010/09/10/09-35969.pdf",
+    "sha256": "D0B0BF44C42BE2103D71A8179AF2E0B605FD8CC9518B6ABEAEAF5E515834EB74",
+    "bytes": 121411,
+    "local_path": "M:\\Coding_Projects\\quantify\\data\\research\\litigation-2026-12-03\\analogous\\verified-sources\\vernor-autodesk-software-copy-ownership.pdf",
+    "case_key": "vernor-autodesk-software-copy-ownership"
+  }
+]

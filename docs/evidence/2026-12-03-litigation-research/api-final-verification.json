@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "contracts_searched": 510,
+  "source_checked_links": 10,
+  "paid_usd_by_contract": {
+    "81": "8000000",
+    "360": "3000000",
+    "367": "2300000",
+    "383": "1750000"
+  },
+  "node_count": 711,
+  "edge_count": 1155,
+  "api": "http://127.0.0.1:8012"
+}

@@ -1,0 +1,359 @@
+[
+  {
+    "contract_id": 18,
+    "appended_queries": [
+      "\"P.F. Hospitality Group\" \"franchise agreement\" litigation court",
+      "\"P.F. Hospitality Group\" \"Member\" \"Franchisee\" litigation"
+    ],
+    "status": "no_public_match_found",
+    "search_notes": "Source is blank sample form with unnamed Franchisee/Member; P.F. Hospitality is in exhibit filename but not identified as party to the form. No exact contract dispute established.",
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1381435/000149315216011022/ex10-2.htm"
+    ],
+    "cases": []
+  },
+  {
+    "contract_id": 219,
+    "appended_queries": [
+      "\"NETTAXI Online Communities, Inc.\" \"SpinRecords.com\" lawsuit litigation",
+      "\"NETTAXI Online Communities\" lawsuit court docket"
+    ],
+    "status": "no_public_match_found",
+    "search_notes": "SEC litigation disclosure involving Nettaxi concerned distinct 1997 SSN Properties asset acquisition; no link to this Co-Branding Agreement established.",
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1084876/000101540200001586/0001.txt",
+      "https://www.sec.gov/Archives/edgar/data/1084876/000101540201502373/doc1.txt"
+    ],
+    "cases": []
+  },
+  {
+    "contract_id": 224,
+    "appended_queries": [
+      "\"Organic Preparations Inc.\" \"Agape ATP\" ODM Supply Agreement litigation",
+      "\"Organic Preparations Inc.\" arbitration court dispute Agape"
+    ],
+    "status": "no_public_match_found",
+    "search_notes": "SEC exhibit confirms the Organic Preparations–Agape ATP ODM Supply Agreement. No public proceeding linked to it identified.",
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1713210/000149315219018590/ex10-1.htm"
+    ],
+    "cases": []
+  },
+  {
+    "contract_id": 233,
+    "appended_queries": [
+      "\"Beijing Tianying Jiuzhou Network Technology\" \"Phoenix Satellite\" lawsuit litigation",
+      "\"Beijing Tianying Jiuzhou\" lawsuit arbitration court dispute"
+    ],
+    "status": "no_public_match_found",
+    "search_notes": "SEC filing confirms parties and agreement. Search surfaced unrelated content-rights litigation naming Tianying Jiuzhou; no link to Phoenix program-content license established.",
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1509646/000104746911003949/a2201510zex-10_24.htm",
+      "https://www.sec.gov/Archives/edgar/data/1509646/000095017025055759/feng-20241231.htm",
+      "https://www.law.berkeley.edu/wp-content/uploads/2020/07/July-8_merged_pagenumber.pdf#page=25"
+    ],
+    "cases": []
+  },
+  {
+    "contract_id": 237,
+    "appended_queries": [
+      "\"Marathon Pipe Line LLC\" \"Transportation Services Agreement\" dispute litigation",
+      "\"Marathon Pipe Line LLC\" \"Marathon Petroleum Company LP\" court breach agreement"
+    ],
+    "status": "no_public_match_found",
+    "search_notes": "SEC exhibit confirms Marathon Petroleum–Marathon Pipe Line transportation agreement. Other pipeline claims surfaced, but no dispute tied to exact 2015 contract identified.",
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1552000/000155200015000022/transportationservicesagre.htm",
+      "https://www.sec.gov/Archives/edgar/data/1552000/000119312512454448/d435263dex109.htm"
+    ],
+    "cases": []
+  },
+  {
+    "contract_id": 241,
+    "appended_queries": [
+      "\"Geno Auriemma\" \"Berkshire Bank\" endorsement agreement lawsuit",
+      "\"Geno Auriemma\" \"Berkshire Bank\" arbitration lawsuit court dispute"
+    ],
+    "status": "no_public_match_found",
+    "search_notes": "SEC confirms the Geno Auriemma–Berkshire Bank endorsement agreement and compensation disclosures. No arbitration or court dispute identified.",
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1108134/000110465912056446/a12-14588_3ex10d16.htm",
+      "https://www.sec.gov/Archives/edgar/data/1108134/000110465915025016/a15-1685_1def14a.htm"
+    ],
+    "cases": []
+  },
+  {
+    "contract_id": 243,
+    "appended_queries": [
+      "\"Valence Technology\" \"Baoding Fengfan\" joint venture dispute settlement",
+      "\"Baoding Fengfan\" \"Valence Technology\" \"dispute arose\" settlement"
+    ],
+    "status": "candidate_match",
+    "search_notes": "SEC reports a dispute, action to enforce JV rights, and private settlement on 2004-11-17. Inventory instrument date is 2002-11-08; another SEC exhibit list identifies a separate 2003-07-08 JV Contract; JV company formed 2003-07-09. Same parties and JV context support candidate only; exact instrument/version unresolved. No public docket, filing date, judgment, or judicial award identified. Amount categories are distinct, non-additive settlement/accounting terms.",
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/885551/000101143803000057/exhibit_10-3.txt",
+      "https://www.sec.gov/Archives/edgar/data/885551/000101143803000317/form_10-q.txt",
+      "https://www.sec.gov/Archives/edgar/data/885551/000092153005000435/valence_form10ka-062105.txt",
+      "https://www.sec.gov/Archives/edgar/data/885551/000101143806000486/form_10-k.txt"
+    ],
+    "cases": [
+      {
+        "docket": null,
+        "limitations": [
+          "Candidate identity only: inventory contract dated Nov. 8, 2002 differs from the separately listed July 8, 2003 Joint Venture Contract; the precise instrument enforced is unresolved.",
+          "No public docket, filing date, adjudication, or judicial award identified.",
+          "Settlement/accounting figures are different categories and must not be summed as damages/recovery."
+        ],
+        "clause_links": [],
+        "sources": [
+          {
+            "accessed_at": "2026-12-03",
+            "url": "https://www.sec.gov/Archives/edgar/data/885551/000101143803000057/exhibit_10-3.txt",
+            "kind": "sec_filing",
+            "title": null,
+            "local_path": null
+          },
+          {
+            "accessed_at": "2026-12-03",
+            "url": "https://www.sec.gov/Archives/edgar/data/885551/000101143803000317/form_10-q.txt",
+            "kind": "sec_filing",
+            "title": null,
+            "local_path": null
+          },
+          {
+            "accessed_at": "2026-12-03",
+            "url": "https://www.sec.gov/Archives/edgar/data/885551/000092153005000435/valence_form10ka-062105.txt",
+            "kind": "sec_filing",
+            "title": null,
+            "local_path": null
+          },
+          {
+            "accessed_at": "2026-12-03",
+            "url": "https://www.sec.gov/Archives/edgar/data/885551/000101143806000486/form_10-k.txt",
+            "kind": "sec_filing",
+            "title": null,
+            "local_path": null
+          }
+        ],
+        "court": null,
+        "docket_url": null,
+        "amounts": [
+          {
+            "kind": "compensation_payment_agreement_total",
+            "value": 224417,
+            "currency": "USD",
+            "direction": "Valence agreed to pay JV Company and Fengfan",
+            "notes": "Settlement compensation total; not judicial damages."
+          },
+          {
+            "kind": "compensation_payment_paid_component",
+            "value": 157092,
+            "currency": "USD",
+            "direction": "Valence paid",
+            "notes": "Part of 224417 total, not additive."
+          },
+          {
+            "kind": "compensation_payment_conditional_component",
+            "value": 67325,
+            "currency": "USD",
+            "direction": "Valence to pay upon final dissolution by Fengfan",
+            "notes": "Balance of 224417 total, not additive."
+          },
+          {
+            "kind": "equipment_purchase",
+            "value": 275583,
+            "currency": "USD",
+            "direction": "Valence agreed to purchase from JV Company",
+            "notes": "Separate equipment consideration, not compensation/damages."
+          },
+          {
+            "kind": "accounting_charge",
+            "value": 224217,
+            "currency": "USD",
+            "direction": null,
+            "notes": "SEC-disclosed contract settlement charge; $200 below 224417 compensation amount. SEC says charge was for compensation payments and capitalized equipment purchases; no reconciliation, not an additional payment."
+          },
+          {
+            "kind": "accounting_gain",
+            "value": 108075,
+            "currency": "USD",
+            "direction": null,
+            "notes": "Later accounting gain/credit in SEC filing; not a settlement payment or recovery."
+          }
+        ],
+        "contract_match_evidence": "Inventory contract #243 is the Nov. 8, 2002 Joint Venture Contract between Baoding Fengfan Group Limited Liability Company and Valence Technology, Inc. SEC records separately identify a July 8, 2003 Joint Venture Contract; SEC states the JV corporation formed July 9, 2003. Shared parties and JV context establish only a candidate link.",
+        "match_status": "candidate_match",
+        "case_name": "Valence Technology–Baoding Fengfan joint venture dispute and private settlement",
+        "decision_summary": "SEC reports a dispute arose in fiscal 2005 and Valence initiated an action to enforce rights under the joint venture agreement. Valence, Fengfan and the JV Company settled on Nov. 17, 2004, agreeing to liquidate and dissolve the JV and settle remaining obligations. No public case docket or judicial outcome identified.",
+        "decision_date": "2004-11-17",
+        "judicial_language": [],
+        "filed_date": null,
+        "final_amount_status": "private settlement terms disclosed; no judicial award"
+      }
+    ]
+  },
+  {
+    "contract_id": 249,
+    "appended_queries": [
+      "\"Kiddo, Inc.\" \"Giggles N' Hugs\" lawsuit",
+      "\"Kiddo Inc\" \"Giggles N' Hugs\" court lawsuit dispute"
+    ],
+    "status": "no_public_match_found",
+    "search_notes": "Exact Giggles N' Hugs–Kiddo strategic alliance agreement found; no public case tied to it identified.",
+    "source_urls": [
+      "https://contracts.justia.com/companies/giggles-n-hugs-inc-8062/contract/349156/"
+    ],
+    "cases": []
+  },
+  {
+    "contract_id": 251,
+    "appended_queries": [
+      "\"Quaker Chemical Corporation\" \"Gulf Oil Lubricants India\" non competition litigation lawsuit",
+      "\"Quaker Chemical\" \"Gulf Oil International\" court dispute noncompete"
+    ],
+    "status": "no_public_match_found",
+    "search_notes": "SEC confirms Quaker Chemical–Gulf entities noncompete/nonsolicitation agreement; no linked litigation identified.",
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/81362/000114420419037494/tv526628_8k.htm",
+      "https://www.sec.gov/Archives/edgar/data/81362/000008136219000017/kwr-20190930.htm"
+    ],
+    "cases": []
+  },
+  {
+    "contract_id": 257,
+    "appended_queries": [
+      "\"Louisville Gas and Electric Company\" \"Tennessee Gas Pipeline\" transportation agreement lawsuit",
+      "\"LG&E\" \"Tennessee Gas Pipeline Company\" contract dispute court"
+    ],
+    "status": "no_public_match_found",
+    "search_notes": "SEC confirms Nov. 1, 2002 Tennessee Gas–LG&E gas transportation agreement. Subsequent amendments found, no agreement-specific dispute identified.",
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/60549/000110465903004896/j8065_ex10d65.htm",
+      "https://psc.ky.gov/pscecf/2018-00302/derek.rahn%40lge-ku.com/09282018073511/6_-_LGE_Response_to_Information_Request_CN_2018-00302.pdf"
+    ],
+    "cases": []
+  },
+  {
+    "contract_id": 258,
+    "appended_queries": [
+      "\"Phreesia, Inc.\" \"Allscripts Healthcare\" \"Strategic Alliance Agreement\" lawsuit litigation",
+      "\"Allscripts Healthcare, LLC\" \"Phreesia\" court arbitration dispute"
+    ],
+    "status": "no_public_match_found",
+    "search_notes": "SEC exhibits confirm Phreesia–Allscripts agreement and 2020 amendment; no dispute linked to it identified.",
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1412408/000095012319005716/filename7.htm",
+      "https://www.sec.gov/Archives/edgar/data/1412408/000141240820000049/phr2020731ex102.htm"
+    ],
+    "cases": []
+  },
+  {
+    "contract_id": 265,
+    "appended_queries": [
+      "\"Tripath Technology, Inc.\" \"Uniquest Corporation\" lawsuit litigation",
+      "\"Uniquest Corporation\" \"Tripath\" court arbitration distributor agreement"
+    ],
+    "status": "no_public_match_found",
+    "search_notes": "SEC confirms Tripath Technology–Uniquest distributor agreement effective 1998-07-01; no linked dispute identified.",
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1045739/000115752304002184/d58683_ex10-8.htm"
+    ],
+    "cases": []
+  },
+  {
+    "contract_id": 304,
+    "appended_queries": [
+      "\"Pareteum Corporation\" \"iPass\" \"reseller agreement\" litigation bankruptcy",
+      "\"Pareteum\" \"Channel Partner Reseller Agreement\" lawsuit docket"
+    ],
+    "status": "no_public_match_found",
+    "search_notes": "SEC confirms Pareteum–iPass reseller agreement. Pareteum Chapter 11 cure schedule shows $0 cure; administrative amount only, not zero loss, breach, or damages. No separate contract dispute/recovery identified.",
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1053374/000114420418062882/tv508210_ex99-1.htm",
+      "https://veritaglobal.net/pareteum/document/2210615220601000000000002#page=26"
+    ],
+    "cases": [],
+    "findings": [
+      {
+        "kind": "bankruptcy_contract_cure_schedule",
+        "amount": 0,
+        "currency": "USD",
+        "notes": "Zero cure is an administrative bankruptcy schedule figure, not zero loss/damages.",
+        "source_urls": [
+          "https://veritaglobal.net/pareteum/document/2210615220601000000000002#page=26"
+        ]
+      }
+    ]
+  },
+  {
+    "contract_id": 305,
+    "appended_queries": [
+      "\"NMS Communications Corp.\" \"Verso Backhaul Solutions\" lawsuit dispute",
+      "\"Verso Backhaul\" \"NMS Communications\" litigation court"
+    ],
+    "status": "no_public_match_found",
+    "search_notes": "SEC confirms Dec. 20, 2007 NMS–Verso intellectual property agreement and related transaction documents; no contract-specific litigation identified.",
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/797448/000118811207003690/ex_99-3.htm",
+      "https://www.sec.gov/Archives/edgar/data/797448/000118811208001287/t62382_10k.htm"
+    ],
+    "cases": []
+  },
+  {
+    "contract_id": 319,
+    "appended_queries": [
+      "\"Intermark Capital Corp.\" \"Coral Gold Resources\" court lawsuit",
+      "\"Coral Gold Resources Ltd.\" \"Intermark Capital\" consulting agreement litigation"
+    ],
+    "status": "no_public_match_found",
+    "search_notes": "SEC confirms Coral Gold–Intermark consulting agreement dated 2020-02-01; no linked dispute identified.",
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/813639/000147793220003094/coral_ex41.htm",
+      "https://www.sec.gov/Archives/edgar/data/813639/000147793220003094/coral_20f.htm"
+    ],
+    "cases": []
+  },
+  {
+    "contract_id": 330,
+    "appended_queries": [
+      "\"Rise (Tianjin) Education Information Consulting\" arbitration litigation service agreement",
+      "\"Rise Education\" \"Beijing Arbitration Commission\" service agreement dispute"
+    ],
+    "status": "no_public_match_found",
+    "search_notes": "SEC exhibit is a blank form naming Rise (Tianjin) as provider and leaving counterparty blank; clause refers disputes to Beijing Arbitration Commission. No public proceeding tied to this form identified.",
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1712178/000119312520109840/d861625dex423.htm",
+      "https://www.sec.gov/Archives/edgar/data/1712178/000119312520109840/d861625d20f.htm"
+    ],
+    "cases": []
+  },
+  {
+    "contract_id": 337,
+    "appended_queries": [
+      "\"AFI Licensing LLC\" \"Armstrong Flooring\" intellectual property agreement lawsuit",
+      "\"Armstrong Flooring, Inc.\" \"AFI Licensing\" litigation IP agreement"
+    ],
+    "status": "no_public_match_found",
+    "search_notes": "SEC confirms Dec. 31, 2018 Armstrong Flooring/AFI Licensing–AHF entities IP agreement. Later bankruptcy and other adversary matters surfaced, but no dispute under this agreement established.",
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1655075/000119312519003881/d683999dex102.htm",
+      "https://www.sec.gov/Archives/edgar/data/1655075/000119312522156277/d305519d8k.htm",
+      "https://www.deb.uscourts.gov/sites/deb/files/news/22-10426.pdf"
+    ],
+    "cases": []
+  },
+  {
+    "contract_id": 340,
+    "appended_queries": [
+      "\"Kiosk Concepts, Inc.\" \"The Grilled Cheese Truck\" franchise litigation",
+      "\"The Grilled Cheese Truck, Inc.\" \"Kiosk Concepts\" lawsuit franchise"
+    ],
+    "status": "no_public_match_found",
+    "search_notes": "SEC filings establish Kiosk Concepts as franchisor and Grilled Cheese Truck as franchisee, with side letter accepting master franchise agreement; other issuer litigation not linked to this contract.",
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1497647/000161577415002186/s101622_8k.htm",
+      "https://www.sec.gov/Archives/edgar/data/1497647/000161577415002329/R14.htm"
+    ],
+    "cases": []
+  }
+]

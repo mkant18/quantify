@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "repo": "postgres",
+    "disputes_total": 1222025,
+    "actual_contract_links": 14,
+    "relationship_counts": {
+      "bankruptcy_administration": 2,
+      "private_settlement": 2,
+      "court_litigation": 7,
+      "private_termination": 2,
+      "arbitration": 1
+    },
+    "expanded_search_contracts": 510,
+    "federal_contracts_checked": 510,
+    "research_contracts_total": 510,
+    "litigation_research": {
+      "verified_match": 12,
+      "candidate_match": 10,
+      "no_public_match_found": 488
+    },
+    "analogous_cases": 5,
+    "analogous_clause_links": 6,
+    "analogous_contracts": 3
+  },
+  "nodes": 720,
+  "edges": 1165
+}

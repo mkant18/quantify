@@ -1,0 +1,64 @@
+{
+  "reviewed_files": [
+    "analogous/cases-04.json",
+    "analogous/receipts-04.json"
+  ],
+  "case_key": "lafarge-pozament-renewal-negotiations-2010",
+  "overall_verdict": "Accept as a narrow, trial-level contrast to an open-ended renewal-negotiation clause; do not present as a controlling rule or as an award on the CUAD clause.",
+  "primary_source": {
+    "url": "https://www.nycourts.gov/reporter/3dseries/2010/2010_51531.htm",
+    "source_status": "Official New York State Law Reporting Bureau opinion page; the decision itself says it is uncorrected and not for publication in the printed Official Reports.",
+    "court_and_posture": "New York Supreme Court, Albany County, Platkin, J.; a trial-level summary-judgment decision and order, not a New York Court of Appeals decision.",
+    "locators": [
+      {
+        "section": "Analysis B.2, printed pp. 17-18 (web lines 199-206)",
+        "finding": "Pozament's Dynergy-contract counterclaim depended on a promise that Dynergy would discuss continuation at least three months before expiry. The court treated the promise as an unenforceable agreement to agree, distinguished ABC v. Wolf's exclusive 45-day negotiation period, second 45-day standstill, three-month right of first refusal, and obligation to match a third-party offer, then dismissed the contract-interference claim."
+      },
+      {
+        "section": "Conclusion and order (web lines 207-215)",
+        "finding": "Lafarge received summary judgment on its complaint; Pozament's counterclaims and affirmative defenses were dismissed; Pozament's cross-motion was denied; Lafarge was directed to settle judgment."
+      },
+      {
+        "section": "Footnote 11 (web lines 237-238)",
+        "finding": "The court added that even if Dynergy breached an enforceable continuation provision, Pozament had not shown Lafarge procured that breach or damages, and Dynergy had no duty to continue doing business after the contract expired."
+      }
+    ]
+  },
+  "quote_review": {
+    "verdict": "pass",
+    "quote": "This intricate and definite contractual arrangement goes well beyond the provision at issue here",
+    "locator": "Analysis B.2, printed p. 17 (web line 203)",
+    "provenance": "The words are the trial judge's comparison in the Lafarge opinion, not language attributed to ABC v. Wolf. The quote fits the contrast but is not the holding by itself."
+  },
+  "link_review": {
+    "contract_id": 151,
+    "clause_id": 61158,
+    "clause_type": "Renewal Term",
+    "exact_stored_clause_text_verified": true,
+    "verdict": "accept_with_scope_limit",
+    "shared_mechanism": "Both require an attempt at good-faith negotiation toward continuing an expiring agreement while leaving renewal terms to later negotiation. The stored clause is more explicit than Lafarge's reported Dynergy promise to merely discuss continuation, but neither clause in this comparison supplies definite renewal terms or a binding continuation outcome.",
+    "material_limits": "Lafarge adjudicated a tortious-interference counterclaim concerning a separate Pozament-Dynergy contract; it did not construe the stored CUAD clause or decide direct enforcement between the parties to that clause. Its conclusion also relied on the absence of a valid enforceable underlying contract, lack of improper procurement, and lack of causally supported damages. Keep as a negative/contrasting analogy, not a finding that the CUAD clause is unenforceable.",
+    "additional_primary_support": [
+      {
+        "url": "https://www.nycourts.gov/reporter/3dseries/2010/2010_51531.htm",
+        "locator": "Analysis B.2, web lines 199-206; footnote 11, web lines 237-238"
+      },
+      {
+        "url": "https://www.nycourts.gov/reporter/3dseries/2010/2010_51531.htm",
+        "locator": "ABC comparison at web lines 201-204"
+      }
+    ]
+  },
+  "amount_and_finality_review": {
+    "amounts_empty_for_renewal_claim": "pass",
+    "reason": "The court did not award or quantify damages on the Dynergy continuation/tortious-interference counterclaim. Pozament's stated lost-profit theory concerned a separate service-agreement/right-of-first-refusal counterclaim and was not established in this opinion. No renewal-clause recovery should be inferred as zero or otherwise.",
+    "separate_claim_not_attributed": "The opinion separately states Lafarge claimed $764,080.12 in unpaid tipping fees under the Lafarge-Pozament Service Agreement and grants summary judgment on Lafarge's complaint. That amount is not recovery or loss caused by the renewal-discussion clause; excluding it from this analogy's amounts is correct. The order directed Lafarge to settle judgment, and the amount of the entered judgment, appeal history, and payment were not audited here.",
+    "finality": "The summary-judgment order dismissed the counterclaims and directed judgment to be settled on Lafarge's complaint. No subsequent appeal or payment status was checked; the record properly limits its claim-specific conclusion and does not label any amount as paid."
+  },
+  "record_corrections": [
+    "Keep the trial-level/unreported status prominent; do not cite this as a Court of Appeals holding.",
+    "Phrase the holding as a claim-specific dismissal: the open-ended discussion promise did not supply an enforceable contract for the interference claim, and independent procurement/damages defects also remained.",
+    "Retain the empty amount list for the renewal-clause claim; keep the separate $764,080.12 tipping-fee claim out of renewal-clause damages.",
+    "No need to change the selected CUAD clause ID or text; exact stored clause quote and type were verified."
+  ]
+}

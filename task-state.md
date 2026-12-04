@@ -1,24 +1,10 @@
-# PR 1 review and Vercel deployment
+# Review, fix and merge PRs 3 and 4
 
-Objective: Review and repair PR 1, merge into main, redeploy the existing quantify-demo Vercel project.
-Constraints: Preserve main classifier-first behavior and navigable graph; preserve hosted reviewer write gate and serverless runtime; no live review mutations or database changes; no secrets in evidence or Git.
-Verified: PR head daa4f82 conflicts with main 3c8e6ca. Combined main/PR passes 105 tests (46.28s), web build passes; lint has one pre-existing unused API warning in verify-lawfirm-demo.mjs.
-Review repairs: Retain main graph semantics (deduplicate disputes, omit rejected/none attributions), retain all-label classifier-first matching and unusual-wording flag; remove circular independent-verification claim; retain PR guide and review queue context/reopen.
-Deployment: Existing project mk-e590/quantify-demo, production https://quantify-demo-one.vercel.app, currently CLI deployment BC2zewhWH9nrkRBLaLvtP2EU5jLV from release-merge-graph. origin/prepare_quantify_demo_release 03e641c has serverless adapter, review-token gate, hosted fallback and corpus metadata support. Deployment support must survive.
-Evidence: .git/review-pr1/original.patch; docs/evidence/2026-12-03-pr1-review/ (new evidence to follow).
-Remaining: integrate reviewed deployment support; regression tests for reopen/auth/fallback; browser verify desktop/mobile and API; update PR, push repair, merge, wait for Vercel ready, verify live production.
-Next action: finish main conflict resolution commit, merge release support and reconcile conflicts without changing database state.
-
-
-## Contract litigation research (concurrent authorized task)
-Objective: Research every CUAD contract/version for litigation/dockets, judicial language and final dollar outcomes; add supported evidence to local graph/corpus. This is independent of PR/deployment work above. Preserve its files and constraints.
-Baseline verified 2026-12-03: 510 real CUAD contracts (ids 5-514), 5 corpus holders, 1,222,005 disputes, zero dispute_contract rows, 18 wording-similarity proposals. CUAD labels indicate clause presence, not defects.
-Constraints: public/free sources, low-cost GPT-6 Luna agents; exact agreement identity; claimed/awarded/settled/paid/fees separate; failed searches are not negatives. No paid docket access. Do not modify synthetic estimates.
-Evidence: data/research/litigation-2026-12-03/{inventory.json,contract-ID.json,batch-01..17.json,RESEARCH-PROTOCOL.md}. Three workers own batches 1-6,7-12,13-17 and persist results-NN.json at milestones.
-Progress: research running. Strong lead contract 383 Flotek terpene supply: Delaware C.A.2021-0288-JTL opinion and SEC 2021 year-end contingencies report $1.75m settlement paid Jan 3,2022. Parent retrieved both sources; version identity check pending.
-Implementation: additive migration 0006 and litigation_research importer plus api/litigation.py drafted. Search history retained separately from independently checked actual-contract links. No database changes applied yet.
-Next: finish evidence import/graph display, independently verify worker matches, import completed searches, verify through real local API/browser, retain complete 510-contract coverage report. Do not treat dispatch alone as completion.
-
-Milestone: existing serverless release support integrated; reopen uses the write gate and hosted writes fail closed without a token. Keyword paths no longer invent cosine scores. 110 tests passed before final assertions; build/lint clean; 8 graph screenshots and all-six-route mobile/read-only plus isolated synthetic review journey passed. Concurrent litigation changes appeared in api/repo.py and GraphView.tsx and untracked files; they are excluded from this review and remain untouched. Final verification will use an isolated checkout of the staged commit.
-
-Exact-source verification: isolated fcbc32f checkout, 110 tests passed in 24.63s with zero skips, TypeScript/Vite build and Oxlint clean, minimal requirements-only serverless runtime passed six routes and all mutation gates, graph regression passed 8 captures; built-app journey rerun in isolation passed. All concurrent litigation work is outside this commit. Next: push reviewed head to PR, wait for preview check, merge with head-SHA guard, verify new production deployment and browser routes.
+Objective: Review both open Quantify PRs, repair findings, verify combined behavior, merge both into main.
+Constraints: Isolated worktree only; owner checkout/other sessions preserved. Matching rules, provenance, reviewer write gate and Vercel production guard retained. No hosted migrations, paid inference or manual deployment.
+Completed: PR4 repaired, checked and merged at 94ded0ce361c992465eac33dd24f26370d1d0512. Repairs clear stale results, show single fallback banner, refresh lazy trace metadata and remove public exception text. Concurrent test/evidence additions preserved.
+Verified combined: 400 Python tests pass across full run (399 pass, one host-temp setup error) and project-local retry (1 pass), zero skips. Build/lint and three TypeScript checks pass. 143 package hashes/510 identities pass. API: 732 nodes, 1179 edges, 14 exact links, 20 comparison triples/17 judicial-text hashes match. Real graph, analogy, keyboard and mobile browser checks pass with no page errors.
+PR3 fixes: reconcile attributes with main, additive RLS migration 0010 for all three evidence tables, real non-owner-role regression. Migration not applied to hosted/shared local tables. Actual browser graph API connection read-only.
+Evidence: docs/evidence/2026-12-03-prs-3-4-review/REVIEW.md, logs, JSON and screenshots. Source checkout: .worktrees/review-prs-3-4, branch codex/review-pr3.
+Remaining: push reviewed PR3, wait preview check, merge with expected head SHA, confirm both PRs merged and final remote tree equals checked source.
+Next: stage scoped PR3 fixes/evidence, verify staged package hashes, commit and push.

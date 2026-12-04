@@ -18,12 +18,17 @@ if (API !== 'http://localhost:8000') await page.route('http://localhost:8000/**'
 const errors = []
 page.on('pageerror', e => errors.push(e.message))
 try {
-  // The data the view draws: every edge resolves, and no dispute is tied to a contract.
+  // Similar-wording proposals never masquerade as exact-agreement links.
   const g = await (await page.request.get(`${API}/graph`)).json()
   const kind = Object.fromEntries(g.nodes.map(x => [x.id, x.kind]))
   const count = k => g.nodes.filter(x => x.kind === k).length
   expect(g.edges.every(e => kind[e.source] && kind[e.target])).toBe(true)
-  expect(g.edges.some(e => [kind[e.source], kind[e.target]].sort().join() === 'contract,dispute')).toBe(false)
+  expect(g.edges.filter(e => !['litigation', 'analogy'].includes(e.kind)).some(e => [kind[e.source], kind[e.target]].sort().join() === 'contract,dispute')).toBe(false)
+  const actual = g.edges.filter(e => e.kind === 'litigation')
+  expect(actual.every(e => kind[e.source] === 'contract' && kind[e.target] === 'dispute' && e.status === 'identity_checked')).toBe(true)
+  const analogies = g.edges.filter(e => e.kind === 'analogy')
+  expect(analogies.every(e => kind[e.source] === 'contract' && kind[e.target] === 'dispute' && e.status === 'research_reviewed' && Number.isInteger(e.clause_id))).toBe(true)
+  const research = [...actual, ...analogies]
   const att = g.edges.filter(e => e.kind === 'attribution')
   expect(count('family')).toBeGreaterThan(100)
   expect(att.length).toBeGreaterThan(0)
@@ -33,12 +38,12 @@ try {
   await page.goto(APP)
   await page.getByRole('link', { name: 'Graph', exact: true }).click()
   const svg = page.locator('.graph-canvas > svg')
-  await expect(svg.locator('.g-title')).toHaveCount(count('type'))
+  await expect(svg.locator('.g-title')).toHaveCount(count('type') + (research.length ? 1 : 0))
   await expect(svg.locator('.g-node.g-family')).toHaveCount(count('family'))
   await expect(svg.locator('.g-node.g-dispute')).toHaveCount(count('dispute'))
-  await expect(svg.locator('.g-node.g-contract')).toHaveCount(0)
+  await expect(svg.locator('.g-node.g-contract')).toHaveCount(new Set(research.map(e => e.source)).size)
   await expect(page.locator('.graph-legend')).toContainText(`Wording family (${count('family')})`)
-  await expect(page.locator('.graph-panel')).toContainText(`${count('dispute')} of ${g.meta.disputes_total.toLocaleString('en-US')} indexed disputes`)
+  await expect(page.locator('.graph-panel')).toContainText(`${new Set(att.map(e => e.source)).size} of ${g.meta.disputes_total.toLocaleString('en-US')} indexed disputes`)
   await shot(page, 'whole-map')
 
   // 2. Hover reads out the node under the pointer.
@@ -84,13 +89,13 @@ try {
   await expect(svg.locator('.g-node.center')).toHaveAttribute('aria-label', `Dispute: ${disp.label}`)
   await expect(svg.locator('.g-node.g-contract')).toHaveCount(0)
   await expect(svg.locator('.g-node.g-family')).toHaveCount(att.filter(e => e.source === disp.id).length)
-  await expect(panel).toContainText('were not themselves in this dispute')
+  await expect(panel).toContainText('It does not identify the contracts in that family as parties to this dispute')
   await expect(page.locator('.graph-trail button')).toHaveCount(2) // search starts a new path: the map, then the dispute
   await shot(page, 'search-to-dispute')
 
   // 7. A clause type with many families, then zoom and back to the map.
   await page.locator('.graph-trail button').first().click()
-  await expect(svg.locator('.g-title')).toHaveCount(count('type'))
+  await expect(svg.locator('.g-title')).toHaveCount(count('type') + (research.length ? 1 : 0))
   await page.getByRole('button', { name: 'Zoom in' }).click()
   await page.getByRole('button', { name: 'Zoom in' }).click()
   await expect(svg.locator('> g')).toHaveAttribute('transform', /scale\(1\.5625\)/)

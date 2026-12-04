@@ -1,0 +1,734 @@
+[
+  {
+    "contract_id": 365,
+    "status": "no_public_match_found",
+    "searched_at": "2026-12-03",
+    "queries": [
+      "\"Michael T. Murray, N.D / Emerald Health Sciences Inc.\" \"Consulting and Product Development Agreement\" \"1st day of September 2016\" lawsuit litigation",
+      "\"Michael T. Murray, N.D / Emerald Health Sciences Inc.\" \"Consulting and Product Development Agreement\" court docket arbitration settlement damages",
+      "Emerald Health Sciences Emerald Health Nutraceuticals Michael T Murray Consulting Product Development Agreement September 2016 litigation",
+      "Emerald Health Sciences Michael T Murray 2016 lawsuit court arbitration"
+    ],
+    "search_notes": "Targeted party-pair and alternative court/docket/arbitration/settlement searches. No contract-specific public proceeding established in located sources; research no-hit does not establish no litigation. Public record coverage and private arbitration remain limitations.",
+    "cases": [],
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1713164/000159406220000010/ex611.htm"
+    ]
+  },
+  {
+    "contract_id": 366,
+    "status": "no_public_match_found",
+    "searched_at": "2026-12-03",
+    "queries": [
+      "\"Consultant / Company\" \"Consulting Agreement\" \"May 1, 2019\" lawsuit litigation",
+      "\"Consultant / Company\" \"Consulting Agreement\" court docket arbitration settlement damages",
+      "Driven Deliveries TruckThat LLC consulting agreement May 2019 lawsuit litigation",
+      "Driven Deliveries TruckThat May 2019 consulting contract court docket arbitration settlement"
+    ],
+    "search_notes": "Targeted party-pair and alternative court/docket/arbitration/settlement searches. No contract-specific public proceeding established in located sources; research no-hit does not establish no litigation. Public record coverage and private arbitration remain limitations.",
+    "cases": [],
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1629606/000121390020013328/f10k2019_drivendeliveriesinc.htm"
+    ]
+  },
+  {
+    "contract_id": 367,
+    "status": "verified_match",
+    "searched_at": "2026-12-03",
+    "queries": [
+      "\"Intuit Inc. / Client\" \"Sponsorship Agreement\" \"14th day of May, 1999\" lawsuit litigation",
+      "\"Intuit Inc. / Client\" \"Sponsorship Agreement\" court docket arbitration settlement damages",
+      "Intuit Stamps.com sponsorship agreement May 1999 litigation lawsuit",
+      "\"Intuit\" \"Stamps.com\" 1999 sponsorship contract court dispute",
+      "site:sec.gov/Archives/edgar/data/1082923/ \"Intuit\" \"breach of contract\" Stamps.com $4 million 1999",
+      "\"Stamps.com\" Intuit \"Sponsorship Agreement\" lawsuit"
+    ],
+    "search_notes": "Exact contract identity is the May 14, 1999 Sponsorship Agreement between Intuit Inc. and Stamps.com Inc.; Stamps.com SEC filing identifies Exhibit 10.18 and names/date. Intuit alleged improper termination; Stamps.com asserted it terminated for Intuit performance failure. SEC reports an Apr 18, 2001 suit seeking $4 million plus interest and costs, and Sept 11, 2001 settlement with $2.3 million one-time payment. No merits adjudication or judicial opinion located.",
+    "cases": [
+      {
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1082923/000102140801510204/d10q.txt",
+          "https://www.sec.gov/Archives/edgar/data/1082923/000101706201500111/d10ka.txt",
+          "https://www.lawinsider.com/contracts/iobUaib2M5F"
+        ],
+        "case_name": "Intuit Inc. v. Stamps.com Inc.",
+        "filed_date": "2001-04-18",
+        "judicial_language": [],
+        "procedural_status": "The SEC filing reports a Sept. 11, 2001 settlement of all prior claims and a one-time $2.3 million payment to Intuit. No merits ruling, docket number, or settlement dismissal filing located.",
+        "contract_match_evidence": "Stamps.com SEC filing identifies the Sponsorship Agreement dated May 14, 1999 between Stamps.com and Intuit as Exhibit 10.18; later litigation disclosure states the Intuit contract dispute arose from alleged improper termination.",
+        "final_amount_status": "disclosed",
+        "clause_links": [],
+        "decision_date": null,
+        "decision_summary": "Intuit alleged that Stamps.com improperly terminated the May 14, 1999 Sponsorship Agreement and sought $4 million plus interest and costs. Stamps.com asserted that it terminated because Intuit failed to perform adequately. The dispute settled for a one-time $2.3 million payment; the contract claim was not adjudicated on the merits.",
+        "sources": [
+          {
+            "kind": "sec_filing",
+            "local_path": null,
+            "url": "https://www.sec.gov/Archives/edgar/data/1082923/000102140801510204/d10q.txt",
+            "title": "Stamps.com 2001 Form 10-Q, Intuit litigation and settlement disclosure",
+            "accessed_at": "2026-12-03"
+          },
+          {
+            "kind": "sec_filing",
+            "local_path": null,
+            "url": "https://www.sec.gov/Archives/edgar/data/1082923/000101706201500111/d10ka.txt",
+            "title": "Stamps.com 2000 Form 10-K/A, Exhibit 10.18 index",
+            "accessed_at": "2026-12-03"
+          },
+          {
+            "kind": "secondary",
+            "local_path": null,
+            "url": "https://www.lawinsider.com/contracts/iobUaib2M5F",
+            "title": "Sponsorship Agreement text, Exhibit 10.18",
+            "accessed_at": "2026-12-03"
+          }
+        ],
+        "court": "California Superior Court, County of Santa Clara",
+        "limitations": [
+          "No public docket number or court opinion located.",
+          "SEC disclosure reports payment but does not identify a dismissal order."
+        ],
+        "match_status": "verified",
+        "docket": null,
+        "docket_url": null,
+        "amounts": [
+          {
+            "value": "4000000",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1082923/000102140801510204/d10q.txt",
+            "locator": "Item 9, Intuit, Inc. Lawsuit",
+            "description": "Claimed damages plus interest and costs; demand, not outcome.",
+            "currency": "USD",
+            "date": "2001-04-18",
+            "kind": "claimed",
+            "is_final": false
+          },
+          {
+            "value": "2300000",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1082923/000102140801510204/d10q.txt",
+            "locator": "Item 9, Intuit, Inc. Lawsuit",
+            "description": "SEC disclosure states one-time settlement payment to Intuit; reported as actual payment.",
+            "currency": "USD",
+            "date": "2001-09-11",
+            "kind": "paid",
+            "is_final": true
+          }
+        ]
+      }
+    ],
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1082923/000102140801510204/d10q.txt",
+      "https://www.sec.gov/Archives/edgar/data/1082923/000101706201500111/d10ka.txt",
+      "https://www.lawinsider.com/contracts/iobUaib2M5F"
+    ]
+  },
+  {
+    "contract_id": 368,
+    "status": "no_public_match_found",
+    "searched_at": "2026-12-03",
+    "queries": [
+      "\"SOFTWARE.NET CORPORATION / NETWORKS ASSOCIATES, INC.\" \"Co-Hosting Agreement\" \"9/21/98\" lawsuit litigation",
+      "\"SOFTWARE.NET CORPORATION / NETWORKS ASSOCIATES, INC.\" \"Co-Hosting Agreement\" court docket arbitration settlement damages",
+      "Network Associates Software.net Beyond.com co-hosting agreement 1998 lawsuit",
+      "\"Beyond.com\" \"Network Associates\" co-hosting agreement litigation court"
+    ],
+    "search_notes": "Targeted party-pair and alternative court/docket/arbitration/settlement searches. No contract-specific public proceeding established in located sources; research no-hit does not establish no litigation. Public record coverage and private arbitration remain limitations.",
+    "cases": [],
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1060531/000109581100002265/ex10-2.txt"
+    ]
+  },
+  {
+    "contract_id": 369,
+    "status": "no_public_match_found",
+    "searched_at": "2026-12-03",
+    "queries": [
+      "\"Beike Internet Security Technology Co., Ltd. / Party A\" \"Cooperation Agreement\" \"April 2013\" lawsuit litigation",
+      "\"Beike Internet Security Technology Co., Ltd. / Party A\" \"Cooperation Agreement\" court docket arbitration settlement damages",
+      "Beike Internet Beijing Security Technology Baidu Online Network Cooperation Agreement April 2013 dispute lawsuit",
+      "Beike Internet Baidu cooperation agreement 151315UD0081 court litigation"
+    ],
+    "search_notes": "Targeted party-pair and alternative court/docket/arbitration/settlement searches. No contract-specific public proceeding established in located sources; research no-hit does not establish no litigation. Public record coverage and private arbitration remain limitations.",
+    "cases": [],
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1405658/000110465914029315/a14-5418_1ex4d45.htm"
+    ]
+  },
+  {
+    "contract_id": 370,
+    "status": "no_public_match_found",
+    "searched_at": "2026-12-03",
+    "queries": [
+      "\"InfinixSoft Global LLC / Developer\" \"APPLICATION DEVELOPMENT AGREEMENT\" \"March 20, 2020\" lawsuit litigation",
+      "\"InfinixSoft Global LLC / Developer\" \"APPLICATION DEVELOPMENT AGREEMENT\" court docket arbitration settlement damages",
+      "InfinixSoft Global Clickstream Corporation application development agreement 2020 litigation",
+      "Clickstream InfinixSoft March 2020 development contract lawsuit court"
+    ],
+    "search_notes": "Targeted party-pair and alternative court/docket/arbitration/settlement searches. No contract-specific public proceeding established in located sources; research no-hit does not establish no litigation. Public record coverage and private arbitration remain limitations.",
+    "cases": [],
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1393548/000157570520000032/ex6_1.htm"
+    ]
+  },
+  {
+    "contract_id": 371,
+    "status": "no_public_match_found",
+    "searched_at": "2026-12-03",
+    "queries": [
+      "\"PPG Shanghai / PPG Paints Trading (Shanghai) Co Ltd\" \"DISTRIBUTOR AGREEMENT\" \"1st day of December\" lawsuit litigation",
+      "\"PPG Shanghai / PPG Paints Trading (Shanghai) Co Ltd\" \"DISTRIBUTOR AGREEMENT\" court docket arbitration settlement damages",
+      "PPG Paints Trading Shanghai NeoMedia distributor agreement December 2004 litigation lawsuit",
+      "\"PPG Shanghai\" \"NeoMedia\" distributor agreement litigation court"
+    ],
+    "search_notes": "Targeted party-pair and alternative court/docket/arbitration/settlement searches. No contract-specific public proceeding established in located sources; research no-hit does not establish no litigation. Public record coverage and private arbitration remain limitations.",
+    "cases": [],
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1022701/000114420405039876/v031494_ex16-1.txt"
+    ]
+  },
+  {
+    "contract_id": 372,
+    "status": "no_public_match_found",
+    "searched_at": "2026-12-03",
+    "queries": [
+      "\"Consultant / IREYA B.V\" \"CONSULTING AGREEMENT\" \"June 1, 2020\" lawsuit litigation",
+      "\"Consultant / IREYA B.V\" \"CONSULTING AGREEMENT\" court docket arbitration settlement damages",
+      "Aduro Biotech IREYA B.V consulting agreement June 2020 lawsuit",
+      "\"Aduro Biotech\" \"IREYA B.V\" court litigation arbitration"
+    ],
+    "search_notes": "Targeted party-pair and alternative court/docket/arbitration/settlement searches. No contract-specific public proceeding established in located sources; research no-hit does not establish no litigation. Public record coverage and private arbitration remain limitations.",
+    "cases": [],
+    "source_urls": [
+      "https://contracts.justia.com/companies/aduro-biotech-inc-3492/contract/119972/"
+    ]
+  },
+  {
+    "contract_id": 373,
+    "status": "no_public_match_found",
+    "searched_at": "2026-12-03",
+    "queries": [
+      "\"Beijing Yisheng Leju Information Services Co., Ltd. / Licensor\" \"DOMAIN NAME AND CONTENT LICENSE AGREEMENT\" \"\" lawsuit litigation",
+      "\"Beijing Yisheng Leju Information Services Co., Ltd. / Licensor\" \"DOMAIN NAME AND CONTENT LICENSE AGREEMENT\" court docket arbitration settlement damages",
+      "Beijing Sina Internet Information Service Beijing Yisheng Leju domain name content license agreement lawsuit",
+      "\"Beijing Yisheng Leju\" \"Sina\" domain name content license litigation court"
+    ],
+    "search_notes": "Targeted party-pair and alternative court/docket/arbitration/settlement searches. No contract-specific public proceeding established in located sources; research no-hit does not establish no litigation. Public record coverage and private arbitration remain limitations.",
+    "cases": [],
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1405658/000110465914029315/a14-5418_1ex4d45.htm"
+    ]
+  },
+  {
+    "contract_id": 374,
+    "status": "no_public_match_found",
+    "searched_at": "2026-12-03",
+    "queries": [
+      "\"WLI / Wireless Links Inc\" \"DISTRIBUTOR AGREEMENT\" \"7th day of April, 2003\" lawsuit litigation",
+      "\"WLI / Wireless Links Inc\" \"DISTRIBUTOR AGREEMENT\" court docket arbitration settlement damages",
+      "Wireless Links Jaguar Investments distributor agreement April 2003 lawsuit",
+      "\"Wireless Links Inc\" \"Jaguar Investments\" distributor agreement court litigation"
+    ],
+    "search_notes": "Targeted party-pair and alternative court/docket/arbitration/settlement searches. No contract-specific public proceeding established in located sources; research no-hit does not establish no litigation. Public record coverage and private arbitration remain limitations.",
+    "cases": [],
+    "source_urls": [
+      "https://www.lawinsider.com/contracts/3NwtC52X95Z"
+    ]
+  },
+  {
+    "contract_id": 375,
+    "status": "no_public_match_found",
+    "searched_at": "2026-12-03",
+    "queries": [
+      "\"Smith / TEKNIK DIGITAL ARTS INC.\" \"SPONSORSHIP AND DEVELOPMENT AGREEMENT\" \"August 6, 2004\" lawsuit litigation",
+      "\"Smith / TEKNIK DIGITAL ARTS INC.\" \"SPONSORSHIP AND DEVELOPMENT AGREEMENT\" court docket arbitration settlement damages",
+      "Teknik Digital Arts Rick Smith Enterprises Gaylord Sports sponsorship development agreement 2004 lawsuit",
+      "\"Teknik Digital Arts\" \"Rick Smith Enterprises\" litigation"
+    ],
+    "search_notes": "Targeted party-pair and alternative court/docket/arbitration/settlement searches. No contract-specific public proceeding established in located sources; research no-hit does not establish no litigation. Public record coverage and private arbitration remain limitations.",
+    "cases": [],
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1359504/000149315212000184/ex10-17.htm"
+    ]
+  },
+  {
+    "contract_id": 376,
+    "status": "no_public_match_found",
+    "searched_at": "2026-12-03",
+    "queries": [
+      "\"GLAXO GROUP LIMITED / GSK\" \"COLLABORATION AGREEMENT (\"\" \"November 14, 2002,\" lawsuit litigation",
+      "\"GLAXO GROUP LIMITED / GSK\" \"COLLABORATION AGREEMENT (\"\" court docket arbitration settlement damages",
+      "Theravance Glaxo Group Limited collaboration agreement November 2002 lawsuit court",
+      "\"Theravance\" \"Glaxo Group Limited\" 2002 collaboration agreement litigation"
+    ],
+    "search_notes": "Targeted party-pair and alternative court/docket/arbitration/settlement searches. No contract-specific public proceeding established in located sources; research no-hit does not establish no litigation. Public record coverage and private arbitration remain limitations.",
+    "cases": [],
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1080014/000104746904029857/a2144022zex-10_10.htm"
+    ]
+  },
+  {
+    "contract_id": 377,
+    "status": "candidate_match",
+    "searched_at": "2026-12-03",
+    "queries": [
+      "\"Guarantors / F ranch i so r\" \"GUARANTEES OF MASTER FRANCHISE AGREEMENT\" \"\" lawsuit litigation",
+      "\"Guarantors / F ranch i so r\" \"GUARANTEES OF MASTER FRANCHISE AGREEMENT\" court docket arbitration settlement damages",
+      "Kiosk Concepts Inc Soupman master franchise agreement 2015 litigation lawsuit",
+      "\"Kiosk Concepts, Inc.\" \"The Original Soupman\" franchise court bankruptcy claim",
+      "\"Soupman\" \"Kiosk Concepts\" master franchise dispute settlement bankruptcy"
+    ],
+    "search_notes": "Potential Soupman-related bankruptcy context; no evidence links this franchisee agreement to estate or claim. Candidate only; do not attribute bankruptcy recovery to contract.",
+    "cases": [
+      {
+        "docket": "17-11313 (joint administration; related debtor reference 17-11315)",
+        "limitations": [
+          "Candidate based on related-company context only.",
+          "No direct link between this contract and bankruptcy claim or outcome."
+        ],
+        "procedural_status": "Related bankruptcy is public, but contract nexus unverified.",
+        "docket_url": "https://document.epiq11.com/document/getdocumentbycode/?docId=3222658&projectCode=SPN&source=DM",
+        "court": "U.S. Bankruptcy Court, District of Delaware",
+        "final_amount_status": "unknown",
+        "decision_date": null,
+        "decision_summary": "Bankruptcy is not treated as litigation of this specific Master Franchise Agreement absent direct contract evidence.",
+        "contract_match_evidence": "Issuer and related-debtor overlap; no contract-specific claim, party identity, agreement exhibit, or bankruptcy schedule evidence established.",
+        "amounts": [],
+        "source_urls": [
+          "https://document.epiq11.com/document/getdocumentbycode/?docId=3222658&projectCode=SPN&source=DM"
+        ],
+        "match_status": "candidate",
+        "filed_date": null,
+        "judicial_language": [],
+        "sources": [
+          {
+            "accessed_at": "2026-12-03",
+            "kind": "docket",
+            "url": "https://document.epiq11.com/document/getdocumentbycode/?docId=3222658&projectCode=SPN&source=DM",
+            "title": "Bankruptcy docket document",
+            "local_path": null
+          }
+        ],
+        "case_name": "In re The Original Soupman, Inc.",
+        "clause_links": []
+      }
+    ],
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1497647/000161577415002329/s101725_10q.htm",
+      "https://www.sec.gov/Archives/edgar/data/1497647/000149315217013410/form10-ka.htm",
+      "https://document.epiq11.com/document/getdocumentbycode/?docId=3222658&projectCode=SPN&source=DM"
+    ]
+  },
+  {
+    "contract_id": 378,
+    "status": "no_public_match_found",
+    "searched_at": "2026-12-03",
+    "queries": [
+      "\"Consultant / IREYA B.V\" \"CONSULTING AGREEMENT\" \"June 1, 2020\" lawsuit litigation",
+      "\"Consultant / IREYA B.V\" \"CONSULTING AGREEMENT\" court docket arbitration settlement damages",
+      "Aduro Biotech IREYA B.V consulting agreement June 2020 lawsuit",
+      "\"Aduro Biotech\" \"IREYA B.V\" court litigation arbitration"
+    ],
+    "search_notes": "Targeted party-pair and alternative court/docket/arbitration/settlement searches. No contract-specific public proceeding established in located sources; research no-hit does not establish no litigation. Public record coverage and private arbitration remain limitations.",
+    "cases": [],
+    "source_urls": [
+      "https://contracts.justia.com/companies/aduro-biotech-inc-3492/contract/119972/"
+    ]
+  },
+  {
+    "contract_id": 379,
+    "status": "no_public_match_found",
+    "searched_at": "2026-12-03",
+    "queries": [
+      "\"MOUNT KNOWLEDGE HOLDINGS INC. / Company\" \"MARKETING AFFILIATE AGREEMENT\" \"May 8, 2014\" lawsuit litigation",
+      "\"MOUNT KNOWLEDGE HOLDINGS INC. / Company\" \"MARKETING AFFILIATE AGREEMENT\" court docket arbitration settlement damages",
+      "Birch First Global Investments Mount Knowledge Holdings marketing affiliate agreement May 2014 lawsuit",
+      "\"Mount Knowledge Holdings Inc.\" \"Birch First Global\" litigation court"
+    ],
+    "search_notes": "Targeted party-pair and alternative court/docket/arbitration/settlement searches. No contract-specific public proceeding established in located sources; research no-hit does not establish no litigation. Public record coverage and private arbitration remain limitations.",
+    "cases": [],
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1397951/000151116414000508/f20140819mkhd10qforperiodend.htm"
+    ]
+  },
+  {
+    "contract_id": 380,
+    "status": "no_public_match_found",
+    "searched_at": "2026-12-03",
+    "queries": [
+      "\"UTEK Corporation / Manakoa Services Corporation\" \"Strategic Alliance Agreement\" \"14 day of June 2006\" lawsuit litigation",
+      "\"UTEK Corporation / Manakoa Services Corporation\" \"Strategic Alliance Agreement\" court docket arbitration settlement damages",
+      "UTEK Corporation Manakoa Services strategic alliance agreement June 2006 lawsuit",
+      "\"Manakoa Services Corporation\" UTEK strategic alliance court litigation"
+    ],
+    "search_notes": "Targeted party-pair and alternative court/docket/arbitration/settlement searches. No contract-specific public proceeding established in located sources; research no-hit does not establish no litigation. Public record coverage and private arbitration remain limitations.",
+    "cases": [],
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1098482/000119312507252119/dex75.htm"
+    ]
+  },
+  {
+    "contract_id": 381,
+    "status": "no_public_match_found",
+    "searched_at": "2026-12-03",
+    "queries": [
+      "\"West Pharmaceutical Services, Inc. / Seller\" \"GLOBAL MASTER SUPPLY AGREEMENT\" \"January 10, 2020\" lawsuit litigation",
+      "\"West Pharmaceutical Services, Inc. / Seller\" \"GLOBAL MASTER SUPPLY AGREEMENT\" court docket arbitration settlement damages",
+      "West Pharmaceutical Services ExxonMobil Chemical Global Master Supply Agreement January 2020 lawsuit litigation",
+      "\"West Pharmaceutical Services\" \"ExxonMobil Chemical\" 2020 supply agreement dispute court"
+    ],
+    "search_notes": "Targeted party-pair and alternative court/docket/arbitration/settlement searches. No contract-specific public proceeding established in located sources; research no-hit does not establish no litigation. Public record coverage and private arbitration remain limitations.",
+    "cases": [],
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/105770/000010577020000002/exh101exxonsupplyagree.htm"
+    ]
+  },
+  {
+    "contract_id": 382,
+    "status": "no_public_match_found",
+    "searched_at": "2026-12-03",
+    "queries": [
+      "\"Consultant / Immunotolerance, Inc.\" \"CONSULTING AGREEMENT\" \"27t h day of March, 2017\" lawsuit litigation",
+      "\"Consultant / Immunotolerance, Inc.\" \"CONSULTING AGREEMENT\" court docket arbitration settlement damages",
+      "Immunotolerance Inc Alan Crane consulting agreement March 2017 lawsuit court",
+      "\"Immunotolerance\" \"Alan Crane\" litigation consulting agreement"
+    ],
+    "search_notes": "Targeted party-pair and alternative court/docket/arbitration/settlement searches. No contract-specific public proceeding established in located sources; research no-hit does not establish no litigation. Public record coverage and private arbitration remain limitations.",
+    "cases": [],
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1807901/000119312520181101/d926475dex1018.htm"
+    ]
+  },
+  {
+    "contract_id": 383,
+    "status": "verified_match",
+    "searched_at": "2026-12-03",
+    "queries": [
+      "\"Flotek Chemistry, LLC / Florida Chemical Company, LLC\" \"SUPPLY AGREEMENT\" \"February 28, 2019\" lawsuit litigation",
+      "\"Flotek Chemistry, LLC / Florida Chemical Company, LLC\" \"SUPPLY AGREEMENT\" court docket arbitration settlement damages",
+      "Florida Chemical Company Flotek Chemistry February 28 2019 supply agreement lawsuit Delaware Court of Chancery",
+      "\"Flotek Chemistry\" \"Florida Chemical\" \"February 28, 2019\" supply agreement settlement court"
+    ],
+    "search_notes": "Exact SEC exhibit identifies the 2019-02-28 Terpene Supply Agreement between Flotek Chemistry, LLC and ADM Investor Services, Inc. Delaware Court of Chancery opinion addresses dispute under original take-or-pay supply agreement; later 2020 renegotiation/amendment is distinct from 2021 litigation settlement.",
+    "cases": [
+      {
+        "docket": null,
+        "limitations": [
+          "Original 2019 agreement and later 2020 amended arrangement are distinct versions.",
+          "Opinion docket number and exact disposition details require further docket review."
+        ],
+        "procedural_status": "Litigation settlement disclosed October 29, 2021; $1.75 million paid January 3, 2022. Separate 2020 renegotiation involved a $15.75 million payment and amended the supply arrangement. Do not conflate these amounts. Opinion link accessed; docket identifier not independently recovered.",
+        "docket_url": "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+        "court": "Delaware Court of Chancery",
+        "final_amount_status": "disclosed",
+        "decision_date": null,
+        "decision_summary": "Dispute concerned the 2019 supply agreement. Court opinion and SEC filing support exact agreement connection. Final litigation settlement amount was $1.75 million; it was a settlement, not a judicial damages award.",
+        "contract_match_evidence": "Court opinion discusses ADM Investor Services and the Terpene Supply Agreement dated February 28, 2019; exact contract filed as SEC Exhibit 10.1.",
+        "amounts": [
+          {
+            "description": "Paid to ADM pursuant to 2021 litigation settlement.",
+            "is_final": true,
+            "kind": "paid",
+            "date": "2022-01-03",
+            "value": "1.75",
+            "locator": "settlement disclosure",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/928054/000092805422000071/R23.htm",
+            "currency": "USD"
+          },
+          {
+            "description": "2020 renegotiation payment; separate from 2021 litigation settlement.",
+            "is_final": false,
+            "kind": "paid",
+            "date": null,
+            "value": "15.75",
+            "locator": "opinion discussion of 2020 amendment",
+            "source_url": "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+            "currency": "USD"
+          }
+        ],
+        "source_urls": [
+          "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+          "https://www.sec.gov/Archives/edgar/data/928054/000119312519062475/d678736dex21.htm",
+          "https://www.sec.gov/Archives/edgar/data/928054/000092805422000071/R23.htm"
+        ],
+        "match_status": "verified",
+        "filed_date": null,
+        "judicial_language": [],
+        "sources": [
+          {
+            "accessed_at": "2026-12-03",
+            "kind": "opinion",
+            "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+            "title": "Delaware Court of Chancery opinion",
+            "local_path": null
+          },
+          {
+            "accessed_at": "2026-12-03",
+            "kind": "sec_filing",
+            "url": "https://www.sec.gov/Archives/edgar/data/928054/000119312519062475/d678736dex21.htm",
+            "title": "Terpene Supply Agreement, Exhibit 10.1",
+            "local_path": null
+          },
+          {
+            "accessed_at": "2026-12-03",
+            "kind": "sec_filing",
+            "url": "https://www.sec.gov/Archives/edgar/data/928054/000092805422000071/R23.htm",
+            "title": "Flotek SEC settlement disclosure",
+            "local_path": null
+          }
+        ],
+        "case_name": "Flotek Chemistry, LLC v. Green Plains, Inc. (ADM Investor Services dispute)",
+        "clause_links": [
+          {
+            "source_url": "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+            "clause_instance_id": 67773,
+            "role": "primary",
+            "explanation": "Opinion concerns original contract purchase commitment; exact clause instance is Minimum Commitment.",
+            "evidence_text": "minimum purchase commitment / take-or-pay",
+            "locator": "opinion discussion of supply agreement minimum purchase commitment"
+          }
+        ]
+      }
+    ],
+    "source_urls": [
+      "https://courts.delaware.gov/Opinions/Download.aspx?id=323380"
+    ]
+  },
+  {
+    "contract_id": 384,
+    "status": "no_public_match_found",
+    "searched_at": "2026-12-03",
+    "queries": [
+      "\"Distributor / WGT\" \"DISTRIBUTOR AGREEMENT\" \"November 5, 1997\" lawsuit litigation",
+      "\"Distributor / WGT\" \"DISTRIBUTOR AGREEMENT\" court docket arbitration settlement damages",
+      "WatchGuard Technologies European Micro November 5 1997 distributor agreement lawsuit",
+      "\"WatchGuard Technologies\" \"European Micro\" distributor agreement litigation"
+    ],
+    "search_notes": "Targeted party-pair and alternative court/docket/arbitration/settlement searches. No contract-specific public proceeding established in located sources; research no-hit does not establish no litigation. Public record coverage and private arbitration remain limitations. Exact contract identity reference is a secondary CUAD corpus listing; no public primary contract filing URL or contract-specific litigation source was verified.",
+    "cases": [],
+    "source_urls": [
+      "https://huggingface.co/datasets/amentaphd/legalbench-qa-cuad/viewer/default/train?p=0"
+    ]
+  },
+  {
+    "contract_id": 385,
+    "status": "no_public_match_found",
+    "searched_at": "2026-12-03",
+    "queries": [
+      "\"Joseph Theismann / Bizzingo\" \"CELEBRITY ENDORSEMENT AGREEMENT\" \"March 14, 2012\" lawsuit litigation",
+      "\"Joseph Theismann / Bizzingo\" \"CELEBRITY ENDORSEMENT AGREEMENT\" court docket arbitration settlement damages",
+      "Bizzingo Joseph Theismann celebrity endorsement agreement March 2012 lawsuit",
+      "\"Joseph Theismann\" \"Bizzingo\" endorsement litigation court"
+    ],
+    "search_notes": "Targeted party-pair and alternative court/docket/arbitration/settlement searches. No contract-specific public proceeding established in located sources; research no-hit does not establish no litigation. Public record coverage and private arbitration remain limitations.",
+    "cases": [],
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1359504/000149315212000184/ex10-17.htm"
+    ]
+  },
+  {
+    "contract_id": 386,
+    "status": "no_public_match_found",
+    "searched_at": "2026-12-03",
+    "queries": [
+      "\"KITOV Pharma Ltd. / Dexcel and Kitov are hereinafter jointly the \"Parties\" and individually a \"Party.\"\" \"PRODUCT MANUFACTURING AGREEMENT\" \"\" lawsuit litigation",
+      "\"KITOV Pharma Ltd. / Dexcel and Kitov are hereinafter jointly the \"Parties\" and individually a \"Party.\"\" \"PRODUCT MANUFACTURING AGREEMENT\" court docket arbitration settlement damages",
+      "Dexcel Kitov Pharma Product Manufacturing Agreement litigation lawsuit",
+      "\"Dexcel Ltd.\" \"Kitov Pharma\" manufacturing agreement court dispute"
+    ],
+    "search_notes": "Targeted party-pair and alternative court/docket/arbitration/settlement searches. No contract-specific public proceeding established in located sources; research no-hit does not establish no litigation. Public record coverage and private arbitration remain limitations.",
+    "cases": [],
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1614744/000121390019004878/f20f2018ex4-15_kitovpharma.htm"
+    ]
+  },
+  {
+    "contract_id": 387,
+    "status": "no_public_match_found",
+    "searched_at": "2026-12-03",
+    "queries": [
+      "\"Stremick's Heritage Foods, LLC / Premier\" \"MANUFACTURING AGREEMENT\" \"October 1, 2018\" lawsuit litigation",
+      "\"Stremick's Heritage Foods, LLC / Premier\" \"MANUFACTURING AGREEMENT\" court docket arbitration settlement damages",
+      "Stremick's Heritage Foods Premier Nutrition manufacturing agreement amendment October 2018 lawsuit",
+      "\"Stremick's Heritage Foods\" \"Premier Nutrition\" litigation manufacturing agreement"
+    ],
+    "search_notes": "Targeted party-pair and alternative court/docket/arbitration/settlement searches. No contract-specific public proceeding established in located sources; research no-hit does not establish no litigation. Public record coverage and private arbitration remain limitations.",
+    "cases": [],
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1772016/000095012319008660/filename5.htm"
+    ]
+  },
+  {
+    "contract_id": 388,
+    "status": "no_public_match_found",
+    "searched_at": "2026-12-03",
+    "queries": [
+      "\"Go Call / Go Call, Inc.\" \"Promotion Agreement\" \"March 12,1999\" lawsuit litigation",
+      "\"Go Call / Go Call, Inc.\" \"Promotion Agreement\" court docket arbitration settlement damages",
+      "PageMaster Corporation Go Call Inc promotion agreement March 1999 lawsuit",
+      "\"PageMaster Corporation\" \"Go Call, Inc.\" promotion agreement court litigation"
+    ],
+    "search_notes": "Targeted party-pair and alternative court/docket/arbitration/settlement searches. No contract-specific public proceeding established in located sources; research no-hit does not establish no litigation. Public record coverage and private arbitration remain limitations. Exact contract identity reference is a secondary CUAD corpus listing; no public primary contract filing URL or contract-specific litigation source was verified.",
+    "cases": [],
+    "source_urls": [
+      "https://huggingface.co/datasets/pawaritl/cuad_agreements/viewer/default/train?p=1"
+    ]
+  },
+  {
+    "contract_id": 389,
+    "status": "no_public_match_found",
+    "searched_at": "2026-12-03",
+    "queries": [
+      "\"Party C / China Online Housing (Hong Kong) Co., Ltd.\" \"INTERNET CHANNEL COOPERATION AGREEMENT\" \"This Agreement is dated April 29, 2010\" lawsuit litigation",
+      "\"Party C / China Online Housing (Hong Kong) Co., Ltd.\" \"INTERNET CHANNEL COOPERATION AGREEMENT\" court docket arbitration settlement damages",
+      "Baidu Beijing Baidu Netcom China Online Housing Hong Kong Internet Channel Cooperation Agreement April 2010 litigation",
+      "\"China Online Housing\" \"Beijing Baidu Netcom\" internet channel cooperation agreement court"
+    ],
+    "search_notes": "Targeted party-pair and alternative court/docket/arbitration/settlement searches. No contract-specific public proceeding established in located sources; research no-hit does not establish no litigation. Public record coverage and private arbitration remain limitations.",
+    "cases": [],
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1596856/000104746914003716/a2219653zf-1a.htm"
+    ]
+  },
+  {
+    "contract_id": 390,
+    "status": "no_public_match_found",
+    "searched_at": "2026-12-03",
+    "queries": [
+      "\"Mellon Investor Services LLC / Client\" \"SERVICE AGREEMENT FOR TRANSFER AGENT SERVICES\" \"January 26, 2011\" lawsuit litigation",
+      "\"Mellon Investor Services LLC / Client\" \"SERVICE AGREEMENT FOR TRANSFER AGENT SERVICES\" court docket arbitration settlement damages",
+      "Mellon Investor Services Blackstone GSO Long Short Credit Income Fund transfer agent agreement lawsuit",
+      "\"Blackstone / GSO Long-Short Credit Income Fund\" \"Mellon Investor Services\" litigation"
+    ],
+    "search_notes": "Targeted party-pair and alternative court/docket/arbitration/settlement searches. No contract-specific public proceeding established in located sources; research no-hit does not establish no litigation. Public record coverage and private arbitration remain limitations.",
+    "cases": [],
+    "source_urls": [
+      "https://www.lawinsider.com/contracts/4MN8iBYnyHZ"
+    ]
+  },
+  {
+    "contract_id": 391,
+    "status": "no_public_match_found",
+    "searched_at": "2026-12-03",
+    "queries": [
+      "\"PHOENIX LIFE INSURANCE COMPANY / PLIC\" \"STRATEGIC ALLIANCE AGREEMENT\" \"\" lawsuit litigation",
+      "\"PHOENIX LIFE INSURANCE COMPANY / PLIC\" \"STRATEGIC ALLIANCE AGREEMENT\" court docket arbitration settlement damages",
+      "Phoenix Life Insurance PHL Variable Insurance Investors Capital Corporation strategic alliance agreement lawsuit",
+      "\"PHL Variable Insurance Company\" \"Investors Capital Corporation\" strategic alliance litigation"
+    ],
+    "search_notes": "Targeted party-pair and alternative court/docket/arbitration/settlement searches. No contract-specific public proceeding established in located sources; research no-hit does not establish no litigation. Public record coverage and private arbitration remain limitations.",
+    "cases": [],
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1031223/000119312509176439/dex101.htm"
+    ]
+  },
+  {
+    "contract_id": 392,
+    "status": "no_public_match_found",
+    "searched_at": "2026-12-03",
+    "queries": [
+      "\"(each, an \"Investor\" and collectively, the \"Investors\" or, with their respective affiliates and associates, the \"Investor Group\"), / HARVEST SMALL CAP PARTNERS GP, LLC\" \"COOPERATION AGREEMENT\" \"June 27, 2017\" lawsuit litigation",
+      "\"(each, an \"Investor\" and collectively, the \"Investors\" or, with their respective affiliates and associates, the \"Investor Group\"), / HARVEST SMALL CAP PARTNERS GP, LLC\" \"COOPERATION AGREEMENT\" court docket arbitration settlement damages",
+      "The Meet Group Harvest Small Cap Partners cooperation agreement June 2017 lawsuit litigation",
+      "\"The Meet Group\" \"Harvest Small Cap Partners\" 2017 cooperation agreement court"
+    ],
+    "search_notes": "Targeted party-pair and alternative court/docket/arbitration/settlement searches. No contract-specific public proceeding established in located sources; research no-hit does not establish no litigation. Public record coverage and private arbitration remain limitations.",
+    "cases": [],
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1078099/000143774917012008/ex10-1.htm"
+    ]
+  },
+  {
+    "contract_id": 393,
+    "status": "no_public_match_found",
+    "searched_at": "2026-12-03",
+    "queries": [
+      "\"Fox Mobile Entertainment, Inc. / Fox\" \"Wireless Content License Agreement Number 12965\" \"March 27, 2006\" lawsuit litigation",
+      "\"Fox Mobile Entertainment, Inc. / Fox\" \"Wireless Content License Agreement Number 12965\" court docket arbitration settlement damages",
+      "Fox Mobile Entertainment Glu Mobile Wireless Content License Agreement 12965 2004 lawsuit",
+      "\"Wireless Content License Agreement Number 12965\" litigation"
+    ],
+    "search_notes": "Targeted party-pair and alternative court/docket/arbitration/settlement searches. No contract-specific public proceeding established in located sources; research no-hit does not establish no litigation. Public record coverage and private arbitration remain limitations.",
+    "cases": [],
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1366246/000089161807000175/f25683a7exv10w09.htm"
+    ]
+  },
+  {
+    "contract_id": 394,
+    "status": "verified_match",
+    "searched_at": "2026-12-03",
+    "queries": [
+      "\"Adaptimmune LLC / MD Anderson and Adaptimmune each a \"Party\" and collectively the \"Parties\"\" \"STRATEGIC ALLIANCE AGREEMENT\" \"23rd day of  September, 2016\" lawsuit litigation",
+      "\"Adaptimmune LLC / MD Anderson and Adaptimmune each a \"Party\" and collectively the \"Parties\"\" \"STRATEGIC ALLIANCE AGREEMENT\" court docket arbitration settlement damages",
+      "MD Anderson Adaptimmune Strategic Alliance Agreement September 23 2016 litigation settlement $21 million",
+      "\"MD Anderson\" \"Adaptimmune\" \"Strategic Alliance Agreement\" lawsuit"
+    ],
+    "search_notes": "SEC filings identify dispute under the 2016-09-23 Strategic Alliance Agreement between Adaptimmune Limited and MD Anderson. MD Anderson asserted claims exceeding $21m excluding fees/costs; defendant denied/counterclaimed. SEC reports July 16, 2025 settlement and release, with dismissal conditioned on full payment; amount and payment/dismissal status not located.",
+    "cases": [
+      {
+        "docket": null,
+        "limitations": [
+          "No docket number or court opinion located.",
+          "Settlement consideration and completed payment/dismissal not disclosed in located filings.",
+          "Claimed amount is not a final recovery."
+        ],
+        "procedural_status": "Settled July 16, 2025; SEC says dismissal conditioned on full payment. Public docket number, amount, and completed payment/dismissal not located.",
+        "docket_url": null,
+        "court": "Unknown from located primary sources",
+        "final_amount_status": "unknown",
+        "decision_date": null,
+        "decision_summary": "MD Anderson alleged claims exceeding $21 million excluding fees and costs. Adaptimmune denied and counterclaimed. Parties later settled and released claims; final settlement consideration unknown.",
+        "contract_match_evidence": "Adaptimmune Q1/Q2 2025 SEC filings identify the 2016 Strategic Alliance Agreement and claim/counterclaim arising from it; original agreement is SEC Exhibit 10.11 dated September 23, 2016.",
+        "amounts": [
+          {
+            "description": "Claims in excess of $21 million, excluding legal fees and costs; demand, not outcome.",
+            "is_final": false,
+            "kind": "claimed",
+            "date": "2025",
+            "value": "21",
+            "locator": "litigation contingency disclosure",
+            "source_url": "https://www.adaptimmune.com/investors-and-media/sec-filings/all-sec-filings/content/0001558370-25-007571/0001558370-25-007571.pdf",
+            "currency": "USD"
+          }
+        ],
+        "source_urls": [
+          "https://www.adaptimmune.com/investors-and-media/sec-filings/all-sec-filings/content/0001558370-25-007571/0001558370-25-007571.pdf",
+          "https://www.adaptimmune.com/investors-and-media/sec-filings/all-sec-filings/content/0001558370-25-011307/0001558370-25-011307.pdf",
+          "https://www.sec.gov/Archives/edgar/data/1621227/000110465916156035/a16-17244_1ex10d11.htm"
+        ],
+        "match_status": "verified",
+        "filed_date": null,
+        "judicial_language": [],
+        "sources": [
+          {
+            "accessed_at": "2026-12-03",
+            "kind": "sec_filing",
+            "url": "https://www.adaptimmune.com/investors-and-media/sec-filings/all-sec-filings/content/0001558370-25-007571/0001558370-25-007571.pdf",
+            "title": "Adaptimmune Q1 2025 filing",
+            "local_path": null
+          },
+          {
+            "accessed_at": "2026-12-03",
+            "kind": "sec_filing",
+            "url": "https://www.adaptimmune.com/investors-and-media/sec-filings/all-sec-filings/content/0001558370-25-011307/0001558370-25-011307.pdf",
+            "title": "Adaptimmune Q2 2025 filing",
+            "local_path": null
+          },
+          {
+            "accessed_at": "2026-12-03",
+            "kind": "sec_filing",
+            "url": "https://www.sec.gov/Archives/edgar/data/1621227/000110465916156035/a16-17244_1ex10d11.htm",
+            "title": "Strategic Alliance Agreement Exhibit 10.11",
+            "local_path": null
+          }
+        ],
+        "case_name": "The University of Texas MD Anderson Cancer Center v. Adaptimmune Limited",
+        "clause_links": []
+      }
+    ],
+    "source_urls": [
+      "https://www.adaptimmune.com/investors-and-media/sec-filings/all-sec-filings/content/0001558370-25-007571/0001558370-25-007571.pdf",
+      "https://www.adaptimmune.com/investors-and-media/sec-filings/all-sec-filings/content/0001558370-25-011307/0001558370-25-011307.pdf",
+      "https://www.sec.gov/Archives/edgar/data/1621227/000110465916156035/a16-17244_1ex10d11.htm"
+    ]
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "runs": [
+    {
+      "exact": {
+        "researched": 510,
+        "published_links": 14,
+        "withheld_links": 1
+      },
+      "analogous": {
+        "cases": 17,
+        "clause_links": 20
+      }
+    },
+    {
+      "exact": {
+        "researched": 510,
+        "published_links": 14,
+        "withheld_links": 1
+      },
+      "analogous": {
+        "cases": 17,
+        "clause_links": 20
+      }
+    }
+  ],
+  "before": {
+    "outcome": 1220524,
+    "attribution": 18,
+    "estimate": 957,
+    "dispute_contract": 14
+  },
+  "after": {
+    "outcome": 1220524,
+    "attribution": 18,
+    "estimate": 957,
+    "dispute_contract": 14
+  },
+  "published_analogy_links": 20,
+  "preserved_other_tables": true
+}

@@ -1,0 +1,45 @@
+[
+  {
+    "case_key": "lafarge-pozament-renewal-negotiations-2010",
+    "case_name": "Lafarge Building Materials, Inc. v. Pozament Corporation",
+    "court": "Supreme Court of New York, Albany County",
+    "docket": "3333-04",
+    "citation": "2010 NY Slip Op 51531(U);28 Misc3d1228(A)",
+    "decision_date": "2010-08-24",
+    "source_url": "https://www.nycourts.gov/reporter/3dseries/2010/2010_51531.htm",
+    "sources": [
+      {
+        "url": "https://www.nycourts.gov/reporter/3dseries/2010/2010_51531.htm",
+        "kind": "opinion",
+        "title": "Lafarge v Pozament, decision and order",
+        "locator": "Analysis B.2, printed pp17-18; conclusion"
+      }
+    ],
+    "issue": "Whether a promise to discuss continuation of an expiring agreement supported a tortious-interference counterclaim, distinguished from the detailed exclusive negotiation and first-refusal arrangement in ABC v Wolf.",
+    "holding": "The trial court dismissed the interference counterclaim: the bare continuation-discussion provision was an unenforceable agreement to agree, unlike the definite arrangement in ABC v Wolf. The court also gave independent reasons based on lack of procurement and damages. Separate payment and supply-contract claims were decided on other grounds.",
+    "posture": "Summary-judgment decision and order; uncorrected trial-level opinion, not a Court of Appeals holding.",
+    "finality": "The counterclaims were dismissed at summary judgment and judgment on the separate tipping-fee complaint was directed to be settled. Entry of a final money judgment, appeals, and payment were not checked. No recovery for the renewal-discussion claim is established.",
+    "judicial_language": [
+      {
+        "quote": "This intricate and definite contractual arrangement goes well beyond the provision at issue here",
+        "source_url": "https://www.nycourts.gov/reporter/3dseries/2010/2010_51531.htm",
+        "locator": "Analysis B.2, printed p17, distinguishing ABC v Wolf"
+      }
+    ],
+    "amounts": [],
+    "queries": [
+      "site:nycourts.gov \"American Broadcasting\" \"Wolf\" \"52 NY2d 394\""
+    ],
+    "links": [
+      {
+        "contract_id": 151,
+        "clause_id": 61158,
+        "clause_type": "Renewal Term",
+        "clause_quote": "If either party elects not to renew the Agreement and the other party wishes to continue the Agreement, the Parties shall attempt in good faith to negotiate an amendment to the Agreement to renew the Term on such terms as may be negotiated by the Parties.",
+        "similarity_basis": "Both provisions contemplate good-faith discussions or negotiations toward continuing an expiring agreement while leaving renewal terms for later agreement. This is the closer factual comparator to a bare renewal-negotiation promise; ABC v Wolf had additional definite exclusivity and first-refusal terms.",
+        "material_differences": "The disputed Lafarge provision required discussion at least three months before expiry; this CUAD clause is triggered by one party declining renewal and the other wishing to continue. Lafarge was a New York trial-level tortious-interference counterclaim about a third-party supply contract; it does not determine enforceability of this CUAD agreement or override SIGA/Brown under different facts and law."
+      }
+    ],
+    "limitations": "Trial-level uncorrected opinion, with no subsequent-history audit. The separate tipping-fee claim is not treated as money lost because of the renewal clause. This comparative link does not identify the CUAD parties as litigants or establish a drafting defect."
+  }
+]

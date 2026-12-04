@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://www.sec.gov/Archives/edgar/data/928054/000092805422000071/R23.htm",
+    "retrieval_error": "Client error '403 Forbidden' for url 'https://www.sec.gov/Archives/edgar/data/928054/000092805422000071/R23.htm'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+  },
+  {
+    "url": "https://www.morrisjames.com/assets/htmldocuments/Florida%20Chemical%20v%20Flotek%20Industries.pdf",
+    "retrieval_error": "Client error '403 Forbidden' for url 'https://www.morrisjames.com/assets/htmldocuments/Florida%20Chemical%20v%20Flotek%20Industries.pdf'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+  },
+  {
+    "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+    "kind": "official_opinion_pdf",
+    "path": "data\\research\\litigation-2026-12-03\\verified-sources\\flotek-official-opinion.pdf",
+    "bytes": 322158,
+    "sha256": "f78d90e5320bca01346f65e96ef229c2583b54362109338170a47f7413d1e822",
+    "checked_at": "2026-12-03"
+  },
+  {
+    "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+    "kind": "opinion_text_extraction",
+    "path": "data\\research\\litigation-2026-12-03\\verified-sources\\flotek-official-opinion.txt",
+    "bytes": 93611,
+    "sha256": "10623a4746a85cd83144871c6fc56eef8c03747e3c94f3010c03eb0af06aa548",
+    "checked_at": "2026-12-03"
+  },
+  {
+    "url": "https://cases.stretto.com/public/x444/13716/PLEADINGS/1371612082580000000161.pdf",
+    "kind": "party_filing_pdf",
+    "path": "data\\research\\litigation-2026-12-03\\verified-sources\\azul-1018.pdf",
+    "bytes": 658628,
+    "sha256": "e69288b2594e5a7296c2384159ca5cc982f7bb66d8d30412d2f397627e2dfa19",
+    "checked_at": "2026-12-03"
+  },
+  {
+    "url": "https://cases.stretto.com/public/x444/13716/PLEADINGS/1371612082580000000161.pdf",
+    "kind": "party_filing_text_extraction",
+    "path": "data\\research\\litigation-2026-12-03\\verified-sources\\azul-1018.txt",
+    "bytes": 36358,
+    "sha256": "369b364148b2f530222c16a501533ac36dbd43d5c76cadb906bb03bf4772f1bd",
+    "checked_at": "2026-12-03"
+  }
+]

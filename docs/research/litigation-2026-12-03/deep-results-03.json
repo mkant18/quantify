@@ -1,0 +1,2153 @@
+﻿[
+  {
+    "contract_id": 65,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "site:courtlistener.com OR site:law.justia.com \"Seattle Software Developers\" \"Pelican Delivers\" lawsuit",
+      "site:sec.gov/Archives/edgar/data \"Pelican Delivers\" \"Seattle Software Developers\" legal proceedings",
+      "\"Pelican Delivers Inc.\" \"Seattle Software Developers\" \"Development Agreement\" lawsuit",
+      "\"Pelican Delivers\" \"Seattle Software Developers\" litigation dispute"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courtlistener.com OR site:law.justia.com \"Seattle Software Developers\" \"Pelican Delivers\" lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "docket_opinion_index",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Pelican Delivers\" \"Seattle Software Developers\" legal proceedings",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "issuer_SEC_disclosures",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"Pelican Delivers Inc.\" \"Seattle Software Developers\" \"Development Agreement\" lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "exact_agreement_version",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"Pelican Delivers\" \"Seattle Software Developers\" litigation dispute",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "relaxed_party_pair",
+        "result_scope": "batch_response_unattributed"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Three new focused searches (docket/opinion, issuer/SEC, exact agreement/version) plus a relaxed party-pair query were executed. Grouped search responses were merged, so returned URLs are preserved only at request-group level; no negative search is treated as proof no case exists.",
+    "remaining_gap": "Public search does not exhaust private arbitration, sealed matters, unindexed local or foreign dockets, or unreported settlements.",
+    "next_action": "Follow any credible party-pair lead to primary proceedings and verify the contract version.",
+    "batch_response_receipts": [
+      {
+        "request_group": "65-66-67-68",
+        "query_count": 4,
+        "result_urls": [
+          "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1%3A2009cv00676/228077/530/",
+          "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1%3A2009cv00676/228077/144/",
+          "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1%3A2009cv00676/228077/557/",
+          "https://law.justia.com/cases/pennsylvania/superior-court/2017/?page=8",
+          "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1%3A2009cv00676/228077/405/"
+        ],
+        "observation": "Merged multi-query response; per-query results cannot be attributed from the tool output."
+      }
+    ]
+  },
+  {
+    "contract_id": 66,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "site:courtlistener.com OR site:law.justia.com Orbsat UTeK \"World Energy Solutions\" dispute",
+      "site:sec.gov/Archives/edgar/data Orbsat UTeK \"World Energy Solutions\" litigation",
+      "\"Orbsat\" \"UTeK Corporation\" \"World Energy Solutions\" \"Strategic Alliance\" lawsuit",
+      "\"Orbsat\" \"UTeK\" \"World Energy Solutions\" lawsuit"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courtlistener.com OR site:law.justia.com Orbsat UTeK \"World Energy Solutions\" dispute",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "docket_opinion_index",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data Orbsat UTeK \"World Energy Solutions\" litigation",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "issuer_SEC_disclosures",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"Orbsat\" \"UTeK Corporation\" \"World Energy Solutions\" \"Strategic Alliance\" lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "exact_agreement_version",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"Orbsat\" \"UTeK\" \"World Energy Solutions\" lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "relaxed_party_pair",
+        "result_scope": "batch_response_unattributed"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Three new focused searches (docket/opinion, issuer/SEC, exact agreement/version) plus a relaxed party-pair query were executed. Grouped search responses were merged, so returned URLs are preserved only at request-group level; no negative search is treated as proof no case exists.",
+    "remaining_gap": "Public search does not exhaust private arbitration, sealed matters, unindexed local or foreign dockets, or unreported settlements.",
+    "next_action": "Follow any credible party-pair lead to primary proceedings and verify the contract version.",
+    "batch_response_receipts": [
+      {
+        "request_group": "65-66-67-68",
+        "query_count": 4,
+        "result_urls": [
+          "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1%3A2009cv00676/228077/530/",
+          "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1%3A2009cv00676/228077/144/",
+          "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1%3A2009cv00676/228077/557/",
+          "https://law.justia.com/cases/pennsylvania/superior-court/2017/?page=8",
+          "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1%3A2009cv00676/228077/405/"
+        ],
+        "observation": "Merged multi-query response; per-query results cannot be attributed from the tool output."
+      }
+    ]
+  },
+  {
+    "contract_id": 67,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "site:courtlistener.com OR site:law.justia.com \"Dragon Systems\" \"Modus Media International\" dispute",
+      "site:sec.gov/Archives/edgar/data \"Dragon Systems\" \"Modus Media\" litigation legal proceedings",
+      "\"Dragon Systems Inc\" \"Modus Media International\" \"Outsourcing Agreement\" litigation",
+      "\"Dragon Systems\" \"Modus Media\" dispute litigation"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courtlistener.com OR site:law.justia.com \"Dragon Systems\" \"Modus Media International\" dispute",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "docket_opinion_index",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Dragon Systems\" \"Modus Media\" litigation legal proceedings",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "issuer_SEC_disclosures",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"Dragon Systems Inc\" \"Modus Media International\" \"Outsourcing Agreement\" litigation",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "exact_agreement_version",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"Dragon Systems\" \"Modus Media\" dispute litigation",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "relaxed_party_pair",
+        "result_scope": "batch_response_unattributed"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Three new focused searches (docket/opinion, issuer/SEC, exact agreement/version) plus a relaxed party-pair query were executed. Grouped search responses were merged, so returned URLs are preserved only at request-group level; no negative search is treated as proof no case exists.",
+    "remaining_gap": "Public search does not exhaust private arbitration, sealed matters, unindexed local or foreign dockets, or unreported settlements.",
+    "next_action": "Follow any credible party-pair lead to primary proceedings and verify the contract version.",
+    "batch_response_receipts": [
+      {
+        "request_group": "65-66-67-68",
+        "query_count": 4,
+        "result_urls": [
+          "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1%3A2009cv00676/228077/530/",
+          "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1%3A2009cv00676/228077/144/",
+          "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1%3A2009cv00676/228077/557/",
+          "https://law.justia.com/cases/pennsylvania/superior-court/2017/?page=8",
+          "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1%3A2009cv00676/228077/405/"
+        ],
+        "observation": "Merged multi-query response; per-query results cannot be attributed from the tool output."
+      }
+    ]
+  },
+  {
+    "contract_id": 68,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "site:courtlistener.com OR site:law.justia.com \"American General Life\" AIG \"capital maintenance\" lawsuit",
+      "site:sec.gov/Archives/edgar/data AIG \"American General Life Insurance\" \"capital maintenance\" proceedings",
+      "\"American General Life Insurance Company\" AIG \"Unconditional Capital Maintenance Agreement\" litigation",
+      "\"American General Life\" \"AIG\" litigation settlement"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courtlistener.com OR site:law.justia.com \"American General Life\" AIG \"capital maintenance\" lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "docket_opinion_index",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data AIG \"American General Life Insurance\" \"capital maintenance\" proceedings",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "issuer_SEC_disclosures",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"American General Life Insurance Company\" AIG \"Unconditional Capital Maintenance Agreement\" litigation",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "exact_agreement_version",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"American General Life\" \"AIG\" litigation settlement",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "relaxed_party_pair",
+        "result_scope": "batch_response_unattributed"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Three new focused searches (docket/opinion, issuer/SEC, exact agreement/version) plus a relaxed party-pair query were executed. Grouped search responses were merged, so returned URLs are preserved only at request-group level; no negative search is treated as proof no case exists.",
+    "remaining_gap": "Public search does not exhaust private arbitration, sealed matters, unindexed local or foreign dockets, or unreported settlements.",
+    "next_action": "Follow any credible party-pair lead to primary proceedings and verify the contract version.",
+    "batch_response_receipts": [
+      {
+        "request_group": "65-66-67-68",
+        "query_count": 4,
+        "result_urls": [
+          "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1%3A2009cv00676/228077/530/",
+          "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1%3A2009cv00676/228077/144/",
+          "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1%3A2009cv00676/228077/557/",
+          "https://law.justia.com/cases/pennsylvania/superior-court/2017/?page=8",
+          "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1%3A2009cv00676/228077/405/"
+        ],
+        "observation": "Merged multi-query response; per-query results cannot be attributed from the tool output."
+      }
+    ]
+  },
+  {
+    "contract_id": 69,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "site:courtlistener.com OR site:law.justia.com \"Gridiron BioNutrients\" \"NFL Alumni\" lawsuit",
+      "site:sec.gov/Archives/edgar/data Gridiron BioNutrients \"NFL Alumni\" legal proceedings",
+      "\"Gridiron BioNutrients\" \"Food For Athletes\" \"NFL Alumni\" dispute",
+      "\"Gridiron BioNutrients\" \"NFL Alumni\" dispute lawsuit"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courtlistener.com OR site:law.justia.com \"Gridiron BioNutrients\" \"NFL Alumni\" lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "docket_opinion_index",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data Gridiron BioNutrients \"NFL Alumni\" legal proceedings",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "issuer_SEC_disclosures",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"Gridiron BioNutrients\" \"Food For Athletes\" \"NFL Alumni\" dispute",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "exact_agreement_version",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"Gridiron BioNutrients\" \"NFL Alumni\" dispute lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "relaxed_party_pair",
+        "result_scope": "batch_response_unattributed"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Three new focused searches (docket/opinion, issuer/SEC, exact agreement/version) plus a relaxed party-pair query were executed. Grouped search responses were merged, so returned URLs are preserved only at request-group level; no negative search is treated as proof no case exists.",
+    "remaining_gap": "Public search does not exhaust private arbitration, sealed matters, unindexed local or foreign dockets, or unreported settlements.",
+    "next_action": "Follow any credible party-pair lead to primary proceedings and verify the contract version.",
+    "batch_response_receipts": [
+      {
+        "request_group": "69-70-71-72",
+        "query_count": 4,
+        "result_urls": [
+          "https://law.justia.com/cases/federal/district-courts/new-york/nyedce/1%3A2021cv03070/464892/98/",
+          "https://law.justia.com/cases/federal/district-courts/new-york/nyedce/1%3A2022cv00933/476141/42/",
+          "https://law.justia.com/cases/federal/district-courts/california/caedce/1%3A2022cv00957/414376/77/",
+          "https://law.justia.com/cases/federal/district-courts/new-york/nyedce/1%3A2021cv03070/464892/121/",
+          "https://law.justia.com/cases/federal/district-courts/new-york/nyedce/1%3A2021cv03070/464892/58/",
+          "https://law.justia.com/cases/federal/ed-ny/2024/",
+          "https://law.justia.com/cases/federal/district-courts/new-mexico/nmdce/2%3A2024cv00224/498829/8/",
+          "https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1%3A2021cv05906/563075/145/",
+          "https://law.justia.com/cases/federal/ed-ny/2022/",
+          "https://law.justia.com/cases/federal/district-courts/new-york/nywdce/6%3A2019cv06840/126683/155/",
+          "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1%3A2024cv05907/461407/78/",
+          "https://law.justia.com/cases/federal/appellate-courts/ca10/24-6188/24-6188-2024-10-29.html"
+        ],
+        "observation": "Merged multi-query response; per-query results cannot be attributed from the tool output."
+      }
+    ]
+  },
+  {
+    "contract_id": 70,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "site:courtlistener.com OR site:law.justia.com \"Huang Jia Country Club\" \"Chang Chen-Bin\" litigation",
+      "site:sec.gov/Archives/edgar/data \"Imperial Garden Resort\" \"Chang Chen-Bin Architects\" litigation",
+      "\"Huang Jia Country Club and Recreation\" \"Chang Chen-Bin Architects Office\" agreement dispute",
+      "\"Huang Jia\" \"Chang Chen-Bin\" lawsuit"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courtlistener.com OR site:law.justia.com \"Huang Jia Country Club\" \"Chang Chen-Bin\" litigation",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "docket_opinion_index",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Imperial Garden Resort\" \"Chang Chen-Bin Architects\" litigation",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "issuer_SEC_disclosures",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"Huang Jia Country Club and Recreation\" \"Chang Chen-Bin Architects Office\" agreement dispute",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "exact_agreement_version",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"Huang Jia\" \"Chang Chen-Bin\" lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "relaxed_party_pair",
+        "result_scope": "batch_response_unattributed"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Three new focused searches (docket/opinion, issuer/SEC, exact agreement/version) plus a relaxed party-pair query were executed. Grouped search responses were merged, so returned URLs are preserved only at request-group level; no negative search is treated as proof no case exists.",
+    "remaining_gap": "Public search does not exhaust private arbitration, sealed matters, unindexed local or foreign dockets, or unreported settlements.",
+    "next_action": "Follow any credible party-pair lead to primary proceedings and verify the contract version.",
+    "batch_response_receipts": [
+      {
+        "request_group": "69-70-71-72",
+        "query_count": 4,
+        "result_urls": [
+          "https://law.justia.com/cases/federal/district-courts/new-york/nyedce/1%3A2021cv03070/464892/98/",
+          "https://law.justia.com/cases/federal/district-courts/new-york/nyedce/1%3A2022cv00933/476141/42/",
+          "https://law.justia.com/cases/federal/district-courts/california/caedce/1%3A2022cv00957/414376/77/",
+          "https://law.justia.com/cases/federal/district-courts/new-york/nyedce/1%3A2021cv03070/464892/121/",
+          "https://law.justia.com/cases/federal/district-courts/new-york/nyedce/1%3A2021cv03070/464892/58/",
+          "https://law.justia.com/cases/federal/ed-ny/2024/",
+          "https://law.justia.com/cases/federal/district-courts/new-mexico/nmdce/2%3A2024cv00224/498829/8/",
+          "https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1%3A2021cv05906/563075/145/",
+          "https://law.justia.com/cases/federal/ed-ny/2022/",
+          "https://law.justia.com/cases/federal/district-courts/new-york/nywdce/6%3A2019cv06840/126683/155/",
+          "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1%3A2024cv05907/461407/78/",
+          "https://law.justia.com/cases/federal/appellate-courts/ca10/24-6188/24-6188-2024-10-29.html"
+        ],
+        "observation": "Merged multi-query response; per-query results cannot be attributed from the tool output."
+      }
+    ]
+  },
+  {
+    "contract_id": 71,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "site:courtlistener.com OR site:law.justia.com \"Virgin Galactic\" Sculptor Capital dispute lawsuit",
+      "site:sec.gov/Archives/edgar/data \"Virgin Galactic\" \"Sculptor Capital\" litigation",
+      "\"Virgin Galactic Holdings\" \"Sculptor Capital\" joint filing statement dispute",
+      "Virgin Galactic Sculptor dispute litigation"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courtlistener.com OR site:law.justia.com \"Virgin Galactic\" Sculptor Capital dispute lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "docket_opinion_index",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Virgin Galactic\" \"Sculptor Capital\" litigation",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "issuer_SEC_disclosures",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"Virgin Galactic Holdings\" \"Sculptor Capital\" joint filing statement dispute",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "exact_agreement_version",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "Virgin Galactic Sculptor dispute litigation",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "relaxed_party_pair",
+        "result_scope": "batch_response_unattributed"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Three new focused searches (docket/opinion, issuer/SEC, exact agreement/version) plus a relaxed party-pair query were executed. Grouped search responses were merged, so returned URLs are preserved only at request-group level; no negative search is treated as proof no case exists.",
+    "remaining_gap": "Public search does not exhaust private arbitration, sealed matters, unindexed local or foreign dockets, or unreported settlements.",
+    "next_action": "Follow any credible party-pair lead to primary proceedings and verify the contract version.",
+    "batch_response_receipts": [
+      {
+        "request_group": "69-70-71-72",
+        "query_count": 4,
+        "result_urls": [
+          "https://law.justia.com/cases/federal/district-courts/new-york/nyedce/1%3A2021cv03070/464892/98/",
+          "https://law.justia.com/cases/federal/district-courts/new-york/nyedce/1%3A2022cv00933/476141/42/",
+          "https://law.justia.com/cases/federal/district-courts/california/caedce/1%3A2022cv00957/414376/77/",
+          "https://law.justia.com/cases/federal/district-courts/new-york/nyedce/1%3A2021cv03070/464892/121/",
+          "https://law.justia.com/cases/federal/district-courts/new-york/nyedce/1%3A2021cv03070/464892/58/",
+          "https://law.justia.com/cases/federal/ed-ny/2024/",
+          "https://law.justia.com/cases/federal/district-courts/new-mexico/nmdce/2%3A2024cv00224/498829/8/",
+          "https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1%3A2021cv05906/563075/145/",
+          "https://law.justia.com/cases/federal/ed-ny/2022/",
+          "https://law.justia.com/cases/federal/district-courts/new-york/nywdce/6%3A2019cv06840/126683/155/",
+          "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1%3A2024cv05907/461407/78/",
+          "https://law.justia.com/cases/federal/appellate-courts/ca10/24-6188/24-6188-2024-10-29.html"
+        ],
+        "observation": "Merged multi-query response; per-query results cannot be attributed from the tool output."
+      }
+    ]
+  },
+  {
+    "contract_id": 72,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "site:courtlistener.com OR site:law.justia.com \"Fuse Medical\" \"Signature Orthopaedics\" lawsuit",
+      "site:sec.gov/Archives/edgar/data \"Fuse Medical\" \"Signature Orthopaedics\" litigation",
+      "\"Fuse Medical\" \"Signature Orthopaedics\" \"Distributor Agreement\" dispute",
+      "Fuse Medical Signature Orthopaedics litigation settlement"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courtlistener.com OR site:law.justia.com \"Fuse Medical\" \"Signature Orthopaedics\" lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "docket_opinion_index",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Fuse Medical\" \"Signature Orthopaedics\" litigation",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "issuer_SEC_disclosures",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"Fuse Medical\" \"Signature Orthopaedics\" \"Distributor Agreement\" dispute",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "exact_agreement_version",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "Fuse Medical Signature Orthopaedics litigation settlement",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "relaxed_party_pair",
+        "result_scope": "batch_response_unattributed"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Three new focused searches (docket/opinion, issuer/SEC, exact agreement/version) plus a relaxed party-pair query were executed. Grouped search responses were merged, so returned URLs are preserved only at request-group level; no negative search is treated as proof no case exists.",
+    "remaining_gap": "Public search does not exhaust private arbitration, sealed matters, unindexed local or foreign dockets, or unreported settlements.",
+    "next_action": "Follow any credible party-pair lead to primary proceedings and verify the contract version.",
+    "batch_response_receipts": [
+      {
+        "request_group": "69-70-71-72",
+        "query_count": 4,
+        "result_urls": [
+          "https://law.justia.com/cases/federal/district-courts/new-york/nyedce/1%3A2021cv03070/464892/98/",
+          "https://law.justia.com/cases/federal/district-courts/new-york/nyedce/1%3A2022cv00933/476141/42/",
+          "https://law.justia.com/cases/federal/district-courts/california/caedce/1%3A2022cv00957/414376/77/",
+          "https://law.justia.com/cases/federal/district-courts/new-york/nyedce/1%3A2021cv03070/464892/121/",
+          "https://law.justia.com/cases/federal/district-courts/new-york/nyedce/1%3A2021cv03070/464892/58/",
+          "https://law.justia.com/cases/federal/ed-ny/2024/",
+          "https://law.justia.com/cases/federal/district-courts/new-mexico/nmdce/2%3A2024cv00224/498829/8/",
+          "https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1%3A2021cv05906/563075/145/",
+          "https://law.justia.com/cases/federal/ed-ny/2022/",
+          "https://law.justia.com/cases/federal/district-courts/new-york/nywdce/6%3A2019cv06840/126683/155/",
+          "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1%3A2024cv05907/461407/78/",
+          "https://law.justia.com/cases/federal/appellate-courts/ca10/24-6188/24-6188-2024-10-29.html"
+        ],
+        "observation": "Merged multi-query response; per-query results cannot be attributed from the tool output."
+      }
+    ]
+  },
+  {
+    "contract_id": 73,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "site:courtlistener.com OR site:law.justia.com \"Redwater LLC\" \"Twin Cities Power Holdings\" lawsuit",
+      "site:sec.gov/Archives/edgar/data \"Redwater LLC\" \"Twin Cities Power Holdings\" legal proceedings",
+      "\"Redwater LLC\" \"Twin Cities Power Holdings\" \"Outsourcing Agreement\" dispute",
+      "\"Redwater\" \"Twin Cities Power\" litigation"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courtlistener.com OR site:law.justia.com \"Redwater LLC\" \"Twin Cities Power Holdings\" lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "docket_opinion_index",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Redwater LLC\" \"Twin Cities Power Holdings\" legal proceedings",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "issuer_SEC_disclosures",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"Redwater LLC\" \"Twin Cities Power Holdings\" \"Outsourcing Agreement\" dispute",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "exact_agreement_version",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"Redwater\" \"Twin Cities Power\" litigation",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "relaxed_party_pair",
+        "result_scope": "batch_response_unattributed"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Three new focused searches (docket/opinion, issuer/SEC, exact agreement/version) plus a relaxed party-pair query were executed. Grouped search responses were merged, so returned URLs are preserved only at request-group level; no negative search is treated as proof no case exists.",
+    "remaining_gap": "Public search does not exhaust private arbitration, sealed matters, unindexed local or foreign dockets, or unreported settlements.",
+    "next_action": "Follow any credible party-pair lead to primary proceedings and verify the contract version.",
+    "batch_response_receipts": [
+      {
+        "request_group": "73-74-75-76",
+        "query_count": 4,
+        "result_urls": [
+          "https://law.justia.com/cases/federal/district-courts/delaware/dedce/1%3A2024cv00512/85612/285/",
+          "https://law.justia.com/cases/federal/district-courts/FSupp/367/91/1425393/",
+          "https://law.justia.com/cases/federal/appellate-courts/F2/426/32/71111/",
+          "https://law.justia.com/cases/federal/district-courts/kansas/ksdce/2%3A2020cv02065/130464/320/",
+          "https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1%3A2024cv05310/624768/71/",
+          "https://law.justia.com/cases/federal/appellate-courts/F2/560/326/156389/",
+          "https://law.justia.com/cases/federal/district-courts/utah/utdce/2%3A2012mc00143/83500/10/",
+          "https://law.justia.com/cases/federal/district-courts/delaware/dedce/1%3A2026cv00013/91694/53/",
+          "https://law.justia.com/cases/federal/appellate-courts/F2/676/51/375200/",
+          "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1%3A2018cv06521/356881/170/",
+          "https://law.justia.com/cases/federal/district-courts/pennsylvania/pawdce/2%3A2023cv00812/299086/65/",
+          "https://law.justia.com/cases/pennsylvania/superior-court/2013/2812-eda-2011.html",
+          "https://law.justia.com/codes/north-dakota/2011/title41/chapter41-02/chapter41-02.pdf#page=20"
+        ],
+        "observation": "Merged multi-query response; per-query results cannot be attributed from the tool output."
+      }
+    ]
+  },
+  {
+    "contract_id": 74,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "site:courtlistener.com OR site:law.justia.com \"Oasis Mobile\" \"High Speed Net Solutions\" litigation",
+      "site:sec.gov/Archives/edgar/data \"E.piphany\" \"High Speed Net Solutions\" litigation",
+      "\"E.piphany, Inc.\" \"High Speed Net Solutions, Inc.\" \"Outsourcing Agreement\" lawsuit",
+      "Epiphany \"High Speed Net Solutions\" lawsuit dispute"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courtlistener.com OR site:law.justia.com \"Oasis Mobile\" \"High Speed Net Solutions\" litigation",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "docket_opinion_index",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"E.piphany\" \"High Speed Net Solutions\" litigation",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "issuer_SEC_disclosures",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"E.piphany, Inc.\" \"High Speed Net Solutions, Inc.\" \"Outsourcing Agreement\" lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "exact_agreement_version",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "Epiphany \"High Speed Net Solutions\" lawsuit dispute",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "relaxed_party_pair",
+        "result_scope": "batch_response_unattributed"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Three new focused searches (docket/opinion, issuer/SEC, exact agreement/version) plus a relaxed party-pair query were executed. Grouped search responses were merged, so returned URLs are preserved only at request-group level; no negative search is treated as proof no case exists.",
+    "remaining_gap": "Public search does not exhaust private arbitration, sealed matters, unindexed local or foreign dockets, or unreported settlements.",
+    "next_action": "Follow any credible party-pair lead to primary proceedings and verify the contract version.",
+    "batch_response_receipts": [
+      {
+        "request_group": "73-74-75-76",
+        "query_count": 4,
+        "result_urls": [
+          "https://law.justia.com/cases/federal/district-courts/delaware/dedce/1%3A2024cv00512/85612/285/",
+          "https://law.justia.com/cases/federal/district-courts/FSupp/367/91/1425393/",
+          "https://law.justia.com/cases/federal/appellate-courts/F2/426/32/71111/",
+          "https://law.justia.com/cases/federal/district-courts/kansas/ksdce/2%3A2020cv02065/130464/320/",
+          "https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1%3A2024cv05310/624768/71/",
+          "https://law.justia.com/cases/federal/appellate-courts/F2/560/326/156389/",
+          "https://law.justia.com/cases/federal/district-courts/utah/utdce/2%3A2012mc00143/83500/10/",
+          "https://law.justia.com/cases/federal/district-courts/delaware/dedce/1%3A2026cv00013/91694/53/",
+          "https://law.justia.com/cases/federal/appellate-courts/F2/676/51/375200/",
+          "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1%3A2018cv06521/356881/170/",
+          "https://law.justia.com/cases/federal/district-courts/pennsylvania/pawdce/2%3A2023cv00812/299086/65/",
+          "https://law.justia.com/cases/pennsylvania/superior-court/2013/2812-eda-2011.html",
+          "https://law.justia.com/codes/north-dakota/2011/title41/chapter41-02/chapter41-02.pdf#page=20"
+        ],
+        "observation": "Merged multi-query response; per-query results cannot be attributed from the tool output."
+      }
+    ]
+  },
+  {
+    "contract_id": 75,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "site:courtlistener.com OR site:law.justia.com MediWound \"Challenge Bioproducts\" lawsuit",
+      "site:sec.gov/Archives/edgar/data MediWound \"Challenge Bioproducts\" litigation",
+      "\"MediWound Ltd.\" \"Challenge Bioproducts Corporation\" \"Supply Agreement\" lawsuit",
+      "MediWound \"Challenge Bioproducts\" lawsuit dispute"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courtlistener.com OR site:law.justia.com MediWound \"Challenge Bioproducts\" lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "docket_opinion_index",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data MediWound \"Challenge Bioproducts\" litigation",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "issuer_SEC_disclosures",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"MediWound Ltd.\" \"Challenge Bioproducts Corporation\" \"Supply Agreement\" lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "exact_agreement_version",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "MediWound \"Challenge Bioproducts\" lawsuit dispute",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "relaxed_party_pair",
+        "result_scope": "batch_response_unattributed"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Three new focused searches (docket/opinion, issuer/SEC, exact agreement/version) plus a relaxed party-pair query were executed. Grouped search responses were merged, so returned URLs are preserved only at request-group level; no negative search is treated as proof no case exists.",
+    "remaining_gap": "Public search does not exhaust private arbitration, sealed matters, unindexed local or foreign dockets, or unreported settlements.",
+    "next_action": "Follow any credible party-pair lead to primary proceedings and verify the contract version.",
+    "batch_response_receipts": [
+      {
+        "request_group": "73-74-75-76",
+        "query_count": 4,
+        "result_urls": [
+          "https://law.justia.com/cases/federal/district-courts/delaware/dedce/1%3A2024cv00512/85612/285/",
+          "https://law.justia.com/cases/federal/district-courts/FSupp/367/91/1425393/",
+          "https://law.justia.com/cases/federal/appellate-courts/F2/426/32/71111/",
+          "https://law.justia.com/cases/federal/district-courts/kansas/ksdce/2%3A2020cv02065/130464/320/",
+          "https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1%3A2024cv05310/624768/71/",
+          "https://law.justia.com/cases/federal/appellate-courts/F2/560/326/156389/",
+          "https://law.justia.com/cases/federal/district-courts/utah/utdce/2%3A2012mc00143/83500/10/",
+          "https://law.justia.com/cases/federal/district-courts/delaware/dedce/1%3A2026cv00013/91694/53/",
+          "https://law.justia.com/cases/federal/appellate-courts/F2/676/51/375200/",
+          "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1%3A2018cv06521/356881/170/",
+          "https://law.justia.com/cases/federal/district-courts/pennsylvania/pawdce/2%3A2023cv00812/299086/65/",
+          "https://law.justia.com/cases/pennsylvania/superior-court/2013/2812-eda-2011.html",
+          "https://law.justia.com/codes/north-dakota/2011/title41/chapter41-02/chapter41-02.pdf#page=20"
+        ],
+        "observation": "Merged multi-query response; per-query results cannot be attributed from the tool output."
+      }
+    ]
+  },
+  {
+    "contract_id": 76,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "site:courtlistener.com OR site:law.justia.com Upjohn Pfizer manufacturing supply agreement litigation",
+      "site:sec.gov/Archives/edgar/data Upjohn Pfizer manufacturing agreement legal proceedings",
+      "\"Upjohn Inc.\" Pfizer \"Manufacturing Agreement\" \"Supply Agreement\" dispute",
+      "Upjohn Pfizer supply manufacturing contract dispute lawsuit"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courtlistener.com OR site:law.justia.com Upjohn Pfizer manufacturing supply agreement litigation",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "docket_opinion_index",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data Upjohn Pfizer manufacturing agreement legal proceedings",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "issuer_SEC_disclosures",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"Upjohn Inc.\" Pfizer \"Manufacturing Agreement\" \"Supply Agreement\" dispute",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "exact_agreement_version",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "Upjohn Pfizer supply manufacturing contract dispute lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "relaxed_party_pair",
+        "result_scope": "batch_response_unattributed"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "template_unidentifiable",
+    "search_notes": "The agreement form identifies Pfizer and Upjohn but leaves Customer/Manufacturer party roles as generic placeholders, so no executed counterparty or proceedings can be assigned from this version. Pfizer-related results in grouped searches did not establish a dispute under this agreement.",
+    "remaining_gap": "Public search does not exhaust private arbitration, sealed matters, unindexed local or foreign dockets, or unreported settlements.",
+    "next_action": "Obtain executed agreement or named counterparty before linking franchise/customer proceedings.",
+    "batch_response_receipts": [
+      {
+        "request_group": "73-74-75-76",
+        "query_count": 4,
+        "result_urls": [
+          "https://law.justia.com/cases/federal/district-courts/delaware/dedce/1%3A2024cv00512/85612/285/",
+          "https://law.justia.com/cases/federal/district-courts/FSupp/367/91/1425393/",
+          "https://law.justia.com/cases/federal/appellate-courts/F2/426/32/71111/",
+          "https://law.justia.com/cases/federal/district-courts/kansas/ksdce/2%3A2020cv02065/130464/320/",
+          "https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1%3A2024cv05310/624768/71/",
+          "https://law.justia.com/cases/federal/appellate-courts/F2/560/326/156389/",
+          "https://law.justia.com/cases/federal/district-courts/utah/utdce/2%3A2012mc00143/83500/10/",
+          "https://law.justia.com/cases/federal/district-courts/delaware/dedce/1%3A2026cv00013/91694/53/",
+          "https://law.justia.com/cases/federal/appellate-courts/F2/676/51/375200/",
+          "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1%3A2018cv06521/356881/170/",
+          "https://law.justia.com/cases/federal/district-courts/pennsylvania/pawdce/2%3A2023cv00812/299086/65/",
+          "https://law.justia.com/cases/pennsylvania/superior-court/2013/2812-eda-2011.html",
+          "https://law.justia.com/codes/north-dakota/2011/title41/chapter41-02/chapter41-02.pdf#page=20"
+        ],
+        "observation": "Merged multi-query response; per-query results cannot be attributed from the tool output."
+      }
+    ]
+  },
+  {
+    "contract_id": 77,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "site:courtlistener.com OR site:law.justia.com Antares AMAG manufacturing agreement lawsuit",
+      "site:sec.gov/Archives/edgar/data Antares AMAG \"Manufacturing Agreement\" litigation",
+      "\"Antares Pharma\" \"AMAG Pharmaceuticals\" \"Manufacturing Agreement\" lawsuit",
+      "Antares AMAG dispute litigation settlement"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courtlistener.com OR site:law.justia.com Antares AMAG manufacturing agreement lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "docket_opinion_index",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data Antares AMAG \"Manufacturing Agreement\" litigation",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "issuer_SEC_disclosures",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"Antares Pharma\" \"AMAG Pharmaceuticals\" \"Manufacturing Agreement\" lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "exact_agreement_version",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "Antares AMAG dispute litigation settlement",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "relaxed_party_pair",
+        "result_scope": "batch_response_unattributed"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Three new focused searches (docket/opinion, issuer/SEC, exact agreement/version) plus a relaxed party-pair query were executed. Grouped search responses were merged, so returned URLs are preserved only at request-group level; no negative search is treated as proof no case exists.",
+    "remaining_gap": "Public search does not exhaust private arbitration, sealed matters, unindexed local or foreign dockets, or unreported settlements.",
+    "next_action": "Follow any credible party-pair lead to primary proceedings and verify the contract version.",
+    "batch_response_receipts": [
+      {
+        "request_group": "77-78-79-80",
+        "query_count": 4,
+        "result_urls": [
+          "https://law.justia.com/cases/federal/district-courts/california/caedce/2%3A2024cv01124/444769/62/",
+          "https://law.justia.com/cases/federal/district-courts/michigan/miedce/2%3A2017mc51571/325205/49/",
+          "https://law.justia.com/cases/federal/district-courts/california/cacdce/2%3A2020cv11518/805573/225/",
+          "https://law.justia.com/cases/texas/first-court-of-appeals/2014/01-12-00168-cv.html",
+          "https://law.justia.com/cases/federal/district-courts/new-york/nyedce/1%3A2020cv00567/444532/61/",
+          "https://law.justia.com/cases/federal/appellate-courts/ca11/19-14689/19-14689-2021-05-27.html",
+          "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1%3A2014cv03541/296018/90/",
+          "https://law.justia.com/cases/federal/district-courts/georgia/gasdce/1%3A2023cv00063/89946/34/",
+          "https://law.justia.com/cases/ohio/first-district-court-of-appeals/2022/c-210206.html",
+          "https://law.justia.com/cases/federal/district-courts/california/casdce/3%3A2018cv00596/567219/17/",
+          "https://law.justia.com/cases/federal/district-courts/pennsylvania/pamdce/1%3A2008cv01535/73132/30/",
+          "https://law.justia.com/cases/federal/district-courts/maryland/mddce/1%3A2021cv02726/501949/33/"
+        ],
+        "observation": "Merged multi-query response; per-query results cannot be attributed from the tool output."
+      }
+    ]
+  },
+  {
+    "contract_id": 78,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "site:courtlistener.com OR site:law.justia.com \"Rare Element Resources\" Synchron dispute",
+      "site:sec.gov/Archives/edgar/data \"Rare Element Resources\" Synchron litigation legal proceedings",
+      "\"Rare Element Resources Ltd.\" Synchron \"Intellectual Property Agreement\" dispute",
+      "\"Rare Element Resources\" Synchron litigation"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courtlistener.com OR site:law.justia.com \"Rare Element Resources\" Synchron dispute",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "docket_opinion_index",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Rare Element Resources\" Synchron litigation legal proceedings",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "issuer_SEC_disclosures",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"Rare Element Resources Ltd.\" Synchron \"Intellectual Property Agreement\" dispute",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "exact_agreement_version",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"Rare Element Resources\" Synchron litigation",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "relaxed_party_pair",
+        "result_scope": "batch_response_unattributed"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Three new focused searches (docket/opinion, issuer/SEC, exact agreement/version) plus a relaxed party-pair query were executed. Grouped search responses were merged, so returned URLs are preserved only at request-group level; no negative search is treated as proof no case exists.",
+    "remaining_gap": "Public search does not exhaust private arbitration, sealed matters, unindexed local or foreign dockets, or unreported settlements.",
+    "next_action": "Follow any credible party-pair lead to primary proceedings and verify the contract version.",
+    "batch_response_receipts": [
+      {
+        "request_group": "77-78-79-80",
+        "query_count": 4,
+        "result_urls": [
+          "https://law.justia.com/cases/federal/district-courts/california/caedce/2%3A2024cv01124/444769/62/",
+          "https://law.justia.com/cases/federal/district-courts/michigan/miedce/2%3A2017mc51571/325205/49/",
+          "https://law.justia.com/cases/federal/district-courts/california/cacdce/2%3A2020cv11518/805573/225/",
+          "https://law.justia.com/cases/texas/first-court-of-appeals/2014/01-12-00168-cv.html",
+          "https://law.justia.com/cases/federal/district-courts/new-york/nyedce/1%3A2020cv00567/444532/61/",
+          "https://law.justia.com/cases/federal/appellate-courts/ca11/19-14689/19-14689-2021-05-27.html",
+          "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1%3A2014cv03541/296018/90/",
+          "https://law.justia.com/cases/federal/district-courts/georgia/gasdce/1%3A2023cv00063/89946/34/",
+          "https://law.justia.com/cases/ohio/first-district-court-of-appeals/2022/c-210206.html",
+          "https://law.justia.com/cases/federal/district-courts/california/casdce/3%3A2018cv00596/567219/17/",
+          "https://law.justia.com/cases/federal/district-courts/pennsylvania/pamdce/1%3A2008cv01535/73132/30/",
+          "https://law.justia.com/cases/federal/district-courts/maryland/mddce/1%3A2021cv02726/501949/33/"
+        ],
+        "observation": "Merged multi-query response; per-query results cannot be attributed from the tool output."
+      }
+    ]
+  },
+  {
+    "contract_id": 79,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "site:courtlistener.com OR site:law.justia.com \"American General Life\" AIG capital maintenance litigation",
+      "site:sec.gov/Archives/edgar/data \"American General Life\" AIG \"Unconditional Capital Maintenance Agreement\"",
+      "\"American General Life Insurance Company\" AIG capital maintenance agreement lawsuit",
+      "AIG American General Life capital maintenance lawsuit"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courtlistener.com OR site:law.justia.com \"American General Life\" AIG capital maintenance litigation",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "docket_opinion_index",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"American General Life\" AIG \"Unconditional Capital Maintenance Agreement\"",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "issuer_SEC_disclosures",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"American General Life Insurance Company\" AIG capital maintenance agreement lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "exact_agreement_version",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "AIG American General Life capital maintenance lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "relaxed_party_pair",
+        "result_scope": "batch_response_unattributed"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Three new focused searches (docket/opinion, issuer/SEC, exact agreement/version) plus a relaxed party-pair query were executed. Grouped search responses were merged, so returned URLs are preserved only at request-group level; no negative search is treated as proof no case exists.",
+    "remaining_gap": "Public search does not exhaust private arbitration, sealed matters, unindexed local or foreign dockets, or unreported settlements.",
+    "next_action": "Follow any credible party-pair lead to primary proceedings and verify the contract version.",
+    "batch_response_receipts": [
+      {
+        "request_group": "77-78-79-80",
+        "query_count": 4,
+        "result_urls": [
+          "https://law.justia.com/cases/federal/district-courts/california/caedce/2%3A2024cv01124/444769/62/",
+          "https://law.justia.com/cases/federal/district-courts/michigan/miedce/2%3A2017mc51571/325205/49/",
+          "https://law.justia.com/cases/federal/district-courts/california/cacdce/2%3A2020cv11518/805573/225/",
+          "https://law.justia.com/cases/texas/first-court-of-appeals/2014/01-12-00168-cv.html",
+          "https://law.justia.com/cases/federal/district-courts/new-york/nyedce/1%3A2020cv00567/444532/61/",
+          "https://law.justia.com/cases/federal/appellate-courts/ca11/19-14689/19-14689-2021-05-27.html",
+          "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1%3A2014cv03541/296018/90/",
+          "https://law.justia.com/cases/federal/district-courts/georgia/gasdce/1%3A2023cv00063/89946/34/",
+          "https://law.justia.com/cases/ohio/first-district-court-of-appeals/2022/c-210206.html",
+          "https://law.justia.com/cases/federal/district-courts/california/casdce/3%3A2018cv00596/567219/17/",
+          "https://law.justia.com/cases/federal/district-courts/pennsylvania/pamdce/1%3A2008cv01535/73132/30/",
+          "https://law.justia.com/cases/federal/district-courts/maryland/mddce/1%3A2021cv02726/501949/33/"
+        ],
+        "observation": "Merged multi-query response; per-query results cannot be attributed from the tool output."
+      }
+    ]
+  },
+  {
+    "contract_id": 80,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "site:courtlistener.com OR site:law.justia.com \"Ability Computer\" \"TelcoStar\" lawsuit",
+      "site:sec.gov/Archives/edgar/data \"Ability Computer\" TelcoStar legal proceedings",
+      "\"Ability Computer & Software Industries\" \"TELCOSTAR PTE\" services agreement dispute",
+      "\"Ability Computer\" TelcoStar litigation dispute"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courtlistener.com OR site:law.justia.com \"Ability Computer\" \"TelcoStar\" lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "docket_opinion_index",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Ability Computer\" TelcoStar legal proceedings",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "issuer_SEC_disclosures",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"Ability Computer & Software Industries\" \"TELCOSTAR PTE\" services agreement dispute",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "exact_agreement_version",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"Ability Computer\" TelcoStar litigation dispute",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "relaxed_party_pair",
+        "result_scope": "batch_response_unattributed"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Three new focused searches (docket/opinion, issuer/SEC, exact agreement/version) plus a relaxed party-pair query were executed. Grouped search responses were merged, so returned URLs are preserved only at request-group level; no negative search is treated as proof no case exists.",
+    "remaining_gap": "Public search does not exhaust private arbitration, sealed matters, unindexed local or foreign dockets, or unreported settlements.",
+    "next_action": "Follow any credible party-pair lead to primary proceedings and verify the contract version.",
+    "batch_response_receipts": [
+      {
+        "request_group": "77-78-79-80",
+        "query_count": 4,
+        "result_urls": [
+          "https://law.justia.com/cases/federal/district-courts/california/caedce/2%3A2024cv01124/444769/62/",
+          "https://law.justia.com/cases/federal/district-courts/michigan/miedce/2%3A2017mc51571/325205/49/",
+          "https://law.justia.com/cases/federal/district-courts/california/cacdce/2%3A2020cv11518/805573/225/",
+          "https://law.justia.com/cases/texas/first-court-of-appeals/2014/01-12-00168-cv.html",
+          "https://law.justia.com/cases/federal/district-courts/new-york/nyedce/1%3A2020cv00567/444532/61/",
+          "https://law.justia.com/cases/federal/appellate-courts/ca11/19-14689/19-14689-2021-05-27.html",
+          "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1%3A2014cv03541/296018/90/",
+          "https://law.justia.com/cases/federal/district-courts/georgia/gasdce/1%3A2023cv00063/89946/34/",
+          "https://law.justia.com/cases/ohio/first-district-court-of-appeals/2022/c-210206.html",
+          "https://law.justia.com/cases/federal/district-courts/california/casdce/3%3A2018cv00596/567219/17/",
+          "https://law.justia.com/cases/federal/district-courts/pennsylvania/pamdce/1%3A2008cv01535/73132/30/",
+          "https://law.justia.com/cases/federal/district-courts/maryland/mddce/1%3A2021cv02726/501949/33/"
+        ],
+        "observation": "Merged multi-query response; per-query results cannot be attributed from the tool output."
+      }
+    ]
+  },
+  {
+    "contract_id": 81,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "site:courtlistener.com OR site:law.justia.com \"ElectraMeccanica\" \"Zongshen\" lawsuit litigation",
+      "site:sec.gov/Archives/edgar/data ElectraMeccanica Zongshen litigation legal proceedings",
+      "\"ElectraMeccanica Vehicles\" \"Chongqing Zongshen\" Manufacturing Agreement lawsuit",
+      "\"ElectraMeccanica\" \"Zongshen\" settlement dispute lawsuit"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courtlistener.com OR site:law.justia.com \"ElectraMeccanica\" \"Zongshen\" lawsuit litigation",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "docket_opinion_index",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data ElectraMeccanica Zongshen litigation legal proceedings",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "issuer_SEC_disclosures",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"ElectraMeccanica Vehicles\" \"Chongqing Zongshen\" Manufacturing Agreement lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "exact_agreement_version",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"ElectraMeccanica\" \"Zongshen\" settlement dispute lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "relaxed_party_pair",
+        "result_scope": "batch_response_unattributed"
+      }
+    ],
+    "sources_examined": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1637736/000165495418000971/electrameccanicavehiclesc.htm",
+        "title": "ElectraMeccanica F-1, narrative and exhibit index",
+        "locator": "lines 6371, 7433-7440",
+        "observation": "Line 6371 says the Company entered into manufacturing agreement with Zongshen on Sept. 29, 2017. Lines 7433 and 7440 identify Exhibit 10.4 as Iain Ball Executive Services and Exhibit 10.8 as Manufacturing Agreement dated Sept. 29, 2017.",
+        "source_kind": "sec_filing"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1637736/000165495418000971/manufacturingagreementexe.htm",
+        "title": "ElectraMeccanica F-1, Exhibit 10.8 Manufacturing Agreement",
+        "locator": "opening",
+        "observation": "Exhibit text names ElectraMeccanica and Chongqing Zongshen and carries a blank effective February ____, 2017 header matching the CUAD text; this caveat is not resolved by the exhibit index.",
+        "source_kind": "sec_filing"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1637736/000110465923059738/tm2315493d1_ex10-1.htm",
+        "title": "ElectraMeccanica Form 8-K Exhibit 10.1 Settlement Deed",
+        "locator": "recital A, paras. 1-2, 4; lines 34-35, 49-64, 100-105",
+        "observation": "Identifies Sept. 29, 2017 Manufacturing Agreement plus June 23, 2021 extension and addendum; describes cancellation and defect notices; parties settled all issues without admission; USD9m comprised USD8m cash and USD1m vehicle parts, plus transfer of ownership of prior cash deposits.",
+        "source_kind": "sec_filing"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1819493/000162828024039717/R68.htm",
+        "title": "ElectraMeccanica/Xos Form 10-Q contract termination liability",
+        "locator": "R68, lines 8-11",
+        "observation": "Zongshen claimed USD22.8m; company recorded USD15.7m provision; by Dec.31 2023 paid USD8m cash, derecognized existing deposits USD7,167,340 and A/P USD281,462, recognized 129 vehicles USD44,244, and gain USD858,366. These are different accounting/settlement measures, not additive damages.",
+        "source_kind": "sec_filing"
+      }
+    ],
+    "assessment": "exact_match",
+    "search_notes": "SEC F-1 index at lines 7433–7440 identifies Exhibit 10.4 as Iain Ball Executive Services and Exhibit 10.8 as the Manufacturing Agreement between the Company and Chongqing Zongshen, dated September 29, 2017. Narrative at line 6371 independently says the company entered the agreement that date. CUAD and exhibit text retain an anomalous blank February 2017 header; the exhibit-index and deed establish agreement lineage, while the blank header remains a version caveat. SEC settlement deed resolves the manufacturing agreement, its 2021 extension/addendum, cancellation and defect notices. This is a private settlement, not a judicial award; no public court or arbitration docket identified.",
+    "remaining_gap": "Public search does not exhaust private arbitration, sealed matters, unindexed local or foreign dockets, or unreported settlements.",
+    "next_action": "Follow any credible party-pair lead to primary proceedings and verify the contract version.",
+    "batch_response_receipts": [
+      {
+        "request_group": "81-82-83-84",
+        "query_count": 4,
+        "result_urls": [],
+        "observation": "Merged multi-query response; per-query results cannot be attributed from the tool output."
+      }
+    ],
+    "cases": [
+      {
+        "case_name": "ElectraMeccanica–Zongshen manufacturing dispute (private settlement)",
+        "court": null,
+        "docket": null,
+        "docket_url": null,
+        "match_status": "verified",
+        "contract_match_evidence": "SEC F-1 Exhibit Index identifies the CUAD agreement as Exhibit 10.8 dated September 29, 2017; CUAD and exhibit text share the anomalous blank February 2017 header, and the 2023 deed names the Sept.29 agreement and later amendments. Lineage established; header date remains a version caveat.",
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1637736/000165495418000971/electrameccanicavehiclesc.htm",
+          "https://www.sec.gov/Archives/edgar/data/1637736/000165495418000971/manufacturingagreementexe.htm",
+          "https://www.sec.gov/Archives/edgar/data/1637736/000110465923059738/tm2315493d1_ex10-1.htm",
+          "https://www.sec.gov/Archives/edgar/data/1819493/000162828024039717/R68.htm"
+        ],
+        "decision_date": null,
+        "filed_date": null,
+        "procedural_status": "Private dispute resolved by deed effective May 4, 2023; no public court or arbitration docket established. ElectraMeccanica reported settlement performance by Dec. 31, 2023.",
+        "decision_summary": "Agreement cancellation and alleged product defects; parties settled all issues without admission. No judicial language or award.",
+        "judicial_language": [],
+        "amounts": [
+          {
+            "value": "22800000",
+            "currency": "USD",
+            "kind": "claimed",
+            "date": "2022-12-20",
+            "is_final": false,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1819493/000162828024039717/R68.htm",
+            "locator": "R68, line 9",
+            "description": "Zongshen's termination-related claim; not an award or settlement amount."
+          },
+          {
+            "value": "15700000",
+            "currency": "USD",
+            "kind": "provision",
+            "date": "2022-12-31",
+            "is_final": false,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1819493/000162828024039717/R68.htm",
+            "locator": "R68, line 10",
+            "description": "Company's best estimate provision before settlement."
+          },
+          {
+            "value": "9000000",
+            "currency": "USD",
+            "kind": "settled",
+            "date": "2023-05-04",
+            "is_final": true,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1637736/000110465923059738/tm2315493d1_ex10-1.htm",
+            "locator": "para.1, lines 100-105",
+            "description": "Total settlement value, comprised of USD8m cash and USD1m vehicle parts; prior deposits transferred in addition and not included in this stated USD9m."
+          },
+          {
+            "value": "8000000",
+            "currency": "USD",
+            "kind": "paid",
+            "date": "2023-12-31",
+            "is_final": true,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1819493/000162828024039717/R68.htm",
+            "locator": "R68, line 11",
+            "description": "Cash paid to Zongshen in settlement fulfillment."
+          },
+          {
+            "value": "1000000",
+            "currency": "USD",
+            "kind": "settlement_component",
+            "date": "2023-05-04",
+            "is_final": true,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1637736/000110465923059738/tm2315493d1_ex10-1.htm",
+            "locator": "para.1",
+            "description": "Vehicle parts in settlement; noncash component of the USD9m total."
+          },
+          {
+            "value": "7167340",
+            "currency": "USD",
+            "kind": "settlement_component",
+            "date": "2023-12-31",
+            "is_final": true,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1819493/000162828024039717/R68.htm",
+            "locator": "R68, line 11",
+            "description": "Previously paid deposits derecognized in fulfillment; not new cash paid."
+          },
+          {
+            "value": "281462",
+            "currency": "USD",
+            "kind": "settlement_component",
+            "date": "2023-12-31",
+            "is_final": true,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1819493/000162828024039717/R68.htm",
+            "locator": "R68, line 11",
+            "description": "Accounts payable derecognized; not a new payment."
+          },
+          {
+            "value": "44244",
+            "currency": "USD",
+            "kind": "settlement_component",
+            "date": "2023-12-31",
+            "is_final": true,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1819493/000162828024039717/R68.htm",
+            "locator": "R68, line 11",
+            "description": "Value of 129 vehicle inventories received."
+          },
+          {
+            "value": "858366",
+            "currency": "USD",
+            "kind": "accounting_gain",
+            "date": "2023-12-31",
+            "is_final": true,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1819493/000162828024039717/R68.htm",
+            "locator": "R68, line 11",
+            "description": "Accounting gain on settlement of legal liabilities; not payment or damages."
+          }
+        ],
+        "final_amount_status": "disclosed",
+        "clause_links": [],
+        "limitations": [
+          "Settlement is private; no public court/arbitration docket located.",
+          "Settlement deed includes transfer of ownership of all previous cash deposits but does not separately state their value. R68 reports the book amount derecognized.",
+          "Claim, provision, stated consideration, cash paid, prior deposits, balances, inventory and accounting gain are distinct and not additive.",
+          "Blank February 2017 effective-date header remains unresolved despite index and deed naming September 29, 2017 agreement."
+        ]
+      }
+    ]
+  },
+  {
+    "contract_id": 82,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "site:courtlistener.com OR site:law.justia.com \"PSiTech Corporation\" \"Empirical Ventures\" dispute",
+      "site:sec.gov/Archives/edgar/data \"PSiTech\" \"Empirical Ventures\" litigation",
+      "\"PSiTech Corporation\" \"Empirical Ventures, Inc.\" Content License Agreement dispute",
+      "\"PSiTech\" \"Empirical Ventures\" lawsuit"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courtlistener.com OR site:law.justia.com \"PSiTech Corporation\" \"Empirical Ventures\" dispute",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "docket_opinion_index",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"PSiTech\" \"Empirical Ventures\" litigation",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "issuer_SEC_disclosures",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"PSiTech Corporation\" \"Empirical Ventures, Inc.\" Content License Agreement dispute",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "exact_agreement_version",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"PSiTech\" \"Empirical Ventures\" lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "relaxed_party_pair",
+        "result_scope": "batch_response_unattributed"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Three new focused searches (docket/opinion, issuer/SEC, exact agreement/version) plus a relaxed party-pair query were executed. Grouped search responses were merged, so returned URLs are preserved only at request-group level; no negative search is treated as proof no case exists.",
+    "remaining_gap": "Public search does not exhaust private arbitration, sealed matters, unindexed local or foreign dockets, or unreported settlements.",
+    "next_action": "Follow any credible party-pair lead to primary proceedings and verify the contract version.",
+    "batch_response_receipts": [
+      {
+        "request_group": "81-82-83-84",
+        "query_count": 4,
+        "result_urls": [],
+        "observation": "Merged multi-query response; per-query results cannot be attributed from the tool output."
+      }
+    ]
+  },
+  {
+    "contract_id": 83,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "site:courtlistener.com OR site:law.justia.com Bicycle Therapeutics \"Nigel Crockett\" lawsuit",
+      "site:sec.gov/Archives/edgar/data \"Bicycle Therapeutics\" \"Nigel Crockett\" legal proceedings",
+      "\"BicycleTx Limited\" \"Nigel Crockett\" \"Service Agreement\" lawsuit",
+      "\"Bicycle Therapeutics\" \"Nigel Crockett\" dispute lawsuit"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courtlistener.com OR site:law.justia.com Bicycle Therapeutics \"Nigel Crockett\" lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "docket_opinion_index",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Bicycle Therapeutics\" \"Nigel Crockett\" legal proceedings",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "issuer_SEC_disclosures",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"BicycleTx Limited\" \"Nigel Crockett\" \"Service Agreement\" lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "exact_agreement_version",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"Bicycle Therapeutics\" \"Nigel Crockett\" dispute lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "relaxed_party_pair",
+        "result_scope": "batch_response_unattributed"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Three new focused searches (docket/opinion, issuer/SEC, exact agreement/version) plus a relaxed party-pair query were executed. Grouped search responses were merged, so returned URLs are preserved only at request-group level; no negative search is treated as proof no case exists.",
+    "remaining_gap": "Public search does not exhaust private arbitration, sealed matters, unindexed local or foreign dockets, or unreported settlements.",
+    "next_action": "Follow any credible party-pair lead to primary proceedings and verify the contract version.",
+    "batch_response_receipts": [
+      {
+        "request_group": "81-82-83-84",
+        "query_count": 4,
+        "result_urls": [],
+        "observation": "Merged multi-query response; per-query results cannot be attributed from the tool output."
+      }
+    ]
+  },
+  {
+    "contract_id": 84,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "site:courtlistener.com OR site:law.justia.com \"Freeze Tag\" \"American Diabetes Association\" lawsuit",
+      "site:sec.gov/Archives/edgar/data \"Freeze Tag\" \"American Diabetes Association\" litigation",
+      "\"Freeze Tag Inc.\" \"American Diabetes Association\" Sponsorship Agreement litigation",
+      "\"Freeze Tag\" \"American Diabetes Association\" litigation"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courtlistener.com OR site:law.justia.com \"Freeze Tag\" \"American Diabetes Association\" lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "docket_opinion_index",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Freeze Tag\" \"American Diabetes Association\" litigation",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "issuer_SEC_disclosures",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"Freeze Tag Inc.\" \"American Diabetes Association\" Sponsorship Agreement litigation",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "exact_agreement_version",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"Freeze Tag\" \"American Diabetes Association\" litigation",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "relaxed_party_pair",
+        "result_scope": "batch_response_unattributed"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Three new focused searches (docket/opinion, issuer/SEC, exact agreement/version) plus a relaxed party-pair query were executed. Grouped search responses were merged, so returned URLs are preserved only at request-group level; no negative search is treated as proof no case exists.",
+    "remaining_gap": "Public search does not exhaust private arbitration, sealed matters, unindexed local or foreign dockets, or unreported settlements.",
+    "next_action": "Follow any credible party-pair lead to primary proceedings and verify the contract version.",
+    "batch_response_receipts": [
+      {
+        "request_group": "81-82-83-84",
+        "query_count": 4,
+        "result_urls": [],
+        "observation": "Merged multi-query response; per-query results cannot be attributed from the tool output."
+      }
+    ]
+  },
+  {
+    "contract_id": 85,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "site:courtlistener.com OR site:law.justia.com Teleglobe \"Global One Communications\" construction maintenance agreement lawsuit",
+      "site:sec.gov/Archives/edgar/data Teleglobe \"Global One Communications\" legal proceedings",
+      "Teleglobe \"Global One Communications Network\" \"Construction and Maintenance Agreement\" dispute",
+      "Teleglobe \"Global One\" contract dispute litigation"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courtlistener.com OR site:law.justia.com Teleglobe \"Global One Communications\" construction maintenance agreement lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "docket_opinion_index",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data Teleglobe \"Global One Communications\" legal proceedings",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "issuer_SEC_disclosures",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "Teleglobe \"Global One Communications Network\" \"Construction and Maintenance Agreement\" dispute",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "exact_agreement_version",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "Teleglobe \"Global One\" contract dispute litigation",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "relaxed_party_pair",
+        "result_scope": "batch_response_unattributed"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Three new focused searches (docket/opinion, issuer/SEC, exact agreement/version) plus a relaxed party-pair query were executed. Grouped search responses were merged, so returned URLs are preserved only at request-group level; no negative search is treated as proof no case exists.",
+    "remaining_gap": "Public search does not exhaust private arbitration, sealed matters, unindexed local or foreign dockets, or unreported settlements.",
+    "next_action": "Follow any credible party-pair lead to primary proceedings and verify the contract version.",
+    "batch_response_receipts": [
+      {
+        "request_group": "85-86-87-88",
+        "query_count": 4,
+        "result_urls": [
+          "https://law.justia.com/cases/federal/district-courts/FSupp2/42/1317/2501671/",
+          "https://law.justia.com/cases/federal/appellate-courts/F3/183/1277/529749/",
+          "https://www.courtlistener.com/c/va-cir-lexis/1999/",
+          "https://law.justia.com/cases/federal/district-courts/FSupp2/97/742/2339502/",
+          "https://law.justia.com/cases/federal/district-courts/FSupp2/64/1245/2578529/",
+          "https://www.courtlistener.com/c/va-cir/48/",
+          "https://law.justia.com/cases/federal/district-courts/virginia/vaedce/2%3A2015cv00558/335946/130/"
+        ],
+        "observation": "Merged multi-query response; per-query results cannot be attributed from the tool output."
+      }
+    ]
+  },
+  {
+    "contract_id": 86,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "site:courtlistener.com OR site:law.justia.com \"eGain Communications\" \"Eliance Corporation\" lawsuit",
+      "site:sec.gov/Archives/edgar/data \"eGain\" \"Eliance Corporation\" litigation",
+      "\"eGain Communications Corporation\" \"Eliance Corporation\" \"Hosting Agreement\" lawsuit",
+      "eGain Eliance lawsuit dispute"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courtlistener.com OR site:law.justia.com \"eGain Communications\" \"Eliance Corporation\" lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "docket_opinion_index",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"eGain\" \"Eliance Corporation\" litigation",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "issuer_SEC_disclosures",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"eGain Communications Corporation\" \"Eliance Corporation\" \"Hosting Agreement\" lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "exact_agreement_version",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "eGain Eliance lawsuit dispute",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "relaxed_party_pair",
+        "result_scope": "batch_response_unattributed"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Three new focused searches (docket/opinion, issuer/SEC, exact agreement/version) plus a relaxed party-pair query were executed. Grouped search responses were merged, so returned URLs are preserved only at request-group level; no negative search is treated as proof no case exists.",
+    "remaining_gap": "Public search does not exhaust private arbitration, sealed matters, unindexed local or foreign dockets, or unreported settlements.",
+    "next_action": "Follow any credible party-pair lead to primary proceedings and verify the contract version.",
+    "batch_response_receipts": [
+      {
+        "request_group": "85-86-87-88",
+        "query_count": 4,
+        "result_urls": [
+          "https://law.justia.com/cases/federal/district-courts/FSupp2/42/1317/2501671/",
+          "https://law.justia.com/cases/federal/appellate-courts/F3/183/1277/529749/",
+          "https://www.courtlistener.com/c/va-cir-lexis/1999/",
+          "https://law.justia.com/cases/federal/district-courts/FSupp2/97/742/2339502/",
+          "https://law.justia.com/cases/federal/district-courts/FSupp2/64/1245/2578529/",
+          "https://www.courtlistener.com/c/va-cir/48/",
+          "https://law.justia.com/cases/federal/district-courts/virginia/vaedce/2%3A2015cv00558/335946/130/"
+        ],
+        "observation": "Merged multi-query response; per-query results cannot be attributed from the tool output."
+      }
+    ]
+  },
+  {
+    "contract_id": 87,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "site:courtlistener.com OR site:law.justia.com \"Burger King\" \"International Fast Food Polska\" franchise dispute",
+      "site:sec.gov/Archives/edgar/data \"Burger King\" \"International Fast Food Polska\" litigation",
+      "\"Burger King Corporation\" \"International Fast Food Polska\" 1997 franchise agreement dispute",
+      "\"Burger King\" \"International Fast Food Polska\" franchisee lawsuit"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courtlistener.com OR site:law.justia.com \"Burger King\" \"International Fast Food Polska\" franchise dispute",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "docket_opinion_index",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Burger King\" \"International Fast Food Polska\" litigation",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "issuer_SEC_disclosures",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"Burger King Corporation\" \"International Fast Food Polska\" 1997 franchise agreement dispute",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "exact_agreement_version",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"Burger King\" \"International Fast Food Polska\" franchisee lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "relaxed_party_pair",
+        "result_scope": "batch_response_unattributed"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "candidate",
+    "search_notes": "The franchise agreement refers to principals and franchisee identified in Schedule 1; no executed Schedule 1 was established in the accessible contract record. Search hits cannot identify the franchisee or establish a party-specific proceeding.",
+    "remaining_gap": "Schedule 1 and any executed amendments were not established; public searches cannot exhaust franchise arbitration.",
+    "next_action": "Verify Schedule 1 and exact franchisee before connecting any franchise litigation.",
+    "batch_response_receipts": [
+      {
+        "request_group": "85-86-87-88",
+        "query_count": 4,
+        "result_urls": [
+          "https://law.justia.com/cases/federal/district-courts/FSupp2/42/1317/2501671/",
+          "https://law.justia.com/cases/federal/appellate-courts/F3/183/1277/529749/",
+          "https://www.courtlistener.com/c/va-cir-lexis/1999/",
+          "https://law.justia.com/cases/federal/district-courts/FSupp2/97/742/2339502/",
+          "https://law.justia.com/cases/federal/district-courts/FSupp2/64/1245/2578529/",
+          "https://www.courtlistener.com/c/va-cir/48/",
+          "https://law.justia.com/cases/federal/district-courts/virginia/vaedce/2%3A2015cv00558/335946/130/"
+        ],
+        "observation": "Merged multi-query response; per-query results cannot be attributed from the tool output."
+      }
+    ]
+  },
+  {
+    "contract_id": 88,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "site:courtlistener.com OR site:law.justia.com \"Biocept\" \"Life Technologies\" collaboration lawsuit",
+      "site:sec.gov/Archives/edgar/data Biocept \"Life Technologies\" litigation legal proceedings",
+      "\"Biocept Inc.\" \"Life Technologies Corporation\" \"Collaboration Agreement\" litigation",
+      "Biocept \"Life Technologies\" collaboration dispute lawsuit"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courtlistener.com OR site:law.justia.com \"Biocept\" \"Life Technologies\" collaboration lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "docket_opinion_index",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data Biocept \"Life Technologies\" litigation legal proceedings",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "issuer_SEC_disclosures",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"Biocept Inc.\" \"Life Technologies Corporation\" \"Collaboration Agreement\" litigation",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "exact_agreement_version",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "Biocept \"Life Technologies\" collaboration dispute lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "relaxed_party_pair",
+        "result_scope": "batch_response_unattributed"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Three new focused searches (docket/opinion, issuer/SEC, exact agreement/version) plus a relaxed party-pair query were executed. Grouped search responses were merged, so returned URLs are preserved only at request-group level; no negative search is treated as proof no case exists.",
+    "remaining_gap": "Public search does not exhaust private arbitration, sealed matters, unindexed local or foreign dockets, or unreported settlements.",
+    "next_action": "Follow any credible party-pair lead to primary proceedings and verify the contract version.",
+    "batch_response_receipts": [
+      {
+        "request_group": "85-86-87-88",
+        "query_count": 4,
+        "result_urls": [
+          "https://law.justia.com/cases/federal/district-courts/FSupp2/42/1317/2501671/",
+          "https://law.justia.com/cases/federal/appellate-courts/F3/183/1277/529749/",
+          "https://www.courtlistener.com/c/va-cir-lexis/1999/",
+          "https://law.justia.com/cases/federal/district-courts/FSupp2/97/742/2339502/",
+          "https://law.justia.com/cases/federal/district-courts/FSupp2/64/1245/2578529/",
+          "https://www.courtlistener.com/c/va-cir/48/",
+          "https://law.justia.com/cases/federal/district-courts/virginia/vaedce/2%3A2015cv00558/335946/130/"
+        ],
+        "observation": "Merged multi-query response; per-query results cannot be attributed from the tool output."
+      }
+    ]
+  },
+  {
+    "contract_id": 89,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "site:courtlistener.com OR site:law.justia.com \"Pacific Systems Control\" \"Shun Li De\" lawsuit",
+      "site:sec.gov/Archives/edgar/data \"Pacific Systems Control Technology\" \"Shun Li De\" litigation",
+      "\"American Champion Media\" \"Shun Li De Commerce\" sponsorship agreement lawsuit",
+      "\"American Champion Media\" \"Shun Li De\" lawsuit dispute"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courtlistener.com OR site:law.justia.com \"Pacific Systems Control\" \"Shun Li De\" lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "docket_opinion_index",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Pacific Systems Control Technology\" \"Shun Li De\" litigation",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "issuer_SEC_disclosures",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"American Champion Media\" \"Shun Li De Commerce\" sponsorship agreement lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "exact_agreement_version",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"American Champion Media\" \"Shun Li De\" lawsuit dispute",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "relaxed_party_pair",
+        "result_scope": "batch_response_unattributed"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Three new focused searches (docket/opinion, issuer/SEC, exact agreement/version) plus a relaxed party-pair query were executed. Grouped search responses were merged, so returned URLs are preserved only at request-group level; no negative search is treated as proof no case exists.",
+    "remaining_gap": "Public search does not exhaust private arbitration, sealed matters, unindexed local or foreign dockets, or unreported settlements.",
+    "next_action": "Follow any credible party-pair lead to primary proceedings and verify the contract version.",
+    "batch_response_receipts": [
+      {
+        "request_group": "89-90-91-92",
+        "query_count": 4,
+        "result_urls": [],
+        "observation": "Merged multi-query response; per-query results cannot be attributed from the tool output."
+      }
+    ]
+  },
+  {
+    "contract_id": 90,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "site:courtlistener.com OR site:law.justia.com \"Nanophase Technologies\" \"Johnson Matthey\" lawsuit",
+      "site:sec.gov/Archives/edgar/data \"Nanophase Technologies\" \"Johnson Matthey Catalog\" legal proceedings",
+      "\"Nanophase Technologies Corporation\" \"Johnson Matthey Catalog Company\" Distributor Agreement lawsuit",
+      "Nanophase \"Johnson Matthey\" litigation lawsuit"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courtlistener.com OR site:law.justia.com \"Nanophase Technologies\" \"Johnson Matthey\" lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "docket_opinion_index",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Nanophase Technologies\" \"Johnson Matthey Catalog\" legal proceedings",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "issuer_SEC_disclosures",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"Nanophase Technologies Corporation\" \"Johnson Matthey Catalog Company\" Distributor Agreement lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "exact_agreement_version",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "Nanophase \"Johnson Matthey\" litigation lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "relaxed_party_pair",
+        "result_scope": "batch_response_unattributed"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Three new focused searches (docket/opinion, issuer/SEC, exact agreement/version) plus a relaxed party-pair query were executed. Grouped search responses were merged, so returned URLs are preserved only at request-group level; no negative search is treated as proof no case exists.",
+    "remaining_gap": "Public search does not exhaust private arbitration, sealed matters, unindexed local or foreign dockets, or unreported settlements.",
+    "next_action": "Follow any credible party-pair lead to primary proceedings and verify the contract version.",
+    "batch_response_receipts": [
+      {
+        "request_group": "89-90-91-92",
+        "query_count": 4,
+        "result_urls": [],
+        "observation": "Merged multi-query response; per-query results cannot be attributed from the tool output."
+      }
+    ]
+  },
+  {
+    "contract_id": 91,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "site:courtlistener.com OR site:law.justia.com Azul ATR \"Global Maintenance Agreement\" bankruptcy case",
+      "site:sec.gov/Archives/edgar/data Azul ATR \"DS/C-3957/14\" legal proceedings",
+      "\"Azul Linhas Aéreas\" \"ATR\" \"DS/C-3957/14\" \"March 9, 2015\" order",
+      "Azul ATR \"DS/C-3957/14\" bankruptcy order"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courtlistener.com OR site:law.justia.com Azul ATR \"Global Maintenance Agreement\" bankruptcy case",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "docket_opinion_index",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data Azul ATR \"DS/C-3957/14\" legal proceedings",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "issuer_SEC_disclosures",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"Azul Linhas Aéreas\" \"ATR\" \"DS/C-3957/14\" \"March 9, 2015\" order",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "exact_agreement_version",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "Azul ATR \"DS/C-3957/14\" bankruptcy order",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "relaxed_party_pair",
+        "result_scope": "batch_response_unattributed"
+      }
+    ],
+    "sources_examined": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1432364/000119312517069359/d278992dex103.htm",
+        "title": "Azul F-1/A Exhibit 10.3 execution-version GMA",
+        "locator": "lines 20-35 and 120-134",
+        "observation": "Names agreement Contract No. DS/CS-3957/14 issue 7, parties Azul Linhas Aéreas Brasileiras S/A and Avions de Transport Regional, G.I.E., dated March 9, 2015.",
+        "source_kind": "sec_filing"
+      },
+      {
+        "url": "https://cases.stretto.com/public/x444/13716/PLEADINGS/1371612222580000000065.pdf",
+        "title": "Azul Chapter 11 Doc.1104, ATR GMA assumption order",
+        "locator": "reported pp. 7 onward; direct open failed",
+        "observation": "Primary docket PDF URL was inaccessible through web tool in this pass; earlier batch research reported signed Doc.1104 dated Dec.22, 2025, identifying the same GMA, but this deep record does not independently verify finality.",
+        "source_kind": "bankruptcy_docket"
+      }
+    ],
+    "assessment": "exact_match",
+    "search_notes": "SEC F-1/A Exhibit 10.3 is the execution version of the Global Maintenance Agreement, Contract No. DS/CS-3957/14 issue 7 dated March 9, 2015, between Azul and ATR (lines 20-35, 120-134). Bankruptcy assumption papers reportedly identify this same contract number and date; a direct open of Stretto Doc.1104 failed in this pass, so final approval/payment outcome was not independently re-read here. No damages are shown by assumption activity.",
+    "remaining_gap": "Public search does not exhaust private arbitration, sealed matters, unindexed local or foreign dockets, or unreported settlements.",
+    "next_action": "Follow any credible party-pair lead to primary proceedings and verify the contract version.",
+    "batch_response_receipts": [
+      {
+        "request_group": "89-90-91-92",
+        "query_count": 4,
+        "result_urls": [],
+        "observation": "Merged multi-query response; per-query results cannot be attributed from the tool output."
+      }
+    ],
+    "link_review": {
+      "verdict": "unresolved",
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/1432364/000119312517069359/d278992dex103.htm",
+        "https://cases.stretto.com/public/x444/13716/PLEADINGS/1371612222580000000065.pdf"
+      ],
+      "explanation": "Exact base contract identity is directly confirmed in SEC execution version. The reported signed bankruptcy order's finality was not independently reviewed because the docket PDF failed to open in this pass."
+    },
+    "cases": [
+      {
+        "case_name": "In re Azul S.A., et al.",
+        "court": "U.S. Bankruptcy Court for the Southern District of New York",
+        "docket": "25-11176",
+        "docket_url": "https://cases.stretto.com/public/x444/13716/PLEADINGS/1371612222580000000065.pdf",
+        "match_status": "verified",
+        "contract_match_evidence": "SEC execution version identifies GMA Contract No. DS/CS-3957/14 Issue 7 dated March 9, 2015; reported assumption order names same number/date. This deep pass independently confirms the agreement identity but could not reopen the order.",
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1432364/000119312517069359/d278992dex103.htm",
+          "https://cases.stretto.com/public/x444/13716/PLEADINGS/1371612222580000000065.pdf"
+        ],
+        "decision_date": null,
+        "filed_date": "2025-12-08",
+        "procedural_status": "Bankruptcy assumption/adequate assurance dispute; final docket order not independently accessible in this pass. Assumption and cure are not damages or a bilateral breach finding.",
+        "decision_summary": "No judicial merits finding or monetary damages verified in this deep pass. Prior batch materials report $0 cure conditional on compliance and redacted arrears; amount not treated as zero loss.",
+        "judicial_language": [],
+        "amounts": [],
+        "final_amount_status": "unknown",
+        "clause_links": [],
+        "limitations": [
+          "Stretto Doc.1104 could not be fetched here; final order and conditions require parent review.",
+          "A stated $0 cure under bankruptcy assumption does not establish $0 losses or damages."
+        ]
+      }
+    ]
+  },
+  {
+    "contract_id": 92,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "site:courtlistener.com OR site:law.justia.com \"Pelican Delivers\" \"DOT COM LLC\" lawsuit",
+      "site:sec.gov/Archives/edgar/data \"Pelican Delivers\" \"DOT COM LLC\" litigation",
+      "\"DOT COM LLC\" \"Seattle Software Developers\" \"Pelican Delivers\" agreement dispute",
+      "\"Pelican Delivers\" \"DOT COM LLC\" lawsuit"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courtlistener.com OR site:law.justia.com \"Pelican Delivers\" \"DOT COM LLC\" lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "docket_opinion_index",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Pelican Delivers\" \"DOT COM LLC\" litigation",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "issuer_SEC_disclosures",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"DOT COM LLC\" \"Seattle Software Developers\" \"Pelican Delivers\" agreement dispute",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "exact_agreement_version",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"Pelican Delivers\" \"DOT COM LLC\" lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "relaxed_party_pair",
+        "result_scope": "batch_response_unattributed"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Three new focused searches (docket/opinion, issuer/SEC, exact agreement/version) plus a relaxed party-pair query were executed. Grouped search responses were merged, so returned URLs are preserved only at request-group level; no negative search is treated as proof no case exists.",
+    "remaining_gap": "Public search does not exhaust private arbitration, sealed matters, unindexed local or foreign dockets, or unreported settlements.",
+    "next_action": "Follow any credible party-pair lead to primary proceedings and verify the contract version.",
+    "batch_response_receipts": [
+      {
+        "request_group": "89-90-91-92",
+        "query_count": 4,
+        "result_urls": [],
+        "observation": "Merged multi-query response; per-query results cannot be attributed from the tool output."
+      }
+    ]
+  },
+  {
+    "contract_id": 93,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "site:courtlistener.com OR site:law.justia.com Netgear Ingram Micro distributor agreement lawsuit",
+      "site:sec.gov/Archives/edgar/data Netgear Ingram Micro legal proceedings distributor agreement",
+      "\"Netgear Inc.\" \"Ingram Micro\" \"Distributor Agreement\" \"October 1, 1996\" dispute lawsuit",
+      "Netgear Ingram Micro distributor agreement litigation"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courtlistener.com OR site:law.justia.com Netgear Ingram Micro distributor agreement lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "docket_opinion_index",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data Netgear Ingram Micro legal proceedings distributor agreement",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "issuer_SEC_disclosures",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"Netgear Inc.\" \"Ingram Micro\" \"Distributor Agreement\" \"October 1, 1996\" dispute lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "exact_agreement_version",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "Netgear Ingram Micro distributor agreement litigation",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "relaxed_party_pair",
+        "result_scope": "batch_response_unattributed"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Three new focused searches (docket/opinion, issuer/SEC, exact agreement/version) plus a relaxed party-pair query were executed. Grouped search responses were merged, so returned URLs are preserved only at request-group level; no negative search is treated as proof no case exists.",
+    "remaining_gap": "Public search does not exhaust private arbitration, sealed matters, unindexed local or foreign dockets, or unreported settlements.",
+    "next_action": "Follow any credible party-pair lead to primary proceedings and verify the contract version.",
+    "batch_response_receipts": [
+      {
+        "request_group": "93-94",
+        "query_count": 2,
+        "result_urls": [
+          "https://law.justia.com/cases/federal/appellate-courts/ca9/08-10436/08-10436-2011-02-25.html",
+          "https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1%3A2021cv05440/562225/55/",
+          "https://law.justia.com/cases/new-york/other-courts/2023/2023-ny-slip-op-32997-u.html",
+          "https://law.justia.com/cases/california/court-of-appeal/2016/d068865.html",
+          "https://law.justia.com/cases/federal/district-courts/virginia/vaedce/1%3A2010cv00222/251651/116/",
+          "https://law.justia.com/cases/federal/district-courts/maine/medce/2%3A2016cv00595/51387/64/",
+          "https://law.justia.com/cases/federal/district-courts/california/candce/5%3A2016cv06974/305830/34/",
+          "https://law.justia.com/cases/federal/fed-cir/2010/620-f3d-1321.html",
+          "https://law.justia.com/cases/federal/appellate-courts/cadc/13-7049/13-7049-2014-08-29.html",
+          "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1%3A2011cv09308/263987/565/",
+          "https://law.justia.com/cases/federal/appellate-courts/ca11/06-13267/200613267-2011-02-28.html",
+          "https://www.courtlistener.com/c/frd/216/"
+        ],
+        "observation": "Merged multi-query response; per-query results cannot be attributed from the tool output."
+      }
+    ]
+  },
+  {
+    "contract_id": 94,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "site:courtlistener.com OR site:law.justia.com \"Neon Systems\" \"Peregrine\" distributor agreement litigation",
+      "site:sec.gov/Archives/edgar/data \"Neon Systems\" \"Peregrine\" litigation legal proceedings",
+      "\"NEON Systems, Inc.\" \"Peregrine/Bridge Transfer\" \"Distributor Agreement\" lawsuit",
+      "Neon Systems Peregrine lawsuit distributor agreement"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courtlistener.com OR site:law.justia.com \"Neon Systems\" \"Peregrine\" distributor agreement litigation",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "docket_opinion_index",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Neon Systems\" \"Peregrine\" litigation legal proceedings",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "issuer_SEC_disclosures",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "\"NEON Systems, Inc.\" \"Peregrine/Bridge Transfer\" \"Distributor Agreement\" lawsuit",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "exact_agreement_version",
+        "result_scope": "batch_response_unattributed"
+      },
+      {
+        "query": "Neon Systems Peregrine lawsuit distributor agreement",
+        "channel": "web_search",
+        "result_urls": [],
+        "observation": "Query executed; grouped tool response does not expose per-query URL mapping. Batch-level receipt preserves returned URLs.",
+        "search_scope": "relaxed_party_pair",
+        "result_scope": "batch_response_unattributed"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Three new focused searches (docket/opinion, issuer/SEC, exact agreement/version) plus a relaxed party-pair query were executed. Grouped search responses were merged, so returned URLs are preserved only at request-group level; no negative search is treated as proof no case exists.",
+    "remaining_gap": "Public search does not exhaust private arbitration, sealed matters, unindexed local or foreign dockets, or unreported settlements.",
+    "next_action": "Follow any credible party-pair lead to primary proceedings and verify the contract version.",
+    "batch_response_receipts": [
+      {
+        "request_group": "93-94",
+        "query_count": 2,
+        "result_urls": [
+          "https://law.justia.com/cases/federal/appellate-courts/ca9/08-10436/08-10436-2011-02-25.html",
+          "https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1%3A2021cv05440/562225/55/",
+          "https://law.justia.com/cases/new-york/other-courts/2023/2023-ny-slip-op-32997-u.html",
+          "https://law.justia.com/cases/california/court-of-appeal/2016/d068865.html",
+          "https://law.justia.com/cases/federal/district-courts/virginia/vaedce/1%3A2010cv00222/251651/116/",
+          "https://law.justia.com/cases/federal/district-courts/maine/medce/2%3A2016cv00595/51387/64/",
+          "https://law.justia.com/cases/federal/district-courts/california/candce/5%3A2016cv06974/305830/34/",
+          "https://law.justia.com/cases/federal/fed-cir/2010/620-f3d-1321.html",
+          "https://law.justia.com/cases/federal/appellate-courts/cadc/13-7049/13-7049-2014-08-29.html",
+          "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1%3A2011cv09308/263987/565/",
+          "https://law.justia.com/cases/federal/appellate-courts/ca11/06-13267/200613267-2011-02-28.html",
+          "https://www.courtlistener.com/c/frd/216/"
+        ],
+        "observation": "Merged multi-query response; per-query results cannot be attributed from the tool output."
+      }
+    ]
+  }
+]

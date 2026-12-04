@@ -1,0 +1,345 @@
+[
+  {
+    "contract_id": 407,
+    "both_sides_name_hit": true,
+    "id": "25994680",
+    "plaintiff": "GARRETT MOTION INC., ET AL",
+    "defendant": "HONEYWELL INTERNATIONAL, ET AL",
+    "district_id": "nysd",
+    "office": "1",
+    "docket_number": "2007830",
+    "date_filed": "2020-09-23",
+    "date_terminated": "2020-09-24",
+    "disposition": "0",
+    "amount_received": "0",
+    "monetary_demand": "9999",
+    "version": "",
+    "year_of_tape": "2020",
+    "matched_plaintiff_names": [
+      "garrett motion"
+    ],
+    "matched_defendant_names": [
+      "honeywell",
+      "honeywell international"
+    ],
+    "contract_title": "GarrettMotionInc_20181001_8-K_EX-2.4_11364532_EX-2.4_Intellectual Property Agreement",
+    "agreement_dates": [
+      "September 27, 2018"
+    ],
+    "warning": "Caption/date lead only. Retrieve pleadings to establish the actual agreement/version; raw monetary fields are not verified recovery.",
+    "review_verdict": "rejected_different_agreement",
+    "review_reason": "Official filed complaint and issuer disclosures identify Indemnification/Tax Matters/Guarantee agreements, not the CUAD IP Agreement. Separate USD1.21bn arrangement cannot be assigned.",
+    "checked_at": "2026-12-03"
+  },
+  {
+    "contract_id": 264,
+    "both_sides_name_hit": true,
+    "id": "23623928",
+    "plaintiff": "SCBT NATIONAL ASSOCIATION",
+    "defendant": "FEDERAL DEPOSIT INSURANCE CORP",
+    "district_id": "gand",
+    "office": "1",
+    "docket_number": "1104025",
+    "date_filed": "2011-11-22",
+    "date_terminated": "2013-10-07",
+    "disposition": "13",
+    "amount_received": "0",
+    "monetary_demand": "0",
+    "version": "",
+    "year_of_tape": "2014",
+    "matched_plaintiff_names": [
+      "association"
+    ],
+    "matched_defendant_names": [
+      "federal deposit insurance"
+    ],
+    "contract_title": "AFSALABANCORPINC_08_01_1996-EX-1.1-AGENCY AGREEMENT",
+    "agreement_dates": [
+      "____________, 1996"
+    ],
+    "warning": "Caption/date lead only. Retrieve pleadings to establish the actual agreement/version; raw monetary fields are not verified recovery.",
+    "review_verdict": "rejected_generic_role",
+    "review_reason": "Plaintiff matched only generic Association. No primary source reviewed bridges SCBT to the1996AFSALA/Amsterdam or CapitalResources agency instrument; reject this as a supported agreement match, not proof that no litigation occurred.",
+    "checked_at": "2026-12-03"
+  },
+  {
+    "contract_id": 480,
+    "both_sides_name_hit": true,
+    "id": "17847167",
+    "plaintiff": "VMS/PCA PARTNERSHIP",
+    "defendant": "PCA PARTNERS LTD.",
+    "district_id": "txnd",
+    "office": "3",
+    "docket_number": "8903068",
+    "date_filed": "1989-12-05",
+    "date_terminated": "1991-07-26",
+    "disposition": "13",
+    "amount_received": "0",
+    "monetary_demand": "0",
+    "version": "",
+    "year_of_tape": "1992",
+    "matched_plaintiff_names": [
+      "partnership"
+    ],
+    "matched_defendant_names": [
+      "partners"
+    ],
+    "contract_title": "ZONDWINDSYSTEMPARTNERSLTDSERIES85-B_04_03_2006-EX-10-MANAGEMENT AND MAINTENANCE AGREEMENT",
+    "agreement_dates": [
+      "December 1, 1990"
+    ],
+    "warning": "Caption/date lead only. Retrieve pleadings to establish the actual agreement/version; raw monetary fields are not verified recovery.",
+    "review_verdict": "rejected_generic_role_or_entity",
+    "review_reason": "Partners/Partnership are generic labels. Sagebrush Logistics is distinct from the California Sagebrush wind partnership and ToyoWest management agreement.",
+    "checked_at": "2026-12-03"
+  },
+  {
+    "contract_id": 480,
+    "both_sides_name_hit": true,
+    "id": "17644018",
+    "plaintiff": "PCA PARTNERS LIMITED",
+    "defendant": "VMS/PCA LIMITED PARTNERSHIP",
+    "district_id": "txnd",
+    "office": "3",
+    "docket_number": "8901809",
+    "date_filed": "1989-07-14",
+    "date_terminated": "1990-12-19",
+    "disposition": "1",
+    "amount_received": "0",
+    "monetary_demand": "",
+    "version": "",
+    "year_of_tape": "1991",
+    "matched_plaintiff_names": [
+      "partners"
+    ],
+    "matched_defendant_names": [
+      "partnership"
+    ],
+    "contract_title": "ZONDWINDSYSTEMPARTNERSLTDSERIES85-B_04_03_2006-EX-10-MANAGEMENT AND MAINTENANCE AGREEMENT",
+    "agreement_dates": [
+      "December 1, 1990"
+    ],
+    "warning": "Caption/date lead only. Retrieve pleadings to establish the actual agreement/version; raw monetary fields are not verified recovery.",
+    "review_verdict": "rejected_generic_role_or_entity",
+    "review_reason": "Partners/Partnership are generic labels. Sagebrush Logistics is distinct from the California Sagebrush wind partnership and ToyoWest management agreement.",
+    "checked_at": "2026-12-03"
+  },
+  {
+    "contract_id": 480,
+    "both_sides_name_hit": true,
+    "id": "17503779",
+    "plaintiff": "VMS/PCA LIMITED PARTNERSHIP",
+    "defendant": "PCA PARTNERS LIMITED PARTNERSH",
+    "district_id": "ilnd",
+    "office": "1",
+    "docket_number": "8904293",
+    "date_filed": "1989-05-25",
+    "date_terminated": "1989-09-28",
+    "disposition": "0",
+    "amount_received": "0",
+    "monetary_demand": "2500",
+    "version": "",
+    "year_of_tape": "1990",
+    "matched_plaintiff_names": [
+      "partnership"
+    ],
+    "matched_defendant_names": [
+      "partners"
+    ],
+    "contract_title": "ZONDWINDSYSTEMPARTNERSLTDSERIES85-B_04_03_2006-EX-10-MANAGEMENT AND MAINTENANCE AGREEMENT",
+    "agreement_dates": [
+      "December 1, 1990"
+    ],
+    "warning": "Caption/date lead only. Retrieve pleadings to establish the actual agreement/version; raw monetary fields are not verified recovery.",
+    "review_verdict": "rejected_generic_role_or_entity",
+    "review_reason": "Partners/Partnership are generic labels. Sagebrush Logistics is distinct from the California Sagebrush wind partnership and ToyoWest management agreement.",
+    "checked_at": "2026-12-03"
+  },
+  {
+    "contract_id": 480,
+    "both_sides_name_hit": true,
+    "id": "21779504",
+    "plaintiff": "COACTIV CAPITAL PARTNERS, INC.",
+    "defendant": "SAGEBRUSH LOGISTICS, LL, ET AL",
+    "district_id": "paed",
+    "office": "2",
+    "docket_number": "0805342",
+    "date_filed": "2008-11-12",
+    "date_terminated": "2009-01-07",
+    "disposition": "4",
+    "amount_received": "128",
+    "monetary_demand": "128",
+    "version": "",
+    "year_of_tape": "2009",
+    "matched_plaintiff_names": [
+      "partners"
+    ],
+    "matched_defendant_names": [
+      "sagebrush"
+    ],
+    "contract_title": "ZONDWINDSYSTEMPARTNERSLTDSERIES85-B_04_03_2006-EX-10-MANAGEMENT AND MAINTENANCE AGREEMENT",
+    "agreement_dates": [
+      "December 1, 1990"
+    ],
+    "warning": "Caption/date lead only. Retrieve pleadings to establish the actual agreement/version; raw monetary fields are not verified recovery.",
+    "review_verdict": "rejected_generic_role_or_entity",
+    "review_reason": "Partners/Partnership are generic labels. Sagebrush Logistics is distinct from the California Sagebrush wind partnership and ToyoWest management agreement.",
+    "checked_at": "2026-12-03"
+  },
+  {
+    "contract_id": 480,
+    "both_sides_name_hit": true,
+    "id": "21698103",
+    "plaintiff": "WEND VAIL PARTNERSHIP, LTD.",
+    "defendant": "CNL APF PARTNERS, LT",
+    "district_id": "cod",
+    "office": "1",
+    "docket_number": "0602232",
+    "date_filed": "2006-11-06",
+    "date_terminated": "2007-05-21",
+    "disposition": "0",
+    "amount_received": "0",
+    "monetary_demand": "0",
+    "version": "",
+    "year_of_tape": "2007",
+    "matched_plaintiff_names": [
+      "partnership"
+    ],
+    "matched_defendant_names": [
+      "partners"
+    ],
+    "contract_title": "ZONDWINDSYSTEMPARTNERSLTDSERIES85-B_04_03_2006-EX-10-MANAGEMENT AND MAINTENANCE AGREEMENT",
+    "agreement_dates": [
+      "December 1, 1990"
+    ],
+    "warning": "Caption/date lead only. Retrieve pleadings to establish the actual agreement/version; raw monetary fields are not verified recovery.",
+    "review_verdict": "rejected_generic_role_or_entity",
+    "review_reason": "Partners/Partnership are generic labels. Sagebrush Logistics is distinct from the California Sagebrush wind partnership and ToyoWest management agreement.",
+    "checked_at": "2026-12-03"
+  },
+  {
+    "contract_id": 480,
+    "both_sides_name_hit": true,
+    "id": "20577246",
+    "plaintiff": "L & D PARTNERSHIP, ET AL",
+    "defendant": "CATALYST PARTNERS LP, ET AL",
+    "district_id": "ohsd",
+    "office": "1",
+    "docket_number": "0300270",
+    "date_filed": "2003-04-15",
+    "date_terminated": "2003-05-29",
+    "disposition": "1",
+    "amount_received": "0",
+    "monetary_demand": "222",
+    "version": "",
+    "year_of_tape": "2003",
+    "matched_plaintiff_names": [
+      "partnership"
+    ],
+    "matched_defendant_names": [
+      "partners"
+    ],
+    "contract_title": "ZONDWINDSYSTEMPARTNERSLTDSERIES85-B_04_03_2006-EX-10-MANAGEMENT AND MAINTENANCE AGREEMENT",
+    "agreement_dates": [
+      "December 1, 1990"
+    ],
+    "warning": "Caption/date lead only. Retrieve pleadings to establish the actual agreement/version; raw monetary fields are not verified recovery.",
+    "review_verdict": "rejected_generic_role_or_entity",
+    "review_reason": "Partners/Partnership are generic labels. Sagebrush Logistics is distinct from the California Sagebrush wind partnership and ToyoWest management agreement.",
+    "checked_at": "2026-12-03"
+  },
+  {
+    "contract_id": 309,
+    "both_sides_name_hit": true,
+    "id": "19997661",
+    "plaintiff": "UNITED NATIONAL BANK",
+    "defendant": "BISYS, INC.",
+    "district_id": "nced",
+    "office": "5",
+    "docket_number": "0100119",
+    "date_filed": "2001-02-15",
+    "date_terminated": "2001-09-19",
+    "disposition": "13",
+    "amount_received": "0",
+    "monetary_demand": "0",
+    "version": "",
+    "year_of_tape": "2001",
+    "matched_plaintiff_names": [
+      "united national bancorp",
+      "united national bank"
+    ],
+    "matched_defendant_names": [
+      "bisys"
+    ],
+    "contract_title": "UNITEDNATIONALBANCORP_03_03_1999-EX-99-Outsourcing Agreement with the BISYS Group, Inc.",
+    "agreement_dates": [
+      "February 18, 1999"
+    ],
+    "warning": "Caption/date lead only. Retrieve pleadings to establish the actual agreement/version; raw monetary fields are not verified recovery.",
+    "review_verdict": "unresolved_name_collision",
+    "review_reason": "FJC caption alone does not identify bank domicile or agreement. OCC proves a same-named NC bank existed, not that it was this plaintiff. Preserve candidate; obtain complaint/address/contract.",
+    "checked_at": "2026-12-03"
+  },
+  {
+    "contract_id": 495,
+    "both_sides_name_hit": true,
+    "id": "24137540",
+    "plaintiff": "DISH NETWORK L.L.C.",
+    "defendant": "TRIBUNE BROADCASTING COMPANY,",
+    "district_id": "cod",
+    "office": "1",
+    "docket_number": "1601548",
+    "date_filed": "2016-06-20",
+    "date_terminated": "2016-09-13",
+    "disposition": "13",
+    "amount_received": "0",
+    "monetary_demand": "75",
+    "version": "",
+    "year_of_tape": "2016",
+    "matched_plaintiff_names": [
+      "network"
+    ],
+    "matched_defendant_names": [
+      "tribune broadcasting"
+    ],
+    "contract_title": "TubeMediaCorp_20060310_8-K_EX-10.1_513921_EX-10.1_Affiliate Agreement",
+    "agreement_dates": [
+      "6t h day of March, 2006"
+    ],
+    "warning": "Caption/date lead only. Retrieve pleadings to establish the actual agreement/version; raw monetary fields are not verified recovery.",
+    "review_verdict": "rejected_generic_role",
+    "review_reason": "Network alias matched DISH Network, not The TUBE Music Network; a different broadcaster carriage dispute.",
+    "checked_at": "2026-12-03"
+  },
+  {
+    "contract_id": 494,
+    "both_sides_name_hit": true,
+    "id": "21893508",
+    "plaintiff": "PLAYBOY.COM, INC.",
+    "defendant": "EFASHION SOLUTIONS, LLC",
+    "district_id": "ilnd",
+    "office": "1",
+    "docket_number": "0903657",
+    "date_filed": "2009-06-17",
+    "date_terminated": "2009-09-08",
+    "disposition": "13",
+    "amount_received": "0",
+    "monetary_demand": "75",
+    "version": "",
+    "year_of_tape": "2009",
+    "matched_plaintiff_names": [
+      "playboy com"
+    ],
+    "matched_defendant_names": [
+      "efashion solutions"
+    ],
+    "contract_title": "PlayboyEnterprisesInc_20090220_10-QA_EX-10.2_4091580_EX-10.2_Content License Agreement_ Marketing Agreement_ Sales-Purchase Agreement1",
+    "agreement_dates": [
+      "January 15, 2008"
+    ],
+    "warning": "Caption/date lead only. Retrieve pleadings to establish the actual agreement/version; raw monetary fields are not verified recovery.",
+    "review_verdict": "confirmed_existing_case",
+    "review_reason": "Exact Playboy/eFashion counterparties, federal court/office/docket/year match the SEC-named case; administrative termination corroborated, money unknown.",
+    "checked_at": "2026-12-03"
+  }
+]

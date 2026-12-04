@@ -1,0 +1,722 @@
+{
+  "version": 1,
+  "date": "2026-12-03",
+  "scope": "Retained research and source bytes; legal completeness is not established.",
+  "files": [
+    {
+      "path": "analogous/build-report.py",
+      "sha256": "c62568e4a9fbbb090ecb4d779c44be4d4d9be28a4da79bf61b0641cdf68ec84b",
+      "bytes": 5556
+    },
+    {
+      "path": "analogous/cases-01.json",
+      "sha256": "c68f84f0225385abd9bc601e641e22e8151e013b9e172706efc4143bf98e9fab",
+      "bytes": 32171
+    },
+    {
+      "path": "analogous/cases-02.json",
+      "sha256": "69d702a4138726ec683edda437b40909d92811de049eeb640225d163c3c343a5",
+      "bytes": 25894
+    },
+    {
+      "path": "analogous/cases-03.json",
+      "sha256": "38f9ff6ac4aa1e77ad3e6d5c959a2601188bcafb047c773639d292559134812b",
+      "bytes": 23707
+    },
+    {
+      "path": "analogous/cases-04.json",
+      "sha256": "5fbe41b38744d499a866ee5d9314b880de8c46225f620f90a037c61fa6408884",
+      "bytes": 3646
+    },
+    {
+      "path": "analogous/court-text-extraction.json",
+      "sha256": "a8377442d77ed8a086d9665ce5237ea2b5376e1a5f60b4803e4399bdf66ddee0",
+      "bytes": 1580
+    },
+    {
+      "path": "analogous/coverage.csv",
+      "sha256": "bf44506d238445a4472a0839dd2bd15546956fc96122daefa4a358dc2e12e018",
+      "bytes": 112087
+    },
+    {
+      "path": "analogous/curated-cases.json",
+      "sha256": "add8b6f703be91f2174c382467f2d28504f89bdc6d85dfe9a418664e4377c350",
+      "bytes": 85817
+    },
+    {
+      "path": "analogous/final-download-receipts.json",
+      "sha256": "5642eaa707a2fd5b2a69c52dfe381c8c07ea3ecb2c02cdd918e6308fa5a7cd24",
+      "bytes": 1147
+    },
+    {
+      "path": "analogous/further-download-receipts.json",
+      "sha256": "d844840bc4fdfe59ca541f497450258a831a26297998fedf80ad857b12db429a",
+      "bytes": 6788
+    },
+    {
+      "path": "analogous/independent-challenge-01.json",
+      "sha256": "1c3bc5b5d55ba3ad92e9be718ef2afb58b465b09ee399f3b1ab8ec6b0f88415f",
+      "bytes": 14287
+    },
+    {
+      "path": "analogous/independent-challenge-02.json",
+      "sha256": "29d7b8b6d06678c279144b6c664b8816662edb9e37155648f5e6829a5c221115",
+      "bytes": 12360
+    },
+    {
+      "path": "analogous/independent-challenge-03.json",
+      "sha256": "144479fe05bb62f6dbbd0f06dc80c986c57e774b8e5f620841ea1048640bbc3b",
+      "bytes": 7167
+    },
+    {
+      "path": "analogous/independent-challenge-04.json",
+      "sha256": "d36f63d7026a808c1c219f1e5f81b682cc20e0ae3b6e5e7589108f464097495c",
+      "bytes": 5703
+    },
+    {
+      "path": "analogous/monetary-events.csv",
+      "sha256": "6ebaca4b4b6ca145b8a737e955ad8ae92088e703246a8129ba3829b08b5e65ba",
+      "bytes": 5550
+    },
+    {
+      "path": "analogous/parent-download-receipts.json",
+      "sha256": "edfc77b4f0793e01a01a018b9bad251bcb07906ec148b208d6d455b9b36de58d",
+      "bytes": 1003
+    },
+    {
+      "path": "analogous/parent-review.json",
+      "sha256": "e32eb5bb857cf0d05056217e8e233ac79284cc621643ddc836daaed1a106919b",
+      "bytes": 9970
+    },
+    {
+      "path": "analogous/pdf-download-receipts.json",
+      "sha256": "01a149d5e1116332eb97c1deafabcf1d44a898e42f625e11af235a676b5c7ccb",
+      "bytes": 2087
+    },
+    {
+      "path": "analogous/PROTOCOL.md",
+      "sha256": "b211f412c1e77c41881cf8d27c2f561cb79e385039827a0e337db1e794b3d210",
+      "bytes": 2518
+    },
+    {
+      "path": "analogous/receipts-01.json",
+      "sha256": "dd35238cebe6dee472473c42dc1054e25f9c3b71f60dfbdf907292a2655a541f",
+      "bytes": 10707
+    },
+    {
+      "path": "analogous/receipts-02.json",
+      "sha256": "34ca883c368deb2d58d3a793814484b45e3e492ad385c82f7e60a51c2bb0bd5d",
+      "bytes": 13188
+    },
+    {
+      "path": "analogous/receipts-03.json",
+      "sha256": "7a9a4babbe1f5a5d6228f5bce4acbd0ffda20cd986b9967ef086633b7ba23a5b",
+      "bytes": 8688
+    },
+    {
+      "path": "analogous/receipts-04.json",
+      "sha256": "3fabe319bc70587f37417defac182d31903cda6b9523d1119554c0802683357e",
+      "bytes": 639
+    },
+    {
+      "path": "analogous/rejected-links.json",
+      "sha256": "9ea7ee39baf53e5dfae353ba73a03799b9bd13222f3a35dba87a3e9042b20967",
+      "bytes": 2592
+    },
+    {
+      "path": "analogous/REPORT.md",
+      "sha256": "9f212bdbe52a13a47a44abed642a85cba926e17375c78370867a43598076a0f3",
+      "bytes": 21328
+    },
+    {
+      "path": "analogous/retained-sources-02.json",
+      "sha256": "7c97b742927851df7db0f647c33ef034b25353bc8174d88b4366f16fecfe419b",
+      "bytes": 3458
+    },
+    {
+      "path": "analogous/source-texts/landsman-1989.html",
+      "sha256": "d9acb752ced55b19efa18b280aac87e1d1e43937b5a128a7b7af12191f9a97ba",
+      "bytes": 57552
+    },
+    {
+      "path": "analogous/source-texts/sommer-1992.html",
+      "sha256": "666b2858b50497f979dc062690f47c28a7774960f6ca3329df9ba0828194f1e3",
+      "bytes": 34719
+    },
+    {
+      "path": "analogous/summary.json",
+      "sha256": "03c2c851937069d706a2ff7a3025da140c84c3e305d5f482cd51f46d52a99a24",
+      "bytes": 416
+    },
+    {
+      "path": "analogous/verified-matches.json",
+      "sha256": "66c7fd60a715088adbaccc72fdedc83bb8066012fe115f88b3b12705991938aa",
+      "bytes": 16247
+    },
+    {
+      "path": "analogous/verified-sources/american-broadcasting-v-wolf-1981.txt",
+      "sha256": "b3154c5e9244a0ef1d39b4589fb9e0d212464d6da62351c07d95d3c9541ebb39",
+      "bytes": 28752
+    },
+    {
+      "path": "analogous/verified-sources/bloor-v-falstaff-1979.txt",
+      "sha256": "4c8ffde93e76e79c3767478ae22e9b91a106ada22975c5ff5c9b324256e50911",
+      "bytes": 24494
+    },
+    {
+      "path": "analogous/verified-sources/brown-v-cara-2005.txt",
+      "sha256": "fbfda84d0f2eb879de370f35381765f978413ad6a65dd0a53f52aa885585891e",
+      "bytes": 39105
+    },
+    {
+      "path": "analogous/verified-sources/cincom-novelis-software-license-merger.pdf",
+      "sha256": "8058e7b34180e933ea57b21077a1b0a3b7804c61df02eed42b679873a6e8f410",
+      "bytes": 39836
+    },
+    {
+      "path": "analogous/verified-sources/cincom-novelis-software-license-merger.txt",
+      "sha256": "b17e9a4d23fd1f623a2cc1296637e9f1509ac2758da8cbc463fc2940c086139d",
+      "bytes": 25444
+    },
+    {
+      "path": "analogous/verified-sources/jmd-holding-v-congress-financial-2005.pdf",
+      "sha256": "734caa6a037e0432020bdefb58eb683afba610caaebd272884d69e01c47cfbe6",
+      "bytes": 98786
+    },
+    {
+      "path": "analogous/verified-sources/jmd-holding-v-congress-financial-2005.txt",
+      "sha256": "0cde6ff424ddb8539cb6ba00e2b7e79b3fe7fb184e0188820cd1fbea3320fe98",
+      "bytes": 29160
+    },
+    {
+      "path": "analogous/verified-sources/kamco-supply-v-on-the-right-track-2017.txt",
+      "sha256": "ca82db94b745890474de40b405c61aed293be245caffb752c403347837a5e7f4",
+      "bytes": 24430
+    },
+    {
+      "path": "analogous/verified-sources/kimble-marvel-post-patent-royalties.pdf",
+      "sha256": "b002915c4f05152d1714e3dfe5927a23a7cd4c6137f70782eee6336811788fec",
+      "bytes": 285599
+    },
+    {
+      "path": "analogous/verified-sources/kimble-marvel-post-patent-royalties.txt",
+      "sha256": "61ff7c4e7d46d8e903ac943e32cd57ba8a58dd2f8b48b18eda40ab72500f7245",
+      "bytes": 60301
+    },
+    {
+      "path": "analogous/verified-sources/lafarge-pozament-renewal-negotiations-2010.txt",
+      "sha256": "07700e1fecb610b3557b754c3b886ed7aa5cefcd716b0e6845a99937ec91624a",
+      "bytes": 62165
+    },
+    {
+      "path": "analogous/verified-sources/landsman-packing-v-continental-can-1989.txt",
+      "sha256": "2dcd999721e5a6d93201b003a8f2ca658e91df180dabd9aa84c878d0fdb386b6",
+      "bytes": 46219
+    },
+    {
+      "path": "analogous/verified-sources/mdy-blizzard-license-scope-software-terms.pdf",
+      "sha256": "166b15c7c33a25b59207a30b4552a7faa6e338b8d02fde3dfdc021f23af34a87",
+      "bytes": 511245
+    },
+    {
+      "path": "analogous/verified-sources/mdy-blizzard-license-scope-software-terms.txt",
+      "sha256": "6e5cda907b019f46bd7f30cc21bf047961315daae1a894cfc6e1ba775869a88d",
+      "bytes": 92309
+    },
+    {
+      "path": "analogous/verified-sources/meso-scale-roche-reverse-triangular-merger.pdf",
+      "sha256": "bf60da366baa59a65bc004fd6137d51cd86ed2dfecaeee5797426c9e24b071bd",
+      "bytes": 413556
+    },
+    {
+      "path": "analogous/verified-sources/meso-scale-roche-reverse-triangular-merger.txt",
+      "sha256": "0efede9077650b555d20ef1271264d2d255a1bec338bf9c35fa2e85a77fc95f7",
+      "bytes": 103912
+    },
+    {
+      "path": "analogous/verified-sources/metropolitan-life-v-noble-lowndes-1994.txt",
+      "sha256": "d6d66a2d3f1cc8b8ed4fa5e043603d7d3b2baabb2f8cd3d97beb44064ae48dfb",
+      "bytes": 16710
+    },
+    {
+      "path": "analogous/verified-sources/ppg-guardian-patent-license-statutory-merger.html",
+      "sha256": "df82135dc463011587f3be23c817bcc1f2cbc00402f7ac4f92bb13db9ae90a3a",
+      "bytes": 31685
+    },
+    {
+      "path": "analogous/verified-sources/ppg-guardian-patent-license-statutory-merger.txt",
+      "sha256": "3e6267a4faece4f1c061cc700bd62eaf32cf5f4191f71d708e9599733bcfc4df",
+      "bytes": 26223
+    },
+    {
+      "path": "analogous/verified-sources/rolland-rang-v-valleau-1999.pdf",
+      "sha256": "84a31f1e5da9a80e1c8fb3ec9ee0d8467458c6d5a443498e40c67a02cb41e38a",
+      "bytes": 12983
+    },
+    {
+      "path": "analogous/verified-sources/rolland-rang-v-valleau-1999.txt",
+      "sha256": "8a84b268cb7bd5eeb3c99eeefedf23870eb3ab2c7f74196660dd90271055fcee",
+      "bytes": 4813
+    },
+    {
+      "path": "analogous/verified-sources/siga-v-pharmathene-2015.pdf",
+      "sha256": "ebc2c0c9cbb129f5cc90524eed6940e0e7e4a532f2cb7e67337948d919203b7b",
+      "bytes": 374289
+    },
+    {
+      "path": "analogous/verified-sources/siga-v-pharmathene-2015.txt",
+      "sha256": "1f5519c60a1f2c167980bf802e4978f9ca5d7bfbee22a5276b6142816e712b89",
+      "bytes": 171577
+    },
+    {
+      "path": "analogous/verified-sources/sommer-v-federal-signal-1992.txt",
+      "sha256": "cfdc0a11d6af810b29c7be81f3816d93614a772a2f31bf49bebb17ff317319d1",
+      "bytes": 32055
+    },
+    {
+      "path": "analogous/verified-sources/truck-rent-a-center-v-puritan-farms-1977.txt",
+      "sha256": "5db72699272d9e849656e6d913d67be020a47a078249972e01e22e351a118b62",
+      "bytes": 17211
+    },
+    {
+      "path": "analogous/verified-sources/vernor-autodesk-software-copy-ownership.pdf",
+      "sha256": "5fc76f903959b6a7f562f73c9d7df252f2e4ea9f742b160d1a29fc09f642bab1",
+      "bytes": 114494
+    },
+    {
+      "path": "analogous/verified-sources/vernor-autodesk-software-copy-ownership.txt",
+      "sha256": "7a1bffeb380a5f3ee8ea3332d19377270469c0f1cd90c42080842c5a32abc3e8",
+      "bytes": 48309
+    },
+    {
+      "path": "analogous/verified-sources/wood-v-duff-gordon-1917.txt",
+      "sha256": "03cc3efb000b4cbd04189586d405eeeda0c8f05c014802e91bae349b6820c633",
+      "bytes": 5495
+    },
+    {
+      "path": "audit-expanded.py",
+      "sha256": "0b32ce62d5d2cae714d6f98f09e0661430871217e21a6243ec2b9e099f5f672e",
+      "bytes": 4461
+    },
+    {
+      "path": "build-report.py",
+      "sha256": "df1682e0818eb6ae67878e9d86cc94de3f91181d5608ca9a086daf1b3c216d8c",
+      "bytes": 12179
+    },
+    {
+      "path": "canonical-results.json",
+      "sha256": "a1eecf9346b261a080952183f76f1e485f26dd9d0593b425069b141651afd3c5",
+      "bytes": 6240090
+    },
+    {
+      "path": "contract-identities.json",
+      "sha256": "ad996e19152a69f52451df303af8685aacd02edb37a18abc4a433347d56010fa",
+      "bytes": 61442
+    },
+    {
+      "path": "coverage.csv",
+      "sha256": "2f77d37b79303cb3e2d443b6909fb57564e2f89763433988deef1bcd279beb31",
+      "bytes": 997818
+    },
+    {
+      "path": "curated-cases.json",
+      "sha256": "2e5d9d7c0cd1cb52fcbe906527526e0a5352140fb2e990e78859e5cf3faa18a6",
+      "bytes": 50684
+    },
+    {
+      "path": "deep-curated-cases.json",
+      "sha256": "51ae3a5060c0e8116000c272c2e8d9b254f76186b871119c5d17cab4f073ed40",
+      "bytes": 125257
+    },
+    {
+      "path": "DEEP-PASS.md",
+      "sha256": "c39350c480890cafe7929bf7802d0182a6852fde2ae73099e4e692354e672c33",
+      "bytes": 2861
+    },
+    {
+      "path": "deep-results-01.json",
+      "sha256": "0d2f08c253f7eb58ad373f8b05da29d09e171d609116d113f8ac1ad0677ed7c2",
+      "bytes": 224163
+    },
+    {
+      "path": "deep-results-02.json",
+      "sha256": "10afac9bd28213a8db399cd6d20eb29071213c60e0dd6b478163af32a3ee6741",
+      "bytes": 237237
+    },
+    {
+      "path": "deep-results-03.json",
+      "sha256": "f30d2fcc69d9d7a6bac230d22f6af1a4006bb0fa2ce54d713d968bee67c03e59",
+      "bytes": 128338
+    },
+    {
+      "path": "deep-results-04.json",
+      "sha256": "34a20de336dc617dec697224895a114e009b93193e70c42ad5ef93268296d1bb",
+      "bytes": 399861
+    },
+    {
+      "path": "deep-results-05.json",
+      "sha256": "3e9a627abf63f0d9b48ad3303245b354e4eb5b5b8ccdef9fe2d12424d356b1cc",
+      "bytes": 395455
+    },
+    {
+      "path": "deep-results-06.json",
+      "sha256": "64508f1a5ec8d2ad55f64e6644f0f869d978ad976a52def6e5218d3f3a1fa94e",
+      "bytes": 431591
+    },
+    {
+      "path": "deep-results-07.json",
+      "sha256": "a4c866a3564e04ce99043c0c5cb759e4c89ced84c907179c771544020b423490",
+      "bytes": 162319
+    },
+    {
+      "path": "deep-results-08.json",
+      "sha256": "ed8e3f23e4d5e8aeb92a53bcbd66349c3b2735d75a70a2f4b532f21e11efa170",
+      "bytes": 162853
+    },
+    {
+      "path": "deep-results-09.json",
+      "sha256": "2c8a03eed07d990b3d3a3d2ad6e9737fcaebdaf2fc359c5f3bb35b484af46edf",
+      "bytes": 259901
+    },
+    {
+      "path": "deep-results-10.json",
+      "sha256": "f869e4fade3535f960d271b48febcd8c9e9befe0028d2a3f6a0ffcad0fa0404b",
+      "bytes": 342101
+    },
+    {
+      "path": "deep-results-11.json",
+      "sha256": "5789274a0082286b647c5146c47d87a4da16a4c5ce9edfd70815b2f3e171899b",
+      "bytes": 487921
+    },
+    {
+      "path": "deep-results-12.json",
+      "sha256": "f2b844b431d98e4f9c942b88bd0770e4b7afc2aeb5b171d386e97ad14bafb739",
+      "bytes": 393063
+    },
+    {
+      "path": "deep-results-13.json",
+      "sha256": "c81d8b0243fa283e0dff403f8b6b8ff7646a085b01494dfeda1dceefee988d48",
+      "bytes": 161332
+    },
+    {
+      "path": "deep-results-14.json",
+      "sha256": "123642d94ff693a4f2e36e8995b438df6ae8b9d045da148c69fb925f9ffd541b",
+      "bytes": 154205
+    },
+    {
+      "path": "deep-results-15.json",
+      "sha256": "a59894dbf42fda6a6c84f04902d5f93cb4f02ff1226a25c4d4e81ab6c9f8ad70",
+      "bytes": 241488
+    },
+    {
+      "path": "deep-results-16.json",
+      "sha256": "519ca91a920db5486dd64dd730e868ba603ed142118134d8c7c35f833a45af89",
+      "bytes": 249657
+    },
+    {
+      "path": "deep-results-17.json",
+      "sha256": "2025daf385a63fdba1202b7d4b93ac8ace131dc4e1aaec49539fa0e8bba5378b",
+      "bytes": 271541
+    },
+    {
+      "path": "existing-link-audit.json",
+      "sha256": "13493c88e0b559c260881c2af3db5e8183c9d2aeec62c4c5fb698015568d7121",
+      "bytes": 12513
+    },
+    {
+      "path": "expanded-query-audit.csv",
+      "sha256": "6fe996bcd089b4aff1e9dc3315da35d957d03f6432f9e0e0577c256ad9259e1f",
+      "bytes": 26084
+    },
+    {
+      "path": "expanded-query-audit.json",
+      "sha256": "101a69ccf96ed8ce596f968b9242efefb8614126ce699d1028515e84e996c1aa",
+      "bytes": 106654
+    },
+    {
+      "path": "federal-docket-checks.json",
+      "sha256": "9129bf313c956c4e7f983caa976bf15a9c161a05904c74326c1c96895897593f",
+      "bytes": 475644
+    },
+    {
+      "path": "final-positive-challenge.json",
+      "sha256": "eb86eceb33d476d3ff98af1cd80e53488476c2d57d548a57cabcb7261b8da2af",
+      "bytes": 11826
+    },
+    {
+      "path": "first-pass-canonical-results.json",
+      "sha256": "f4b88b987e3e3d6ab168a5ba39276600714c01d86d533315fa4a06a15d28cfae",
+      "bytes": 481874
+    },
+    {
+      "path": "fjc-party-crosswalk-summary.json",
+      "sha256": "e444c377a6de814f4d6bd5a6a41cdeb29abd16c1fecaf593a320573cd0bb8ed0",
+      "bytes": 17585
+    },
+    {
+      "path": "fjc-party-crosswalk.py",
+      "sha256": "e171c5e5d72faaab7d97414742f01cb4f955c2ecf8607ca3884f9a119cf9d0bf",
+      "bytes": 4344
+    },
+    {
+      "path": "fjc-priority-review.json",
+      "sha256": "8f5f3d6ce73202704fcb27ec461a7999079fcd3429ecf11616835a027b195444",
+      "bytes": 13270
+    },
+    {
+      "path": "fjc-review-leads.py",
+      "sha256": "1d93a64c3b74bb5844f773d3e54b40e0ea33f01b468bccf9b59d2247b2442223",
+      "bytes": 4270
+    },
+    {
+      "path": "inventory.json",
+      "sha256": "70543d477fc92a375c8ea1ad7f8c6ab7d091490e50f02f916879e46d855ac8a2",
+      "bytes": 2905761
+    },
+    {
+      "path": "md-anderson-expanded-search-receipt.json",
+      "sha256": "22dbefdff3c060ada91929834a063932034f317f6372f307093a835e47266f11",
+      "bytes": 33486
+    },
+    {
+      "path": "monetary-events.csv",
+      "sha256": "6518bb460a6bc4d60d839a3734821c3348acba42f13c7c826dcc87d41d247c7d",
+      "bytes": 13567
+    },
+    {
+      "path": "negative-search-challenge-07-12.json",
+      "sha256": "633d29fafc4957813aaf382622fbb412a2821bbf3b9f6bf5a8329afaf57217fd",
+      "bytes": 83879
+    },
+    {
+      "path": "negative-search-challenge-13-17.json",
+      "sha256": "6d4a5b2d1ac5b02b5c71223e0cfbf2a2b657f880603f2f8c02953236606aa1e5",
+      "bytes": 11287
+    },
+    {
+      "path": "phasebio-curation-proposal.json",
+      "sha256": "89afa5b302c838c6d85b340fc46fa51b46744417cf629b2d6dbb469787066d14",
+      "bytes": 9797
+    },
+    {
+      "path": "phasebio-order-retrieval-limit.json",
+      "sha256": "ae3d922a8ff18073b4448bf818ba456fd78aa452ea6e494c40c23359ffc73f99",
+      "bytes": 1013
+    },
+    {
+      "path": "playboy-docket-search-receipt.json",
+      "sha256": "4ab8f12fac73a4585b1133c0b6d55ce07af2a1266558d01aba760e6c83854712",
+      "bytes": 5855
+    },
+    {
+      "path": "playboy-fjc-docket-observation.json",
+      "sha256": "ed9994143c75d89f1c356405ee1776a50232375f9e6deb7805679840f1dad296",
+      "bytes": 917
+    },
+    {
+      "path": "query-audit.json",
+      "sha256": "8e3cc7e6c0263026d5814152fd96899f92971f7eb3d261002c31e4691a783e35",
+      "bytes": 385192
+    },
+    {
+      "path": "query-repairs.json",
+      "sha256": "0442d9e2ed3c7a6d16e5d6a6f18538d8289b40e87672adbf68a6428d328e4100",
+      "bytes": 17330
+    },
+    {
+      "path": "README.md",
+      "sha256": "7e895d43abe9927a56f7e835194b96f4b03577a4b629d30eb0fd7d38014791a2",
+      "bytes": 3685
+    },
+    {
+      "path": "RESEARCH-PROTOCOL.md",
+      "sha256": "2e9949bd31e62d886d7f1703e4850b1f8583ebe53836b05ed3c244a849a8aac4",
+      "bytes": 4177
+    },
+    {
+      "path": "results-01.json",
+      "sha256": "410e25266e9176c81695b6c0e51b14f6fec674f85e672c55eb8078420f6ac0d4",
+      "bytes": 21599
+    },
+    {
+      "path": "results-02.json",
+      "sha256": "f931f6de56040fd9ed0a7be1fff70c6a4bf1e30f74f2fc3777f52131a008bcf7",
+      "bytes": 21925
+    },
+    {
+      "path": "results-03.json",
+      "sha256": "0f79707ad0c94409ff723734dd66cb6c3c91da8e955087213487332af816e1e7",
+      "bytes": 29144
+    },
+    {
+      "path": "results-04.json",
+      "sha256": "c409db5e5995b068b656e24e2aa395722dc609fd8a03f9385b7b9f4e8d154221",
+      "bytes": 18098
+    },
+    {
+      "path": "results-05.json",
+      "sha256": "19db730c85378c9b6f4fd4fcb4231e544a238f4b52eaf2305795a5c26d0f2f2b",
+      "bytes": 18169
+    },
+    {
+      "path": "results-06.json",
+      "sha256": "fd0effbadbce52987b44c69f4b0ee25aa292c1e0b1ba178018304d20de58c175",
+      "bytes": 17544
+    },
+    {
+      "path": "results-07.json",
+      "sha256": "58ddd212e8514fb71a20961df35e3dbad7ff72ad34c1ca527e9c5909a9fbc435",
+      "bytes": 24678
+    },
+    {
+      "path": "results-08.json",
+      "sha256": "cd6e35c2aa2ace75a656dbf5352c0f0ed38113e03241cdb5956098276298fa6e",
+      "bytes": 23789
+    },
+    {
+      "path": "results-09.json",
+      "sha256": "ba49749a0622d2ceb93a29f20f08c294f1e5f1e786d27768e00073cf05e3991c",
+      "bytes": 25832
+    },
+    {
+      "path": "results-10.json",
+      "sha256": "a71351690a0ec2ac152061a0cf53cb5e3b6da11d34e512dd5f0e22572db4c697",
+      "bytes": 27682
+    },
+    {
+      "path": "results-11.json",
+      "sha256": "fa091c0d1aef59aad0680493840eec93b7b0092f32f001f09bfa9ce292778bad",
+      "bytes": 22414
+    },
+    {
+      "path": "results-12.json",
+      "sha256": "1158a5cf7075c611a57f2b2bd76ead2b3708c29e86a528dda3fff5821913e404",
+      "bytes": 24250
+    },
+    {
+      "path": "results-13.json",
+      "sha256": "62f3d3489a2a8299cecdffc19d73f31fab5c5acead72f15e4ae9e318dba92d9a",
+      "bytes": 44876
+    },
+    {
+      "path": "results-14.json",
+      "sha256": "c699f842701dae8bf0530f68082e68c67e2c5f9dbc1d43285d02de918953343c",
+      "bytes": 29735
+    },
+    {
+      "path": "results-15.json",
+      "sha256": "048847220b3a4360b54227cb393b710c9d2db8ef5596989498f33e274f145e55",
+      "bytes": 25207
+    },
+    {
+      "path": "results-16.json",
+      "sha256": "e30d1e2d7d0b4237072a44f73c92f12c67cdeaa0bc07ec5a815fdb8c9ce46cd2",
+      "bytes": 26046
+    },
+    {
+      "path": "results-17.json",
+      "sha256": "18d78410640e7c8a86d4b84dc7fe50255c9e52abee618540c0bd74b8cbd84242",
+      "bytes": 24280
+    },
+    {
+      "path": "verified-matches.json",
+      "sha256": "1cb58648e8f9fad1ae947348d8294fcc83520142ae3d8e63c3bdc508a7585bba",
+      "bytes": 17326
+    },
+    {
+      "path": "verified-sources/azul-1018.pdf",
+      "sha256": "e69288b2594e5a7296c2384159ca5cc982f7bb66d8d30412d2f397627e2dfa19",
+      "bytes": 658628
+    },
+    {
+      "path": "verified-sources/azul-1018.txt",
+      "sha256": "369b364148b2f530222c16a501533ac36dbd43d5c76cadb906bb03bf4772f1bd",
+      "bytes": 36358
+    },
+    {
+      "path": "verified-sources/azul-1104-receipt.json",
+      "sha256": "a7e3f7fdfcbe0b0341981ee9739e57c1f24c6aad5ea299cf92fa67db4c35e4ae",
+      "bytes": 194
+    },
+    {
+      "path": "verified-sources/azul-1104-signed-order.pdf",
+      "sha256": "e63e0ab8bd32e279f4366a9ff803928f3b2d5ac29392ae0728b5693b30089948",
+      "bytes": 543547
+    },
+    {
+      "path": "verified-sources/azul-1104-signed-order.txt",
+      "sha256": "4c3c281a85d0ac0f5f5863951350b12853df80a00c5a689564de8e4813c2d544",
+      "bytes": 20452
+    },
+    {
+      "path": "verified-sources/flotek-official-opinion.pdf",
+      "sha256": "f78d90e5320bca01346f65e96ef229c2583b54362109338170a47f7413d1e822",
+      "bytes": 322158
+    },
+    {
+      "path": "verified-sources/flotek-official-opinion.txt",
+      "sha256": "10623a4746a85cd83144871c6fc56eef8c03747e3c94f3010c03eb0af06aa548",
+      "bytes": 93611
+    },
+    {
+      "path": "verified-sources/flotek-payment-excerpt.txt",
+      "sha256": "82376dc8b9ced144a93d1d94473ecde3f867006aa2516eb354813f682b3f5e88",
+      "bytes": 333
+    },
+    {
+      "path": "verified-sources/manifest.json",
+      "sha256": "87c8dddce136b849386ad978f5bfd76d039652bdc9957118d4ffe0eadea745c6",
+      "bytes": 2174
+    },
+    {
+      "path": "verified-sources/paul-capital-2023-candidate-opinion.pdf",
+      "sha256": "dcf32806e714b8a3d68969bfb5c70b5e584e925c3ccd69b279bde607a8c0c73f",
+      "bytes": 207240
+    },
+    {
+      "path": "verified-sources/paul-capital-2023-candidate-opinion.txt",
+      "sha256": "ff81205fb32b5c4a48a3bed1bb80293f6404ad227bfa01313e58639f107f854a",
+      "bytes": 22751
+    },
+    {
+      "path": "verified-sources/paul-capital-2023-candidate-receipt.json",
+      "sha256": "5659ceb9d6be55fb0943466b8913d9809b4772a389678103d52f171c170f19e0",
+      "bytes": 336
+    },
+    {
+      "path": "verified-sources/paul-capital-public-complaint-2022.pdf",
+      "sha256": "bc0ef5cdd8b98ab7f4365401f17dcdc102c35fc9eaf5c0accacc0b55d3fca055",
+      "bytes": 550268
+    },
+    {
+      "path": "verified-sources/paul-capital-public-complaint-2022.txt",
+      "sha256": "ed248fa8200bbcf585ecb32ec2d73f5c43f019644cab6c98fa21c5e3188292dd",
+      "bytes": 100904
+    },
+    {
+      "path": "verified-sources/paul-capital-public-complaint-receipt.json",
+      "sha256": "f1eabac6d9377290e4bddb0c08cf46532d170cfb357544b46047e0b32934ff2c",
+      "bytes": 376
+    },
+    {
+      "path": "verified-sources/phasebio-adversary-index.html",
+      "sha256": "d9a79e85e4ac9241c38b40b875e15a3f1b21806bffcfcad3e3aeaf043d761b64",
+      "bytes": 5622
+    },
+    {
+      "path": "verify-analogies.py",
+      "sha256": "07a22302343d7bb63d3ac027d6a8b499a3e52dfad779804254c1b8b04ad61ea3",
+      "bytes": 3066
+    },
+    {
+      "path": "verify-final-api.py",
+      "sha256": "cbb6c6c683efb9b72dae26fed647780b14bd5f175a35babda125a1c693ae0cb3",
+      "bytes": 4536
+    },
+    {
+      "path": "verify-package.py",
+      "sha256": "41d7e0784d6c7672dd5b2e760fb53f04f2cb85ff7899c3593894696eeb652a4b",
+      "bytes": 1037
+    }
+  ]
+}

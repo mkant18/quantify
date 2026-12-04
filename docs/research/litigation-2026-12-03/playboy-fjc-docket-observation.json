@@ -1,0 +1,22 @@
+{
+  "source_path": "M:\\Coding_Projects\\quantify\\data\\raw\\fjc_idb\\contract_cases.parquet",
+  "source_sha256": "8b8d01374c5462ec0cb84ba5b38b6385c2b3c21cbcb8f8e287924eec153b7bf1",
+  "rows": [
+    {
+      "id": "21893508",
+      "plaintiff": "PLAYBOY.COM, INC.",
+      "defendant": "EFASHION SOLUTIONS, LLC",
+      "district_id": "ilnd",
+      "office": "1",
+      "docket_number": "0903657",
+      "date_filed": "2009-06-17",
+      "date_terminated": "2009-09-08",
+      "disposition": "13",
+      "amount_received": "0",
+      "monetary_demand": "75",
+      "version": "",
+      "year_of_tape": "2009"
+    }
+  ],
+  "interpretation": "Exact party/court/office/year/number administrative crosscheck; disposition13 settled per existing loader mapping (codebook not independently checked). Zero amount_received is unknown, not zero damages. No actualpayment or signed dismissal order inferred."
+}

@@ -455,17 +455,19 @@ class PgRepo(MemoryRepo):
         self._est, self._est_at, self._lookups = None, 0.0, {}
         self._analogies, self._analogies_at = None, 0.0
         self._reference_policy = os.getenv("QUANTIFY_RETRIEVAL_POLICY", "frozen")
-        if self._reference_policy not in {"frozen", "simple", "bge", "qwen_pair"}:
+        if self._reference_policy not in {"frozen", "simple", "bge", "qwen_pair", "qwen_joint"}:
             raise ValueError("Unknown reference retrieval policy")
         self._reference_index = None
         self._reference_reranker = None
         if self._reference_policy != "frozen":
-            from .reference_index import IndexCache, QWEN_PAIR_RERANKER, ReferenceReranker
+            from .reference_index import IndexCache, QWEN_JOINT_RERANKER, QWEN_PAIR_RERANKER, ReferenceReranker
             self._reference_index = IndexCache()
             if self._reference_policy == "bge":
                 self._reference_reranker = ReferenceReranker()
             elif self._reference_policy == "qwen_pair":
                 self._reference_reranker = QWEN_PAIR_RERANKER
+            elif self._reference_policy == "qwen_joint":
+                self._reference_reranker = QWEN_JOINT_RERANKER
         self._encoder = None
         self._roberta_encoder = None
         self._gliner = None
@@ -728,7 +730,12 @@ class PgRepo(MemoryRepo):
                 with trace.timed("reference_reranker", model=reranker.name, max_tokens=reranker.max_tokens,
                                  device="cpu", dtype="float32", batch=reranker.batch,
                                  activation="yes_minus_no" if reranker.is_qwen else "identity") as timing:
-                    problems.extend(reranker.assess(text, candidates, spend._RUN.get(), timing))
+                    if reranker.is_joint:
+                        timing["partial_reasons"] = ["reference_reranker_unavailable"]
+                    reranker_problems = reranker.assess(text, candidates, spend._RUN.get(), timing)
+                    if reranker.is_joint:
+                        timing["partial_reasons"] = reranker_problems
+                    problems.extend(reranker_problems)
             except (RuntimeError, ImportError, OSError, ValueError, MemoryError) as exc:
                 problems.append("reference_reranker_unavailable")
                 trace.step("reference_reranker_failure", error_class=type(exc).__name__)
@@ -740,7 +747,9 @@ class PgRepo(MemoryRepo):
                 break
             if key not in kept:
                 hit = self._precedent_output(item, similarity, basis)
-                if reranker:
+                if reranker and reranker.is_joint:
+                    hit["reranker_margin"] = evidence[priority]
+                elif reranker:
                     hit["reranker_logit"] = round(evidence[reranker.support_key], 4)
                     hit["reranker_evidence_gap"] = round(evidence[reranker.gap_key], 4)
                 results.append(hit)
@@ -749,7 +758,8 @@ class PgRepo(MemoryRepo):
                    depth_per_lane=ri.DEPTH, candidate_count=len(candidates), reported_depth_per_lane=min(12, len(ranking)),
                    rows=[{"case_key": key, "clause_id": cid, "rank": position,
                           "type_agrees": item.get("clause_type") == clause_type if clause_type else None,
-                          **{k: round(v, 6) if isinstance(v, float) else v for k, v in evidence.items()}}
+                          **{k: round(v, 6) if isinstance(v, float) and k != ri.QWEN_JOINT_MARGIN else v
+                             for k, v in evidence.items()}}
                          for position, (_, (key, cid), item, evidence) in enumerate(ranking, start=1)
                          if position <= 12 or (evidence["typed_rank"] or 13) <= 12])
         return results, True, problems

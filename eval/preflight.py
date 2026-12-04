@@ -25,7 +25,8 @@ SPLITS = ("prepare-index", "wording_dev", "extra_dev", "dev", "val")
 ENV = {**ae.SETTINGS, "CUDA_VISIBLE_DEVICES": "-1", "HF_HUB_DISABLE_TELEMETRY": "1",
        "HF_HUB_CACHE": str(Path(ae.SETTINGS["HF_HOME"]) / "hub"),
        "TOKENIZERS_PARALLELISM": "false", "OMP_NUM_THREADS": "4", "MKL_NUM_THREADS": "4"}
-POLICIES = ("frozen", "simple", "bge", "qwen_pair")
+QWEN_POLICIES = ("qwen_pair", "qwen_joint")
+POLICIES = ("frozen", "simple", "bge", *QWEN_POLICIES)
 QWEN_ENV_KEYS = ("QUANTIFY_QWEN_RERANKER_SNAPSHOT", "QUANTIFY_QWEN_RERANKER_SHA256")
 DEPLOYMENT = ("requirements.txt", "vercel.json", "vercel-build.sh", ".env.example", "web/index.html",
               "web/vite.config.ts", "web/eslint.config.js", "web/tsconfig.json", "web/tsconfig.app.json",
@@ -162,12 +163,12 @@ def bge_fingerprint():
             "libraries": {p: importlib.metadata.version(p) for p in ("huggingface-hub", "safetensors")}}
 
 
-def qwen_fingerprint():
+def qwen_fingerprint(*, joint=False):
     # Read the candidate's standard-library configuration without importing any candidate
     # pipeline modules into the process that will subsequently load the baseline.
     cfg = runpy.run_path(str(ROOT / "pipeline/models/qwen_reranker_config.py"))
     directory = Path(ENV["HF_HUB_CACHE"]) / "models--Qwen--Qwen3-Reranker-0.6B" / "snapshots" / cfg["REVISION"]
-    identity = cfg["snapshot_identity"](directory)
+    identity = cfg["snapshot_identity"](directory, joint=joint)
     if (cfg["SNAPSHOT_ENV"], cfg["DIGEST_ENV"]) != QWEN_ENV_KEYS:
         raise ValueError("Unexpected Qwen reranker environment keys")
     return {**identity, "snapshot": str(directory), "device": "cpu", "dtype": "float32",
@@ -195,9 +196,10 @@ def snapshot(split, ids, modes, policy, index, directory):
     if models != historical["models"] or db != historical["index"]:
         raise ValueError("installed model or reviewed database inventory mismatch")
     packages = {p: importlib.metadata.version(p) for p in (*historical["packages"], "psutil")}
-    reranker = bge_fingerprint() if policy == "bge" else qwen_fingerprint() if policy == "qwen_pair" else None
+    reranker = bge_fingerprint() if policy == "bge" else None
     environment = dict(ENV)
-    if policy == "qwen_pair":
+    if policy in QWEN_POLICIES:
+        reranker = qwen_fingerprint(joint=policy == "qwen_joint")
         environment.update(dict(zip(QWEN_ENV_KEYS, (reranker["snapshot"], reranker["sha256"]), strict=True)))
     return {"schema": 1, "directory": str(directory), "split": split, "ids": ids, "modes": modes,
             "policy": policy, "prepared_index": safe_index(index), "baseline": baseline,

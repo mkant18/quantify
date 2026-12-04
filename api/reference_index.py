@@ -29,6 +29,7 @@ BGE_MIN_DIFFERENCE = 0.0
 RERANKER_MAX_CLAUSES = BGE_MAX_CLAUSES
 RERANKER_LOCK_WAIT_S = 0.5
 RERANKER_DEADLINE_S = 65
+QWEN_JOINT_MARGIN = "qwen_joint_margin"
 
 
 def admit_clause(run, maximum=MAX_CLAUSES):
@@ -182,13 +183,16 @@ class IndexCache:
 
 
 class ReferenceReranker:
-    """Serialize one resident CPU model. Missing or truncated pairs cannot qualify a reference."""
+    """Serialize one resident CPU model. Missing or truncated prompts cannot qualify a reference."""
     def __init__(self, policy="bge"):
         self.lock = threading.Lock()
         self.model = None
-        self.is_qwen = policy == "qwen_pair"
+        self.is_joint = policy == "qwen_joint"
+        self.is_qwen = policy in {"qwen_pair", "qwen_joint"}
         prefix = "qwen" if self.is_qwen else "bge"
         self.support_key, self.differences_key, self.gap_key = (f"{prefix}_{p}" for p in ("support", "differences", "gap"))
+        if self.is_joint:
+            self.support_key = QWEN_JOINT_MARGIN
         self.name = "qwen3-reranker-0.6b" if self.is_qwen else "bge-reranker-v2-m3"
         self.max_tokens = qc.MAX_PAIR_TOKENS if self.is_qwen else BGE_MAX_TOKENS
         self.batch = BGE_BATCH
@@ -198,7 +202,7 @@ class ReferenceReranker:
             from pipeline.models.rerank import QwenReranker
 
             path = Path(os.getenv(qc.SNAPSHOT_ENV, ""))
-            identity = qc.snapshot_identity(path)
+            identity = qc.snapshot_identity(path, joint=self.is_joint)
             if identity["sha256"] != os.getenv(qc.DIGEST_ENV):
                 raise ValueError("Qwen reranker snapshot or prompt digest mismatch")
             return QwenReranker(self.name, max_len=self.max_tokens, batch=self.batch, device="cpu", snapshot=path)
@@ -210,11 +214,16 @@ class ReferenceReranker:
         documents = []
         pairs = []
         for _, _, item, evidence in candidates:
-            support = reviewed_fields(item)[0]
-            differences = item["material_differences"]
-            documents.extend((support, differences))
-            pairs.append((evidence, support, differences))
-            evidence.update({"accepted": False, self.support_key: None, self.differences_key: None, self.gap_key: None})
+            composite, issue, basis, quote, differences = reviewed_fields(item)
+            if self.is_joint:
+                document = qc.JOINT_DOCUMENT.format(issue=issue, quote=quote, basis=basis, differences=differences)
+                documents.append(document)
+                pairs.append((evidence, document, None))
+                evidence.update({"accepted": False, self.support_key: None, "joint_prompt_tokens": None})
+            else:
+                documents.extend((composite, differences))
+                pairs.append((evidence, composite, differences))
+                evidence.update({"accepted": False, self.support_key: None, self.differences_key: None, self.gap_key: None})
         unique = list(dict.fromkeys(documents))
         if timing is not None:
             timing.update(pairs=len(unique), scored_pairs=0)
@@ -222,6 +231,8 @@ class ReferenceReranker:
             return []
         if not self.lock.acquire(timeout=RERANKER_LOCK_WAIT_S):
             return ["reference_reranker_busy"]
+        lengths, scores = {}, {}
+        joint_complete = False
         try:
             # A single model batch is nonpreemptible. Reserve the host's remaining time for reporting.
             if run and time.time() - run.started >= RERANKER_DEADLINE_S:
@@ -233,8 +244,8 @@ class ReferenceReranker:
                     timing["load_ms"] = round((time.perf_counter() - started) * 1000)
             prepared = {}
             if self.is_qwen:
-                lengths = {}
-                for doc, ids in zip(unique, self.model.pair_inputs(query, unique), strict=True):
+                prompt_options = {"instruction": qc.JOINT_INSTRUCTION} if self.is_joint else {}
+                for doc, ids in zip(unique, self.model.pair_inputs(query, unique, **prompt_options), strict=True):
                     lengths[doc] = len(ids)
                     if len(ids) <= self.max_tokens:
                         prepared[doc] = ids
@@ -246,18 +257,24 @@ class ReferenceReranker:
             if timing is not None:
                 timing.update(oversize_pairs=len(unique) - len(complete), longest_pair_tokens=max(lengths.values()))
             problems = ["reference_reranker_truncated"] if len(complete) < len(unique) else []
-            scores = {}
             for start in range(0, len(complete), self.batch):
                 if run and time.time() - run.started >= RERANKER_DEADLINE_S:
                     problems.append("reference_reranker_time_limit")
                     break
                 batch = complete[start:start + self.batch]
                 values = self.model.pair_logits([prepared[doc] for doc in batch]) if self.is_qwen else self.model.logits(query, batch)
-                if len(values) != len(batch) or not np.isfinite(values).all():
-                    return ["reference_reranker_invalid"]
+                invalid_shape = np.shape(values) != (len(batch),) if self.is_joint else len(values) != len(batch)
+                if invalid_shape or not np.isfinite(values).all():
+                    return [*(problems if self.is_joint else []), "reference_reranker_invalid"]
                 scores.update(zip(batch, map(float, values)))
                 if timing is not None:
                     timing["scored_pairs"] = len(scores)
+            if self.is_joint:
+                if run and time.time() - run.started >= RERANKER_DEADLINE_S:
+                    if "reference_reranker_time_limit" not in problems:
+                        problems.append("reference_reranker_time_limit")
+                joint_complete = "reference_reranker_time_limit" not in problems
+                return problems
             length_suffix = "_tokens" if self.is_qwen else "_tokens_capped"
             for evidence, support, differences in pairs:
                 score, difference = scores.get(support), scores.get(differences)
@@ -269,10 +286,16 @@ class ReferenceReranker:
                     evidence.update({self.gap_key: gap, "accepted": score >= BGE_MIN_LOGIT and gap > BGE_MIN_DIFFERENCE})
             return problems
         finally:
+            if self.is_joint:
+                for evidence, document, _ in pairs:
+                    margin = scores.get(document)
+                    evidence.update({self.support_key: margin, "joint_prompt_tokens": lengths.get(document),
+                                     "accepted": joint_complete and margin is not None and margin > 0.0})
             self.lock.release()
 
 
 QWEN_PAIR_RERANKER = ReferenceReranker("qwen_pair")
+QWEN_JOINT_RERANKER = ReferenceReranker("qwen_joint")
 
 
 def rank(rows, index, query, clause_type=None, depth=DEPTH):

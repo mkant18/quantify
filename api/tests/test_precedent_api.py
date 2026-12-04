@@ -10,6 +10,9 @@ from api.repo import ModelUnavailable, PgRepo
 from pipeline.tests.test_core import db  # noqa: F401
 
 
+SCORE_DRAFT = "This serialization probe exercises the retrieval boundary."
+
+
 class _Encoder:
     def __init__(self, label="Cap On Liability"):
         self.label = label
@@ -108,7 +111,7 @@ def test_cold_score_abstention_retrieves_raw_pgvector_before_pattern_registratio
     repo = _cold_repo(db)
     monkeypatch.setattr(main, "_repo", repo)
 
-    response = TestClient(main.app).post("/score", json={"text": "serialization probe"})
+    response = TestClient(main.app).post("/score", json={"text": SCORE_DRAFT})
 
     assert response.status_code == 200, response.text
     result = response.json()
@@ -171,7 +174,7 @@ def test_score_keeps_empty_list_and_explains_skipped_lookup(db, monkeypatch):
     repo._published_analogies = lambda: []
     monkeypatch.setattr(main, "_repo", repo)
 
-    response = TestClient(main.app).post("/score", json={"text": "serialization probe"})
+    response = TestClient(main.app).post("/score", json={"text": SCORE_DRAFT})
 
     assert response.status_code == 200
     result = response.json()
@@ -192,7 +195,7 @@ def test_precedent_model_failure_keeps_existing_503_behavior(db, monkeypatch):
     repo._embedder = _BrokenEmbedder()
     monkeypatch.setattr(main, "_repo", repo)
 
-    response = TestClient(main.app).post("/score", json={"text": "serialization probe"})
+    response = TestClient(main.app).post("/score", json={"text": SCORE_DRAFT})
 
     assert response.status_code == 503
     assert "no type was guessed" in response.json()["detail"]
@@ -208,7 +211,7 @@ def test_score_reuses_query_embedding_after_pattern_abstention(db, monkeypatch):
     monkeypatch.setattr(patterns, "match", lambda *args, **kwargs: None)
     monkeypatch.setattr(main, "_repo", repo)
 
-    response = TestClient(main.app).post("/score", json={"text": "serialization probe"})
+    response = TestClient(main.app).post("/score", json={"text": SCORE_DRAFT})
 
     assert response.status_code == 200, response.text
     assert len(repo._embedder.calls) == 1
@@ -237,7 +240,7 @@ def test_score_does_not_retry_query_embedding_after_402(db, monkeypatch):
     repo.spend_cap_reached = lambda: False
     monkeypatch.setattr(main, "_repo", repo)
 
-    response = TestClient(main.app).post("/score", json={"text": "serialization probe"})
+    response = TestClient(main.app).post("/score", json={"text": SCORE_DRAFT})
 
     assert response.status_code == 200, response.text
     assert embedder.calls == 1

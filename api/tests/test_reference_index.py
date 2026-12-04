@@ -96,6 +96,185 @@ def test_qwen_pair_keeps_comparisons_thresholds_and_actual_token_guard():
                       "device": "cpu", "dtype": "float32"}
 
 
+
+def test_qwen_joint_uses_one_exact_card_prompt_per_document_and_raw_margin():
+    from pipeline.models import qwen_reranker_config as qc
+    from pipeline.models.rerank import QwenReranker
+
+    class Tokenizer:
+        def __init__(self):
+            self.bodies = []
+
+        def __call__(self, bodies, *, add_special_tokens, padding, truncation, return_attention_mask):
+            assert len(bodies) <= 2
+            assert not any((add_special_tokens, padding, truncation, return_attention_mask))
+            start = len(self.bodies)
+            self.bodies.extend(bodies)
+            return {"input_ids": [[index] * (1020 if index < 3 else 1021)
+                                  for index in range(start, start + len(bodies))]}
+
+    tokenizer = Tokenizer()
+    model = QwenReranker.__new__(QwenReranker)
+    model.tok, model.pre, model.suf, model.batch = tokenizer, [8, 9], [10, 11], 2
+    model.device, model.dtype = "cpu", "float32"
+    margins, seen = [1e-9, 0.0, -1e-9], []
+
+    def logits(pairs):
+        assert len(pairs) <= 2
+        assert all(len(ids) == 1024 and ids[:2] == [8, 9] and ids[-2:] == [10, 11] for ids in pairs)
+        seen.extend(ids[2] for ids in pairs)
+        return np.array([margins[ids[2]] for ids in pairs])
+
+    model.pair_logits = logits
+    ranker = ri.ReferenceReranker("qwen_joint")
+    ranker.model = model
+    original = dict(item("a", 1), issue=" Scope?  ", clause_quote="Exact text\nwith {braces}",
+                    reference_clause={"clause_id": 1, "text": "Exact text\nwith {braces}"},
+                    similarity_basis=" Similarity. ", material_differences=" Difference. ")
+    entries = [original,
+               dict(original, case_key="a2"),
+               dict(original, case_key="b", material_differences="zero"),
+               dict(original, case_key="c", material_differences="negative"),
+               dict(original, case_key="d", material_differences="oversized")]
+    candidates = [(0.7, ri.reference_key(it), it, {"accepted": True}) for it in entries]
+    timing = {}
+    assert ranker.assess("Only the draft\nwith a line break.", candidates, None, timing) == [
+        "reference_reranker_truncated",
+    ]
+
+    assert qc.PREFIX + tokenizer.bodies[0] + qc.SUFFIX == (
+        '<|im_start|>system\nJudge whether the Document meets the requirements based on the Query and the Instruct provided. '
+        'Note that the answer can only be "yes" or "no".<|im_end|>\n<|im_start|>user\n'
+        '<Instruct>: Decide whether the draft provides affirmative evidence that the reviewed case issue applies by analogy. '
+        'Compare the object, actor, trigger, operative effect and exceptions where stated. '
+        'Treat unstated draft facts as unknown. '
+        'The similarity and differences describe the stored reference clause compared with the case. '
+        'Answer yes only when the draft itself supports the material connection. '
+        'Answer no for topic overlap alone, a material conflict, or insufficient evidence.\n\n'
+        '<Query>: Only the draft\nwith a line break.\n\n'
+        '<Document>: Reviewed case issue:  Scope?  \n'
+        'Stored reference clause: Exact text\nwith {braces}\n'
+        'Reviewed similarity of stored reference clause to case:  Similarity. \n'
+        'Reviewed material differences between stored reference clause and case:  Difference. '
+        '<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n'
+    )
+    assert len(set(tokenizer.bodies)) == len(tokenizer.bodies) == 4
+    assert seen == [0, 1, 2]
+    outcomes = [r[3] for r in candidates]
+    assert [r["accepted"] for r in outcomes] == [True, True, False, False, False]
+    assert [r["qwen_joint_margin"] for r in outcomes] == [1e-9, 1e-9, 0.0, -1e-9, None]
+    assert [r["joint_prompt_tokens"] for r in outcomes] == [1024, 1024, 1024, 1024, 1025]
+    assert all(set(r) == {"accepted", "qwen_joint_margin", "joint_prompt_tokens"} for r in outcomes)
+    assert timing == {"pairs": 4, "scored_pairs": 3, "longest_pair_tokens": 1025, "oversize_pairs": 1,
+                      "device": "cpu", "dtype": "float32"}
+
+
+@pytest.mark.parametrize(("failure", "reason"), [
+    (None, None),
+    ("dependency", "reference_reranker_unavailable"),
+    ("nonfinite", "reference_reranker_invalid"),
+    ("deadline", "reference_reranker_time_limit"),
+])
+def test_qwen_joint_real_routes_keep_control_hit_and_fill_remaining_cases(monkeypatch, failure, reason):
+    from fastapi.testclient import TestClient
+    from api import main
+    from api.repo import PgRepo
+    from pipeline import spend
+    from pipeline.link import patterns
+    from pipeline.models import embed
+    from pipeline.models.interfaces import BackendUnavailable
+
+    class Local:
+        name = "qwen3-0.6b"
+
+        def embed(self, texts, kind="doc"):
+            return np.stack([unit(1.0) for _ in texts])
+
+    text = "0 1 2 3 4 5 6"
+    margins = [3e-9, 4e-9, 4e-9, 4e-9, 4e-9, -1.0]
+    loads = []
+
+    class JointModel:
+        device, dtype = "cpu", "float32"
+
+        def pair_inputs(self, query, docs, instruction):
+            assert query == text
+            return [[int(doc.rsplit(": ", 1)[-1])] for doc in docs]
+
+        def pair_logits(self, pairs):
+            ids = [p[0] for p in pairs]
+            if 2 in ids and failure == "dependency":
+                raise BackendUnavailable("structural simulation")
+            if 2 in ids and failure == "nonfinite":
+                return np.array([float("nan")] * len(ids))
+            if 1 in ids and failure == "deadline":
+                spend._RUN.get().started -= ri.RERANKER_DEADLINE_S + 1
+            return np.array([margins[i] for i in ids])
+
+    def load():
+        loads.append(True)
+        return JointModel()
+
+    monkeypatch.setattr(embed, "Local", Local)
+    monkeypatch.delenv("QUANTIFY_RETRIEVAL_POLICY", raising=False)
+    assert PgRepo(None, embedder=Local())._reference_policy == "frozen"
+    monkeypatch.setenv("QUANTIFY_RETRIEVAL_POLICY", "qwen_joint")
+    repo = PgRepo(None, embedder=Local())
+    assert PgRepo(None, embedder=Local())._reference_reranker is repo._reference_reranker
+    monkeypatch.setattr(repo._reference_reranker, "model", None)
+    monkeypatch.setattr(repo._reference_reranker, "_load", load)
+    records = [item(case, cid) for cid, case in enumerate(("a", "b", "b", "b", "c", "z"))]
+    records[-1]["embedding"] = unit(0.98).tolist()
+    for i, record in enumerate(records):
+        record.update({k: "fixture" for k in ("case_name", "court", "docket", "decision_date", "holding", "limitations")})
+        record["amounts"] = []
+        record["material_differences"] = str(i)
+    monkeypatch.setattr(repo, "_published_analogies", lambda: records)
+    monkeypatch.setattr(repo, "_classify_encoder", lambda text: {"label": "X", "score": 0.9})
+    monkeypatch.setattr(repo, "_estimates", lambda: {1: {}})
+    monkeypatch.setattr(repo, "spend_cap_reached", lambda: True)
+    monkeypatch.setattr(repo, "trace_context", lambda: {})
+    monkeypatch.setattr(patterns, "match", lambda *args, **kwargs: None)
+    vectors = np.array([[unit(s) for s in (composite, 0.8, 0.7, 0.7, 0.5)]
+                        for composite in (0.96, 0.85, 0.9, 0.9, 0.9, 0.98)])
+    monkeypatch.setattr(repo._reference_index, "get", lambda *args: ri.LoadedIndex({}, vectors))
+    monkeypatch.setattr(main, "_repo", repo)
+    with TestClient(main.app) as client:
+        for route in ("/score", "/analyze"):
+            response = client.post(route, json={"text": text})
+            assert response.status_code == 200
+            body = response.json()
+            result = body if route == "/score" else body["clauses"][0]
+            assert not result["matched"]
+            hits = result["precedents"]
+            assert hits[0]["retrieval_basis"] == "clause_embedding"
+            assert [(r["case_key"], r["clause_id"]) for r in hits] == (
+                [("z", 5), ("b", 2), ("c", 4)] if reason is None else [("z", 5)]
+            )
+            assert all(r["sources"] == records[r["clause_id"]]["sources"] for r in hits)
+            assert all(r["reference_clause"] == records[r["clause_id"]]["reference_clause"] for r in hits)
+            assert all(r["reranker_margin"] == 4e-9 for r in hits[1:])
+            assert all("reranker_evidence_gap" not in r and "reranker_logit" not in r for r in hits)
+            assert result["retrieval_status"] == {
+                "result": "found", "coverage": "partial" if reason else "complete", "reasons": [reason] if reason else [],
+            }
+            steps = body["trace"]["clauses"][0]["steps"]
+            timing = next(s for s in steps if s["step"] == "reference_reranker")
+            assert timing["activation"] == "yes_minus_no" and timing["ms"] >= 0
+            assert (timing["device"], timing["dtype"], timing["batch"]) == ("cpu", "float32", 2)
+            assert timing["pairs"] == 6 and timing["oversize_pairs"] == 0
+            assert timing["scored_pairs"] == (2 if failure in {"dependency", "nonfinite"} else 6)
+            assert timing["partial_reasons"] == ([reason] if reason else [])
+            candidates = next(s["rows"] for s in steps if s["step"] == "reviewed_reference_candidates")
+            by_id = {r["clause_id"]: r for r in candidates}
+            assert all(r["joint_prompt_tokens"] == 1 for r in candidates)
+            assert by_id[0]["qwen_joint_margin"] == 3e-9 and by_id[5]["qwen_joint_margin"] == -1.0
+            assert by_id[0]["accepted"] is (reason is None) and not by_id[5]["accepted"]
+            assert by_id[0]["support"] == 0.7 and by_id[0]["differences"] == 0.5
+            assert all("qwen_support" not in r and "qwen_gap" not in r for r in candidates)
+    assert loads == [True]
+
+
 def test_index_round_trip_checks_bytes_source_and_order(tmp_path, monkeypatch):
     from pipeline.models import embed
     class Local:

@@ -236,6 +236,12 @@ Not verified:
   calls (no hits) but was not swept for this path and is unchanged.
 - The guard covers errors raised inside the app. An error raised outside it (in the `api/index.py` wrapper itself,
   or at import or start-up) prints as before. The logged frames show source code lines, not values.
+- Swept after the fix for other text the runtime itself could print (a bare thread, or a task whose error is never
+  read): a grep of `api`, `pipeline` and `worker` for threads, executors and asyncio tasks found only thread-pool
+  futures (`api/repo.py:463`, `:740`, `:935`). Their errors are kept on the future and caught where the result is
+  read, so none is printed. No bare thread and no asyncio task was found. `api/repo.py` was not re-read line by line.
+- The three check scripts were first run in wave 2c with `npx tsx`, which is not a project package (npx used a copy
+  already in the npm cache; no project file changed). The results in section 4 are from the `node` reruns on `eafff3f`.
 - Wave 2c had no lead and no independent review: the leak was found by the launcher in review, and the fix was
   checked by the orchestrator only.
 - The offline print fixes of `4c87dc5` were not exercised: the seven scripts were not run. The skip message was seen

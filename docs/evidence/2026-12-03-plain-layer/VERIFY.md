@@ -1,14 +1,15 @@
 # Review packet: plain layer and run trace (2026-12-03)
 
-Branch `plain-layer-run-trace`, base `e216b2c` (origin/main), code head `eafff3f`. **26 pass, 2 partial, 0 not run,
-0 fail** (28 claim rows). The partials: the "Fairly high", "Low" and "Very low" confidence levels were not seen in a
+Branch `plain-layer-run-trace`, base `e216b2c` (origin/main), code head `5a67543`. **26 pass, 2 partial, 1 not run,
+0 fail** (29 claim rows). Not run: the reading test at this head (R15); the launcher's stricter test at `eafff3f`
+got 2 of 3 and the third test is the launcher's to add (section 8). The partials: the "Fairly high", "Low" and "Very low" confidence levels were not seen in a
 browser ("Moderate" was seen locally and "High" live); and the offline print fixes were checked by reading and
 compiling (the skip message was also seen once), not by a committed test.
 
-`eafff3f` is the last commit that touches code, tests or scripts (`git diff 4c87dc5 eafff3f` outside this folder:
-`api/main.py`, `api/tests/test_trace_api.py`, and two sentences in `docs/setup/run-trace.md` brought up to date after
-the release). Every commit after `eafff3f` is this packet only. Production was redeployed from this code at 01:42 UTC, so it
-has the wave 2c fix (section 11, step 4).
+`5a67543` is the last commit that touches code, tests or scripts (`git diff eafff3f 5a67543` outside this folder:
+`web/src/App.tsx` and `web/scripts/verify-plain.mjs`). Every commit after `5a67543` is this packet only. Production
+runs code `eafff3f` (redeployed at 01:42 UTC; section 11, step 4): it has the wave 2c fix and does not have the
+wave 2d change.
 
 Release (section 11), each step done after Michael's yes on 2026-12-04 UTC: migration 0009 applied to hosted Supabase
 and confirmed there; production deployed by CLI from this worktree; one paid live `/analyze` run and its stored row
@@ -17,8 +18,9 @@ Postgres only), except where rows R1, R2 and R17 cite the live run of section 11
 
 This packet replaces the one written at `119fe08`. Since then a second pass (sections 9 and 10) audited the earlier
 work, reworded the plain texts, changed the contract view, fixed five log lines, then (wave 2b) fixed the offline
-prints, then (wave 2c) stopped an unhandled API error from reaching the server's traceback with its text. Every check
-below was rerun on `eafff3f`, with both local APIs restarted on that head first.
+prints, then (wave 2c) stopped an unhandled API error from reaching the server's traceback with its text, then
+(wave 2d) added two lines to the top of the contract view, after the launcher's stricter reading test failed on that
+screen (section 8). Every check below was rerun on `5a67543`, with both local APIs restarted on that head first.
 
 ## 1. Request
 
@@ -75,42 +77,45 @@ Requirements derived from the request and the approved design:
 | R4 | A flagged clause's plain view carries the "made up … Do not rely on them" notice; it is shown unless the trace says the figures are not simulated | `test_plain.py` (notice and fail-closed cases); scenario A, D | 01, 04 | pass |
 | R4 | Under the notice a flagged card says the figures show a pattern, not a cause; a card that is not flagged has no such line | scenario A (text, visible, placed after the notice), B (absent), D (per card) | 01, 02, 04 | pass |
 | R4 | Simulated figures appear only inside the detail layer, still labelled "Synthetic outcomes" | scenario A (with the detail closed, the visible region has no dollar figure, rate wording or "SYNTHETIC") and C (the Synthetic block is visible and says "fitted to simulated disputes"; the label itself is seen in image 03, not asserted) | 01, 03 | pass |
+| R1, R4 | In the contract view, when a clause is flagged, two lines sit between the summary sentence and the tiles: "Each flagged clause below shows a confidence level and the reason for it." and one notice saying the dispute and loss figures for flagged clauses are made up and not to be relied on. Each flagged card keeps its own notice and pattern line. With nothing flagged neither line shows | scenario D (both lines have the exact text, each once and visible; order is summary, guide, notice, tiles; the notice equals the card notice from the response with "for this clause" swapped for "for flagged clauses"; neither is inside a card or a detail; notices in the region = flagged cards + 1; the first `p.plain-text` is still the summary sentence); scenario N (a real one-clause response with nothing flagged, nothing patched: both lines absent, no notice anywhere) | 04, 07, 08 | pass (red on the app as at `eafff3f`, section 4). Whether a reader now finds both is the launcher's third reading test (section 8) |
 | R5 | Opening the detail shows today's card plus "How we got here" steps and the run reference; opening the contract detail shows today's tiles and key-terms card | scenario C (old heading, badge, Synthetic block, one item per step, reference); scenario D (old tile labels, "Key terms", the "Extracted by ScaleDown…" line). That the old markup is otherwise unchanged rests on the diff, not on an assertion | 03, 07 | pass |
 | R6 | Each path records its steps in order with reasons: embedding, unusual wording, type only, key words, every abstain reason, cross-check incomplete, spend cap, 402, model outage | `api/tests/test_trace_paths.py` | 03 (steps list) | pass |
 | R7 | `render` is pure and total: same trace, same text; malformed traces do not raise; a render failure cannot turn a 200 or 503 into a 500 | `test_plain.py`, `test_trace_api.py` | n/a | pass |
-| R8 | A stored row contains none of the clause text, headings, key terms or exception text | `test_trace_api.py` (canary tests), `pipeline/tests/test_trace.py`; scenario G (16 text prefixes against 13 stored rows) | n/a | pass |
+| R8 | A stored row contains none of the clause text, headings, key terms or exception text | `test_trace_api.py` (canary tests), `pipeline/tests/test_trace.py`; scenario G (17 text prefixes against 14 stored rows) | n/a | pass |
 | R8 | Five API log lines that used to print the exception's text now print its type, and the run id on four of them (`api/repo.py:1227` runs at start-up, outside any run, and prints the type only) | `test_trace_paths.py::test_n_jev_failure_log_has_exception_type_and_run_not_text`, `::test_n_scaledown_extract_failure_log_has_exception_type_and_run_not_text`, `::test_n_postgres_unavailable_log_has_exception_type_not_text`, `pipeline/tests/test_spend.py::test_spend_failure_logs_name_the_exception_type_and_run_never_its_text` | n/a | pass (red at `119fe08`, section 4; not run against base `e216b2c`) |
 | R8 | Ten offline command-line prints, the "skipped" values four of those scripts store, and one test skip message now show the exception's class name, not its text or the database URL | none. Checked by reading the 13-line diff of commit `4c87dc5` and compiling the eight files. The skip message was run once by hand: `pipeline/tests/test_core.py` with `DATABASE_URL` set to a dead local port gave `8 passed, 5 skipped`, each skip reading "no Postgres (start Docker: …): ConnectionTimeout". A grep of `api`, `pipeline` and `worker` for exception text in f-strings, `str()`/`repr()`, logging calls and tracebacks returns only the sites section 9 still lists | n/a | partial: no committed test runs these lines. The seven scripts need paid or networked backends and were not run |
-| R8 | An unhandled API error (not `ModelUnavailable`, not `HTTPException`) no longer leaves the app, so the server no longer prints a traceback ending with the exception's text. One error record is logged with the class name and stack frames only. The client still gets the same plain 500 | `test_trace_api.py::test_unhandled_error_is_a_plain_500_and_logs_no_exception_text` (status, body, content type, no CORS header with an allowed origin sent, one `api.main` error record with the class and a `File "` line, canary absent from the log, stdout and stderr, stored row `error` without the canary). By hand: a real uvicorn server through the `api/index.py` entry, before and after (section 4) | n/a | pass (red on the code of `4c87dc5`, section 4). Local only: not deployed, and the Vercel runtime was not observed (section 6) |
-| R9 | One row per run is written; concurrent requests on the shared connection lose none; a failed write never fails the request | `pipeline/tests/test_trace.py` (thread test, write-failure test), `test_trace_api.py`; scenario G | n/a | pass (local Postgres). Scenario G found 13 rows for the 13 run ids the browser saw (counts in `scenario-results.json`; the script itself asserts only that rows exist and hold no clause text). A grep of both API logs by hand found no "trace write failed" line |
+| R8 | An unhandled API error (not `ModelUnavailable`, not `HTTPException`) no longer leaves the app, so the server no longer prints a traceback ending with the exception's text. One error record is logged with the class name and stack frames only. The client still gets the same plain 500 | `test_trace_api.py::test_unhandled_error_is_a_plain_500_and_logs_no_exception_text` (status, body, content type, no CORS header with an allowed origin sent, one `api.main` error record with the class and a `File "` line, canary absent from the log, stdout and stderr, stored row `error` without the canary). By hand: a real uvicorn server through the `api/index.py` entry, before and after (section 4) | n/a | pass (red on the code of `4c87dc5`, section 4). Deployed at 01:42 UTC (section 11, step 4); what the Vercel runtime itself prints was not observed (section 6) |
+| R9 | One row per run is written; concurrent requests on the shared connection lose none; a failed write never fails the request | `pipeline/tests/test_trace.py` (thread test, write-failure test), `test_trace_api.py`; scenario G | n/a | pass (local Postgres). Scenario G found 14 rows for the 14 run ids the browser saw (counts in `scenario-results.json`; the script itself asserts only that rows exist and hold no clause text). A grep of both API logs by hand found no "trace write failed" line |
 | R10 | Rows for one contract are found by contract id with their part numbers | `test_trace_api.py`; scenario G `query_by_contract_id` returns parts 1 to 4 of the failed contract, part 3 `model_unavailable` | n/a | pass |
-| R11 | Flagging, thresholds and existing strings are unchanged | the 210 pre-existing tests all pass; hunk-by-hunk audit of `api/repo.py` (section 9); since `119fe08` the only changes to `api/repo.py` and `pipeline/` code are the five log lines and the thirteen offline print lines of `4c87dc5`; `api/main.py` gained only the wave 2c middleware (`eafff3f`), which changes logging and not the response | n/a | pass |
-| R12 | 380 passed, 0 skipped at `eafff3f` (210 on base, 334 at `119fe08`, 379 at `4c87dc5`); chunk checks, plain check, build and lint pass | commands in section 7 | n/a | pass |
-| R13 | No dependency, lockfile or config file changed | `git diff --name-only e216b2c eafff3f` lists no package, lock, requirements or config file; the only migration is 0009 | n/a | pass |
+| R11 | Flagging, thresholds and existing strings are unchanged | the 210 pre-existing tests all pass; hunk-by-hunk audit of `api/repo.py` (section 9); since `119fe08` the only changes to `api/repo.py` and `pipeline/` code are the five log lines and the thirteen offline print lines of `4c87dc5`; `api/main.py` gained only the wave 2c middleware (`eafff3f`), which changes logging and not the response; `5a67543` touches only `web/src/App.tsx` (two fixed lines of text in the contract view, no number) and the browser check | n/a | pass |
+| R12 | 380 passed, 0 skipped at `5a67543` (210 on base, 334 at `119fe08`, 379 at `4c87dc5`, 380 at `eafff3f`); chunk checks, plain check, build and lint pass | commands in section 7 | n/a | pass |
+| R13 | No dependency, lockfile or config file changed | `git diff --name-only e216b2c 5a67543` lists no package, lock, requirements or config file; the only migration is 0009 | n/a | pass |
 | R14 | Guide, decisions row 46 and cross-reference exist | scenario G runs two of the guide's five queries; the other three were run by hand at `119fe08` and not repeated (the guide is unchanged since) | n/a | pass |
-| R15 | A reader with no context answered 3 of 3 correctly | section 8 | n/a | pass |
+| R15 | A reader with no context answers 3 of 3 correctly | section 8 | n/a | not run at `5a67543`. First test: 3 of 3, with three looser questions and the orchestrator's own grading. Second test (launcher, at `eafff3f`, answer key set beforehand, four questions per screen): 2 of 3, the contract screen failed. Wave 2d is the fix; the third test is the launcher's and its result is not in yet |
 | R17 | Hosted Supabase write and RLS; production behaviour; embedding and paid cross-check paths in a browser | section 11: destination queries on the hosted project; `/api/health`; `verify-plain-live.mjs` (one live `/analyze`) | 09 | pass (the 30-day prune has not fired on the hosted table: no row is old enough) |
 
 R16 was checked by reading the strings; there is no automated check.
 
 ## 3. Screenshots
 
-All from `web/scripts/verify-plain.mjs` against the local build at `eafff3f`, in one run (`ok: 9 scenarios passed`, no
-rerun needed). Images 01, 05, 07 and 08 came out byte-identical to the run at `4c87dc5`; 02, 03, 04 and 06 differ in
-bytes (03 and 06 show new run references and timings; 02 and 04 show the same text); the four were viewed again. Image 09 is from the live run of section 11 and was not retaken. Each is taken after its assertions pass. Captions written from the images.
+All from `web/scripts/verify-plain.mjs` against the local build at `5a67543`, in one run (`ok: 10 scenarios passed`, no
+rerun needed). Images 01, 02 and 05 came out byte-identical to the run at `eafff3f`; 03, 04, 06, 07 and 08 differ in
+bytes (04, 07 and 08 show the two new lines above the tiles; 03 and 06 show new run references and timings); the five
+were viewed again. The new scenario N (nothing flagged) takes no screenshot; the text it saw is in
+`scenario-results.json` (`samples.contractNothingFlagged`). Image 09 is from the live run of section 11 and was not retaken. Each is taken after its assertions pass. Captions written from the images.
 
 | File | What the image shows | Asserted first |
 |---|---|---|
 | `01-plain-single-flagged.png` | One clause checked: the headline "Change of control", a "Confidence: Moderate" chip, two sentences (the type is explained in brackets), the amber made-up-figures notice, a smaller grey line saying the figures show a pattern and not a cause, and a closed "Show the detail and how we got here" | headline, chip, text and notice equal the API's `plain`; notice visible and contains "made up"; the pattern line has the exact text, is visible and comes after the notice; detail closed; the old heading and the Synthetic block are hidden; the visible result region has no banned word, no "SYNTHETIC", no dollar figure or rate wording; no % without a measured accuracy |
 | `02-plain-single-not-flagged.png` | The cafeteria sentence: "Nothing flagged", then "Nothing flagged here. It reads as a volume restriction clause (terms that add a fee or need consent once use passes a set level), and we have no similar real clause of that type on file to compare it with." No chip, no notice, no pattern line, detail closed | response says not matched; headline, text, chip and notice equal the API's `plain` (no chip, no notice); no pattern line; detail closed |
 | `03-detail-single-open.png` | The same flagged clause with the detail open: today's card with its badges, the "SYNTHETIC outcomes" label over the dispute rate and loss figures, the caveats, then "How we got here" with four steps, the run reference and a clause fingerprint | detail open; "Flag:" heading, badge and Synthetic block visible with "fitted to simulated disputes"; one list item per trace step (at least 3); run reference and 12-character fingerprint equal the response |
-| `04-plain-contract.png` | A four-clause contract: the "Running with fewer checks" banner, "We checked 4 clauses. 3 are flagged for a closer look and 1 is not.", tiles "4 Clauses checked", "3 Flagged for a closer look", "1 Not flagged", a "Names, dates and amounts" card saying they could not be picked out, a closed "Show the detail for the whole contract", and one plain card per clause (Exclusivity, Change of control, Cap on liability, Nothing flagged) | request carried a UUID contract id with part 1 of 1; summary sentence, tile labels and tile numbers equal the response counts; each card's headline and text equal that clause's `plain`; notice and pattern line on every flagged card, no pattern line on the other; no detail open; banner equals `plain_run`; the contract detail is closed and the old tile labels are in the page but hidden; the visible text has none of five detail-only words (segmented, abstained, ScaleDown, verbatim, extraction) |
+| `04-plain-contract.png` | A four-clause contract: the "Running with fewer checks" banner, "We checked 4 clauses. 3 are flagged for a closer look and 1 is not.", then "Each flagged clause below shows a confidence level and the reason for it." and an amber notice "The dispute and loss figures for flagged clauses are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision.", then tiles "4 Clauses checked", "3 Flagged for a closer look", "1 Not flagged", a "Names, dates and amounts" card saying they could not be picked out, a closed "Show the detail for the whole contract", and one plain card per clause (Exclusivity, Change of control, Cap on liability, Nothing flagged) | request carried a UUID contract id with part 1 of 1; summary sentence, tile labels and tile numbers equal the response counts; each card's headline and text equal that clause's `plain`; the two contract-level lines have the exact text, each once and visible, between the summary sentence and the tiles and outside any card or detail; the contract-level notice equals the card notice with one phrase swapped; notice and pattern line on every flagged card (the region holds one notice per flagged card plus one), no pattern line on the other; no detail open; banner equals `plain_run`; the contract detail is closed and the old tile labels are in the page but hidden; the visible text has none of five detail-only words (segmented, abstained, ScaleDown, verbatim, extraction) |
 | `05-progress-long-contract.png` | A 46,128-character contract mid-run: "Checking your contract: 0 of 4 sections done. Long contracts take about a minute." | the progress line matches the pattern, with at least 4 sections. |
 | `06-failed-part-3.png` | Section 3 of 4 failed (real 503 from a local API with an unreachable embedding URL): a red block with "We could not finish checking this contract", two sentences on what happened and why nothing is shown, "Please try again in a few minutes." and a reference. No result cards | the 503 came from the API; the alert contains the headline, the section sentence, the API's plain text and next step, and the 503's reference; no result cards, tiles or banner; exactly one alert, not inside the status region |
-| `07-contract-detail-open.png` | The contract from 04 with "Show the detail for the whole contract" open: tiles "Clauses segmented", "Clauses flagged", "Unflagged / abstained", and the "Key terms" card with "Key-term extraction was unavailable for this contract." and the "Extracted by ScaleDown…" line | detail open; the three old tile labels, the "Key terms" heading and the "Extracted by ScaleDown…" line are visible |
-| `08-key-terms-patched.png` | The same contract with `key_terms` patched in the response: "Names, dates and amounts" lists Parties "Acme Corp.; Beta LLC", Dates "January 1, 2027", Amounts "$250,000", then "We only show words that appear exactly as written in your contract." | each of the four values is visible exactly once; the exact-words line is visible; the visible text has no "ScaleDown" and no "verbatim"; the contract detail is closed and still holds the "Key terms" card. Only `key_terms` is patched; the rest is the real local response |
+| `07-contract-detail-open.png` | The contract from 04 with "Show the detail for the whole contract" open: tiles "Clauses segmented", "Clauses flagged", "Unflagged / abstained", and the "Key terms" card with "Key-term extraction was unavailable for this contract." and the "Extracted by ScaleDown…" line. The two contract-level lines sit above the plain tiles | detail open; the three old tile labels, the "Key terms" heading and the "Extracted by ScaleDown…" line are visible |
+| `08-key-terms-patched.png` | The same contract with `key_terms` patched in the response: "Names, dates and amounts" lists Parties "Acme Corp.; Beta LLC", Dates "January 1, 2027", Amounts "$250,000", then "We only show words that appear exactly as written in your contract." The two contract-level lines sit above the tiles | each of the four values is visible exactly once; the exact-words line is visible; the visible text has no "ScaleDown" and no "verbatim"; the contract detail is closed and still holds the "Key terms" card. Only `key_terms` is patched; the rest is the real local response |
 
-Outside the images: scenario G (stored rows) and Z (no page errors) are in `scenario-results.json`, which also holds
+Outside the images: scenario G (stored rows), N (a contract with nothing flagged) and Z (no page errors) are in `scenario-results.json`, which also holds
 the exact text a user sees (`samples.reading`). The API logs for the run had no "trace write failed" line.
 `scenario-results.json` keeps the 503's `detail` string, which carries a local connection-refused message; that string
 is an existing response field and is unchanged.
@@ -150,6 +155,23 @@ uvicorn's traceback); after it, 0 lines, and one "Unhandled RuntimeError" record
 the same both times: status 500, `content-type: text/plain; charset=utf-8`, `content-length: 21`, body
 `Internal Server Error`, no CORS header.
 
+Wave 2d. The new browser assertions were run against the app before the change (`web/src/App.tsx` as at `eafff3f`),
+then on the branch:
+
+```
+before:  FAIL D full contract, plain view: Error: expect(locator).toHaveCount(expected) failed
+           Locator:  getByRole('status').locator('p.contract-guide')
+           Expected: 1
+           Received: 0
+         PASS N full contract, nothing flagged
+         FAILED 1 of 10 scenarios          (exit 1)
+after:   ok: 10 scenarios passed            (exit 0)
+```
+
+Scenario D stops at its first failed assertion, so the red run shows the missing guide line only; the notice
+assertions come after it and were first reached in the green run. Scenario N passes before and after: it guards
+against the lines showing when nothing is flagged and proves nothing about the change by itself.
+
 First pass (unchanged from the earlier packet). New tests copied onto base `e216b2c`:
 
 ```
@@ -161,30 +183,30 @@ They fail at import because the feature does not exist on base; that is a weaker
 thread test in `pipeline/tests/test_trace.py` has true red-green proof (it failed on the first write implementation and
 passes after commit 434979b).
 
-On the branch at `eafff3f`:
+On the branch at `5a67543`:
 
 ```
-380 passed in 44.41s          (base e216b2c: 210 passed; 119fe08: 334 passed; 4c87dc5: 379 passed; no skip lines in any run)
+380 passed in 44.06s          (base e216b2c: 210 passed; 119fe08: 334 passed; 4c87dc5: 379 passed; eafff3f: 380 passed; no skip lines in any run)
 chunk self-check ok
 chunk edge self-check ok
 plain self-check ok
-✓ built in 122ms              (npm run build, same two asset hashes as at 4c87dc5)
+✓ built in 105ms              (npm run build; the CSS asset is the same file as at eafff3f, the JS asset hash is new)
 oxlint: no output, exit 0
-verify-plain.mjs: ok: 9 scenarios passed
+verify-plain.mjs: ok: 10 scenarios passed
 ```
 
 ## 5. Diff audit
 
-`git diff --shortstat e216b2c eafff3f`: 49 files, 4775 insertions, 126 deletions (this includes the evidence folder).
-Second pass alone, leaving out `docs/evidence` (`119fe08..eafff3f`): 24 files, 606 insertions, 140 deletions.
-Commit `eafff3f` alone: 2 files, 54 insertions, 1 deletion.
+`git diff --shortstat e216b2c 5a67543`: 49 files, 4961 insertions, 126 deletions (this includes the evidence folder).
+Second pass alone, leaving out `docs/evidence` (`119fe08..5a67543`): 24 files, 677 insertions, 141 deletions.
+Commit `eafff3f` alone: 2 files, 54 insertions, 1 deletion. Commit `5a67543` alone: 2 files, 71 insertions, 1 deletion.
 
 | Check | Answer |
 |---|---|
-| Tests or assertions deleted or loosened | none loosened. Against base, five test files show additions only (`git diff --numstat e216b2c eafff3f -- api/tests pipeline/tests`; `pipeline/tests/test_spend.py`, which existed on base, gained one test). The sixth, `pipeline/tests/test_core.py`, has one line changed: the fixture's skip message (no assertion). In the second pass five assertion lines were replaced one for one with the new wording, each as strict or stricter: `test_plain.py` (`"an exclusivity clause"` became `"an exclusivity clause ("`; the "agreed" sentence), `check-plain.ts` (two exact failed-part texts), `verify-plain.mjs` (the failed-part sentence). 76 assertion lines were added. Wave 2c added one test (20 lines) to `test_trace_api.py` and changed no existing test: no test relied on an exception escaping the app (every `pytest.raises` in `api/tests` and `pipeline/tests` wraps a direct call, none wraps a client request, and no test sets `raise_server_exceptions`) |
+| Tests or assertions deleted or loosened | none loosened. Against base, five test files show additions only (`git diff --numstat e216b2c 5a67543 -- api/tests pipeline/tests`; `pipeline/tests/test_spend.py`, which existed on base, gained one test). The sixth, `pipeline/tests/test_core.py`, has one line changed: the fixture's skip message (no assertion). In the second pass five assertion lines were replaced one for one with the new wording, each as strict or stricter: `test_plain.py` (`"an exclusivity clause"` became `"an exclusivity clause ("`; the "agreed" sentence), `check-plain.ts` (two exact failed-part texts), `verify-plain.mjs` (the failed-part sentence). 76 assertion lines were added. Wave 2c added one test (20 lines) to `test_trace_api.py` and changed no existing test: no test relied on an exception escaping the app (every `pytest.raises` in `api/tests` and `pipeline/tests` wraps a direct call, none wraps a client request, and no test sets `raise_server_exceptions`). Wave 2d added assertions to scenario D and a new scenario N in `verify-plain.mjs` and changed no existing assertion: the one removed line is the list of sent texts, which gained the new one-line contract. Every older `.notice-fake` locator is scoped to a card and is untouched; the new region-wide count is asserted on purpose (flagged cards + 1) |
 | skip, only, xfail, ts-ignore, lint disables, `any` | none added in the second pass (grep of the diff). From the first pass: `pipeline/tests/test_trace.py` has one `pytest.skip("no Postgres…")` in a fixture, the same pattern as the existing `test_core.db` fixture; it did not fire (0 skipped). `# noqa: F401/F811` on fixture imports in the new test files, as the existing tests do |
-| Fixtures or expected values edited to match new output | yes, by design: the second pass reworded the plain texts, so the exact sentences in `test_plain.py`, `check-plain.ts` and two strings in `verify-plain.mjs` were updated to the new wording. Those texts were all added on this branch; no string that existed on base changed. `web/scripts/verify-specialist-models.mjs:32` and `verify-lawfirm-demo.mjs:21` each gained one line that opens the detail before clicking a button that now sits inside it; no assertion changed |
-| Behaviour stubbed where the real thing could run | Path tests stub the type model, embedder and paid clients (no keys, no spend allowed). The browser run used the real local API and Postgres; the 503 in scenario F came from a real API pointed at an unreachable embedding URL, routed for part 3 only. Scenario H replaces `key_terms` in a real response (the extraction service needs a key) |
+| Fixtures or expected values edited to match new output | yes, by design: the second pass reworded the plain texts, so the exact sentences in `test_plain.py`, `check-plain.ts` and two strings in `verify-plain.mjs` were updated to the new wording. Those texts were all added on this branch; no string that existed on base changed. `web/scripts/verify-specialist-models.mjs:32` and `verify-lawfirm-demo.mjs:21` each gained one line that opens the detail before clicking a button that now sits inside it; no assertion changed. Wave 2d edited no expected value |
+| Behaviour stubbed where the real thing could run | Path tests stub the type model, embedder and paid clients (no keys, no spend allowed). The browser run used the real local API and Postgres; the 503 in scenario F came from a real API pointed at an unreachable embedding URL, routed for part 3 only. Scenario H replaces `key_terms` in a real response (the extraction service needs a key). Scenario N patches nothing: it sends a one-line contract ("1. Cafeteria. The cafeteria serves lunch on weekdays.") and the real local response has nothing flagged |
 | Error swallowing or silent fallbacks | one added in wave 2c, by design: `api/main.py::_QuietServerErrors` catches an unhandled `Exception`, logs its class and frames at error level, answers the same plain 500 and does not re-raise. The message is no longer in any log, so a 500 is diagnosed from the class, the frames and the stored trace row. Nothing else added in the second pass. From the first pass: `pipeline/trace.py::write` and `log_trace` swallow a failed trace write and log the run id and exception class (by design: tracing must not fail a request). `api/main.py::_render` returns no plain text if the renderer raises, instead of a 500. The plain notice fails closed twice over |
 | Flags, env or config diverging from production | none changed. The local run had no provider keys, so it took the type-only path |
 | Files the request did not need | the two one-line verify script edits above (kept so those scripts still work with the collapsed detail) |
@@ -198,7 +220,9 @@ second pass the only edits to `api/repo.py` and `pipeline/spend.py` are the five
 thirteen lines in seven offline scripts and one test fixture: each swaps an exception's text for its class name, and
 nothing else on the line changes. It stands alone so it can be reverted if the old developer output is wanted. Commit `eafff3f` adds one middleware class
 and its registration to `api/main.py` and one test; `_metered`, the handlers and every response string are untouched,
-and it too can be reverted alone.
+and it too can be reverted alone. Commit `5a67543` adds one constant and two conditional elements to the contract view
+in `web/src/App.tsx`, and their checks. `FlagCard.tsx`, `index.css`, `api/` and `pipeline/` are untouched, so the
+single-clause view, every card and every number are as before; it can be reverted alone.
 
 ## Independent review
 
@@ -207,12 +231,24 @@ sample flag had no model run name, so its invented figures were not marked as si
 Fixed in fc04bb3 with a test that failed before and passes after. It also found overstated rows, corrected at the time.
 
 Second pass: three audits by a separate reviewer are in section 9, and a second read-only review of this packet is
-recorded at the end of section 9. That review was done at `52ac8ca`; commits `4c87dc5` and `eafff3f` were read by the orchestrator only.
+recorded at the end of section 9. That review was done at `52ac8ca`; commits `4c87dc5`, `eafff3f` and `5a67543` were read by the orchestrator only.
 
 ## 6. Not verified, and deviations
 
 Not verified:
 
+- Wave 2d: whether a reader now finds the confidence and the made-up-figures statement on the contract screen. The
+  orchestrator ran no reading test at `5a67543`; the third test is the launcher's (section 8).
+- Wave 2d is not deployed and was not tried live: production runs code `eafff3f`.
+- Wave 2d had no lead and no independent review: the diff of `5a67543` was read by the orchestrator only.
+- Wave 2d added no CSS. Spacing was judged from images 04, 07 and 08 only (light theme, desktop width).
+- The guide line shows whenever the response's `flagged_count` is above 0. Every flagged clause the renderer handles
+  gets a confidence level, but if the plain text of a flagged clause were missing (the renderer failing, which
+  `_render` turns into no plain text), that card would show no chip and the line would still show. Not exercised.
+- The contract-level notice is a second copy of the notice text, kept as a constant in `App.tsx`. Only the browser
+  run (scenario D) compares it with the API's notice; `check-plain.ts` and pytest do not, so drift would show only there.
+- That the single-clause view is unchanged rests on the diff (the two elements are inside the contract block), on
+  scenarios A, B and C passing, and on `samples.reading.flagged` and `notFlagged` being identical to the `eafff3f` run.
 - Hosted Supabase: the 30-day prune has not fired there (no row is old enough). The write and RLS are confirmed
   (section 11). The anon and authenticated roles hold the usual Supabase table grants, as on `spend_event`; with RLS
   on and no policy they see no rows, but that rests on RLS alone.
@@ -243,7 +279,8 @@ Not verified:
   futures (`api/repo.py:463`, `:740`, `:935`). Their errors are kept on the future and caught where the result is
   read, so none is printed. No bare thread and no asyncio task was found. `api/repo.py` was not re-read line by line.
 - The three check scripts were first run in wave 2c with `npx tsx`, which is not a project package (npx used a copy
-  already in the npm cache; no project file changed). The results in section 4 are from the `node` reruns on `eafff3f`.
+  already in the npm cache; no project file changed). They were rerun with `node` on `eafff3f`; at `5a67543` they were
+  run with `node` only (section 4).
 - Wave 2c had no lead and no independent review: the leak was found by the launcher in review, and the fix was
   checked by the orchestrator only.
 - The offline print fixes of `4c87dc5` were not exercised: the seven scripts were not run. The skip message was seen
@@ -325,6 +362,10 @@ No step above makes a paid call when the key variables are unset (responses repo
 
 ## 8. Reading test
 
+Three tests. The first (below) gave 3 of 3; a stricter second test by the launcher gave 2 of 3; the third is pending.
+
+### First reading test (orchestrator, at 52ac8ca): 3 of 3
+
 A reader with no project context (a small model, no tools, no files) was given three screens of the default view,
 copied from `scenario-results.json` `samples.reading` exactly as a user sees them: one flagged clause, one clause that
 is not flagged, and one contract view with the banner, tiles and four cards. It was asked what was found, how sure,
@@ -362,6 +403,32 @@ three questions (what was found, how sure, what to do). No rewording was done af
 repeated at `4c87dc5` or `eafff3f`: no plain-view string changed, and `samples.reading` from each of those runs is
 identical to the text the reader was given.
 
+### Second reading test (launcher, at eafff3f): 2 of 3
+
+Run by the launcher, not by the orchestrator: a fresh haiku reading test on the three `samples.reading` texts from the
+`eafff3f` run, with a pre-set answer key and four fixed questions per screen (what was found; how sure and why; what
+the screen says about dispute and loss figures; what to do or not do).
+
+- Screens 1 and 2: all correct.
+- Screen 3 (the contract view): the reader answered "The screen does not say" about the dispute and loss figures, and
+  "The screen does not give a confidence level for the contract as a whole or for each clause", although both are on
+  every flagged card.
+
+So 2 of 3. The contract view's top block (banner, summary sentence, tiles, names card) said nothing about the figures
+or about where confidence is shown; a reader who takes in the top and skims the cards misses both.
+
+The earlier 3 of 3 used three looser questions (what was found, how sure, what to do) and the orchestrator's own
+grading, with no answer key set beforehand. It asked nothing about the dispute and loss figures.
+
+Fix (wave 2d, `5a67543`): the contract view now says both once, directly under the summary sentence and above the
+tiles (section 2, row R1, R4; image 04). `samples.reading.contract` from the `5a67543` run holds the two new lines;
+`samples.reading.flagged` and `samples.reading.notFlagged` are identical to the `eafff3f` run. No per-card text
+changed. The orchestrator did not run a reading test at `5a67543`.
+
+### Third reading test (launcher, at 5a67543)
+
+**PLACEHOLDER. Third reading test (launcher, at `5a67543`): result to be added by the launcher.**
+
 ## 9. Second pass: audits of the earlier work
 
 A separate reviewer (read-only) checked three things in the first-pass diff.
@@ -387,8 +454,8 @@ can mask a failure. Caveat: a nearby `toContainText` never checked visibility, b
   looked only at prints and logging calls. An exception that is not `ModelUnavailable` or `HTTPException` left
   `_metered` and the app; Starlette's `ServerErrorMiddleware` sent the 500 and re-raised, so the server printed a
   traceback ending with the exception's text (which can hold a provider body from `systemone.py:55`, `:57`, or a
-  database error). Fixed in `eafff3f` by `api/main.py::_QuietServerErrors`; local evidence in section 4; not yet
-  deployed.
+  database error). Fixed in `eafff3f` by `api/main.py::_QuietServerErrors`; local evidence in section 4; deployed at
+  01:42 UTC (section 11, step 4).
 - Ten offline command-line prints, older than this branch, fixed in `4c87dc5` (class name only; the stored "skipped"
   values at `bakeoff_cls.py:142`, `:164`, `bakeoff_flaws.py:124` and `bakeoff_rerank.py:83` get the same, which covers
   the two indirect prints): `pipeline/models/bakeoff.py:260`;
@@ -446,17 +513,24 @@ writer per file. All three leads could dispatch their own workers; no fallback w
 | Wave 2c: worker back, diff read, red and green runs, commit `eafff3f` | 01:30:32 |
 | Wave 2c: servers restarted; all checks and the browser run done on `eafff3f` (380 passed, 0 skipped; 9 scenarios) | 01:32:07 |
 | Wave 2c: packet updated | 01:34:05 |
+| Wave 2d: start (the launcher's stricter reading test got 2 of 3 at `eafff3f`); two workers dispatched, one after the other | 01:47:50 |
+| Wave 2d: workers back, diff read, red and green browser runs, commit `5a67543` | 01:51:03 |
+| Wave 2d: servers restarted; all checks and the browser run done on `5a67543` (380 passed, 0 skipped; 10 scenarios) | 01:52:30 |
+| Wave 2d: packet updated | 01:58:02 |
 
 Questions the leads raised: wave 1, audit 3, wording 2, web view 1; wave 2, audit 0, design doc 1 (an escalation), browser check 2
 observations. Seven were settled from the task and the repo. Four points were passed up. Decided since: the
 offline prints and the test skip message are fixed (wave 2b); the "one-line" wording in the design's decision 2 stays
 as written; sentence length is an open point with no rewording now; the legal review of the clause-type explanations
 stays with Michael. Waves 2b and 2c each used one worker directly under the orchestrator, with no lead and no questions (in 2c the same
-kind of worker made one further one-line test edit). Fix cycles: none
+kind of worker made one further one-line test edit). Wave 2d used two such workers, no lead and no questions: one wrote the
+browser assertions, then one wrote the two lines in `App.tsx` and moved one key in the browser check's output. Fix cycles: none
 were needed after the leads' own reviews; each lead caught one worker slip itself (a missed indirect print, a missing
 digit rule, a dropped sentence in the design doc).
 
 ## 11. Release (2026-12-04 UTC)
+
+Production runs code `eafff3f` and does not have the wave 2d change (`5a67543`, the two contract-level lines) until it is redeployed.
 
 Production was first deployed from code `4c87dc5` (step 2), and the one paid live check (step 3) ran on that build.
 After the wave 2c fix it was redeployed from code `eafff3f` (step 4), which is what it runs now.

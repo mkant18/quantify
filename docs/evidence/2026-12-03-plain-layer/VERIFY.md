@@ -112,7 +112,7 @@ api/tests/test_plain.py                         65 failed, 37 passed
   e.g. AttributeError: module 'api.plain' has no attribute '_GLOSS'
 four log-line tests (-k "not_text or never_its_text")   4 failed, 48 deselected
   e.g. AssertionError: assert ('RuntimeError' in 'spend write failed (run 547b…): postgresql://u:CANARY-pw@h/db')
-node scripts/check-plain.ts                     AssertionError (exits non-zero)
+node scripts/check-plain.ts                     AssertionError (exit code not recorded)
 ```
 
 The log-line failure shows the defect itself: on `119fe08` the log line printed a connection string. The pod lead also
@@ -274,9 +274,13 @@ Terms the reader said were not explained, verbatim:
 - Screen 3: "Section: 1. Term" (the heading "Term" is not explained as a contract section)
 - Screen 3: "4. Cafeteria" (no clause type is given, so it is unclear what this clause is)
 
-None of the terms from the earlier test's list ("change of control clause", "volume restriction clause", "close
-example", "simulated", "one of our models", "Part 3 of 4", "second check") came back. The last two items above are the
-user's own contract headings. No rewording was done after this test.
+Against the earlier test's list: the two clause types, "simulated", "one of our models" and "Part 3 of 4" did not come
+back. Two ideas did, in their new words: "second check" is now "second, independent reading of the clause type", and
+"close example" is now "no similar real clause of that type on file". Five of the ten items are the tool's own phrases,
+three are about what the screen leaves out (the confidence scale, the figures, a level on a clause that is not
+flagged), and the last two are the user's own contract headings. The 3 of 3 is the orchestrator's grading of the
+reader's answers. The prompt added one framing sentence (text copied from a web page after pasting contract text) and
+three questions (what was found, how sure, what to do). No rewording was done after this test.
 
 ## 9. Second pass: audits of the earlier work
 
@@ -335,8 +339,9 @@ writer per file. All three leads could dispatch their own workers; no fallback w
 | Wave 2 leads back | 00:50:22 (log lines), 00:50:33 (browser check), 00:51:15 (design doc) |
 | Final checks on `52ac8ca` done (379 passed, 0 skipped; 9 browser scenarios) | 00:53:01 |
 | Reading test, second review, packet written | 2026-12-04 01:01:16 |
+| Local servers stopped | 01:02:31 |
 
-Questions the leads raised: wave 1, audit 3, wording 2, web view 1; wave 2, audit 0, design doc 1, browser check 2
+Questions the leads raised: wave 1, audit 3, wording 2, web view 1; wave 2, audit 0, design doc 1 (an escalation), browser check 2
 observations. Seven were settled from the task and the repo. Four points are passed to Michael: a legal review of the
 clause-type explanations; the offline prints and the test skip message; sentence length; and the "one-line" wording in
 the design's decision 2. Fix cycles: none

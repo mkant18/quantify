@@ -97,7 +97,13 @@
       "screens_1_and_2": "all correct",
       "screen_3": "answered 'The screen does not say' about the dispute and loss figures, and 'The screen does not give a confidence level for the contract as a whole or for each clause', although both are on every flagged card"
     },
-    "third_test_launcher_at_5a67543": "result to be added by the launcher"
+    "third_test_launcher_at_5a67543": {
+      "result": "3 of 3",
+      "method": "identical to the second test: a new haiku reader, the three samples.reading texts from the 5a67543 run, the same prompt, the same four fixed questions per screen, the answer key written before the second test and not changed; run once",
+      "screen_3": "4 checked, 3 flagged (exclusivity, change of control, cap on liability); less certain because the wording comparison was not available; 'Each flagged clause has a confidence level, and the three flagged clauses are each rated moderate'; 'The figures are invented to show how the tool works and are not based on real disputes. The reader should not rely on them for any decision.'",
+      "still_unexplained_terms": 14,
+      "limits": "one reader, one run per head; a small model reading captured text; the launcher wrote the key and graded"
+    }
   },
   "second_pass": {
     "timestamps_utc": {
@@ -236,6 +242,15 @@
       "from_head": "40e5c3f (code equals eafff3f)",
       "health": "200 ok, repo postgres, canary_ok true, embeddings hosted (3 of 3)",
       "bundle": "assets/index-BuM3Ie9y.js",
+      "paid_requests_to_this_build": 0
+    },
+    "production_redeploy_2": {
+      "utc": "2026-12-04T02:07:11Z",
+      "deployment": "dpl_AsrNBtpjaeu7PPcqZ5RGptKosqZE",
+      "from_head": "282f12f (code equals 5a67543)",
+      "health": "200 ok, repo postgres, canary_ok true, embeddings hosted (3 of 3)",
+      "bundle": "assets/index-BTbJtNKW.js",
+      "new_lines_in_bundle": 2,
       "paid_requests_to_this_build": 0
     }
   }

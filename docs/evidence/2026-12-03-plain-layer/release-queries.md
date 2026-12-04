@@ -126,3 +126,20 @@ assets/index-BuM3Ie9y.js
 curl -s -o /dev/null -w "%{http_code}" https://quantify-demo-one.vercel.app/api/pattern/999999999
 404
 ```
+
+## Step 5: production after the second redeploy (02:07 UTC)
+
+```
+vercel inspect https://quantify-demo-one.vercel.app
+id dpl_AsrNBtpjaeu7PPcqZ5RGptKosqZE   target production   status Ready   url https://quantify-demo-hle829shi-mk-e590.vercel.app
+
+curl -s https://quantify-demo-one.vercel.app/api/health      (three times)
+{"status":"ok","repo":"postgres","write_gated":true,"type_model":{"bundled":true,"canary_ok":true,"canary":"Cap On Liability","score":0.875},"embeddings":"hosted"}   HTTP 200
+
+curl -s https://quantify-demo-one.vercel.app/ | grep -o 'assets/index-[A-Za-z0-9_-]*[.]js'
+assets/index-BTbJtNKW.js
+```
+
+That bundle contains, once each: "Each flagged clause below shows a confidence level and the reason for it." and "The
+dispute and loss figures for flagged clauses are made up: we invented them to show how the tool will work, and they
+are not based on real disputes. Do not rely on them for any decision."

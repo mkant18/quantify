@@ -1,15 +1,14 @@
 # Review packet: plain layer and run trace (2026-12-03)
 
-Branch `plain-layer-run-trace`, base `e216b2c` (origin/main), code head `5a67543`. **26 pass, 2 partial, 1 not run,
-0 fail** (29 claim rows). Not run: the reading test at this head (R15); the launcher's stricter test at `eafff3f`
-got 2 of 3 and the third test is the launcher's to add (section 8). The partials: the "Fairly high", "Low" and "Very low" confidence levels were not seen in a
+Branch `plain-layer-run-trace`, base `e216b2c` (origin/main), code head `5a67543`. **27 pass, 2 partial, 0 not run,
+0 fail** (29 claim rows). The reading test at this head is 3 of 3 (R15, section 8); the launcher's same test at
+`eafff3f` got 2 of 3, which is why the contract view changed. The partials: the "Fairly high", "Low" and "Very low" confidence levels were not seen in a
 browser ("Moderate" was seen locally and "High" live); and the offline print fixes were checked by reading and
 compiling (the skip message was also seen once), not by a committed test.
 
 `5a67543` is the last commit that touches code, tests or scripts (`git diff eafff3f 5a67543` outside this folder:
 `web/src/App.tsx` and `web/scripts/verify-plain.mjs`). Every commit after `5a67543` is this packet only. Production
-runs code `eafff3f` (redeployed at 01:42 UTC; section 11, step 4): it has the wave 2c fix and does not have the
-wave 2d change.
+runs this code: it was redeployed from `5a67543` at 02:06 UTC (section 11, step 5).
 
 Release (section 11), each step done after Michael's yes on 2026-12-04 UTC: migration 0009 applied to hosted Supabase
 and confirmed there; production deployed by CLI from this worktree; one paid live `/analyze` run and its stored row
@@ -91,7 +90,7 @@ Requirements derived from the request and the approved design:
 | R12 | 380 passed, 0 skipped at `5a67543` (210 on base, 334 at `119fe08`, 379 at `4c87dc5`, 380 at `eafff3f`); chunk checks, plain check, build and lint pass | commands in section 7 | n/a | pass |
 | R13 | No dependency, lockfile or config file changed | `git diff --name-only e216b2c 5a67543` lists no package, lock, requirements or config file; the only migration is 0009 | n/a | pass |
 | R14 | Guide, decisions row 46 and cross-reference exist | scenario G runs two of the guide's five queries; the other three were run by hand at `119fe08` and not repeated (the guide is unchanged since) | n/a | pass |
-| R15 | A reader with no context answers 3 of 3 correctly | section 8 | n/a | not run at `5a67543`. First test: 3 of 3, with three looser questions and the orchestrator's own grading. Second test (launcher, at `eafff3f`, answer key set beforehand, four questions per screen): 2 of 3, the contract screen failed. Wave 2d is the fix; the third test is the launcher's and its result is not in yet |
+| R15 | A reader with no context answers 3 of 3 correctly | section 8 | n/a | pass at `5a67543`: 3 of 3 on the third test (launcher, answer key set beforehand, a free summary and four fixed questions per screen). History: first test 3 of 3 with three looser questions and the orchestrator's own grading; second test (launcher, at `eafff3f`, same method as the third) 2 of 3, the contract screen failed; wave 2d is the fix. The reader is a small model reading the page's text, not a person looking at the page |
 | R17 | Hosted Supabase write and RLS; production behaviour; embedding and paid cross-check paths in a browser | section 11: destination queries on the hosted project; `/api/health`; `verify-plain-live.mjs` (one live `/analyze`) | 09 | pass (the 30-day prune has not fired on the hosted table: no row is old enough) |
 
 R16 was checked by reading the strings; there is no automated check.
@@ -239,7 +238,8 @@ Not verified:
 
 - Wave 2d: whether a reader now finds the confidence and the made-up-figures statement on the contract screen. The
   orchestrator ran no reading test at `5a67543`; the third test is the launcher's (section 8).
-- Wave 2d is not deployed and was not tried live: production runs code `eafff3f`.
+- Wave 2d is deployed (section 11, step 5) but no contract was analysed on that build, so the two new lines were seen
+  in the served bundle and in the local browser run, not on a live result page.
 - Wave 2d had no lead and no independent review: the diff of `5a67543` was read by the orchestrator only.
 - Wave 2d added no CSS. Spacing was judged from images 04, 07 and 08 only (light theme, desktop width).
 - The guide line shows whenever the response's `flagged_count` is above 0. Every flagged clause the renderer handles
@@ -264,9 +264,9 @@ Not verified:
 - The Word add-in (receives the new fields; shows nothing new).
 - An unexpected error (HTTP 500): the stored trace for that path has a unit test only, and the response carries no trace.
   A 503 carries `run_id` and `plain` but not the trace.
-- The paid live check ran on the first production build (code `4c87dc5`); it was not repeated on the redeployed
-  build (code `eafff3f`), because one paid check was agreed. The two builds differ only in how an unhandled error is
-  logged. What the Vercel Python runtime itself
+- The paid live check ran on the first production build (code `4c87dc5`); it was not repeated on the two later
+  builds (code `eafff3f`, then `5a67543`), because one paid check was agreed. The later builds differ from the first
+  only in how an unhandled error is logged and in the two lines at the top of the contract view. What the Vercel Python runtime itself
   prints on a 500 was not observed, before or after: the function log was not read. The local check used uvicorn
   through the same `api/index.py` entry.
 - `worker/embed_app.py` (a separate FastAPI app, the embedding worker) has no such guard: an unhandled error there
@@ -425,9 +425,49 @@ tiles (section 2, row R1, R4; image 04). `samples.reading.contract` from the `5a
 `samples.reading.flagged` and `samples.reading.notFlagged` are identical to the `eafff3f` run. No per-card text
 changed. The orchestrator did not run a reading test at `5a67543`.
 
-### Third reading test (launcher, at 5a67543)
+### Third reading test (launcher, at 5a67543): 3 of 3
 
-**PLACEHOLDER. Third reading test (launcher, at `5a67543`): result to be added by the launcher.**
+Same method as the second test, run once, by the launcher: a new haiku reader with no tools, no files and no project
+context was given the three `samples.reading` texts from the `5a67543` run, exactly as captured from the page. The
+whole prompt was: "Below are three screens of text. For each screen, do two things: 1. Say in your own words, in two to
+four sentences, what the screen tells the reader. 2. List every word or phrase on that screen that the screen itself
+does not explain and that you would need explained." Then, in a second message, four fixed questions per screen: "(a)
+What did the tool find? (b) How sure is the tool, and what reason does the screen give for that? (c) What does the
+screen say about dispute and loss figures? (d) What does the screen tell the reader to do or not to do?"
+
+The answer key was written before the second test and not changed. A screen passes only if no answer contradicts it.
+
+| Screen | Key | Reader's answers | Result |
+|---|---|---|---|
+| 1, flagged clause | a change of control clause; moderate, because one reading only and the wording was not compared; figures made up, a pattern and not a cause; do not rely on the figures | all four as in the key | pass |
+| 2, clause not flagged | nothing flagged, reads as a volume restriction clause; no level given, no similar real clause to compare; says nothing about figures; no instruction | all four as in the key ("The screen does not give a confidence level"; "The screen does not say") | pass |
+| 3, contract | 4 checked, 3 flagged, 1 not; less certain because the wording comparison was unavailable, and each flagged clause carries its own level; figures made up, do not rely on them | "checked 4 clauses and flagged 3 for a closer look: exclusivity, change of control and cap on liability"; "less certain because the wording comparison was not available ... Each flagged clause has a confidence level, and the three flagged clauses are each rated moderate"; "The figures are invented to show how the tool works and are not based on real disputes. The reader should not rely on them for any decision." | pass |
+
+In the second test, with the same prompt, questions and key, the reader's answers on screen 3 were "The screen does
+not give a confidence level for the contract as a whole or for each clause" and, on the figures, "The screen does not
+say". Screens 1 and 2 are word for word the same text in both tests.
+
+Terms the third reader said were not explained, verbatim:
+
+- Screen 1: "Confidence: Moderate" (what the scale means)
+- Screen 1: "clause type" and "second, independent reading" (what a reading is and why one failed)
+- Screen 1: "sample wording" and "match to your draft" (how the comparison works)
+- Screen 1: "dispute and loss figures" (where they come from and what they measure)
+- Screen 2: "Nothing flagged" and "flagged" (what triggers a flag)
+- Screen 2: "real clause" (real compared with what)
+- Screen 2: "on file" (which reference set is meant)
+- Screen 3: "Running with fewer checks" and "wording comparison" (what is compared and why it matters)
+- Screen 3: "identified by type only" (how type is assigned)
+- Screen 3: "Flagged for a closer look" and "flagged" (criteria)
+- Screen 3: "independent reading" and "sample wording" (as on Screen 1)
+- Screen 3: "Names, dates and amounts" (what extraction covers)
+- Screen 3: "exact" in "appear exactly as written" (why only exact matches are shown)
+- Screen 3: "4. Cafeteria" (why a cafeteria clause is named and how that name was assigned)
+
+Two of the terms Michael named still come back in their new words: "second, independent reading" (was "second check")
+and "on file" (was "close example"). None of these was reworded after this test. Limits: one reader, one run per
+head; a small model reading captured text, which has no colour, boxes or layout; the launcher wrote the key and did
+the grading.
 
 ## 9. Second pass: audits of the earlier work
 
@@ -530,10 +570,9 @@ digit rule, a dropped sentence in the design doc).
 
 ## 11. Release (2026-12-04 UTC)
 
-Production runs code `eafff3f` and does not have the wave 2d change (`5a67543`, the two contract-level lines) until it is redeployed.
-
 Production was first deployed from code `4c87dc5` (step 2), and the one paid live check (step 3) ran on that build.
-After the wave 2c fix it was redeployed from code `eafff3f` (step 4), which is what it runs now.
+After the wave 2c fix it was redeployed from code `eafff3f` (step 4), and after the wave 2d change from code `5a67543`
+(step 5), which is what it runs now.
 
 Each step ran only after Michael's explicit yes to that step. Nothing else was changed: no Vercel variable or setting,
 no other table, no merge.
@@ -598,3 +637,23 @@ deployment id, target production, Ready; `/api/health` three times: 200, `status
 `canary_ok true`, `embeddings hosted`; the page still serves `assets/index-BuM3Ie9y.js` (the web build did not change);
 an unknown pattern id still answers 404. No paid request was sent to this build, and no 500 was provoked on it, so the
 new log line was not seen in the Vercel log.
+
+**Step 5, production redeploy with the wave 2d change, 02:06:07 to 02:07:11.** After Michael's yes to this redeploy:
+`vercel deploy --prod --yes` from this worktree at `282f12f`, whose code equals `5a67543`. Deployment
+`dpl_AsrNBtpjaeu7PPcqZ5RGptKosqZE` (`quantify-demo-hle829shi-mk-e590.vercel.app`), serving at
+`https://quantify-demo-one.vercel.app`. Confirmed there at 02:07: `vercel inspect` on the production URL shows that
+deployment id, target production, Ready; `/api/health` three times: 200, `status ok`, `repo postgres`,
+`canary_ok true`, `embeddings hosted`; the page serves `assets/index-BTbJtNKW.js`, the file name the local build of
+this head produces, and that file holds, once each, "Each flagged clause below shows a confidence level and the reason
+for it." and the contract-level made-up-figures notice. No paid request was sent to this build.
+
+**Launcher's own checks on the final code (`5a67543`).** pytest `api/tests pipeline/tests`: 380 passed, 0 skipped;
+`check-chunk.ts`, `check-chunk-edges.ts`, `check-plain.ts`: ok; `npm run build`: ok. Images 01 to 08 from the
+`5a67543` browser run and image 09 were opened and match their captions. The full `api/repo.py` diff against
+`e216b2c` was read again at this head: the trace helpers do nothing outside a run and never swallow an exception,
+each refactored condition is the same expression as before, the only numbers on removed lines are `12` and `6`, now
+`_JEV_WAIT_S` and `_MIN_WORDS` with the same values, and `pipeline/extract/parse.py`, `pipeline/link/patterns.py` and
+`pipeline/stats` are unchanged from base. An independent read-only review of the wave 2c fix (`eafff3f`) and of every
+logging call in the served path passed all seven of its criteria; it could not run commands, and it noted that the
+"response already started" branch of the new middleware has no test and that third-party library logging was not
+checked.

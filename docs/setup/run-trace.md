@@ -2,7 +2,8 @@
 
 Every `/score`, `/analyze` and `/specialists` request records how each clause was decided: which steps ran, in what order,
 how long they took, which models answered and which fallback was taken. The record is keyed by the same `run_id` as spend
-(`spend-tracking.md`). It is returned in the response as `trace` and stored as one row in `run_trace`
+(`spend-tracking.md`). It is returned in every successful response as `trace` (a 503 carries only `run_id` and `plain`; look the run up by that
+id) and stored as one row in `run_trace`
 (migration `0009_run_trace.sql`). The plain sentences the web app shows by default are produced from this record by one pure
 function, `api/plain.py::render`; no model is called to write them.
 
@@ -14,7 +15,7 @@ Built in `pipeline/trace.py` (`Trace.finish`). Design: `docs/superpowers/specs/2
 |---|---|
 | `run_id`, `route`, `ms_total` | The run, its endpoint and its total time |
 | `outcome` | `ok`, `model_unavailable` or `error` |
-| `error` | Stage and exception **class names** only, never the message |
+| `error` | Stage, exception class, cause class and HTTP status only, never the message |
 | `contract` | `{id, part, parts}`: the browser makes one id per contract and sends it with every part |
 | `input` | `{chars, sha256}` of the text sent |
 | `models`, `thresholds` | Model and deployment ids and the thresholds in force |
@@ -56,10 +57,11 @@ To get the same sentences the app showed, pass the stored `trace` to `api.plain.
 
 ## Retention and access
 
-- Rows older than **30 days** are deleted by the API itself, at most once an hour, when it writes a new row. There is no
+- Rows older than **30 days** are deleted by the API itself when it writes a new row, at most once an hour per
+  server instance (a fresh serverless instance prunes on its first write). There is no
   cron job.
 - Row level security is on with no policies: the anon and authenticated roles read nothing. Only the API's database role
-  and the service role can read or write.
+  and the service role can read or write. This was not checked on hosted Supabase (the migration is not applied there yet).
 - A failed write is logged (run id and exception class only) and never fails the request. Until migration 0009 is applied
   to a database, every request logs one such line and stores nothing; the response still carries `trace`.
 - A trace is about 0.6 KB of JSON per clause, about 0.15 KB once Postgres compresses it (measured locally over 824

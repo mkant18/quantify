@@ -4,7 +4,8 @@
   "git": {
     "deploymentEnabled": {
       "main": false,
-      "codex/improve-wording-retrieval": false
+      "codex/improve-wording-retrieval": false,
+      "codex/quantify-grounded-checkpoint-20261204": false
     }
   },
   "buildCommand": "sh vercel-build.sh",

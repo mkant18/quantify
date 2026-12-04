@@ -84,9 +84,9 @@ class HttpTransport:
 
 
 class LayaTransport:
-    def __init__(self, name: str = "laya"):
+    def __init__(self, name: str = "laya", *, device=None):
         from pipeline.models.laya import Laya
-        self.name, self.agent = name, Laya()
+        self.name, self.agent = name, Laya(device=device)
         self.model = self.agent.cfg["model_name"]
 
     def post(self, body: dict) -> dict:
@@ -136,6 +136,6 @@ class SystemOneClassifier:
                 "confidence": float(a.get("confidence", 0)), "backend": self.client.name}
 
 
-def get_client(name: str) -> SystemOne:
+def get_client(name: str, *, device=None) -> SystemOne:
     """'jev', 'scaledown-classify' (both keyed) or 'laya' (local weights)."""
-    return SystemOne(LayaTransport() if name == "laya" else HttpTransport(name))
+    return SystemOne(LayaTransport(device=device) if name == "laya" else HttpTransport(name))

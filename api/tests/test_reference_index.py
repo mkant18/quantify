@@ -396,7 +396,8 @@ def test_score_short_segments_skip_match_and_search_up_to_six_word_boundary(monk
 
 @pytest.mark.parametrize("legacy", ["primary", "fallback"])
 @pytest.mark.parametrize("index_missing", [False, True])
-def test_grounded_routes_send_only_vetted_hits(monkeypatch, legacy, index_missing):
+@pytest.mark.parametrize("policy", ["grounded", "span_relation"])
+def test_evidence_routes_send_only_vetted_hits(monkeypatch, legacy, index_missing, policy):
     import json
 
     from fastapi.testclient import TestClient
@@ -404,7 +405,7 @@ def test_grounded_routes_send_only_vetted_hits(monkeypatch, legacy, index_missin
     from api import main
     from api.repo import PgRepo
     from pipeline.link import patterns
-    from pipeline.models import embed, grounded_reference as gr
+    from pipeline.models import embed, grounded_reference as gr, span_relation as sr
 
     class Local:
         name = "qwen3-0.6b"
@@ -431,9 +432,39 @@ def test_grounded_routes_send_only_vetted_hits(monkeypatch, legacy, index_missin
             raw = json.dumps(result)
             return (raw, raw), 40, None
 
+    class Native:
+        def reset_batch(self):
+            pass
+
+        def inspect(self, text):
+            return {"prompt_tokens": 400}, None
+
+        def extract(self, texts, *, deadline):
+            assert 1 <= len(texts) <= sr.cfg.BATCH
+            rows = []
+            for text in texts:
+                fixture = int(text.split("[M]\n")[1].split("\n[/M]")[0])
+                calls.append(fixture)
+                fields = {"D": "A placeholder draft has enough words for processing.",
+                          "Q": "q", "B": "b", "I": "i", "M": str(fixture)}
+                expected, offsets = sr.serialize(fields)
+                assert text == expected
+                raw = {prompt: [] for prompt in sr.cfg.NATIVE_PROMPTS.values()}
+                if fixture != 2:
+                    link = {}
+                    for side, field in (("head", "draft"), ("tail", "quote")):
+                        start, end = offsets[field]
+                        link[side] = {"start": start, "end": end, "text": text[start:end]}
+                    for facet in sr.cfg.FACETS:
+                        label = f"{'conflicts' if fixture == 1 else 'supports'}_{facet}"
+                        raw[sr.cfg.NATIVE_PROMPTS[label]].append(link)
+                rows.append(raw)
+            return rows
+
     monkeypatch.setattr(embed, "Local", Local)
     monkeypatch.setattr(gr, "GROUNDED_ASSESSOR", gr.GroundedAssessor(Model))
-    monkeypatch.setenv("QUANTIFY_RETRIEVAL_POLICY", "grounded")
+    monkeypatch.setattr(sr, "SPAN_RELATION_ASSESSOR", sr.SpanRelationAssessor(lambda *a, **kw: Native()))
+    monkeypatch.setenv("QUANTIFY_RETRIEVAL_POLICY", policy)
     repo = PgRepo(None, embedder=Local())
     records = [item(case, cid) for cid, case in enumerate(("a", "b", "b", "b", "c", "d", "z", "z"))]
     for i, record in enumerate(records):
@@ -467,11 +498,11 @@ def test_grounded_routes_send_only_vetted_hits(monkeypatch, legacy, index_missin
             assert not result["matched"]
             hits = result["precedents"]
             assert [(r["case_key"], r["clause_id"]) for r in hits] == ([] if index_missing else [("a", 0), ("b", 3), ("c", 4)])
-            assert all(r["retrieval_basis"] == "reviewed_reference_grounded" for r in hits)
+            assert all(r["retrieval_basis"] == f"reviewed_reference_{policy}" for r in hits)
             assert all(r["reference_clause"] == records[r["clause_id"]]["reference_clause"] for r in hits)
             assert result["retrieval_status"]["coverage"] == ("unavailable" if index_missing else "complete")
             steps = body["trace"]["clauses"][0]["steps"]
-            omitted = next(s["keys"] for s in steps if s["step"] == "grounded_previous_omitted")
+            omitted = next(s["keys"] for s in steps if s["step"] == f"{policy}_previous_omitted")
             assert {r["clause_id"] for r in omitted} == ({1, 7} if index_missing else {7})
             assert "raw_model_output" not in response.text
     assert calls == ([] if index_missing else list(range(6)) * 2)

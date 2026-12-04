@@ -47,13 +47,13 @@ def _need_key(name: str) -> str:
 
 
 class Local:
-    def __init__(self, name: str, max_len: int = 1024):
+    def __init__(self, name: str, max_len: int = 1024, *, device: str | None = None):
         self.name, repo = name, LOCAL[name]
         if not _cached(repo):
             raise BackendUnavailable(f"{repo} is not in HF_HOME; download it first")
         import torch
         from sentence_transformers import SentenceTransformer
-        dev = "cuda" if torch.cuda.is_available() else "cpu"
+        dev = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.m = SentenceTransformer(repo, device=dev, model_kwargs={"torch_dtype": torch.float16 if dev == "cuda" else torch.float32})
         self.m.max_seq_length = max_len
         self.qprompt = "query" if "query" in (self.m.prompts or {}) else None  # Qwen3 ships a query prompt; BGE-M3 needs none
@@ -124,9 +124,11 @@ REGISTRY = {**{n: Local for n in LOCAL}, **{n: Voyage for n in VOYAGE},
             "cohere": Cohere, "isaacus": Isaacus, "openai": OpenAIEmbed, "ollama": OllamaStub}
 
 
-def get_embedder(name: str):
+def get_embedder(name: str, *, device: str | None = None):
     """Build an embedder or raise BackendUnavailable with the reason."""
     name = {repo: n for n, repo in LOCAL.items()}.get(name, name)  # .env may hold the HF repo id
+    if device is not None and name in LOCAL:
+        return REGISTRY[name](name, device=device)
     return REGISTRY[name](name)
 
 

@@ -16,7 +16,8 @@ from eval import preflight as pf
 
 def restrict_process(root, policy, index, environment):
     ae.configure(root)
-    for key in ("QUANTIFY_REFERENCE_INDEX", "QUANTIFY_REFERENCE_INDEX_SHA256", *pf.QWEN_ENV_KEYS, *pf.GROUNDED_ENV_KEYS):
+    for key in ("QUANTIFY_REFERENCE_INDEX", "QUANTIFY_REFERENCE_INDEX_SHA256", *pf.QWEN_ENV_KEYS,
+                *pf.GROUNDED_ENV_KEYS, *pf.SPAN_RELATION_ENV_KEYS):
         os.environ.pop(key, None)
     os.environ.update(environment)
     os.environ["QUANTIFY_RETRIEVAL_POLICY"] = policy
@@ -59,6 +60,26 @@ def normalized(endpoint, result):
     return output
 
 
+def protected_runtime(repo):
+    def cpu_float32(model):
+        devices = {str(param.device) for param in model.parameters()}
+        dtypes = {str(param.dtype) for param in model.parameters() if param.is_floating_point()}
+        if devices != {"cpu"} or dtypes != {"torch.float32"}:
+            raise RuntimeError("protected model is not on CPU float32")
+        return {"device": "cpu", "dtype": "float32"}
+
+    embedder = cpu_float32(repo._embedder.m)
+    encoder = repo._encoder
+    if hasattr(encoder, "sess"):
+        providers = encoder.sess.get_providers()
+        if providers != ["CPUExecutionProvider"]:
+            raise RuntimeError("protected ONNX encoder is not CPU-only")
+        encoder_settings = {"providers": providers, "weights": "int8"}
+    else:
+        encoder_settings = cpu_float32(encoder.model)
+    return {"embedder": embedder, "encoder": encoder_settings}
+
+
 def request_row(client, conn, example, endpoint, mode, first):
     from eval.scoring import score_example
     result = ae.api_request(client, conn, example, endpoint)
@@ -79,7 +100,7 @@ def request_row(client, conn, example, endpoint, mode, first):
             "first_request_in_mode": first, "score": scored, **result}
 
 
-class _GroundedDiagnostics:
+class _AssessorDiagnostics:
     """Local raw output file for an isolated, registered runner only."""
     def __init__(self, path):
         self.path = path
@@ -123,8 +144,8 @@ def worker(path, role):
     conn = ae.isolated_connection()
     diagnostics = None
     try:
-        if policy == "grounded":
-            diagnostics = _GroundedDiagnostics(folder / "candidate-grounded-raw.jsonl")
+        if policy in {"grounded", "span_relation"}:
+            diagnostics = _AssessorDiagnostics(folder / f"candidate-{policy.replace('_', '-')}-raw.jsonl")
         started = time.perf_counter()
         if manifest["split"] == "prepare-index":
             from api.litigation import load_published_analogies
@@ -145,6 +166,7 @@ def worker(path, role):
         examples, _ = pf.selected_examples(manifest["split"], manifest["ids"])
         progress = folder / f"{role}.jsonl"
         totals = {}
+        protected = None
         with progress.open("x", encoding="utf-8") as stream:
             for mode in manifest["modes"]:
                 repo = PgRepo(conn, embedder=None if mode == "embedding" else False)
@@ -156,7 +178,7 @@ def worker(path, role):
                     for example in examples:
                         for endpoint in ae.endpoints_for(example):
                             if diagnostics is not None:
-                                repo._grounded_diagnostics = diagnostics.for_request(mode, example["id"], endpoint)
+                                setattr(repo, f"_{policy}_diagnostics", diagnostics.for_request(mode, example["id"], endpoint))
                             row = request_row(client, conn, example, endpoint, mode, count == 0)
                             stream.write(json.dumps(row, ensure_ascii=False, default=str) + "\n")
                             stream.flush()
@@ -164,6 +186,8 @@ def worker(path, role):
                 if mode == "embedding" and any(x["task"] != "contract_evidence_distinction" for x in examples):
                     if not repo._embedder or type(repo._embedder).__name__ != "Local":
                         raise RuntimeError("embedding mode did not load the selected local embedder")
+                    if policy == "span_relation":
+                        protected = protected_runtime(repo)
                 totals[mode] = count
         modules = check_modules(root, manifest, role)
         if ae.index_fingerprint(conn) != manifest["database_index"]:
@@ -173,7 +197,9 @@ def worker(path, role):
                    "raw_sha256": ae.file_hash(progress), "modules": modules}
         if diagnostics is not None:
             diagnostics.close()
-            receipt["grounded_raw_sha256"] = ae.file_hash(diagnostics.path)
+            receipt[f"{policy}_raw_sha256"] = ae.file_hash(diagnostics.path)
+        if protected is not None:
+            receipt["protected_runtime"] = protected
         pf.write_new(folder / f"{role}-complete.json", receipt)
     finally:
         if diagnostics is not None:

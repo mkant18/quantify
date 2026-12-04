@@ -477,12 +477,14 @@ class PgRepo(MemoryRepo):
         self._est, self._est_at, self._lookups = None, 0.0, {}
         self._analogies, self._analogies_at = None, 0.0
         self._reference_policy = os.getenv("QUANTIFY_RETRIEVAL_POLICY", "frozen")
-        if self._reference_policy not in {"frozen", "simple", "bge", "qwen_pair", "qwen_joint", "grounded"}:
+        if self._reference_policy not in {"frozen", "simple", "bge", "qwen_pair", "qwen_joint", "grounded", "span_relation"}:
             raise ValueError("Unknown reference retrieval policy")
         self._reference_index = None
         self._reference_reranker = None
         self._grounded_assessor = None
         self._grounded_diagnostics = None
+        self._span_relation_assessor = None
+        self._span_relation_diagnostics = None
         if self._reference_policy != "frozen":
             from .reference_index import IndexCache, QWEN_JOINT_RERANKER, QWEN_PAIR_RERANKER, ReferenceReranker
             self._reference_index = IndexCache()
@@ -495,10 +497,16 @@ class PgRepo(MemoryRepo):
             elif self._reference_policy == "grounded":
                 from pipeline.models.grounded_reference import GROUNDED_ASSESSOR
                 self._grounded_assessor = GROUNDED_ASSESSOR
+            elif self._reference_policy == "span_relation":
+                from pipeline.models.span_relation import SPAN_RELATION_ASSESSOR
+                self._span_relation_assessor = SPAN_RELATION_ASSESSOR
         self._encoder = None
         self._roberta_encoder = None
         self._gliner = None
         self._laya = None
+
+    def _local_device_options(self):
+        return {"device": "cpu"} if self._reference_policy == "span_relation" else {}
 
     def _get_embedder(self):
         if self._embedder is None:
@@ -508,7 +516,8 @@ class PgRepo(MemoryRepo):
             else:
                 try:
                     from pipeline.models.embed import get_embedder
-                    self._embedder = get_embedder(os.getenv("LOCAL_EMBED_MODEL", "qwen3-0.6b"))
+                    self._embedder = get_embedder(os.getenv("LOCAL_EMBED_MODEL", "qwen3-0.6b"),
+                                                  **self._local_device_options())
                 except Exception:
                     self._embedder = False
         return self._embedder or None
@@ -520,7 +529,7 @@ class PgRepo(MemoryRepo):
             d = config.DATA_DIR / "derived" / "models" / "legal-bert-base-cuad"
             if d.exists():
                 from pipeline.models.encoder_cls import EncoderClassifier
-                self._encoder = EncoderClassifier(d)
+                self._encoder = EncoderClassifier(d, **self._local_device_options())
             elif (_ONNX_DIR / "model.onnx").exists():
                 try:
                     from pipeline.models.encoder_onnx import OnnxEncoderClassifier
@@ -619,7 +628,7 @@ class PgRepo(MemoryRepo):
             d = config.DATA_DIR / "derived" / "models" / "roberta-large-cuad"
             if d.exists():
                 from pipeline.models.encoder_cls import EncoderClassifier
-                self._roberta_encoder = EncoderClassifier(d)
+                self._roberta_encoder = EncoderClassifier(d, **self._local_device_options())
             else:
                 self._roberta_encoder = False
         return self._roberta_encoder or None
@@ -628,7 +637,7 @@ class PgRepo(MemoryRepo):
         if self._gliner is None:
             try:
                 from pipeline.models.extract_local import GLiNER2Extractor
-                self._gliner = GLiNER2Extractor()
+                self._gliner = GLiNER2Extractor(**self._local_device_options())
             except Exception:
                 self._gliner = False
         return self._gliner or None
@@ -637,7 +646,7 @@ class PgRepo(MemoryRepo):
         if self._laya is None:
             try:
                 from pipeline.models.systemone import get_client
-                self._laya = get_client("laya")
+                self._laya = get_client("laya", **self._local_device_options())
             except Exception:
                 self._laya = False
         return self._laya or None
@@ -706,7 +715,7 @@ class PgRepo(MemoryRepo):
                 problems.extend(missing)
             if self._reference_policy != "frozen" and items and limit > 0:
                 results, completed, missing = self._retrieve_candidate(text, vec, items, results, limit, clause_type)
-                searched = completed if self._grounded_assessor else searched or completed
+                searched = completed if self._grounded_assessor or self._span_relation_assessor else searched or completed
                 problems.extend(missing)
             timing["result"] = "found" if results else "empty"
             coverage = "partial" if problems and searched else "unavailable" if problems else "complete"
@@ -718,12 +727,12 @@ class PgRepo(MemoryRepo):
         from pipeline.link.patterns import normalise
 
         run = spend._RUN.get()
-        grounded = self._grounded_assessor
-        previous_keys = {(r["case_key"], r["clause_id"]) for r in previous} if grounded else set()
+        assessor = self._grounded_assessor or self._span_relation_assessor
+        previous_keys = {(r["case_key"], r["clause_id"]) for r in previous} if assessor else set()
 
         def record_omissions(union):
-            if grounded and previous_keys - union:
-                trace.step("grounded_previous_omitted", keys=[
+            if previous_keys - union:
+                trace.step(f"{self._reference_policy}_previous_omitted", keys=[
                     {"case_key": case, "clause_id": clause} for case, clause in sorted(previous_keys - union)
                 ])
 
@@ -733,7 +742,7 @@ class PgRepo(MemoryRepo):
             record_omissions(set())
             return [], False, [str(exc) if str(exc) in {"reference_identity_conflict", "reference_inventory_over_limit"}
                                 else "reference_inventory_invalid"]
-        results = [] if grounded else [r for r in previous if (r["case_key"], r["clause_id"]) in allowed]
+        results = [] if assessor else [r for r in previous if (r["case_key"], r["clause_id"]) in allowed]
         problems = ["incomplete_reviewed_metadata"] if len(rows) != len(items) else []
         if not rows:
             record_omissions(set())
@@ -743,9 +752,14 @@ class PgRepo(MemoryRepo):
             record_omissions(set())
             return results, False, problems + ["local_qwen3_embedder_required"]
         maximum = ri.RERANKER_MAX_CLAUSES if self._reference_reranker else ri.MAX_CLAUSES
-        if grounded:
+        if self._grounded_assessor:
             from pipeline.models import grounded_reference_config as gc
-            maximum = gc.MAX_CLAUSES
+            assessor_config = gc
+        elif self._span_relation_assessor:
+            from pipeline.models import span_relation_config as sc
+            assessor_config = sc
+        if assessor:
+            maximum = assessor_config.MAX_CLAUSES
         if not ri.admit_clause(run, maximum):
             record_omissions(set())
             return results, False, problems + ["reference_budget_exhausted"]
@@ -767,19 +781,22 @@ class PgRepo(MemoryRepo):
 
         basis, priority = "reviewed_reference_fields", "support"
         reranker = self._reference_reranker
-        if grounded:
-            basis, priority = "reviewed_reference_grounded", "composite"
+        if assessor:
+            policy = self._reference_policy
+            cfg = assessor_config
+            basis, priority = f"reviewed_reference_{policy}", "composite"
             record_omissions({r[1] for r in candidates})
             for *_, evidence in ranking:
                 evidence["accepted"] = False
             assessments = [(key, {"Q": item["clause_quote"], "B": item["similarity_basis"],
                                   "I": item["issue"], "M": item["material_differences"]}, evidence)
                            for _, key, item, evidence in candidates]
-            with trace.timed("reference_grounded", model=gc.REPO, device=gc.DEVICE, dtype=gc.DTYPE,
-                             context_tokens=gc.CONTEXT_TOKENS, output_tokens=gc.OUTPUT_TOKENS,
-                             batch=gc.BATCH) as timing:
-                extra = grounded.assess(text, assessments, request_started=getattr(run, "started", None),
-                                        diagnostics=self._grounded_diagnostics)
+            diagnostics = self._grounded_diagnostics if self._grounded_assessor else self._span_relation_diagnostics
+            bounds = {"output_tokens": cfg.OUTPUT_TOKENS} if self._grounded_assessor else {"max_width": cfg.MAX_WIDTH}
+            with trace.timed(f"reference_{policy}", model=cfg.REPO, device=cfg.DEVICE, dtype=cfg.DTYPE,
+                             context_tokens=cfg.CONTEXT_TOKENS, batch=cfg.BATCH, **bounds) as timing:
+                extra = assessor.assess(text, assessments, request_started=getattr(run, "started", None),
+                                        diagnostics=diagnostics)
                 timing["partial_reasons"] = extra
                 problems.extend(extra)
         elif reranker:
@@ -822,7 +839,10 @@ class PgRepo(MemoryRepo):
                              for k, v in evidence.items()}}
                          for position, (_, (key, cid), item, evidence) in enumerate(ranking, start=1)
                          if position <= 12 or (evidence["typed_rank"] or 13) <= 12])
-        return results, True, problems
+        completed = not self._span_relation_assessor or any(
+            "decision" in evidence.get("span_relation", {}) for _, _, _, evidence in candidates
+        )
+        return results, completed or not problems, problems
 
     def _retrieve_reviewed_mechanisms(self, text, vec, clause_type, items):
         """Search reviewed mechanism documents only after clause-text retrieval abstains."""

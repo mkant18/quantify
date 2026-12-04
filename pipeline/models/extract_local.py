@@ -124,13 +124,13 @@ def _ctx(text: str, value: str) -> str:
 
 # ---------- backends ----------
 class GLiNER2Extractor:
-    def __init__(self):
+    def __init__(self, *, device=None):
         repo = _need("gliner2")
         import torch
         from gliner2 import GLiNER2
         self.m = GLiNER2.from_pretrained(repo)
-        if torch.cuda.is_available():
-            self.m = self.m.to("cuda")
+        if device or torch.cuda.is_available():
+            self.m = self.m.to(device or "cuda")
 
     def extract(self, text):
         ents = self.m.extract_entities(text, ["party", "date", "money amount", "outcome or disposition phrase"], threshold=0.4)["entities"]

@@ -26,9 +26,11 @@ ENV = {**ae.SETTINGS, "CUDA_VISIBLE_DEVICES": "-1", "HF_HUB_DISABLE_TELEMETRY": 
        "HF_HUB_CACHE": str(Path(ae.SETTINGS["HF_HOME"]) / "hub"),
        "TOKENIZERS_PARALLELISM": "false", "OMP_NUM_THREADS": "4", "MKL_NUM_THREADS": "4"}
 QWEN_POLICIES = ("qwen_pair", "qwen_joint")
-POLICIES = ("frozen", "simple", "bge", *QWEN_POLICIES, "grounded")
+POLICIES = ("frozen", "simple", "bge", *QWEN_POLICIES, "grounded", "span_relation")
 QWEN_ENV_KEYS = ("QUANTIFY_QWEN_RERANKER_SNAPSHOT", "QUANTIFY_QWEN_RERANKER_SHA256")
 GROUNDED_ENV_KEYS = ("QUANTIFY_GROUNDED_SNAPSHOT", "QUANTIFY_GROUNDED_SHA256")
+SPAN_RELATION_ENV_KEYS = ("QUANTIFY_SPAN_RELATION_SNAPSHOT", "QUANTIFY_SPAN_RELATION_SHA256",
+                          "QUANTIFY_SPAN_RELATION_STRUCTURAL_RECEIPT")
 # Deployed encoder bundle from the retained frozen runtime manifest.
 ONNX_DEPLOYMENT_ASSETS = {
     "api/models/legal-bert-cuad-int8/meta.json":
@@ -43,6 +45,7 @@ ONNX_DEPLOYMENT_ASSETS = {
         "b53a701731da26b8a0e4a70f173f319acb016b20f876a79b81376703ecd9856e",
 }
 GROUNDED_PREREG = ("grounded-prereg-01.md", "grounded-runtime-prereg-01.md")
+SPAN_RELATION_PREREG = ("span-relation-prereg-01.md", "span-relation-runtime-prereg-01.md")
 GROUNDED_SPLITS = {
     "wording_dev": {"wd_001", "wd_002", "wd_003", "wd_004", "wd_005", "wd_007", "wd_009"},
     "dev": {"ex_113"},
@@ -208,6 +211,34 @@ def grounded_fingerprint():
                           ("accelerate", "safetensors", "tokenizers", "transformers", "torch")}}
 
 
+def span_relation_fingerprint():
+    cfg = runpy.run_path(str(ROOT / "pipeline/models/span_relation_config.py"))
+    directory = Path(ENV["HF_HUB_CACHE"]) / "models--fastino--gliner2-base-v1" / "snapshots" / cfg["REVISION"]
+    if (cfg["SNAPSHOT_ENV"], cfg["DIGEST_ENV"], cfg["QUALIFIED_ENV"]) != SPAN_RELATION_ENV_KEYS:
+        raise ValueError("unexpected span-relation environment keys")
+    policy_dir = EVIDENCE / "fast-policy"
+    prereg = {name: ae.file_hash(policy_dir / name) for name in SPAN_RELATION_PREREG}
+    receipt_path = policy_dir / cfg["STRUCTURAL_RECEIPT"]
+    if not receipt_path.is_file():
+        raise ValueError("span-relation structural qualification required")
+    identity = cfg["snapshot_identity"](directory)
+    receipt = json.loads(receipt_path.read_bytes())
+    qualified_context = cfg["qualification"](receipt, identity["sha256"])
+    source = ("pipeline/models/span_relation.py", "pipeline/models/span_relation_config.py",
+              "eval/implementation_span_relation_structural.py")
+    if receipt.get("source_sha256") != {name: ae.file_hash(ROOT / name) for name in source} or (
+        receipt.get("prereg_sha256") != prereg
+    ):
+        raise ValueError("span-relation structural qualification bytes differ")
+    return {**identity, "snapshot": str(directory), "prereg_sha256": prereg,
+            "qualified_context_tokens": qualified_context,
+            "protected_components": {"embedder": {"device": "cpu", "dtype": "float32"},
+                                     "torch_clause_encoders": {"device": "cpu", "dtype": "float32", "autocast": False},
+                                     "onnx_clause_encoder": {"providers": ["CPUExecutionProvider"], "weights": "int8"},
+                                     "local_specialists_device": "cpu"},
+            "qualification_receipt": str(receipt_path), "qualification_sha256": ae.file_hash(receipt_path)}
+
+
 def snapshot(split, ids, modes, policy, index, directory):
     if split not in SPLITS or policy not in POLICIES or not modes or tuple(modes) != ae.parse_modes(",".join(modes)):
         raise ValueError("invalid evaluation configuration")
@@ -215,8 +246,10 @@ def snapshot(split, ids, modes, policy, index, directory):
         raise ValueError("preparation has no semantic inputs, candidate policy or existing index")
     if policy != "frozen" and not index:
         raise ValueError("the selected candidate requires a prepared index")
-    if policy == "grounded" and (set(ids) != GROUNDED_SPLITS.get(split) or list(modes) != ["embedding"]):
-        raise ValueError("grounded development is restricted to the registered exposed inputs and embedding mode")
+    if policy in {"grounded", "span_relation"} and (
+        set(ids) != GROUNDED_SPLITS.get(split) or len(ids) != len(set(ids)) or list(modes) != ["embedding"]
+    ):
+        raise ValueError(f"{policy} development is restricted to the registered exposed inputs and embedding mode")
     historical = json.loads((EVIDENCE / "baseline-integrity.json").read_bytes())
     baseline = application(BASE)
     if baseline["source_sha256"] != BASE_SHA or baseline["commit"] != historical["baseline_head"]:
@@ -236,11 +269,21 @@ def snapshot(split, ids, modes, policy, index, directory):
     if policy == "grounded":
         reranker = grounded_fingerprint()
         environment.update(dict(zip(GROUNDED_ENV_KEYS, (reranker["snapshot"], reranker["sha256"]), strict=True)))
+    if policy == "span_relation":
+        reranker = span_relation_fingerprint()
+        environment.update(dict(zip(SPAN_RELATION_ENV_KEYS, (reranker["snapshot"], reranker["sha256"],
+                                                            reranker["qualification_receipt"]), strict=True)))
+        environment["CUDA_VISIBLE_DEVICES"] = "0"
     candidate = application(ROOT)
     eval_identity = evaluator()
-    if policy == "grounded":
+    if policy in {"grounded", "span_relation"}:
         # A manifest alone cannot authorize uncommitted assessor, runner, or application bytes.
-        prereg = [(EVIDENCE / "next-policy" / name).relative_to(ROOT).as_posix() for name in GROUNDED_PREREG]
+        if policy == "grounded":
+            files = [EVIDENCE / "next-policy" / name for name in GROUNDED_PREREG]
+        else:
+            files = [EVIDENCE / "fast-policy" / name for name in SPAN_RELATION_PREREG]
+            files.append(Path(reranker["qualification_receipt"]))
+        prereg = [path.relative_to(ROOT).as_posix() for path in files]
         prereg_blobs = git_blobs(ROOT, prereg)
         blobs = candidate["git_head_blobs"] | eval_identity["git_head_blobs"] | prereg_blobs
         # The generated encoder bundle is distributed outside Git. Every exempt file
@@ -248,12 +291,12 @@ def snapshot(split, ids, modes, policy, index, directory):
         required = candidate["source"].keys() | eval_identity["files"].keys() | prereg_blobs.keys()
         assets = candidate["build_tests_and_assets"]
         if any(assets.get(name) != digest for name, digest in ONNX_DEPLOYMENT_ASSETS.items()):
-            raise ValueError("grounded ONNX deployment assets differ from the frozen bundle")
+            raise ValueError(f"{policy} ONNX deployment assets differ from the frozen bundle")
         exempt = ONNX_DEPLOYMENT_ASSETS.keys() - required
         uncommitted = {name for name, blob in blobs.items() if blob is None}
         result = subprocess.run(["git", "-C", str(ROOT), "diff", "--quiet", "HEAD", "--", *blobs], check=False)
         if uncommitted - exempt or result.returncode:
-            raise ValueError("grounded run inputs must be committed")
+            raise ValueError(f"{policy} run inputs must be committed")
     return {"schema": 1, "directory": str(directory), "split": split, "ids": ids, "modes": modes,
             "policy": policy, "prepared_index": safe_index(index), "baseline": baseline,
             "candidate": candidate, "historical_evaluator_sha256": HISTORICAL_EVALUATOR,

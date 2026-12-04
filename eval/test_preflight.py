@@ -114,3 +114,70 @@ def test_grounded_snapshot_binds_prompt_tokenizer_and_bounds(tmp_path, monkeypat
     (directory / "generation_config.json").unlink()
     with pytest.raises(ValueError, match="incomplete"):
         cfg.snapshot_identity(directory)
+
+
+def test_grounded_freeze_accepts_only_named_byte_bound_untracked_onnx_assets(tmp_path, monkeypatch):
+    import subprocess
+
+    def git(*args):
+        subprocess.run(["git", "-C", str(tmp_path), *args], check=True, capture_output=True)
+
+    monkeypatch.setattr(pf, "ROOT", tmp_path)
+    monkeypatch.setattr(pf.ae, "EVAL_ROOT", tmp_path)
+    monkeypatch.setattr(pf, "EVIDENCE", tmp_path / "evidence")
+    monkeypatch.setattr(pf, "RUNS", tmp_path / "runs")
+    monkeypatch.setattr(pf.ae, "model_fingerprints", lambda root: {})
+    monkeypatch.setattr(pf, "readonly_index", lambda: {})
+    monkeypatch.setattr(pf, "safe_index", lambda path: {"path": str(path)})
+    monkeypatch.setattr(pf, "request_plan", lambda split, ids: {})
+    monkeypatch.setattr(pf, "grounded_fingerprint", lambda: {"snapshot": "fixture", "sha256": "fixture"})
+    fixture_baseline = {"commit": "baseline", "source_sha256": pf.BASE_SHA}
+    application = pf.application
+    monkeypatch.setattr(pf, "application", lambda root: fixture_baseline if root == pf.BASE else application(root))
+    monkeypatch.setattr(pf, "evaluator", lambda: {"files": {}, "git_head_blobs": {}})
+
+    git("init")
+    required = ("requirements.txt", "vercel.json", "vercel-build.sh", "web/index.html", "web/vite.config.ts")
+    for name in (*required, "api/app.py"):
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"fixture\n")
+    (tmp_path / ".gitignore").write_bytes(b"api/models/\n")
+    prereg = pf.EVIDENCE / "next-policy"
+    prereg.mkdir(parents=True)
+    for name in pf.GROUNDED_PREREG:
+        (prereg / name).write_bytes(b"fixture\n")
+    git("add", ".")
+    git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-m", "Fixture")
+    pf.write_new(pf.EVIDENCE / "baseline-integrity.json", {
+        "baseline_head": "baseline", "frozen_application_commit": pf.BASE_COMMIT,
+        "evaluator": {"sha256": pf.HISTORICAL_EVALUATOR}, "models": {}, "index": {}, "packages": [],
+    })
+    asset_name = "api/models/legal-bert-cuad-int8/model.onnx"
+    asset = tmp_path / asset_name
+    asset.parent.mkdir(parents=True)
+    asset.write_bytes(b"fixture weights")
+    git("check-ignore", asset_name)
+    monkeypatch.setattr(pf, "ONNX_DEPLOYMENT_ASSETS", {asset_name: pf.ae.file_hash(asset)})
+    inputs = ("dev", ["ex_113"], ["embedding"], "grounded", "index.npz")
+    manifest_path = pf.freeze("grounded-binding", *inputs)
+    candidate = pf.verify(manifest_path)["candidate"]
+    assert candidate["git_head_blobs"][asset_name] is None
+    assert candidate["build_tests_and_assets"][asset_name] == pf.ae.file_hash(asset)
+
+    asset.write_bytes(b"tampered weights")
+    with pytest.raises(ValueError, match="grounded ONNX deployment assets differ"):
+        pf.verify(manifest_path)
+    with pytest.raises(ValueError, match="grounded ONNX deployment assets differ"):
+        pf.freeze("reject-tampered", *inputs)
+    asset.unlink()
+    with pytest.raises(ValueError, match="grounded ONNX deployment assets differ"):
+        pf.freeze("reject-missing", *inputs)
+    asset.write_bytes(b"fixture weights")
+
+    for name in ("unexpected.py", "extra-data.bin"):
+        unknown = asset.parent / name
+        unknown.write_bytes(b"untracked file")
+        with pytest.raises(ValueError, match="grounded run inputs must be committed"):
+            pf.freeze(f"reject-{name.split('.')[0]}", *inputs)
+        unknown.unlink()

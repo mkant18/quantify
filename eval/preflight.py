@@ -29,6 +29,19 @@ QWEN_POLICIES = ("qwen_pair", "qwen_joint")
 POLICIES = ("frozen", "simple", "bge", *QWEN_POLICIES, "grounded")
 QWEN_ENV_KEYS = ("QUANTIFY_QWEN_RERANKER_SNAPSHOT", "QUANTIFY_QWEN_RERANKER_SHA256")
 GROUNDED_ENV_KEYS = ("QUANTIFY_GROUNDED_SNAPSHOT", "QUANTIFY_GROUNDED_SHA256")
+# Deployed encoder bundle from the retained frozen runtime manifest.
+ONNX_DEPLOYMENT_ASSETS = {
+    "api/models/legal-bert-cuad-int8/meta.json":
+        "990accbe5fca0453e032abe035205077ee33689f9bec3f78f35a76578b0b44be",
+    "api/models/legal-bert-cuad-int8/model.onnx":
+        "7a3527e86dd44d59a9696096815e0efbc871a69993605663993f9593542c2d84",
+    "api/models/legal-bert-cuad-int8/tokenizer.json":
+        "ae56e2b79e3c2a3cedc8fa1fd72d878c11fe38858eab88ac738afaa2a563d7f5",
+    "api/models/legal-bert-cuad-int8/weights-0.bin":
+        "1178c2d6d2d3a0c44876560f2f64fd9df602eca1d2bb40893f0f4259ab812cd3",
+    "api/models/legal-bert-cuad-int8/weights-1.bin":
+        "b53a701731da26b8a0e4a70f173f319acb016b20f876a79b81376703ecd9856e",
+}
 GROUNDED_PREREG = ("grounded-prereg-01.md", "grounded-runtime-prereg-01.md")
 GROUNDED_SPLITS = {
     "wording_dev": {"wd_001", "wd_002", "wd_003", "wd_004", "wd_005", "wd_007", "wd_009"},
@@ -228,9 +241,18 @@ def snapshot(split, ids, modes, policy, index, directory):
     if policy == "grounded":
         # A manifest alone cannot authorize uncommitted assessor, runner, or application bytes.
         prereg = [(EVIDENCE / "next-policy" / name).relative_to(ROOT).as_posix() for name in GROUNDED_PREREG]
-        blobs = candidate["git_head_blobs"] | eval_identity["git_head_blobs"] | git_blobs(ROOT, prereg)
+        prereg_blobs = git_blobs(ROOT, prereg)
+        blobs = candidate["git_head_blobs"] | eval_identity["git_head_blobs"] | prereg_blobs
+        # The generated encoder bundle is distributed outside Git. Every exempt file
+        # must still be byte-bound in the manifest's deployment artifact inventory.
+        required = candidate["source"].keys() | eval_identity["files"].keys() | prereg_blobs.keys()
+        assets = candidate["build_tests_and_assets"]
+        if any(assets.get(name) != digest for name, digest in ONNX_DEPLOYMENT_ASSETS.items()):
+            raise ValueError("grounded ONNX deployment assets differ from the frozen bundle")
+        exempt = ONNX_DEPLOYMENT_ASSETS.keys() - required
+        uncommitted = {name for name, blob in blobs.items() if blob is None}
         result = subprocess.run(["git", "-C", str(ROOT), "diff", "--quiet", "HEAD", "--", *blobs], check=False)
-        if None in blobs.values() or result.returncode:
+        if uncommitted - exempt or result.returncode:
             raise ValueError("grounded run inputs must be committed")
     return {"schema": 1, "directory": str(directory), "split": split, "ids": ids, "modes": modes,
             "policy": policy, "prepared_index": safe_index(index), "baseline": baseline,

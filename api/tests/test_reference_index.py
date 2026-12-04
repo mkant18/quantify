@@ -392,3 +392,86 @@ def test_score_short_segments_skip_match_and_search_up_to_six_word_boundary(monk
         result = client.post("/score", json={"text": text}).json()
         assert result["retrieval_status"]["coverage"] == "complete"
         assert calls == [("match", text), ("search", text)]
+
+
+@pytest.mark.parametrize("legacy", ["primary", "fallback"])
+@pytest.mark.parametrize("index_missing", [False, True])
+def test_grounded_routes_send_only_vetted_hits(monkeypatch, legacy, index_missing):
+    import json
+
+    from fastapi.testclient import TestClient
+
+    from api import main
+    from api.repo import PgRepo
+    from pipeline.link import patterns
+    from pipeline.models import embed, grounded_reference as gr
+
+    class Local:
+        name = "qwen3-0.6b"
+
+        def embed(self, texts, kind="doc"):
+            return np.stack([unit(1.0) for _ in texts])
+
+    calls = []
+
+    class Model:
+        def reply(self, payload, deadline):
+            # Only supplied evidence fields, with no case IDs or endpoint metadata.
+            assert set(payload) == {"draft", "quote", "basis", "issue", "differences"}
+            assert payload["quote"] == [("Q1", "q")] and payload["issue"] == [("I1", "i")]
+            assert payload["basis"] == [("B1", "b")]
+            fixture = int(payload["differences"][0][1])
+            calls.append(fixture)
+            if fixture == 1:
+                result = [["C", ["D1"], ["Q1"]]] * 5
+            elif fixture == 2:
+                result = [["U"]] * 5
+            else:
+                result = [["S", ["D1"], ["Q1"]]] * 5
+            raw = json.dumps(result)
+            return (raw, raw), 40, None
+
+    monkeypatch.setattr(embed, "Local", Local)
+    monkeypatch.setattr(gr, "GROUNDED_ASSESSOR", gr.GroundedAssessor(Model))
+    monkeypatch.setenv("QUANTIFY_RETRIEVAL_POLICY", "grounded")
+    repo = PgRepo(None, embedder=Local())
+    records = [item(case, cid) for cid, case in enumerate(("a", "b", "b", "b", "c", "d", "z", "z"))]
+    for i, record in enumerate(records):
+        record.update({k: "placeholder" for k in ("case_name", "court", "docket", "decision_date", "holding", "limitations")})
+        record.update(amounts=[], material_differences=str(i))
+    # Both legacy keys are eligible. One conflicts and the other is outside both lanes of the union.
+    legacy_hits = [repo._precedent_output(records[i], 0.8, "structural") for i in (1, 7)]
+    monkeypatch.setattr(repo, "_retrieve_precedents", lambda *a: (legacy_hits if legacy == "primary" else [], True, []))
+    monkeypatch.setattr(repo, "_retrieve_reviewed_mechanisms", lambda *a: (legacy_hits, True, []))
+    monkeypatch.setattr(repo, "_published_analogies", lambda: records)
+    monkeypatch.setattr(repo, "_classify_encoder", lambda text: {"label": "X", "score": 0.9})
+    monkeypatch.setattr(repo, "_estimates", lambda: {1: {}})
+    monkeypatch.setattr(repo, "spend_cap_reached", lambda: True)
+    monkeypatch.setattr(repo, "trace_context", lambda: {})
+    monkeypatch.setattr(patterns, "match", lambda *args, **kwargs: None)
+    vectors = np.array([[unit(s) for s in (0.96 - i * 0.03, 0.8, 0.7, 0.7, 0.5)] for i in range(len(records))])
+
+    def index(*args):
+        if index_missing:
+            raise ValueError("reference_index_unconfigured")
+        return ri.LoadedIndex({}, vectors)
+
+    monkeypatch.setattr(repo._reference_index, "get", index)
+    monkeypatch.setattr(main, "_repo", repo)
+    with TestClient(main.app) as client:
+        for route in ("/score", "/analyze"):
+            response = client.post(route, json={"text": "A placeholder draft has enough words for processing."})
+            assert response.status_code == 200
+            body = response.json()
+            result = body if route == "/score" else body["clauses"][0]
+            assert not result["matched"]
+            hits = result["precedents"]
+            assert [(r["case_key"], r["clause_id"]) for r in hits] == ([] if index_missing else [("a", 0), ("b", 3), ("c", 4)])
+            assert all(r["retrieval_basis"] == "reviewed_reference_grounded" for r in hits)
+            assert all(r["reference_clause"] == records[r["clause_id"]]["reference_clause"] for r in hits)
+            assert result["retrieval_status"]["coverage"] == ("unavailable" if index_missing else "complete")
+            steps = body["trace"]["clauses"][0]["steps"]
+            omitted = next(s["keys"] for s in steps if s["step"] == "grounded_previous_omitted")
+            assert {r["clause_id"] for r in omitted} == ({1, 7} if index_missing else {7})
+            assert "raw_model_output" not in response.text
+    assert calls == ([] if index_missing else list(range(6)) * 2)

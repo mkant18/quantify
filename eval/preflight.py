@@ -26,8 +26,14 @@ ENV = {**ae.SETTINGS, "CUDA_VISIBLE_DEVICES": "-1", "HF_HUB_DISABLE_TELEMETRY": 
        "HF_HUB_CACHE": str(Path(ae.SETTINGS["HF_HOME"]) / "hub"),
        "TOKENIZERS_PARALLELISM": "false", "OMP_NUM_THREADS": "4", "MKL_NUM_THREADS": "4"}
 QWEN_POLICIES = ("qwen_pair", "qwen_joint")
-POLICIES = ("frozen", "simple", "bge", *QWEN_POLICIES)
+POLICIES = ("frozen", "simple", "bge", *QWEN_POLICIES, "grounded")
 QWEN_ENV_KEYS = ("QUANTIFY_QWEN_RERANKER_SNAPSHOT", "QUANTIFY_QWEN_RERANKER_SHA256")
+GROUNDED_ENV_KEYS = ("QUANTIFY_GROUNDED_SNAPSHOT", "QUANTIFY_GROUNDED_SHA256")
+GROUNDED_PREREG = ("grounded-prereg-01.md", "grounded-runtime-prereg-01.md")
+GROUNDED_SPLITS = {
+    "wording_dev": {"wd_001", "wd_002", "wd_003", "wd_004", "wd_005", "wd_007", "wd_009"},
+    "dev": {"ex_113"},
+}
 DEPLOYMENT = ("requirements.txt", "vercel.json", "vercel-build.sh", ".env.example", "web/index.html",
               "web/vite.config.ts", "web/eslint.config.js", "web/tsconfig.json", "web/tsconfig.app.json",
               ".gitattributes", ".gitignore", "web/package-lock.json", "api/requirements.txt")
@@ -178,6 +184,17 @@ def qwen_fingerprint(*, joint=False):
             "libraries": {p: importlib.metadata.version(p) for p in ("huggingface-hub", "safetensors", "transformers", "torch")}}
 
 
+def grounded_fingerprint():
+    cfg = runpy.run_path(str(ROOT / "pipeline/models/grounded_reference_config.py"))
+    directory = Path(ENV["HF_HUB_CACHE"]) / "models--Qwen--Qwen3-1.7B" / "snapshots" / cfg["REVISION"]
+    if (cfg["SNAPSHOT_ENV"], cfg["DIGEST_ENV"]) != GROUNDED_ENV_KEYS:
+        raise ValueError("unexpected grounded environment keys")
+    return {**cfg["snapshot_identity"](directory), "snapshot": str(directory),
+            "prereg_sha256": {name: ae.file_hash(EVIDENCE / "next-policy" / name) for name in GROUNDED_PREREG},
+            "libraries": {p: importlib.metadata.version(p) for p in
+                          ("accelerate", "safetensors", "tokenizers", "transformers", "torch")}}
+
+
 def snapshot(split, ids, modes, policy, index, directory):
     if split not in SPLITS or policy not in POLICIES or not modes or tuple(modes) != ae.parse_modes(",".join(modes)):
         raise ValueError("invalid evaluation configuration")
@@ -185,6 +202,8 @@ def snapshot(split, ids, modes, policy, index, directory):
         raise ValueError("preparation has no semantic inputs, candidate policy or existing index")
     if policy != "frozen" and not index:
         raise ValueError("the selected candidate requires a prepared index")
+    if policy == "grounded" and (set(ids) != GROUNDED_SPLITS.get(split) or list(modes) != ["embedding"]):
+        raise ValueError("grounded development is restricted to the registered exposed inputs and embedding mode")
     historical = json.loads((EVIDENCE / "baseline-integrity.json").read_bytes())
     baseline = application(BASE)
     if baseline["source_sha256"] != BASE_SHA or baseline["commit"] != historical["baseline_head"]:
@@ -201,10 +220,22 @@ def snapshot(split, ids, modes, policy, index, directory):
     if policy in QWEN_POLICIES:
         reranker = qwen_fingerprint(joint=policy == "qwen_joint")
         environment.update(dict(zip(QWEN_ENV_KEYS, (reranker["snapshot"], reranker["sha256"]), strict=True)))
+    if policy == "grounded":
+        reranker = grounded_fingerprint()
+        environment.update(dict(zip(GROUNDED_ENV_KEYS, (reranker["snapshot"], reranker["sha256"]), strict=True)))
+    candidate = application(ROOT)
+    eval_identity = evaluator()
+    if policy == "grounded":
+        # A manifest alone cannot authorize uncommitted assessor, runner, or application bytes.
+        prereg = [(EVIDENCE / "next-policy" / name).relative_to(ROOT).as_posix() for name in GROUNDED_PREREG]
+        blobs = candidate["git_head_blobs"] | eval_identity["git_head_blobs"] | git_blobs(ROOT, prereg)
+        result = subprocess.run(["git", "-C", str(ROOT), "diff", "--quiet", "HEAD", "--", *blobs], check=False)
+        if None in blobs.values() or result.returncode:
+            raise ValueError("grounded run inputs must be committed")
     return {"schema": 1, "directory": str(directory), "split": split, "ids": ids, "modes": modes,
             "policy": policy, "prepared_index": safe_index(index), "baseline": baseline,
-            "candidate": application(ROOT), "historical_evaluator_sha256": HISTORICAL_EVALUATOR,
-            "frozen_application_commit": BASE_COMMIT, "evaluator": evaluator(), "database_index": db,
+            "candidate": candidate, "historical_evaluator_sha256": HISTORICAL_EVALUATOR,
+            "frozen_application_commit": BASE_COMMIT, "evaluator": eval_identity, "database_index": db,
             "models": models, "python": {"path": sys.executable, "version": sys.version},
             "packages": packages, "platform": sysconfig.get_platform(), "environment": environment,
             "baseline_environment": ENV, "reranker": reranker,

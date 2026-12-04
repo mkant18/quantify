@@ -477,10 +477,12 @@ class PgRepo(MemoryRepo):
         self._est, self._est_at, self._lookups = None, 0.0, {}
         self._analogies, self._analogies_at = None, 0.0
         self._reference_policy = os.getenv("QUANTIFY_RETRIEVAL_POLICY", "frozen")
-        if self._reference_policy not in {"frozen", "simple", "bge", "qwen_pair", "qwen_joint"}:
+        if self._reference_policy not in {"frozen", "simple", "bge", "qwen_pair", "qwen_joint", "grounded"}:
             raise ValueError("Unknown reference retrieval policy")
         self._reference_index = None
         self._reference_reranker = None
+        self._grounded_assessor = None
+        self._grounded_diagnostics = None
         if self._reference_policy != "frozen":
             from .reference_index import IndexCache, QWEN_JOINT_RERANKER, QWEN_PAIR_RERANKER, ReferenceReranker
             self._reference_index = IndexCache()
@@ -490,6 +492,9 @@ class PgRepo(MemoryRepo):
                 self._reference_reranker = QWEN_PAIR_RERANKER
             elif self._reference_policy == "qwen_joint":
                 self._reference_reranker = QWEN_JOINT_RERANKER
+            elif self._reference_policy == "grounded":
+                from pipeline.models.grounded_reference import GROUNDED_ASSESSOR
+                self._grounded_assessor = GROUNDED_ASSESSOR
         self._encoder = None
         self._roberta_encoder = None
         self._gliner = None
@@ -701,7 +706,7 @@ class PgRepo(MemoryRepo):
                 problems.extend(missing)
             if self._reference_policy != "frozen" and items and limit > 0:
                 results, completed, missing = self._retrieve_candidate(text, vec, items, results, limit, clause_type)
-                searched = searched or completed
+                searched = completed if self._grounded_assessor else searched or completed
                 problems.extend(missing)
             timing["result"] = "found" if results else "empty"
             coverage = "partial" if problems and searched else "unavailable" if problems else "complete"
@@ -712,25 +717,43 @@ class PgRepo(MemoryRepo):
         from pipeline.models.embed import Local
         from pipeline.link.patterns import normalise
 
+        run = spend._RUN.get()
+        grounded = self._grounded_assessor
+        previous_keys = {(r["case_key"], r["clause_id"]) for r in previous} if grounded else set()
+
+        def record_omissions(union):
+            if grounded and previous_keys - union:
+                trace.step("grounded_previous_omitted", keys=[
+                    {"case_key": case, "clause_id": clause} for case, clause in sorted(previous_keys - union)
+                ])
+
         try:
-            rows, identity, allowed = ri.request_inventory(items, spend._RUN.get())
+            rows, identity, allowed = ri.request_inventory(items, run)
         except ValueError as exc:
+            record_omissions(set())
             return [], False, [str(exc) if str(exc) in {"reference_identity_conflict", "reference_inventory_over_limit"}
                                 else "reference_inventory_invalid"]
-        results = [r for r in previous if (r["case_key"], r["clause_id"]) in allowed]
+        results = [] if grounded else [r for r in previous if (r["case_key"], r["clause_id"]) in allowed]
         problems = ["incomplete_reviewed_metadata"] if len(rows) != len(items) else []
         if not rows:
+            record_omissions(set())
             return results, False, problems or ["no_eligible_references"]
         emb = self._paid_embedder()
         if not isinstance(emb, Local) or getattr(emb, "name", None) != "qwen3-0.6b":
+            record_omissions(set())
             return results, False, problems + ["local_qwen3_embedder_required"]
         maximum = ri.RERANKER_MAX_CLAUSES if self._reference_reranker else ri.MAX_CLAUSES
-        if not ri.admit_clause(spend._RUN.get(), maximum):
+        if grounded:
+            from pipeline.models import grounded_reference_config as gc
+            maximum = gc.MAX_CLAUSES
+        if not ri.admit_clause(run, maximum):
+            record_omissions(set())
             return results, False, problems + ["reference_budget_exhausted"]
         try:
             index = self._reference_index.get(os.getenv("QUANTIFY_REFERENCE_INDEX"),
                                               os.getenv("QUANTIFY_REFERENCE_INDEX_SHA256"), rows, identity)
         except (OSError, KeyError, ValueError) as exc:
+            record_omissions(set())
             reason = str(exc)
             known = {"reference_index_unconfigured", "reference_index_digest_mismatch",
                      "reference_index_identity_mismatch", "reference_model_unavailable", "reference_vectors_invalid"}
@@ -744,7 +767,22 @@ class PgRepo(MemoryRepo):
 
         basis, priority = "reviewed_reference_fields", "support"
         reranker = self._reference_reranker
-        if reranker:
+        if grounded:
+            basis, priority = "reviewed_reference_grounded", "composite"
+            record_omissions({r[1] for r in candidates})
+            for *_, evidence in ranking:
+                evidence["accepted"] = False
+            assessments = [(key, {"Q": item["clause_quote"], "B": item["similarity_basis"],
+                                  "I": item["issue"], "M": item["material_differences"]}, evidence)
+                           for _, key, item, evidence in candidates]
+            with trace.timed("reference_grounded", model=gc.REPO, device=gc.DEVICE, dtype=gc.DTYPE,
+                             context_tokens=gc.CONTEXT_TOKENS, output_tokens=gc.OUTPUT_TOKENS,
+                             batch=gc.BATCH) as timing:
+                extra = grounded.assess(text, assessments, request_started=getattr(run, "started", None),
+                                        diagnostics=self._grounded_diagnostics)
+                timing["partial_reasons"] = extra
+                problems.extend(extra)
+        elif reranker:
             basis, priority = "reviewed_reference_cross_encoder", reranker.support_key
             for *_, evidence in ranking:
                 evidence["accepted"] = False

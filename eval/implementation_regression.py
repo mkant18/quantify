@@ -6,6 +6,7 @@ import json
 import os
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -15,7 +16,7 @@ from eval import preflight as pf
 
 def restrict_process(root, policy, index, environment):
     ae.configure(root)
-    for key in ("QUANTIFY_REFERENCE_INDEX", "QUANTIFY_REFERENCE_INDEX_SHA256", *pf.QWEN_ENV_KEYS):
+    for key in ("QUANTIFY_REFERENCE_INDEX", "QUANTIFY_REFERENCE_INDEX_SHA256", *pf.QWEN_ENV_KEYS, *pf.GROUNDED_ENV_KEYS):
         os.environ.pop(key, None)
     os.environ.update(environment)
     os.environ["QUANTIFY_RETRIEVAL_POLICY"] = policy
@@ -78,6 +79,28 @@ def request_row(client, conn, example, endpoint, mode, first):
             "first_request_in_mode": first, "score": scored, **result}
 
 
+class _GroundedDiagnostics:
+    """Local raw output file for an isolated, registered runner only."""
+    def __init__(self, path):
+        self.path = path
+        self.path.touch(exist_ok=False)
+        self.lock = threading.Lock()
+        self.closed = False
+
+    def for_request(self, mode, input_id, endpoint):
+        def write(row):
+            with self.lock:
+                if not self.closed:
+                    with self.path.open("a", encoding="utf-8", newline="\n") as stream:
+                        stream.write(json.dumps({"mode": mode, "id": input_id, "endpoint": endpoint, **row},
+                                                ensure_ascii=True) + "\n")
+        return write
+
+    def close(self):
+        with self.lock:
+            self.closed = True
+
+
 def worker(path, role):
     manifest = pf.verify(path)
     folder = path.parent
@@ -98,7 +121,10 @@ def worker(path, role):
         raise RuntimeError("wrong evaluator tree")
     check_modules(root, manifest, role)
     conn = ae.isolated_connection()
+    diagnostics = None
     try:
+        if policy == "grounded":
+            diagnostics = _GroundedDiagnostics(folder / "candidate-grounded-raw.jsonl")
         started = time.perf_counter()
         if manifest["split"] == "prepare-index":
             from api.litigation import load_published_analogies
@@ -129,6 +155,8 @@ def worker(path, role):
                 with TestClient(app, raise_server_exceptions=False) as client:
                     for example in examples:
                         for endpoint in ae.endpoints_for(example):
+                            if diagnostics is not None:
+                                repo._grounded_diagnostics = diagnostics.for_request(mode, example["id"], endpoint)
                             row = request_row(client, conn, example, endpoint, mode, count == 0)
                             stream.write(json.dumps(row, ensure_ascii=False, default=str) + "\n")
                             stream.flush()
@@ -141,9 +169,15 @@ def worker(path, role):
         if ae.index_fingerprint(conn) != manifest["database_index"]:
             raise RuntimeError("database changed during request plan")
         pf.verify(path)
-        pf.write_new(folder / f"{role}-complete.json", {"requests": totals, "seconds": time.perf_counter() - started,
-                    "raw_sha256": ae.file_hash(progress), "modules": modules})
+        receipt = {"requests": totals, "seconds": time.perf_counter() - started,
+                   "raw_sha256": ae.file_hash(progress), "modules": modules}
+        if diagnostics is not None:
+            diagnostics.close()
+            receipt["grounded_raw_sha256"] = ae.file_hash(diagnostics.path)
+        pf.write_new(folder / f"{role}-complete.json", receipt)
     finally:
+        if diagnostics is not None:
+            diagnostics.close()
         conn.close()
 
 

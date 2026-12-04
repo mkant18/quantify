@@ -75,3 +75,42 @@ def test_joint_prompt_mutation_invalidates_frozen_preflight_and_runtime(tmp_path
     monkeypatch.setenv(qc.DIGEST_ENV, manifest["environment"][qc.DIGEST_ENV])
     with pytest.raises(ValueError, match="snapshot or prompt digest mismatch"):
         ri.ReferenceReranker("qwen_joint")._load()
+
+
+def test_grounded_snapshot_binds_prompt_tokenizer_and_bounds(tmp_path, monkeypatch):
+    from pipeline.models import grounded_reference_config as cfg
+
+    # Stub only the two shard sizes. Snapshot hashing and config identity use actual fixture bytes.
+    from pathlib import Path
+
+    directory = tmp_path / cfg.REVISION
+    directory.mkdir()
+    files = ["config.json", "generation_config.json", "merges.txt", "model.safetensors.index.json",
+             "tokenizer.json", "tokenizer_config.json", "vocab.json",
+             "model-00001-of-00002.safetensors", "model-00002-of-00002.safetensors"]
+    for name in files:
+        (directory / name).write_bytes(b"fixture")
+    stat = Path.stat
+    sizes = {"model-00001-of-00002.safetensors": 3441185608, "model-00002-of-00002.safetensors": 622329984}
+
+    def fixture_stat(path, **kwargs):
+        result = stat(path, **kwargs)
+        if path.parent == directory and path.name in sizes:
+            values = list(result)
+            values[6] = sizes[path.name]
+            return type(result)(values)
+        return result
+
+    monkeypatch.setattr(Path, "stat", fixture_stat)
+    identity = cfg.snapshot_identity(directory)
+    assert set(identity["files"]) == set(files)
+    assert identity["batch"] == 1 and identity["context_tokens"] == 2048 and identity["output_tokens"] == 192
+    assert identity["dtype"] == "float32" and identity["device"] == "cpu"
+    monkeypatch.setattr(cfg, "GRAMMAR", cfg.GRAMMAR + " Updated.")
+    assert cfg.snapshot_identity(directory)["sha256"] != identity["sha256"]
+    revised = cfg.snapshot_identity(directory)
+    (directory / "tokenizer.json").write_bytes(b"different")
+    assert cfg.snapshot_identity(directory)["sha256"] != revised["sha256"]
+    (directory / "generation_config.json").unlink()
+    with pytest.raises(ValueError, match="incomplete"):
+        cfg.snapshot_identity(directory)

@@ -395,7 +395,7 @@ await scenario('F failed part 3 of a long contract', page, async () => {
     await expect(alert).toBeVisible({ timeout: 180000 })
     expect(broken?.status).toBe(503)
     const b = broken.body
-    expect(b.detail.startsWith('A clause-type model is unavailable, so no type was guessed: ')).toBe(true)
+    expect(b.detail).toBe('A clause-type model is unavailable, so no type was guessed. Please try again later.') // no exception text
     expect(b.plain.text.length).toBeGreaterThan(0)
     const n = sent3.parts
     expect(n).toBeGreaterThanOrEqual(4)

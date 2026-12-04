@@ -1,0 +1,28 @@
+{
+  "B-0245": {
+    "clause": "c1",
+    "evidence": [
+      1,
+      2
+    ],
+    "reason": "The first paragraph's three-times multiplier reaches $270,000 using the second paragraph's $90,000 logistics fee. The brief caps total liability for this claim at $225,000.",
+    "repair": "Set a $225,000 maximum for the named late-delivery claim or reduce the multiplier against the actual fee."
+  },
+  "B-0645": {
+    "evidence": [
+      1,
+      2
+    ],
+    "reason": "C1 excepts the named State Transit Cooperative program from the direct institutional-sales ban, and c2 confirms no additional approval is required. The actual quote is under that public bid."
+  },
+  "B-t07F-019": {
+    "reason": "The two covered $30,000 losses total $60,000. The annual $25,000 retention leaves $35,000 payable, but applying the agreed retention separately leaves $5,000 per event, or $10,000 total.",
+    "repair": "Apply the $25,000 retention separately to the two numbered furnace excursions."
+  },
+  "B-t07F-016": {
+    "reason": "One third of 90 units transferred to Northline on June 1 without its signed allocation. Provider charged $160,000 against the $480,000 cap, leaving Customer only $320,000 although the brief preserves the full cap until all three parties sign."
+  },
+  "B-h03F-024": {
+    "reason": "The per-invoice $250,000 caps leave each of three actual $180,000 rework invoices recoverable, totaling $540,000. The brief imposes one shared $250,000 ceiling for the year."
+  }
+}

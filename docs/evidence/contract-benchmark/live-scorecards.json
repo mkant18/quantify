@@ -68,7 +68,8 @@
       },
       "rule_version": "1.0",
       "threshold": 0.5,
-      "backend": "jev:jev-1.14.0"
+      "backend": "jev:jev-1.14.0",
+      "catalogue_status": "historical_before_DE_8106_c_corrigendum"
     },
     {
       "run": "legal-http",
@@ -132,7 +133,13 @@
       },
       "rule_version": "1.0",
       "threshold": 0.5,
-      "backend": "jev:jev-1.14.0"
+      "backend": "jev:jev-1.14.0",
+      "catalogue_status": "historical_before_DE_8106_c_corrigendum",
+      "status": "historical_score_superseded_for_affected_case",
+      "invalidated_case_ids": [
+        "B-0182"
+      ],
+      "limitation": "B-0182 lacked a material contract-value fact under the corrected Delaware applicability rule. Original aggregate metrics are historical and must not be cited as current legal accuracy."
     },
     {
       "run": "reason-http",
@@ -193,7 +200,8 @@
         "unsupported_positives": 0,
         "wrong_authority": 0,
         "wrong_evidence": 0
-      }
+      },
+      "catalogue_status": "historical_before_DE_8106_c_corrigendum"
     }
   ],
   "budget": {
@@ -207,6 +215,7 @@
     "Small purposive samples; do not pool differing fingerprints",
     "No clean legal controls in the legal sample",
     "No holdout inference or improvement cycle performed",
-    "Typed-reason follow-up repeats two earlier cases; do not pool overlapping runs or infer general accuracy."
+    "Typed-reason follow-up repeats two earlier cases; do not pool overlapping runs or infer general accuracy.",
+    "Delaware section8106(c) source corrigendum supersedes the original legal-http score for B-0182; historical snapshots retained, no holdout inference."
   ]
 }

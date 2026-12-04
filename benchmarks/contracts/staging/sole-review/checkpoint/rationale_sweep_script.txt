@@ -1,0 +1,48 @@
+import json, re
+from pathlib import Path
+base = Path("benchmarks/contracts")
+manifest = json.loads((base/"manifest.json").read_text(encoding="utf-8"))
+rows = {g:{x["id"]:x for p in files for line in (base/p).read_text(encoding="utf-8").splitlines() for x in [json.loads(line)]} for g,files in manifest["files"].items()}
+flags = []
+revised = set()
+id_pat = re.compile(r"\b(?:[A-Z]{2,8}-\d[A-Z0-9]{0,8}|[A-Z]{2,8}\d{2,6})\b")
+amount_pat = re.compile(r"\$\s*(\d[\d,]*(?:\.\d+)?)")
+clause_pat = re.compile(r"\bc(?:lause)?\s*(\d+)\b",re.IGNORECASE)
+for cid,review in rows["reviews"].items():
+    if "documented_review_revision" not in review["checks"]:
+        continue
+    revised.add(cid)
+    raw = rows["inputs"][cid]
+    context = json.dumps({k:raw[k] for k in ("text","facts","brief","client_side","jurisdiction")},ensure_ascii=False)
+    clauses = raw["text"].split("\n\n")
+    clause_bounds = []
+    pos=0
+    for cl in clauses:
+        clause_bounds.append((pos,pos+len(cl)))
+        pos+=len(cl)+2
+    issues=[]
+    for label in rows["gold"][cid]["labels"]:
+        focal=int(label["clause_id"][1:])
+        for k in ("reason","repair"):
+            value=label[k]
+            for s in id_pat.findall(value):
+                if s not in context:
+                    issues.append((k,"identifier",s))
+            for money in amount_pat.findall(value):
+                if money.replace(",","") not in context.replace(",",""):
+                    issues.append((k,"amount",money))
+            for n in clause_pat.findall(value):
+                if int(n)>len(clauses):
+                    issues.append((k,"absent_paragraph_reference",n))
+        intervals=[(span["start"],span["end"]) for span in label["evidence"]]
+        if intervals and 1<=focal<=len(clause_bounds):
+            pmin,pmax=clause_bounds[focal-1]
+            if not any(s<pmax and e>pmin for s,e in intervals):
+                issues.append(("evidence","outside_focal_paragraph",label["clause_id"]))
+    if issues:
+        flags.append({"id":cid,"issues":issues})
+dest = base/"staging"/"sole-review"
+dest.mkdir(exist_ok=True)
+(dest/"prior-revision-reference-flags.json").write_text(json.dumps(flags,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+print(len(revised),"revised records scanned,",len(flags),"flagged")
+print(json.dumps(flags,ensure_ascii=False))

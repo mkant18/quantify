@@ -1,0 +1,12 @@
+{
+  "id": "DE_8106_C",
+  "jurisdiction": "DE",
+  "title": "10 Del. C. § 8106(c), contractual limitations for certain written agreements",
+  "url": "https://delcode.delaware.gov/title10/c081/",
+  "pinpoint": "§ 8106(c)",
+  "rule_summary": "The specified limitations period in a written contract involving at least USD 100,000 can govern despite § 2-725 when the action is brought before twenty years from accrual.",
+  "applicability": "Written agreements involving at least USD 100,000 that specify their limitations period. The benchmark's Delaware Article 2 limitations cases stipulate total written contract value below that threshold.",
+  "exceptions": "The text preserves the separate property-insurance provision in subsection (b). The benchmark covers the ordinary goods-sale branch below the threshold.",
+  "effective_version": "Added by 79 Del. Laws, ch. 353, § 1, effective August 1, 2014; Delaware Code Online text accessed December 3, 2026.",
+  "accessed_on": "2026-12-03"
+}

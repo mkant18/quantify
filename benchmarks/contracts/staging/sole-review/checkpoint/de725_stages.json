@@ -1,0 +1,10 @@
+[
+  [
+    "staging/b-fresh/tune-de-8106.inputs.jsonl",
+    "staging/b-fresh/tune-de-8106.gold.private.jsonl"
+  ],
+  [
+    "staging/b-fresh/holdout-de-8106.inputs.jsonl",
+    "staging/b-fresh/holdout-de-8106.gold.private.jsonl"
+  ]
+]

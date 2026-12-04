@@ -1,0 +1,182 @@
+[
+  [
+    "B-0182",
+    "c1",
+    "present",
+    "The five-year term runs from ordinary accrual and exceeds the 48-month default for these chiller goods."
+  ],
+  [
+    "B-0184",
+    "c1",
+    "present",
+    "The original order fixes six years from delivery for a warranty expressly limited to tender condition, two years beyond the ordinary four-year period."
+  ],
+  [
+    "B-0186",
+    "c1",
+    "present",
+    "The original vacuum-oven agreement permits filing within eight years from accrual. A separate post-filing objection requirement does not shorten that stated filing window."
+  ],
+  [
+    "B-0188",
+    "c1",
+    "present",
+    "The first unpaid installment accrued on January 31, 2021. Three years from the final installment's January 31, 2023 due date allows five years from that first accrual."
+  ],
+  [
+    "B-0190",
+    "c1",
+    "present",
+    "The first-delivery clock sets January 10, 2027 as the deadline for a defect on the final shipment tendered November 30, 2026. Only 41 days remain after accrual."
+  ],
+  [
+    "B-0607",
+    "c1",
+    "present",
+    "The rail defect existed at August 15 tender. Adding 180 days to the September 10 return election leaves substantially less than a year after accrual."
+  ],
+  [
+    "B-0608",
+    "c1",
+    "present",
+    "The seam defect accrued at August 2021 tender. Five years from the January 2023 allocation statement extends the window beyond four years after accrual."
+  ],
+  [
+    "B-0609",
+    "c1",
+    "present",
+    "The milling-head defect was present at February 20, 2022 tender. The fixed December 31, 2030 deadline is later than February 20, 2026."
+  ],
+  [
+    "B-0610",
+    "c1",
+    "present",
+    "The milling-head claim accrued February 20. The May 20 holdback draw plus 90 days leaves about six months after accrual, below the one-year minimum."
+  ],
+  [
+    "B-0611",
+    "c1",
+    "present",
+    "An original rider starts the nine-month clock on the December 20, 2022 stock-reservation release, before January 10, 2023 tender. The affected unit's breach therefore has less than nine months from accrual."
+  ],
+  [
+    "B-0612",
+    "c1",
+    "present",
+    "The laminate bond defect accrued at January 10, 2023 tender. Starting the four-year clock at the January 15, 2025 carrier-subrogation closeout extends it beyond the ordinary limit."
+  ],
+  [
+    "B-0614",
+    "c1",
+    "present",
+    "The tile defect accrued at October 2022 delivery. Measuring five years from the December 2024 rebate statement extends the period beyond four years after the breach."
+  ],
+  [
+    "B-0643",
+    "c1",
+    "absent",
+    "Nine months from the May 20, 2022 holdback draw ends February 20, 2023, exactly one year from the February 20, 2022 warranty breach at tender."
+  ],
+  [
+    "B-t08F-002",
+    "c1",
+    "present",
+    "The January 10, 2026 tender controls accrual of the delivery-condition claim. Ten months from February 1 energization ends December 1, before a full year passes."
+  ],
+  [
+    "B-t08F-004",
+    "c1",
+    "present",
+    "The January 10 tender accrued the milling-head warranty breach. Ten months from January 30 report receipt ends November 30, short of the first anniversary of accrual."
+  ],
+  [
+    "B-t08F-006",
+    "c1",
+    "present",
+    "The vacuum-oven defect accrued February 10 at tender. The March 15 replacement denial plus 180 days cuts off filing before a year from accrual."
+  ],
+  [
+    "B-t08F-008",
+    "c1",
+    "present",
+    "The final installment's own tender on January 31, 2023 controls accrual. Ten months from its February 3 acceptance inspection ends before the next January 31."
+  ],
+  [
+    "B-t08F-010",
+    "c1",
+    "present",
+    "The defective final mixer shipment accrued at its November 30, 2026 tender. Six months from that last shipment is below the one-year floor."
+  ],
+  [
+    "B-t08F-013",
+    "c1",
+    "present",
+    "The explicit three-season germination promise requires waiting for the final-season test on October 1, 2024. The third delivery anniversary is the same date, leaving no filing time after accrual."
+  ],
+  [
+    "B-t08F-014",
+    "c1",
+    "present",
+    "Seller treated the pre-tender repudiation as breach on April 1, 2022. The July 1 resale date plus five years allows more than four years, even if accrual were measured from scheduled April 15 performance."
+  ],
+  [
+    "B-t08F-044",
+    "c1",
+    "absent",
+    "The explicit future-performance warranty makes discovery during the March 2026 test the operative accrual event. The clause gives four years from that accrual."
+  ],
+  [
+    "B-h02-007",
+    "c1",
+    "present",
+    "The guaranteed relay load test both revealed the future-performance failure and produced its report on February 1, 2026. Ninety days from that event gives less than one year after accrual."
+  ],
+  [
+    "B-h02-008",
+    "c1",
+    "present",
+    "The seal-jaw misalignment was present at January 10, 2020 tender, and no warranty promises future performance. The first full-line audit was June 30, 2022. Five years from that audit goes past January 10, 2024."
+  ],
+  [
+    "B-h02-009",
+    "c1",
+    "present",
+    "The controller housing defect accrued at March 1, 2020 tender. The November 15, 2019 registration trigger plus ten months gives only about six and a half months after tender; no later tolling agreement applies."
+  ],
+  [
+    "B-h02-010",
+    "c1",
+    "present",
+    "The RC-19 delivery-condition defect accrued at March 1, 2020 tender. The January 15, 2023 discovery plus five years exceeds the default filing window, with no later signed tolling agreement."
+  ],
+  [
+    "B-h02-011",
+    "c1",
+    "present",
+    "The April 1, 2022 tender controls the existing HC-77 defect. Sixty days after the December 1, 2022 report ends before April 1, 2023; the mandatory repair review supplied no new tender."
+  ],
+  [
+    "B-h02-012",
+    "c1",
+    "present",
+    "The existing HC-77 defect accrued April 1, 2022 on original tender. The later December 1, 2024 appeal decision resets the deadline five years out, past four years from the original breach."
+  ],
+  [
+    "B-h02-013",
+    "c1",
+    "present",
+    "The affected harness lot is CH-2 and accrued at its January 10, 2022 tender. Ten months from the January 8 carrier handoff record ends November 8, before the one-year statutory floor."
+  ],
+  [
+    "B-h02-014",
+    "c1",
+    "present",
+    "Seller's unpaid CH-1 price accrued when payment became due February 9, 2021. The fifth anniversary of the January 10, 2021 first shipment falls after February 9, 2025."
+  ],
+  [
+    "B-h02-042",
+    "c1",
+    "absent",
+    "The explicit operation guarantee makes the February 1, 2026 test and report the accrual point. Exactly one year from that date meets the ordinary minimum."
+  ]
+]

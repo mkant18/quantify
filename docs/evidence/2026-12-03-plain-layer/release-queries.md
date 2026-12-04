@@ -110,3 +110,19 @@ begin; set local role anon; select 'anon' as role, count(*) as rows_visible from
 ```
 
 role anon, rows_visible 0 (with the one row above in the table).
+
+## Step 4: production after the redeploy (01:43 UTC)
+
+```
+vercel inspect https://quantify-demo-one.vercel.app
+id dpl_CsAgocGkkhBz8qp4HxVEFXCCaLAA   target production   status Ready   url https://quantify-demo-plt1xce3r-mk-e590.vercel.app
+
+curl -s https://quantify-demo-one.vercel.app/api/health      (three times)
+{"status":"ok","repo":"postgres","write_gated":true,"type_model":{"bundled":true,"canary_ok":true,"canary":"Cap On Liability","score":0.875},"embeddings":"hosted"}   HTTP 200
+
+curl -s https://quantify-demo-one.vercel.app/ | grep -o 'assets/index-[A-Za-z0-9_-]*\.js'
+assets/index-BuM3Ie9y.js
+
+curl -s -o /dev/null -w "%{http_code}" https://quantify-demo-one.vercel.app/api/pattern/999999999
+404
+```

@@ -7,8 +7,8 @@ compiling (the skip message was also seen once), not by a committed test.
 
 `eafff3f` is the last commit that touches code, tests or scripts (`git diff 4c87dc5 eafff3f` outside this folder:
 `api/main.py`, `api/tests/test_trace_api.py`, and two sentences in `docs/setup/run-trace.md` brought up to date after
-the release). Every commit after `eafff3f` is this packet only. Production runs `4c87dc5`, so it does not have the
-wave 2c fix (section 11).
+the release). Every commit after `eafff3f` is this packet only. Production was redeployed from this code at 01:42 UTC, so it
+has the wave 2c fix (section 11, step 4).
 
 Release (section 11), each step done after Michael's yes on 2026-12-04 UTC: migration 0009 applied to hosted Supabase
 and confirmed there; production deployed by CLI from this worktree; one paid live `/analyze` run and its stored row
@@ -228,7 +228,9 @@ Not verified:
 - The Word add-in (receives the new fields; shows nothing new).
 - An unexpected error (HTTP 500): the stored trace for that path has a unit test only, and the response carries no trace.
   A 503 carries `run_id` and `plain` but not the trace.
-- The wave 2c fix (`eafff3f`) is not in production, which runs `4c87dc5`. What the Vercel Python runtime itself
+- The paid live check ran on the first production build (code `4c87dc5`); it was not repeated on the redeployed
+  build (code `eafff3f`), because one paid check was agreed. The two builds differ only in how an unhandled error is
+  logged. What the Vercel Python runtime itself
   prints on a 500 was not observed, before or after: the function log was not read. The local check used uvicorn
   through the same `api/index.py` entry.
 - `worker/embed_app.py` (a separate FastAPI app, the embedding worker) has no such guard: an unhandled error there
@@ -456,7 +458,8 @@ digit rule, a dropped sentence in the design doc).
 
 ## 11. Release (2026-12-04 UTC)
 
-Production was deployed from code `4c87dc5` and does not include the wave 2c fix (`eafff3f`, unhandled API errors no longer print exception text) until it is redeployed.
+Production was first deployed from code `4c87dc5` (step 2), and the one paid live check (step 3) ran on that build.
+After the wave 2c fix it was redeployed from code `eafff3f` (step 4), which is what it runs now.
 
 Each step ran only after Michael's explicit yes to that step. Nothing else was changed: no Vercel variable or setting,
 no other table, no merge.
@@ -512,3 +515,12 @@ with their full stop) and for `postgres`, `password`, `sk-`, `Bearer`, `api key`
 | `09-live-contract.png` | The live site after the one run: "We checked 4 clauses. 2 are flagged for a closer look and 2 are not.", the three plain tiles, "Names, dates and amounts" with Parties "None found", Dates "January 1, 2027 (agreement date)", Amounts "$250,000", then four cards: "Nothing flagged" for 1. Term, "Change of control" and "Cap on liability" each with "Confidence: High", the made-up-figures notice and the pattern line, and "Nothing flagged" for 4. Cafeteria | response 200; one card per clause; each card's headline, text and chip equal the response; notice contains "made up" where the response has one; no detail open. Asserted after the image was taken: exactly one `/analyze` sent |
 
 Launcher's own reruns on the pushed head before the release: 379 passed, 0 skipped; the three check scripts ok; build ok.
+
+**Step 4, production redeploy with the wave 2c fix, 01:42:09 to 01:42:53.** After Michael's yes to this redeploy:
+`vercel deploy --prod --yes` from this worktree at `40e5c3f`, whose code equals `eafff3f`. Deployment
+`dpl_CsAgocGkkhBz8qp4HxVEFXCCaLAA` (`quantify-demo-plt1xce3r-mk-e590.vercel.app`), serving at
+`https://quantify-demo-one.vercel.app`. Confirmed there at 01:43: `vercel inspect` on the production URL shows that
+deployment id, target production, Ready; `/api/health` three times: 200, `status ok`, `repo postgres`,
+`canary_ok true`, `embeddings hosted`; the page still serves `assets/index-BuM3Ie9y.js` (the web build did not change);
+an unknown pattern id still answers 404. No paid request was sent to this build, and no 500 was provoked on it, so the
+new log line was not seen in the Vercel log.

@@ -190,7 +190,16 @@
       "stored_row_found": true,
       "clause_text_or_secret_in_stored_row": false,
       "screenshot": "09-live-contract.png",
-      "saved": "live-check.json"
+      "saved": "live-check.json",
+      "ran_on": "the first production build, dpl_5XKv1eSDhxTRipUEsPe835zuAgAS (code 4c87dc5)"
+    },
+    "production_redeploy": {
+      "utc": "2026-12-04T01:42:53Z",
+      "deployment": "dpl_CsAgocGkkhBz8qp4HxVEFXCCaLAA",
+      "from_head": "40e5c3f (code equals eafff3f)",
+      "health": "200 ok, repo postgres, canary_ok true, embeddings hosted (3 of 3)",
+      "bundle": "assets/index-BuM3Ie9y.js",
+      "paid_requests_to_this_build": 0
     }
   }
 }

@@ -23,7 +23,13 @@ AUTHORIZED_EXTRA_DEV_QUERIES_SHA256 = "a978e25cd9fddab1a704061b7553576297bce3f78
 AUTHORIZED_EXTRA_DEV_OVERLAY_SHA256 = "1f3af2c965868ebf44f02bcc4c48d18321c196dae7e93be0097085a3296b8e1a"
 HERE = Path(__file__).resolve()
 DEFAULT_MARKER = HERE.parents[1] / "docs" / "evidence" / "2026-12-04-wording" / "challenge.started"
+DEFAULT_RESUME_MARKER = HERE.parents[1] / "docs" / "evidence" / "2026-12-04-wording" / "challenge-resumed.started"
 ARM_MARKER_BASE = HERE.parents[1] / "docs" / "evidence" / "2026-12-04-wording"
+DEFAULT_CHALLENGE_ATTEMPTS = ARM_MARKER_BASE / "paired-challenge-attempts"
+DEFAULT_RESUME_HISTORY = ARM_MARKER_BASE / "challenge-resume-history.json"
+DEFAULT_PREVIOUS_LOCK = ARM_MARKER_BASE / "challenge-lock.json"
+DEFAULT_REPAIRED_LOCK = ARM_MARKER_BASE / "challenge-lock-repaired.json"
+RESUME_EVALUATOR_FILES = {"eval/wording_eval.py", "eval/test_wording_eval.py"}
 DEFAULT_OVERLAY = HERE.parent / "wording_label_overlay.json"
 DEFAULT_EXTRA_OVERLAY = HERE.parent / "wording_extra_dev_overlay.json"
 DEFAULT_EXTRA_QUERIES = HERE.parent / "wording_extra_dev.json"
@@ -38,6 +44,11 @@ EXPECTED_SPLIT_COUNTS = {
 
 def _sha_bytes(value: bytes) -> str:
     return hashlib.sha256(value).hexdigest()
+
+
+def _ids_digest(ids: list[str]) -> str:
+    compact = json.dumps(sorted(ids), ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return _sha_bytes(compact)
 
 
 def _challenge_file_hashes(query_path: Path, overlay_path: Path) -> tuple[str, str]:
@@ -56,6 +67,52 @@ def _create_once_marker(path: Path, payload: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("x", encoding="utf-8") as stream:
         json.dump(payload, stream, sort_keys=True)
+
+
+def _validate_resumable_attempt_state(previous_lock: dict, previous_marker: dict,
+                                      attempts_path: Path, arm_marker_paths: list[Path],
+                                      resume_paths: list[Path]) -> None:
+    if (previous_marker.get("lock_sha256") != api_eval.digest(previous_lock)
+            or previous_marker.get("queries_sha256") != previous_lock.get("queries_sha256")):
+        raise RuntimeError("Original challenge marker does not match its lock")
+    if not attempts_path.is_dir() or any(attempts_path.iterdir()):
+        raise RuntimeError("Resume requires the original challenge attempts directory to remain empty")
+    if any(path.exists() for path in arm_marker_paths):
+        raise RuntimeError("Resume is forbidden after either challenge arm marker exists")
+    if any(path.exists() for path in resume_paths):
+        raise RuntimeError("Resume artifacts already exist; refusing another campaign migration")
+
+
+def _resume_source_identity(snapshot: dict) -> dict:
+    keys = ("role", "source_root", "head", "source_files", "source_sha256", "configuration", "index",
+            "models", "permanent_data_read_only", "logging", "provider_credentials", "api_module",
+            "application_modules")
+    return {key: snapshot[key] for key in keys}
+
+
+def _verify_resume_only_delta(previous_lock: dict, current: dict) -> list[str]:
+    for role in ("baseline", "candidate"):
+        old, new = previous_lock[role], current[role]
+        if _resume_source_identity(old) != _resume_source_identity(new):
+            raise RuntimeError(f"Resume cannot change frozen {role} application, model, index or configuration")
+        old_files, new_files = old["evaluator_files"], new["evaluator_files"]
+        changed = {name for name in set(old_files) | set(new_files) if old_files.get(name) != new_files.get(name)}
+        if not changed or not changed <= RESUME_EVALUATOR_FILES:
+            raise RuntimeError(f"Resume permits verifier-only evaluator edits; changed files: {sorted(changed)}")
+        if old["runner_sha256"] != new["runner_sha256"]:
+            raise RuntimeError("Resume cannot modify the shared API evaluator runner")
+    changed = {name for name in set(previous_lock["candidate"]["evaluator_files"])
+               | set(current["candidate"]["evaluator_files"])
+               if previous_lock["candidate"]["evaluator_files"].get(name)
+               != current["candidate"]["evaluator_files"].get(name)}
+    return sorted(changed)
+
+
+def _marker_path_for_lock(lock: dict) -> Path:
+    expected = DEFAULT_RESUME_MARKER if lock.get("resume") else DEFAULT_MARKER
+    if Path(lock.get("marker_path", str(DEFAULT_MARKER))).resolve() != expected.resolve():
+        raise RuntimeError("Challenge lock selects an unexpected create-once marker path")
+    return expected
 
 
 def _verify_frozen_snapshot(expected: dict, actual: dict, role: str) -> None:
@@ -83,10 +140,12 @@ def _verify_module_provenance(modules: dict, root: Path, source_files: dict,
 
 def _challenge_worker_preflight(lock_path: Path | None, query_path: Path, overlay_path: Path,
                                 role: str, modes: tuple[str, ...],
-                                marker_path: Path = DEFAULT_MARKER) -> tuple[dict, dict]:
+                                marker_path: Path | None = None) -> tuple[dict, dict]:
     if lock_path is None or not lock_path.is_file():
         raise RuntimeError("Challenge worker requires a frozen lock")
     lock = json.loads(lock_path.read_text(encoding="utf-8"))
+    if lock.get("resume"):
+        _validate_resume_history(lock, require_unstarted=False)
     if (lock.get("split") != "challenge"
             or lock.get("queries_path") != str(query_path.resolve())
             or lock.get("label_overlay_path") != str(overlay_path.resolve())
@@ -96,9 +155,12 @@ def _challenge_worker_preflight(lock_path: Path | None, query_path: Path, overla
     if (lock.get("queries_sha256") != query_hash
             or lock.get("label_overlay_sha256") != overlay_hash):
         raise RuntimeError("Challenge worker bytes differ from the frozen lock")
-    if not marker_path.is_file():
+    expected_marker = _marker_path_for_lock(lock)
+    if marker_path is not None and marker_path.resolve() != expected_marker.resolve():
+        raise RuntimeError("Challenge worker marker path differs from its frozen lock")
+    if not expected_marker.is_file():
         raise RuntimeError("Challenge worker has no parent create-once marker")
-    marker = json.loads(marker_path.read_text(encoding="utf-8"))
+    marker = json.loads(expected_marker.read_text(encoding="utf-8"))
     if marker.get("lock_sha256") != api_eval.digest(lock):
         raise RuntimeError("Challenge worker has no matching parent create-once marker")
     expected = lock.get(role)
@@ -208,7 +270,7 @@ def _read_queries(path: Path, overlay_path: Path, split: str) -> tuple[str, str,
     expected_rows = {"dev": 12, "challenge": 12, "extra_dev": 3}[split]
     if len(seen_ids) != expected_rows:
         raise ValueError(f"The {split} wording allocation is fixed at {expected_rows} semantic examples")
-    if split == "challenge" and api_eval.digest(sorted(seen_ids)) != AUTHORIZED_CHALLENGE_IDS_SHA256:
+    if split == "challenge" and _ids_digest(list(seen_ids)) != AUTHORIZED_CHALLENGE_IDS_SHA256:
         raise ValueError("Challenge query IDs differ from the authorized reserved set")
     expected_polarities = EXPECTED_SPLIT_COUNTS[split]
     raw_polarities = {polarity: sum(query["polarity"] == polarity for query in rows) for polarity in POLARITIES}
@@ -481,6 +543,7 @@ def _lock_record(baseline: dict, candidate: dict, query_path: Path, overlay_path
         "modes": list(modes),
         "endpoints": ["/score", "/analyze"],
         "challenge_status": "unopened-content-hash-only",
+        "marker_path": str(DEFAULT_MARKER.resolve()),
     }
 
 
@@ -514,11 +577,173 @@ def freeze_challenge(args) -> None:
                       "challenge_content": "not parsed"}, sort_keys=True))
 
 
+def freeze_challenge_resume(args) -> None:
+    baseline_root, candidate_root = Path(args.baseline_root), Path(args.candidate_root)
+    previous_lock_path = Path(args.resume_preflight).resolve()
+    lock_path = Path(args.lock).resolve()
+    query_path, overlay_path = Path(args.queries).resolve(), Path(args.overlay).resolve()
+    modes = api_eval.parse_modes(args.modes)
+    if modes != api_eval.DEFAULT_MODES:
+        raise ValueError("Resumed challenge requires the original fixed modes")
+    if previous_lock_path != DEFAULT_PREVIOUS_LOCK.resolve() or lock_path != DEFAULT_REPAIRED_LOCK.resolve():
+        raise ValueError("Resume must preserve the original lock and write challenge-lock-repaired.json")
+    if (query_path.drive.upper() != "M:" or overlay_path.drive.upper() != "M:"
+            or lock_path.drive.upper() != "M:"):
+        raise ValueError("Challenge resume artifacts must stay on M:")
+    if not query_path.is_file() or not overlay_path.is_file():
+        raise FileNotFoundError("Challenge resume requires the original authorized dataset and overlay")
+    _assert_clean_application(candidate_root.resolve())
+    previous_lock_bytes = previous_lock_path.read_bytes()
+    previous_lock = json.loads(previous_lock_bytes)
+    previous_marker_path = DEFAULT_MARKER
+    previous_marker_bytes = previous_marker_path.read_bytes()
+    previous_marker = json.loads(previous_marker_bytes)
+    arm_markers = [ARM_MARKER_BASE / "challenge-baseline.started",
+                   ARM_MARKER_BASE / "challenge-candidate.started"]
+    _validate_resumable_attempt_state(
+        previous_lock, previous_marker, DEFAULT_CHALLENGE_ATTEMPTS, arm_markers,
+        [DEFAULT_RESUME_HISTORY, DEFAULT_RESUME_MARKER, lock_path],
+    )
+    if previous_lock.get("queries_path") != str(query_path) or previous_lock.get("label_overlay_path") != str(overlay_path):
+        raise RuntimeError("Resume dataset paths must match the original challenge lock")
+    if previous_lock.get("modes") != list(modes) or previous_lock.get("endpoints") != ["/score", "/analyze"]:
+        raise RuntimeError("Resume request plan must match the original challenge lock")
+    query_hash, overlay_hash = _challenge_file_hashes(query_path, overlay_path)
+    if (previous_lock.get("queries_sha256") != query_hash
+            or previous_lock.get("label_overlay_sha256") != overlay_hash):
+        raise RuntimeError("Resume challenge bytes differ from the original approved lock")
+    if Path(previous_lock.get("marker_path", str(DEFAULT_MARKER))).resolve() != DEFAULT_MARKER.resolve():
+        raise RuntimeError("Original lock does not use the preserved original marker")
+
+    baseline = _snapshot_subprocess(baseline_root, "baseline")
+    candidate = _snapshot_subprocess(candidate_root, "candidate")
+    current = _lock_record(baseline, candidate, query_path, overlay_path, modes)
+    changed_files = _verify_resume_only_delta(previous_lock, current)
+    if (_snapshot_subprocess(baseline_root, "baseline") != baseline
+            or _snapshot_subprocess(candidate_root, "candidate") != candidate):
+        raise RuntimeError("Application, model, index or evaluator changed during resume preflight")
+
+    history = {
+        "schema_version": 1,
+        "event": "verifier-only resume after pre-request ID-digest failure",
+        "challenge_requests_previously_sent": 0,
+        "previous_lock_path": str(previous_lock_path),
+        "previous_lock_sha256": _sha_bytes(previous_lock_bytes),
+        "previous_marker_path": str(previous_marker_path.resolve()),
+        "previous_marker_sha256": _sha_bytes(previous_marker_bytes),
+        "previous_marker": previous_marker,
+        "previous_attempts_path": str(DEFAULT_CHALLENGE_ATTEMPTS.resolve()),
+        "previous_attempts_empty": True,
+        "previous_arm_markers_absent": True,
+        "preserved_candidate_head": candidate["head"],
+        "preserved_candidate_source_sha256": candidate["source_sha256"],
+        "previous_evaluator_sha256": previous_lock["candidate"]["evaluator_sha256"],
+        "repaired_evaluator_sha256": candidate["evaluator_sha256"],
+        "changed_evaluator_files": changed_files,
+        "dataset_sha256": query_hash,
+        "overlay_sha256": overlay_hash,
+    }
+    history_bytes = (json.dumps(history, indent=2, sort_keys=True) + "\n").encode("utf-8")
+    record = {
+        **current,
+        "challenge_status": "single-resume-after-zero-request-verifier-failure",
+        "marker_path": str(DEFAULT_RESUME_MARKER.resolve()),
+        "resume": {
+            "kind": "verifier-only-preflight-resume",
+            "history_path": str(DEFAULT_RESUME_HISTORY.resolve()),
+            "history_sha256": _sha_bytes(history_bytes),
+            "previous_lock_path": str(previous_lock_path),
+            "previous_lock_sha256": history["previous_lock_sha256"],
+            "previous_marker_path": str(previous_marker_path.resolve()),
+            "previous_marker_sha256": history["previous_marker_sha256"],
+            "previous_attempts_path": str(DEFAULT_CHALLENGE_ATTEMPTS.resolve()),
+            "marker_path": str(DEFAULT_RESUME_MARKER.resolve()),
+            "changed_evaluator_files": changed_files,
+        },
+    }
+    with DEFAULT_RESUME_HISTORY.open("xb") as stream:
+        stream.write(history_bytes)
+    with lock_path.open("x", encoding="utf-8") as stream:
+        json.dump(record, stream, indent=2, sort_keys=True)
+        stream.write("\n")
+    print(json.dumps({"lock": str(lock_path), "history": str(DEFAULT_RESUME_HISTORY.resolve()),
+                      "queries_sha256": query_hash, "overlay_sha256": overlay_hash,
+                      "challenge_content": "hash-only; not parsed"}, sort_keys=True))
+
+
+def _validate_resume_history(lock: dict, *, require_unstarted: bool) -> None:
+    resume = lock.get("resume")
+    if not isinstance(resume, dict) or resume.get("kind") != "verifier-only-preflight-resume":
+        raise RuntimeError("Invalid resumed challenge lock")
+    if (Path(resume.get("history_path", "")).resolve() != DEFAULT_RESUME_HISTORY.resolve()
+            or Path(resume.get("previous_lock_path", "")).resolve() != DEFAULT_PREVIOUS_LOCK.resolve()
+            or Path(resume.get("previous_marker_path", "")).resolve() != DEFAULT_MARKER.resolve()
+            or Path(resume.get("previous_attempts_path", "")).resolve() != DEFAULT_CHALLENGE_ATTEMPTS.resolve()
+            or Path(resume.get("marker_path", "")).resolve() != DEFAULT_RESUME_MARKER.resolve()):
+        raise RuntimeError("Resume lock references unexpected custody paths")
+    previous_lock_bytes = DEFAULT_PREVIOUS_LOCK.read_bytes()
+    previous_lock = json.loads(previous_lock_bytes)
+    if _sha_bytes(previous_lock_bytes) != resume.get("previous_lock_sha256"):
+        raise RuntimeError("Original challenge lock changed after resume approval")
+    previous_marker_bytes = DEFAULT_MARKER.read_bytes()
+    previous_marker = json.loads(previous_marker_bytes)
+    if _sha_bytes(previous_marker_bytes) != resume.get("previous_marker_sha256"):
+        raise RuntimeError("Original challenge marker changed after resume approval")
+    if (previous_marker.get("lock_sha256") != api_eval.digest(previous_lock)
+            or previous_marker.get("queries_sha256") != previous_lock.get("queries_sha256")):
+        raise RuntimeError("Original challenge marker no longer matches its lock")
+    if (previous_lock.get("queries_sha256") != AUTHORIZED_CHALLENGE_QUERIES_SHA256
+            or previous_lock.get("label_overlay_sha256") != AUTHORIZED_CHALLENGE_OVERLAY_SHA256):
+        raise RuntimeError("Original challenge lock is not for the authorized reserved bytes")
+    history_bytes = DEFAULT_RESUME_HISTORY.read_bytes()
+    if _sha_bytes(history_bytes) != resume.get("history_sha256"):
+        raise RuntimeError("Resume history artifact changed")
+    history = json.loads(history_bytes)
+    if (history.get("previous_lock_sha256") != resume.get("previous_lock_sha256")
+            or history.get("previous_marker_sha256") != resume.get("previous_marker_sha256")
+            or history.get("previous_marker") != previous_marker
+            or history.get("challenge_requests_previously_sent") != 0
+            or history.get("previous_attempts_empty") is not True
+            or history.get("previous_arm_markers_absent") is not True):
+        raise RuntimeError("Resume history does not preserve the verified zero-request preflight state")
+    if DEFAULT_CHALLENGE_ATTEMPTS.exists() and any(DEFAULT_CHALLENGE_ATTEMPTS.iterdir()):
+        raise RuntimeError("Original challenge attempts appeared after resume preflight")
+    arm_markers = [ARM_MARKER_BASE / "challenge-baseline.started",
+                   ARM_MARKER_BASE / "challenge-candidate.started"]
+    if require_unstarted and any(path.exists() for path in arm_markers):
+        raise RuntimeError("Resume is forbidden after either challenge arm marker exists")
+    changed_files = _verify_resume_only_delta(previous_lock, lock)
+    if changed_files != resume.get("changed_evaluator_files"):
+        raise RuntimeError("Evaluator changes differ from the recorded verifier-only repair")
+    if (history.get("changed_evaluator_files") != changed_files
+            or history.get("previous_evaluator_sha256") != previous_lock["candidate"]["evaluator_sha256"]
+            or history.get("repaired_evaluator_sha256") != lock["candidate"]["evaluator_sha256"]
+            or history.get("dataset_sha256") != previous_lock.get("queries_sha256")
+            or history.get("overlay_sha256") != previous_lock.get("label_overlay_sha256")
+            or history.get("preserved_candidate_head") != lock["candidate"]["head"]
+            or history.get("preserved_candidate_source_sha256") != lock["candidate"]["source_sha256"]):
+        raise RuntimeError("Resume history does not match the repaired lock fingerprints")
+    marker_path = _marker_path_for_lock(lock)
+    if require_unstarted:
+        if marker_path.exists():
+            raise RuntimeError("The one-time resumed challenge marker already exists")
+    else:
+        marker = json.loads(marker_path.read_text(encoding="utf-8"))
+        if (marker.get("lock_sha256") != api_eval.digest(lock)
+                or marker.get("queries_sha256") != lock.get("queries_sha256")):
+            raise RuntimeError("Resumed challenge marker does not match the repaired lock")
+
+
 def _validate_challenge_lock(args, baseline: dict, candidate: dict, modes: tuple[str, ...]) -> dict:
     query_path = Path(args.queries)
     lock_path = Path(args.lock)
     lock = json.loads(lock_path.read_text(encoding="utf-8"))
     current = _lock_record(baseline, candidate, query_path, Path(args.overlay), modes)
+    if lock.get("resume"):
+        _validate_resume_history(lock, require_unstarted=True)
+        current["challenge_status"] = lock["challenge_status"]
+        current["marker_path"] = str(DEFAULT_RESUME_MARKER.resolve())
+        current["resume"] = lock["resume"]
     if lock != current:
         raise RuntimeError("Challenge freeze lock mismatch; no challenge queries were parsed or submitted")
     return lock
@@ -631,10 +856,11 @@ def run(args) -> None:
     else:
         preflight_path = Path(args.lock).resolve()
     if split == "challenge":
-        marker = DEFAULT_MARKER
-        marker.parent.mkdir(parents=True, exist_ok=True)
-        with marker.open("x", encoding="utf-8") as stream:
-            json.dump({"lock_sha256": api_eval.digest(lock), "queries_sha256": lock["queries_sha256"]}, stream)
+        marker = _marker_path_for_lock(lock)
+        payload = {"lock_sha256": api_eval.digest(lock), "queries_sha256": lock["queries_sha256"]}
+        if lock.get("resume"):
+            payload["previous_lock_sha256"] = lock["resume"]["previous_lock_sha256"]
+        _create_once_marker(marker, payload)
     # The lock and one-time marker are established before challenge bytes are parsed.
     query_sha, overlay_sha, examples, exclusions = _read_queries(
         Path(args.queries), overlay_path, split)
@@ -694,6 +920,7 @@ def _parse_args(argv=None):
     p.add_argument("--output")
     p.add_argument("--modes", default=",".join(api_eval.DEFAULT_MODES))
     p.add_argument("--lock")
+    p.add_argument("--resume-preflight")
     p.add_argument("--freeze-challenge", action="store_true")
     p.add_argument("--extra-dev", action="store_true",
                    help="Run the separately budgeted three-query development lane")
@@ -743,10 +970,15 @@ def main(argv=None):
         with output.open("x", encoding="utf-8") as stream:
             json.dump(result, stream, indent=2, default=str)
     elif args.freeze_challenge:
-        if not all((args.baseline_root, args.candidate_root, args.queries, args.lock)):
-            raise ValueError("Challenge freeze requires both roots, --queries and --lock")
-        freeze_challenge(args)
+        if not all((args.baseline_root, args.candidate_root, args.queries, args.overlay, args.lock)):
+            raise ValueError("Challenge freeze requires both roots, --queries, --overlay and --lock")
+        if args.resume_preflight:
+            freeze_challenge_resume(args)
+        else:
+            freeze_challenge(args)
     else:
+        if args.resume_preflight:
+            raise ValueError("--resume-preflight is only valid with --freeze-challenge")
         if not all((args.baseline_root, args.candidate_root, args.queries, args.split, args.output)):
             raise ValueError("Paired run requires both roots, --queries, --split and --output")
         if args.split == "challenge" and not args.lock:

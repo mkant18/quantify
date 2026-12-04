@@ -25,6 +25,23 @@ Reserved evaluation is bound to approved dataset/overlay hashes, source/configur
 
 The final report identifies which result versions were selected. Earlier versions and failures are retained deliberately. The generic fallback was rejected for forbidden Kamco and unjudged MetLife retrieval; its results must not be pooled with the bounded candidate.
 
+Recompute the compact report without any model/API calls:
+
+```powershell
+& $py docs/evidence/2026-12-04-wording/summarize_results.py
+```
+
+The reserved campaign's first preflight stopped before API inference because the query-ID digest used a different JSON serializer from the authored digest. `REPAIR.md` documents the repair. The application remained at `e355a47`; only the verifier and its structural tests changed. A linked lock recorded evaluator SHA256 `bb85c43d9053e7de32b64a0d6776a1b1123db64eb39638418ef89624bce258c0`. The executed recovery commands below are historical reproduction details, **not instructions to remove markers or obtain another fresh challenge**:
+
+```powershell
+& $py -m eval.wording_eval --freeze-challenge --resume-preflight docs/evidence/2026-12-04-wording/challenge-lock.json --baseline-root 'M:/Coding_Projects/quantify/.worktrees/audit-antigravity-tuning' --candidate-root 'M:/Coding_Projects/quantify/.worktrees/wording-retrieval' --queries docs/evidence/2026-12-04-wording/reserved/queries.json --overlay docs/evidence/2026-12-04-wording/reserved/label_overlay.json --lock docs/evidence/2026-12-04-wording/challenge-lock-repaired.json
+& $py -m eval.wording_eval --split challenge --baseline-root 'M:/Coding_Projects/quantify/.worktrees/audit-antigravity-tuning' --candidate-root 'M:/Coding_Projects/quantify/.worktrees/wording-retrieval' --queries docs/evidence/2026-12-04-wording/reserved/queries.json --overlay docs/evidence/2026-12-04-wording/reserved/label_overlay.json --lock docs/evidence/2026-12-04-wording/challenge-lock-repaired.json --output docs/evidence/2026-12-04-wording/paired-challenge-resumed.json
+```
+
+Keep the original lock/marker, linked lock/history, resumed parent marker and both arm markers. The reserved inputs were parsed only after the original application lock. The original failed preflight made no endpoint/model calls; a verifier repair does not reset exposure or establish a fresh campaign. The final evidence commit may advance Git HEAD without changing the application bytes recorded in the lock. Hashes in the locks refer to exact working-tree bytes on this Windows checkout; validate source/dataset fingerprints before comparing a new exposed rerun. CRLF normalization can change a raw hash without changing source semantics and must not be silently ignored.
+
+`artifact-manifest.json` records SHA256 and Git blob IDs for the versioned evidence in this folder, excluding itself. These are hashes of Git blob bytes, read with `git cat-file blob <blob-id>`, rather than a claim that every checkout uses identical line endings. The custody JSON and markers explicitly disable Git text conversion; their raw hashes must match the locks. For a whitespace check that recognizes these preserved CRLF endings, use `git -c core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol diff --check`.
+
 For a local viewer, launch separate terminals from this worktree and its web directory:
 
 ```powershell

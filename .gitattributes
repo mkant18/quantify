@@ -8,3 +8,6 @@ eval/new_queries.json -text
 eval/full_contracts.json -text
 eval/wording*.json -text
 docs/evidence/2026-12-04-wording/reserved/*.json -text
+# These custody records contain hashes of one another's exact bytes.
+docs/evidence/2026-12-04-wording/challenge*.json -text
+docs/evidence/2026-12-04-wording/*.started -text

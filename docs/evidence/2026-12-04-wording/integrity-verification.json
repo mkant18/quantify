@@ -1,0 +1,19 @@
+{
+  "application_commit": "e355a47e1e3d955f1c6fba1df1efa2765581ead7",
+  "application_sha256": "db7fb366e30654240e6bc9585b12c59182503818f20c6b55ac123f56e2f40304",
+  "evaluator_sha256": "bb85c43d9053e7de32b64a0d6776a1b1123db64eb39638418ef89624bce258c0",
+  "checks": {
+    "candidate_application_matches_frozen_hash": true,
+    "candidate_evaluator_matches_repaired_hash": true,
+    "baseline_head_unchanged": true,
+    "baseline_clean": true,
+    "baseline_application_unchanged": true,
+    "baseline_original_final_lock_unchanged": true,
+    "original_challenge_lock_bytes_preserved": true,
+    "original_parent_marker_preserved": true,
+    "resume_history_matches_lock": true,
+    "original_attempts_directory_still_empty": true,
+    "completed_campaign_markers_present": true
+  },
+  "scope": "Read-only hashes/status checks after completed challenge and UI journeys; no additional inference."
+}

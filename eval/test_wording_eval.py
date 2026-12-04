@@ -4,7 +4,7 @@ import json
 import hashlib
 from pathlib import Path
 
-from eval.api_eval import normalize_analyze
+from eval.api_eval import digest, normalize_analyze
 from eval.prepare_cohort import published_references
 import pytest
 
@@ -12,8 +12,11 @@ from eval.wording_eval import (
     _challenge_file_hashes,
     _challenge_worker_preflight,
     _create_once_marker,
+    _ids_digest,
     _read_queries,
     _row_metrics,
+    _validate_resumable_attempt_state,
+    _verify_resume_only_delta,
     _verify_frozen_snapshot,
     _verify_module_provenance,
 )
@@ -129,6 +132,8 @@ def test_challenge_worker_requires_parent_marker_even_with_lock(tmp_path, monkey
     lock_path.write_text(json.dumps(lock), encoding="utf-8")
     monkeypatch.setattr("eval.wording_eval._challenge_file_hashes",
                         lambda *_args: ("approved-query-hash", "approved-overlay-hash"))
+    monkeypatch.setattr("eval.wording_eval._marker_path_for_lock",
+                        lambda _lock: tmp_path / "missing-marker.json")
 
     with pytest.raises(RuntimeError, match="no parent create-once marker"):
         _challenge_worker_preflight(lock_path, queries, overlay, "candidate",
@@ -142,6 +147,77 @@ def test_challenge_marker_is_create_once(tmp_path):
 
     with pytest.raises(FileExistsError):
         _create_once_marker(marker, {"lock_sha256": "locked"})
+
+
+def test_compact_reserved_id_digest_matches_authoring_ledger():
+    ids = [f"wc_{index:03d}" for index in range(1, 13)]
+
+    assert _ids_digest(ids) == "925beb66ce7fef5b26c602f82a76dc33a52ac25a0c6f4fb55a2dcf4a1d442711"
+
+
+def test_resume_is_refused_after_any_challenge_arm_started(tmp_path):
+    previous_lock = {"queries_sha256": "queries"}
+    previous_marker = {"lock_sha256": "", "queries_sha256": "queries"}
+    previous_marker["lock_sha256"] = digest(previous_lock)
+    attempts = tmp_path / "attempts"
+    attempts.mkdir()
+    baseline_marker = tmp_path / "challenge-baseline.started"
+    candidate_marker = tmp_path / "challenge-candidate.started"
+    baseline_marker.touch()
+
+    with pytest.raises(RuntimeError, match="after either challenge arm marker exists"):
+        _validate_resumable_attempt_state(previous_lock, previous_marker, attempts,
+                                          [baseline_marker, candidate_marker],
+                                          [tmp_path / "history.json", tmp_path / "repaired.json"])
+
+
+def test_resume_is_refused_when_original_attempt_directory_has_artifacts(tmp_path):
+    previous_lock = {"queries_sha256": "queries"}
+    previous_marker = {"lock_sha256": digest(previous_lock), "queries_sha256": "queries"}
+    attempts = tmp_path / "attempts"
+    attempts.mkdir()
+    (attempts / "request.jsonl").write_text("fixture", encoding="utf-8")
+
+    with pytest.raises(RuntimeError, match="attempts directory to remain empty"):
+        _validate_resumable_attempt_state(previous_lock, previous_marker, attempts,
+                                          [tmp_path / "baseline.started", tmp_path / "candidate.started"],
+                                          [tmp_path / "history.json", tmp_path / "repaired.json"])
+
+
+def test_resume_accepts_only_verifier_file_delta_with_frozen_application(tmp_path):
+    def snapshot(role, changed=False):
+        return {
+            "role": role,
+            "source_root": f"M:/source/{role}",
+            "head": "frozen-head",
+            "source_files": {"api/main.py": "app-hash"},
+            "source_sha256": "app-hash",
+            "configuration": {"SPEND_CAP_USD": "0"},
+            "index": {"reference": "index-hash"},
+            "models": {"sha256": "model-hash"},
+            "permanent_data_read_only": True,
+            "logging": "temporary",
+            "provider_credentials": "removed",
+            "api_module": f"M:/source/{role}/api/main.py",
+            "application_modules": {"api.main": {"sha256": "app-hash"}},
+            "evaluator_files": {
+                "eval/api_eval.py": "stable-runner",
+                "eval/wording_eval.py": "new-verifier" if changed else "old-verifier",
+                "eval/test_wording_eval.py": "new-test" if changed else "old-test",
+            },
+            "runner_sha256": "stable-runner",
+        }
+
+    previous = {"baseline": snapshot("baseline"), "candidate": snapshot("candidate")}
+    current = {"baseline": snapshot("baseline", True), "candidate": snapshot("candidate", True)}
+
+    assert _verify_resume_only_delta(previous, current) == [
+        "eval/test_wording_eval.py", "eval/wording_eval.py"
+    ]
+
+    current["candidate"]["source_sha256"] = "different-application"
+    with pytest.raises(RuntimeError, match="cannot change frozen candidate application"):
+        _verify_resume_only_delta(previous, current)
 
 
 def test_frozen_snapshot_rejects_source_drift():

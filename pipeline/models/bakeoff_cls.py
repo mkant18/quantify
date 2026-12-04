@@ -138,8 +138,8 @@ def main(argv=None):
             try:
                 p, secs, usage = run_presence(b, items, 1 if b == "laya" else a.workers)
             except BackendUnavailable as e:
-                print(f"{b}: skipped: {e}")
-                res[b] = {"skipped": str(e)}
+                print(f"{b}: skipped: {type(e).__name__}")
+                res[b] = {"skipped": type(e).__name__}
                 continue
             res[b] = {**presence_scores([it["present"] for it in items], p), "seconds_per_item": round(secs / len(items), 4), "usage": usage}
             print(b, res[b], flush=True)
@@ -160,8 +160,8 @@ def main(argv=None):
             else:
                 pred, secs, usage = run_systemone(b, texts, labels, 1 if b == "laya" else a.workers)
         except BackendUnavailable as e:
-            print(f"{b}: skipped: {e}")
-            res[b] = {"skipped": str(e)}
+            print(f"{b}: skipped: {type(e).__name__}")
+            res[b] = {"skipped": type(e).__name__}
             continue
         l2i = {l: i for i, l in enumerate(labels)}
         m = encoder_cls.metrics([l2i[g] for g in gold], [l2i.get(p, -1) for p in pred])

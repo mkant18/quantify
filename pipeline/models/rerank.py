@@ -31,16 +31,35 @@ def _need(repo: str):
 
 
 class BGEReranker:
-    def __init__(self, name: str, max_len: int = 1024, batch: int = 16):
+    def __init__(self, name: str, max_len: int = 1024, batch: int = 16, device=None, revision=None):
         _need(BGE)
         import torch
         from sentence_transformers import CrossEncoder
-        self.name, self.batch = name, batch
-        dev = "cuda" if torch.cuda.is_available() else "cpu"
-        self.m = CrossEncoder(BGE, device=dev, max_length=max_len, model_kwargs={"torch_dtype": torch.float16 if dev == "cuda" else torch.float32})
+        self.name, self.batch, self.max_len = name, batch, max_len
+        dev = device or ("cuda" if torch.cuda.is_available() else "cpu")
+        self.m = CrossEncoder(BGE, device=dev, max_length=max_len, revision=revision, local_files_only=True,
+                              model_kwargs={"torch_dtype": torch.float16 if dev == "cuda" else torch.float32})
+        if device == "cpu":
+            parameter = next(self.m.parameters())
+            if parameter.device.type != "cpu" or parameter.dtype != torch.float32:
+                raise BackendUnavailable("BGE CPU evaluation requires float32 weights on CPU")
 
     def score(self, query, docs):
         return np.asarray(self.m.predict([(query, d) for d in docs], batch_size=self.batch, show_progress_bar=False), dtype=np.float32)
+
+
+    def pair_lengths(self, query, docs):
+        """Count input and special tokens, capped at one above the limit so truncation is observable."""
+        encoded = self.m.tokenizer([query] * len(docs), docs, truncation=True, padding=False,
+                                   max_length=self.max_len + 1, return_attention_mask=False)
+        return [len(seq) for seq in encoded["input_ids"]]
+
+    def logits(self, query, docs):
+        """Uncalibrated model output. Existing benchmark callers retain score()'s activation."""
+        import torch
+        values = self.m.predict([(query, doc) for doc in docs], batch_size=self.batch, show_progress_bar=False,
+                                activation_fn=torch.nn.Identity())
+        return np.asarray(values, dtype=np.float32).reshape(-1)
 
 
 class QwenReranker:

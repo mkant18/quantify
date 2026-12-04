@@ -451,12 +451,13 @@ class PgRepo(MemoryRepo):
         self._est, self._est_at, self._lookups = None, 0.0, {}
         self._analogies, self._analogies_at = None, 0.0
         self._reference_policy = os.getenv("QUANTIFY_RETRIEVAL_POLICY", "frozen")
-        if self._reference_policy not in {"frozen", "simple"}:
+        if self._reference_policy not in {"frozen", "simple", "bge"}:
             raise ValueError("Unknown reference retrieval policy")
         self._reference_index = None
         if self._reference_policy != "frozen":
-            from .reference_index import IndexCache
+            from .reference_index import IndexCache, ReferenceReranker
             self._reference_index = IndexCache()
+            self._reference_reranker = ReferenceReranker() if self._reference_policy == "bge" else None
         self._encoder = None
         self._roberta_encoder = None
         self._gliner = None
@@ -680,11 +681,10 @@ class PgRepo(MemoryRepo):
         from pipeline.link.patterns import normalise
 
         try:
-            rows, identity = ri.inventory(items)
+            rows, identity, allowed = ri.request_inventory(items, spend._RUN.get())
         except ValueError as exc:
             return [], False, [str(exc) if str(exc) in {"reference_identity_conflict", "reference_inventory_over_limit"}
                                 else "reference_inventory_invalid"]
-        allowed = {key for key, _, _ in rows}
         results = [r for r in previous if (r["case_key"], r["clause_id"]) in allowed]
         problems = ["incomplete_reviewed_metadata"] if len(rows) != len(items) else []
         if not rows:
@@ -692,7 +692,8 @@ class PgRepo(MemoryRepo):
         emb = self._paid_embedder()
         if not isinstance(emb, Local) or getattr(emb, "name", None) != "qwen3-0.6b":
             return results, False, problems + ["local_qwen3_embedder_required"]
-        if not ri.admit_clause(spend._RUN.get()):
+        maximum = ri.BGE_MAX_CLAUSES if self._reference_reranker else ri.MAX_CLAUSES
+        if not ri.admit_clause(spend._RUN.get(), maximum):
             return results, False, problems + ["reference_budget_exhausted"]
         try:
             index = self._reference_index.get(os.getenv("QUANTIFY_REFERENCE_INDEX"),
@@ -709,14 +710,30 @@ class PgRepo(MemoryRepo):
         except (ValueError, TypeError) as exc:
             raise _unavailable("embedding", "reviewed-reference scoring failed", exc) from exc
 
+        basis, priority = "reviewed_reference_fields", "support"
+        if self._reference_reranker:
+            basis, priority = "reviewed_reference_cross_encoder", "bge_support"
+            for *_, evidence in ranking:
+                evidence["accepted"] = False
+            try:
+                with trace.timed("reference_reranker", model="bge-reranker-v2-m3", max_tokens=ri.BGE_MAX_TOKENS,
+                                 device="cpu", dtype="float32", activation="identity", batch=ri.BGE_BATCH):
+                    problems.extend(self._reference_reranker.assess(text, candidates, spend._RUN.get()))
+            except (RuntimeError, ImportError, OSError, ValueError, MemoryError) as exc:
+                problems.append("reference_reranker_unavailable")
+                trace.step("reference_reranker_failure", error_class=type(exc).__name__)
         kept = {r["case_key"] for r in results}
         admitted = sorted((r for r in candidates if r[3]["accepted"]),
-                          key=lambda r: (-r[3]["support"], -r[0], r[1]))
+                          key=lambda r: (-r[3][priority], -r[0], r[1]))
         for similarity, (key, _), item, evidence in admitted:
             if len(results) >= limit:
                 break
             if key not in kept:
-                results.append(self._precedent_output(item, similarity, "reviewed_reference_fields"))
+                hit = self._precedent_output(item, similarity, basis)
+                if self._reference_reranker:
+                    hit["reranker_logit"] = round(evidence["bge_support"], 4)
+                    hit["reranker_evidence_gap"] = round(evidence["bge_gap"], 4)
+                results.append(hit)
                 kept.add(key)
         trace.step("reviewed_reference_candidates", policy=self._reference_policy, index_inventory=identity,
                    depth_per_lane=ri.DEPTH, candidate_count=len(candidates), reported_depth_per_lane=min(12, len(ranking)),
@@ -785,7 +802,7 @@ class PgRepo(MemoryRepo):
         if self._reference_index is not None:
             from . import reference_index as ri
             try:
-                rows, source = ri.inventory(items)
+                rows, source, _ = ri.request_inventory(items, spend._RUN.get())
                 index = self._reference_index.get(os.getenv("QUANTIFY_REFERENCE_INDEX"),
                                                   os.getenv("QUANTIFY_REFERENCE_INDEX_SHA256"), rows, source)
             except (OSError, KeyError, ValueError):

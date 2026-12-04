@@ -24,7 +24,7 @@ SPLITS = ("prepare-index", "wording_dev", "extra_dev", "dev", "val")
 ENV = {**ae.SETTINGS, "CUDA_VISIBLE_DEVICES": "-1", "HF_HUB_DISABLE_TELEMETRY": "1",
        "HF_HUB_CACHE": str(Path(ae.SETTINGS["HF_HOME"]) / "hub"),
        "TOKENIZERS_PARALLELISM": "false", "OMP_NUM_THREADS": "4", "MKL_NUM_THREADS": "4"}
-POLICIES = ("frozen", "simple")
+POLICIES = ("frozen", "simple", "bge")
 DEPLOYMENT = ("requirements.txt", "vercel.json", "vercel-build.sh", ".env.example", "web/index.html",
               "web/vite.config.ts", "web/eslint.config.js", "web/tsconfig.json", "web/tsconfig.app.json",
               ".gitattributes", ".gitignore", "web/package-lock.json", "api/requirements.txt")
@@ -83,6 +83,9 @@ def application(root):
 def evaluator():
     from eval.prepare_cohort import RESEARCH_FILES, RESEARCH_DIR
     paths = [ROOT / "eval" / n for n in EVAL_FILES]
+    # Bind the active local launcher and browser verification helpers as they are introduced.
+    paths.extend(p for p in (ROOT / "eval").glob("implementation_*")
+                 if p.is_file() and p.suffix in {".py", ".mjs", ".ps1"})
     paths.extend(RESEARCH_DIR / n for n in RESEARCH_FILES)
     # Only named exposed overlays belong in this runner. Reserved custody stores are unreachable.
     files = {p.relative_to(ROOT).as_posix(): ae.file_hash(p) for p in paths}
@@ -142,6 +145,21 @@ def readonly_index():
         return ae.index_fingerprint(conn)
 
 
+def bge_fingerprint():
+    revision = "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+    directory = Path(ENV["HF_HUB_CACHE"]) / "models--BAAI--bge-reranker-v2-m3" / "snapshots" / revision
+    files = {p.name: ae.file_hash(p) for p in sorted(directory.glob("*")) if p.is_file()}
+    required = {"config.json", "model.safetensors", "sentencepiece.bpe.model", "special_tokens_map.json",
+                "tokenizer_config.json", "tokenizer.json"}
+    if required - files.keys() or directory.joinpath("model.safetensors").stat().st_size != 2271071852:
+        raise ValueError("incomplete pinned BGE snapshot")
+    return {"repo": "BAAI/bge-reranker-v2-m3", "revision": revision, "snapshot": str(directory),
+            "files": files, "sha256": ae.digest(files), "device": "cpu", "dtype": "float32",
+            "token_limit": 512, "batch": 2, "raw_logits": True, "truncated_pairs": "abstain",
+            "license": "Apache-2.0", "card": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
+            "libraries": {p: importlib.metadata.version(p) for p in ("huggingface-hub", "safetensors")}}
+
+
 def snapshot(split, ids, modes, policy, index, directory):
     if split not in SPLITS or policy not in POLICIES or not modes or tuple(modes) != ae.parse_modes(",".join(modes)):
         raise ValueError("invalid evaluation configuration")
@@ -159,13 +177,14 @@ def snapshot(split, ids, modes, policy, index, directory):
     db = readonly_index()
     if models != historical["models"] or db != historical["index"]:
         raise ValueError("installed model or reviewed database inventory mismatch")
-    packages = {p: importlib.metadata.version(p) for p in historical["packages"]}
+    packages = {p: importlib.metadata.version(p) for p in (*historical["packages"], "psutil")}
     return {"schema": 1, "directory": str(directory), "split": split, "ids": ids, "modes": modes,
             "policy": policy, "prepared_index": safe_index(index), "baseline": baseline,
             "candidate": application(ROOT), "historical_evaluator_sha256": HISTORICAL_EVALUATOR,
             "frozen_application_commit": BASE_COMMIT, "evaluator": evaluator(), "database_index": db,
             "models": models, "python": {"path": sys.executable, "version": sys.version},
             "packages": packages, "platform": sysconfig.get_platform(), "environment": ENV,
+            "reranker": bge_fingerprint() if policy == "bge" else None,
             "network": "loopback connections only; database read only; provider credentials removed",
             "vectors": {"model": "Qwen/Qwen3-Embedding-0.6B", "dimensions": 1024, "normalization": "L2",
                         "query_mode": "doc", "device": "CPU", "model_dtype": "float32", "max_tokens": 1024},

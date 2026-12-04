@@ -35,6 +35,28 @@ def test_reference_rank_keeps_alternatives_and_unknown_differences():
         ri.rank(rows, ri.LoadedIndex({}, vectors), np.zeros(1024))
 
 
+def test_reranker_uses_independent_evidence_and_abstains_on_truncation(monkeypatch):
+    class Model:
+        def pair_lengths(self, query, docs):
+            return [513 if doc == "long" else 10 for doc in docs]
+
+        def logits(self, query, docs):
+            return np.array([0.6 if "Reviewed similarity basis" in doc else
+                             (0.7 if doc == "confounder" else -1.0) for doc in docs])
+
+    ranker = ri.ReferenceReranker()
+    ranker.model = Model()
+    entries = [item("a", 1), item("b", 2), item("c", 3)]
+    entries[1]["material_differences"] = "confounder"
+    entries[2]["material_differences"] = "long"
+    candidates = [(0.7, ri.reference_key(it), it, {"accepted": True}) for it in entries]
+    assert ranker.assess("0", candidates, None) == ["reference_reranker_truncated"]
+    outcomes = [r[3] for r in candidates]
+    assert [r["accepted"] for r in outcomes] == [True, False, False]
+    assert outcomes[-1]["bge_gap"] is None and outcomes[-1]["difference_tokens_capped"] == 513
+    assert outcomes[0]["bge_support"] == outcomes[1]["bge_support"]
+
+
 def test_browser_parts_share_bounded_work():
     seen = 0
     for part in range(1, 10):
@@ -68,7 +90,8 @@ def test_index_round_trip_checks_bytes_source_and_order(tmp_path, monkeypatch):
         ri.build([a, b], Local(), path)
 
 
-def test_real_routes_return_multiple_reviewed_candidates_even_after_family_abstains(monkeypatch):
+@pytest.mark.parametrize("policy", ["simple", "bge"])
+def test_real_routes_return_multiple_reviewed_candidates_even_after_family_abstains(monkeypatch, policy):
     from fastapi.testclient import TestClient
     from api import main
     from api.repo import PgRepo
@@ -81,9 +104,18 @@ def test_real_routes_return_multiple_reviewed_candidates_even_after_family_absta
             return np.stack([unit(1.0) for _ in texts])
 
     monkeypatch.setattr(embed, "Local", Local)
-    monkeypatch.setenv("QUANTIFY_RETRIEVAL_POLICY", "simple")
+    monkeypatch.setenv("QUANTIFY_RETRIEVAL_POLICY", policy)
     repo = PgRepo(None, embedder=Local())
     records = [item("a", 1), item("a", 2), item("b", 3)]
+    records[0]["material_differences"] = "confounder"
+    if policy == "bge":
+        class CrossEncoder:
+            def pair_lengths(self, query, docs):
+                return [10] * len(docs)
+
+            def logits(self, query, docs):
+                return np.array([1.0 if "Issue:" in doc else 2.0 if doc == "confounder" else 0.0 for doc in docs])
+        repo._reference_reranker.model = CrossEncoder()
     for record in records:
         record.update({k: "fixture" for k in ("case_name", "court", "docket", "decision_date", "holding", "limitations")})
         record["amounts"] = []

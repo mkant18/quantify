@@ -68,7 +68,10 @@ def request_row(client, conn, example, endpoint, mode, first):
     spend = result.get("spend") or {}
     if (spend.get("calls") or 0) != 0 or spend.get("cost_usd", 0) not in (None, 0, 0.0, "0"):
         raise RuntimeError("unexpected paid accounting in isolated run")
-    return {"id": example["id"], "group_id": example["group_id"], "task": example["task"],
+    import psutil
+    memory = psutil.Process().memory_info()
+    return {"process_rss_bytes": memory.rss, "process_peak_working_set_bytes": getattr(memory, "peak_wset", None),
+            "id": example["id"], "group_id": example["group_id"], "task": example["task"],
             "lane": example.get("evaluation_lane"), "mechanism": example.get("mechanism"),
             "polarity": example.get("polarity"), "mode": mode, "endpoint": endpoint,
             "input_sha256": ae.digest(example["input"]), "expected": example["expected"],

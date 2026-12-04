@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 import threading
+import time
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -16,16 +17,22 @@ FIELDS = ("composite", "issue", "basis", "quote", "differences")
 DEPTH = 6
 MAX_ROWS = 128
 MAX_CLAUSES = 32
+BGE_REVISION = "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+BGE_MAX_TOKENS = 512
+BGE_BATCH = 2
+BGE_MAX_CLAUSES = 4
+BGE_MIN_LOGIT = 0.0
+BGE_MIN_DIFFERENCE = 0.0
 
 
-def admit_clause(run):
+def admit_clause(run, maximum=MAX_CLAUSES):
     if run is None:
         return True
     contract = run.trace.contract or {}
     part, parts = contract.get("part") or 1, contract.get("parts") or 1
     if not 1 <= part <= parts:
         return False
-    quotient, extra = divmod(MAX_CLAUSES, parts)
+    quotient, extra = divmod(maximum, parts)
     allowance = quotient + int(part <= extra)
     used = getattr(run, "_reference_clauses", 0)
     if used >= allowance:
@@ -84,6 +91,17 @@ def inventory(items):
     fingerprint = digest([(key, fields, {k: v for k, v in item.items() if not k.startswith("_") and k != "embedding"})
                           for key, fields, item in eligible])
     return eligible, fingerprint
+
+
+def request_inventory(items, run):
+    cached = getattr(run, "_reviewed_reference_rows", None)
+    if cached is not None and cached[0] is items:
+        return cached[1]
+    rows, source = inventory(items)
+    value = rows, source, {key for key, _, _ in rows}
+    if run is not None:
+        run._reviewed_reference_rows = items, value
+    return value
 
 
 def model_revision():
@@ -155,6 +173,59 @@ class IndexCache:
                     vectors = validate_vectors(index["vectors"], (len(rows), len(FIELDS), 1024))
             self.value, self.identity = LoadedIndex(metadata, vectors), identity
             return self.value
+
+
+class ReferenceReranker:
+    """Serialize one resident CPU model. Missing or truncated pairs cannot qualify a reference."""
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.model = None
+
+    def assess(self, query, candidates, run):
+        documents = []
+        pairs = []
+        for _, _, item, evidence in candidates:
+            support = reviewed_fields(item)[0]
+            differences = item["material_differences"]
+            documents.extend((support, differences))
+            pairs.append((evidence, support, differences))
+            evidence.update(accepted=False, bge_support=None, bge_differences=None, bge_gap=None)
+        unique = list(dict.fromkeys(documents))
+        if not unique:
+            return []
+        if not self.lock.acquire(timeout=0.5):
+            return ["reference_reranker_busy"]
+        try:
+            # A single model batch is nonpreemptible. Reserve the host's remaining time for reporting.
+            if run and time.time() - run.started >= 65:
+                return ["reference_reranker_time_limit"]
+            if self.model is None:
+                from pipeline.models.rerank import BGEReranker
+                self.model = BGEReranker("bge-reranker-v2-m3", max_len=BGE_MAX_TOKENS, batch=BGE_BATCH,
+                                         device="cpu", revision=BGE_REVISION)
+            lengths = dict(zip(unique, self.model.pair_lengths(query, unique), strict=True))
+            complete = [doc for doc in unique if lengths[doc] <= BGE_MAX_TOKENS]
+            problems = ["reference_reranker_truncated"] if len(complete) < len(unique) else []
+            scores = {}
+            for start in range(0, len(complete), BGE_BATCH):
+                if run and time.time() - run.started >= 65:
+                    problems.append("reference_reranker_time_limit")
+                    break
+                batch = complete[start:start + BGE_BATCH]
+                values = self.model.logits(query, batch)
+                if len(values) != len(batch) or not np.isfinite(values).all():
+                    return ["reference_reranker_invalid"]
+                scores.update(zip(batch, map(float, values)))
+            for evidence, support, differences in pairs:
+                score, difference = scores.get(support), scores.get(differences)
+                evidence.update(bge_support=score, bge_differences=difference,
+                                support_tokens_capped=lengths[support], difference_tokens_capped=lengths[differences])
+                if score is not None and difference is not None:
+                    gap = score - difference
+                    evidence.update(bge_gap=gap, accepted=score >= BGE_MIN_LOGIT and gap > BGE_MIN_DIFFERENCE)
+            return problems
+        finally:
+            self.lock.release()
 
 
 def rank(rows, index, query, clause_type=None, depth=DEPTH):

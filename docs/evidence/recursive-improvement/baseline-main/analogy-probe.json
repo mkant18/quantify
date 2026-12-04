@@ -1,0 +1,51 @@
+{
+  "recorded": "2026-12-04",
+  "base_commit": "8a9e4e5618aede1e4238e1d7deda9525328b27a9",
+  "probe": "pipeline/link/analogy_probe.py, uncommitted on top of base_commit when run",
+  "environment": "no provider keys, no EMBED_API_URL, HF_HUB_OFFLINE=1, local Postgres (shared container)",
+  "clause_pattern_count": 166,
+  "self_test_same_shell": {
+    "repo": "postgres",
+    "top1": "12 of 12",
+    "abstain": "4 of 4",
+    "null_similarity": 0,
+    "dangling_edges": 0
+  },
+  "id_alignment": {
+    "link_clause_ids_in_db": "19 of 19 distinct",
+    "link_quotes_found_in_db_text": "20 of 20"
+  },
+  "counts": {
+    "repo": "postgres",
+    "links_total": 20,
+    "rejected_total": 6,
+    "handled_types": 7,
+    "links_in_handled_types": 9,
+    "links_matched": 7,
+    "links_type_agree": 7,
+    "links_abstained": 13,
+    "rejected_text_found": 6,
+    "rejected_matched": 1,
+    "rejected_abstained": 5,
+    "null_similarity": 0
+  },
+  "note": "Counts only; no rates. Links are matched on the research clause_quote; rejected clauses on clause_instance.text by id. One clause id is both a published link (one case) and a rejected link (another case). The plan does not say which direction is worse for the rejected counts.",
+  "rule_13": {
+    "decided": "2026-12-04, delegated by Michael to this session",
+    "not_worse_means": {
+      "links_matched": "not below 7",
+      "links_type_agree": "not below 7",
+      "null_similarity": "stays 0",
+      "rejected_text_found": "stays 6 (the probe could read every rejected clause)",
+      "repo": "postgres"
+    },
+    "report_only": [
+      "rejected_matched",
+      "rejected_abstained",
+      "links_abstained",
+      "links_in_handled_types",
+      "handled_types"
+    ],
+    "why": "A rejected link says a clause is not analogous to one named case. The matcher returns a wording family, not a case, so a rejected clause matching or not matching a family is neither right nor wrong. Gating on it would reward the matcher for abstaining on text it should recognise, which hurts both the demo and the real system. The published links are the only labelled positives, so only they gate."
+  }
+}

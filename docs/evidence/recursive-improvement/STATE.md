@@ -18,18 +18,20 @@ Updated 2026-12-04. Branch `claude/ri-phase6-analogy-probe` (worktree `.worktree
 - Rule 13: which direction is "worse" for the rejected-clause counts (plan is silent).
 - Run env: owner `.venv` python; HF_HOME, HF_HUB_OFFLINE=1, QUANTIFY_DATA_DIR set; pytest needs `--basetemp`.
 
-## Michael's answers, 2026-12-04 (second message)
-- Branch pushed to origin on his go-ahead (no PR asked for).
-- Phase 3 cap: $10 total, no call cap. Ledger name: he expects it "in the supabase"; the plan's ledger is a file
-  (`pipeline/eval/budget.py`, one per campaign cache directory, hard $5 ceiling each, `--max-calls` default 60), so a name is still needed.
-- Phases 4 and 5: approved. Still need step 0, phase 3 thresholds, and the detector session's hand-off of `pipeline/defects.py`.
+## Update 2026-12-04, after "Can you not figure it out and get through this?"
+Read as reversing decision 2: this session did step 0.
+- **Step 0**: PR 8, branch `claude/ri-step0-benchmark-subset` (worktree `.worktrees/ri-step0`). validate ok (1,560 records); pytest 443 passed, 1 failed (ONNX), 0 skipped. Five API-dependent tests removed from `test_contract_eval.py`.
+- **Phase 2 / 2b**: PR 9, branch `claude/ri-phase2-gate` (worktree `.worktrees/ri-gate`), stacked on PR 8. `gate.py`, `test_eval_gate.py` (10 tests), `splits.json` (150 / 300 / 800), `dev-fast-gold.jsonl`. pytest 453 passed, 1 failed, 0 skipped. Packet: `VERIFY-phase2.md` on that branch.
+- **Not started**: phase 3 (plan: gate must be on origin/main first; ledger names not confirmed), phases 4 and 5.
 
-## Waiting on Michael (checked against origin/main 8a9e4e5, 2026-12-04)
-1. Step 0 is still not on main and there are no open PRs. Either the benchmark owner's session does `step0-brief.md`, or Michael reverses decision 2 and tells this session to do it.
-2. Campaign ledger name (a directory name), and whether $10 means two $5 ledgers.
-3. Rule 13 direction for the rejected-clause counts.
-4. Rest of phase 6 (retrieval evaluator): needs `eval/` from `origin/codex/improve-wording-retrieval` merged to main.
+## Waiting on Michael
+1. Merge PR 8, then PR 9 (then this branch's phase 6 files, if wanted, by a PR).
+2. Yes to the ledger names: `ri-campaign-2026-12-04` (campaign, $5 ceiling in code) and `ri-repeat-2026-12-04` ($1, 300 calls). $10 total means a second campaign ledger later.
+3. Rule 13 direction for rejected-clause counts.
+4. Detector hand-off of `pipeline/defects.py` (decision 3): the benchmark owner's session has not confirmed.
 
-## Next action after step 0 lands
-Cut a new branch from the new origin/main; run `python -m pipeline.eval validate`; write `splits.json` and `dev-fast-gold.jsonl`;
-add `pipeline/eval/gate.py` and `pipeline/tests/test_eval_gate.py`; re-record the pytest baseline on that main.
+## Next action after the merges
+New branch from origin/main; re-record pytest baseline on the merge commit; phase 3: run unchanged detector on dev-fast and val
+(`python -m pipeline.eval run --split tune --ids ... --cache <campaign dir outside checkouts> --budget-usd ... --max-calls ...`),
+30-case repeat under the second ledger, write `gate-thresholds.json`.
+

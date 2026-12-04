@@ -42,7 +42,7 @@ Not applicable. No test or code was added or changed.
 | Mocked where the real thing could run | none. Jev cross-check did not run because no key was set, by design |
 | Silent fallbacks | none. Scorecard build asserts `repo == "postgres"` and numeric similarities |
 | Config diverging from production | Local embedder and full-precision Legal-BERT, not the hosted embedder and int8 ONNX model that production uses |
-| Files changed beyond the request | only this folder, uncommitted |
+| Files changed beyond the request | only this folder; committed as d429e8e (6 files, all in this folder) and merged to main by PR 6 (merge commit 0772834) |
 | Requirements not done | none |
 
 ## 6. Not verified

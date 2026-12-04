@@ -26,6 +26,10 @@ import { FlagCard } from './components/FlagCard'
 import { GraphView } from './components/GraphView'
 import { HowToUse } from './components/HowToUse'
 
+// api/plain.py NOTICE, with "for flagged clauses" in place of "for this clause".
+const CONTRACT_NOTICE =
+  'The dispute and loss figures for flagged clauses are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision.'
+
 function FailureBlock({ err, context = 'check' }: { err: unknown; context?: 'check' | 'page' }) {
   const f = failureText(err, context)
   return (
@@ -262,6 +266,12 @@ function DraftAnalyzer() {
             <p className="plain-text">
               We checked {contractRes.total_clauses} {contractRes.total_clauses === 1 ? 'clause' : 'clauses'}. {contractRes.flagged_count} {contractRes.flagged_count === 1 ? 'is' : 'are'} flagged for a closer look and {contractRes.abstained_count} {contractRes.abstained_count === 1 ? 'is' : 'are'} not.
             </p>
+            {contractRes.flagged_count > 0 && (
+              <p className="plain-text contract-guide">Each flagged clause below shows a confidence level and the reason for it.</p>
+            )}
+            {contractRes.clauses.some((c) => c.plain?.notice) && (
+              <div role="note" className="notice-fake contract-notice">{CONTRACT_NOTICE}</div>
+            )}
             <div className="summary-strip">
               <div className="stat-card">
                 <div className="num">{contractRes.total_clauses}</div>

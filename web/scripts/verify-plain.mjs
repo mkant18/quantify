@@ -47,7 +47,8 @@ function longContract(chars = 46000) {
   return lines.join('\n')
 }
 const LONG = longContract()
-const sentTexts = [COC, CAFE, ...CLAUSES, ...LONG_TEMPLATES]
+const NOFLAG_CONTRACT = '1. Cafeteria. The cafeteria serves lunch on weekdays.'
+const sentTexts = [COC, CAFE, ...CLAUSES, NOFLAG_CONTRACT, ...LONG_TEMPLATES]
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 const results = []
@@ -92,6 +93,8 @@ const txt = async (loc) => (await loc.textContent())?.trim() ?? ''
 const FORBIDDEN = ['Legal-BERT', 'Jev', 'ScaleDown', 'Qwen', 'cosine', 'embedding', 'margin', 'SYNTHETIC', '90% interval']
 const OUTSIDE_DETAILS = /\$\s?\d|per contract[- ]year|\/ contract-yr|dispute rate|Flag:/i
 const PATTERN_NOTE = 'The figures show a pattern across contracts, not that this clause causes disputes or losses.'
+const CONTRACT_GUIDE = 'Each flagged clause below shows a confidence level and the reason for it.'
+const CONTRACT_NOTICE = 'The dispute and loss figures for flagged clauses are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision.'
 const DETAIL_ONLY_WORDS = ['segmented', 'abstained', 'ScaleDown', 'verbatim', 'extraction'] // must not be visible in the default contract view
 const OLD_TILE_LABELS = ['Clauses segmented', 'Clauses flagged', 'Unflagged / abstained']
 
@@ -268,6 +271,33 @@ await scenario('D full contract, plain view', page, async () => {
       await expect(cdet.getByText('Key-term extraction was unavailable for this contract.', { exact: true })).toBeHidden()
     }
   }
+  // Contract-level guide and notice: between the summary sentence and the tiles, outside every card and detail layer.
+  expect(body.flagged_count).toBeGreaterThan(0)
+  const guide = status.locator('p.contract-guide')
+  await expect(guide).toHaveCount(1)
+  await expect(guide).toBeVisible()
+  await expect(guide).toHaveText(CONTRACT_GUIDE)
+  const cnotice = status.locator('.contract-notice')
+  await expect(cnotice).toHaveCount(1)
+  await expect(cnotice).toBeVisible()
+  await expect(cnotice).toHaveText(CONTRACT_NOTICE)
+  await expect(cnotice).toHaveAttribute('role', 'note')
+  const withNotice = body.clauses.filter((c) => c.plain?.notice)
+  const perCard = withNotice[0].plain.notice
+  expect(perCard.split('for this clause').length - 1).toBe(1)
+  expect(perCard.replace('for this clause', 'for flagged clauses')).toBe(await txt(cnotice))
+  const summary = status.locator('p.plain-text').first()
+  expect(await summary.evaluate((n) => n.classList.contains('contract-guide'))).toBe(false) // still the summary sentence
+  expect(await status.evaluate((root) => {
+    const q = (s) => root.querySelector(s)
+    const nodes = [q('p.plain-text'), q('p.contract-guide'), q('.contract-notice'), q('.summary-strip')]
+    const before = (a, b) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)
+    return nodes.every(Boolean) && before(nodes[0], nodes[1]) && before(nodes[1], nodes[2]) && before(nodes[2], nodes[3])
+  })).toBe(true)
+  expect(await status.locator('p.contract-guide, .contract-notice').evaluateAll((ns) => ns.length > 0 && ns.every((n) => n.closest('article.flag') === null && n.closest('details') === null))).toBe(true)
+  await expect(status.locator('.notice-fake')).toHaveCount(withNotice.length + 1)
+  await expect(status.locator('article.flag .notice-fake')).toHaveCount(withNotice.length)
+  for (const s of [CONTRACT_GUIDE, CONTRACT_NOTICE]) expect(contractVisible.split(s).length - 1, `"${s.slice(0, 30)}" visible once`).toBe(1)
   samples.reading.contract = contractVisible
   await shot(page, '04-plain-contract')
   await cdet.locator('> summary').click()
@@ -280,6 +310,36 @@ await scenario('D full contract, plain view', page, async () => {
   await shot(page, '07-contract-detail-open')
   info.sampleIds.contractD = sent.contract_id
   return { contract_id: sent.contract_id, total: body.total_clauses, flagged: body.flagged_count, abstained: body.abstained_count, plain_run: body.plain_run, headlines: layers.map((l) => l.headline), run_id: body.trace.run_id, key_terms_ok: body.key_terms?.ok ?? null, strip_labels: await strip.locator('.lbl').allTextContents() }
+})
+
+await scenario('N full contract, nothing flagged', page, async () => {
+  const p = await browser.newPage({ viewport: { width: 1100, height: 800 } })
+  watch(p)
+  try {
+    await p.goto(APP)
+    await p.getByRole('button', { name: 'Full contract draft' }).click()
+    await p.getByLabel('Contract draft text').fill(NOFLAG_CONTRACT)
+    const [resp] = await Promise.all([p.waitForResponse(isAnalyze, { timeout: 120000 }), p.getByRole('button', { name: 'Analyze full contract' }).click()])
+    expect(resp.status()).toBe(200)
+    const body = await resp.json()
+    expect(body.flagged_count).toBe(0) // if the real API ever flags this clause, fail loudly rather than patch it
+    expect(body.total_clauses).toBeGreaterThan(0)
+    expect(body.clauses.filter((c) => c.plain?.notice)).toEqual([])
+    const status = p.getByRole('status')
+    await expect(status.locator('article.flag')).toHaveCount(body.total_clauses, { timeout: 15000 })
+    await expect(status.locator('p.plain-text').first()).toBeVisible()
+    expect(await txt(status.locator('p.plain-text').first())).toMatch(/^We checked /)
+    await expect(status.locator('.contract-guide')).toHaveCount(0)
+    await expect(status.locator('.contract-notice')).toHaveCount(0)
+    await expect(status.locator('.notice-fake')).toHaveCount(0)
+    const region = await status.innerText()
+    expect(region).not.toContain(CONTRACT_GUIDE)
+    expect(region).not.toContain('made up')
+    samples.contractNothingFlagged = region
+    return { total: body.total_clauses, flagged: body.flagged_count, run_id: body.trace?.run_id ?? null, source: 'real local /analyze response, nothing patched' }
+  } finally {
+    await p.close()
+  }
 })
 
 // E and F use fresh pages so earlier state cannot leak in.

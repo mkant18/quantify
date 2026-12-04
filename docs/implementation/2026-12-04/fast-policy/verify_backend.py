@@ -25,7 +25,7 @@ for key in ("OPENROUTER_API_KEY", "TYPESAFE_API_KEY", "AI_GATEWAY_API_KEY", "VER
             "ANTHROPIC_API_KEY", "OPENAI_API_KEY", "VOYAGE_API_KEY", "COHERE_API_KEY", "ISAACUS_API_KEY",
             "EMBED_API_URL", "EMBED_API_TOKEN"):
     env.pop(key, None)
-temp = ROOT / ".pytest-constrained-01"
+temp = ROOT / (".pytest-" + output.stem)
 temp.mkdir(exist_ok=False)
 (temp / "tmp").mkdir()
 env.update(DATABASE_URL=dsn, QUANTIFY_TEST_ACCOUNTING_DSN=dsn, SPEND_CAP_USD="10",

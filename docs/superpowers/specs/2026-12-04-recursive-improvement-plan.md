@@ -1,7 +1,7 @@
 # Recursive improvement plan for Quantify
 
-Date: 2026-12-04. Status: design only. Nothing in this document has been built, run for money, merged or pushed.
-Refs read: `origin/main` f6beb00, `origin/codex/contract-benchmark` f134fef, `origin/codex/improve-wording-retrieval` b14f84d.
+Date: 2026-12-04. Status: design complete; phase 1 (the free offline baseline) has been run and its evidence is in `docs/evidence/recursive-improvement/baseline-main/`. Nothing else has been built. Nothing has been run for money, merged or pushed. Phase 2 waits on decision 2 in section 13 (step 0), phase 3 on decision 6, and phase 4 on decision 3.
+Refs read (tips re-checked after the baseline, unchanged): `origin/main` f6beb00, `origin/codex/contract-benchmark` f134fef, `origin/codex/improve-wording-retrieval` b14f84d.
 
 ## 1. The answer
 
@@ -42,7 +42,7 @@ Other facts that shape the plan:
 | Type bake-off (CUAD spans; data outside the repo) | Clause typing | Right, wrong-type, abstain rates | Exists: `pipeline.models.bakeoff_type`. Already tuned on, so regression use only | Yes (needs the gitignored data directory) |
 | Wording retrieval dev and val | `/score`, `/analyze` retrieval | Paired bootstrap comparison per lane | Exists on `origin/codex/improve-wording-retrieval`: `eval/api_eval.py`, `eval/compare_api.py` | No. Other session's branch |
 | Review queue decisions | Proposed dispute links | Would be approve and reject rates | Missing, and no usable data: the logs show no decided rows, and decisions overwrite in place with no who, when or model version | Table yes, signal no |
-| pytest (282 test functions) | Code correctness with stubbed models | Pass, fail and skip counts | Exists: `uv run pytest` | Yes |
+| pytest (282 test functions; 400 tests once parametrised) | Code correctness with stubbed models | Pass, fail and skip counts. Baseline: 399 passed, 1 failed, 0 skipped | Exists: `uv run pytest` | Yes |
 | Browser checks | Web and API behaviour | Assertions pass | Exists: `web/scripts/verify-*.mjs` (11 scripts; `verify-live` hits the hosted app and is excluded) | Yes |
 
 ## 4. Two tracks
@@ -63,7 +63,7 @@ Tune is cut once, by a hash of `scenario_id`, so a scenario never straddles two 
 - **val**: about 300 cases (240, 36, 24). Run only for candidates that improve dev-fast. Only scoring code reads its gold; no agent does.
 - **reserve**: the remaining roughly 800 cases (640, 96, 64). Untouched until val is spent (section 7). It can supply two fresh val sets.
 
-The lists are written once to `splits.json` and passed to the harness with the existing `--ids` flag. `splits.json`, the taxonomy, the regression list, the label challenges and the val-judging count sit one level above the campaign folders, in `docs/evidence/recursive-improvement/`, and carry over from one campaign to the next; only ledgers, baselines and `iter-NN/` folders are per campaign. Evidence files are committed on a separate evidence branch, never on a candidate commit, so they do not trip the allow-list check.
+The lists are written once to `splits.json` and passed to the harness with the existing `--ids` flag. `splits.json`, the taxonomy, the regression list, the label challenges and the val-judging count sit one level above the campaign folders, in `docs/evidence/recursive-improvement/`, and carry over from one campaign to the next; only ledgers, baselines and `iter-NN/` folders are per campaign. Evidence files are never committed on a candidate commit, so they do not trip the allow-list check. Until a campaign starts they sit on the plan's own branch (`claude/quantify-recursive-improvement-a05469`), where the phase 1 baseline already is; from phase 3 on, the gate runner commits them to that same branch, and candidate branches are cut from main.
 
 ### 5.2 Who runs what
 
@@ -76,7 +76,7 @@ Two roles, kept apart:
 
 | Stage | Command or module | Inputs | Outputs and where stored |
 |---|---|---|---|
-| **Test** | Track D: `python -m pipeline.eval validate` (offline), then `python -m pipeline.eval run --split tune --ids <list> --cache .cache/contract-eval-<campaign> --budget-usd <cap> --max-calls <n>`. Track M: `python -m pipeline.link.self_test`; `python -m pipeline.models.bakeoff_type`; analogy probe (**gap**, section 12) | Candidate commit, id list from `splits.json`, campaign ledger | `predictions.jsonl` and run manifest (with `code_commit` and detector fingerprint) under `.cache/contract-eval-<campaign>/runs/<ts>-<id>/` (gitignored, local) |
+| **Test** | Track D: `python -m pipeline.eval validate` (offline), then `python -m pipeline.eval run --split tune --ids <list> --cache .cache/contract-eval-<campaign> --budget-usd <cap> --max-calls <n>`. Track M: `python -m pipeline.link.self_test`; `python -m pipeline.models.bakeoff_type` (recorded for reference only; no gate rule uses it, because Track D candidates cannot change typing and its classifier arms reuse saved predictions); analogy probe (**gap**, section 12) | Candidate commit, id list from `splits.json`, campaign ledger | `predictions.jsonl` and run manifest (with `code_commit` and detector fingerprint) under `.cache/contract-eval-<campaign>/runs/<ts>-<id>/` (gitignored, local) |
 | **Measure** | Track D: `python -m pipeline.eval score --split tune --ids <same list> --predictions <file> --output <scorecard>` (offline, deterministic; the id list must match the predictions exactly or `score` refuses). Track M: the JSON each tool prints, saved to a file | Predictions, gold for the same ids | dev-fast: full scorecard at `docs/evidence/recursive-improvement/<campaign>/iter-NN/scorecard-dev.json`. val: full scorecard stays in the gitignored cache; only its summary totals are copied to `iter-NN/scorecard-val-summary.json` |
 | **Diagnose** | Agent step (Track D only). Reads the dev-fast scorecard's per-case `details` (missed, extra, unsupported, wrong evidence) and dev-fast gold; groups failures by family, rule and kind. **Gap:** nothing groups or ranks failures today; the agent does it and writes the result. No new code | dev-fast scorecard and gold, the taxonomy from earlier iterations | `iter-NN/diagnosis.md`; updates `failure-taxonomy.json` |
 | **Propose** | Agent step (Track D only). One candidate per iteration: one diff, one lever, limited to the allow-list (section 6), with a written hypothesis and the dev-fast case ids it expects to fix. **Gap:** no candidate generator exists and none is proposed; an agent writes the diff | Diagnosis | Candidate commit on a local branch; `iter-NN/candidate.diff`, `iter-NN/hypothesis.json` |
@@ -150,10 +150,10 @@ A candidate is offered for promotion only if every rule passes. The gate writes 
 5. `grounded_recall` and `legal_source_recall` do not fall by more than the measured noise.
 6. No family loses more than two exact cases net.
 7. Every id in `regressions.jsonl` is still exact (dev-fast).
-8. pytest, run without provider keys: zero failures, pass count not lower, skip count not higher than baseline (a jump in skips means the database was down and the run proved nothing).
+8. pytest, run without provider keys: no test fails that passed in the baseline, pass count not lower, skip count not higher than baseline (a jump in skips means the database was down and the run proved nothing). The phase 1 baseline is 399 passed, 1 failed, 0 skipped. The one failure is `test_bundled_model_types_a_liability_cap_clause`, which needs the gitignored `api/models/legal-bert-cuad-int8/model.onnx`; that file has not been exported on this machine. It is the only failure the gate tolerates. If the model is exported later, the baseline is re-recorded at 400 passed and the rule becomes zero failures.
 9. `verify-package.py` exits 0 and reports 143 files and 510 contracts.
 10. `pipeline.eval validate` reports `ok: true`.
-11. `self_test`: its `repo` field reads `postgres`, and top-1 and abstention counts are not below the phase 1 baseline. A run on the in-memory fallback is a failed gate, not a pass.
+11. `self_test`: its `repo` field reads `postgres`, every reported similarity is a number (a null means the keyword fallback ran), there are no dangling graph edges, and top-1 and abstention counts are not below the phase 1 baseline of 12 of 12 and 4 of 4. A run on the in-memory fallback is a failed gate, not a pass. If the database's `clause_pattern` count (166) or `PATTERN_VERSION` (1) differs from the baseline's, another session has changed the shared database; the rule is then recorded as "baseline moved" and the phase 1 self-test is re-run before any candidate is judged.
 12. If the diff touches `api/` or `web/`: the existing `verify-*.mjs` scripts for the affected pages pass (never `verify-live`). Track D candidates should not touch either.
 13. Analogy probe (20 links, 6 rejected clause ids): once the phase 6 probe baseline exists, counts not worse than it; before that the rule is recorded as not applicable. No rates are reported.
 14. The freeze checks in section 6 pass.
@@ -203,6 +203,15 @@ Two things make real use tighter than the table. Any change to the detector chan
 - Per iteration: 1,350 calls for dev-fast and 2,700 for val. Each run is given the calls used so far plus that allowance.
 - A second ledger for the phase 3 repeat-run check: $1 and 300 calls, expected real spend about $0.05. It is separate because a repeat must bypass the cache and the ledger lives in the cache directory; it is not smaller because of the reservation headroom.
 
+**What the gate runner needs on this machine (found in phase 1):**
+
+- The project Python is the owner checkout's `.venv`. Commands run from the checkout being tested, without `-I`, so that checkout's code is the code imported.
+- A worktree has no `.env`. The runner sets `QUANTIFY_DATA_DIR`, `HF_HOME` and `HF_HUB_OFFLINE=1` itself and leaves provider keys and `EMBED_API_URL` unset.
+- pytest needs `--basetemp` pointed at a scratch folder; the default temp folder is not writable from the agent shell.
+- `bakeoff_type` writes into its data directory, so it runs against a scratch copy of its inputs.
+- The local Postgres is a Docker container shared with other sessions. It is at migration 0009; the repo has 0010 (row-level security for the litigation tables). The loop does not apply it. Whether to apply it locally is the database owner's call, and the self-test baseline is re-recorded if it is.
+- The exact commands are in `baseline-main/VERIFY.md`.
+
 **Stop conditions (any one ends the campaign with a report):**
 
 - Three iterations in a row with no candidate passing the gate.
@@ -246,7 +255,7 @@ Each phase ends at its done-check. No phase starts the next one on its own.
 | Phase | What | Cost | Done-check |
 |---|---|---|---|
 | **0. Decisions** | Michael answers section 13 | None | Answers recorded in the campaign folder |
-| **1. Offline baseline on today's main** | In a shell with no provider keys and no `EMBED_API_URL`: pytest (record pass, fail, skip); `verify-package.py`; `self_test` on Postgres; `bakeoff_type` if the data directory is present. Works before step 0 | None | `docs/evidence/recursive-improvement/baseline-main/scorecard.json` exists with the commit, the counts and `"repo": "postgres"` |
+| **1. Offline baseline on today's main. Done 2026-12-04** | In a shell with no provider keys and no `EMBED_API_URL`: pytest (record pass, fail, skip); `verify-package.py`; `self_test` on Postgres; `bakeoff_type` if the data directory is present. Works before step 0 | None | Met, commit d429e8e on this branch: `scorecard.json` records main at f6beb00, `"repo": "postgres"`, no paid calls. pytest 399 passed, 1 failed (missing ONNX model), 0 skipped; package check 143 files, 510 contracts; self-test 12 of 12 and 4 of 4; bake-off run on 1,799 test spans. Review packet: `baseline-main/VERIFY.md` |
 | **2. Offline harness check** (after step 0) | `pipeline.eval validate`; write `splits.json`; add the gate and its tests. The tests build their own small fixtures from a few tune gold rows (gold turned into predictions, and a flag-everything copy) | None | `validate` is ok. On the fixtures the gate (a) fails rules 1 and 2, and only those, for identical runs, (b) fails the no-regression rules for flag-everything against gold, (c) passes for gold against a degraded baseline |
 | **3. Baseline** | Run the unchanged detector on dev-fast and val; repeat 30 cases under the second ledger; fix the gate's noise figures | About $0.5 to $0.9 (inferred); needs Michael's yes | Baseline predictions and scorecards, measured cost per case, measured repeat-run noise, final gate thresholds written down |
 | **4. One supervised iteration** | Diagnose, one candidate, verify, evidence packet. Stop | About $0.15 to $0.8; needs Michael's yes | `gate.json` and a `verify-plus` packet in front of Michael, pass or fail |
@@ -305,15 +314,18 @@ Not proposed: a scheduler, a dashboard, new database tables, a candidate generat
 | # | Decision | Options | Recommendation |
 |---|---|---|---|
 | 1 | Which corpus did "over 1,000" mean, and is the detector the right first target? | (a) Detector loop on the benchmark, matcher gates only. (b) Wait for a matcher evaluator and tune the matcher first. (c) Both at once | **Decided 2026-12-04 by Michael: (a), detector first.** It is the only place a scored loop is possible now |
-| 2 | Step 0 | A full PR, B subset PR, C no merge (section 9) | B, by the benchmark owner's session |
-| 3 | Hand-off of `pipeline/defects.py` | (a) The loop becomes its only writer once step 0 lands. (b) The detector session keeps it and the loop only diagnoses and writes proposals for that session | (a), confirmed with that session first |
+| 2 | Step 0 (blocks phase 2) | A full PR, B subset PR, C no merge (section 9) | B, by the benchmark owner's session |
+| 3 | Hand-off of `pipeline/defects.py` (blocks phase 4) | (a) The loop becomes its only writer once step 0 lands. (b) The detector session keeps it and the loop only diagnoses and writes proposals for that session | (a), confirmed with that session first |
 | 4 | `staging/` and its 51 holdout gold drafts | (a) Keep on the branch only. (b) Land on main and deny-list. (c) Move to an archive branch | (a) now; (c) when the branch is retired |
 | 5 | Holdout in the agents' checkout | (a) Present, procedural protection only. (b) Agents work in a sparse checkout without holdout shards, val gold or `staging/`; only the gate runner has a full checkout, because `validate` needs the holdout files. (c) A human-issued token for holdout runs as well | (b) |
-| 6 | First paid step | (a) Phase 3 only: up to $1.25 and 4,500 calls, plus the $1 repeat-run ledger. (b) Phases 3 to 5 approved together, up to $4.75. (c) No paid runs | (a), then decide the rest on measured costs |
+| 6 | First paid step (blocks phase 3) | (a) Phase 3 only: up to $1.25 and 4,500 calls, plus the $1 repeat-run ledger. (b) Phases 3 to 5 approved together, up to $4.75. (c) No paid runs | (a), then decide the rest on measured costs |
 | 7 | Size of dev-fast and val | (a) 150 and 300 with an 800-case reserve. (b) 300 and 500: about double the cost, tighter intervals, one ledger covers fewer iterations. (c) Whole tune, no reserve | (a) |
 | 8 | Who may approve a promotion | (a) Michael, per candidate. (b) Michael per campaign, auto-merge inside it | (a) |
 | 9 | Review-queue signal | (a) Leave out. (b) Add who, when and model version to decisions first, as separate work | (a) for this plan |
 | 10 | Schedule | (a) Run only when asked. (b) Nightly | (a) |
+| 11 | The missing ONNX type model (the one failing test) | (a) Leave it; the gate tolerates that one named failure. (b) Export it with `python -m pipeline.models.encoder_onnx export` and re-record the baseline at 400 passed | (a) for the loop; (b) is worth doing for its own sake, as production uses that model |
+
+Decisions 2 to 11 are open. Nothing after phase 1 starts until Michael answers 2 and 6; the benchmark owner's session has not been contacted.
 
 ## 14. Not verified
 
@@ -328,15 +340,17 @@ Taken from pod reports, the reviewer or documents, not re-checked by the orchest
 - Whether Jev gives the same answer twice (unknown; phase 3 measures it).
 - That `/defects` bypasses `spend_event`, that its error response returns exception text, that the branch deletes the in-memory fallback, and that the branch adds no migration.
 - The 101-file count's size (about 3.6 MB) and the 51 `staging/` holdout gold drafts (counted by file name only).
-- The API routes' request and response fields; bake-off datasets (including the 1,799-span figure), metrics and costs; statistics settings.
-- That pytest's `conftest.py` strips provider keys; that `self_test` and the matcher spend nothing with keys and `EMBED_API_URL` absent; that Postgres and local model weights are available on this machine.
+- The API routes' request and response fields; bake-off metric definitions and costs; statistics settings.
 - That `run` works with `gold/` and `reviews/` absent; that `validate` fails without holdout files.
 - That the branch's tests pass after a subset merge, and how many must be trimmed.
-- Review-queue contents (18 proposed, none decided, per the logs on main).
 - The 732-node, 1,179-edge figure (from recorded evidence files; not re-run).
 - The true cluster cut used for the live families (code default 0.25, `decisions.md` says 0.45).
 - The retrieval branch's consumed final split (from its README) and the other sessions' state beyond their branch tips.
 - The contents of PR 2 and PR 4 (from the launcher's summary).
-- `verify-plus` was not run: this is a design document and nothing was built.
+- `verify-plus` was not run on the plan itself: it is a design document. It was run on phase 1.
+
+Confirmed by the phase 1 run (evidence in `baseline-main/`): Postgres and the local model weights are available on this machine; `conftest.py` strips provider keys and the run made no paid calls (`spend_event` stayed at 0 rows); the self-test ran on Postgres with numeric similarities; the review queue holds 18 proposed rows and none decided; the bake-off test set is 1,799 spans; the 282 test functions expand to 400 tests.
+
+Limits of phase 1, so the baseline is not over-read: the self-test is 16 hand-written sentences; the bake-off's classifier arms reuse predictions saved on 2026-12-02; the hosted embedder, the ONNX type model and the Jev cross-check were not exercised; no independent reviewer has checked the baseline packet.
 
 <!-- PLAN-COMPLETE -->

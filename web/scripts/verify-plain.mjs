@@ -5,6 +5,8 @@
 // Scenario F (failed part) is a REAL 503, not a stub: BROKEN_API is a second local copy of the API whose EMBED_API_URL is a
 // closed local port, so its embedding call fails and the real API code answers 503 with run_id and plain text. The page's
 // /analyze request for part 3 only is routed to that API; every other part goes to the healthy API untouched.
+// Scenario H replaces only the key_terms field of the real local /analyze response (the extractor needs a paid key, so locally
+// ok is always false); nothing else is stubbed.
 // Nothing leaves the machine. Scenario G reads the local Postgres through python (psycopg).
 import { chromium, expect } from '@playwright/test'
 import { execFileSync } from 'node:child_process'
@@ -89,6 +91,9 @@ async function checkSingle(page, text) {
 const txt = async (loc) => (await loc.textContent())?.trim() ?? ''
 const FORBIDDEN = ['Legal-BERT', 'Jev', 'ScaleDown', 'Qwen', 'cosine', 'embedding', 'margin', 'SYNTHETIC', '90% interval']
 const OUTSIDE_DETAILS = /\$\s?\d|per contract[- ]year|\/ contract-yr|dispute rate|Flag:/i
+const PATTERN_NOTE = 'The figures show a pattern across contracts, not that this clause causes disputes or losses.'
+const DETAIL_ONLY_WORDS = ['segmented', 'abstained', 'ScaleDown', 'verbatim', 'extraction'] // must not be visible in the default contract view
+const OLD_TILE_LABELS = ['Clauses segmented', 'Clauses flagged', 'Unflagged / abstained']
 
 // What a reader sees of the plain layer, as one object.
 async function plainLayer(card) {
@@ -107,7 +112,7 @@ const page = await browser.newPage({ viewport: { width: 1100, height: 800 } })
 watch(page)
 const card = page.locator('[role=status] article.flag').first()
 let cBody = null
-let samples = {}
+let samples = { reading: {} }
 
 await scenario('A plain view, single flagged clause', page, async () => {
   const body = await checkSingle(page, COC)
@@ -116,6 +121,16 @@ await scenario('A plain view, single flagged clause', page, async () => {
   await expect(card.locator('.plain-headline')).toBeVisible()
   expect((await txt(card.locator('.plain-headline'))).length).toBeGreaterThan(0)
   const l = await plainLayer(card)
+  const note = card.locator('.pattern-note')
+  await expect(note).toBeVisible()
+  await expect(note).toHaveText(PATTERN_NOTE)
+  const noteText = await txt(note)
+  expect(noteText).not.toMatch(/[0-9%]/)
+  expect(await note.evaluate((n) => n.closest('.notice-fake') === null && n.closest('details') === null)).toBe(true)
+  expect(await card.locator('.notice-fake').evaluate((n, cls) => {
+    for (let s = n.nextElementSibling; s; s = s.nextElementSibling) if (s.classList.contains(cls)) return true
+    return false
+  }, 'pattern-note')).toBe(true) // the note comes after the made-up-figures notice
   expect(l.confidence).toMatch(/^Confidence: (High|Fairly high|Moderate|Low|Very low)$/)
   expect(l.text.length).toBeGreaterThan(0)
   await expect(card.locator('.notice-fake')).toBeVisible()
@@ -125,10 +140,11 @@ await scenario('A plain view, single flagged clause', page, async () => {
   await expect(card.locator('.synthetic')).toBeHidden()
   expect(await card.locator('h3').count()).toBeGreaterThan(0) // still in the DOM
   expect(await card.locator('.synthetic').count()).toBeGreaterThan(0)
-  const visible = [l.headline, l.confidence, l.text, l.notice].filter(Boolean).join('\n')
+  const visible = [l.headline, l.confidence, l.text, l.notice, noteText].filter(Boolean).join('\n')
   for (const w of FORBIDDEN) expect(visible.toLowerCase(), `plain layer mentions "${w}"`).not.toContain(w.toLowerCase())
   if (!pctAllowed) expect(visible, 'plain layer shows a % with no held_out_accuracy').not.toContain('%')
   const region = await page.locator('[role=status]').innerText() // innerText leaves out the closed details
+  samples.reading.flagged = region
   expect(region).not.toMatch(OUTSIDE_DETAILS)
   expect(region).not.toContain('SYNTHETIC')
   expect(l).toEqual({ headline: body.plain.headline, confidence: `Confidence: ${body.plain.confidence}`, text: body.plain.text, notice: body.plain.notice })
@@ -151,6 +167,8 @@ await scenario('B plain view, single clause not flagged', page, async () => {
   expect(l.notice).toBe(body.plain.notice ?? null)
   if (body.plain.notice == null) await expect(card.locator('.notice-fake')).toHaveCount(0)
   expect(await card.locator('details.layer-detail').evaluate((d) => d.open)).toBe(false)
+  await expect(card.locator('.pattern-note')).toHaveCount(0)
+  samples.reading.notFlagged = await page.locator('[role=status]').innerText()
   await shot(page, '02-plain-single-not-flagged')
   samples.notFlagged = l
   return { headline: l.headline, confidence: l.confidence, notice: l.notice, run_id: body.trace.run_id }
@@ -196,7 +214,7 @@ await scenario('D full contract, plain view', page, async () => {
   await expect(status.locator('article.flag')).toHaveCount(body.total_clauses, { timeout: 15000 })
   const plural = (n, one, many) => (n === 1 ? one : many)
   await expect(status.locator('p.plain-text').first()).toHaveText(
-    `We checked ${body.total_clauses} ${plural(body.total_clauses, 'clause', 'clauses')}. ${body.flagged_count} ${plural(body.flagged_count, 'is', 'are')} flagged for a closer look. ${body.abstained_count} ${plural(body.abstained_count, 'was', 'were')} not flagged.`,
+    `We checked ${body.total_clauses} ${plural(body.total_clauses, 'clause', 'clauses')}. ${body.flagged_count} ${plural(body.flagged_count, 'is', 'are')} flagged for a closer look and ${body.abstained_count} ${plural(body.abstained_count, 'is', 'are')} not.`,
   )
   expect(body.total_clauses).toBe(4)
   const cards = status.locator('article.flag')
@@ -212,6 +230,12 @@ await scenario('D full contract, plain view', page, async () => {
       await expect(c.locator('.notice-fake')).toBeVisible()
       expect(l.notice).toBe(body.clauses[i].plain.notice)
     }
+    if (body.clauses[i].flag.matched) {
+      await expect(c.locator('.pattern-note')).toBeVisible()
+      await expect(c.locator('.pattern-note')).toHaveText(PATTERN_NOTE)
+    } else {
+      await expect(c.locator('.pattern-note')).toHaveCount(0)
+    }
     layers.push(l)
   }
   expect(await status.locator('details.layer-detail[open]').count()).toBe(0)
@@ -221,9 +245,41 @@ await scenario('D full contract, plain view', page, async () => {
     await expect(b.locator('p').nth(1)).toHaveText(body.plain_run.text)
     if (body.plain_run.next) await expect(b.locator('p').nth(2)).toHaveText(body.plain_run.next)
   }
+  const strip = status.locator('.summary-strip')
+  await expect(strip).toHaveCount(1)
+  await expect(strip).toBeVisible()
+  await expect(strip.locator('.lbl')).toHaveText(['Clauses checked', 'Flagged for a closer look', 'Not flagged'])
+  await expect(strip.locator('.num')).toHaveText([String(body.total_clauses), String(body.flagged_count), String(body.abstained_count)])
+  const cdet = status.locator('details.contract-detail')
+  await expect(cdet).toHaveCount(1)
+  expect(await cdet.evaluate((d) => d.open)).toBe(false)
+  await expect(cdet.locator('> summary')).toHaveText('Show the detail for the whole contract')
+  for (const lbl of OLD_TILE_LABELS) {
+    await expect(cdet.getByText(lbl, { exact: true })).toHaveCount(1) // in the DOM, inside the detail layer
+    await expect(cdet.getByText(lbl, { exact: true })).toBeHidden()
+  }
+  const contractVisible = await status.innerText() // innerText leaves out the closed details
+  for (const w of DETAIL_ONLY_WORDS) expect(contractVisible.toLowerCase(), `default contract view shows "${w}"`).not.toContain(w.toLowerCase())
+  if (body.key_terms) {
+    await expect(status.getByRole('heading', { name: 'Names, dates and amounts', exact: true })).toBeVisible()
+    if (!body.key_terms.ok) {
+      expect(contractVisible).toContain('We could not pick out the names, dates and amounts for this contract.')
+      await expect(cdet.getByText('Key-term extraction was unavailable for this contract.', { exact: true })).toHaveCount(1)
+      await expect(cdet.getByText('Key-term extraction was unavailable for this contract.', { exact: true })).toBeHidden()
+    }
+  }
+  samples.reading.contract = contractVisible
   await shot(page, '04-plain-contract')
+  await cdet.locator('> summary').click()
+  expect(await cdet.evaluate((d) => d.open)).toBe(true)
+  for (const lbl of OLD_TILE_LABELS) await expect(cdet.getByText(lbl, { exact: true })).toBeVisible()
+  if (body.key_terms) {
+    await expect(cdet.getByRole('heading', { name: 'Key terms', exact: true })).toBeVisible()
+    await expect(cdet.getByText('Extracted by ScaleDown; only terms that appear word for word in the contract are shown.', { exact: true })).toBeVisible()
+  }
+  await shot(page, '07-contract-detail-open')
   info.sampleIds.contractD = sent.contract_id
-  return { contract_id: sent.contract_id, total: body.total_clauses, flagged: body.flagged_count, abstained: body.abstained_count, plain_run: body.plain_run, headlines: layers.map((l) => l.headline), run_id: body.trace.run_id, key_terms_ok: body.key_terms?.ok ?? null }
+  return { contract_id: sent.contract_id, total: body.total_clauses, flagged: body.flagged_count, abstained: body.abstained_count, plain_run: body.plain_run, headlines: layers.map((l) => l.headline), run_id: body.trace.run_id, key_terms_ok: body.key_terms?.ok ?? null, strip_labels: await strip.locator('.lbl').allTextContents() }
 })
 
 // E and F use fresh pages so earlier state cannot leak in.
@@ -284,19 +340,65 @@ await scenario('F failed part 3 of a long contract', page, async () => {
     const n = sent3.parts
     expect(n).toBeGreaterThanOrEqual(4)
     await expect(alert).toContainText('We could not finish checking this contract')
-    await expect(alert).toContainText(`Part 3 of ${n} could not be checked, so we stopped.`)
+    await expect(alert).toContainText(`We check a long contract in sections, and section 3 of ${n} could not be checked, so we stopped and show no results, because a partly checked contract could be mistaken for a full one.`)
     await expect(alert).toContainText(b.plain.text)
     await expect(alert).toContainText(b.plain.next)
     await expect(alert).toContainText(`Reference: ${b.run_id}`)
     expect(await p.locator('article.flag').count()).toBe(0)
     expect(await p.locator('.summary-strip').count()).toBe(0)
     expect(await p.locator('.run-banner').count()).toBe(0)
+    await expect(alert).toHaveCount(1)
+    expect(await alert.evaluate((a) => a.closest('[role=status]') === null)).toBe(true)
+    expect(await p.locator('[role=status] [role=alert]').count()).toBe(0)
     await shot(p, '06-failed-part-3')
     info.sampleIds.contractF = sent3.contract_id
     info.sampleIds.brokenRunId = b.run_id
     const visible = (await alert.innerText()).split('\n').map((s) => s.trim()).filter(Boolean)
     samples.failedPart = { alertLines: visible, headline: await txt(alert.locator('.failure-head')), paragraphs: await alert.locator('p').allTextContents() }
     return { contract_id: sent3.contract_id, parts: n, run_id_503: b.run_id, detail: b.detail, plain: b.plain }
+  } finally {
+    await p.close()
+  }
+})
+
+await scenario('H key terms shown in plain words (key_terms patched in the response)', page, async () => {
+  const p = await browser.newPage({ viewport: { width: 1100, height: 800 } })
+  watch(p)
+  try {
+    const PATCH = {
+      ok: true, backend: 'scaledown-extract',
+      parties: ['Acme Corp.', 'Beta LLC'],
+      dates: [{ value: 'January 1, 2027', kind: null, verbatim: true }],
+      amounts: [{ value: '$250,000', context: '', in_source: true }],
+    } // every value appears word for word in CONTRACT
+    let realKeyTerms = null
+    await p.route('**/analyze', async (route) => {
+      if (route.request().method() !== 'POST') return route.continue()
+      const real = await route.fetch() // the real local API answers; only key_terms is replaced below
+      const json = await real.json()
+      realKeyTerms = json.key_terms ?? null
+      await route.fulfill({ response: real, json: { ...json, key_terms: PATCH } })
+    })
+    await p.goto(APP)
+    await p.getByRole('button', { name: 'Full contract draft' }).click()
+    await p.getByLabel('Contract draft text').fill(CONTRACT)
+    const [resp] = await Promise.all([p.waitForResponse(isAnalyze, { timeout: 120000 }), p.getByRole('button', { name: 'Analyze full contract' }).click()])
+    const body = await resp.json()
+    const status = p.getByRole('status')
+    await expect(status.locator('article.flag')).toHaveCount(body.total_clauses, { timeout: 15000 })
+    await expect(status.getByRole('heading', { name: 'Names, dates and amounts', exact: true })).toBeVisible()
+    const vis = await status.innerText()
+    const count = (s) => vis.split(s).length - 1
+    for (const v of ['Acme Corp.', 'Beta LLC', 'January 1, 2027', '$250,000']) expect(count(v), `"${v}" visible once`).toBe(1)
+    await expect(status.getByText('We only show words that appear exactly as written in your contract.', { exact: true })).toBeVisible()
+    expect(vis).not.toContain('ScaleDown')
+    expect(vis.toLowerCase()).not.toContain('verbatim')
+    const cdet = status.locator('details.contract-detail')
+    expect(await cdet.evaluate((d) => d.open)).toBe(false)
+    await expect(cdet.getByRole('heading', { name: 'Key terms', exact: true, includeHidden: true })).toHaveCount(1)
+    await expect(cdet.getByText('Extracted by ScaleDown; only terms that appear word for word in the contract are shown.', { exact: true })).toHaveCount(1)
+    await shot(p, '08-key-terms-patched')
+    return { patched: 'key_terms only; every other field is the real local /analyze response', real_key_terms_ok: realKeyTerms?.ok ?? null, total: body.total_clauses, flagged: body.flagged_count, run_id: body.trace?.run_id ?? null }
   } finally {
     await p.close()
   }

@@ -21,3 +21,5 @@ Integration and final verification pending. Research corpus consistency checks e
 Main's existing Vercel Git production deployment guard is preserved. This request merges source; no hosted migration, paid inference or manual production deployment is performed.
 
 PR 4 final verification: 381 Python tests passed, zero skipped; production build and lint passed; check-plain.ts, check-chunk.ts and check-chunk-edges.ts passed; real-browser regression journey passed with zero page errors. No paid calls.
+
+Concurrent PR4 head 8b78809 added one ASGI regression and evidence updates only. Integrated without dropping either side. All 16 trace API tests passed on the combined head; prior full suite covered the unchanged application code.

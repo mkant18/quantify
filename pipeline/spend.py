@@ -110,7 +110,7 @@ def write(conn, r: Run) -> None:
                           x["cost_basis"], dep))
         _MONTH["at"] = 0.0  # the next cap check re-reads the total
     except Exception as e:
-        logging.getLogger(__name__).warning("spend write failed (run %s): %s", r.id, e)
+        logging.getLogger(__name__).warning("spend write failed (run %s): %s", r.id, type(e).__name__)
 
 
 _MONTH = {"at": 0.0, "usd": 0.0}
@@ -124,6 +124,6 @@ def month_to_date(conn, max_age: float = 60.0) -> float:
                 "SELECT coalesce(sum(cost_usd), 0) FROM spend_event WHERE at >= date_trunc('month', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'"
             ).fetchone()[0])
         except Exception as e:  # keep the last total: a blip must not reopen the cap; never read (no table before 0008) stays 0 = no cap
-            logging.getLogger(__name__).warning("spend total unavailable: %s", e)
+            logging.getLogger(__name__).warning("spend total unavailable: %s (run %s)", type(e).__name__, getattr(_RUN.get(), "id", None))
         _MONTH["at"] = time.time()
     return _MONTH["usd"]

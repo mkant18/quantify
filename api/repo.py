@@ -467,7 +467,7 @@ class PgRepo(MemoryRepo):
         try:
             vote = fut.result(timeout=0)["label"]
         except Exception as e:
-            logging.getLogger(__name__).warning("jev corroboration failed: %s", e)
+            logging.getLogger(__name__).warning("jev corroboration failed: %s (run %s)", type(e).__name__, getattr(spend._RUN.get(), "id", None))
             return {"status": "single_model", "votes": {}, "reason": "no_answer", "summary": f"Legal-BERT typed this {label}. Cross-check incomplete (Jev did not answer)."}
         agree = vote == label
         acc = _AGREEMENT_ACCURACY["jev_agrees" if agree else "jev_differs"]
@@ -844,7 +844,7 @@ class PgRepo(MemoryRepo):
             from pipeline.models.extract_local import ScaleDownExtractor
             r = ScaleDownExtractor().extract(text[:60000])  # shortcut: first 60k characters only; chunk if contracts run longer
         except Exception as e:
-            logging.getLogger(__name__).warning("ScaleDown extract failed: %s", e)
+            logging.getLogger(__name__).warning("ScaleDown extract failed: %s (run %s)", type(e).__name__, getattr(spend._RUN.get(), "id", None))
             return {"ok": False, "backend": "scaledown-extract", "parties": [], "dates": [], "amounts": []}
         return {"ok": bool(r.get("valid_json")), "backend": r["backend"],
                 "parties": [p for p, ok in zip(r["parties"], r["parties_verbatim"]) if ok],
@@ -1224,5 +1224,5 @@ def get_repo():
         import psycopg
         return PgRepo(psycopg.connect(config.DATABASE_URL, connect_timeout=5, autocommit=True, prepare_threshold=None))  # reads never hold a transaction open
     except Exception as e:  # no DB: run on SYNTHETIC seed; /health reports which repo is live
-        logging.getLogger(__name__).warning("Postgres unavailable (%s); using in-memory SYNTHETIC repo", e)
+        logging.getLogger(__name__).warning("Postgres unavailable (%s); using in-memory SYNTHETIC repo", type(e).__name__)
         return MemoryRepo()

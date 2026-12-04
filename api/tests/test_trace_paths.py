@@ -392,3 +392,42 @@ def test_e_no_estimate_for_a_matched_family(pg):
     assert a["flagged_count"] == 0 and step(rec, "family_match")["result"] == "pass"
     assert step(rec, "gate_estimate") == {"step": "gate_estimate", "result": "abstain", "why": "no_estimate"}
     assert out(rec)["abstain_reason"] == "no_estimate"
+
+
+def _logged(caplog):
+    return [m.getMessage() for m in caplog.records if m.name == "api.repo"]
+
+
+def test_n_jev_failure_log_has_exception_type_and_run_not_text(pg, monkeypatch, caplog):
+    from pipeline.models import systemone
+    del pg._corroborate  # the real one
+    monkeypatch.setattr(systemone, "get_client", lambda n: (_ for _ in ()).throw(ValueError("CANARY clause text")))
+    with caplog.at_level("WARNING", logger="api.repo"):
+        with spend.run("/analyze") as run:
+            pg._corroborate(CAPTXT, "Cap On Liability")
+    msg = next(m for m in _logged(caplog) if m.startswith("jev corroboration failed"))
+    assert "ValueError" in msg and run.id in msg and "CANARY" not in caplog.text
+
+
+def test_n_scaledown_extract_failure_log_has_exception_type_and_run_not_text(monkeypatch, caplog):
+    from pipeline.models import extract_local
+
+    class Boom:
+        def extract(self, text):
+            raise KeyError("CANARY clause text")
+
+    monkeypatch.setattr(extract_local, "ScaleDownExtractor", Boom)
+    with caplog.at_level("WARNING", logger="api.repo"):
+        with spend.run("/analyze") as run:
+            assert PgRepo._key_terms(TERM)["ok"] is False
+    msg = next(m for m in _logged(caplog) if m.startswith("ScaleDown extract failed"))
+    assert "KeyError" in msg and run.id in msg and "CANARY" not in caplog.text
+
+
+def test_n_postgres_unavailable_log_has_exception_type_not_text(monkeypatch, caplog):
+    import psycopg
+    monkeypatch.setattr(psycopg, "connect", lambda *a, **k: (_ for _ in ()).throw(OSError("postgresql://u:CANARY-pw@h/db")))
+    with caplog.at_level("WARNING", logger="api.repo"):
+        assert isinstance(R.get_repo(), MemoryRepo)
+    msg = next(m for m in _logged(caplog) if m.startswith("Postgres unavailable"))
+    assert "OSError" in msg and "CANARY" not in caplog.text

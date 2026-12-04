@@ -6,7 +6,7 @@ import uuid
 import pytest
 from fastapi.testclient import TestClient
 
-from api import main
+from api import main, plain
 from api.repo import MemoryRepo
 from api.tests.test_trace_paths import CANARY, CAPTXT, LUNCH, Enc, pg  # noqa: F401
 from pipeline.tests.test_core import db  # noqa: F401
@@ -147,6 +147,8 @@ def test_memory_repo_trace_and_plain(client):
     assert a["clauses"][0]["flag"]["plain"] == a["clauses"][0]["plain"]
     s = client.post("/score", json={"text": "Supplier shall use best efforts."}).json()
     assert s["trace"]["path"] == "memory_keyword" and s["plain_run"]["headline"] == "Running on key words only" and s["plain"]["headline"]
+    # The built-in sample flag has no model_run; its figures are invented, so the made-up notice must still show.
+    assert s["matched"] and s["trace"]["clauses"][0]["outcome"]["synthetic_outcomes"] is True and s["plain"]["notice"] == plain.NOTICE
 
 
 def test_no_leak_into_repo_state(client):

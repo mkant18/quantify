@@ -155,6 +155,7 @@ def outcome(i: int, match: dict | None, abstain_reason=_UNSET) -> None:
     if t is None:
         return
     m = match or {}
+    run = str(m.get("model_run") or "")
     with t._lock:
         e = t.entry(i)
         if abstain_reason is not _UNSET:
@@ -166,7 +167,9 @@ def outcome(i: int, match: dict | None, abstain_reason=_UNSET) -> None:
         e["outcome"] = {"flagged": bool(match), "method": m.get("matching_method") or ("keyword" if match else None),
                         "clause_type": m.get("clause_type"), "pattern_id": m.get("pattern_id"),
                         "unusual_wording": bool(m.get("unusual_wording")),
-                        "synthetic_outcomes": str(m.get("model_run") or "").startswith("SYNTHETIC"), "abstain_reason": why}
+                        # fail closed: a flag's figures count as simulated unless its model run is named and is not a SYNTHETIC one
+                        "synthetic_outcomes": bool(match) and not (run and not run.startswith("SYNTHETIC")),
+                        "abstain_reason": why}
 
 
 _PRUNED = 0.0

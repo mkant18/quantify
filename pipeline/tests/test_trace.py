@@ -135,6 +135,7 @@ def test_outcome_flagged_abstain_and_synthetic():
                     "unusual_wording": True, "synthetic_outcomes": True, "abstain_reason": None}
     assert o[1]["method"] == "keyword" and o[1]["synthetic_outcomes"] is False and o[1]["unusual_wording"] is False
     assert o[3]["flagged"] is False and o[3]["method"] is None and o[3]["abstain_reason"] is None
+    assert o[3]["synthetic_outcomes"] is False  # nothing flagged, so no figures are shown
     assert o[2]["abstain_reason"] == "forced"
 
 

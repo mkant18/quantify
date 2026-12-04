@@ -11,7 +11,7 @@
         "path": "type_only",
         "fallback_reason": "no_embedder",
         "held_out_accuracy": null,
-        "run_id": "fcd55b41-622b-4102-8799-8b88eb466f3d"
+        "run_id": "5a79f0cd-6ff0-4b43-b397-810dc94cad40"
       }
     },
     {
@@ -21,18 +21,18 @@
         "headline": "Nothing flagged",
         "confidence": null,
         "notice": null,
-        "run_id": "b7ac68bd-eb76-4c6b-af0a-73cf81a1d11e"
+        "run_id": "20e434ac-5aba-4919-a74e-53b0f2d1ea00"
       }
     },
     {
       "scenario": "C detail view, single flagged clause",
       "pass": true,
       "values": {
-        "run_id": "e6772833-dc0b-4299-ae3e-69813b03dfdd",
+        "run_id": "8b057c70-d2c0-49ea-8fd9-e22a2754cc6b",
         "steps": 4,
         "fingerprint": "652c6450078e",
         "stepLabels": [
-          "Clause type model: Change Of Control (score 0.92, 36 ms)",
+          "Clause type model: Change Of Control (score 0.92, 27 ms)",
           "Largest family of this type used (wording not compared) (154)",
           "Second check: not completed, no answer (0 ms)",
           "Final check: kept"
@@ -43,7 +43,7 @@
       "scenario": "D full contract, plain view",
       "pass": true,
       "values": {
-        "contract_id": "8901a4d9-0b2a-4a24-aeca-2db44fde9b02",
+        "contract_id": "392cc738-fdc4-495c-88f7-a04464cead12",
         "total": 4,
         "flagged": 3,
         "abstained": 1,
@@ -58,7 +58,7 @@
           "Cap on liability",
           "Nothing flagged"
         ],
-        "run_id": "1ca8f13d-5595-455d-9eef-e82282dc82a5",
+        "run_id": "44a5735c-3590-49e8-8098-b38eea4b110e",
         "key_terms_ok": false,
         "strip_labels": [
           "Clauses checked",
@@ -73,7 +73,7 @@
       "values": {
         "total": 1,
         "flagged": 0,
-        "run_id": "45f26237-f1ad-4644-ab42-3d3c004b90fd",
+        "run_id": "3d7afe3a-59a1-46c0-9f35-9d50854a4746",
         "source": "real local /analyze response, nothing patched"
       }
     },
@@ -90,9 +90,9 @@
       "scenario": "F failed part 3 of a long contract",
       "pass": true,
       "values": {
-        "contract_id": "d4db7fc0-3b75-40e1-a18a-27bf19347f81",
+        "contract_id": "996c8781-8e1d-40c5-9cbd-9459c8cb5972",
         "parts": 4,
-        "run_id_503": "f55da50c-c15e-4a29-bd27-c12b907e2ab5",
+        "run_id_503": "fecf958b-3714-40df-89f3-00f4f4a71d59",
         "detail": "A clause-type model is unavailable, so no type was guessed: embedding service failed: [WinError 10061] No connection could be made because the target machine actively refused it",
         "plain": {
           "headline": "We could not check this text",
@@ -109,7 +109,7 @@
         "real_key_terms_ok": false,
         "total": 4,
         "flagged": 3,
-        "run_id": "fe30029a-c113-4c09-b05d-84a0fe472b88"
+        "run_id": "c83b9a7f-3510-402c-a95e-2a287de5de2f"
       }
     },
     {
@@ -125,7 +125,7 @@
       "values": {
         "query_by_run_id": [
           {
-            "run_id": "e6772833-dc0b-4299-ae3e-69813b03dfdd",
+            "run_id": "8b057c70-d2c0-49ea-8fd9-e22a2754cc6b",
             "route": "/score",
             "outcome": "ok",
             "clauses": 1,
@@ -194,21 +194,21 @@
         "We could not finish checking this contract",
         "We check a long contract in sections, and section 3 of 4 could not be checked, so we stopped and show no results, because a partly checked contract could be mistaken for a full one. A service we rely on to read the text is not available right now, so nothing was guessed.",
         "Please try again in a few minutes.",
-        "Reference: f55da50c-c15e-4a29-bd27-c12b907e2ab5"
+        "Reference: fecf958b-3714-40df-89f3-00f4f4a71d59"
       ],
       "headline": "We could not finish checking this contract",
       "paragraphs": [
         "We could not finish checking this contract",
         "We check a long contract in sections, and section 3 of 4 could not be checked, so we stopped and show no results, because a partly checked contract could be mistaken for a full one. A service we rely on to read the text is not available right now, so nothing was guessed.",
         "Please try again in a few minutes.",
-        "Reference: f55da50c-c15e-4a29-bd27-c12b907e2ab5"
+        "Reference: fecf958b-3714-40df-89f3-00f4f4a71d59"
       ]
     }
   },
   "page_errors": [],
   "ids": {
-    "contractD": "8901a4d9-0b2a-4a24-aeca-2db44fde9b02",
-    "contractF": "d4db7fc0-3b75-40e1-a18a-27bf19347f81",
-    "brokenRunId": "f55da50c-c15e-4a29-bd27-c12b907e2ab5"
+    "contractD": "392cc738-fdc4-495c-88f7-a04464cead12",
+    "contractF": "996c8781-8e1d-40c5-9cbd-9459c8cb5972",
+    "brokenRunId": "fecf958b-3714-40df-89f3-00f4f4a71d59"
   }
 }

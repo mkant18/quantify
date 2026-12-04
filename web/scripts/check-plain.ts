@@ -1,7 +1,17 @@
 // Self-check for web/src/clientPlain.ts and the trace/plain carry-through in chunk.ts. Run: node web/scripts/check-plain.ts
 import assert from 'node:assert/strict'
-import { failureText, PartError, progressText, stepLabel } from '../src/clientPlain.ts'
+import { failureText as rawFailureText, PartError, progressText, stepLabel } from '../src/clientPlain.ts'
 import { mergeAnalyses } from '../src/chunk.ts'
+
+const sentences = (s: string) => (s.match(/[.!?](?=\s|$)/g) ?? []).length
+// every failureText result in this file: text <= 2 sentences, next <= 2, no digit outside "k of n"
+const failureText = (...a: Parameters<typeof rawFailureText>) => {
+  const r = rawFailureText(...a)
+  assert.ok(sentences(r.text) <= 2, `text too long: ${r.text}`)
+  assert.ok(sentences(r.next) <= 2, `next too long: ${r.next}`)
+  assert.ok(!/\d/.test(r.text.replace(/\d+ of \d+/, '')), `digit in text: ${r.text}`)
+  return r
+}
 
 // progress
 assert.equal(progressText(0, 1), 'Checking your text. This usually takes a few seconds.')
@@ -10,14 +20,20 @@ assert.equal(progressText(2, 5), 'Checking your contract: 2 of 5 sections done. 
 
 // failures (plain objects stand in for ApiError, which lives in api.ts and needs Vite)
 const api = (status: number, statusText: string, extra: object = {}) => Object.assign(new Error(`${status} ${statusText}`), { status, statusText }, extra)
-const sp = { headline: 'We could not check this text', text: 'One of our models is not available right now.', next: 'Please try again in a few minutes.' }
+const sp = { headline: 'We could not check this text', text: 'A service we rely on to read the text is not available right now, so nothing was guessed.', next: 'Please try again in a few minutes.' }
 const f503 = failureText(new PartError(3, 9, api(503, 'Service Unavailable', { runId: 'run-abc', plain: sp })))
 assert.equal(f503.headline, 'We could not finish checking this contract')
-assert.equal(f503.text, `Part 3 of 9 could not be checked, so we stopped. No results are shown, because a partly checked contract could be mistaken for a full one. ${sp.text}`)
+assert.equal(f503.text, `We check a long contract in sections, and section 3 of 9 could not be checked, so we stopped and show no results, because a partly checked contract could be mistaken for a full one. ${sp.text}`)
+assert.equal(sentences(f503.text), 2)
+const c2 = 'Something went wrong on our side before the check finished, so nothing was guessed.'
+const fC2 = failureText(new PartError(3, 9, api(500, 'x', { plain: { headline: 'We could not check this text', text: c2, next: 'Please try again. If it keeps happening, send us the reference below.' } })))
+assert.equal(sentences(fC2.text), 2)
+assert.ok(fC2.text.includes(c2))
 assert.equal(f503.next, sp.next)
 assert.equal(f503.reference, 'run-abc')
 const fPart = failureText(new PartError(2, 4, api(500, 'Internal Server Error')))
-assert.equal(fPart.text, 'Part 2 of 4 could not be checked, so we stopped. No results are shown, because a partly checked contract could be mistaken for a full one.')
+assert.equal(fPart.text, 'We check a long contract in sections, and section 2 of 4 could not be checked, so we stopped and show no results, because a partly checked contract could be mistaken for a full one.')
+assert.equal(sentences(fPart.text), 1)
 assert.equal(fPart.next, 'Please try again.')
 assert.equal(fPart.reference, '500 Internal Server Error')
 const one = failureText(new PartError(1, 1, api(503, 'Service Unavailable', { runId: 'r1', plain: sp })))

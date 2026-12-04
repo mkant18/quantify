@@ -1,15 +1,21 @@
 """Plain layer: exact sentences, banned words, purity, robustness."""
 import copy
+import json
 import re
+from pathlib import Path
 
 import pytest
 
+import api.plain
 from api.plain import render
+from api.repo import _KEYWORDS
+from pipeline.link.patterns import DEMO_TYPES
+from pipeline.stats.synthetic import TYPES
 
 BANNED = ["legal-bert", "bert", "jev", "scaledown", "qwen", "cosine", "embedding", "margin",
           "synthetic", "encoder", "vector", "held-out", "cuad"]
-NOTICE = ("The dispute and loss figures for this clause are made up. They are simulated to show how the "
-          "tool will work and are not based on real disputes. Do not rely on them for any decision.")
+NOTICE = ("The dispute and loss figures for this clause are made up: we invented them to show how the "
+          "tool will work, and they are not based on real disputes. Do not rely on them for any decision.")
 
 CAP = "Cap On Liability"
 
@@ -50,33 +56,36 @@ def trace(*clauses, outcome="ok", **kw):
 
 
 ACC = "in tests on public contracts"
-HIGH = ("This looks like a cap on liability clause. Two independent checks agreed on the clause type; in tests "
+CAPT = ("a cap on liability clause "
+        "(terms that limit how much a party can be made to pay if something goes wrong)")
+HIGH = (f"This looks like {CAPT}, and two independent readings of the clause agreed on its type; in tests "
         "on public contracts that kind of result was right 89% of the time. Its wording is close to a known "
         "group of real clauses.")
-UNUSUAL = ("This looks like a cap on liability clause, but it is worded unlike the examples we hold. Two "
-           "independent checks agreed on the clause type (89% right in tests on public contracts); the "
+UNUSUAL = (f"This looks like {CAPT}, and two independent readings of the clause agreed on its type (89% "
+           "right in tests on public contracts). It is worded unlike the real clauses we hold, so the "
            "comparison to known wording is loose.")
-TYPE_ONLY = ("This looks like a cap on liability clause. Two independent checks agreed on the clause type "
-             "(89% right in tests on public contracts). We could not compare its wording this time, so the "
-             "example shown is the most common wording of this type, not a match to your draft.")
+TYPE_ONLY = (f"This looks like {CAPT}, and two independent readings of the clause agreed on its type (89% "
+             "right in tests on public contracts). We could not compare its wording this time, so the sample "
+             "wording in the details is the most common wording of this type, not a match to your draft.")
 CLOSE = "Its wording is close to a known group of real clauses."
-LOOSE = "It is worded unlike the examples we hold, so the comparison to known wording is loose."
-NOCMP = ("We could not compare its wording this time, so the example shown is the most common wording of "
-         "this type, not a match to your draft.")
+LOOSE = "It is worded unlike the real clauses we hold, so the comparison to known wording is loose."
+NOCMP = ("We could not compare its wording this time, so the sample wording in the details is the most common "
+         "wording of this type, not a match to your draft.")
 
 
 def mod(reason_text, wording):
-    return f"This looks like a cap on liability clause. {reason_text}, so this rests on one check only. {wording}"
+    return f"This looks like {CAPT}, but {reason_text}. {wording}"
 
 
+MOD_NA = "a second, independent reading of the clause type did not finish this time, so this rests on one reading only"
 DEFAULT_ABSTAIN = "Nothing flagged here. This clause does not closely resemble any of the clause types we track."
-NOFAM = ("Nothing flagged here. It reads as a cap on liability clause, and we hold no close example of that "
-         "type to compare it with.")
+NOFAM = (f"Nothing flagged here. It reads as {CAPT}, and we have no similar real clause of that type on file "
+         "to compare it with.")
 
 
 def rej(x):
-    return ("Nothing flagged here. Our first check suggested a cap on liability clause, but a second check "
-            f"disagreed and {x}, so we are not flagging it.")
+    return (f"Nothing flagged here. Our first reading of the clause type suggested {CAPT}, but a second, "
+            f"independent reading disagreed and {x}, so we are not flagging it.")
 
 
 # (id, clause, headline, confidence, text, notice)
@@ -87,28 +96,31 @@ CASES = [
     ("fairly_type_only", clause([tm(), cc()], method="type_only"), "Cap on liability", "Fairly high",
      TYPE_ONLY, NOTICE),
     ("mod_no_answer", clause([tm(), cc("single_model", None, reason="no_answer")]), "Cap on liability",
-     "Moderate", mod("The second check did not finish this time", CLOSE), NOTICE),
+     "Moderate", mod(MOD_NA, CLOSE), NOTICE),
     ("mod_spend_cap", clause([tm(), cc("single_model", None, reason="spend_cap")]), "Cap on liability",
-     "Moderate", mod("The second check was skipped because this month's budget for paid checks is used up",
-                     CLOSE), NOTICE),
+     "Moderate", mod("a second, independent reading of the clause type was skipped because this month's budget for paid "
+                     "checks is used up, so this rests on one reading only", CLOSE), NOTICE),
     ("mod_rate_limit", clause([tm(), cc("single_model", None, reason="rate_limit")]), "Cap on liability",
-     "Moderate", mod("The second check was skipped because the service was busy", CLOSE), NOTICE),
+     "Moderate", mod("a second, independent reading of the clause type was skipped because the service was busy, so this "
+                     "rests on one reading only", CLOSE), NOTICE),
     ("mod_over_limit", clause([tm(), cc("single_model", None, reason="over_limit")]), "Cap on liability",
-     "Moderate", mod("The second check was skipped because this section already had many flagged clauses",
-                     CLOSE), NOTICE),
+     "Moderate", mod("a second, independent reading of the clause type was skipped because this section already had many "
+                     "flagged clauses, so this rests on one reading only", CLOSE), NOTICE),
     ("mod_missing_step", clause([tm()]), "Cap on liability", "Moderate",
-     mod("The second check did not finish this time", CLOSE), NOTICE),
+     mod(MOD_NA, CLOSE), NOTICE),
     ("mod_unusual", clause([tm()], unusual_wording=True), "Cap on liability", "Moderate",
-     mod("The second check did not finish this time", LOOSE), NOTICE),
+     mod(MOD_NA, LOOSE), NOTICE),
     ("mod_type_only", clause([tm()], method="type_only"), "Cap on liability", "Moderate",
-     mod("The second check did not finish this time", NOCMP), NOTICE),
+     mod(MOD_NA, NOCMP), NOTICE),
     ("mod_no_type_model", clause([fm()]), "Cap on liability", "Moderate",
-     mod("Only the wording comparison ran this time", CLOSE), NOTICE),
+     mod("only the comparison of its wording with real clauses ran this time, so this rests on that comparison "
+                     "alone", CLOSE), NOTICE),
     ("low", clause([tm(), fm(), cc("divergent", 0.453, votes={"jev": "Non-Compete"})]), "Cap on liability",
-     "Low", "This looks like a cap on liability clause, but a second check read it as a non-compete clause. "
-     "In tests, when the two disagreed, the first was right 45% of the time. Worth a lawyer's look.", NOTICE),
+     "Low", f"This looks like {CAPT}, but a second, independent reading of the clause type took it for a "
+     "non-compete clause (terms that bar a party from competing with the other party). In tests, when the two "
+     "readings disagreed, the first was right 45% of the time, so this is worth a lawyer's look.", NOTICE),
     ("very_low", clause([], method="keyword", synthetic_outcomes=False), "Cap on liability", "Very low",
-     "This may be a cap on liability clause. Our main checks were not available, so this rests only on key "
+     f"This may be {CAPT}, but our main checks were not available, so this rests only on key "
      "words in the text. Treat it as a prompt to look, not a finding.", None),
     ("abs_short", absent("too_short"), "Not checked", None,
      "Not checked: this is a heading or a fragment too short to assess.", None),
@@ -118,12 +130,13 @@ CASES = [
     ("abs_noest", absent("no_estimate", [tm()]), "Nothing flagged", None, NOFAM, None),
     ("abs_noest_nolabel", absent("no_estimate"), "Nothing flagged", None, DEFAULT_ABSTAIN, None),
     ("abs_rej_nomatch", absent("crosscheck_rejected", [tm(), fm()]), "Nothing flagged", None,
-     rej("the wording gave no strong match"), None),
+     rej("its wording gave no strong match to real clauses"), None),
     ("abs_rej_nocompare", absent("crosscheck_rejected", [tm()]), "Nothing flagged", None,
-     rej("the wording could not be compared"), None),
+     rej("its wording could not be compared with real clauses"), None),
     ("abs_rej_nolabel", absent("crosscheck_rejected"), "Nothing flagged", None,
-     "Nothing flagged here. Our first check suggested a clause type we track, but a second check disagreed "
-     "and the wording could not be compared, so we are not flagging it.", None),
+     "Nothing flagged here. Our first reading of the clause type suggested a clause type we track, but a "
+     "second, independent reading disagreed and its wording could not be compared with real clauses, so we "
+     "are not flagging it.", None),
     ("abs_fm", absent("force_majeure_guard"), "Nothing flagged", None,
      "Nothing flagged here. This reads as a clause about events outside the parties' control, not a limit on "
      "liability.", None),
@@ -144,22 +157,23 @@ def test_article_rule():
     t = trace(clause([], clause_type="Exclusivity"),
               clause([], clause_type="Non-Compete"))
     a, b = (c["text"] for c in render(t)["clauses"])
-    assert "an exclusivity clause" in a and "a non-compete clause" in b
+    assert "an exclusivity clause (" in a and "a non-compete clause (" in b
 
 
 RUN_FEW = "Running with fewer checks"
 RUNS = [
     ("model_unavailable", trace(outcome="model_unavailable"),
      {"headline": "We could not check this text",
-      "text": "We could not check this text because one of our models is not available right now. Nothing was "
-              "guessed.", "next": "Please try again in a few minutes."}),
+      "text": "A service we rely on to read the text is not available right now, so nothing was guessed.",
+      "next": "Please try again in a few minutes."}),
     ("error", trace(outcome="error"),
      {"headline": "We could not check this text",
-      "text": "Something went wrong on our side before the check finished. Nothing was guessed.",
+      "text": "Something went wrong on our side before the check finished, so nothing was guessed.",
       "next": "Please try again. If it keeps happening, send us the reference below."}),
     ("spend_cap", trace(fallback_reason="spend_cap"),
      {"headline": RUN_FEW, "text": "This month's budget for paid checks is used up, so wording was not "
-      "compared and the second check was skipped. Results are less certain until next month.", "next": None}),
+      "compared with real clauses and the second, independent reading of each clause type was skipped. Results "
+      "are less certain until next month.", "next": None}),
     ("credit", trace(fallback_reason="credit_out_402"),
      {"headline": RUN_FEW, "text": "The wording comparison is not available right now, so clauses were "
       "identified by type only. Results are less certain.", "next": None}),
@@ -235,7 +249,7 @@ def test_verified_without_accuracy_is_grammatical():
                       ({"method": "type_only"}, [tm(), cc(acc=None)])]:
         text = render(trace(clause(steps, **kw)))["clauses"][0]["text"]
         assert "%" not in text and "None" not in text and "()" not in text and " ." not in text
-        assert "Two independent checks agreed on the clause type" in text
+        assert "two independent readings of the clause agreed on its type" in text
     low = render(trace(clause([tm(), cc("divergent", None, votes={"j": "Non-Compete"})])))["clauses"][0]
     assert low["confidence"] == "Low" and "%" not in low["text"] and "None" not in low["text"]
 
@@ -263,3 +277,91 @@ def test_no_output_string_has_none_double_space_or_newline():
     for _, cl, *_ in CASES:
         for s in filter(None, render(trace(cl))["clauses"][0].values()):
             assert "None" not in s and "  " not in s and "\n" not in s, s
+
+
+def sentences(s):
+    return len(re.findall(r"[.!?](?=\s|$)", s))
+
+
+def test_sentence_counts():
+    for s in filter(None, _strings()):
+        assert sentences(s) <= 2, s
+        assert not re.search(r"\d", re.sub(r"\b\d{1,3}%", "", s)), s  # only the measured percentage carries a digit
+    runs = {name: render(t)["run"] for name, t, _ in RUNS}
+    assert sentences(runs["model_unavailable"]["text"]) == 1
+    assert sentences(runs["error"]["text"]) == 1
+
+
+CUAD_LABELS = [
+    "Affiliate License-Licensee", "Affiliate License-Licensor", "Anti-Assignment", "Audit Rights",
+    "Cap On Liability", "Change Of Control", "Competitive Restriction Exception", "Covenant Not To Sue",
+    "Exclusivity", "Governing Law", "Insurance", "Ip Ownership Assignment", "Irrevocable Or Perpetual License",
+    "Joint Ip Ownership", "License Grant", "Liquidated Damages", "Minimum Commitment", "Most Favored Nation",
+    "No-Solicit Of Customers", "No-Solicit Of Employees", "Non-Compete", "Non-Disparagement",
+    "Non-Transferable License", "Post-Termination Services", "Price Restrictions", "Revenue/Profit Sharing",
+    "Rofr/Rofo/Rofn", "Source Code Escrow", "Termination For Convenience", "Third Party Beneficiary",
+    "Uncapped Liability", "Unlimited/All-You-Can-Eat-License", "Volume Restriction", "Warranty Duration"]
+LABELS = list(dict.fromkeys([*CUAD_LABELS, *_KEYWORDS, *DEMO_TYPES, *TYPES]))
+
+
+def gloss(label):
+    return api.plain._GLOSS[" ".join(label.split()).lower()]
+
+
+def _paths(label):
+    """(id, clause, has_pct, other_label)"""
+    other = LABELS[(LABELS.index(label) + 1) % len(LABELS)]
+    kw = {"clause_type": label}
+    out = [
+        ("high", clause([tm(label), fm(), cc()], **kw), True, None),
+        ("unusual", clause([tm(label), fm(), cc()], unusual_wording=True, **kw), True, None),
+        ("type_only", clause([tm(label), cc()], method="type_only", **kw), True, None),
+        ("divergent_pct", clause([tm(label), fm(), cc("divergent", 0.453, votes={"j": other})], **kw), True, other),
+        ("divergent", clause([tm(label), fm(), cc("divergent", None, votes={"j": other})], **kw), False, other),
+        ("keyword", clause([], method="keyword", synthetic_outcomes=False, **kw), False, None),
+        ("nofam", absent("no_family_of_type", [tm(label)]), False, None),
+        ("rej_nomatch", absent("crosscheck_rejected", [tm(label), fm()]), False, None),
+        ("rej_nocompare", absent("crosscheck_rejected", [tm(label)]), False, None),
+    ]
+    for reason in ("no_answer", "spend_cap", "rate_limit", "over_limit"):
+        for wname, wkw in (("close", {}), ("loose", {"unusual_wording": True}), ("type_only", {"method": "type_only"})):
+            out.append((f"mod_{reason}_{wname}",
+                        clause([tm(label), cc("single_model", None, reason=reason)], **wkw, **kw), False, None))
+    return out
+
+
+@pytest.mark.parametrize("label", LABELS)
+def test_every_label_on_every_path(label):
+    for pid, cl, has_pct, other in _paths(label):
+        text = render(trace(cl))["clauses"][0]["text"]
+        assert sentences(text) <= 2, (pid, text)
+        assert not [w for w in BANNED if w in text.lower()], (pid, text)
+        rest = re.sub(r"\b\d{1,3}%", "", text) if has_pct else text
+        assert not re.search(r"\d", rest) and (has_pct or "%" not in text), (pid, text)
+        assert gloss(label) in text, (pid, text)
+        if other:
+            assert gloss(other) in text, (pid, text)
+
+
+def test_label_coverage():
+    assert len(CUAD_LABELS) == 34
+    missing = [x for x in LABELS if " ".join(x.split()).lower() not in api.plain._GLOSS]
+    assert not missing
+    meta = Path(api.plain.__file__).parent / "models" / "legal-bert-cuad-int8" / "meta.json"
+    if meta.exists():
+        assert json.loads(meta.read_text(encoding="utf-8"))["labels"] == sorted(CUAD_LABELS)
+
+
+def test_gloss_values_are_plain():
+    assert len(api.plain._GLOSS) == 37
+    for k, g in api.plain._GLOSS.items():
+        assert not re.search(r"\d|%|[.?!]", g), k
+        assert not [w for w in BANNED if w in g.lower()], k
+        assert not [w for w in ["model", "accuracy", "probab", "statistic", "percent", "score", "confidence",
+                                "similar"] if w in g.lower()], k
+        assert g[0].islower(), k
+
+
+def test_unknown_label_is_bare():
+    out = render(trace(clause([], clause_type="Zzz")))["clauses"][0]
+    assert "a zzz clause" in out["text"] and "(" not in out["text"]

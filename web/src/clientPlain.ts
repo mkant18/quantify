@@ -48,7 +48,7 @@ export function failureText(err: unknown, context: 'check' | 'page' = 'check'): 
   if (part) {
     return {
       headline: 'We could not finish checking this contract',
-      text: `Part ${part.part} of ${part.parts} could not be checked, so we stopped. No results are shown, because a partly checked contract could be mistaken for a full one.${sp?.text ? ` ${sp.text}` : ''}`,
+      text: `We check a long contract in sections, and section ${part.part} of ${part.parts} could not be checked, so we stopped and show no results, because a partly checked contract could be mistaken for a full one.${sp?.text ? ` ${sp.text}` : ''}`,
       next,
       reference,
     }

@@ -1,0 +1,78 @@
+{
+  "head": "8cc75b1e6b8c72d199801b63ae803771c58411bc",
+  "manifests": [
+    {
+      "run": "runtime-wording-fast-ui-01",
+      "policy": "span_relation",
+      "manifest_sha256": "22e90ca41d7a0755175a65cf2449ead961e4900d30603b554b5554d9471d8830",
+      "verified": true
+    },
+    {
+      "run": "runtime-multicase-fast-ui-01",
+      "policy": "span_relation",
+      "manifest_sha256": "e5aeb600939f5845a60856c3cd46e1ad7be83b625b080df83c9b3bac5a2ece17",
+      "verified": true
+    },
+    {
+      "run": "runtime-natural-fast-ui-01",
+      "policy": "span_relation",
+      "manifest_sha256": "62eb8d8d0b447662a963981415be0f97385bdc65c43ff7fb3fa9f834a44fc2a5",
+      "verified": true
+    },
+    {
+      "run": "runtime-frozen-fast-rollback-01",
+      "policy": "frozen",
+      "manifest_sha256": "e7b41f4b590743648c226ef31141071d507a04f631558b9378ce7bf9ce205686",
+      "verified": true
+    }
+  ],
+  "matched_raw": [
+    {
+      "run": "wording-span-relation-02",
+      "raw_and_diagnostic_hashes_match": true
+    },
+    {
+      "run": "multicase-span-relation-02",
+      "raw_and_diagnostic_hashes_match": true
+    }
+  ],
+  "current_frozen_listener": {
+    "pid": 102156,
+    "command": [
+      "C:\\Users\\micha\\AppData\\Roaming\\uv\\python\\cpython-3.13-windows-x86_64-none\\python.exe",
+      "-B",
+      "-m",
+      "eval.implementation_server",
+      "--manifest",
+      "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runs\\runtime-frozen-fast-rollback-01\\manifest.json",
+      "--port",
+      "8877",
+      "--receipt",
+      "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runtime\\span-relation-ui-01\\frozen-api-receipt.json"
+    ],
+    "receipt": {
+      "candidate": "26812511150a8d4471492025ff6cb928177507b3",
+      "manifest_sha256": "e7b41f4b590743648c226ef31141071d507a04f631558b9378ce7bf9ce205686",
+      "policy": "frozen",
+      "port": 8877
+    }
+  },
+  "api_health": {
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "repo": "postgres",
+      "write_gated": false,
+      "type_model": {
+        "bundled": true,
+        "canary_ok": true,
+        "canary": "Cap On Liability",
+        "score": 0.874
+      },
+      "embeddings": "local or keyword fallback"
+    }
+  },
+  "viewer_status": 200,
+  "health_scope": "Existing fixed ONNX health canary only; no new evaluation input or provider call",
+  "passed": true
+}

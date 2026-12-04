@@ -2,17 +2,49 @@
   "date": "2026-12-03",
   "branch": "plain-layer-run-trace",
   "base": "e216b2c",
-  "head": "52ac8ca (code and browser check); the packet itself is committed in the following commit",
-  "note": "Screenshots and scenario-results.json are from one run of web/scripts/verify-plain.mjs on the code at 52ac8ca, with both local APIs restarted at that head. Keyless local stack: no paid model call (responses report cost_usd 0, calls 0), no hosted database. This replaces the run at a15095d.",
+  "head": "4c87dc5 (the last commit that touches anything outside docs/evidence); the packet itself is committed after it",
+  "note": "Screenshots and scenario-results.json are from one run of web/scripts/verify-plain.mjs on the code at 4c87dc5, with both local APIs restarted at that head. Keyless local stack: no paid model call (responses report cost_usd 0, calls 0), no hosted database. Images 01, 02, 04, 07 and 08 are byte-identical to the run at 52ac8ca.",
   "not_done": [
     "migration 0009 is not applied to hosted Supabase",
     "production is not deployed",
     "no paid live check was run"
   ],
   "checks": {
-    "baseline_119fe08": { "pytest": "334 passed, 0 skipped", "check_chunk": "ok", "check_chunk_edges": "ok", "check_plain": "ok", "build": "ok", "oxlint": "exit 0", "verify_plain": "8 scenarios passed" },
-    "final_52ac8ca": { "pytest": "379 passed, 0 skipped (43.72s)", "check_chunk": "chunk self-check ok", "check_chunk_edges": "chunk edge self-check ok", "check_plain": "plain self-check ok", "build": "ok (30 modules)", "oxlint": "exit 0, no output", "verify_plain": "ok: 9 scenarios passed (A, B, C, D, E, F, H, Z, G), exit 0, no rerun", "trace_write_failed_log_lines": 0 },
-    "new_tests_on_119fe08": { "test_plain": "65 failed, 37 passed", "four_log_line_tests": "4 failed", "check_plain": "AssertionError" }
+    "baseline_119fe08": {
+      "pytest": "334 passed, 0 skipped",
+      "check_chunk": "ok",
+      "check_chunk_edges": "ok",
+      "check_plain": "ok",
+      "build": "ok",
+      "oxlint": "exit 0",
+      "verify_plain": "8 scenarios passed"
+    },
+    "new_tests_on_119fe08": {
+      "test_plain": "65 failed, 37 passed",
+      "four_log_line_tests": "4 failed",
+      "check_plain": "AssertionError"
+    },
+    "at_52ac8ca": {
+      "pytest": "379 passed, 0 skipped (43.72s)",
+      "check_chunk": "chunk self-check ok",
+      "check_chunk_edges": "chunk edge self-check ok",
+      "check_plain": "plain self-check ok",
+      "build": "ok (30 modules)",
+      "oxlint": "exit 0, no output",
+      "verify_plain": "ok: 9 scenarios passed (A, B, C, D, E, F, H, Z, G), exit 0, no rerun",
+      "trace_write_failed_log_lines": 0
+    },
+    "final_4c87dc5": {
+      "pytest": "379 passed, 0 skipped (44.16s)",
+      "check_chunk": "chunk self-check ok",
+      "check_chunk_edges": "chunk edge self-check ok",
+      "check_plain": "plain self-check ok",
+      "build": "ok (30 modules)",
+      "oxlint": "exit 0",
+      "verify_plain": "ok: 9 scenarios passed (A, B, C, D, E, F, H, Z, G), exit 0, no rerun",
+      "trace_write_failed_log_lines": 0,
+      "reading_samples_identical_to_52ac8ca_run": true
+    }
   },
   "reading_test": {
     "reader": "small model, no tools, no project context",
@@ -29,23 +61,52 @@
       "Screen 3: \"clauses were identified by type only\" (not clear what identification by type involves)",
       "Screen 3: \"Section: 1. Term\" (the heading \"Term\" is not explained as a contract section)",
       "Screen 3: \"4. Cafeteria\" (no clause type is given, so it is unclear what this clause is)"
-    ]
+    ],
+    "repeated_at_4c87dc5": false
   },
   "second_pass": {
     "timestamps_utc": {
       "start": "2026-12-04T00:21:54Z",
       "baseline_done": "2026-12-04T00:23:50Z",
       "wave1_dispatch": "2026-12-04T00:27:44Z",
-      "wave1_leads_back": { "web_view": "2026-12-04T00:40:00Z", "audit": "2026-12-04T00:41:34Z", "wording": "2026-12-04T00:42:55Z" },
+      "wave1_leads_back": {
+        "web_view": "2026-12-04T00:40:00Z",
+        "audit": "2026-12-04T00:41:34Z",
+        "wording": "2026-12-04T00:42:55Z"
+      },
       "wave1_spot_check_done": "2026-12-04T00:45:17Z",
       "wave2_dispatch": "2026-12-04T00:45:55Z",
-      "wave2_leads_back": { "log_lines": "2026-12-04T00:50:22Z", "browser_check": "2026-12-04T00:50:33Z", "design_doc": "2026-12-04T00:51:15Z" },
+      "wave2_leads_back": {
+        "log_lines": "2026-12-04T00:50:22Z",
+        "browser_check": "2026-12-04T00:50:33Z",
+        "design_doc": "2026-12-04T00:51:15Z"
+      },
       "final_checks_done": "2026-12-04T00:53:01Z",
-      "packet_written": "2026-12-04T01:01:16Z"
+      "packet_written": "2026-12-04T01:01:16Z",
+      "servers_stopped": "2026-12-04T01:02:31Z"
     },
-    "questions_from_leads": { "wave1": { "audit": 3, "wording": 2, "web_view": 1 }, "wave2": { "audit": 0, "design_doc": 1, "browser_check": 2 } },
+    "questions_from_leads": {
+      "wave1": {
+        "audit": 3,
+        "wording": 2,
+        "web_view": 1
+      },
+      "wave2": {
+        "audit": 0,
+        "design_doc": 1,
+        "browser_check": 2
+      }
+    },
     "leads_could_dispatch_workers": true,
-    "fallback_used": false
+    "fallback_used": false,
+    "wave_2b": {
+      "dispatch": "2026-12-04T01:04:58Z",
+      "commit_4c87dc5": "2026-12-04T01:06:09Z",
+      "checks_done": "2026-12-04T01:07:51Z",
+      "packet_updated": "2026-12-04T01:11:57Z",
+      "workers": "one sonnet worker under the orchestrator, no lead",
+      "questions": 0
+    }
   },
   "ports": {
     "healthy_api": 8011,

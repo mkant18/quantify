@@ -88,8 +88,8 @@ def out(rec, i=0):
 def test_a_embedding_match_verified(pg):
     a, rec = analyze(pg, CAPTXT)
     assert a["flagged_count"] == 1
-    assert names(rec) == ["segment", "prefilter_floor", "type_model", "family_match", "gate_force_majeure", "gate_typical", "crosscheck",
-                          "gate_weak_and_rejected"]
+    assert names(rec) == ["segment", "prefilter_floor", "type_model", "family_match", "gate_force_majeure", "gate_typical",
+                          "precedents", "precedent_retrieval", "crosscheck", "gate_weak_and_rejected"]
     assert step(rec, "family_match")["result"] == "pass" and step(rec, "crosscheck")["status"] == "verified"
     assert step(rec, "crosscheck")["held_out_accuracy"] == 0.894 and step(rec, "gate_typical")["unusual_wording"] is False
     assert out(rec)["flagged"] is True and out(rec)["method"] == "embedding" and out(rec)["abstain_reason"] is None
@@ -142,7 +142,7 @@ def test_e_too_short(pg):
 
 def test_e_below_floor_any_type(pg):
     a, rec = analyze(pg, LUNCH)
-    assert names(rec) == ["segment", "prefilter_floor"]
+    assert names(rec) == ["segment", "prefilter_floor", "precedents", "precedent_retrieval"]
     assert step(rec, "prefilter_floor")["why"] == "below_floor_any_type" and out(rec)["abstain_reason"] == "below_floor_any_type"
 
 

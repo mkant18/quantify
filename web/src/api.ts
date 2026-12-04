@@ -29,7 +29,7 @@ export type AlternativePattern = {
 }
 
 // Written by the server (api/plain.py); the browser shows it as given.
-export type Plain = { headline: string; confidence: string | null; text: string; notice: string | null }
+export type Plain = { headline: string; confidence: string | null; text: string; notice: string | null; precedent_note?: string | null }
 export type PlainRun = { headline: string; text: string; next?: string }
 
 export type TraceStep = { step: string; result?: string; why?: string; ms?: number; [k: string]: unknown }
@@ -67,6 +67,26 @@ export type Trace = {
 // Attached by mergeAnalyses: the part's run id plus this clause's own trace entry.
 export type ClauseTrace = { run_id: string; part: number; sha256?: string; steps: TraceStep[]; outcome: TraceOutcome }
 
+export type PrecedentMatch = {
+  case_key: string
+  case_name: string
+  court?: string | null
+  docket?: string | null
+  decision_date?: string | null
+  clause_type: string
+  similarity: number
+  relationship: string
+  different_agreement: boolean
+  similarity_basis?: string | null
+  material_differences?: string | null
+  holding?: string | null
+  sources?: { url: string; title?: string; kind?: string }[]
+  limitations?: string[] | string | null
+  reference_clause?: { clause_id: number | string; text: string } | null
+  comparison_scope?: 'reviewed_reference_clause' | string
+  draft_analysis?: boolean
+}
+
 export type Score = {
   plain?: Plain
   plain_run?: PlainRun | null
@@ -91,6 +111,7 @@ export type Score = {
   encoder_classification?: { label: string; score: number; backend: string }
   verification?: { status: 'verified' | 'divergent' | 'single_model'; summary: string; votes?: Record<string, string>; held_out_accuracy?: number } | null
   unusual_wording?: boolean
+  precedents?: PrecedentMatch[]
 }
 
 export type SpecialistClassification = {

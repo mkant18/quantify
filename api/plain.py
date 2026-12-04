@@ -147,6 +147,17 @@ def _flagged(o, steps):
     return head, "Moderate", f"This looks like {t}, but {why}.{wording}", notice
 
 
+def _precedent_note(steps, flagged: bool) -> str | None:
+    p = _step(steps, "precedents")
+    if not isinstance(p, dict) or not p.get("count") and not p.get("case_names"):
+        return None
+    if flagged:
+        return ("This is retrieval only: a reviewed reference clause was found. It does not add or strengthen "
+                "the clause flag.")
+    return ("This is retrieval only: a reviewed reference clause was found. It does not add a flag or establish "
+            "litigation risk for this draft.")
+
+
 def _clause(cl):
     cl = cl if isinstance(cl, dict) else {}
     steps = cl.get("steps") if isinstance(cl.get("steps"), list) else []
@@ -155,7 +166,9 @@ def _clause(cl):
         headline, conf, text, notice = _flagged(o, steps)
     else:
         (headline, text), conf, notice = _abstained(o, steps), None, None
-    return {"headline": headline, "confidence": conf, "text": text, "notice": notice}
+    precedent_note = _precedent_note(steps, bool(o.get("flagged")))
+    return {"headline": headline, "confidence": conf, "text": text, "notice": notice,
+            **({"precedent_note": precedent_note} if precedent_note else {})}
 
 
 def _run(t):

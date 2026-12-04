@@ -1,6 +1,7 @@
 """Spend meter: per-call arithmetic, thread carry-over, the two metering points, the spend views and the monthly cap."""
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 from decimal import Decimal
+from threading import Event
 
 import httpx
 import pytest
@@ -32,6 +33,7 @@ def test_list_price_reported_partial_and_unpriced():
     assert rows[("somewhere", "new-model")]["cost_basis"] == "unpriced" and rows[("somewhere", "new-model")]["cost_usd"] == 0
     s = r.summary()
     assert s["calls"] == 6 and s["cost_usd"] == pytest.approx(0.02 + 0.084 + 0.04 + 0.0123) and s["run_id"] == r.id
+    assert s["cost_complete"] is False and s["pending_stages"] == []
 
 
 def test_month_to_date_keeps_the_last_total_when_a_read_fails(monkeypatch):
@@ -69,6 +71,32 @@ def test_priced_model_without_tokens_or_cost_is_unpriced():
         spend.record("typesafe", "jev-1.14.0", None)
     (row,) = r.rows()
     assert row["cost_basis"] == "unpriced" and row["cost_usd"] == 0 and row["calls"] == 1
+    assert r.summary()["cost_complete"] is False
+
+
+def test_pending_timeout_marks_spend_and_trace_incomplete_until_request_snapshot():
+    started, release = Event(), Event()
+    pool = ThreadPoolExecutor(max_workers=1)
+    try:
+        with spend.run("/analyze") as r:
+            future = pool.submit(lambda: (started.set(), release.wait(5)))
+            assert started.wait(1)
+            spend.track_pending(future, "key_terms")
+            with pytest.raises(FutureTimeout):
+                future.result(timeout=0.01)
+            spend.record("typesafe", "jev-1.14.0", {"input_tokens": 1, "cost": 0.01})
+            r.mark_spend_snapshot()
+            summary = r.summary()
+            record = r.trace.finish(r, completion=summary)
+            assert summary["cost_complete"] is False and summary["pending_stages"] == ["key_terms"]
+            assert record["cost_complete"] is False and record["pending_stages"] == ["key_terms"]
+            release.set()
+            future.result(timeout=1)
+            later = r.summary()
+            assert later["cost_complete"] is False and later["pending_stages"] == ["key_terms"]
+    finally:
+        release.set()
+        pool.shutdown(wait=True)
 
 
 def test_carry_records_from_worker_threads():

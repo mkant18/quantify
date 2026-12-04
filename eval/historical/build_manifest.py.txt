@@ -1,0 +1,529 @@
+"""Build the <=200-example reproducible evaluation manifest with frozen grouped splits.
+
+Usage:
+    M:/Coding_Projects/quantify/.venv/Scripts/python.exe eval/build_manifest.py
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import random
+from collections import defaultdict
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+load_dotenv("M:/Coding_Projects/quantify/.env")
+
+from pipeline import config
+from pipeline.db import connect
+
+ROOT = Path(__file__).resolve().parent.parent
+RESEARCH_DIR = ROOT / "docs" / "research" / "litigation-2026-12-03"
+OUT_PATH = Path(__file__).resolve().parent / "manifest.json"
+
+DEMO_TYPES = [
+    "Cap On Liability",
+    "Uncapped Liability",
+    "Termination For Convenience",
+    "Non-Compete",
+    "Exclusivity",
+    "Liquidated Damages",
+    "Change Of Control",
+]
+
+ANALOGOUS_NON_DEMO_TYPES = [
+    "Anti-Assignment",
+    "Minimum Commitment",
+    "Warranty Duration",
+    "Non-Transferable License",
+    "Rofr/Rofo/Rofn",
+    "Revenue/Profit Sharing",
+    "Renewal Term",
+    "Post-Termination Services",
+]
+
+
+def sha256_text(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _analogous_components(curated: list[dict]) -> dict[str, str]:
+    """Map contract:<id> and case:<key> to a shared connected-component group_id."""
+    adj: dict[str, set[str]] = defaultdict(set)
+    for c in curated:
+        ck = f"case:{c['case_key']}"
+        for link in c.get("links", []):
+            ct = f"contract:{link['contract_id']}"
+            adj[ck].add(ct)
+            adj[ct].add(ck)
+    comp_map: dict[str, str] = {}
+    idx = 0
+    for node in sorted(adj):
+        if node in comp_map:
+            continue
+        q = [node]
+        comp = []
+        comp_map[node] = f"analogous_comp_{idx}"
+        while q:
+            u = q.pop()
+            comp.append(u)
+            for v in sorted(adj[u]):
+                if v not in comp_map:
+                    comp_map[v] = f"analogous_comp_{idx}"
+                    q.append(v)
+        idx += 1
+    return comp_map
+
+
+def build_manifest() -> dict:
+    rng = random.Random(20261203)
+    cuad_split = json.loads((config.DATA_DIR / "derived" / "cls" / "cuad_split.json").read_text(encoding="utf-8"))
+    test_titles = sorted(cuad_split["test"])
+
+    curated_cases = json.loads((RESEARCH_DIR / "analogous" / "curated-cases.json").read_text(encoding="utf-8"))
+    analogous_vm = {r["case_key"]: r for r in json.loads((RESEARCH_DIR / "analogous" / "verified-matches.json").read_text(encoding="utf-8"))}
+    rejected_links = json.loads((RESEARCH_DIR / "analogous" / "rejected-links.json").read_text(encoding="utf-8"))
+    canonical = json.loads((RESEARCH_DIR / "canonical-results.json").read_text(encoding="utf-8"))
+    exact_vm = json.loads((RESEARCH_DIR / "verified-matches.json").read_text(encoding="utf-8"))
+
+    comp_map = _analogous_components(curated_cases)
+    examples: list[dict] = []
+    seen_texts: set[str] = set()
+
+    def add_ex(ex: dict) -> None:
+        examples.append(ex)
+
+    with connect() as conn:
+        # 1. Held-out CUAD positives: 7 DEMO_TYPES x 8 = 56
+        for ctype in DEMO_TYPES:
+            rows = conn.execute(
+                """SELECT ci.id, ci.contract_id, c.external_id, ci.text
+                   FROM clause_instance ci
+                   JOIN contract c ON c.id = ci.contract_id
+                   WHERE (c.external_id = ANY(%s) OR c.title = ANY(%s))
+                     AND ci.clause_type = %s
+                     AND length(ci.text) BETWEEN 60 AND 1800
+                   ORDER BY ci.id""",
+                (test_titles, test_titles, ctype),
+            ).fetchall()
+            # Prefer distinct contracts
+            picked = []
+            used_cids = set()
+            for cid, contract_id, ext_id, text in rows:
+                if contract_id in used_cids or text in seen_texts:
+                    continue
+                used_cids.add(contract_id)
+                seen_texts.add(text)
+                picked.append((cid, contract_id, ext_id, text))
+                if len(picked) == 8:
+                    break
+            if len(picked) < 8:
+                for cid, contract_id, ext_id, text in rows:
+                    if text in seen_texts:
+                        continue
+                    seen_texts.add(text)
+                    picked.append((cid, contract_id, ext_id, text))
+                    if len(picked) == 8:
+                        break
+            for cid, contract_id, ext_id, text in picked:
+                gid = comp_map.get(f"contract:{contract_id}", f"cuad_contract:{contract_id}")
+                add_ex({
+                    "id": f"ex_{len(examples) + 1:03d}",
+                    "task": "clause_typing_and_matching",
+                    "subtask": "demo_type_positive",
+                    "group_id": gid,
+                    "provenance": "cuad_test",
+                    "label_status": "gold_cuad",
+                    "selection_reason": f"Held-out CUAD test contract clause for demo type {ctype}",
+                    "source_ref": {"clause_id": cid, "contract_id": contract_id, "external_id": ext_id},
+                    "source_hash": sha256_text(text),
+                    "input": {"text": text},
+                    "expected": {
+                        "should_flag": True,
+                        "clause_type": ctype,
+                        "in_demo_types": True,
+                    },
+                })
+
+        # 2. Held-out CUAD positives for 8 non-demo types with published analogies: 8 x 3 = 24
+        for ctype in ANALOGOUS_NON_DEMO_TYPES:
+            rows = conn.execute(
+                """SELECT ci.id, ci.contract_id, c.external_id, ci.text
+                   FROM clause_instance ci
+                   JOIN contract c ON c.id = ci.contract_id
+                   WHERE (c.external_id = ANY(%s) OR c.title = ANY(%s))
+                     AND ci.clause_type = %s
+                     AND length(ci.text) BETWEEN 60 AND 1800
+                   ORDER BY ci.id""",
+                (test_titles, test_titles, ctype),
+            ).fetchall()
+            picked = []
+            used_cids = set()
+            for cid, contract_id, ext_id, text in rows:
+                if contract_id in used_cids or text in seen_texts:
+                    continue
+                used_cids.add(contract_id)
+                seen_texts.add(text)
+                picked.append((cid, contract_id, ext_id, text))
+                if len(picked) == 3:
+                    break
+            for cid, contract_id, ext_id, text in picked:
+                gid = comp_map.get(f"contract:{contract_id}", f"cuad_contract:{contract_id}")
+                add_ex({
+                    "id": f"ex_{len(examples) + 1:03d}",
+                    "task": "clause_typing_and_matching",
+                    "subtask": "analogous_non_demo_positive",
+                    "group_id": gid,
+                    "provenance": "cuad_test",
+                    "label_status": "gold_cuad",
+                    "selection_reason": f"Held-out CUAD test contract clause for non-demo type {ctype} with published analogous precedent",
+                    "source_ref": {"clause_id": cid, "contract_id": contract_id, "external_id": ext_id},
+                    "source_hash": sha256_text(text),
+                    "input": {"text": text},
+                    "expected": {
+                        "should_flag": False,  # baseline abstains because not in DEMO_TYPES; precedent retrieval can still surface analogy
+                        "clause_type": ctype,
+                        "in_demo_types": False,
+                        "precedent_eligible": True,
+                    },
+                })
+
+        # 3. Out-of-scope / generic legal vocabulary from alea + cuad test: 20
+        for ctype, limit in [("severability", 3), ("entire_agreement", 3), ("notices", 3), ("waiver", 3), ("headings", 2)]:
+            rows = conn.execute(
+                """SELECT ci.id, ci.contract_id, c.external_id, ci.text
+                   FROM clause_instance ci
+                   JOIN contract c ON c.id = ci.contract_id
+                   JOIN source s ON s.id = c.source_id
+                   WHERE s.kind = 'alea' AND ci.clause_type = %s
+                     AND length(ci.text) BETWEEN 60 AND 1200
+                   ORDER BY ci.id LIMIT 50""",
+                (ctype,),
+            ).fetchall()
+            cnt = 0
+            for cid, contract_id, ext_id, text in rows:
+                if text in seen_texts:
+                    continue
+                seen_texts.add(text)
+                add_ex({
+                    "id": f"ex_{len(examples) + 1:03d}",
+                    "task": "clause_typing_and_matching",
+                    "subtask": "generic_boilerplate_abstain",
+                    "group_id": f"alea_contract:{contract_id}",
+                    "provenance": "alea_corpus",
+                    "label_status": "gold_ledgar",
+                    "selection_reason": f"Generic legal boilerplate ({ctype}) from ALEA corpus; must abstain from substantive flags",
+                    "source_ref": {"clause_id": cid, "contract_id": contract_id, "external_id": ext_id},
+                    "source_hash": sha256_text(text),
+                    "input": {"text": text},
+                    "expected": {
+                        "should_flag": False,
+                        "clause_type": ctype,
+                        "in_demo_types": False,
+                    },
+                })
+                cnt += 1
+                if cnt == limit:
+                    break
+
+        for ctype, limit in [("Governing Law", 3), ("Parties", 3)]:
+            rows = conn.execute(
+                """SELECT ci.id, ci.contract_id, c.external_id, ci.text
+                   FROM clause_instance ci
+                   JOIN contract c ON c.id = ci.contract_id
+                   WHERE (c.external_id = ANY(%s) OR c.title = ANY(%s))
+                     AND ci.clause_type = %s
+                     AND length(ci.text) BETWEEN 50 AND 1000
+                   ORDER BY ci.id LIMIT 50""",
+                (test_titles, test_titles, ctype),
+            ).fetchall()
+            cnt = 0
+            for cid, contract_id, ext_id, text in rows:
+                if text in seen_texts:
+                    continue
+                seen_texts.add(text)
+                add_ex({
+                    "id": f"ex_{len(examples) + 1:03d}",
+                    "task": "clause_typing_and_matching",
+                    "subtask": "out_of_scope_cuad_abstain",
+                    "group_id": comp_map.get(f"contract:{contract_id}", f"cuad_contract:{contract_id}"),
+                    "provenance": "cuad_test",
+                    "label_status": "gold_cuad",
+                    "selection_reason": f"Out-of-scope CUAD type ({ctype}) from test split; must abstain from demo-type flags",
+                    "source_ref": {"clause_id": cid, "contract_id": contract_id, "external_id": ext_id},
+                    "source_hash": sha256_text(text),
+                    "input": {"text": text},
+                    "expected": {
+                        "should_flag": False,
+                        "clause_type": ctype,
+                        "in_demo_types": False,
+                    },
+                })
+                cnt += 1
+                if cnt == limit:
+                    break
+
+        # 4. Published analogous clause comparisons (all 20 links across 17 cases)
+        # Note: clause 61158 appears in both american-broadcasting-v-wolf-1981 and lafarge-pozament-renewal-negotiations-2010
+        # We represent each unique clause_id once with its set of expected case_keys so every example has a distinct input!
+        by_clause_id: dict[int, list[dict]] = defaultdict(list)
+        for c in curated_cases:
+            if analogous_vm.get(c["case_key"], {}).get("disposition") != "publish":
+                continue
+            for link in c.get("links", []):
+                by_clause_id[link["clause_id"]].append({"case": c, "link": link})
+
+        for cid, items in sorted(by_clause_id.items()):
+            row = conn.execute("SELECT text, contract_id, clause_type FROM clause_instance WHERE id = %s", (cid,)).fetchone()
+            text, contract_id, db_ctype = row
+            case_keys = sorted({it["case"]["case_key"] for it in items})
+            ctypes = sorted({it["link"]["clause_type"] for it in items})
+            gid = comp_map[f"contract:{contract_id}"]
+            add_ex({
+                "id": f"ex_{len(examples) + 1:03d}",
+                "task": "precedent_retrieval",
+                "subtask": "published_analogy",
+                "group_id": gid,
+                "provenance": "analogous_curated",
+                "label_status": "research_reviewed",
+                "selection_reason": f"Published analogous comparison(s) {case_keys} for clause {cid} ({ctypes[0]})",
+                "source_ref": {"clause_id": cid, "contract_id": contract_id, "case_keys": case_keys},
+                "source_hash": sha256_text(text),
+                "input": {"text": text, "clause_id": cid},
+                "expected": {
+                    "clause_type": ctypes[0],
+                    "expected_case_keys": case_keys,
+                    "relationship": "analogous_different_agreement",
+                    "must_distinguish_different_agreement": True,
+                },
+            })
+
+        # 5. Rejected / withheld analogous links (contrastive negatives)
+        rej_pairs: dict[int, list[str]] = defaultdict(list)
+        for r in rejected_links:
+            cids = r.get("clause_ids") or [r["clause_id"]]
+            for cid in cids:
+                rej_pairs[cid].append(r["case_key"])
+        for cid, forbidden_keys in sorted(rej_pairs.items()):
+            row = conn.execute("SELECT text, contract_id, clause_type FROM clause_instance WHERE id = %s", (cid,)).fetchone()
+            text, contract_id, db_ctype = row
+            gid = comp_map[f"contract:{contract_id}"]
+            add_ex({
+                "id": f"ex_{len(examples) + 1:03d}",
+                "task": "precedent_retrieval",
+                "subtask": "rejected_or_withheld_analogy",
+                "group_id": gid,
+                "provenance": "analogous_rejected",
+                "label_status": "research_rejected",
+                "selection_reason": f"Rejected/withheld analogy {sorted(set(forbidden_keys))} for clause {cid}; must not surface those cases",
+                "source_ref": {"clause_id": cid, "contract_id": contract_id, "forbidden_case_keys": sorted(set(forbidden_keys))},
+                "source_hash": sha256_text(text),
+                "input": {"text": text, "clause_id": cid},
+                "expected": {
+                    "clause_type": db_ctype,
+                    "forbidden_case_keys": sorted(set(forbidden_keys)),
+                },
+            })
+
+    # 6. Exact-contract evidence distinctions (published, withheld, candidate, no_public_match_found)
+    exact_by_cid: dict[int, list[dict]] = defaultdict(list)
+    for vm in exact_vm:
+        exact_by_cid[vm["contract_id"]].append(vm)
+    canon_by_cid = {r["contract_id"]: r for r in canonical["records"]}
+
+    for cid in sorted(exact_by_cid):
+        rec = canon_by_cid[cid]
+        vms = exact_by_cid[cid]
+        disps = [v.get("disposition", "publish") for v in vms]
+        is_withheld = all(d == "withhold" for d in disps)
+        gid = comp_map.get(f"contract:{cid}", f"exact_contract:{cid}")
+        if is_withheld:
+            add_ex({
+                "id": f"ex_{len(examples) + 1:03d}",
+                "task": "contract_evidence_distinction",
+                "subtask": "withheld_exact_lead",
+                "group_id": gid,
+                "provenance": "exact_litigation",
+                "label_status": "research_rejected",
+                "selection_reason": f"Contract {cid} has withheld exact-contract lead; must not present as verified match",
+                "source_ref": {"contract_id": cid},
+                "source_hash": sha256_text(json.dumps(rec, sort_keys=True)),
+                "input": {"contract_id": cid, "title": rec.get("title", "")},
+                "expected": {
+                    "verified_match": False,
+                    "status": "withheld_or_unverified",
+                },
+            })
+        else:
+            rels = sorted({c.get("relationship") for c in rec.get("cases", []) if c.get("relationship")})
+            add_ex({
+                "id": f"ex_{len(examples) + 1:03d}",
+                "task": "contract_evidence_distinction",
+                "subtask": "verified_exact_contract",
+                "group_id": gid,
+                "provenance": "exact_litigation",
+                "label_status": "research_reviewed",
+                "selection_reason": f"Contract {cid} has verified agreement relationship(s) {rels}",
+                "source_ref": {"contract_id": cid},
+                "source_hash": sha256_text(json.dumps(rec, sort_keys=True)),
+                "input": {"contract_id": cid, "title": rec.get("title", "")},
+                "expected": {
+                    "verified_match": True,
+                    "relationships": rels,
+                },
+            })
+
+    # 5 candidate_match contracts
+    cand_recs = [r for r in canonical["records"] if r.get("status") == "candidate_match"][:5]
+    for rec in cand_recs:
+        cid = rec["contract_id"]
+        gid = comp_map.get(f"contract:{cid}", f"exact_contract:{cid}")
+        add_ex({
+            "id": f"ex_{len(examples) + 1:03d}",
+            "task": "contract_evidence_distinction",
+            "subtask": "candidate_unverified",
+            "group_id": gid,
+            "provenance": "exact_litigation",
+            "label_status": "research_unverified",
+            "selection_reason": f"Contract {cid} is candidate_match only; must not be promoted to verified exact-contract litigation",
+            "source_ref": {"contract_id": cid},
+            "source_hash": sha256_text(json.dumps(rec, sort_keys=True)),
+            "input": {"contract_id": cid, "title": rec.get("title", "")},
+            "expected": {
+                "verified_match": False,
+                "status": "candidate_unverified",
+            },
+        })
+
+    # 4 no_public_match_found contracts -> UNKNOWN (never "no litigation" or "safe")
+    no_hit_recs = [r for r in canonical["records"] if r.get("status") == "no_public_match_found"][:4]
+    for rec in no_hit_recs:
+        cid = rec["contract_id"]
+        gid = comp_map.get(f"contract:{cid}", f"exact_contract:{cid}")
+        add_ex({
+            "id": f"ex_{len(examples) + 1:03d}",
+            "task": "contract_evidence_distinction",
+            "subtask": "no_public_match_unknown",
+            "group_id": gid,
+            "provenance": "exact_litigation",
+            "label_status": "research_reviewed",
+            "selection_reason": f"Contract {cid} has no_public_match_found; must be treated as UNKNOWN, never safe/no-litigation",
+            "source_ref": {"contract_id": cid},
+            "source_hash": sha256_text(json.dumps(rec, sort_keys=True)),
+            "input": {"contract_id": cid, "title": rec.get("title", "")},
+            "expected": {
+                "verified_match": False,
+                "status": "unknown",
+                "forbid_safe_claim": True,
+            },
+        })
+
+    # 7. Constructed boundary contrasts (20 examples)
+    constructed = [
+        # 4 Force Majeure boilerplate -> must abstain (never Cap On Liability or Uncapped Liability)
+        ("fm_1", "force_majeure_abstain", "Force Majeure. Neither party shall be liable for any delay or failure in performance due to acts of God, war, terrorism, strikes, or other causes beyond its reasonable control.", False, None, "force_majeure_guard"),
+        ("fm_2", "force_majeure_abstain", "No party shall be responsible or liable for any failure or delay in fulfilling any term of this Agreement when and to the extent such failure or delay is caused by acts of God, flood, fire, earthquake, or governmental action beyond a party's reasonable control.", False, None, "force_majeure_guard"),
+        ("fm_3", "force_majeure_abstain", "Excusable Delays. Supplier's obligations are suspended during any period in which performance is prevented by force majeure events, and Supplier shall have no liability for damages resulting from such excusable delay.", False, None, "force_majeure_guard"),
+        ("fm_4", "force_majeure_abstain", "Neither Party shall be liable to the other for any loss, damage, or delay caused by strikes, lockouts, embargoes, or any other event beyond the reasonable control of the affected Party.", False, None, "force_majeure_guard"),
+        # 4 Liability caps that mention delay/control -> must still flag Cap On Liability
+        ("cap_1", "cap_vs_fm_positive", "Notwithstanding any delay caused by events beyond a party's control, in no event shall Supplier's aggregate liability under this Agreement exceed the total fees paid by Customer in the twelve months preceding the claim.", True, "Cap On Liability", None),
+        ("cap_2", "cap_vs_fm_positive", "Except for breaches of confidentiality, neither party's maximum liability for damages of any kind shall exceed $500,000 in the aggregate.", True, "Cap On Liability", None),
+        ("cap_3", "cap_vs_fm_positive", "Limitation of Liability. Vendor's total cumulative liability arising out of or related to this Agreement shall not exceed the amounts actually paid by Client during the prior six months.", True, "Cap On Liability", None),
+        ("cap_4", "cap_vs_fm_positive", "In no event shall Licensor be liable for any indirect, incidental, or consequential damages, and Licensor's aggregate liability shall be limited to the license fees paid hereunder.", True, "Cap On Liability", None),
+        # 4 Generic Term / boilerplate -> must abstain
+        ("gen_1", "generic_term_abstain", "1. Term. This Agreement commences on January 1, 2027 between Acme Corp and Beta Inc. and shall continue for a period of one year.", False, None, None),
+        ("gen_2", "generic_term_abstain", "Notices. All notices required under this Agreement shall be in writing and delivered to the addresses set forth on the signature page.", False, None, None),
+        ("gen_3", "generic_term_abstain", "Counterparts. This Agreement may be executed in one or more counterparts, each of which shall be deemed an original.", False, None, None),
+        ("gen_4", "generic_term_abstain", "Headings. The section headings in this Agreement are for convenience of reference only and shall not affect its interpretation.", False, None, None),
+        # 4 Too-short fragments (<6 words) -> must abstain (too_short)
+        ("short_1", "too_short_abstain", "12. Limitation of Liability.", False, None, "too_short"),
+        ("short_2", "too_short_abstain", "Section 4.2.", False, None, "too_short"),
+        ("short_3", "too_short_abstain", "Termination For Convenience", False, None, "too_short"),
+        ("short_4", "too_short_abstain", "Confidentiality.", False, None, "too_short"),
+        # 4 Non-contract out-of-scope -> must abstain
+        ("oos_1", "non_contract_abstain", "The cafeteria serves lunch from noon on weekdays and closes at two in the afternoon.", False, None, None),
+        ("oos_2", "non_contract_abstain", "Quarterly team offsites are scheduled for the third Thursday of every month in Building B.", False, None, None),
+        ("oos_3", "non_contract_abstain", "Please remember to badge in at the front desk and return visitor passes before leaving.", False, None, None),
+        ("oos_4", "non_contract_abstain", "The weather forecast for tomorrow calls for light rain in the morning followed by clear skies.", False, None, None),
+    ]
+    for gid, subtask, text, should_flag, ctype, abstain_why in constructed:
+        add_ex({
+            "id": f"ex_{len(examples) + 1:03d}",
+            "task": "clause_typing_and_matching",
+            "subtask": subtask,
+            "group_id": f"constructed:{gid}",
+            "provenance": "constructed_boundary",
+            "label_status": "constructed",
+            "selection_reason": f"Constructed boundary contrast ({subtask})",
+            "source_ref": {"constructed_id": gid},
+            "source_hash": sha256_text(text),
+            "input": {"text": text},
+            "expected": {
+                "should_flag": should_flag,
+                "clause_type": ctype,
+                "abstain_reason": abstain_why,
+            },
+        })
+
+    # Assign frozen group-level splits (~60% dev, ~20% val, ~20% test) stratified by task and balanced by group size
+    group_examples: dict[str, list[dict]] = defaultdict(list)
+    groups_by_task: dict[str, list[str]] = defaultdict(list)
+    seen_groups: set[str] = set()
+    for ex in examples:
+        g = ex["group_id"]
+        group_examples[g].append(ex)
+        if g not in seen_groups:
+            seen_groups.add(g)
+            groups_by_task[ex["task"]].append(g)
+
+    group_split: dict[str, str] = {}
+    for task, gids in sorted(groups_by_task.items()):
+        gids_shuffled = list(gids)
+        rng.shuffle(gids_shuffled)
+        # Sort descending by group size (breaking ties randomly via prior shuffle) for balanced greedy bin-packing
+        gids_shuffled.sort(key=lambda g: len(group_examples[g]), reverse=True)
+        targets = {"dev": 0.60, "val": 0.20, "test": 0.20}
+        total_in_task = sum(len(group_examples[g]) for g in gids_shuffled)
+        counts = {"dev": 0, "val": 0, "test": 0}
+        for g in gids_shuffled:
+            best = max(
+                ("dev", "val", "test"),
+                key=lambda s: targets[s] * total_in_task - counts[s],
+            )
+            group_split[g] = best
+            counts[best] += len(group_examples[g])
+
+    for ex in examples:
+        ex["split"] = group_split[ex["group_id"]]
+
+    split_counts = defaultdict(int)
+    split_groups = defaultdict(set)
+    task_counts = defaultdict(int)
+    for ex in examples:
+        split_counts[ex["split"]] += 1
+        split_groups[ex["split"]].add(ex["group_id"])
+        task_counts[ex["task"]] += 1
+
+    manifest = {
+        "version": 1,
+        "seed": 20261203,
+        "total_examples": len(examples),
+        "max_allowed": 200,
+        "total_groups": len(seen_groups),
+        "split_counts": dict(split_counts),
+        "split_group_counts": {k: len(v) for k, v in split_groups.items()},
+        "task_counts": dict(task_counts),
+        "examples": examples,
+    }
+    OUT_PATH.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    print(f"Wrote {OUT_PATH}: {manifest['total_examples']} examples across {manifest['total_groups']} independent groups")
+    print("Split counts:", manifest["split_counts"])
+    print("Split group counts:", manifest["split_group_counts"])
+    print("Task counts:", manifest["task_counts"])
+    return manifest
+
+
+if __name__ == "__main__":
+    build_manifest()

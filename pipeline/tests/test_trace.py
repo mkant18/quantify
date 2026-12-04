@@ -10,7 +10,7 @@ from pipeline import spend, trace
 from pipeline.tests.test_core import db  # noqa: F401  (scratch schema with migrations; skips without Postgres)
 
 TOP = {"schema", "run_id", "route", "outcome", "error", "contract", "input", "models", "thresholds", "path", "fallback_reason",
-       "ms_total", "run_steps", "clauses"}
+       "ms_total", "cost_complete", "pending_stages", "run_steps", "clauses"}
 CLAUSE = {"position", "start", "end", "chars", "words", "sha256", "steps", "outcome"}
 TEXT = "The vendor shall indemnify the buyer against every claim."
 

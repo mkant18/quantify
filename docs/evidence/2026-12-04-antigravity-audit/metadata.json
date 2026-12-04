@@ -1,0 +1,526 @@
+{
+  "manifest": {
+    "version": 1,
+    "seed": 20261203,
+    "total_examples": 167,
+    "max_allowed": 200,
+    "total_groups": 87,
+    "split_counts": {
+      "dev": 100,
+      "test": 33,
+      "val": 34
+    },
+    "split_group_counts": {
+      "dev": 39,
+      "test": 24,
+      "val": 24
+    },
+    "task_counts": {
+      "clause_typing_and_matching": 120,
+      "precedent_retrieval": 25,
+      "contract_evidence_distinction": 22
+    }
+  },
+  "manifest_sha256": "b97d5e00903aca2157ad93db7f943b4166f40f607cd7dd286c01f23560c5e772",
+  "id_duplicates": [],
+  "source_hash_duplicates": [
+    {
+      "count": 2,
+      "ids": [
+        "ex_034",
+        "ex_101"
+      ],
+      "splits": [
+        "dev"
+      ],
+      "tasks": [
+        "clause_typing_and_matching",
+        "precedent_retrieval"
+      ]
+    },
+    {
+      "count": 2,
+      "ids": [
+        "ex_043",
+        "ex_108"
+      ],
+      "splits": [
+        "val"
+      ],
+      "tasks": [
+        "clause_typing_and_matching",
+        "precedent_retrieval"
+      ]
+    },
+    {
+      "count": 2,
+      "ids": [
+        "ex_054",
+        "ex_109"
+      ],
+      "splits": [
+        "val"
+      ],
+      "tasks": [
+        "clause_typing_and_matching",
+        "precedent_retrieval"
+      ]
+    },
+    {
+      "count": 3,
+      "ids": [
+        "ex_113",
+        "ex_114",
+        "ex_124"
+      ],
+      "splits": [
+        "dev"
+      ],
+      "tasks": [
+        "precedent_retrieval"
+      ]
+    },
+    {
+      "count": 2,
+      "ids": [
+        "ex_135",
+        "ex_143"
+      ],
+      "splits": [
+        "dev"
+      ],
+      "tasks": [
+        "contract_evidence_distinction"
+      ]
+    }
+  ],
+  "group_id_cross_split": [],
+  "contract_id_cross_split": [
+    {
+      "key": "7",
+      "splits": [
+        "dev",
+        "val"
+      ],
+      "count": 4
+    }
+  ],
+  "clause_id_cross_split": [],
+  "saved_results": {
+    "baseline_dev.json": {
+      "sha256": "312fcdfd3b3213b45f8bad975815af6689384f482584fe2e5143225413360869",
+      "summary": {
+        "split": "dev",
+        "tag": "baseline",
+        "total_examples": 100,
+        "independent_groups": 39,
+        "clause_typing_embedding": {
+          "demo_positives_n": 28,
+          "demo_positives_exact_type_tp": 21,
+          "demo_positives_recall": 0.75,
+          "demo_positives_wilson_95": [
+            0.5664,
+            0.8732
+          ],
+          "pure_abstain_n": 26,
+          "pure_abstain_correct": 23,
+          "pure_false_flags": 3,
+          "pure_abstain_acc": 0.8846,
+          "force_majeure_n": 3,
+          "force_majeure_abstain_ok": 3
+        },
+        "fallbacks": {
+          "type_only_demo_tp": 21,
+          "type_only_demo_n": 28,
+          "keyword_demo_tp": 11,
+          "keyword_demo_n": 28,
+          "keyword_abstain_false_flags": 2,
+          "keyword_abstain_n": 26
+        },
+        "precedent_retrieval": {
+          "published_n": 10,
+          "published_hits": 0,
+          "published_recall": 0.0,
+          "published_wilson_95": [
+            0.0,
+            0.2775
+          ],
+          "relationship_distinction_ok": 0,
+          "rejected_withheld_n": 5,
+          "rejected_withheld_false_positives": 0
+        },
+        "contract_evidence": {
+          "verified_n": 5,
+          "verified_ok": 0,
+          "non_verified_n": 8,
+          "non_verified_ok": 0
+        },
+        "latency_avg_ms": 87.4,
+        "total_spend_usd": 0.0
+      }
+    },
+    "baseline_val.json": {
+      "sha256": "e4a965eed14d0aa2969ba70e67b3e64968f89bb97169c6e338125692418c6d28",
+      "summary": {
+        "split": "val",
+        "tag": "baseline",
+        "total_examples": 34,
+        "independent_groups": 24,
+        "clause_typing_embedding": {
+          "demo_positives_n": 19,
+          "demo_positives_exact_type_tp": 12,
+          "demo_positives_recall": 0.6316,
+          "demo_positives_wilson_95": [
+            0.4104,
+            0.8085
+          ],
+          "pure_abstain_n": 3,
+          "pure_abstain_correct": 2,
+          "pure_false_flags": 1,
+          "pure_abstain_acc": 0.6667,
+          "force_majeure_n": 0,
+          "force_majeure_abstain_ok": 0
+        },
+        "fallbacks": {
+          "type_only_demo_tp": 12,
+          "type_only_demo_n": 19,
+          "keyword_demo_tp": 7,
+          "keyword_demo_n": 19,
+          "keyword_abstain_false_flags": 0,
+          "keyword_abstain_n": 3
+        },
+        "precedent_retrieval": {
+          "published_n": 5,
+          "published_hits": 0,
+          "published_recall": 0.0,
+          "published_wilson_95": [
+            0.0,
+            0.4345
+          ],
+          "relationship_distinction_ok": 0,
+          "rejected_withheld_n": 1,
+          "rejected_withheld_false_positives": 0
+        },
+        "contract_evidence": {
+          "verified_n": 3,
+          "verified_ok": 0,
+          "non_verified_n": 2,
+          "non_verified_ok": 0
+        },
+        "latency_avg_ms": 96.9,
+        "total_spend_usd": 0.0
+      }
+    },
+    "cand_a_dev.json": {
+      "sha256": "88b7fa90096569eb5fea77a773899daf3aa9633fc84fbb991ceee2eecbcd02d7",
+      "summary": {
+        "split": "dev",
+        "tag": "cand_a",
+        "total_examples": 100,
+        "independent_groups": 39,
+        "clause_typing_embedding": {
+          "demo_positives_n": 28,
+          "demo_positives_exact_type_tp": 21,
+          "demo_positives_recall": 0.75,
+          "demo_positives_wilson_95": [
+            0.5664,
+            0.8732
+          ],
+          "pure_abstain_n": 26,
+          "pure_abstain_correct": 23,
+          "pure_false_flags": 3,
+          "pure_abstain_acc": 0.8846,
+          "force_majeure_n": 3,
+          "force_majeure_abstain_ok": 3
+        },
+        "fallbacks": {
+          "type_only_demo_tp": 0,
+          "type_only_demo_n": 0,
+          "keyword_demo_tp": 0,
+          "keyword_demo_n": 0,
+          "keyword_abstain_false_flags": 0,
+          "keyword_abstain_n": 0
+        },
+        "precedent_retrieval": {
+          "published_n": 10,
+          "published_hits": 10,
+          "published_recall": 1.0,
+          "published_wilson_95": [
+            0.7225,
+            1.0
+          ],
+          "relationship_distinction_ok": 10,
+          "rejected_withheld_n": 5,
+          "rejected_withheld_false_positives": 1
+        },
+        "contract_evidence": {
+          "verified_n": 5,
+          "verified_ok": 4,
+          "non_verified_n": 8,
+          "non_verified_ok": 8
+        },
+        "latency_avg_ms": 109.5,
+        "total_spend_usd": 0.0
+      }
+    },
+    "cand_b_dev.json": {
+      "sha256": "47729f21722a7541e5574494da8c092dd250b71f494d2afe238785ab68764647",
+      "summary": {
+        "split": "dev",
+        "tag": "cand_b",
+        "total_examples": 100,
+        "independent_groups": 39,
+        "clause_typing_embedding": {
+          "demo_positives_n": 28,
+          "demo_positives_exact_type_tp": 21,
+          "demo_positives_recall": 0.75,
+          "demo_positives_wilson_95": [
+            0.5664,
+            0.8732
+          ],
+          "pure_abstain_n": 26,
+          "pure_abstain_correct": 26,
+          "pure_false_flags": 0,
+          "pure_abstain_acc": 1.0,
+          "force_majeure_n": 3,
+          "force_majeure_abstain_ok": 3
+        },
+        "fallbacks": {
+          "type_only_demo_tp": 0,
+          "type_only_demo_n": 0,
+          "keyword_demo_tp": 0,
+          "keyword_demo_n": 0,
+          "keyword_abstain_false_flags": 0,
+          "keyword_abstain_n": 0
+        },
+        "precedent_retrieval": {
+          "published_n": 10,
+          "published_hits": 10,
+          "published_recall": 1.0,
+          "published_wilson_95": [
+            0.7225,
+            1.0
+          ],
+          "relationship_distinction_ok": 10,
+          "rejected_withheld_n": 5,
+          "rejected_withheld_false_positives": 0
+        },
+        "contract_evidence": {
+          "verified_n": 5,
+          "verified_ok": 4,
+          "non_verified_n": 8,
+          "non_verified_ok": 8
+        },
+        "latency_avg_ms": 88.0,
+        "total_spend_usd": 0.0
+      },
+      "exact_relationship_failures": [
+        {
+          "id": "ex_131",
+          "missing_relationships": [
+            "successor_agreement_litigation"
+          ]
+        }
+      ],
+      "retrieval_rows": [
+        {
+          "id": "ex_101",
+          "expected": [
+            "wood-v-duff-gordon-1917"
+          ],
+          "returned": [
+            "wood-v-duff-gordon-1917"
+          ]
+        },
+        {
+          "id": "ex_102",
+          "expected": [
+            "wood-v-duff-gordon-1917"
+          ],
+          "returned": [
+            "wood-v-duff-gordon-1917"
+          ]
+        },
+        {
+          "id": "ex_107",
+          "expected": [
+            "metropolitan-life-v-noble-lowndes-1994"
+          ],
+          "returned": [
+            "metropolitan-life-v-noble-lowndes-1994"
+          ]
+        },
+        {
+          "id": "ex_111",
+          "expected": [
+            "kamco-supply-v-on-the-right-track-2017"
+          ],
+          "returned": [
+            "kamco-supply-v-on-the-right-track-2017"
+          ]
+        },
+        {
+          "id": "ex_112",
+          "expected": [
+            "sommer-v-federal-signal-1992"
+          ],
+          "returned": [
+            "sommer-v-federal-signal-1992"
+          ]
+        },
+        {
+          "id": "ex_113",
+          "expected": [
+            "vernor-autodesk-software-copy-ownership"
+          ],
+          "returned": [
+            "cincom-novelis-software-license-merger",
+            "vernor-autodesk-software-copy-ownership"
+          ]
+        },
+        {
+          "id": "ex_114",
+          "expected": [
+            "cincom-novelis-software-license-merger"
+          ],
+          "returned": [
+            "cincom-novelis-software-license-merger",
+            "vernor-autodesk-software-copy-ownership"
+          ]
+        },
+        {
+          "id": "ex_115",
+          "expected": [
+            "landsman-packing-v-continental-can-1989"
+          ],
+          "returned": [
+            "landsman-packing-v-continental-can-1989"
+          ]
+        },
+        {
+          "id": "ex_117",
+          "expected": [
+            "brown-v-cara-2005"
+          ],
+          "returned": [
+            "brown-v-cara-2005"
+          ]
+        },
+        {
+          "id": "ex_118",
+          "expected": [
+            "rolland-rang-v-valleau-1999"
+          ],
+          "returned": [
+            "rolland-rang-v-valleau-1999"
+          ]
+        }
+      ]
+    },
+    "cand_b_val.json": {
+      "sha256": "c22bedd001946f3a49ab7d824f24500e59d3c0f3eaea8e643ec947a7690c26cb",
+      "summary": {
+        "split": "val",
+        "tag": "cand_b",
+        "total_examples": 34,
+        "independent_groups": 24,
+        "clause_typing_embedding": {
+          "demo_positives_n": 19,
+          "demo_positives_exact_type_tp": 12,
+          "demo_positives_recall": 0.6316,
+          "demo_positives_wilson_95": [
+            0.4104,
+            0.8085
+          ],
+          "pure_abstain_n": 3,
+          "pure_abstain_correct": 2,
+          "pure_false_flags": 1,
+          "pure_abstain_acc": 0.6667,
+          "force_majeure_n": 0,
+          "force_majeure_abstain_ok": 0
+        },
+        "fallbacks": {
+          "type_only_demo_tp": 0,
+          "type_only_demo_n": 0,
+          "keyword_demo_tp": 0,
+          "keyword_demo_n": 0,
+          "keyword_abstain_false_flags": 0,
+          "keyword_abstain_n": 0
+        },
+        "precedent_retrieval": {
+          "published_n": 5,
+          "published_hits": 5,
+          "published_recall": 1.0,
+          "published_wilson_95": [
+            0.5655,
+            1.0
+          ],
+          "relationship_distinction_ok": 5,
+          "rejected_withheld_n": 1,
+          "rejected_withheld_false_positives": 0
+        },
+        "contract_evidence": {
+          "verified_n": 3,
+          "verified_ok": 3,
+          "non_verified_n": 2,
+          "non_verified_ok": 2
+        },
+        "latency_avg_ms": 116.3,
+        "total_spend_usd": 0.0
+      },
+      "exact_relationship_failures": [],
+      "retrieval_rows": [
+        {
+          "id": "ex_105",
+          "expected": [
+            "ppg-guardian-patent-license-statutory-merger"
+          ],
+          "returned": [
+            "ppg-guardian-patent-license-statutory-merger"
+          ]
+        },
+        {
+          "id": "ex_106",
+          "expected": [
+            "ppg-guardian-patent-license-statutory-merger"
+          ],
+          "returned": [
+            "ppg-guardian-patent-license-statutory-merger"
+          ]
+        },
+        {
+          "id": "ex_108",
+          "expected": [
+            "jmd-holding-v-congress-financial-2005"
+          ],
+          "returned": [
+            "jmd-holding-v-congress-financial-2005"
+          ]
+        },
+        {
+          "id": "ex_109",
+          "expected": [
+            "meso-scale-roche-reverse-triangular-merger"
+          ],
+          "returned": [
+            "meso-scale-roche-reverse-triangular-merger"
+          ]
+        },
+        {
+          "id": "ex_116",
+          "expected": [
+            "american-broadcasting-v-wolf-1981",
+            "lafarge-pozament-renewal-negotiations-2010"
+          ],
+          "returned": [
+            "american-broadcasting-v-wolf-1981",
+            "lafarge-pozament-renewal-negotiations-2010"
+          ]
+        }
+      ]
+    }
+  },
+  "final_test_result_files": [],
+  "final_test_executed_by_audit": false,
+  "final_test_answers_emitted_by_audit": false
+}

@@ -32,9 +32,15 @@ class Run:
         self.lines: dict[tuple[str, str], dict] = {}
         self.trace = trace.Trace()
         self._lock = threading.Lock()
+        self._pending = {}
+        self._spend_snapshot_closed = False
+        self._late_spend = False
+        self._unaccounted_stages = set()
 
     def add(self, provider: str, model: str, tin: int, tout: int, cost: float, basis: str):
         with self._lock:
+            if self._spend_snapshot_closed:
+                self._late_spend = True
             l = self.lines.setdefault((provider, model), {"calls": 0, "input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0, "basis": set()})
             l["calls"] += 1
             l["input_tokens"] += tin
@@ -45,13 +51,45 @@ class Run:
     def rows(self) -> list[dict]:
         # one basis per row: the weakest one seen, so a row is never labelled more exact than its least exact call
         order = ["unpriced", "partial", "list_price", "reported"]
+        with self._lock:
+            return self._rows_locked(order)
+
+    def _rows_locked(self, order):
         return [{"provider": p, "model": m, **{k: v for k, v in l.items() if k != "basis"},
                  "cost_basis": min(l["basis"], key=order.index)} for (p, m), l in sorted(self.lines.items())]
 
+    def track_pending(self, future, stage: str) -> None:
+        with self._lock:
+            if self._spend_snapshot_closed:
+                self._late_spend = True
+                self._unaccounted_stages.add(stage)
+            self._pending[future] = stage
+
+        def completed(done):
+            with self._lock:
+                self._pending.pop(done, None)
+
+        future.add_done_callback(completed)
+
+    def mark_spend_snapshot(self) -> None:
+        with self._lock:
+            self._spend_snapshot_closed = True
+            self._unaccounted_stages.update(
+                stage for future, stage in self._pending.items() if not future.cancelled() and not future.done()
+            )
+
     def summary(self) -> dict:
-        rows = self.rows()
-        return {"run_id": self.id, "cost_usd": round(sum(r["cost_usd"] for r in rows), 8), "calls": sum(r["calls"] for r in rows),
-                "by_model": [{**r, "cost_usd": round(r["cost_usd"], 8)} for r in rows]}
+        order = ["unpriced", "partial", "list_price", "reported"]
+        with self._lock:
+            rows = self._rows_locked(order)
+            pending = {stage for future, stage in self._pending.items() if not future.cancelled() and not future.done()}
+            pending.update(self._unaccounted_stages)
+            pending_stages = sorted(pending)
+            incomplete_basis = any(row["cost_basis"] in ("unpriced", "partial") for row in rows)
+            cost_complete = not pending_stages and not incomplete_basis and not self._late_spend
+            return {"run_id": self.id, "cost_usd": round(sum(r["cost_usd"] for r in rows), 8),
+                    "calls": sum(r["calls"] for r in rows), "by_model": [{**r, "cost_usd": round(r["cost_usd"], 8)} for r in rows],
+                    "cost_complete": cost_complete, "pending_stages": pending_stages}
 
 
 @contextmanager
@@ -96,8 +134,16 @@ def carry(fn):
     return lambda *a, **k: ctx.copy().run(fn, *a, **k)
 
 
+def track_pending(future, stage: str) -> None:
+    """Mark asynchronous work whose cost may still arrive after the HTTP request returns."""
+    run = _RUN.get()
+    if run is not None:
+        run.track_pending(future, stage)
+
+
 def write(conn, r: Run) -> None:
     """One row per provider and model; a failed write is logged, never fails the request."""
+    r.mark_spend_snapshot()
     rows = r.rows()
     if not rows:
         return

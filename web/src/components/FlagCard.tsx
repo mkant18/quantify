@@ -16,6 +16,7 @@ function Layered({ plain, heading, trace, abstained, children }: { plain: Plain;
         {plain.confidence && <span className="conf-chip">Confidence: {plain.confidence}</span>}
       </div>
       <p className="plain-text">{plain.text}</p>
+      {plain.precedent_note && <p role="note" className="muted" style={{ marginTop: 0 }}>{plain.precedent_note}</p>}
       {plain.notice && <div role="note" className="notice-fake">{plain.notice}</div>}
       {plain.notice && <p className="pattern-note">{PATTERN_NOT_CAUSE}</p>}
       <details className="layer-detail">
@@ -48,6 +49,74 @@ function IntervalBar({ lo, mid, hi, maxVal }: { lo: number; mid: number; hi: num
   )
 }
 
+function PrecedentsList({ precedents }: { precedents?: Score['precedents'] }) {
+  if (!precedents || precedents.length === 0) return null
+  return (
+    <div className="precedents-block" style={{ marginTop: '0.75rem' }}>
+      <h4>Retrieved reference comparisons</h4>
+      <p className="muted" style={{ marginTop: 0 }}>
+        Retrieval similarity helps find reviewed material; it is not a legal relevance score or an estimate of this draft’s litigation risk.
+      </p>
+      {precedents.map((p) => {
+        const limitations = Array.isArray(p.limitations)
+          ? p.limitations
+          : typeof p.limitations === 'string' && p.limitations.trim() ? [p.limitations] : []
+        return (
+        <div key={p.case_key} className="metric-box" style={{ marginBottom: '0.5rem' }}>
+          <div className="badge-row">
+            <span className="badge badge-muted">
+              {p.relationship === 'analogous_different_agreement' && p.different_agreement
+                ? 'Analogous case · different agreement'
+                : p.different_agreement ? 'Different agreement' : 'Agreement not marked different'}
+            </span>
+            <span className="badge badge-sim">retrieval similarity {p.similarity.toFixed(2)}</span>
+            <span className="badge badge-muted">{p.clause_type}</span>
+          </div>
+          <strong>{p.case_name}</strong>
+          {p.court && <div className="muted">{p.court}{p.decision_date ? ` · ${p.decision_date}` : ''}</div>}
+          {p.holding && <p style={{ margin: '0.35rem 0' }}>{p.holding}</p>}
+          {p.reference_clause && (
+            <details style={{ marginTop: '0.5rem' }}>
+              <summary>Reviewed reference clause ({p.reference_clause.clause_id})</summary>
+              <blockquote>{p.reference_clause.text}</blockquote>
+              {(p.comparison_scope === 'reviewed_reference_clause' || p.similarity_basis || p.material_differences) && (
+                <div className="card-subtle">
+                  <strong>Stored review notes about this reference clause</strong>
+                  {p.draft_analysis === false && <p>The submitted draft was not separately reviewed; these notes describe the displayed reference clause.</p>}
+                  {p.similarity_basis && <p>{p.similarity_basis}</p>}
+                  {p.material_differences && <p>Material differences recorded in that review: {p.material_differences}</p>}
+                  {p.draft_analysis && <p className="error">This result is marked as draft-specific analysis.</p>}
+                </div>
+              )}
+            </details>
+          )}
+          <div className="muted" style={{ marginTop: '0.5rem' }}>
+            <strong>Sources</strong>
+            {p.sources?.length ? (
+              <ul>{p.sources.map((source, i) => (
+                <li key={`${source.url}-${i}`}>
+                  {/^https?:\/\//i.test(source.url)
+                    ? <a href={source.url} target="_blank" rel="noreferrer">{source.title ?? source.url}</a>
+                    : source.title ?? 'Source URL unavailable'}
+                  {source.kind ? ` · ${source.kind}` : ''}
+                </li>
+              ))}</ul>
+            ) : <p>No source links were supplied for this result.</p>}
+          </div>
+          <div className="muted">
+            <strong>Limitations</strong>
+            <ul>
+              {(limitations.length ? limitations : ['This selected set of reviewed comparisons does not show how often disputes occur and cannot estimate litigation risk for this draft.'])
+                .map((limitation, i) => <li key={i}>{limitation}</li>)}
+            </ul>
+          </div>
+        </div>
+        )
+      })}
+    </div>
+  )
+}
+
 export function FlagCard({
   res,
   heading,
@@ -63,7 +132,12 @@ export function FlagCard({
   const plain = res.plain
 
   if (!res.matched || !res.rate) {
-    const msg = <p>{res.message ?? 'No known clause pattern matched this text closely enough.'}</p>
+    const msg = (
+      <>
+        <p>{res.message ?? 'No known clause pattern matched this text closely enough.'}</p>
+        <PrecedentsList precedents={res.precedents} />
+      </>
+    )
     if (plain) return <Layered plain={plain} heading={heading} trace={trace} abstained>{msg}</Layered>
     return (
       <article className="flag abstained">
@@ -136,6 +210,7 @@ export function FlagCard({
         </p>
       )}
       {res.explanation && <p>{res.explanation}</p>}
+      <PrecedentsList precedents={res.precedents} />
 
       {res.exemplar && (
         <details>

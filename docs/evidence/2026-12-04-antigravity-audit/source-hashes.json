@@ -1,0 +1,47 @@
+[
+  {
+    "path": "api/litigation.py",
+    "sha256": "25AC627500D3F1BF081F47F0B6D66EFD2141AEB5C3F7F11EBD2430E9F537C4A9",
+    "matches_original": true
+  },
+  {
+    "path": "api/main.py",
+    "sha256": "609463FD44CE3F4554C32212974B3BD9E2C2E563D606814B1B4DBADA1C5A1967",
+    "matches_original": true
+  },
+  {
+    "path": "api/plain.py",
+    "sha256": "B51A7148BB189EFFC7CF944CDEDF70780DCB2F0130324AAD8CE6C66CFC7277AD",
+    "matches_original": true
+  },
+  {
+    "path": "api/repo.py",
+    "sha256": "0E3B3D69138E8BC1182463ED83A8E9EF26945CBF9B943AD4BA5C680AE545CE0F",
+    "matches_original": true
+  },
+  {
+    "path": "web/src/api.ts",
+    "sha256": "25A1DD0FB1317995071FB119E47FF672879496A506526BF1F9A7904D4A2EF323",
+    "matches_original": true
+  },
+  {
+    "path": "web/src/components/FlagCard.tsx",
+    "sha256": "EB73BB17A0BD0655D6ADD71C05C83371003A87E5435BDB6A5222783691B1571A",
+    "matches_original": true
+  },
+  {
+    "path": "eval/build_manifest.py",
+    "sha256": "49AADCBD0D9F7E491AA743A8A08841127FDCF435C31194C914253F1814C153B5",
+    "matches_original": true
+  },
+  {
+    "path": "eval/run_eval.py",
+    "sha256": "EB438EEA718BD09CC5849F1646820EA36E712E18D4A405535D8C955479CE7917",
+    "matches_original": true
+  },
+  {
+    "path": "eval/manifest.json",
+    "sha256": "B97D5E00903ACA2157AD93DB7F943B4166F40F607CD7DD286C01F23560C5E772",
+    "matches_original": true
+  }
+]

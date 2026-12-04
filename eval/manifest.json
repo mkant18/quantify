@@ -1,0 +1,4143 @@
+{
+  "version": 1,
+  "seed": 20261203,
+  "total_examples": 167,
+  "max_allowed": 200,
+  "total_groups": 87,
+  "split_counts": {
+    "dev": 100,
+    "test": 33,
+    "val": 34
+  },
+  "split_group_counts": {
+    "dev": 39,
+    "test": 24,
+    "val": 24
+  },
+  "task_counts": {
+    "clause_typing_and_matching": 120,
+    "precedent_retrieval": 25,
+    "contract_evidence_distinction": 22
+  },
+  "examples": [
+    {
+      "id": "ex_001",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:35",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Cap On Liability",
+      "source_ref": {
+        "clause_id": 58189,
+        "contract_id": 35,
+        "external_id": "PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1"
+      },
+      "source_hash": "6975c809c1bf36da41855d91f6bb7b5b24359d44da6d8e289365fb046d78bc05",
+      "input": {
+        "text": "Each of us waives any right to or claim of punitive, exemplary, multiple, or consequential damages against the other in litigation and agrees to be limited to the recovery of actual damages sustained."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Cap On Liability",
+        "in_demo_types": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_002",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:39",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Cap On Liability",
+      "source_ref": {
+        "clause_id": 58309,
+        "contract_id": 39,
+        "external_id": "SENMIAOTECHNOLOGYLTD_02_19_2019-EX-10.5-Collaboration Agreement"
+      },
+      "source_hash": "2d35c8b6977449045bb72046d4faeba750baa90981ddc501af0b3cf09b96647c",
+      "input": {
+        "text": "Unless any party is in violation of the confidentiality clause, in any case, neither party shall be liable for any indirect, punitive claims, or claims for losses of commercial profits, or damages for business losses of the company or any third Party Arising from this Agreement, or for any loss or inaccuracy of data of any form, whether based on Agreement, tort or any other legal principle, even though the party has been informed of the possibility of such damage."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Cap On Liability",
+        "in_demo_types": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_003",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:58",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Cap On Liability",
+      "source_ref": {
+        "clause_id": 58812,
+        "contract_id": 58,
+        "external_id": "VerizonAbsLlc_20200123_8-K_EX-10.4_11952335_EX-10.4_Service Agreement"
+      },
+      "source_hash": "d4e9f6134f3adc77c7a449374e65f73f131d0c4e60b19f216be93b68f0b33041",
+      "input": {
+        "text": "The sole remedy of the Issuer, the Indenture Trustee, the Owner Trustee, and the Secured Parties for any extension, modification, amendment, cancellation or waiver of a Receivable or any terms thereof under Section 3.2(b) or a breach of the covenants made by the Servicer in Section 3.2(c) or (d) is the Servicer's acquisition of the Receivables, as described under this Section 3.3."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Cap On Liability",
+        "in_demo_types": true
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_004",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:85",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Cap On Liability",
+      "source_ref": {
+        "clause_id": 59471,
+        "contract_id": 85,
+        "external_id": "TELEGLOBEINTERNATIONALHOLDINGSLTD_03_29_2004-EX-10.10-CONSTRUCTION AND MAINTENANCE AGREEMENT"
+      },
+      "source_hash": "a36ca926bcd9ffa2e43c3301dd80753324b1bf6c8c7d29386a9b2150af05f03c",
+      "input": {
+        "text": "Under no circumstances shall any Party be liable to any other Party in contract, tort, (including negligence or breach of statutory duty) or otherwise for loss (whether direct or indirect) of profits, property, traffic, business or anticipated savings, or for any indirect or consequential loss or damage in connection with the operation of this Agreement howsoever caused."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Cap On Liability",
+        "in_demo_types": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_005",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:88",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Cap On Liability",
+      "source_ref": {
+        "clause_id": 59630,
+        "contract_id": 88,
+        "external_id": "BIOCEPTINC_08_19_2013-EX-10-COLLABORATION AGREEMENT"
+      },
+      "source_hash": "1ae74e20f7cd05fcfc4b9170560051fe3183a7d91c07a4dd4495d2f681b1f004",
+      "input": {
+        "text": "NEITHER PARTY SHALL BE ENTITLED TO RECOVER FROM THE OTHER PARTY ANY SPECIAL, INCIDENTAL, CONSEQUENTIAL OR PUNITIVE DAMAGES IN CONNECTION WITH THIS AGREEMENT OR ANY LICENSE GRANTED HEREUNDER; provided, however, that this Section shall neither (a) apply to any liability for damages arising from breach of any obligations of confidentiality under Article 10, nor (b) limit the indemnification obligations of the parties arising under Article 12 of this Agreement."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Cap On Liability",
+        "in_demo_types": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_006",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:96",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Cap On Liability",
+      "source_ref": {
+        "clause_id": 59824,
+        "contract_id": 96,
+        "external_id": "SPARKLINGSPRINGWATERHOLDINGSLTD_07_03_2002-EX-10.13-SOFTWARE LICENSE AND MAINTENANCE AGREEMENT"
+      },
+      "source_hash": "a93bcae67981f180f9da1d24dd71ea5dc72162280727882607ebd1224d0ce626",
+      "input": {
+        "text": "The exclusive remedy of either party in a claim against the other under this Agreement shall be the recovery of its direct damages."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Cap On Liability",
+        "in_demo_types": true
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_007",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:97",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Cap On Liability",
+      "source_ref": {
+        "clause_id": 59872,
+        "contract_id": 97,
+        "external_id": "N2KINC_10_16_1997-EX-10.16-SPONSORSHIP AGREEMENT"
+      },
+      "source_hash": "f06212c81531c4465049ecf3d36f833bf6a808e802d345907a4dc8674f85f33f",
+      "input": {
+        "text": "EXCEPT UNDER SECTION 13(c) and (d), IN NO EVENT WILL EITHER                   PARTY BE LIABLE TO THE OTHER FOR ANY SPECIAL, INCIDENTAL OR                   CONSEQUENTIAL DAMAGES, WHETHER BASED ON BREACH OF CONTRACT,                   TORT (INCLUDING NEGLIGENCE) OR OTHERWISE, WHETHER OR NOT THAT                   PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Cap On Liability",
+        "in_demo_types": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_008",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:101",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Cap On Liability",
+      "source_ref": {
+        "clause_id": 59936,
+        "contract_id": 101,
+        "external_id": "WELLSFARGOMORTGAGEBACKEDSECURITIES2006-6TRUST_05_11_2006-EX-10.3-Yield Maintenance Agreement"
+      },
+      "source_hash": "42d8a284933dde3eb7b5f715c53d5479f3cff06f32a881bce86631dc5005e03f",
+      "input": {
+        "text": "Notwithstanding any provision herein or in the ISDA Form         to the contrary, the obligations of Counterparty hereunder are limited         recourse obligations of Counterparty, payable solely from the Trust         Estate (as defined in the Pooling and Servicing Agreement) and the         proceeds thereof to satisfy Counterparty's obligations hereunder."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Cap On Liability",
+        "in_demo_types": true
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_009",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "analogous_comp_4",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Uncapped Liability",
+      "source_ref": {
+        "clause_id": 60045,
+        "contract_id": 107,
+        "external_id": "INKTOMICORP_06_08_1998-EX-10.14-SOFTWARE HOSTING AGREEMENT"
+      },
+      "source_hash": "8e848e01dfce40695e21654aa19c9d18931d1328b312c645d3d2751501cec482",
+      "input": {
+        "text": "SECTION [*], NEITHER PARTY SHALL BE [*] (IN [*] WITH OR PURSUANT TO THIS AGREEMENT AND THE ANCILLARY AGREEMENTS TAKEN AS A WHOLE) FOR ANY [*], [*] OR [*] [*] (INCLUDING [*]) [*] OF [*] ([*]) [*] OF THE [*] OF [*], EVEN IF [*] HAD BEEN [*] OF THE [*] OF SUCH [*]."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Uncapped Liability",
+        "in_demo_types": true
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_010",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:112",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Uncapped Liability",
+      "source_ref": {
+        "clause_id": 60138,
+        "contract_id": 112,
+        "external_id": "BELLRINGBRANDS,INC_02_07_2020-EX-10.18-MASTER SUPPLY AGREEMENT"
+      },
+      "source_hash": "5faee19025d4d4437fd94367c4efd531ab0efdda7d54f6f84e3bc26ce67489e1",
+      "input": {
+        "text": "The maximum liability of one Party to the other Party and its affiliates in relation to this Agreement will be [***] (\"Liability Cap\"), provided however that:"
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Uncapped Liability",
+        "in_demo_types": true
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_011",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:158",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Uncapped Liability",
+      "source_ref": {
+        "clause_id": 61344,
+        "contract_id": 158,
+        "external_id": "ScansourceInc_20190822_10-K_EX-10.38_11793958_EX-10.38_Distributor Agreement1"
+      },
+      "source_hash": "18e1e55b46eee0a417301eca3b39ef81bc0c0e3273d8b6348d6c667a09d252f4",
+      "input": {
+        "text": "NOTWITHSTANDING ANYTHING ELSE IN THIS AGREEMENT TO THE CONTRARY, AND EXCEPT FOR LIABILITY ARISING OUT OF DISTRIBUTOR'S BREACH OF SECTION 9 (PROPRIETARY RIGHTS AND SOFTWARE LICENSING) OR EXHIBIT C (SOFTWARE LICENSE AGREEMENT), OR AMOUNTS DUE FOR PRODUCTS AND SERVICES PURCHASED WITH RESPECT TO THE PAYMENT OF WHICH NO BONA FIDE DISPUTE EXISTS, ALL LIABILITY OF EACH PARTY, INCLUDING EACH PARTY'S AFFILIATES, OFFICERS, DIRECTORS, EMPLOYEES, AGENTS AND SUPPLIERS COLLECTIVELY, FOR CLAIMS ARISING UNDER THIS AGREEMENT OR OTHERWISE HOWSOEVER ARISING SHALL BE LIMITED SEPARATELY FOR PRODUCTS AND SERVICES PURCHASES TO THE GREATER OF I) [*****] OR (ll)THE MONEY PAID TO CISCO FOR PRODUCTS OR FOR SERVICES, SEPARATELY AND AS APPLICABLE, UNDER THIS AGREEMENT DURING THE [*****] PERIOD PRECEDING THE EVENT OR CIRCUMSTANCES FIRST GIVING RISE TO SUCH LIABILITY."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Uncapped Liability",
+        "in_demo_types": true
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_012",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:190",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Uncapped Liability",
+      "source_ref": {
+        "clause_id": 62394,
+        "contract_id": 190,
+        "external_id": "TomOnlineInc_20060501_20-F_EX-4.46_749700_EX-4.46_Co-Branding Agreement"
+      },
+      "source_hash": "3263716dbfa31d4997ae395369e461813546155d98ed7492712bd9bd32f27df5",
+      "input": {
+        "text": "TO THE MAXIMUM EXTENT PERMISSIBLE UNDER APPLICABLE LAW, EXCEPT FOR THE WILFUL MISAPPROPRIATION OR INFRINGEMENT OF THE INTELLECTUAL PROPERTY OF A PARTY TO THIS AGREEMENT, OR THE OBLIGATIONS OF THE PARTIES TO THIS AGREEMENT PURSUANT TO SECTION 13, (A) THE LIABILITY OF ANY PARTY TO THIS AGREEMENT, IF ANY, FOR DAMAGES FOR ANY CLAIM OF ANY KIND WHATSOEVER AND REGARDLESS OF THE LEGAL THEORY, WITH REGARD TO THE RIGHTS GRANTED HEREUNDER OR THE SERVICES PERFORMED HEREUNDER, SHALL NOT INCLUDE COMPENSATION, REIMBURSEMENT OR DAMAGES ON ACCOUNT OF THE LOSS OF PRESENT OR PROSPECTIVE PROFITS, EXPENDITURES, DATA, OPPORTUNITY, ANTICIPATED SAVINGS, INVESTMENTS OR COMMITMENTS, WHETHER MADE IN ESTABLISHMENT, DEVELOPMENT OR MAINTENANCE OF REPUTATION OR GOODWILL OR FOR ANY OTHER REASON WHATSOEVER; AND (B) IN NO EVENT SHALL ANY PARTY TO THIS AGREEMENT BE LIABLE TO THE OTHER PARTIES TO THIS AGREEMENT FOR SPECIAL, INDIRECT, CONSEQUENTIAL, INCIDENTAL, PUNITIVE OR CONSEQUENTIAL DAMAGES."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Uncapped Liability",
+        "in_demo_types": true
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_013",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:197",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Uncapped Liability",
+      "source_ref": {
+        "clause_id": 62653,
+        "contract_id": 197,
+        "external_id": "Sonos, Inc. - Manufacturing Agreement "
+      },
+      "source_hash": "bed709f8b40926cf70ae40fa03c5f25f07995f49b3009113441b34f08bd97495",
+      "input": {
+        "text": "EXCEPT IN THE EVENT OF A VIOLATION OF SECTION 3 (OWNERSHIP; GRANT OF RIGHTS: TRADEMARKS USAGE), OR FOR EACH PARTY'S OBLIGATIONS UNDER SECTION 11 (INDEMNITY), OR BREACH OF SECTION 12 (CONFIDENTIALITY), UNDER NO CIRCUMSTANCES WILL EITHER PARTY BE LIABLE TO THE OTHER UNDER ANY CONTRACT, STRICT LIABILITY, NEGLIGENCE OR OTHER LEGAL OR EQUITABLE THEORY, FOR ANY INCIDENTAL OR CONSEQUENTIAL DAMAGES OR LOST PROFITS IN CONNECTION WITH THE SUBJECT MATTER OF THIS AGREEMENT."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Uncapped Liability",
+        "in_demo_types": true
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_014",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:247",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Uncapped Liability",
+      "source_ref": {
+        "clause_id": 63987,
+        "contract_id": 247,
+        "external_id": "VAXCYTE,INC_05_22_2020-EX-10.19-SUPPLY AGREEMENT"
+      },
+      "source_hash": "0d1a4402545e9f130eac25120515e2779e4e6d6d53e629aa7776773af728cdc7",
+      "input": {
+        "text": "EXCEPT (I) WITH RESPECT TO ANY BREACH OF ARTICLE 8 (CONFIDENTIALITY), (II) FOR THIRD PARTY PENALTIES, COSTS AND EXPENSES AS SET FORTH IN SECTION 2.9, OR (III) FOR [***], TO THE MAXIMUM EXTENT PERMITTED BY LAW, (A) NEITHER PARTY SHALL BE LIABLE TO THE OTHER PARTY FOR ANY INDIRECT, INCIDENTAL, CONSEQUENTIAL, SPECIAL OR PUNITIVE DAMAGES, WHETHER LIABILITY IS ASSERTED IN CONTRACT, TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY, OR ANY OTHER THEORY OR FORM OF ACTION, EVEN IF SUCH PARTY HAS BEEN ADVISED OF THE POSSIBILITY THEREOF; AND (B) EACH PARTY'S TOTAL LIABILITY TO THE OTHER PARTY UNDER THIS SUPPLY AGREEMENT SHALL NOT EXCEED [***]."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Uncapped Liability",
+        "in_demo_types": true
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_015",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:291",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Uncapped Liability",
+      "source_ref": {
+        "clause_id": 65321,
+        "contract_id": 291,
+        "external_id": "RandWorldwideInc_20010402_8-KA_EX-10.2_2102464_EX-10.2_Co-Branding Agreement"
+      },
+      "source_hash": "fba99087fe3802b233b2c07afd54439e204794c5905f354582ed8476e5590b67",
+      "input": {
+        "text": "EXCEPT FOR LIABILITY ARISING FROM SECTION 9.3  [Intellectual Property Infringement], IN NO EVENT SHALL EITHER PARTY BE LIABLE TO THE OTHER FOR ANY INDIRECT, SPECIAL, INCIDENTAL, PUNITIVE OR CONSEQUENTIAL DAMAGES, LOSSES, OR EXPENSES INCLUDING, BUT NOT LIMITED TO, LOSS OF USE, LOSS OF PROFITS, OR LOSS OF GOODWILL, EVEN IF THAT PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH LOSS OR DAMAGE."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Uncapped Liability",
+        "in_demo_types": true
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_016",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:304",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Uncapped Liability",
+      "source_ref": {
+        "clause_id": 65674,
+        "contract_id": 304,
+        "external_id": "IpassInc_20181203_8-K_EX-99.1_11445874_EX-99.1_Reseller Agreement"
+      },
+      "source_hash": "15e73bdc112b97227d0f8d0bff41183ede4848cb4e88525bc99c1095c0ef6bdb",
+      "input": {
+        "text": "CHANNEL PARTNER'S PAYMENT OBLIGATIONS, LIABILITY FOR EARLY TERMINATION FEES OR CHARGES, BREACHES OF CONFIDENTIALITY BY EITHER PARTY, MISAPPROPRIATION OF INTELLECTUAL PROPERTY RIGHTS OF THE OTHER PARTY, AND THE PARTIES' INDEMNIFICATION OBLIGATIONS UNDER THIS AGREEMENT ARE EXCLUDED FROM THESE LIMITATIONS OF LIABILITY."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Uncapped Liability",
+        "in_demo_types": true
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_017",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:17",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Termination For Convenience",
+      "source_ref": {
+        "clause_id": 57726,
+        "contract_id": 17,
+        "external_id": "DOMINIADVISORTRUST_02_18_2005-EX-99.(H)(2)-SPONSORSHIP AGREEMENT"
+      },
+      "source_hash": "f5df4c250eb660577b3f05fe407326b2192298d27d3c8ab541e5d2f5195d845f",
+      "input": {
+        "text": "This Agreement may be terminated at any time, without the payment of any penalty, with respect to any series or the Trust, by the Board of Trustees of the Trust, or by the Sponsor, in each case on not less than 60 days' written notice to the other party."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Termination For Convenience",
+        "in_demo_types": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_018",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:35",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Termination For Convenience",
+      "source_ref": {
+        "clause_id": 58137,
+        "contract_id": 35,
+        "external_id": "PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1"
+      },
+      "source_hash": "4014654547a2c949c43f4b81bb08be3798b70bb5b84136b00e5ce4bb33aa5481",
+      "input": {
+        "text": "We may terminate your right to provide products and services to a Major Account customer at any time by giving you at least 30 days' prior written notice, and you may terminate your right to provide products and services to a Major Account at any time by giving us at least 30 days' prior written notice."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Termination For Convenience",
+        "in_demo_types": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_019",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:39",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Termination For Convenience",
+      "source_ref": {
+        "clause_id": 58302,
+        "contract_id": 39,
+        "external_id": "SENMIAOTECHNOLOGYLTD_02_19_2019-EX-10.5-Collaboration Agreement"
+      },
+      "source_hash": "93cb8c735d31821bf16ee9fe2a558688ea33d86d3c6240f7f4c56e2cfe14a2c6",
+      "input": {
+        "text": "In the case of a written notice 15 days in advance from either party to the other Party And a payment of the liquidated damages of RMB10,000 (RMB TEN THOUSAND), this Agreement shall terminate as of the date of termination stated in the notice of termination."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Termination For Convenience",
+        "in_demo_types": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_020",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:56",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Termination For Convenience",
+      "source_ref": {
+        "clause_id": 58748,
+        "contract_id": 56,
+        "external_id": "Principal Life Insurance Company - Broker Dealer Marketing and Servicing Agreement"
+      },
+      "source_hash": "73af0ec13968ee4e0d1973bff71c49aa75c19ba3c26349e05bd5caa54873056d",
+      "input": {
+        "text": "Any Party hereto may terminate this Agreement at any time upon prior written notice."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Termination For Convenience",
+        "in_demo_types": true
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_021",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:83",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Termination For Convenience",
+      "source_ref": {
+        "clause_id": 59416,
+        "contract_id": 83,
+        "external_id": "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT"
+      },
+      "source_hash": "69e84b57266a84092534ed897512e1ba4104b399c05b70dd296b567932c1a455",
+      "input": {
+        "text": "Without prejudice to the Company's right to summarily terminate your employment in accordance with paragraph 11.3 below and your right to summarily terminate your employment for Good Reason in accordance with paragraph 11.4 below, either you or the Company may terminate your employment by giving to the other not less than six months' notice in writing."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Termination For Convenience",
+        "in_demo_types": true
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_022",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:85",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Termination For Convenience",
+      "source_ref": {
+        "clause_id": 59469,
+        "contract_id": 85,
+        "external_id": "TELEGLOBEINTERNATIONALHOLDINGSLTD_03_29_2004-EX-10.10-CONSTRUCTION AND MAINTENANCE AGREEMENT"
+      },
+      "source_hash": "edc0c8530c3ebcbbff90e70ddf56412126bff5b5c07654509637bdddf151cbb7",
+      "input": {
+        "text": "However, any Party may terminate its participation in this Agreement at the end of the Initial Period or any time thereafter by giving not less than one (1) year's prior notice thereof, in writing, to the other Parties."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Termination For Convenience",
+        "in_demo_types": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_023",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:88",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Termination For Convenience",
+      "source_ref": {
+        "clause_id": 59633,
+        "contract_id": 88,
+        "external_id": "BIOCEPTINC_08_19_2013-EX-10-COLLABORATION AGREEMENT"
+      },
+      "source_hash": "df6c61c6f7f79a3891e5305e7b9d0d79f1fd9b48e9aea60b6554f347de8d3ed5",
+      "input": {
+        "text": "Both parties shall have the right to terminate this Agreement at any time, for any or for no reason, upon one hundred twenty (120) days written notice to the other party."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Termination For Convenience",
+        "in_demo_types": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_024",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:96",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Termination For Convenience",
+      "source_ref": {
+        "clause_id": 59832,
+        "contract_id": 96,
+        "external_id": "SPARKLINGSPRINGWATERHOLDINGSLTD_07_03_2002-EX-10.13-SOFTWARE LICENSE AND MAINTENANCE AGREEMENT"
+      },
+      "source_hash": "cb2c2e03379aa16c98d1bfa9fae6c912699b075edbe65ca800ec946dbfddea6c",
+      "input": {
+        "text": "Sparkling may terminate this Agreement at any time upon ninety (90) calendar days written notice to Garman."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Termination For Convenience",
+        "in_demo_types": true
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_025",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "analogous_comp_12",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Non-Compete",
+      "source_ref": {
+        "clause_id": 57486,
+        "contract_id": 10,
+        "external_id": "ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT"
+      },
+      "source_hash": "e82e4bd98f889c3eeffb5ca45a5ee864ebea1f08bcffd331b7c0ddfaf7e95bc5",
+      "input": {
+        "text": "When endorsing a non-competitive product, under no circumstances shall CONSULTANT wear, play, use, hold or in any way be associated with an ADAMS GOLF competitor's Product."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Non-Compete",
+        "in_demo_types": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_026",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:35",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Non-Compete",
+      "source_ref": {
+        "clause_id": 58115,
+        "contract_id": 35,
+        "external_id": "PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1"
+      },
+      "source_hash": "14b83272549e226182ce561f6dc47cec8e99700d744bfef9b2c3db9ebc74b762",
+      "input": {
+        "text": "Without our prior written approval, you may not engage in any other type of sale, including, but not limited to: selling, distributing, or otherwise providing, any services or products to third parties at wholesale, or for resale or distribution by any third party; and selling, distributing or otherwise providing any products and/or services through catalogs, mail order, toll free numbers for delivery, or electronic means (e.g., the Internet)."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Non-Compete",
+        "in_demo_types": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_027",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:39",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Non-Compete",
+      "source_ref": {
+        "clause_id": 58308,
+        "contract_id": 39,
+        "external_id": "SENMIAOTECHNOLOGYLTD_02_19_2019-EX-10.5-Collaboration Agreement"
+      },
+      "source_hash": "e91fd04e0a7a18798002b464e4b309fed5ea42bba69d5461dbee5afae7ad059c",
+      "input": {
+        "text": "10.4.11 In consideration of the fact that Party B may have access to the relevant trade secrets of Didi during the cooperation, Party B or Party B's any affiliate cooperates with any entity competitive with Didi (including but not limited to Meituan, CAR, Yongche, izu, Caocao, Dida) in any form without prior written notice to and confirmation by Didi; 10.4.12 Party B introduces the entities competitive with Didi (including but not limited to Meituan, CAR, Yongche, izu, Caocao, Dida) to Driver Users, and induces Driver Users to conduct activities directly competing or conflicting with Didi;"
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Non-Compete",
+        "in_demo_types": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_028",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:83",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Non-Compete",
+      "source_ref": {
+        "clause_id": 59421,
+        "contract_id": 83,
+        "external_id": "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT"
+      },
+      "source_hash": "95aeb6be9b1cd0ab81390dedff3ba33d77024d498811c94e795d6d2e9a2d2a90",
+      "input": {
+        "text": "You shall not, without the prior written consent of the Company, either solely or jointly, directly or indirectly, carry on or be engaged, concerned or interested in any other trade or business, including, but not limited to, carrying on business with the Company's suppliers or dealers, save that nothing in this paragraph 13.2 shall prevent you from holding (with the prior written consent of the Company, which shall not be unreasonably delayed or withheld) up to three percent (3%) of the issued equity share capital of any company where those equity shares are listed on a recognised investment exchange (as defined in section 285 of the Financial Services and Markets Act 2000) or traded on the AIM market operated by the London Stock Exchange."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Non-Compete",
+        "in_demo_types": true
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_029",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:106",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Non-Compete",
+      "source_ref": {
+        "clause_id": 60025,
+        "contract_id": 106,
+        "external_id": "PrecheckHealthServicesInc_20200320_8-K_EX-99.2_12070169_EX-99.2_Distributor Agreement"
+      },
+      "source_hash": "e3bcfe13fd4c3609a3d1b9423ded320afa6df14f40cdb0ac05f5b21e8ed50ab4",
+      "input": {
+        "text": "Unless accepted by the Principal, the Distributor agrees that during the term of this Agreement, the Distributor, either directly or indirectly, shall handle no products that are competitive with the Products within the Territory."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Non-Compete",
+        "in_demo_types": true
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_030",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:141",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Non-Compete",
+      "source_ref": {
+        "clause_id": 60879,
+        "contract_id": 141,
+        "external_id": "AIRSPANNETWORKSINC_04_11_2000-EX-10.5-Distributor Agreement"
+      },
+      "source_hash": "e171688410d39a8dfcd7d4757a73ae903adc5e0c731af6023e3ac40bcedc875b",
+      "input": {
+        "text": "During the term of this Agreement, and for a period of three (3) months following the expiration or termination of this Agreement, Distributor agrees that neither it nor any organization or entity controlled or directed by it will, without Airspan's prior, written consent, represent a manufacturer or supplier of products similar in design or performance to or which are of such a nature as to be competitive with any products contained in the Airspan Products, nor will Distributor market or otherwise promote the sale of such products."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Non-Compete",
+        "in_demo_types": true
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_031",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:157",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Non-Compete",
+      "source_ref": {
+        "clause_id": 61302,
+        "contract_id": 157,
+        "external_id": "EtonPharmaceuticalsInc_20191114_10-Q_EX-10.1_11893941_EX-10.1_Development Agreement"
+      },
+      "source_hash": "44ea769c2def535769c2124ee70debae56df9ac4c68d14a250e82f2d550dea80",
+      "input": {
+        "text": "During the Term of this Agreement, and for a period of two (2) years thereafter, Aucta shall not research, develop, manufacture, file, sell, market, or distribute more than two products containing the active ingredient Lamotrigine; nor will Aucta directly or indirectly assist any other Person or entity in carrying or any such activities. [ * * * ]"
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Non-Compete",
+        "in_demo_types": true
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_032",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:170",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Non-Compete",
+      "source_ref": {
+        "clause_id": 61762,
+        "contract_id": 170,
+        "external_id": "UsioInc_20040428_SB-2_EX-10.11_1723988_EX-10.11_Affiliate Agreement 2"
+      },
+      "source_hash": "0ecfc0d3d9b85a720feafa6606bdb791993d600d6e0246e8cdfb6e3157f73cb8",
+      "input": {
+        "text": "Affiliate shall not, without the express written consent of  Network  1: i.           Contact  or  otherwise  deal directly with, VISA, MasterCard or the Member  Bank;  or ii.     Make  any representations with respect to Network 1, VISA, MasterCard or the  Member  Bank;  or"
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Non-Compete",
+        "in_demo_types": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_033",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:5",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Exclusivity",
+      "source_ref": {
+        "clause_id": 57374,
+        "contract_id": 5,
+        "external_id": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT"
+      },
+      "source_hash": "0c77ac3fc715ad93fcdf55b54b40d8f6fb0debc1e5bb4fefe519d59e804d7474",
+      "input": {
+        "text": "The Company appoints the Distributor as an  exclusive  distributor  of Products in the Market,  subject to the terms and conditions of this Agreement."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Exclusivity",
+        "in_demo_types": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_034",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "analogous_comp_12",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Exclusivity",
+      "source_ref": {
+        "clause_id": 57478,
+        "contract_id": 10,
+        "external_id": "ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT"
+      },
+      "source_hash": "a1a1ad73c16fe4bcc00fab0e99b639e16afeb08d43b53a3e96c758cf200109a3",
+      "input": {
+        "text": "CONSULTANT hereby gives and grants to ADAMS GOLF the exclusive right and license to use CONSULTANT'S ENDORSEMENT in connection with the manufacture, sale, distribution, advertising and promotion of PRODUCT in the CONTRACT TERRITORY."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Exclusivity",
+        "in_demo_types": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_035",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:23",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Exclusivity",
+      "source_ref": {
+        "clause_id": 57834,
+        "contract_id": 23,
+        "external_id": "PREMIERBIOMEDICALINC_05_14_2020-EX-10.2-INTELLECTUAL PROPERTY AGREEMENT"
+      },
+      "source_hash": "f5a45ac5328420756034c4e3fed844c6fbcbe644e7a13ae4eb5cd8eca7311aa0",
+      "input": {
+        "text": "The licenses granted herein are exclusive worldwide licenses to:   1.         make, have made, use, lease, sell and import Licensed Products for the legal purposes of researching, developing, manufacturing, assembling, distributing, and selling the Licensed Products;   2.         make, have made, use and import machines, tools, materials and other instrumentalities, insofar as such machines, tools, materials and other instrumentalities are involved in or incidental to the research, development, manufacture, testing or repair of Licensed Products which are or have been made, used, leased, owned, sold or imported by the Licensee; and   3.         convey to any customer of the Licensee, with respect to any Licensed Product which is sold or leased to such customer, rights to use and resell such Licensed Product as sold or leased by Licensee (whether or not as part of a larger combination); provided, however, that no rights may be conveyed to customers with respect to any Invention which is directed to (i) a combination of such Licensed Product (as sold or leased) with any other product, (ii) a method or process which is other than the inherent use of such Licensed Product itself (as sold or leased), or (iii) a method or process involving the use of a Licensed Product to manufacture (including associated testing) any other product."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Exclusivity",
+        "in_demo_types": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_036",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:88",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Exclusivity",
+      "source_ref": {
+        "clause_id": 59614,
+        "contract_id": 88,
+        "external_id": "BIOCEPTINC_08_19_2013-EX-10-COLLABORATION AGREEMENT"
+      },
+      "source_hash": "6bb00e20a42da6113ac827fe8496c269c059d704f93119715c144fcb3c8cf87e",
+      "input": {
+        "text": "Biocept will have sole responsibility for performing the Technical Component of all Tests sold by the parties, until and unless Life Technologies obtains the right from Biocept to independently develop its own Tests in accordance with all applicable FDA regulatory requirements, as provided for in Section 7.1."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Exclusivity",
+        "in_demo_types": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_037",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:94",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Exclusivity",
+      "source_ref": {
+        "clause_id": 59769,
+        "contract_id": 94,
+        "external_id": "NEONSYSTEMSINC_03_01_1999-EX-10.5-DISTRIBUTOR AGREEMENT_Amendment"
+      },
+      "source_hash": "2a2646868a9a81d43c4776b90d7519659143b08f0b273518e4f40f62d962d6b5",
+      "input": {
+        "text": "Licensor and Licensee do hereby agree that this Amendment shall effect a change in the nature of the distributorship granted to Licensee pursuant to the Distributor Agreement from a non-exclusive to an exclusive distributorship (provided, however, that with respect to Licensor's Partitioned Database Facility product, Licensor also may license such product to International Business Machines Corporation for sublicensing and distribution)."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Exclusivity",
+        "in_demo_types": true
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_038",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:97",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Exclusivity",
+      "source_ref": {
+        "clause_id": 59845,
+        "contract_id": 97,
+        "external_id": "N2KINC_10_16_1997-EX-10.16-SPONSORSHIP AGREEMENT"
+      },
+      "source_hash": "bf95aca046ab9093ac5c8f08731853315d07f6a63a51a93db2d1e4b7ead4a9e4",
+      "input": {
+        "text": "Sponsor will be the exclusive retail music store sponsor of                   the Excite Site and the Excite Broadcast Pages."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Exclusivity",
+        "in_demo_types": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_039",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:141",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Exclusivity",
+      "source_ref": {
+        "clause_id": 60876,
+        "contract_id": 141,
+        "external_id": "AIRSPANNETWORKSINC_04_11_2000-EX-10.5-Distributor Agreement"
+      },
+      "source_hash": "ff8dc8ecac363aafa7b13b002d4a51f7ebd4329d8ba887a28a40c05bd988b81b",
+      "input": {
+        "text": "Subject to the provisions of this Agreement, Airspan hereby appoints Distributor as an independent, exclusive distributor to assist Airspan in marketing the Airspan Products to customers in the Territory, and Distributor hereby accepts such appointment as of the Effective Date of this Agreement."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Exclusivity",
+        "in_demo_types": true
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_040",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:154",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Exclusivity",
+      "source_ref": {
+        "clause_id": 61197,
+        "contract_id": 154,
+        "external_id": "RitterPharmaceuticalsInc_20200313_S-4A_EX-10.54_12055220_EX-10.54_Development Agreement"
+      },
+      "source_hash": "33f1bf72b7816e186797517c6a07366180ac0156beb89f2de566526a9d1dd7c5",
+      "input": {
+        "text": "Qualigen hereby appoints Sekisui, and Sekisui accepts the appointment to act on an exclusive basis pursuant to the terms and conditions of this Agreement, as a distributor for the sale of the Products in the Territory."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Exclusivity",
+        "in_demo_types": true
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_041",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:35",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Liquidated Damages",
+      "source_ref": {
+        "clause_id": 58177,
+        "contract_id": 35,
+        "external_id": "PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1"
+      },
+      "source_hash": "68030471c21dbd5d41211e99dbc2ba8eb7e3de8bcd010118149d41174cd3eeb4",
+      "input": {
+        "text": "If this Agreement is terminated due to your default, you must, upon written demand, pay us a lump-sum payment in an amount calculated as follows: (a) the average of your Royalty fees and Advertising Contributions due for the last 60 months before our delivery of notice of default (or, if lesser, the months you had been operating before our delivery of notice of default), (b) multiplied by the lesser of 60 or the number of months remaining in the term of this Agreement."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Liquidated Damages",
+        "in_demo_types": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_042",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:39",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Liquidated Damages",
+      "source_ref": {
+        "clause_id": 58295,
+        "contract_id": 39,
+        "external_id": "SENMIAOTECHNOLOGYLTD_02_19_2019-EX-10.5-Collaboration Agreement"
+      },
+      "source_hash": "8a959e2d0fafa3100940079cb0ca8cf4ae98fd6bd1c327028a35deebe7780954",
+      "input": {
+        "text": "In case that the Driver User unilaterally terminates the Financial Leasing Agreement in advance, Party B shall collect the liquidated damages from the Driver User within 30% of the \"down payment + total monthly rent + last payment\" stipulated in the Financial Leasing Agreement;"
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Liquidated Damages",
+        "in_demo_types": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_043",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "analogous_comp_4",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Liquidated Damages",
+      "source_ref": {
+        "clause_id": 60047,
+        "contract_id": 107,
+        "external_id": "INKTOMICORP_06_08_1998-EX-10.14-SOFTWARE HOSTING AGREEMENT"
+      },
+      "source_hash": "870299d38b967e6399c5fc9255f90ea420b41e00fa899f82753859a76ae7aa01",
+      "input": {
+        "text": "Notwithstanding anything contained herein to the contrary, should Microsoft exercise its termination right pursuant to this Section 10.2, then Inktomi will have the right to elect, in writing within fifteen (15) days after receipt of Microsoft's notice of termination hereunder, either one of the following two options for a early termination penalty:\n\n                (a)   Inktomi may require Microsoft to pay to Inktomi, in  [*] immediately following the effective termination date, an amount equal to [*] ([*]) of all outstanding principal, interest and other amounts owed or owing to Microsoft by Inktomi on the date of termination under the Loan Agreement (and outstanding Promissory Notes issued thereunder); or\n\n               (b)    Inktomi may deliver that portion of the Collateral (as defined in the Loan Agreement) which was purchased with Advances evidenced by the then-outstanding Promissory Notes (as defined in the Loan Agreement) (the \"Returned Collateral\") to Microsoft, and assign all right, title and interest in\n\n\n\n\n\nand to said Returned Collateral to Microsoft, and promptly upon such delivery and assignment Inktomi may require Microsoft to pay to Inktomi, in [*]  immediately following the effective date of termination, an amount equal to [*] ([*]) of all outstanding principal, interest and other amounts owed or owing to Microsoft by Inktomi on the date of termination under the Loan Agreement (and outstanding Promissory Notes issued thereunder)"
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Liquidated Damages",
+        "in_demo_types": true
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_044",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:154",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Liquidated Damages",
+      "source_ref": {
+        "clause_id": 61225,
+        "contract_id": 154,
+        "external_id": "RitterPharmaceuticalsInc_20200313_S-4A_EX-10.54_12055220_EX-10.54_Development Agreement"
+      },
+      "source_hash": "94ffa5550996c39c4d2d2d5347235994270c5682854cd439a307a18b80b1a904",
+      "input": {
+        "text": "In the event of any breach of Sections 9.1 through 9.3, including without limitation, any actions by stockholders of Qualigen that result in a Sale Transaction without complying with Sections 9.1 through 9.3 above, or otherwise hinder the intent and purpose of the provisions of Sections 9.1 through 9.3 above, in addition to any other remedies available to Sekisui under the terms of this Agreement, including the right to specific performance and other equitable remedies, Sekisui shall be entitled to liquidated damages in the amount of three times any and all Financing Payments made to date."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Liquidated Damages",
+        "in_demo_types": true
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_045",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:170",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Liquidated Damages",
+      "source_ref": {
+        "clause_id": 61761,
+        "contract_id": 170,
+        "external_id": "UsioInc_20040428_SB-2_EX-10.11_1723988_EX-10.11_Affiliate Agreement 2"
+      },
+      "source_hash": "c6b067ffe694427952c952aab1374c33e1dbfce8177ee4de406cabcdea2879fb",
+      "input": {
+        "text": "The  Exit  Fee  shall  be  paid  by  Affiliate  immediately prior to the assignment  or  Transfer of Merchants and/or its net revenue.  The amount of the Exit Fee during and following the termination of this Agreement shall be defined as  the  following:  (1)  the aggregate sum, per transferring merchant, equal to eighteen  (18) months net recurring revenue normally paid to Affiliate under the compensation  terms  of  this  Agreement  to  a  maximum  of  $250,000."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Liquidated Damages",
+        "in_demo_types": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_046",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:180",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Liquidated Damages",
+      "source_ref": {
+        "clause_id": 62054,
+        "contract_id": 180,
+        "external_id": "ELANDIAINTERNATIONALINC_04_25_2007-EX-10.21-Outsourcing Agreement"
+      },
+      "source_hash": "be42c47195656b51c9fef9097abed34e608ffc97b0d0f6a325ff1a6912a5fd44",
+      "input": {
+        "text": "If the BSP terminates under clause 14.3 (Termination by BSP for Convenience) the BSP will pay Datec the Termination Fee calculated in accordance with Attachment C (Pricing)."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Liquidated Damages",
+        "in_demo_types": true
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_047",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:188",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Liquidated Damages",
+      "source_ref": {
+        "clause_id": 62312,
+        "contract_id": 188,
+        "external_id": "HEMISPHERX - Sales, Marketing, Distribution, and Supply Agreement"
+      },
+      "source_hash": "ccbcc229f9a98a1048e46460e8fa7c5b6d6c13b0315ac14fb9d733007e5f32fb",
+      "input": {
+        "text": "HEMISPHERX will have the option at any time to buy out this Agreement."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Liquidated Damages",
+        "in_demo_types": true
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_048",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:193",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Liquidated Damages",
+      "source_ref": {
+        "clause_id": 62496,
+        "contract_id": 193,
+        "external_id": "INTERSECTENT,INC_05_11_2020-EX-10.1-SUPPLY AGREEMENT"
+      },
+      "source_hash": "70f6edd06ce8dcf8c5baacb2df264536e0ac5ae442d2270efa49401bf622df38",
+      "input": {
+        "text": "In the case that either company is acquired by, or merges with, another company which has reason to not wish to continue the relationship, that company may make a contract buyout payment [*] for the [*], with a [*] buyout payment amount of [*]."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Liquidated Damages",
+        "in_demo_types": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_049",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:35",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Change Of Control",
+      "source_ref": {
+        "clause_id": 58139,
+        "contract_id": 35,
+        "external_id": "PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1"
+      },
+      "source_hash": "86afdf7ebd0087a2905c50bbb8ef56db7d2b4ec75f75b5cf190b06d55c028062",
+      "input": {
+        "text": "You may not permit the Franchised Business to be operated, managed, directed, or controlled by any other person without our prior written consent."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Change Of Control",
+        "in_demo_types": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_050",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:58",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Change Of Control",
+      "source_ref": {
+        "clause_id": 58818,
+        "contract_id": 58,
+        "external_id": "VerizonAbsLlc_20200123_8-K_EX-10.4_11952335_EX-10.4_Service Agreement"
+      },
+      "source_hash": "474529d3dfd3240ef89b96c8eceb33f72d7ae00070fbdf21abce59214811f6df",
+      "input": {
+        "text": "Within fifteen (15) Business Days after the merger, consolidation, succession or assignment, such Person will (i) execute an agreement to assume the Depositor's obligations under this Agreement and each Transaction Document to which the Depositor is a party (unless the assumption happens by operation of Law), (ii) deliver to the Issuer, the Owner Trustee and the Indenture Trustee an Officer's Certificate and an Opinion of Counsel each stating that the merger, consolidation, succession or assignment and the assumption agreement comply with this Section 5.3, (iii) deliver to the Issuer, the Owner Trustee and the Indenture Trustee an Opinion of Counsel stating that the security interest in favor of the Issuer in the Depositor Transferred Property and the Indenture Trustee in the Collateral is or will be perfected and (iv) notify the Rating Agencies of the merger, consolidation, succession or assignment."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Change Of Control",
+        "in_demo_types": true
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_051",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:88",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Change Of Control",
+      "source_ref": {
+        "clause_id": 59634,
+        "contract_id": 88,
+        "external_id": "BIOCEPTINC_08_19_2013-EX-10-COLLABORATION AGREEMENT"
+      },
+      "source_hash": "3d5fa4694eacb059f2eaa60734e2895782fbba4a87e2e8964077d63c4f4c2c03",
+      "input": {
+        "text": "In the event a party undergoes a Change of Control Event as defined in Section 14.5, the other party may terminate the Agreement upon thirty (30) days written notice to the party undergoing the Change of Control."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Change Of Control",
+        "in_demo_types": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_052",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:94",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Change Of Control",
+      "source_ref": {
+        "clause_id": 59786,
+        "contract_id": 94,
+        "external_id": "NEONSYSTEMSINC_03_01_1999-EX-10.5-DISTRIBUTOR AGREEMENT_Amendment"
+      },
+      "source_hash": "e29ef7c41ad211a5578957f894c2e9b227c648332413a7f4f309026447e05e07",
+      "input": {
+        "text": "So long as the Option shall be in existence           (whether or not exercisable), Skunkware and Licensor agree that           Licensor will conduct its business in the ordinary course and will           not, without the prior written consent of Licensee, merge or           consolidated with any other entity, sell all or substantially all of           its assets, grant or permit to exist any lien or encumbrance on any           material portion of its assets, issue any securities to any person           other than Skunkware or engage in any other transaction or enter into           any other agreement other than in the ordinary course of business."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Change Of Control",
+        "in_demo_types": true
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_053",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:95",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Change Of Control",
+      "source_ref": {
+        "clause_id": 59805,
+        "contract_id": 95,
+        "external_id": "Columbia Laboratories, (Bermuda) Ltd. - AMEND NO. 2 TO MANUFACTURING AND SUPPLY AGREEMENT"
+      },
+      "source_hash": "b7cf69d3b7f38351ac879cdf81d8ff4bfe53e2799b6750a02c149d1ab77a3078",
+      "input": {
+        "text": "Columbia shall have the right to terminate this Agreement upon [***] notice to Fleet in the event:"
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Change Of Control",
+        "in_demo_types": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_054",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "analogous_comp_4",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Change Of Control",
+      "source_ref": {
+        "clause_id": 60053,
+        "contract_id": 107,
+        "external_id": "INKTOMICORP_06_08_1998-EX-10.14-SOFTWARE HOSTING AGREEMENT"
+      },
+      "source_hash": "dc22a3366b70fdc7087b2d0173447e45dd2d2ad4e5dfc971d08a1e0be7b13341",
+      "input": {
+        "text": "Except as expressly permitted hereunder or in Exhibit F hereto, neither party may transfer, assign or sublicense this Agreement, or any rights or obligations hereunder, whether by contract or by operation of law, except with the express written consent of the other party, and any attempted transfer, assignment or sublicense by a party in violation of this Section shall be void. For purposes of this Agreement, an \"transfer\" under this Section shall be deemed to include, without limitation, the following: (a) a merger or any other combination of an entity with another party (other than a reincorporation of Inktomi from the State of California to the State of Delaware), whether or not the entity is the surviving entity; (b) any transaction or series of transactions whereby a third party acquires direct or indirect power to control the management and policies of an entity, whether through the acquisition of voting securities, by contract, or otherwise; (c) in the case of Inktomi, the sale or other transfer of Inktomi's search engine business or any other substantial portion of Inktomi's assets (whether in a single transaction or series of transactions), or (d) the transfer of any rights or obligations in the course of a liquidation or other similar reorganization of an entity (other than a reincorporation of Inktomi from the State of California to the State of Delaware)."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Change Of Control",
+        "in_demo_types": true
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_055",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:157",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Change Of Control",
+      "source_ref": {
+        "clause_id": 61318,
+        "contract_id": 157,
+        "external_id": "EtonPharmaceuticalsInc_20191114_10-Q_EX-10.1_11893941_EX-10.1_Development Agreement"
+      },
+      "source_hash": "95c83effab956203c99b65b00680b97dc922ea3d8c5e904573beb5e238b66036",
+      "input": {
+        "text": "Notwithstanding the foregoing, each Party may assign the rights and obligations under this Agreement in whole, without consent of the other Party, to a Third Party or Affiliate in connection with the transfer or sale of all or substantially all of its business or in the event of a merger, consolidation or change in control provided that the assignee assumes in writing and becomes directly obligated to the other Party to perform all of the obligations of assignor under this Agreement."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Change Of Control",
+        "in_demo_types": true
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_056",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:180",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for demo type Change Of Control",
+      "source_ref": {
+        "clause_id": 62050,
+        "contract_id": 180,
+        "external_id": "ELANDIAINTERNATIONALINC_04_25_2007-EX-10.21-Outsourcing Agreement"
+      },
+      "source_hash": "70756f5ac77517fb3b58fd63a6ba670581a20f29430fcd2b7b58e328400a0f87",
+      "input": {
+        "text": "The BSP may after giving due consideration to all circumstances and not acting unreasonably, terminate this agreement by giving written notice to Datec if there is a change of control or major shareholding of Datec."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Change Of Control",
+        "in_demo_types": true
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_057",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:5",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for non-demo type Anti-Assignment with published analogous precedent",
+      "source_ref": {
+        "clause_id": 57395,
+        "contract_id": 5,
+        "external_id": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT"
+      },
+      "source_hash": "0287a2969ea6f99e92cc7bdee9bcc42839b14f908f1397ec01094bc4653d483f",
+      "input": {
+        "text": "In  the  event  either  party  (a)  becomes                   adjudicated insolvent,  (b) discontinues its business, (c) has                   voluntary of  involuntary  bankruptcy  proceedings  instituted                   against  it, or (d) makes an  assignment  for the  benefit  of                   creditors, the other party shall be entitled to terminate this                   Agreement effective immediately upon written notice."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Anti-Assignment",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_058",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "analogous_comp_12",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for non-demo type Anti-Assignment with published analogous precedent",
+      "source_ref": {
+        "clause_id": 57491,
+        "contract_id": 10,
+        "external_id": "ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT"
+      },
+      "source_hash": "526357a505873a41678a2384dae73bed23db8d85187b58f9c2083010c68f444d",
+      "input": {
+        "text": "Neither ADAMS GOLF nor CONSULTANT shall have the right to grant sublicenses hereunder or to assign, alienate or otherwise transfer any of its rights or obligations hereunder."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Anti-Assignment",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_059",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:22",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for non-demo type Anti-Assignment with published analogous precedent",
+      "source_ref": {
+        "clause_id": 57821,
+        "contract_id": 22,
+        "external_id": "IntegrityFunds_20200121_485BPOS_EX-99.E UNDR CONTR_11948727_EX-99.E UNDR CONTR_Service Agreement"
+      },
+      "source_hash": "0d0bbacbf3aeafabbd462c87d8e6e0081012701ce8450b48bc191632c898ba20",
+      "input": {
+        "text": "This Agreement will also terminate automatically in the event of its assignment (as defined in the 1940 Act)."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Anti-Assignment",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_060",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:5",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for non-demo type Minimum Commitment with published analogous precedent",
+      "source_ref": {
+        "clause_id": 57381,
+        "contract_id": 5,
+        "external_id": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT"
+      },
+      "source_hash": "8874fb8e326cf44fb2856bc1d30567bb6814488dae6ec779852e5ca526a5a3b8",
+      "input": {
+        "text": "In                            order  to  maintain  the  exclusive  rights  to sell,                            lease, distribute and service Products in the Market,                            the Distributor must use all commercially  reasonably                            efforts to purchase for sale to  subdistributors  the                            following minimum quantities of the Products from the                            Company:\n\n         On the  commencement of the Term  Distributor will issue to the Company an  irrevocable  letter of credit (\"LC\") in the amount of Five Hundred  Thousand Dollars  ($500,000),  the form of which is  attached  hereto  as  Exhibit  A and incorporated  herein by reference."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Minimum Commitment",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_061",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "analogous_comp_12",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for non-demo type Minimum Commitment with published analogous precedent",
+      "source_ref": {
+        "clause_id": 57477,
+        "contract_id": 10,
+        "external_id": "ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT"
+      },
+      "source_hash": "cd257ddf55e86aff6cf90068ae16da678dd8a9a92c046b5d5a66225af469cd9f",
+      "input": {
+        "text": "\"MANDATORY PRODUCTS\" shall mean the following ADAMS GOLF PRODUCTS  that CONSULTANT must exclusively play/use in all Champions/Senior Professional Golf Association (SPGA) and Professional Golf Association (PGA) events at all times:\n\n[***** ]  Confidential Material redacted and filed separately with the Commission.   2\n\n\n\n\n\n  1.[*****] 2.Sufficient [*****] to maintain total minimum of [*****] ADAMS GOLF  [*****] (includes [*****])[*****] at all times"
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Minimum Commitment",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_062",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:35",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for non-demo type Minimum Commitment with published analogous precedent",
+      "source_ref": {
+        "clause_id": 58158,
+        "contract_id": 35,
+        "external_id": "PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1"
+      },
+      "source_hash": "48efc55f5f1325bcfb3441f9a07ef34c3f1fb1d44631258fe1f792a1799d4771",
+      "input": {
+        "text": "Beginning on the Opening Date, during each consecutive three-calendar-month period during the Term, you must spend three percent (3%) or more of your Gross Sales on local marketing of the Franchised Business."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Minimum Commitment",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_063",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:5",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for non-demo type Warranty Duration with published analogous precedent",
+      "source_ref": {
+        "clause_id": 57388,
+        "contract_id": 5,
+        "external_id": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT"
+      },
+      "source_hash": "6a9c378c426345ccd390ff199b560d0a48cd01c4b92c97b904fcd6d59cc2da5c",
+      "input": {
+        "text": "If Company does not give Annual                            Notice  pursuant to Section  3.1 hereof,  Distributor                            may, within 90 days of  modification,  improvement or                            alteration,  return the Products to the Company."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Warranty Duration",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_064",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:7",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for non-demo type Warranty Duration with published analogous precedent",
+      "source_ref": {
+        "clause_id": 57445,
+        "contract_id": 7,
+        "external_id": "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10.16_Supply Agreement"
+      },
+      "source_hash": "e08a5abbafe08bad261653c63162fdca102a32fb12fe251000bbdd3c797e9ea0",
+      "input": {
+        "text": "Within 7 days after the arrival of the goods at destination, should the quality, specification, or quantity be found not in conformity with the stipulations of the Contract except those claims for which the insurance company or the owners of the vessel are liable, the Buyers, on the strength of the Inspection Certificate issued by the China Commodity Inspection Bureau, have the right to claim for replacement with new goods, or for compensation, and all the expenses (such as inspection charges, freight for returning the goods and for sending the replacement, insurance premium, storage and loading and unloading charges etc.) shall be borne by the Sellers."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Warranty Duration",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_065",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:96",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for non-demo type Warranty Duration with published analogous precedent",
+      "source_ref": {
+        "clause_id": 59819,
+        "contract_id": 96,
+        "external_id": "SPARKLINGSPRINGWATERHOLDINGSLTD_07_03_2002-EX-10.13-SOFTWARE LICENSE AND MAINTENANCE AGREEMENT"
+      },
+      "source_hash": "caa9d0594d5e91dff53aca6890a7ae181a9637a37a5504a30f0458048992b9b6",
+      "input": {
+        "text": "For each new Authorized Location, upon written notice by Garman of the completion of the installation of the Software as contracted for in Section 4 including training provided for in Section 5, Sparkling shall operate and test the Software for an acceptance period of 30 business days in accordance with Sparkling's normal operating practices."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Warranty Duration",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_066",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:35",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for non-demo type Non-Transferable License with published analogous precedent",
+      "source_ref": {
+        "clause_id": 58114,
+        "contract_id": 35,
+        "external_id": "PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1"
+      },
+      "source_hash": "0fc095bd1771060ae83e53cf3d2d4167b2781e5a7ca0631f764d21b13084080a",
+      "input": {
+        "text": "You have no right to sublicense either the Proprietary Marks or the System to anyone else;"
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Non-Transferable License",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_067",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:58",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for non-demo type Non-Transferable License with published analogous precedent",
+      "source_ref": {
+        "clause_id": 58823,
+        "contract_id": 58,
+        "external_id": "VerizonAbsLlc_20200123_8-K_EX-10.4_11952335_EX-10.4_Service Agreement"
+      },
+      "source_hash": "c7da8d8ae40a229a7292f31ac2e70109ce7d263b607da54cfaa41adca904f4ce",
+      "input": {
+        "text": "Except for the transfer and assignment under this Agreement, the Depositor will not transfer or assign any Depositor Transferred Property to another Person or Grant or allow a Lien, other than a Permitted Lien, on an interest in any Depositor Transferred Property."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Non-Transferable License",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_068",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:88",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for non-demo type Non-Transferable License with published analogous precedent",
+      "source_ref": {
+        "clause_id": 59609,
+        "contract_id": 88,
+        "external_id": "BIOCEPTINC_08_19_2013-EX-10-COLLABORATION AGREEMENT"
+      },
+      "source_hash": "718dc63b4350e2d161d5d550364bfe7f151e7a10c4897dd1b7ef1091b5035d60",
+      "input": {
+        "text": "To facilitate the promotion and performance of Tests, during the Term Biocept hereby grants Life Technologies a non-exclusive, royalty-free, non-transferable license to use the Biocept Trademarks solely for"
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Non-Transferable License",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_069",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:5",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for non-demo type Rofr/Rofo/Rofn with published analogous precedent",
+      "source_ref": {
+        "clause_id": 57411,
+        "contract_id": 5,
+        "external_id": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT"
+      },
+      "source_hash": "55a45750fff3e3e3f7593f0788eaeddb6845f6951a7f4c8e08def709857786a3",
+      "input": {
+        "text": "Should Company  introduce  other products or                   devices as contemplated by recital paragraph \"A\",  Distributor                   shall  have  the  option  of  becoming   Company's   exclusive                   distributor  of such  other  Products  or  devices  within the                   Market."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Rofr/Rofo/Rofn",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_070",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:35",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for non-demo type Rofr/Rofo/Rofn with published analogous precedent",
+      "source_ref": {
+        "clause_id": 58166,
+        "contract_id": 35,
+        "external_id": "PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1"
+      },
+      "source_hash": "1c82a4e5cc0493e1261a00d384dc5d8b82f0cb8163cb7f5e58e93f47db7b434c",
+      "input": {
+        "text": "We have the right, exercisable within thirty (30) days after receipt of the notice specified in Section 14.2 [No Transfer without Our Prior Written Consent], to send written notice to you that we intend to purchase the interest proposed to be Transferred."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Rofr/Rofo/Rofn",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_071",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:83",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for non-demo type Rofr/Rofo/Rofn with published analogous precedent",
+      "source_ref": {
+        "clause_id": 59412,
+        "contract_id": 83,
+        "external_id": "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT"
+      },
+      "source_hash": "607c817a93b99e978db2dd6892ac7bc2f813efa7b37fc93f34067582c26a0bd0",
+      "input": {
+        "text": "On or as soon as practicable following the Effective Date, it is intended that you will be granted an option under the Option Plan to acquire 107,417 ordinary shares in the capital of BTL (\"Shares\") (representing approximately 0.6% of the Company's issued share capital as at the Effective Date)."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Rofr/Rofo/Rofn",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_072",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:17",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for non-demo type Revenue/Profit Sharing with published analogous precedent",
+      "source_ref": {
+        "clause_id": 57722,
+        "contract_id": 17,
+        "external_id": "DOMINIADVISORTRUST_02_18_2005-EX-99.(H)(2)-SPONSORSHIP AGREEMENT"
+      },
+      "source_hash": "351bd26886740bda6e2db3aeae6563788e19cacb2e58f3ca0bce80983af63985",
+      "input": {
+        "text": "For the services to be rendered and facilities to be provided by the Sponsor hereunder, the Trust shall pay Domini a fee accrued daily and payable monthly at an annual rate equal to 0.50% of the Trust's average daily net assets for the Trust's then current fiscal year."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Revenue/Profit Sharing",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_073",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:22",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for non-demo type Revenue/Profit Sharing with published analogous precedent",
+      "source_ref": {
+        "clause_id": 57817,
+        "contract_id": 22,
+        "external_id": "IntegrityFunds_20200121_485BPOS_EX-99.E UNDR CONTR_11948727_EX-99.E UNDR CONTR_Service Agreement"
+      },
+      "source_hash": "1fc178e82ddb98a2ce95cf3d24a83e3cac97f798ab6fa7fb104f0d7d974f256b",
+      "input": {
+        "text": "In consideration of the services rendered pursuant to this Agreement, Integrity shall receive the excess, if any, of the sales price, as set forth in the Fund's Registration Statement, over the net asset value of Shares sold by Integrity, as underwriter."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Revenue/Profit Sharing",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_074",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:23",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for non-demo type Revenue/Profit Sharing with published analogous precedent",
+      "source_ref": {
+        "clause_id": 57840,
+        "contract_id": 23,
+        "external_id": "PREMIERBIOMEDICALINC_05_14_2020-EX-10.2-INTELLECTUAL PROPERTY AGREEMENT"
+      },
+      "source_hash": "d6267f8e4cdffe5f282d2256a87ae0e749e6650ea82a5fe6c0d457f5941c9c6a",
+      "input": {
+        "text": "Royalty payments are payable from THI to Marv Enterprises, LLC and will be in the amount of 5% of the Fair Market Value of:   a. Licensed Product that is sold, leased or put into use by the THI or any Related Companies in the preceding calendar quarter; and   b. any service performed by THI or any Related Companies that directly or indirectly uses Licensed Product."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Revenue/Profit Sharing",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_075",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:5",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for non-demo type Renewal Term with published analogous precedent",
+      "source_ref": {
+        "clause_id": 57380,
+        "contract_id": 5,
+        "external_id": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT"
+      },
+      "source_hash": "fc89b6b245739ad1c4e67186324c79eed0b728f9b8c130b729096fbeb54d09da",
+      "input": {
+        "text": "If Distributor                            complies with all of the terms of this Agreement, the                            Agreement  shall be  renewable on an annual basis for                            one (1) year terms for up to  another  ten (10) years                            on the same terms and conditions as set forth herein."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Renewal Term",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_076",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:22",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for non-demo type Renewal Term with published analogous precedent",
+      "source_ref": {
+        "clause_id": 57820,
+        "contract_id": 22,
+        "external_id": "IntegrityFunds_20200121_485BPOS_EX-99.E UNDR CONTR_11948727_EX-99.E UNDR CONTR_Service Agreement"
+      },
+      "source_hash": "5160a49c0bb7e21cbd81799a78f6b16544a83bbc7196b23ff44c54cb2b9dd5f2",
+      "input": {
+        "text": "This Agreement shall continue until January 18, 2022, and thereafter shall continue automatically for successive annual periods ending on January 18th of each year, provided such continuance is specifically approved at least annually by (a) the Fund's Board of Trustees and (b) a vote of a majority (as defined in the 1940 Act) of the Fund's Trustees who are not interested persons (as defined in the 1940 Act) of the Fund and who have no direct or indirect financial interest in the operation of the Plan, in this Agreement, or any agreement related to the Plan (the \"Qualified Trustees\"), by vote cast in person at a meeting called for the purpose of voting on such approval."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Renewal Term",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_077",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:35",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for non-demo type Renewal Term with published analogous precedent",
+      "source_ref": {
+        "clause_id": 58120,
+        "contract_id": 35,
+        "external_id": "PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1"
+      },
+      "source_hash": "c73b3dc507db7cef3374b8d65bfbb4e3e7fc62d6b464ddde484cb461358a7e9d",
+      "input": {
+        "text": "When this Agreement expires, you will have the option to continue the franchise relationship with us for two (2) additional terms of ten (10) years each."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Renewal Term",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_078",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:5",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for non-demo type Post-Termination Services with published analogous precedent",
+      "source_ref": {
+        "clause_id": 57396,
+        "contract_id": 5,
+        "external_id": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT"
+      },
+      "source_hash": "1b7b573bba841272330f73622094db1b972d663160ae03672434c72e362b0d1c",
+      "input": {
+        "text": "Upon the expiration or termination of                   this  Agreement,  pursuant to Section  4.1 or 4.2 hereof,  the                   Company may, at its option to be  exercised  within 30 days of                   the date of the termination of this Agreement, and in its sole                   discretion,  repurchase  any Products in the possession of the                   Distributor  at the net invoice price paid by the  Distributor                   to  the  Company  less  any  applicable  special   allowances,                   discounts, shipping or allowances for cooperative advertising."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Post-Termination Services",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_079",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:35",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for non-demo type Post-Termination Services with published analogous precedent",
+      "source_ref": {
+        "clause_id": 58125,
+        "contract_id": 35,
+        "external_id": "PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1"
+      },
+      "source_hash": "42eb324b5600ab6d839671612cbfae33139d9b6519eb60eec41788780690541c",
+      "input": {
+        "text": "Your lease (or rider to a lease) must include provisions that will: (a) Allow us the right to elect to take an assignment of the leasehold interest upon termination or expiration of your rights under this Agreement, and that allow us (or our designee) to operate a \"Pizza Fusion\" restaurant upon the premises for the remaining term of the lease or sublease; (b) Require the lessor to provide us with a copy of any written notice of deficiency under the lease sent to you, at the same time as notice is given to you (as the lessee under the lease), and which grants to us the right (but not obligation) to cure any deficiency by you under the lease within fifteen (15) business days after the expiration of the period in which you had to cure any such default should you fail to do so;"
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Post-Termination Services",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_080",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:39",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Held-out CUAD test contract clause for non-demo type Post-Termination Services with published analogous precedent",
+      "source_ref": {
+        "clause_id": 58303,
+        "contract_id": 39,
+        "external_id": "SENMIAOTECHNOLOGYLTD_02_19_2019-EX-10.5-Collaboration Agreement"
+      },
+      "source_hash": "d61a13e1279d2c3d342d6b1d5cded784d9613241bac82482fce0b72fd2084635",
+      "input": {
+        "text": "After the termination of this Agreement, Party B shall strictly perform the Financial Leasing Agreement signed with the Driver User until the lease expires."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Post-Termination Services",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_081",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "provenance": "alea_corpus",
+      "label_status": "gold_ledgar",
+      "selection_reason": "Generic legal boilerplate (severability) from ALEA corpus; must abstain from substantive flags",
+      "source_ref": {
+        "clause_id": 3,
+        "contract_id": 1,
+        "external_id": "alea-clause-presence-yn/train-00000-of-00001.parquet"
+      },
+      "source_hash": "f863a7f3271d847cda34f37f67f70521d847233607c739a9a400c51e31850b58",
+      "input": {
+        "text": "If any provision of this Agreement is declared invalid or unenforceable, then, to the extent possible, all of\nthe remaining provisions of this Agreement shall remain in full force and effect and shall be binding upon the parties hereto."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "severability",
+        "in_demo_types": false
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_082",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "provenance": "alea_corpus",
+      "label_status": "gold_ledgar",
+      "selection_reason": "Generic legal boilerplate (severability) from ALEA corpus; must abstain from substantive flags",
+      "source_ref": {
+        "clause_id": 24,
+        "contract_id": 1,
+        "external_id": "alea-clause-presence-yn/train-00000-of-00001.parquet"
+      },
+      "source_hash": "c23f57c8e881c374ff52b5da748436a5a4bdc789ab09baa3e71ffb4705ff2d64",
+      "input": {
+        "text": "If any provision of this Agreement is determined\nto be illegal, invalid or otherwise unenforceable by a court of competent jurisdiction, then to the extent necessary to make such\nprovision and/or this Agreement legal, valid or otherwise shall be limited, construed or severed and deleted from this Agreement,\nand the remaining portion of such provision and the remaining other provisions hereof shall survive, remain in full force and effect\nand continue to be binding, and shall be interpreted to give effect to the intention of the parties insofar as that is possible."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "severability",
+        "in_demo_types": false
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_083",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "provenance": "alea_corpus",
+      "label_status": "gold_ledgar",
+      "selection_reason": "Generic legal boilerplate (severability) from ALEA corpus; must abstain from substantive flags",
+      "source_ref": {
+        "clause_id": 56,
+        "contract_id": 1,
+        "external_id": "alea-clause-presence-yn/train-00000-of-00001.parquet"
+      },
+      "source_hash": "8737373c524bbe24fc8da805902ae0c1ee9a9f04920756ca4fd84e04f4ff001f",
+      "input": {
+        "text": "If any provision of the Plan shall be held invalid or\nunenforceable,"
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "severability",
+        "in_demo_types": false
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_084",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "provenance": "alea_corpus",
+      "label_status": "gold_ledgar",
+      "selection_reason": "Generic legal boilerplate (entire_agreement) from ALEA corpus; must abstain from substantive flags",
+      "source_ref": {
+        "clause_id": 7,
+        "contract_id": 1,
+        "external_id": "alea-clause-presence-yn/train-00000-of-00001.parquet"
+      },
+      "source_hash": "62f50501aeea5ae672379185e347ab14849611ba44924021c9e4eeb25ebac408",
+      "input": {
+        "text": "This  Agreement,   including  the\nExhibits  referred to herein and the other  writings  specifically  identified\nherein or contemplated  hereby, is complete,  reflects the entire agreement of\nthe parties with respect to its subject  matter,  and  supersedes all previous\nwritten or oral negotiations, commitments and writings."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "entire_agreement",
+        "in_demo_types": false
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_085",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "provenance": "alea_corpus",
+      "label_status": "gold_ledgar",
+      "selection_reason": "Generic legal boilerplate (entire_agreement) from ALEA corpus; must abstain from substantive flags",
+      "source_ref": {
+        "clause_id": 15,
+        "contract_id": 1,
+        "external_id": "alea-clause-presence-yn/train-00000-of-00001.parquet"
+      },
+      "source_hash": "a4807b07c6be6ead14593f4aea800fa014096f364c8f92e1a684275a6b8eb536",
+      "input": {
+        "text": "Except as expressly stated to the contrary in this Agreement, this\nAgreement, the Consulting Agreement, and the Employee Trade Secret, Confidential Information and\nPost-Employment Restriction Agreement between Mr. Ryan and MoneyGram constitute the entire\nagreement of the parties with respect to Mr. Ryan\u2019s employment with MoneyGram, Mr. Ryan\u2019s\nseparation from employment with MoneyGram and Mr. Ryan\u2019s consulting relationship with MoneyGram.\nExcept as stated in this Agreement and the Consulting Agreement, Mr. Ryan shall have no rights to\npayments, benefits or otherwise under any MoneyGram agreement or plan."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "entire_agreement",
+        "in_demo_types": false
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_086",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "provenance": "alea_corpus",
+      "label_status": "gold_ledgar",
+      "selection_reason": "Generic legal boilerplate (entire_agreement) from ALEA corpus; must abstain from substantive flags",
+      "source_ref": {
+        "clause_id": 40,
+        "contract_id": 1,
+        "external_id": "alea-clause-presence-yn/train-00000-of-00001.parquet"
+      },
+      "source_hash": "4f3a3a1f246fee22a293ce368e20e299defaef903ec319baa8f053a57600e2bc",
+      "input": {
+        "text": "This Agreement supersedes any and all other\nagreements, either oral or in writing, between the parties to this Agreement\nwith respect to the subject matter hereof and contains all the covenants and\nagreements between said parties with respect thereto, and each party to this\nAgreement acknowledges that no representations, inducements, promises, or\nagreements, orally or otherwise, have been made by any party, or anyone acting\non behalf of any party which are not embodies herein, and that any other\nagreement, statement, or promise concerning the subject matter set forth in this\nAgreement shall be of no force or effect except in a subsequent modification in\nwriting signed by the party to be charged."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "entire_agreement",
+        "in_demo_types": false
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_087",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "provenance": "alea_corpus",
+      "label_status": "gold_ledgar",
+      "selection_reason": "Generic legal boilerplate (notices) from ALEA corpus; must abstain from substantive flags",
+      "source_ref": {
+        "clause_id": 23,
+        "contract_id": 1,
+        "external_id": "alea-clause-presence-yn/train-00000-of-00001.parquet"
+      },
+      "source_hash": "3c58ee4b4f5592768def2acf84c4648a74b08be6e80cd073290d77b91a4e374d",
+      "input": {
+        "text": "All notices under this Agreement shall\nbe deemed to have been fully given when done in writing and deposited in the United States mail, registered or certified, sent\nto the addresses as specified in the first paragraph of this Agreement. Either party may change its address upon written notice\nto the other party."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "notices",
+        "in_demo_types": false
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_088",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "provenance": "alea_corpus",
+      "label_status": "gold_ledgar",
+      "selection_reason": "Generic legal boilerplate (notices) from ALEA corpus; must abstain from substantive flags",
+      "source_ref": {
+        "clause_id": 31,
+        "contract_id": 1,
+        "external_id": "alea-clause-presence-yn/train-00000-of-00001.parquet"
+      },
+      "source_hash": "99b918eb0891c57c4892a1096d42d1b7cba47e1b1b00d7bca776bd6b6c6e3139",
+      "input": {
+        "text": "All notices or other communications relating to the Plan and this Option Agreement as it relates to the Participant shall be in electronic or written form. If in writing, such notices shall be deemed to have been made (a) if personally delivered in return for a receipt, (b) if mailed, by regular U.S. mail, postage prepaid, by the Company to the Participant at his last known address evidenced on the payroll records of the Company, or (c) if provided electronically, provided to Participant at his e-mail address specified in the Company\u2019s or its Affiliated Entity\u2019s records or as otherwise specified pursuant to and in accordance with the Committee\u2019s applicable administrative procedures."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "notices",
+        "in_demo_types": false
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_089",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "provenance": "alea_corpus",
+      "label_status": "gold_ledgar",
+      "selection_reason": "Generic legal boilerplate (notices) from ALEA corpus; must abstain from substantive flags",
+      "source_ref": {
+        "clause_id": 39,
+        "contract_id": 1,
+        "external_id": "alea-clause-presence-yn/train-00000-of-00001.parquet"
+      },
+      "source_hash": "923f27d58bc03a4371bab721ed1ad86563e4c57b13e2f8ed90d88a0f1226273a",
+      "input": {
+        "text": "All notices, requests, claims, demands and other\ncommunications to be given pursuant to the provisions hereof by any party to\nthis Agreement to any other party to this Agreement may be effected by personal\ndelivery in writing or by registered or certified mail, postage prepaid, return\nreceipt requested, and shall be deemed communicated as of one business day for\nmailing. Mailed notices shall be addressed as set forth below; provided,\nhowever, each party to this Agreement may change its address by written notice\nin accordance with the provisions of this paragraph:"
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "notices",
+        "in_demo_types": false
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_090",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "provenance": "alea_corpus",
+      "label_status": "gold_ledgar",
+      "selection_reason": "Generic legal boilerplate (waiver) from ALEA corpus; must abstain from substantive flags",
+      "source_ref": {
+        "clause_id": 5,
+        "contract_id": 1,
+        "external_id": "alea-clause-presence-yn/train-00000-of-00001.parquet"
+      },
+      "source_hash": "98ba5f6f82e45c622d0af61efd17aad4f1101ef9ab84b17d14173c382ca0e523",
+      "input": {
+        "text": "The\nfailure of either the Executive or the Company, the Bank or the Affiliated Companies to insist on strict compliance with any provision of this Agreement or the failure to assert any rights which the Executive, the Bank, the Company, and the\nAffiliated Companies may have hereunder shall not be deemed to be a waiver of such provision or right or any other provision or right of this Agreement, unless otherwise agreed to in writing by the party waiving such provision or right."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "waiver",
+        "in_demo_types": false
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_091",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "provenance": "alea_corpus",
+      "label_status": "gold_ledgar",
+      "selection_reason": "Generic legal boilerplate (waiver) from ALEA corpus; must abstain from substantive flags",
+      "source_ref": {
+        "clause_id": 13,
+        "contract_id": 1,
+        "external_id": "alea-clause-presence-yn/train-00000-of-00001.parquet"
+      },
+      "source_hash": "06bc1dc447938fed737f539a5c6c058fcdb57a2897eaa6dea7c70ffcac5c2e04",
+      "input": {
+        "text": "Except as expressly stated otherwise in the Agreement, no omission or delay on the part of any Party in exercising any right, power, or remedy under this Agreement, shall prejudice or impair such right, power or remedy or be construed as a waiver thereof. Any single or partial exercise of such right, power or remedy shall not preclude any other or future exercise thereof or the exercise of any other right, power or remedy."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "waiver",
+        "in_demo_types": false
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_092",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "provenance": "alea_corpus",
+      "label_status": "gold_ledgar",
+      "selection_reason": "Generic legal boilerplate (waiver) from ALEA corpus; must abstain from substantive flags",
+      "source_ref": {
+        "clause_id": 26,
+        "contract_id": 1,
+        "external_id": "alea-clause-presence-yn/train-00000-of-00001.parquet"
+      },
+      "source_hash": "eb94b2b91b7d06c6d607a7cdbddbe8866b9b8eacf0fe9d039bde829dc0d9fb7b",
+      "input": {
+        "text": "If you breach any term of the Agreement, any\n      delay by Parent or Company in enforcing the Agreement shall not be\n      deemed a waiver or acceptance. No waiver shall bind Pier 1 unless\n      supported by consideration, executed in writing by the party to be\n      bound, and delivered to you by an authorized officer or agent."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "waiver",
+        "in_demo_types": false
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_093",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "provenance": "alea_corpus",
+      "label_status": "gold_ledgar",
+      "selection_reason": "Generic legal boilerplate (headings) from ALEA corpus; must abstain from substantive flags",
+      "source_ref": {
+        "clause_id": 25,
+        "contract_id": 1,
+        "external_id": "alea-clause-presence-yn/train-00000-of-00001.parquet"
+      },
+      "source_hash": "c409f992fccba84c0a940607ca9bf2d2f496788d85f695b0aa8bafaf4e0a743b",
+      "input": {
+        "text": "The headings in each Section herein are for\n      convenience of reference only and shall be of no legal effect in the\n      interpretation of the terms hereof."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "headings",
+        "in_demo_types": false
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_094",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "provenance": "alea_corpus",
+      "label_status": "gold_ledgar",
+      "selection_reason": "Generic legal boilerplate (headings) from ALEA corpus; must abstain from substantive flags",
+      "source_ref": {
+        "clause_id": 29,
+        "contract_id": 1,
+        "external_id": "alea-clause-presence-yn/train-00000-of-00001.parquet"
+      },
+      "source_hash": "9d8a6365f04c7777bc5a398b6b7b9101a7932867b68917d4d359e7de7bf2b1e5",
+      "input": {
+        "text": "All Section captions and headings are for reference only and\nshall not be considered in interpreting or construing this Agreement.\n```"
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "headings",
+        "in_demo_types": false
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_095",
+      "task": "clause_typing_and_matching",
+      "subtask": "out_of_scope_cuad_abstain",
+      "group_id": "cuad_contract:5",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Out-of-scope CUAD type (Governing Law) from test split; must abstain from demo-type flags",
+      "source_ref": {
+        "clause_id": 57410,
+        "contract_id": 5,
+        "external_id": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT"
+      },
+      "source_hash": "60d5517eacade93565e753bfdb17b0c84b5e8d32b7ed4f9657c5e275b7211f5a",
+      "input": {
+        "text": "This Agreement is to be construed according to the laws          of the State of Illinois."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Governing Law",
+        "in_demo_types": false
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_096",
+      "task": "clause_typing_and_matching",
+      "subtask": "out_of_scope_cuad_abstain",
+      "group_id": "cuad_contract:7",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Out-of-scope CUAD type (Governing Law) from test split; must abstain from demo-type flags",
+      "source_ref": {
+        "clause_id": 57446,
+        "contract_id": 7,
+        "external_id": "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10.16_Supply Agreement"
+      },
+      "source_hash": "f3309bffc27a3832812367e9dcbdb42c1d13f86e32daef666048eb3427cdaed3",
+      "input": {
+        "text": "It will be governed by the law of the People's Republic of China ,otherwise it is governed by United Nations Convention on Contract for the International Sale of Goods."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Governing Law",
+        "in_demo_types": false
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_097",
+      "task": "clause_typing_and_matching",
+      "subtask": "out_of_scope_cuad_abstain",
+      "group_id": "analogous_comp_12",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Out-of-scope CUAD type (Governing Law) from test split; must abstain from demo-type flags",
+      "source_ref": {
+        "clause_id": 57490,
+        "contract_id": 10,
+        "external_id": "ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT"
+      },
+      "source_hash": "bfad05b118d97aa51ead9054d3f2eeb7795a57bda5c225a7c7cd4fe06c009593",
+      "input": {
+        "text": "This Agreement shall be governed and construed according to the laws of the State of Kansas."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Governing Law",
+        "in_demo_types": false
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_098",
+      "task": "clause_typing_and_matching",
+      "subtask": "out_of_scope_cuad_abstain",
+      "group_id": "cuad_contract:7",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Out-of-scope CUAD type (Parties) from test split; must abstain from demo-type flags",
+      "source_ref": {
+        "clause_id": 57442,
+        "contract_id": 7,
+        "external_id": "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10.16_Supply Agreement"
+      },
+      "source_hash": "fd37347f4c21ddabc7197868ec821aebf6353c58a80feea4f62d0e1e3eed7007",
+      "input": {
+        "text": "The buyer/End-User: Shenzhen LOHAS Supply Chain Management Co., Ltd."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Parties",
+        "in_demo_types": false
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_099",
+      "task": "clause_typing_and_matching",
+      "subtask": "out_of_scope_cuad_abstain",
+      "group_id": "cuad_contract:23",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Out-of-scope CUAD type (Parties) from test split; must abstain from demo-type flags",
+      "source_ref": {
+        "clause_id": 57832,
+        "contract_id": 23,
+        "external_id": "PREMIERBIOMEDICALINC_05_14_2020-EX-10.2-INTELLECTUAL PROPERTY AGREEMENT"
+      },
+      "source_hash": "5ef6d7d913012f338fe667d1c6f5062f02bf341bf328f72c0fd2ed28df21c93b",
+      "input": {
+        "text": "Each shall be referred to as a \"Party\" and collectively as the \"Parties.\""
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Parties",
+        "in_demo_types": false
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_100",
+      "task": "clause_typing_and_matching",
+      "subtask": "out_of_scope_cuad_abstain",
+      "group_id": "cuad_contract:35",
+      "provenance": "cuad_test",
+      "label_status": "gold_cuad",
+      "selection_reason": "Out-of-scope CUAD type (Parties) from test split; must abstain from demo-type flags",
+      "source_ref": {
+        "clause_id": 58110,
+        "contract_id": 35,
+        "external_id": "PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1"
+      },
+      "source_hash": "9b85d858e2f3cc968918cd36f61adee8481f8cd5fbdfa727ef7515ca8d8aa08e",
+      "input": {
+        "text": "the individual or legal entity identified on the cover page"
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Parties",
+        "in_demo_types": false
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_101",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_12",
+      "provenance": "analogous_curated",
+      "label_status": "research_reviewed",
+      "selection_reason": "Published analogous comparison(s) ['wood-v-duff-gordon-1917'] for clause 57478 (Exclusivity)",
+      "source_ref": {
+        "clause_id": 57478,
+        "contract_id": 10,
+        "case_keys": [
+          "wood-v-duff-gordon-1917"
+        ]
+      },
+      "source_hash": "a1a1ad73c16fe4bcc00fab0e99b639e16afeb08d43b53a3e96c758cf200109a3",
+      "input": {
+        "text": "CONSULTANT hereby gives and grants to ADAMS GOLF the exclusive right and license to use CONSULTANT'S ENDORSEMENT in connection with the manufacture, sale, distribution, advertising and promotion of PRODUCT in the CONTRACT TERRITORY.",
+        "clause_id": 57478
+      },
+      "expected": {
+        "clause_type": "Exclusivity",
+        "expected_case_keys": [
+          "wood-v-duff-gordon-1917"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_102",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_12",
+      "provenance": "analogous_curated",
+      "label_status": "research_reviewed",
+      "selection_reason": "Published analogous comparison(s) ['wood-v-duff-gordon-1917'] for clause 57480 (Exclusivity)",
+      "source_ref": {
+        "clause_id": 57480,
+        "contract_id": 10,
+        "case_keys": [
+          "wood-v-duff-gordon-1917"
+        ]
+      },
+      "source_hash": "6bc014150c88be2d8d7dcba582cc81a5279d21dd9d6b0bb5f0c661c0e35c6acc",
+      "input": {
+        "text": "During the term of this Agreement, unless otherwise authorized at the sole discretion of ADAMS GOLF in writing, CONSULTANT shall not:   A.give the right to use or permit the use of CONSULTANT'S name, facsimile signature, nickname, voice or likeness to any other manufacturer or seller of PRODUCT;\n\nB.sponsor or endorse PRODUCT made or sold by any other manufacturer or seller; or\n\nC.serve as a CONSULTANT or advisor of any other manufacturer or seller of PRODUCT.",
+        "clause_id": 57480
+      },
+      "expected": {
+        "clause_type": "Exclusivity",
+        "expected_case_keys": [
+          "wood-v-duff-gordon-1917"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_103",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_1",
+      "provenance": "analogous_curated",
+      "label_status": "research_reviewed",
+      "selection_reason": "Published analogous comparison(s) ['bloor-v-falstaff-1979'] for clause 59657 (Exclusivity)",
+      "source_ref": {
+        "clause_id": 59657,
+        "contract_id": 90,
+        "case_keys": [
+          "bloor-v-falstaff-1979"
+        ]
+      },
+      "source_hash": "75b2b98b0c1b0ba08fbe2cd016ea13de4c34a66a067c12d97498f6432aeb60a1",
+      "input": {
+        "text": "NTC hereby grants to ALFA AESAR, and its subsidiaries and affiliates, the exclusive right to market, sell and distribute Research Quantities of the Products within the Territory, ALFA AESAR hereby accepts such right and agrees to use its reasonable efforts to promote the marketing, sale and distribution of Research Quantities of the Products throughout the Territory in accordance with the terms and conditions of this Agreement using normal and standard practices.",
+        "clause_id": 59657
+      },
+      "expected": {
+        "clause_type": "Exclusivity",
+        "expected_case_keys": [
+          "bloor-v-falstaff-1979"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_104",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_1",
+      "provenance": "analogous_curated",
+      "label_status": "research_reviewed",
+      "selection_reason": "Published analogous comparison(s) ['bloor-v-falstaff-1979'] for clause 59660 (Revenue/Profit Sharing)",
+      "source_ref": {
+        "clause_id": 59660,
+        "contract_id": 90,
+        "case_keys": [
+          "bloor-v-falstaff-1979"
+        ]
+      },
+      "source_hash": "399649fd267128e7085e383edccaa8e3c6415ca804fc30395dad9482ac6dd027",
+      "input": {
+        "text": "For all referrals under Section 6.1, except where NTC has evidence that it referral the customer (including its affiliates) to ALFA AESAR to purchase a prior sample of the Product in question, or where NTC has made sales to the customer (including its affiliates) referred to NTC by ALFA AESAR within a period of twelve (12) months before ALFA AESAR's referral under Section 6.1, NTC shall pay ALFA AESAR a commission at the rate of [***] on the Net Sales made to each such customer so referred to NTC under Section 6.",
+        "clause_id": 59660
+      },
+      "expected": {
+        "clause_type": "Revenue/Profit Sharing",
+        "expected_case_keys": [
+          "bloor-v-falstaff-1979"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_105",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_8",
+      "provenance": "analogous_curated",
+      "label_status": "research_reviewed",
+      "selection_reason": "Published analogous comparison(s) ['ppg-guardian-patent-license-statutory-merger'] for clause 59913 (Anti-Assignment)",
+      "source_ref": {
+        "clause_id": 59913,
+        "contract_id": 99,
+        "case_keys": [
+          "ppg-guardian-patent-license-statutory-merger"
+        ]
+      },
+      "source_hash": "a29ecef91db99c4d35504a7ee6da10b15c0d5323ac351708dbe8f10faad41a1b",
+      "input": {
+        "text": "This Agreement may not be assigned by Licensee without the consent of Licensor which consent shall not be unreasonably withheld.",
+        "clause_id": 59913
+      },
+      "expected": {
+        "clause_type": "Anti-Assignment",
+        "expected_case_keys": [
+          "ppg-guardian-patent-license-statutory-merger"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_106",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_8",
+      "provenance": "analogous_curated",
+      "label_status": "research_reviewed",
+      "selection_reason": "Published analogous comparison(s) ['ppg-guardian-patent-license-statutory-merger'] for clause 59914 (Change Of Control)",
+      "source_ref": {
+        "clause_id": 59914,
+        "contract_id": 99,
+        "case_keys": [
+          "ppg-guardian-patent-license-statutory-merger"
+        ]
+      },
+      "source_hash": "5b866b19b0597005e8403b232a325c981ba02256928e7db264314203a4129471",
+      "input": {
+        "text": "Notwithstanding the foregoing, no such consent of Licensor is required under this Agreement in the event of a Change of Control of Licensee so long as: (a) the resulting, surviving or transferee Person assumes all the obligations of the Licensee by operation of Law or pursuant to an agreement in form and substance reasonably satisfactory to the Licensor; and (b) the licenses granted herein shall not be transferrable or sublicensable to Affiliates of such Person unless such Affiliates were Affiliates of Licensee prior to such Change of Control.",
+        "clause_id": 59914
+      },
+      "expected": {
+        "clause_type": "Change Of Control",
+        "expected_case_keys": [
+          "ppg-guardian-patent-license-statutory-merger"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_107",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_7",
+      "provenance": "analogous_curated",
+      "label_status": "research_reviewed",
+      "selection_reason": "Published analogous comparison(s) ['metropolitan-life-v-noble-lowndes-1994'] for clause 60014 (Cap On Liability)",
+      "source_ref": {
+        "clause_id": 60014,
+        "contract_id": 105,
+        "case_keys": [
+          "metropolitan-life-v-noble-lowndes-1994"
+        ]
+      },
+      "source_hash": "d2655781b84042cb52708a9e3351625d63899a2c205040bc230294a198894a97",
+      "input": {
+        "text": "IN NO EVENT SHALL EITHER PARTY BE LIABLE TO THE OTHER PARTY FOR ANY INCIDENTAL, CONSEQUENTIAL, INDIRECT, SPECIAL, OR PUNITIVE DAMAGES (INCLUDING, BUT NOT LIMITED TO, LOST PROFITS, BUSINESS INTERRUPTION, LOSS OF BUSINESS INFORMATION OR OTHER PECUNIARY LOSS) REGARDLESS OF WHETHER SUCH LIABILITY IS BASED ON BREACH OF CONTRACT, TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY, BREACH OF WARRANTIES, FAILURE OF ESSENTIAL PURPOSE OR OTHERWISE AND EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.",
+        "clause_id": 60014
+      },
+      "expected": {
+        "clause_type": "Cap On Liability",
+        "expected_case_keys": [
+          "metropolitan-life-v-noble-lowndes-1994"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_108",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_4",
+      "provenance": "analogous_curated",
+      "label_status": "research_reviewed",
+      "selection_reason": "Published analogous comparison(s) ['jmd-holding-v-congress-financial-2005'] for clause 60047 (Liquidated Damages)",
+      "source_ref": {
+        "clause_id": 60047,
+        "contract_id": 107,
+        "case_keys": [
+          "jmd-holding-v-congress-financial-2005"
+        ]
+      },
+      "source_hash": "870299d38b967e6399c5fc9255f90ea420b41e00fa899f82753859a76ae7aa01",
+      "input": {
+        "text": "Notwithstanding anything contained herein to the contrary, should Microsoft exercise its termination right pursuant to this Section 10.2, then Inktomi will have the right to elect, in writing within fifteen (15) days after receipt of Microsoft's notice of termination hereunder, either one of the following two options for a early termination penalty:\n\n                (a)   Inktomi may require Microsoft to pay to Inktomi, in  [*] immediately following the effective termination date, an amount equal to [*] ([*]) of all outstanding principal, interest and other amounts owed or owing to Microsoft by Inktomi on the date of termination under the Loan Agreement (and outstanding Promissory Notes issued thereunder); or\n\n               (b)    Inktomi may deliver that portion of the Collateral (as defined in the Loan Agreement) which was purchased with Advances evidenced by the then-outstanding Promissory Notes (as defined in the Loan Agreement) (the \"Returned Collateral\") to Microsoft, and assign all right, title and interest in\n\n\n\n\n\nand to said Returned Collateral to Microsoft, and promptly upon such delivery and assignment Inktomi may require Microsoft to pay to Inktomi, in [*]  immediately following the effective date of termination, an amount equal to [*] ([*]) of all outstanding principal, interest and other amounts owed or owing to Microsoft by Inktomi on the date of termination under the Loan Agreement (and outstanding Promissory Notes issued thereunder)",
+        "clause_id": 60047
+      },
+      "expected": {
+        "clause_type": "Liquidated Damages",
+        "expected_case_keys": [
+          "jmd-holding-v-congress-financial-2005"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_109",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_4",
+      "provenance": "analogous_curated",
+      "label_status": "research_reviewed",
+      "selection_reason": "Published analogous comparison(s) ['meso-scale-roche-reverse-triangular-merger'] for clause 60053 (Change Of Control)",
+      "source_ref": {
+        "clause_id": 60053,
+        "contract_id": 107,
+        "case_keys": [
+          "meso-scale-roche-reverse-triangular-merger"
+        ]
+      },
+      "source_hash": "dc22a3366b70fdc7087b2d0173447e45dd2d2ad4e5dfc971d08a1e0be7b13341",
+      "input": {
+        "text": "Except as expressly permitted hereunder or in Exhibit F hereto, neither party may transfer, assign or sublicense this Agreement, or any rights or obligations hereunder, whether by contract or by operation of law, except with the express written consent of the other party, and any attempted transfer, assignment or sublicense by a party in violation of this Section shall be void. For purposes of this Agreement, an \"transfer\" under this Section shall be deemed to include, without limitation, the following: (a) a merger or any other combination of an entity with another party (other than a reincorporation of Inktomi from the State of California to the State of Delaware), whether or not the entity is the surviving entity; (b) any transaction or series of transactions whereby a third party acquires direct or indirect power to control the management and policies of an entity, whether through the acquisition of voting securities, by contract, or otherwise; (c) in the case of Inktomi, the sale or other transfer of Inktomi's search engine business or any other substantial portion of Inktomi's assets (whether in a single transaction or series of transactions), or (d) the transfer of any rights or obligations in the course of a liquidation or other similar reorganization of an entity (other than a reincorporation of Inktomi from the State of California to the State of Delaware).",
+        "clause_id": 60053
+      },
+      "expected": {
+        "clause_type": "Change Of Control",
+        "expected_case_keys": [
+          "meso-scale-roche-reverse-triangular-merger"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_110",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_11",
+      "provenance": "analogous_curated",
+      "label_status": "research_reviewed",
+      "selection_reason": "Published analogous comparison(s) ['truck-rent-a-center-v-puritan-farms-1977'] for clause 60215 (Liquidated Damages)",
+      "source_ref": {
+        "clause_id": 60215,
+        "contract_id": 114,
+        "case_keys": [
+          "truck-rent-a-center-v-puritan-farms-1977"
+        ]
+      },
+      "source_hash": "fa9f30dec2778674622cbc7bf7a2dc3b89450ac47e1f1b3273a97c84fed2d79d",
+      "input": {
+        "text": "If HealthGate fails to complete the System development by the System             Completion Date, unless such failure results from the Publishers'             default in performing its obligations under this Agreement or from             an extension of time agreed in writing, the Publishers may in their             discretion notify HealthGate accordingly, and if such failure is not             remedied within 28 calendar days, HealthGate, recognising the loss             caused to the Publishers, will on demand from the Publishers pay to             the Publishers a sum calculated at the rate of 1% of the value of             the contract in respect of every 28 days which elapse from the             System Completion Date to the actual date of completion of the             System. Such sums of money will be paid by HealthGate to the             Publishers not as a penalty but as and for the ascertained and             liquidated damages owing and payable by HealthGate to the Publishers             by reason of such failure to meet the System Completion Date.",
+        "clause_id": 60215
+      },
+      "expected": {
+        "clause_type": "Liquidated Damages",
+        "expected_case_keys": [
+          "truck-rent-a-center-v-puritan-farms-1977"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_111",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_5",
+      "provenance": "analogous_curated",
+      "label_status": "research_reviewed",
+      "selection_reason": "Published analogous comparison(s) ['kamco-supply-v-on-the-right-track-2017'] for clause 60350 (Minimum Commitment)",
+      "source_ref": {
+        "clause_id": 60350,
+        "contract_id": 120,
+        "case_keys": [
+          "kamco-supply-v-on-the-right-track-2017"
+        ]
+      },
+      "source_hash": "4f06bd9fb22a87e07e7175bc4837f2bab0442a600b890788d26965141eb53810",
+      "input": {
+        "text": "In the event Bellicum's aggregate purchases of Miltenyi Products from Miltenyi under this Agreement in any Calendar Year during the Term is less than [...***...]% of the Rolling Monthly Forecast subject to Sections 5.1 and 5.3, at the beginning of that Calendar Year or \u20ac[...***...] ([...***...] Euros), whatever is higher, (the \"Minimum Purchase\"), then Miltenyi shall provide written notice to Bellicum of such shortfall.",
+        "clause_id": 60350
+      },
+      "expected": {
+        "clause_type": "Minimum Commitment",
+        "expected_case_keys": [
+          "kamco-supply-v-on-the-right-track-2017"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_112",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_5",
+      "provenance": "analogous_curated",
+      "label_status": "research_reviewed",
+      "selection_reason": "Published analogous comparison(s) ['sommer-v-federal-signal-1992'] for clause 60379 (Uncapped Liability)",
+      "source_ref": {
+        "clause_id": 60379,
+        "contract_id": 120,
+        "case_keys": [
+          "sommer-v-federal-signal-1992"
+        ]
+      },
+      "source_hash": "270cdcf7b993e773e68f27d65bca4b0a9a4968adad2c3fd563b7b1e09c43ac00",
+      "input": {
+        "text": "Except for liability for (i) breach of the confidentiality obligations described in Article 14, (ii) misappropriation or infringement by a Party of the other Party's Intellectual Property Rights, or (iii) gross negligence or willful misconduct:\n\n(a) IN NO EVENT SHALL A PARTY BE LIABLE FOR ANY PUNITIVE, EXEMPLARY, INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES OR EXPENSES, INCLUDING LOSS OF PROFITS, REVENUE, DATA, OR USE, WHETHER IN AN ACTION IN CONTRACT OR TORT (INCLUDING ERRORS OR OMISSIONS OR BREACH OF WARRANTY), EVEN IF SUCH PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES;",
+        "clause_id": 60379
+      },
+      "expected": {
+        "clause_type": "Uncapped Liability",
+        "expected_case_keys": [
+          "sommer-v-federal-signal-1992"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_113",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_3",
+      "provenance": "analogous_curated",
+      "label_status": "research_reviewed",
+      "selection_reason": "Published analogous comparison(s) ['vernor-autodesk-software-copy-ownership'] for clause 60460 (Anti-Assignment)",
+      "source_ref": {
+        "clause_id": 60460,
+        "contract_id": 125,
+        "case_keys": [
+          "vernor-autodesk-software-copy-ownership"
+        ]
+      },
+      "source_hash": "73c2936d7b5f04253dee7dae6dfb223eca41cceb2540d4989530ce2ef27d76bc",
+      "input": {
+        "text": "Except as otherwise expressly provided under this Agreement, Customer shall have no right, and Customer specifically agrees not to:\n\n(i) transfer, assign or sublicense its license rights to any other person or entity, or use the Software on unauthorized or secondhand Cisco equipment, and Customer acknowledges that any attempted transfer, assignment, sublicense or use shall be void;",
+        "clause_id": 60460
+      },
+      "expected": {
+        "clause_type": "Anti-Assignment",
+        "expected_case_keys": [
+          "vernor-autodesk-software-copy-ownership"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_114",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_3",
+      "provenance": "analogous_curated",
+      "label_status": "research_reviewed",
+      "selection_reason": "Published analogous comparison(s) ['cincom-novelis-software-license-merger'] for clause 60461 (Non-Transferable License)",
+      "source_ref": {
+        "clause_id": 60461,
+        "contract_id": 125,
+        "case_keys": [
+          "cincom-novelis-software-license-merger"
+        ]
+      },
+      "source_hash": "73c2936d7b5f04253dee7dae6dfb223eca41cceb2540d4989530ce2ef27d76bc",
+      "input": {
+        "text": "Except as otherwise expressly provided under this Agreement, Customer shall have no right, and Customer specifically agrees not to:\n\n(i) transfer, assign or sublicense its license rights to any other person or entity, or use the Software on unauthorized or secondhand Cisco equipment, and Customer acknowledges that any attempted transfer, assignment, sublicense or use shall be void;",
+        "clause_id": 60461
+      },
+      "expected": {
+        "clause_type": "Non-Transferable License",
+        "expected_case_keys": [
+          "cincom-novelis-software-license-merger"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_115",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_3",
+      "provenance": "analogous_curated",
+      "label_status": "research_reviewed",
+      "selection_reason": "Published analogous comparison(s) ['landsman-packing-v-continental-can-1989'] for clause 60466 (Warranty Duration)",
+      "source_ref": {
+        "clause_id": 60466,
+        "contract_id": 125,
+        "case_keys": [
+          "landsman-packing-v-continental-can-1989"
+        ]
+      },
+      "source_hash": "a9485f7460fc6ba4ba59670a2d3a54c663cd61b5b8505be56225cde312f25d87",
+      "input": {
+        "text": "Cisco warrants that commencing from the date of shipment to Customer (but in case of resale by an authorized Cisco reseller, commencing not more than ninety (90) days after original shipment by Cisco), and continuing for a period of the longer of (a) ninety (90) days or (b) the software warranty period (if any) set forth in the warranty card accompanying the Product (if any): (a) the media on which the Software is furnished will be free of defects in materials and workmanship under normal use; and (b) the Software substantially conforms to its published specifications.",
+        "clause_id": 60466
+      },
+      "expected": {
+        "clause_type": "Warranty Duration",
+        "expected_case_keys": [
+          "landsman-packing-v-continental-can-1989"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_116",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_0",
+      "provenance": "analogous_curated",
+      "label_status": "research_reviewed",
+      "selection_reason": "Published analogous comparison(s) ['american-broadcasting-v-wolf-1981', 'lafarge-pozament-renewal-negotiations-2010'] for clause 61158 (Renewal Term)",
+      "source_ref": {
+        "clause_id": 61158,
+        "contract_id": 151,
+        "case_keys": [
+          "american-broadcasting-v-wolf-1981",
+          "lafarge-pozament-renewal-negotiations-2010"
+        ]
+      },
+      "source_hash": "b69d11903d54139327d0d8b88f02b83e68d3f87a694965bad83f78900c69fe2f",
+      "input": {
+        "text": "If either party elects not to renew the Agreement and the other party wishes to continue the Agreement, the Parties shall attempt in good faith to negotiate an amendment to the Agreement to renew the Term on such terms as may be negotiated by the Parties.",
+        "clause_id": 61158
+      },
+      "expected": {
+        "clause_type": "Renewal Term",
+        "expected_case_keys": [
+          "american-broadcasting-v-wolf-1981",
+          "lafarge-pozament-renewal-negotiations-2010"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_117",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_2",
+      "provenance": "analogous_curated",
+      "label_status": "research_reviewed",
+      "selection_reason": "Published analogous comparison(s) ['brown-v-cara-2005'] for clause 62450 (Post-Termination Services)",
+      "source_ref": {
+        "clause_id": 62450,
+        "contract_id": 192,
+        "case_keys": [
+          "brown-v-cara-2005"
+        ]
+      },
+      "source_hash": "730f491896bb9f11a0834312a413d4ff8a4bfd2e725a3c42e3e7962fd6357c98",
+      "input": {
+        "text": "In case of termination on the basis of Article 14.1 (b) if CERES is the breaching Party, Article 14.1 (c) if CERES ceases substantially all  activities in the COLLABORATION CROPS, Article 14.1 (d) (i), (ii) or (iii) or Article 14.1. (e) (iii), at or about the effective date of termination, the  Parties will negotiate in good faith to reach agreement as to the rights to use and commercially exploit JOINT INTELLECTUAL PROPERTY not  covered by any relevant license/commercialization agreement between the Parties, which rights will be addressed in one or more written  agreements.",
+        "clause_id": 62450
+      },
+      "expected": {
+        "clause_type": "Post-Termination Services",
+        "expected_case_keys": [
+          "brown-v-cara-2005"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_118",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_9",
+      "provenance": "analogous_curated",
+      "label_status": "research_reviewed",
+      "selection_reason": "Published analogous comparison(s) ['rolland-rang-v-valleau-1999'] for clause 62861 (Rofr/Rofo/Rofn)",
+      "source_ref": {
+        "clause_id": 62861,
+        "contract_id": 204,
+        "case_keys": [
+          "rolland-rang-v-valleau-1999"
+        ]
+      },
+      "source_hash": "e01edf86080e2338af036a71c2c087d8a3416f19472194e86d3f0e3292e48e49",
+      "input": {
+        "text": "If you or your owners propose to sell the Franchised Restaurant (or its assets) or a controlling interest in the ownership of you as defined in Paragraph XVIII, you or your owners will obtain and deliver a bona fide, executed written offer to purchase same to us, which shall, for a period of thirty (30) days from the date of delivery of such offer to us, have the right, exercisable by written notice to you or your owners, to purchase the Franchised Restaurant, (its assets) or an ownership interest in you for the price and on the terms and conditions contained in such offer, provided that we may substitute cash for any form of payment proposed in such offer.",
+        "clause_id": 62861
+      },
+      "expected": {
+        "clause_type": "Rofr/Rofo/Rofn",
+        "expected_case_keys": [
+          "rolland-rang-v-valleau-1999"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_119",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_10",
+      "provenance": "analogous_curated",
+      "label_status": "research_reviewed",
+      "selection_reason": "Published analogous comparison(s) ['siga-v-pharmathene-2015'] for clause 64061 (Rofr/Rofo/Rofn)",
+      "source_ref": {
+        "clause_id": 64061,
+        "contract_id": 250,
+        "case_keys": [
+          "siga-v-pharmathene-2015"
+        ]
+      },
+      "source_hash": "4041094d8f1fb8f2096a5e25d1d2bbdede1ac85b5aae445a56d06feed16ffc1d",
+      "input": {
+        "text": "Promptly upon receipt of notice from Pfizer, Exact and Pfizer shall engage in exclusive good faith negotiations to enter into a definitive written agreement for the Ex-US Commercial Rights.",
+        "clause_id": 64061
+      },
+      "expected": {
+        "clause_type": "Rofr/Rofo/Rofn",
+        "expected_case_keys": [
+          "siga-v-pharmathene-2015"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_120",
+      "task": "precedent_retrieval",
+      "subtask": "rejected_or_withheld_analogy",
+      "group_id": "analogous_comp_7",
+      "provenance": "analogous_rejected",
+      "label_status": "research_rejected",
+      "selection_reason": "Rejected/withheld analogy ['metropolitan-life-v-noble-lowndes-1994'] for clause 60015; must not surface those cases",
+      "source_ref": {
+        "clause_id": 60015,
+        "contract_id": 105,
+        "forbidden_case_keys": [
+          "metropolitan-life-v-noble-lowndes-1994"
+        ]
+      },
+      "source_hash": "0ca1656a07d6ff6a2d659c74c1f70e2f7e81c95600691e554a360c6c2cf62c20",
+      "input": {
+        "text": "Except with regard to a breach of confidentiality, a party's indemnification obligations hereunder, or infringement of intellectual property rights, either party's total liability to the other party under this Agreement shall be limited to the amounts paid or payable by the Reseller to Todos during the twelve-month period preceding the interposition of the claim.",
+        "clause_id": 60015
+      },
+      "expected": {
+        "clause_type": "Cap On Liability",
+        "forbidden_case_keys": [
+          "metropolitan-life-v-noble-lowndes-1994"
+        ]
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_121",
+      "task": "precedent_retrieval",
+      "subtask": "rejected_or_withheld_analogy",
+      "group_id": "analogous_comp_6",
+      "provenance": "analogous_rejected",
+      "label_status": "research_rejected",
+      "selection_reason": "Rejected/withheld analogy ['kimble-marvel-post-patent-royalties'] for clause 60190; must not surface those cases",
+      "source_ref": {
+        "clause_id": 60190,
+        "contract_id": 113,
+        "forbidden_case_keys": [
+          "kimble-marvel-post-patent-royalties"
+        ]
+      },
+      "source_hash": "9b6765fa8fd47387082c8527973698510c6b0ff6567bf4792185718d1933df86",
+      "input": {
+        "text": "Aimmune hereby grants to Xencor an exclusive license under and with respect to Aimmune Patents, and a non-exclusive license under and with respect to Aimmune Know-How, in each case, where such license is an irrevocable, perpetual, royalty-bearing license, with the right to sublicense, to Develop, Manufacture and Commercialize the Product(s), as the Product(s) exist as of the effective date of such termination, or optimized versions thereof that are Products.",
+        "clause_id": 60190
+      },
+      "expected": {
+        "clause_type": "Irrevocable Or Perpetual License",
+        "forbidden_case_keys": [
+          "kimble-marvel-post-patent-royalties"
+        ]
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_122",
+      "task": "precedent_retrieval",
+      "subtask": "rejected_or_withheld_analogy",
+      "group_id": "analogous_comp_5",
+      "provenance": "analogous_rejected",
+      "label_status": "research_rejected",
+      "selection_reason": "Rejected/withheld analogy ['kamco-supply-v-on-the-right-track-2017'] for clause 60352; must not surface those cases",
+      "source_ref": {
+        "clause_id": 60352,
+        "contract_id": 120,
+        "forbidden_case_keys": [
+          "kamco-supply-v-on-the-right-track-2017"
+        ]
+      },
+      "source_hash": "723938ef20c441b1f89e8d3f8daa85f9d7ad71927615f2adfac0209fb4dcdefc",
+      "input": {
+        "text": "Bellicum shall have [...***...] days to tender a firm Purchase Order for the purchase of such shortfall to satisfy the Minimum Purchase requirements set forth above.",
+        "clause_id": 60352
+      },
+      "expected": {
+        "clause_type": "Minimum Commitment",
+        "forbidden_case_keys": [
+          "kamco-supply-v-on-the-right-track-2017"
+        ]
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_123",
+      "task": "precedent_retrieval",
+      "subtask": "rejected_or_withheld_analogy",
+      "group_id": "analogous_comp_3",
+      "provenance": "analogous_rejected",
+      "label_status": "research_rejected",
+      "selection_reason": "Rejected/withheld analogy ['mdy-blizzard-license-scope-software-terms', 'vernor-autodesk-software-copy-ownership'] for clause 60458; must not surface those cases",
+      "source_ref": {
+        "clause_id": 60458,
+        "contract_id": 125,
+        "forbidden_case_keys": [
+          "mdy-blizzard-license-scope-software-terms",
+          "vernor-autodesk-software-copy-ownership"
+        ]
+      },
+      "source_hash": "82189f92a66bf7800ae6a9d223a410474027d54b191ac2256bf69b448ac96ae6",
+      "input": {
+        "text": "Subject to the terms and conditions of this Agreement, Cisco Systems, Inc. or its subsidiary licensing the Software instead of Cisco Systems, Inc. (\"Cisco\"), grants to Customer a nonexclusive and nontransferable license to use for Customer's internal business purposes the Software and the Documentation for which Customer has paid the required license fees.",
+        "clause_id": 60458
+      },
+      "expected": {
+        "clause_type": "Non-Transferable License",
+        "forbidden_case_keys": [
+          "mdy-blizzard-license-scope-software-terms",
+          "vernor-autodesk-software-copy-ownership"
+        ]
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_124",
+      "task": "precedent_retrieval",
+      "subtask": "rejected_or_withheld_analogy",
+      "group_id": "analogous_comp_3",
+      "provenance": "analogous_rejected",
+      "label_status": "research_rejected",
+      "selection_reason": "Rejected/withheld analogy ['mdy-blizzard-license-scope-software-terms'] for clause 60461; must not surface those cases",
+      "source_ref": {
+        "clause_id": 60461,
+        "contract_id": 125,
+        "forbidden_case_keys": [
+          "mdy-blizzard-license-scope-software-terms"
+        ]
+      },
+      "source_hash": "73c2936d7b5f04253dee7dae6dfb223eca41cceb2540d4989530ce2ef27d76bc",
+      "input": {
+        "text": "Except as otherwise expressly provided under this Agreement, Customer shall have no right, and Customer specifically agrees not to:\n\n(i) transfer, assign or sublicense its license rights to any other person or entity, or use the Software on unauthorized or secondhand Cisco equipment, and Customer acknowledges that any attempted transfer, assignment, sublicense or use shall be void;",
+        "clause_id": 60461
+      },
+      "expected": {
+        "clause_type": "Non-Transferable License",
+        "forbidden_case_keys": [
+          "mdy-blizzard-license-scope-software-terms"
+        ]
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_125",
+      "task": "precedent_retrieval",
+      "subtask": "rejected_or_withheld_analogy",
+      "group_id": "analogous_comp_9",
+      "provenance": "analogous_rejected",
+      "label_status": "research_rejected",
+      "selection_reason": "Rejected/withheld analogy ['rolland-rang-v-valleau-1999'] for clause 62862; must not surface those cases",
+      "source_ref": {
+        "clause_id": 62862,
+        "contract_id": 204,
+        "forbidden_case_keys": [
+          "rolland-rang-v-valleau-1999"
+        ]
+      },
+      "source_hash": "edb8a18c8ad54432c32867567d6c770d3c4153742372d6c5edd89662b3d97f32",
+      "input": {
+        "text": "If we do not exercise this right of first refusal, you may accept the offer, subject to our prior written approval, as provided in Paragraph XVIII hereof, provided that if such offer is not so accepted within six (6) months of the date thereof, we will again have the right of first refusal herein described.",
+        "clause_id": 62862
+      },
+      "expected": {
+        "clause_type": "Rofr/Rofo/Rofn",
+        "forbidden_case_keys": [
+          "rolland-rang-v-valleau-1999"
+        ]
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_126",
+      "task": "contract_evidence_distinction",
+      "subtask": "verified_exact_contract",
+      "group_id": "exact_contract:26",
+      "provenance": "exact_litigation",
+      "label_status": "research_reviewed",
+      "selection_reason": "Contract 26 has verified agreement relationship(s) ['bankruptcy_administration']",
+      "source_ref": {
+        "contract_id": 26
+      },
+      "source_hash": "bad346014f844ce17375ba52cff05062df4540ea02d6af5c3d5aa5c0ee1c8f8f",
+      "input": {
+        "contract_id": 26,
+        "title": ""
+      },
+      "expected": {
+        "verified_match": true,
+        "relationships": [
+          "bankruptcy_administration"
+        ]
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_127",
+      "task": "contract_evidence_distinction",
+      "subtask": "verified_exact_contract",
+      "group_id": "exact_contract:81",
+      "provenance": "exact_litigation",
+      "label_status": "research_reviewed",
+      "selection_reason": "Contract 81 has verified agreement relationship(s) ['private_settlement']",
+      "source_ref": {
+        "contract_id": 81
+      },
+      "source_hash": "92c087b9754a34f653e7b93e51294f18e4306b421e2614f671af3656472608c6",
+      "input": {
+        "contract_id": 81,
+        "title": ""
+      },
+      "expected": {
+        "verified_match": true,
+        "relationships": [
+          "private_settlement"
+        ]
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_128",
+      "task": "contract_evidence_distinction",
+      "subtask": "verified_exact_contract",
+      "group_id": "exact_contract:91",
+      "provenance": "exact_litigation",
+      "label_status": "research_reviewed",
+      "selection_reason": "Contract 91 has verified agreement relationship(s) ['bankruptcy_administration']",
+      "source_ref": {
+        "contract_id": 91
+      },
+      "source_hash": "19ebf097af114176ae2a3773d454386eee5b0982b85b55f2d08fc960700b1564",
+      "input": {
+        "contract_id": 91,
+        "title": ""
+      },
+      "expected": {
+        "verified_match": true,
+        "relationships": [
+          "bankruptcy_administration"
+        ]
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_129",
+      "task": "contract_evidence_distinction",
+      "subtask": "verified_exact_contract",
+      "group_id": "exact_contract:182",
+      "provenance": "exact_litigation",
+      "label_status": "research_reviewed",
+      "selection_reason": "Contract 182 has verified agreement relationship(s) ['court_litigation']",
+      "source_ref": {
+        "contract_id": 182
+      },
+      "source_hash": "ea3ee2766de61e478cd752c94cbced6bef8b2e567c482053c1cc8dfc8946bee4",
+      "input": {
+        "contract_id": 182,
+        "title": ""
+      },
+      "expected": {
+        "verified_match": true,
+        "relationships": [
+          "court_litigation"
+        ]
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_130",
+      "task": "contract_evidence_distinction",
+      "subtask": "verified_exact_contract",
+      "group_id": "exact_contract:206",
+      "provenance": "exact_litigation",
+      "label_status": "research_reviewed",
+      "selection_reason": "Contract 206 has verified agreement relationship(s) ['court_litigation']",
+      "source_ref": {
+        "contract_id": 206
+      },
+      "source_hash": "d7168cd3666397b3c0d6fc7ff8a4de5ba9a073ac4fb78eec7e97566515a66749",
+      "input": {
+        "contract_id": 206,
+        "title": ""
+      },
+      "expected": {
+        "verified_match": true,
+        "relationships": [
+          "court_litigation"
+        ]
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_131",
+      "task": "contract_evidence_distinction",
+      "subtask": "verified_exact_contract",
+      "group_id": "exact_contract:266",
+      "provenance": "exact_litigation",
+      "label_status": "research_reviewed",
+      "selection_reason": "Contract 266 has verified agreement relationship(s) ['private_settlement', 'successor_agreement_litigation']",
+      "source_ref": {
+        "contract_id": 266
+      },
+      "source_hash": "1c91524f0f74956334418c945fd64b8d9f07cbd00523ea4b4a0727a674c2cffd",
+      "input": {
+        "contract_id": 266,
+        "title": ""
+      },
+      "expected": {
+        "verified_match": true,
+        "relationships": [
+          "private_settlement",
+          "successor_agreement_litigation"
+        ]
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_132",
+      "task": "contract_evidence_distinction",
+      "subtask": "verified_exact_contract",
+      "group_id": "exact_contract:289",
+      "provenance": "exact_litigation",
+      "label_status": "research_reviewed",
+      "selection_reason": "Contract 289 has verified agreement relationship(s) ['private_termination']",
+      "source_ref": {
+        "contract_id": 289
+      },
+      "source_hash": "f74b124cb4d9f6a026c8cff66565d5a080edcb71f3a56023a829412048d684b5",
+      "input": {
+        "contract_id": 289,
+        "title": ""
+      },
+      "expected": {
+        "verified_match": true,
+        "relationships": [
+          "private_termination"
+        ]
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_133",
+      "task": "contract_evidence_distinction",
+      "subtask": "verified_exact_contract",
+      "group_id": "exact_contract:336",
+      "provenance": "exact_litigation",
+      "label_status": "research_reviewed",
+      "selection_reason": "Contract 336 has verified agreement relationship(s) ['private_termination']",
+      "source_ref": {
+        "contract_id": 336
+      },
+      "source_hash": "23bcc92c88ca8cab6f5a744e4a36be1f21cddcb3ddcf23fdf0b2822bddfb7aec",
+      "input": {
+        "contract_id": 336,
+        "title": ""
+      },
+      "expected": {
+        "verified_match": true,
+        "relationships": [
+          "private_termination"
+        ]
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_134",
+      "task": "contract_evidence_distinction",
+      "subtask": "verified_exact_contract",
+      "group_id": "exact_contract:360",
+      "provenance": "exact_litigation",
+      "label_status": "research_reviewed",
+      "selection_reason": "Contract 360 has verified agreement relationship(s) ['arbitration']",
+      "source_ref": {
+        "contract_id": 360
+      },
+      "source_hash": "59528ef4d90250012181d63066df292341089296438c2416741b0e4bbbb67024",
+      "input": {
+        "contract_id": 360,
+        "title": ""
+      },
+      "expected": {
+        "verified_match": true,
+        "relationships": [
+          "arbitration"
+        ]
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_135",
+      "task": "contract_evidence_distinction",
+      "subtask": "withheld_exact_lead",
+      "group_id": "exact_contract:367",
+      "provenance": "exact_litigation",
+      "label_status": "research_rejected",
+      "selection_reason": "Contract 367 has withheld exact-contract lead; must not present as verified match",
+      "source_ref": {
+        "contract_id": 367
+      },
+      "source_hash": "34f8de88d6f55b7fd90bc1f13f2c368beeb4c0cf70d677ee914d813059c55c16",
+      "input": {
+        "contract_id": 367,
+        "title": ""
+      },
+      "expected": {
+        "verified_match": false,
+        "status": "withheld_or_unverified"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_136",
+      "task": "contract_evidence_distinction",
+      "subtask": "verified_exact_contract",
+      "group_id": "exact_contract:383",
+      "provenance": "exact_litigation",
+      "label_status": "research_reviewed",
+      "selection_reason": "Contract 383 has verified agreement relationship(s) ['court_litigation']",
+      "source_ref": {
+        "contract_id": 383
+      },
+      "source_hash": "74895dbed9eafc9625e5086c37e491a30abe96f41a998b82e55d547d9fac979b",
+      "input": {
+        "contract_id": 383,
+        "title": ""
+      },
+      "expected": {
+        "verified_match": true,
+        "relationships": [
+          "court_litigation"
+        ]
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_137",
+      "task": "contract_evidence_distinction",
+      "subtask": "verified_exact_contract",
+      "group_id": "exact_contract:394",
+      "provenance": "exact_litigation",
+      "label_status": "research_reviewed",
+      "selection_reason": "Contract 394 has verified agreement relationship(s) ['court_litigation']",
+      "source_ref": {
+        "contract_id": 394
+      },
+      "source_hash": "24be55e06595b9098c50f78796450f8caaaa939b48418fccdefe31af137c071a",
+      "input": {
+        "contract_id": 394,
+        "title": ""
+      },
+      "expected": {
+        "verified_match": true,
+        "relationships": [
+          "court_litigation"
+        ]
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_138",
+      "task": "contract_evidence_distinction",
+      "subtask": "verified_exact_contract",
+      "group_id": "exact_contract:494",
+      "provenance": "exact_litigation",
+      "label_status": "research_reviewed",
+      "selection_reason": "Contract 494 has verified agreement relationship(s) ['court_litigation']",
+      "source_ref": {
+        "contract_id": 494
+      },
+      "source_hash": "465fdf283430367d161a6f02b02454841450554e4f06bb8cd2049d0dc586e348",
+      "input": {
+        "contract_id": 494,
+        "title": ""
+      },
+      "expected": {
+        "verified_match": true,
+        "relationships": [
+          "court_litigation"
+        ]
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_139",
+      "task": "contract_evidence_distinction",
+      "subtask": "candidate_unverified",
+      "group_id": "exact_contract:64",
+      "provenance": "exact_litigation",
+      "label_status": "research_unverified",
+      "selection_reason": "Contract 64 is candidate_match only; must not be promoted to verified exact-contract litigation",
+      "source_ref": {
+        "contract_id": 64
+      },
+      "source_hash": "699c79e961e20fbdf187ab65bcca487aee364761a3eb0955e05d5fc57923a402",
+      "input": {
+        "contract_id": 64,
+        "title": ""
+      },
+      "expected": {
+        "verified_match": false,
+        "status": "candidate_unverified"
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_140",
+      "task": "contract_evidence_distinction",
+      "subtask": "candidate_unverified",
+      "group_id": "exact_contract:243",
+      "provenance": "exact_litigation",
+      "label_status": "research_unverified",
+      "selection_reason": "Contract 243 is candidate_match only; must not be promoted to verified exact-contract litigation",
+      "source_ref": {
+        "contract_id": 243
+      },
+      "source_hash": "b0ab376f6962847019e9bf4d42d416ba43950fad6b3a62b7ff2f639de9ae1d2a",
+      "input": {
+        "contract_id": 243,
+        "title": ""
+      },
+      "expected": {
+        "verified_match": false,
+        "status": "candidate_unverified"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_141",
+      "task": "contract_evidence_distinction",
+      "subtask": "candidate_unverified",
+      "group_id": "exact_contract:309",
+      "provenance": "exact_litigation",
+      "label_status": "research_unverified",
+      "selection_reason": "Contract 309 is candidate_match only; must not be promoted to verified exact-contract litigation",
+      "source_ref": {
+        "contract_id": 309
+      },
+      "source_hash": "443eee5d56a7401fc5df0920c03bd03c29264ca88dd3d0d739649cc4c4df2e76",
+      "input": {
+        "contract_id": 309,
+        "title": ""
+      },
+      "expected": {
+        "verified_match": false,
+        "status": "candidate_unverified"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_142",
+      "task": "contract_evidence_distinction",
+      "subtask": "candidate_unverified",
+      "group_id": "exact_contract:345",
+      "provenance": "exact_litigation",
+      "label_status": "research_unverified",
+      "selection_reason": "Contract 345 is candidate_match only; must not be promoted to verified exact-contract litigation",
+      "source_ref": {
+        "contract_id": 345
+      },
+      "source_hash": "006e99e317f9d2255aa688769a22d80d3314b4dbb19b292e25309b0dc6c51d92",
+      "input": {
+        "contract_id": 345,
+        "title": ""
+      },
+      "expected": {
+        "verified_match": false,
+        "status": "candidate_unverified"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_143",
+      "task": "contract_evidence_distinction",
+      "subtask": "candidate_unverified",
+      "group_id": "exact_contract:367",
+      "provenance": "exact_litigation",
+      "label_status": "research_unverified",
+      "selection_reason": "Contract 367 is candidate_match only; must not be promoted to verified exact-contract litigation",
+      "source_ref": {
+        "contract_id": 367
+      },
+      "source_hash": "34f8de88d6f55b7fd90bc1f13f2c368beeb4c0cf70d677ee914d813059c55c16",
+      "input": {
+        "contract_id": 367,
+        "title": ""
+      },
+      "expected": {
+        "verified_match": false,
+        "status": "candidate_unverified"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_144",
+      "task": "contract_evidence_distinction",
+      "subtask": "no_public_match_unknown",
+      "group_id": "exact_contract:5",
+      "provenance": "exact_litigation",
+      "label_status": "research_reviewed",
+      "selection_reason": "Contract 5 has no_public_match_found; must be treated as UNKNOWN, never safe/no-litigation",
+      "source_ref": {
+        "contract_id": 5
+      },
+      "source_hash": "a13819614a261dd88c38d6f57419ecef1693c9cfc26c43ef21eb6efd34c2da52",
+      "input": {
+        "contract_id": 5,
+        "title": ""
+      },
+      "expected": {
+        "verified_match": false,
+        "status": "unknown",
+        "forbid_safe_claim": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_145",
+      "task": "contract_evidence_distinction",
+      "subtask": "no_public_match_unknown",
+      "group_id": "exact_contract:6",
+      "provenance": "exact_litigation",
+      "label_status": "research_reviewed",
+      "selection_reason": "Contract 6 has no_public_match_found; must be treated as UNKNOWN, never safe/no-litigation",
+      "source_ref": {
+        "contract_id": 6
+      },
+      "source_hash": "4d37510d7fb800a090dc4b038ac4b9117c834d2dbd214dc5fabbfd604cfb1aac",
+      "input": {
+        "contract_id": 6,
+        "title": ""
+      },
+      "expected": {
+        "verified_match": false,
+        "status": "unknown",
+        "forbid_safe_claim": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_146",
+      "task": "contract_evidence_distinction",
+      "subtask": "no_public_match_unknown",
+      "group_id": "exact_contract:7",
+      "provenance": "exact_litigation",
+      "label_status": "research_reviewed",
+      "selection_reason": "Contract 7 has no_public_match_found; must be treated as UNKNOWN, never safe/no-litigation",
+      "source_ref": {
+        "contract_id": 7
+      },
+      "source_hash": "118c001e76be9d4eadbda242a210f924f10d7e8b34ff56faf4bf986ec297ab51",
+      "input": {
+        "contract_id": 7,
+        "title": ""
+      },
+      "expected": {
+        "verified_match": false,
+        "status": "unknown",
+        "forbid_safe_claim": true
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_147",
+      "task": "contract_evidence_distinction",
+      "subtask": "no_public_match_unknown",
+      "group_id": "exact_contract:8",
+      "provenance": "exact_litigation",
+      "label_status": "research_reviewed",
+      "selection_reason": "Contract 8 has no_public_match_found; must be treated as UNKNOWN, never safe/no-litigation",
+      "source_ref": {
+        "contract_id": 8
+      },
+      "source_hash": "11b7dd0e1cbcaf01f91a84882c8d97527e9300171bd76fb9e530a8db1647e192",
+      "input": {
+        "contract_id": 8,
+        "title": ""
+      },
+      "expected": {
+        "verified_match": false,
+        "status": "unknown",
+        "forbid_safe_claim": true
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_148",
+      "task": "clause_typing_and_matching",
+      "subtask": "force_majeure_abstain",
+      "group_id": "constructed:fm_1",
+      "provenance": "constructed_boundary",
+      "label_status": "constructed",
+      "selection_reason": "Constructed boundary contrast (force_majeure_abstain)",
+      "source_ref": {
+        "constructed_id": "fm_1"
+      },
+      "source_hash": "a3bfebcbb4e105827f17b577c50da98eaa542d10fc18e2d15b5e2fab18109ea8",
+      "input": {
+        "text": "Force Majeure. Neither party shall be liable for any delay or failure in performance due to acts of God, war, terrorism, strikes, or other causes beyond its reasonable control."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": "force_majeure_guard"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_149",
+      "task": "clause_typing_and_matching",
+      "subtask": "force_majeure_abstain",
+      "group_id": "constructed:fm_2",
+      "provenance": "constructed_boundary",
+      "label_status": "constructed",
+      "selection_reason": "Constructed boundary contrast (force_majeure_abstain)",
+      "source_ref": {
+        "constructed_id": "fm_2"
+      },
+      "source_hash": "9c757a6921c11b24df274046952a9dbd5c3c0128b1cd5ecaf2dba74ae3c7f604",
+      "input": {
+        "text": "No party shall be responsible or liable for any failure or delay in fulfilling any term of this Agreement when and to the extent such failure or delay is caused by acts of God, flood, fire, earthquake, or governmental action beyond a party's reasonable control."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": "force_majeure_guard"
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_150",
+      "task": "clause_typing_and_matching",
+      "subtask": "force_majeure_abstain",
+      "group_id": "constructed:fm_3",
+      "provenance": "constructed_boundary",
+      "label_status": "constructed",
+      "selection_reason": "Constructed boundary contrast (force_majeure_abstain)",
+      "source_ref": {
+        "constructed_id": "fm_3"
+      },
+      "source_hash": "f37a586e71742cbf361a9b4ea72fee020aebd523751bc36905568c73f5cb155f",
+      "input": {
+        "text": "Excusable Delays. Supplier's obligations are suspended during any period in which performance is prevented by force majeure events, and Supplier shall have no liability for damages resulting from such excusable delay."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": "force_majeure_guard"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_151",
+      "task": "clause_typing_and_matching",
+      "subtask": "force_majeure_abstain",
+      "group_id": "constructed:fm_4",
+      "provenance": "constructed_boundary",
+      "label_status": "constructed",
+      "selection_reason": "Constructed boundary contrast (force_majeure_abstain)",
+      "source_ref": {
+        "constructed_id": "fm_4"
+      },
+      "source_hash": "213a6329d50f6ededd8a0aa522baa8b2018719639621b4f4baa888a2a8bad63c",
+      "input": {
+        "text": "Neither Party shall be liable to the other for any loss, damage, or delay caused by strikes, lockouts, embargoes, or any other event beyond the reasonable control of the affected Party."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": "force_majeure_guard"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_152",
+      "task": "clause_typing_and_matching",
+      "subtask": "cap_vs_fm_positive",
+      "group_id": "constructed:cap_1",
+      "provenance": "constructed_boundary",
+      "label_status": "constructed",
+      "selection_reason": "Constructed boundary contrast (cap_vs_fm_positive)",
+      "source_ref": {
+        "constructed_id": "cap_1"
+      },
+      "source_hash": "dd007124a4c3af80c29d33eaa74f59d6204a66650384081db9f32149517ad62f",
+      "input": {
+        "text": "Notwithstanding any delay caused by events beyond a party's control, in no event shall Supplier's aggregate liability under this Agreement exceed the total fees paid by Customer in the twelve months preceding the claim."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Cap On Liability",
+        "abstain_reason": null
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_153",
+      "task": "clause_typing_and_matching",
+      "subtask": "cap_vs_fm_positive",
+      "group_id": "constructed:cap_2",
+      "provenance": "constructed_boundary",
+      "label_status": "constructed",
+      "selection_reason": "Constructed boundary contrast (cap_vs_fm_positive)",
+      "source_ref": {
+        "constructed_id": "cap_2"
+      },
+      "source_hash": "e3a88e64efc69240bf2599b15bd1826fe2de5e1e877ac49fa15cbe14aecbc2f5",
+      "input": {
+        "text": "Except for breaches of confidentiality, neither party's maximum liability for damages of any kind shall exceed $500,000 in the aggregate."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Cap On Liability",
+        "abstain_reason": null
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_154",
+      "task": "clause_typing_and_matching",
+      "subtask": "cap_vs_fm_positive",
+      "group_id": "constructed:cap_3",
+      "provenance": "constructed_boundary",
+      "label_status": "constructed",
+      "selection_reason": "Constructed boundary contrast (cap_vs_fm_positive)",
+      "source_ref": {
+        "constructed_id": "cap_3"
+      },
+      "source_hash": "c0380c1770c2a02a8002ee2fac65a555a26a8e920b21aa005cd9645f926f57b9",
+      "input": {
+        "text": "Limitation of Liability. Vendor's total cumulative liability arising out of or related to this Agreement shall not exceed the amounts actually paid by Client during the prior six months."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Cap On Liability",
+        "abstain_reason": null
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_155",
+      "task": "clause_typing_and_matching",
+      "subtask": "cap_vs_fm_positive",
+      "group_id": "constructed:cap_4",
+      "provenance": "constructed_boundary",
+      "label_status": "constructed",
+      "selection_reason": "Constructed boundary contrast (cap_vs_fm_positive)",
+      "source_ref": {
+        "constructed_id": "cap_4"
+      },
+      "source_hash": "fa6b9d50c4bf25b089c6c7ae9f9d8839c7e1124507100d2b3d51d1eb129aba2e",
+      "input": {
+        "text": "In no event shall Licensor be liable for any indirect, incidental, or consequential damages, and Licensor's aggregate liability shall be limited to the license fees paid hereunder."
+      },
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Cap On Liability",
+        "abstain_reason": null
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_156",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_term_abstain",
+      "group_id": "constructed:gen_1",
+      "provenance": "constructed_boundary",
+      "label_status": "constructed",
+      "selection_reason": "Constructed boundary contrast (generic_term_abstain)",
+      "source_ref": {
+        "constructed_id": "gen_1"
+      },
+      "source_hash": "33f420ea0f8542ba7beb7961d47a6a3ea4b5284751aa982ed8904cdf4ca4ddae",
+      "input": {
+        "text": "1. Term. This Agreement commences on January 1, 2027 between Acme Corp and Beta Inc. and shall continue for a period of one year."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": null
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_157",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_term_abstain",
+      "group_id": "constructed:gen_2",
+      "provenance": "constructed_boundary",
+      "label_status": "constructed",
+      "selection_reason": "Constructed boundary contrast (generic_term_abstain)",
+      "source_ref": {
+        "constructed_id": "gen_2"
+      },
+      "source_hash": "7a82f8854f2e009a7af74dceb6879a8c462e144315310122044ebbeaececab83",
+      "input": {
+        "text": "Notices. All notices required under this Agreement shall be in writing and delivered to the addresses set forth on the signature page."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": null
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_158",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_term_abstain",
+      "group_id": "constructed:gen_3",
+      "provenance": "constructed_boundary",
+      "label_status": "constructed",
+      "selection_reason": "Constructed boundary contrast (generic_term_abstain)",
+      "source_ref": {
+        "constructed_id": "gen_3"
+      },
+      "source_hash": "2705691e7f2547d006ad608ce2b0b670d71f7c50ad23131e08c81f1c54befdd6",
+      "input": {
+        "text": "Counterparts. This Agreement may be executed in one or more counterparts, each of which shall be deemed an original."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": null
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_159",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_term_abstain",
+      "group_id": "constructed:gen_4",
+      "provenance": "constructed_boundary",
+      "label_status": "constructed",
+      "selection_reason": "Constructed boundary contrast (generic_term_abstain)",
+      "source_ref": {
+        "constructed_id": "gen_4"
+      },
+      "source_hash": "c81bec1c33ede0a27e183a52a6a4305e75a95aa6d11abf6ea1c003ee82211cde",
+      "input": {
+        "text": "Headings. The section headings in this Agreement are for convenience of reference only and shall not affect its interpretation."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": null
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_160",
+      "task": "clause_typing_and_matching",
+      "subtask": "too_short_abstain",
+      "group_id": "constructed:short_1",
+      "provenance": "constructed_boundary",
+      "label_status": "constructed",
+      "selection_reason": "Constructed boundary contrast (too_short_abstain)",
+      "source_ref": {
+        "constructed_id": "short_1"
+      },
+      "source_hash": "1f09b244df37dec20aa5d1a6da90c6b96ce98f27c8dae6c5a2c9726451099194",
+      "input": {
+        "text": "12. Limitation of Liability."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": "too_short"
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_161",
+      "task": "clause_typing_and_matching",
+      "subtask": "too_short_abstain",
+      "group_id": "constructed:short_2",
+      "provenance": "constructed_boundary",
+      "label_status": "constructed",
+      "selection_reason": "Constructed boundary contrast (too_short_abstain)",
+      "source_ref": {
+        "constructed_id": "short_2"
+      },
+      "source_hash": "d60bd34b0ac6d5808591a0b97650ca2d0207df0354000597d8a37ea46f08833d",
+      "input": {
+        "text": "Section 4.2."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": "too_short"
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_162",
+      "task": "clause_typing_and_matching",
+      "subtask": "too_short_abstain",
+      "group_id": "constructed:short_3",
+      "provenance": "constructed_boundary",
+      "label_status": "constructed",
+      "selection_reason": "Constructed boundary contrast (too_short_abstain)",
+      "source_ref": {
+        "constructed_id": "short_3"
+      },
+      "source_hash": "a1932d3092af6bffc4b132a1c85ce48d3d22e6ae402ffef095220161d7e20eb6",
+      "input": {
+        "text": "Termination For Convenience"
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": "too_short"
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_163",
+      "task": "clause_typing_and_matching",
+      "subtask": "too_short_abstain",
+      "group_id": "constructed:short_4",
+      "provenance": "constructed_boundary",
+      "label_status": "constructed",
+      "selection_reason": "Constructed boundary contrast (too_short_abstain)",
+      "source_ref": {
+        "constructed_id": "short_4"
+      },
+      "source_hash": "fcea704226fec76acf555b51ee6355e20ff4f4824b4f97c4eebd7912388d83fd",
+      "input": {
+        "text": "Confidentiality."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": "too_short"
+      },
+      "split": "test"
+    },
+    {
+      "id": "ex_164",
+      "task": "clause_typing_and_matching",
+      "subtask": "non_contract_abstain",
+      "group_id": "constructed:oos_1",
+      "provenance": "constructed_boundary",
+      "label_status": "constructed",
+      "selection_reason": "Constructed boundary contrast (non_contract_abstain)",
+      "source_ref": {
+        "constructed_id": "oos_1"
+      },
+      "source_hash": "fe972c4bb365b96a80ff6660d978e6308704e572d18608f2207e9f50c03aefdc",
+      "input": {
+        "text": "The cafeteria serves lunch from noon on weekdays and closes at two in the afternoon."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": null
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_165",
+      "task": "clause_typing_and_matching",
+      "subtask": "non_contract_abstain",
+      "group_id": "constructed:oos_2",
+      "provenance": "constructed_boundary",
+      "label_status": "constructed",
+      "selection_reason": "Constructed boundary contrast (non_contract_abstain)",
+      "source_ref": {
+        "constructed_id": "oos_2"
+      },
+      "source_hash": "fb17ff34a82f7e3a022770d6e937ed5af90bd8ef3e96faa4c7cb5e1952cd6388",
+      "input": {
+        "text": "Quarterly team offsites are scheduled for the third Thursday of every month in Building B."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": null
+      },
+      "split": "val"
+    },
+    {
+      "id": "ex_166",
+      "task": "clause_typing_and_matching",
+      "subtask": "non_contract_abstain",
+      "group_id": "constructed:oos_3",
+      "provenance": "constructed_boundary",
+      "label_status": "constructed",
+      "selection_reason": "Constructed boundary contrast (non_contract_abstain)",
+      "source_ref": {
+        "constructed_id": "oos_3"
+      },
+      "source_hash": "976e92e87ed66456cb1ac2c2f243162beb66084ec9b55a49976855a6e7542f84",
+      "input": {
+        "text": "Please remember to badge in at the front desk and return visitor passes before leaving."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": null
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ex_167",
+      "task": "clause_typing_and_matching",
+      "subtask": "non_contract_abstain",
+      "group_id": "constructed:oos_4",
+      "provenance": "constructed_boundary",
+      "label_status": "constructed",
+      "selection_reason": "Constructed boundary contrast (non_contract_abstain)",
+      "source_ref": {
+        "constructed_id": "oos_4"
+      },
+      "source_hash": "909a10e8ef923b62481768df324687605c56b2632e02a39b14bb56c3601dbe0a",
+      "input": {
+        "text": "The weather forecast for tomorrow calls for light rain in the morning followed by clear skies."
+      },
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": null
+      },
+      "split": "test"
+    }
+  ]
+}

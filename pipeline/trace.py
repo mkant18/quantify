@@ -40,7 +40,8 @@ class Trace:
                                            "outcome": {"flagged": False, "method": None, "clause_type": None, "pattern_id": None,
                                                        "unusual_wording": False, "synthetic_outcomes": False, "abstain_reason": None}})
 
-    def finish(self, run, outcome: str = "ok") -> dict:
+    def finish(self, run, outcome: str = "ok", completion: dict | None = None) -> dict:
+        completion = completion or run.summary()
         with self._lock:
             err = self.error
             state = "model_unavailable" if err and err["class"] == "ModelUnavailable" else "error" if err or outcome == "error" else "ok"
@@ -48,6 +49,7 @@ class Trace:
                 "schema": 1, "run_id": run.id, "route": run.route, "outcome": state, "error": err, "contract": self.contract,
                 "input": self.input, "models": self.models, "thresholds": self.thresholds, "path": self.path,
                 "fallback_reason": self.fallback_reason, "ms_total": int((time.time() - run.started) * 1000),
+                "cost_complete": completion["cost_complete"], "pending_stages": completion["pending_stages"],
                 "run_steps": self.run_steps, "clauses": [self.clauses[k] for k in sorted(self.clauses)]}, default=_plain))
 
 

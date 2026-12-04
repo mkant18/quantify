@@ -172,6 +172,9 @@ def _metered(route: str, fn, body: ScoreIn):
     """Run fn inside a spend run, log its paid calls and its trace (even when fn fails) and attach cost, trace and plain text."""
     r = repo()
     record = None
+    summary = None
+    model_unavailable = None
+    outcome = "ok"
     with spend.run(route) as run:
         try:
             try:
@@ -188,21 +191,30 @@ def _metered(route: str, fn, body: ScoreIn):
         except ModelUnavailable as exc:
             if run.trace.error is None:
                 trace.fail("unknown", exc)  # class names only, never the message
-            record = run.trace.finish(run)
-            exc.run_id, exc.plain = record["run_id"], _render(record)["run"]
+            model_unavailable = exc
             raise
         except BaseException:
-            record = run.trace.finish(run, "error")
+            outcome = "error"
             raise
         finally:
             r.log_spend(run)
-            record = record or run.trace.finish(run)
+            summary = run.summary()
+            record = run.trace.finish(run, outcome, summary)
+            if model_unavailable:
+                model_unavailable.run_id, model_unavailable.plain = record["run_id"], _render(record)["run"]
             try:
                 r.log_trace(record)
             except Exception:  # a repo double without log_trace, or a failed write: the answer still goes out
                 pass
     if isinstance(out, dict):
-        out["spend"] = run.summary()
+        if route == "/score":
+            out.setdefault("precedents", [])
+        elif route == "/analyze":
+            for item in out.get("clauses") or []:
+                item.setdefault("precedents", (item.get("flag") or {}).get("precedents", []))
+                if isinstance(item.get("flag"), dict):
+                    item["flag"].setdefault("precedents", [])
+        out["spend"] = summary
         rendered = _render(record)
         out["trace"], out["plain_run"] = record, rendered["run"]
         by_pos = {c["position"]: p for c, p in zip(record["clauses"], rendered["clauses"])}
@@ -223,11 +235,24 @@ def score(body: ScoreIn, user=Depends(current_user)):
 
 def _score(text: str):
     trace.meta(0, text)
-    f = repo().match(text)
-    trace.outcome(0, f)
-    if f is None:
-        return {"matched": False, "message": "No known clause pattern matched this text closely enough."}
-    return _format_flag(f)
+    with trace.clause(0):
+        r = repo()
+        f = r.match(text)
+        trace.outcome(0, f)
+        if f is None:
+            precedents = r.retrieve_precedents(text)
+            if precedents:
+                trace.step("precedents", count=len(precedents), case_names=[p["case_name"] for p in precedents])
+                return {"matched": False, "message": "No known clause pattern matched this text closely enough.", "precedents": precedents}
+            return {"matched": False, "message": "No known clause pattern matched this text closely enough."}
+        if f.get("precedents"):
+            trace.step("precedents", count=len(f["precedents"]), case_names=[p["case_name"] for p in f["precedents"]])
+        return _format_flag(f)
+
+
+@app.get("/contracts/{contract_id}/litigation")
+def contract_litigation(contract_id: int, user=Depends(current_user)):
+    return repo().contract_litigation_summary(contract_id)
 
 
 @app.post("/analyze")

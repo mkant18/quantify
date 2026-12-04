@@ -65,7 +65,7 @@ def _format_flag(f: dict) -> dict:
         "matched": True,
         "pattern_id": f["pattern_id"],
         "clause_type": f["clause_type"],
-        **{k: f[k] for k in ("pattern_label", "similarity", "margin", "exemplar", "explanation", "model_run", "alternatives", "encoder_classification", "verification", "unusual_wording", "matching_method") if k in f},
+        **{k: f[k] for k in ("pattern_label", "similarity", "margin", "exemplar", "explanation", "model_run", "alternatives", "encoder_classification", "verification", "unusual_wording", "matching_method", "precedents") if k in f},
         "rate": {
             "per_contract_year": f["rate_per_contract_year"],
             "interval_90": f["rate_interval_90"],
@@ -143,6 +143,7 @@ class RemoteEmbedder:
 
 _MAX_CROSSCHECKS = 40
 _MIN_WORDS = 6  # segments under this are headings or section numbers
+_MIN_ENC_SCORE = 0.15  # near-random across 34 CUAD labels (1/34 ~= 0.03) should abstain
 _JEV_WAIT_S = 12  # seconds to wait for the Jev cross-check
 
 
@@ -261,6 +262,7 @@ class MemoryRepo:
                 "heading": c["heading"],
                 "text": c["text"],
                 "matched": bool(m),
+                "precedents": flag.setdefault("precedents", []),
                 "flag": flag,
             })
         return {
@@ -385,6 +387,20 @@ class MemoryRepo:
                 return r
         return None
 
+    def retrieve_precedents(self, text: str, vec=None, clause_type: str | None = None, limit: int = 3) -> list[dict]:
+        return []
+
+    def contract_litigation_summary(self, contract_id: int) -> dict:
+        return {
+            "contract_id": contract_id,
+            "status": "unknown",
+            "verified_match": False,
+            "relationships": [],
+            "cases": [],
+            "safe_to_assume_no_litigation": False,
+            "note": "No verified public match found; status is unknown, not 'no litigation' or 'safe'.",
+        }
+
 
 class PgRepo(MemoryRepo):
     """Review queue from `attribution`; patterns and estimates from Postgres once pipeline.link.patterns and
@@ -396,6 +412,7 @@ class PgRepo(MemoryRepo):
         self.conn, self._embedder = conn, embedder
         self.version = int(os.getenv("PATTERN_VERSION", "1"))
         self._est, self._est_at, self._lookups = None, 0.0, {}
+        self._analogies, self._analogies_at = None, 0.0
         self._encoder = None
         self._roberta_encoder = None
         self._gliner = None
@@ -436,14 +453,40 @@ class PgRepo(MemoryRepo):
 
     @staticmethod
     def _embed(emb, texts):
+        import numpy as np
+
+        run = spend._RUN.get()
+        cache = None
+        key = (id(emb), tuple(texts))
+        if run is not None:
+            cache = getattr(run, "_embedding_cache", None)
+            if cache is None:
+                cache = run._embedding_cache = {}
+            if key in cache:
+                trace.run_step("embed_cache", status="hit", texts=len(texts))
+                ok, value = cache[key]
+                if ok:
+                    return value
+                raise value
         try:
             with trace.run_timed("embed_batch", n=len(texts)):
-                return emb.embed(texts)
+                value = np.asarray(emb.embed(texts), dtype=np.float32)
+            if value.ndim != 2 or value.shape[0] != len(texts) or value.shape[1] == 0 or not np.isfinite(value).all():
+                raise ValueError("embedding provider returned invalid vectors")
+            if cache is not None:
+                cache[key] = (True, value)
+            return value
         except Exception as e:
             # AI Gateway answers 402 when prepaid credit or a budget runs out: drop to the labelled type-only path, never 503.
             if getattr(getattr(e, "response", None), "status_code", None) == 402:
-                raise EmbeddingCreditOut(str(e)) from e
-            raise _unavailable("embedding", f"embedding service failed: {e}", e) from e
+                error = EmbeddingCreditOut(str(e))
+                if cache is not None:
+                    cache[key] = (False, error)
+                raise error from e
+            error = _unavailable("embedding", f"embedding service failed: {e}", e)
+            if cache is not None:
+                cache[key] = (False, error)
+            raise error from e
 
     def _type_labels(self) -> list[str]:
         enc = self._get_encoder()
@@ -462,6 +505,7 @@ class PgRepo(MemoryRepo):
             return {"status": "single_model", "votes": {}, "reason": "rate_limit", "summary": f"Legal-BERT typed this {label}. Cross-check skipped: rate limit reached."}
         pool = ThreadPoolExecutor(max_workers=1)
         fut = pool.submit(spend.carry(lambda: SystemOneClassifier(get_client("jev")).classify(body, labels)))
+        spend.track_pending(fut, "jev")
         wait([fut], timeout=_JEV_WAIT_S)
         pool.shutdown(wait=False, cancel_futures=True)
         try:
@@ -509,6 +553,140 @@ class PgRepo(MemoryRepo):
             except Exception:
                 self._laya = False
         return self._laya or None
+
+    def _published_analogies(self) -> list[dict]:
+        from .litigation import load_published_analogies
+        if self._analogies is None or time.time() - self._analogies_at > 60:
+            self._analogies = load_published_analogies(self.conn)
+            self._analogies_at = time.time()
+        return self._analogies
+
+    def retrieve_precedents(
+        self,
+        text: str,
+        vec=None,
+        clause_type: str | None = None,
+        min_sim: float = 0.72,
+        limit: int = 3,
+    ) -> list[dict]:
+        """Retrieve published analogous case comparisons by embedding similarity and clause-type compatibility."""
+        with trace.timed("precedent_retrieval") as timing:
+            results = self._retrieve_precedents(text, vec, clause_type, min_sim, limit)
+            timing["result"] = "found" if results else "empty"
+            return results
+
+    def _retrieve_precedents(self, text, vec, clause_type, min_sim, limit):
+        import numpy as np
+        from pipeline.link import patterns
+
+        def skipped(reason):
+            trace.step("precedents", result="skipped", why=reason)
+            return []
+
+        items = self._published_analogies()
+        if not items:
+            return skipped("no_published_references")
+        if clause_type is None:
+            enc_cls = self._classify_encoder(text)
+            if enc_cls:
+                clause_type = enc_cls["label"]
+        if clause_type is None:
+            return skipped("clause_type_unavailable")
+        items = [it for it in items if it.get("clause_type") == clause_type]
+        if not items:
+            return skipped("no_compatible_reference_type")
+        if vec is None:
+            emb = self._paid_embedder()
+            if not emb:
+                return skipped(self._no_embedder_reason())
+            try:
+                batch = np.asarray(self._embed(emb, [patterns.normalise(text)]), dtype=np.float32)
+            except EmbeddingCreditOut:
+                return skipped("credit_out_402")
+            except (TypeError, ValueError, OverflowError) as exc:
+                raise _unavailable("embedding", "embedding service returned an invalid query vector", exc) from exc
+            if batch.shape != (1, 1024) or not np.isfinite(batch).all():
+                cause = ValueError("invalid query embedding batch")
+                raise _unavailable("embedding", "embedding service returned an invalid query vector", cause) from cause
+            vec = batch[0]
+        missing = [it for it in items if it.get("embedding") is None]
+        if missing:
+            emb = self._paid_embedder()
+            if emb:
+                try:
+                    mvecs = np.asarray(self._embed(emb, [patterns.normalise(it["text"]) for it in missing]), dtype=np.float32)
+                    if mvecs.shape != (len(missing), 1024) or not np.isfinite(mvecs).all():
+                        cause = ValueError("embedding batch length mismatch")
+                        raise _unavailable("embedding", "embedding service returned an invalid batch", cause) from cause
+                    for it, mv in zip(missing, mvecs):
+                        it["embedding"] = mv
+                except EmbeddingCreditOut:
+                    trace.step("precedent_embedding", result="skipped", why="credit_out_402")
+                except (TypeError, ValueError, OverflowError) as exc:
+                    raise _unavailable("embedding", "embedding service returned an invalid batch", exc) from exc
+            else:
+                trace.step("precedent_embedding", result="skipped", why=self._no_embedder_reason())
+        try:
+            query_vec = np.asarray(vec, dtype=np.float32)
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise _unavailable("embedding", "embedding service returned an invalid query vector", exc) from exc
+        if query_vec.ndim != 1 or not np.isfinite(query_vec).all():
+            cause = ValueError("invalid query vector")
+            raise _unavailable("embedding", "embedding service returned an invalid query vector", cause) from cause
+        scored: dict[str, dict] = {}
+        for it in items:
+            raw_emb = it.get("embedding")
+            if raw_emb is None:
+                continue
+            try:
+                if hasattr(raw_emb, "to_numpy"):
+                    pvec = np.asarray(raw_emb.to_numpy(), dtype=np.float32)
+                else:
+                    pvec = np.asarray(raw_emb, dtype=np.float32)
+            except (TypeError, ValueError, OverflowError) as exc:
+                raise _unavailable("embedding", "stored precedent embedding is invalid", exc) from exc
+            if pvec.ndim != 1 or pvec.shape != query_vec.shape or not np.isfinite(pvec).all():
+                cause = ValueError("invalid precedent vector")
+                raise _unavailable("embedding", "stored precedent embedding is invalid", cause) from cause
+            if it["clause_type"] != clause_type:
+                continue
+            sim = float(query_vec @ pvec)
+            if not np.isfinite(sim):
+                cause = ValueError("nonfinite similarity")
+                raise _unavailable("embedding", "precedent similarity is invalid", cause) from cause
+            if sim < min_sim:
+                continue
+            ck = it["case_key"]
+            if ck not in scored or sim > scored[ck]["similarity"]:
+                scored[ck] = {
+                    "case_key": ck,
+                    "clause_id": it["reference_clause"]["clause_id"],
+                    "case_name": it["case_name"],
+                    "court": it["court"],
+                    "docket": it["docket"],
+                    "decision_date": it["decision_date"],
+                    "clause_type": it["clause_type"],
+                    "similarity": round(sim, 3),
+                    "relationship": "analogous_different_agreement",
+                    "different_agreement": True,
+                    "similarity_basis": it["similarity_basis"],
+                    "material_differences": it["material_differences"],
+                    "holding": it["holding"],
+                    "amounts": it["amounts"],
+                    "sources": it["sources"],
+                    "limitations": it["limitations"],
+                    "reference_clause": it["reference_clause"],
+                    "comparison_scope": "reviewed_reference_clause",
+                    "draft_analysis": False,
+                }
+        results = sorted(scored.values(), key=lambda x: x["similarity"], reverse=True)[:limit]
+        if not results:
+            trace.step("precedents", result="empty", why="no_compatible_reference_above_threshold")
+        return results
+
+    def contract_litigation_summary(self, contract_id: int) -> dict:
+        from .litigation import contract_litigation_summary
+        return contract_litigation_summary(self.conn, contract_id)
 
     def _estimates(self) -> dict[int, dict]:
         from pipeline.stats import estimates
@@ -577,11 +755,26 @@ class PgRepo(MemoryRepo):
             d.update(out)
         return out
 
+    @staticmethod
+    def _boilerplate_guard_reason(text: str, clause_type: str) -> str | None:
+        low = text.lower()
+        cap_terms = ("fees paid", "aggregate liability", "maximum liability", "shall not exceed")
+        fm_terms = ("force majeure", "beyond its reasonable control", "beyond the reasonable control", "beyond a party's reasonable control", "acts of god", "excusable delay")
+        if clause_type in ("Cap On Liability", "Uncapped Liability") and any(t in low for t in fm_terms) and not any(k in low for k in cap_terms):
+            return "force_majeure_guard"
+        waiver_terms = ("insist on strict", "omission or delay", "exercising any right")
+        if clause_type == "Cap On Liability" and any(t in low for t in waiver_terms) and not any(k in low for k in (*cap_terms, "liable for", "liability")):
+            return "waiver_boilerplate_guard"
+        return None
+
     def _match_vec(self, text: str, vec, corroborate: bool = True) -> dict | None:
         from pipeline.link import patterns
         from pipeline.models.explain import TemplateExplainer
         typical = float(os.getenv("MATCH_MIN_SIM", patterns.MIN_SIM))
         enc_cls = self._classify_encoder(text)
+        if enc_cls and enc_cls["score"] < _MIN_ENC_SCORE:
+            trace.step("gate_encoder_confidence", result="abstain", why="low_encoder_confidence", score=enc_cls["score"])
+            return None
         with trace.timed("family_match") as d:
             if enc_cls:
                 # The encoder decides the type (decision 39: 0.78 of in-scope held-out clauses right, against 0.49 for the nearest
@@ -599,14 +792,11 @@ class PgRepo(MemoryRepo):
             if m:
                 trace.step("gate_estimate", result="abstain", why="no_estimate")
             return None
-        # Guard against Force Majeure boilerplate falsely matching Cap On Liability ("neither party shall be liable for delay...")
-        low = text.lower()
-        guarded = m["clause_type"] == "Cap On Liability" and (
-            "force majeure" in low or "beyond its reasonable control" in low or "beyond the reasonable control" in low
-        ) and not any(k in low for k in ("fees paid", "aggregate liability", "maximum liability", "shall not exceed"))
-        trace.step("gate_force_majeure", **({"result": "abstain", "why": "force_majeure_guard"} if guarded else {"result": "pass"}))
-        if guarded:
+        guard_why = self._boilerplate_guard_reason(text, m["clause_type"])
+        if guard_why:
+            trace.step("gate_force_majeure", result="abstain", why=guard_why)
             return None
+        trace.step("gate_force_majeure", result="pass")
         unusual = m["similarity"] < typical
         trace.step("gate_typical", result="pass", unusual_wording=bool(unusual))
         out = {
@@ -619,6 +809,7 @@ class PgRepo(MemoryRepo):
             "alternatives": self._alternatives_for(m["clause_type"], m["pattern_id"], limit=2),
             "unusual_wording": unusual,  # right type, but no family is close: statistics may not apply
             "matching_method": "embedding",
+            "precedents": self.retrieve_precedents(text, vec=vec, clause_type=enc_cls["label"] if enc_cls else m["clause_type"]),
         }
         if enc_cls:
             out["encoder_classification"] = enc_cls
@@ -642,10 +833,17 @@ class PgRepo(MemoryRepo):
             m = self._match_keyword(text)
             trace.step("keyword_match", **({"result": "pass", "clause_type": m.get("clause_type")} if m else {"result": "abstain", "why": "no_keyword"}))
             return m
+        if enc_cls["score"] < _MIN_ENC_SCORE:
+            trace.step("gate_encoder_confidence", result="abstain", why="low_encoder_confidence", score=enc_cls["score"])
+            return None
         trace.set_run(path="type_only")
         m = self._match_keyword(text, ctype=enc_cls["label"])
         if not m:
             trace.step("family_pick", result="abstain", why="no_family_of_type")
+            return None
+        guard_why = self._boilerplate_guard_reason(text, enc_cls["label"])
+        if guard_why:
+            trace.step("gate_force_majeure", result="abstain", why=guard_why)
             return None
         trace.step("family_pick", result="pass", pattern_id=m.get("pattern_id"))
         verification = self._crosscheck(text, enc_cls["label"]) if corroborate else None
@@ -747,6 +945,8 @@ class PgRepo(MemoryRepo):
         from concurrent.futures import TimeoutError as FutureTimeout
         from pipeline.link import patterns
         terms = None if self.spend_cap_reached() else pool.submit(spend.carry(self._key_terms), text)  # one ScaleDown call for the whole contract, in parallel with matching
+        if terms:
+            spend.track_pending(terms, "key_terms")
         emb = self._paid_embedder()
         if not emb:
             trace.set_run(fallback_reason=self._no_embedder_reason())
@@ -766,11 +966,13 @@ class PgRepo(MemoryRepo):
                 trace.set_run(fallback_reason="credit_out_402")
                 emb = None
         if not emb:
+            vec_by_idx = {}
             matches = []
             for i, (c, ok) in enumerate(zip(clauses, real)):
                 with trace.clause(i):
                     matches.append(self._match_typed(c["text"], corroborate=False) if ok else None)
         else:
+            vec_by_idx = dict(zip(idx, vecs))
             matches = [None] * len(clauses)
             for i, v in zip(idx, vecs):
                 with trace.clause(i):
@@ -822,11 +1024,22 @@ class PgRepo(MemoryRepo):
                 flag = {"matched": False, "message": f"Not flagged: Jev rejected Legal-BERT's clause type, and {why}."}
             else:
                 flag = {"matched": False, "message": "No known clause pattern matched this text closely enough."}
+                if i in vec_by_idx:
+                    with trace.clause(i):
+                        precs = self.retrieve_precedents(c["text"], vec=vec_by_idx[i])
+                    if precs:
+                        flag["precedents"] = precs
+            if flag.get("precedents"):
+                with trace.clause(i):
+                    trace.step("precedents", count=len(flag["precedents"]), case_names=[p["case_name"] for p in flag["precedents"]])
+            else:
+                flag.setdefault("precedents", [])
             out.append({
                 "position": c["position"],
                 "heading": c["heading"],
                 "text": c["text"],
                 "matched": bool(m),
+                "precedents": flag["precedents"],
                 "flag": flag,
             })
         return {

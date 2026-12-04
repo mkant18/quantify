@@ -235,7 +235,7 @@ def test_model_unavailable_maps_to_503_on_every_model_route(c):
 
     main._repo = Down()
     for path in ("/score", "/analyze", "/specialists"):
-        r = c.post(path, json={"text": "Supplier shall use best efforts."})
+        r = c.post(path, json={"text": "Supplier shall use best efforts to deliver."})
         assert r.status_code == 503 and "no type was guessed" in r.json()["detail"]
         assert "encoder offline" not in r.text
 

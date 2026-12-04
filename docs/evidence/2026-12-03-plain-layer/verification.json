@@ -1,8 +1,52 @@
 {
   "date": "2026-12-03",
   "branch": "plain-layer-run-trace",
-  "head": "a15095d plus the uncommitted evidence script (web/scripts/verify-plain.mjs) and two one-line verify script fixes; committed in the following commit",
-  "note": "Screenshots and scenario-results.json are from the orchestrator rerun at 19:02 on the code at a15095d. Keyless local stack: no paid model call, no hosted database. Scenario results, ids and text samples for that rerun are in scenario-results.json. An earlier run by the worker (before commit 434979b) lost trace rows to a transaction-nesting bug; its results are not kept here.",
+  "base": "e216b2c",
+  "head": "52ac8ca (code and browser check); the packet itself is committed in the following commit",
+  "note": "Screenshots and scenario-results.json are from one run of web/scripts/verify-plain.mjs on the code at 52ac8ca, with both local APIs restarted at that head. Keyless local stack: no paid model call (responses report cost_usd 0, calls 0), no hosted database. This replaces the run at a15095d.",
+  "not_done": [
+    "migration 0009 is not applied to hosted Supabase",
+    "production is not deployed",
+    "no paid live check was run"
+  ],
+  "checks": {
+    "baseline_119fe08": { "pytest": "334 passed, 0 skipped", "check_chunk": "ok", "check_chunk_edges": "ok", "check_plain": "ok", "build": "ok", "oxlint": "exit 0", "verify_plain": "8 scenarios passed" },
+    "final_52ac8ca": { "pytest": "379 passed, 0 skipped (43.72s)", "check_chunk": "chunk self-check ok", "check_chunk_edges": "chunk edge self-check ok", "check_plain": "plain self-check ok", "build": "ok (30 modules)", "oxlint": "exit 0, no output", "verify_plain": "ok: 9 scenarios passed (A, B, C, D, E, F, H, Z, G), exit 0, no rerun", "trace_write_failed_log_lines": 0 },
+    "new_tests_on_119fe08": { "test_plain": "65 failed, 37 passed", "four_log_line_tests": "4 failed", "check_plain": "AssertionError" }
+  },
+  "reading_test": {
+    "reader": "small model, no tools, no project context",
+    "input": "scenario-results.json samples.reading (flagged, notFlagged, contract), verbatim",
+    "result": "3 of 3",
+    "unexplained_terms": [
+      "Screen 1: \"Confidence: Moderate\" (the scale is not explained)",
+      "Screen 1: \"second, independent reading of the clause type\" (the method is not explained)",
+      "Screen 1: \"sample wording in the details\" (not clear what it is or where it appears)",
+      "Screen 1: \"dispute and loss figures\" (referred to, but not shown on the screen)",
+      "Screen 2: \"on file\" in \"we have no similar real clause of that type on file\" (unclear what the store is)",
+      "Screen 2: \"Confidence\" (the label is absent here, so it is unclear whether a level was expected)",
+      "Screen 3: \"wording comparison\" (not explained)",
+      "Screen 3: \"clauses were identified by type only\" (not clear what identification by type involves)",
+      "Screen 3: \"Section: 1. Term\" (the heading \"Term\" is not explained as a contract section)",
+      "Screen 3: \"4. Cafeteria\" (no clause type is given, so it is unclear what this clause is)"
+    ]
+  },
+  "second_pass": {
+    "timestamps_utc": {
+      "start": "2026-12-04T00:21:54Z",
+      "baseline_done": "2026-12-04T00:23:50Z",
+      "wave1_dispatch": "2026-12-04T00:27:44Z",
+      "wave1_leads_back": { "web_view": "2026-12-04T00:40:00Z", "audit": "2026-12-04T00:41:34Z", "wording": "2026-12-04T00:42:55Z" },
+      "wave1_spot_check_done": "2026-12-04T00:45:17Z",
+      "wave2_dispatch": "2026-12-04T00:45:55Z",
+      "wave2_leads_back": { "log_lines": "2026-12-04T00:50:22Z", "browser_check": "2026-12-04T00:50:33Z", "design_doc": "2026-12-04T00:51:15Z" },
+      "final_checks_done": "2026-12-04T00:53:01Z",
+      "packet_written": "2026-12-04T01:01:16Z"
+    },
+    "questions_from_leads": { "wave1": { "audit": 3, "wording": 2, "web_view": 1 }, "wave2": { "audit": 0, "design_doc": 1, "browser_check": 2 } },
+    "leads_could_dispatch_workers": true,
+    "fallback_used": false
+  },
   "ports": {
     "healthy_api": 8011,
     "broken_api": 8013,
@@ -10,31 +54,5 @@
     "why_not_requested_ports": "8012 and 5183 (and 5184) were already held by other processes, left untouched"
   },
   "commands": "env -u <key vars> HF_HUB_OFFLINE=1 python -m uvicorn api.main:app --port 8011 ; same with EMBED_API_URL=http://127.0.0.1:9/embed on 8013 ; VITE_API_URL=http://127.0.0.1:8011 vite --port 5193 --strictPort",
-  "health": {
-    "healthy_8011": {
-      "status": "ok",
-      "repo": "postgres",
-      "write_gated": false,
-      "type_model": {
-        "bundled": true,
-        "canary_ok": true,
-        "canary": "Cap On Liability",
-        "score": 0.874
-      },
-      "embeddings": "local or keyword fallback"
-    },
-    "broken_8013": {
-      "status": "ok",
-      "repo": "postgres",
-      "write_gated": false,
-      "type_model": {
-        "bundled": true,
-        "canary_ok": true,
-        "canary": "Cap On Liability",
-        "score": 0.874
-      },
-      "embeddings": "hosted"
-    }
-  },
   "path_observed": "type_only, fallback_reason no_embedder (healthy API, keyless: no local embedder loads; crosscheck not completed, reason no_answer, shown as Confidence: Moderate)"
 }

@@ -1,15 +1,29 @@
 # Review packet: plain layer and run trace (2026-12-03)
 
-Branch `plain-layer-run-trace`, base `e216b2c` (origin/main). **17 pass, 2 partial, 1 not run, 0 fail** (20 claim rows). The partials: plain text runs to three sentences on some
-paths (the request said one or two), and only the "Moderate" confidence level was seen in a browser.
+Branch `plain-layer-run-trace`, base `e216b2c` (origin/main), code head `52ac8ca`. **23 pass, 2 partial, 1 not run,
+0 fail** (26 claim rows). The partials: only the "Moderate" confidence level was seen in a browser, and the
+"Names, dates and amounts" card was seen filled in only with a patched response (the real extraction service needs a key).
 
 Not applied and not done: migration 0009 on hosted Supabase, any production deploy, the paid live check. Everything
 below ran on a local, keyless stack (no paid model call, local Docker Postgres only).
+
+This packet replaces the one written at `119fe08`. Since then a second pass (sections 9 and 10) audited the earlier
+work, reworded the plain texts, changed the contract view and fixed five log lines. Every check below was rerun on
+`52ac8ca`.
 
 ## 1. Request
 
 > make Quantify's process and outputs readable for a layperson, while keeping a detailed, structured trace of every run
 > that tests and reviewers can use.
+
+Rules for the second pass, in the user's words:
+
+> Presentation and logging only. Do not change what gets flagged, any threshold or any number. Existing
+> message/summary/explanation/detail strings stay byte-identical. No new dependency, no new paid service, no extra
+> paid model call.
+>
+> No clause text, heading, key terms, exception text, secret, key, token or connection string in a stored trace or a
+> log line.
 
 Requirements derived from the request and the approved design:
 
@@ -22,8 +36,8 @@ Requirements derived from the request and the approved design:
 - R6 One trace per run keyed by the spend `run_id`: per clause each decision step in order, timings, model and deployment
   ids, fallback path.
 - R7 Plain text generated from the trace by one pure function; no extra paid model call.
-- R8 Stored trace holds hashes, lengths and offsets, never clause text; no secrets, keys, tokens or connection strings in
-  a trace or a log.
+- R8 Stored trace holds hashes, lengths and offsets, never clause text; no secrets, keys, tokens, connection strings or
+  exception text in a trace or a log line.
 - R9 Trace returned in every successful response and stored in `run_trace` (migration 0009, 30-day retention).
 - R10 Browser-made contract id sent with part and parts, so a long contract's runs can be found together.
 - R11 No threshold, number or flagging outcome changes; existing strings byte-identical.
@@ -39,24 +53,30 @@ Requirements derived from the request and the approved design:
 
 | ID | Claim (observable) | Test | Screenshot | Status |
 |---|---|---|---|---|
-| R1 | A flagged clause shows a headline, a confidence chip and a short plain explanation; the detail is collapsed | `api/tests/test_plain.py::test_clause_exact` (exact text per case), `verify-plain.mjs` scenario A (collapsed) | 01, 04 | partial: the text is two or three sentences depending on the path, plus the notice; the request said one or two. No test counts sentences |
-| R1 | A clause that is not flagged says so and why | `test_plain.py` (abstain cases) | 02 | pass |
-| R1 | No model name or statistics term appears in any plain output | `test_plain.py::test_no_banned_words_and_no_percent_when_unmeasured` | 01, 02, 04 | pass |
+| R1 | A flagged clause shows a headline, a confidence chip and a plain explanation of at most two sentences; the detail is collapsed | `api/tests/test_plain.py::test_clause_exact` (exact text per case), `::test_sentence_counts`; `verify-plain.mjs` scenario A | 01, 04 | pass |
+| R1 | A clause that is not flagged says so and why | `test_plain.py` (abstain cases); scenario B | 02 | pass |
+| R1 | No model name or statistics term appears in any plain output | `test_plain.py::test_no_banned_words_and_no_percent_when_unmeasured`; scenario A and D word lists | 01, 02, 04 | pass |
+| R1 | Every clause type the tool can name is followed by a short explanation in brackets | `test_plain.py::test_every_label_on_every_path`, `::test_label_coverage`, `::test_gloss_values_are_plain`, `::test_unknown_label_is_bare` | 01, 02, 04 | pass (that each explanation is legally accurate is not reviewed; see section 6) |
+| R1 | The contract view opens with a plain summary sentence, three plain tiles and a "Names, dates and amounts" card; the older tiles and key-terms card sit in a closed "Show the detail for the whole contract" | scenario D (tile labels and numbers equal the response; old labels present but hidden; no internal word visible) | 04, 07 | pass |
+| R1 | When names, dates and amounts are found they are listed in plain words, each once | scenario H | 08 | partial: `key_terms` was patched into an otherwise real local response, because the extraction service needs a key. The real "found" branch was not exercised |
 | R2 | Confidence is one of Very low, Low, Moderate, Fairly high, High, with the held-out accuracy as a percentage when the cross-check supplies it | `test_plain.py` | 01 (Moderate only) | partial: only "Moderate" was seen in a browser; the other levels and the percentage wording are covered by unit tests only |
-| R3 | A long contract shows "Checking your contract: N of M sections done…" | `check-plain.ts` | 05 | pass |
-| R3 | When part 3 of 4 fails, the page says which part, that nothing partial is shown, what to do, and gives a reference | `check-plain.ts`, `api/tests/test_trace_api.py` (503 body) | 06 | pass |
-| R4 | A flagged clause's plain view carries the "made up … Do not rely on them" notice; it is shown unless the trace says the figures are not simulated | `test_plain.py` (notice and fail-closed cases) | 01, 04 | pass |
-| R4 | Simulated figures appear only inside the detail layer, still labelled "Synthetic outcomes" | `verify-plain.mjs` scenario A (with the detail closed, the visible region has no dollar figure, rate wording or "SYNTHETIC") and C | 01, 03 | pass |
-| R5 | Opening the detail shows today's card plus "How we got here" steps and the run reference | `verify-plain.mjs` scenario C (old heading, badge, Synthetic block, one item per step, reference); that the old markup is otherwise unchanged rests on the diff, not on an assertion | 03 | pass |
-| R6 | Each path records its steps in order with reasons: embedding, unusual wording, type only, key words, every abstain reason, cross-check incomplete, spend cap, 402, model outage | `api/tests/test_trace_paths.py` (all) | 03 (steps list) | pass |
+| R3 | A long contract shows "Checking your contract: N of M sections done…" | `check-plain.ts`; scenario E | 05 | pass |
+| R3 | When section 3 of 4 fails, the page says which section, that no results are shown and why, what to do, and gives a reference | `check-plain.ts` (exact text, at most two sentences), `api/tests/test_trace_api.py` (503 body); scenario F | 06 | pass |
+| R3 | The failure message is a single alert and is not inside the status region | scenario F (`closest('[role=status]')` is null; no alert inside a status region) | 06 | pass (not tried with a screen reader) |
+| R4 | A flagged clause's plain view carries the "made up … Do not rely on them" notice; it is shown unless the trace says the figures are not simulated | `test_plain.py` (notice and fail-closed cases); scenario A, D | 01, 04 | pass |
+| R4 | Under the notice a flagged card says the figures show a pattern, not a cause; a card that is not flagged has no such line | scenario A (text, visible, placed after the notice), B (absent), D (per card) | 01, 02, 04 | pass |
+| R4 | Simulated figures appear only inside the detail layer, still labelled "Synthetic outcomes" | scenario A (with the detail closed, the visible region has no dollar figure, rate wording or "SYNTHETIC") and C (the Synthetic block is visible and says "fitted to simulated disputes"; the label itself is seen in image 03, not asserted) | 01, 03 | pass |
+| R5 | Opening the detail shows today's card plus "How we got here" steps and the run reference; opening the contract detail shows today's tiles and key-terms card | scenario C (old heading, badge, Synthetic block, one item per step, reference); scenario D (old tile labels, "Key terms", the "Extracted by ScaleDown…" line). That the old markup is otherwise unchanged rests on the diff, not on an assertion | 03, 07 | pass |
+| R6 | Each path records its steps in order with reasons: embedding, unusual wording, type only, key words, every abstain reason, cross-check incomplete, spend cap, 402, model outage | `api/tests/test_trace_paths.py` | 03 (steps list) | pass |
 | R7 | `render` is pure and total: same trace, same text; malformed traces do not raise; a render failure cannot turn a 200 or 503 into a 500 | `test_plain.py`, `test_trace_api.py` | n/a | pass |
-| R8 | A stored row contains none of the clause text, headings, key terms or exception text | `test_trace_api.py` (canary tests), `pipeline/tests/test_trace.py`; `verify-plain.mjs` scenario G (16 text prefixes against 6 stored rows) | n/a | pass |
-| R9 | One row per run is written; concurrent requests on the shared connection lose none; a failed write never fails the request | `pipeline/tests/test_trace.py` (thread test, write-failure test), `test_trace_api.py`; scenario G | n/a | pass (local Postgres). Scenario G: all 12 run ids the browser saw have a row. An earlier run, before commit 434979b, lost rows; that was the bug the thread test now pins |
+| R8 | A stored row contains none of the clause text, headings, key terms or exception text | `test_trace_api.py` (canary tests), `pipeline/tests/test_trace.py`; scenario G (16 text prefixes against 13 stored rows) | n/a | pass |
+| R8 | Five API log lines that used to print the exception's text now print its type, and the run id on four of them (`api/repo.py:1227` runs at start-up, outside any run, and prints the type only) | `test_trace_paths.py::test_n_jev_failure_log_has_exception_type_and_run_not_text`, `::test_n_scaledown_extract_failure_log_has_exception_type_and_run_not_text`, `::test_n_postgres_unavailable_log_has_exception_type_not_text`, `pipeline/tests/test_spend.py::test_spend_failure_logs_name_the_exception_type_and_run_never_its_text` | n/a | pass (red at `119fe08`, section 4; not run against base `e216b2c`). Offline command-line prints are not changed; see section 6 |
+| R9 | One row per run is written; concurrent requests on the shared connection lose none; a failed write never fails the request | `pipeline/tests/test_trace.py` (thread test, write-failure test), `test_trace_api.py`; scenario G | n/a | pass (local Postgres). Scenario G found 13 rows for the 13 run ids the browser saw (counts in `scenario-results.json`; the script itself asserts only that rows exist and hold no clause text). A grep of both API logs by hand found no "trace write failed" line |
 | R10 | Rows for one contract are found by contract id with their part numbers | `test_trace_api.py`; scenario G `query_by_contract_id` returns parts 1 to 4 of the failed contract, part 3 `model_unavailable` | n/a | pass |
-| R11 | Flagging, thresholds and existing strings are unchanged | the 210 pre-existing tests, unmodified, all pass; diff audit below | n/a | pass |
-| R12 | 334 passed, 0 skipped (210 before); chunk checks, plain check, build and lint pass | commands in section 7 | n/a | pass |
-| R13 | No dependency, lockfile or config file changed | `git diff --stat e216b2c` | n/a | pass |
-| R14 | Guide, decisions row 46 and cross-reference exist; all five queries in the guide were run by hand against local Postgres and returned the expected rows | scenario G (two of the five; the other three were run by hand and their output is not saved) | n/a | pass |
+| R11 | Flagging, thresholds and existing strings are unchanged | the 210 pre-existing tests all pass; hunk-by-hunk audit of `api/repo.py` (section 9); since `119fe08` the only change to `api/repo.py` and `pipeline/` code is the five log lines | n/a | pass |
+| R12 | 379 passed, 0 skipped (210 on base, 334 at `119fe08`); chunk checks, plain check, build and lint pass | commands in section 7 | n/a | pass |
+| R13 | No dependency, lockfile or config file changed | `git diff --name-only e216b2c 52ac8ca` lists no package, lock, requirements or config file; the only migration is 0009 | n/a | pass |
+| R14 | Guide, decisions row 46 and cross-reference exist | scenario G runs two of the guide's five queries; the other three were run by hand at `119fe08` and not repeated (the guide is unchanged since) | n/a | pass |
 | R15 | A reader with no context answered 3 of 3 correctly | section 8 | n/a | pass |
 | R17 | Hosted Supabase write and RLS; production behaviour; embedding and paid cross-check paths in a browser | n/a | n/a | not run (each needs Michael's yes) |
 
@@ -64,74 +84,94 @@ R16 was checked by reading the strings; there is no automated check.
 
 ## 3. Screenshots
 
-All from `web/scripts/verify-plain.mjs` against the local build; each is taken after its assertions pass. Captions written
-from the images.
+All from `web/scripts/verify-plain.mjs` against the local build at `52ac8ca`, in one run (`ok: 9 scenarios passed`, no
+rerun needed); each is taken after its assertions pass. Captions written from the images.
 
 | File | What the image shows | Asserted first |
 |---|---|---|
-| `01-plain-single-flagged.png` | One clause checked: a headline naming the clause type, a "Confidence: Moderate" chip, three plain sentences, the made-up-figures notice, and a closed "Show the detail and how we got here" | headline, chip, text and notice equal the API's `plain`; notice visible and contains "made up"; detail closed; the old heading and the Synthetic block are hidden; the visible result region has no banned word, no "SYNTHETIC", no dollar figure or rate wording; no % without a measured accuracy |
-| `02-plain-single-not-flagged.png` | The cafeteria sentence: "Nothing flagged", one sentence saying it reads as a volume restriction clause with no close example to compare, no chip, no notice, detail closed | response says not matched; headline, text, chip and notice equal the API's `plain` (no chip, no notice); detail closed |
-| `03-detail-single-open.png` | The same flagged clause with the detail open: today's card including the Synthetic outcomes label and figures, then "How we got here" steps and the run reference with a clause fingerprint | detail open; "Flag:" heading, badge and Synthetic block visible with "fitted to simulated disputes"; one list item per trace step (at least 3); run reference and 12-character fingerprint equal the response |
-| `04-plain-contract.png` | A full contract: the "Running with fewer checks" banner, the summary sentence, and one plain card per clause (Exclusivity, Change of control, Cap on liability, Nothing flagged) | request carried a UUID contract id with part 1 of 1; summary sentence equals the response counts; each card's headline and text equal that clause's `plain`; notice visible on every flagged card; no detail open; banner equals `plain_run` |
-| `05-progress-long-contract.png` | A 46,128-character contract mid-run: "Checking your contract: 0 of 4 sections done. Long contracts take about a minute." | the progress line matches the pattern, with at least 4 sections |
-| `06-failed-part-3.png` | Part 3 of 4 failed (real 503 from a local API with an unreachable embedding URL): what happened, that no partial results are shown, what to do next, and a reference | the 503 came from the API; the alert contains the headline, "Part 3 of 4 could not be checked, so we stopped.", the API's plain text and next step, and the 503's reference; no result cards, summary or banner on the page |
+| `01-plain-single-flagged.png` | One clause checked: the headline "Change of control", a "Confidence: Moderate" chip, two sentences (the type is explained in brackets), the amber made-up-figures notice, a smaller grey line saying the figures show a pattern and not a cause, and a closed "Show the detail and how we got here" | headline, chip, text and notice equal the API's `plain`; notice visible and contains "made up"; the pattern line has the exact text, is visible and comes after the notice; detail closed; the old heading and the Synthetic block are hidden; the visible result region has no banned word, no "SYNTHETIC", no dollar figure or rate wording; no % without a measured accuracy |
+| `02-plain-single-not-flagged.png` | The cafeteria sentence: "Nothing flagged", then "Nothing flagged here. It reads as a volume restriction clause (terms that add a fee or need consent once use passes a set level), and we have no similar real clause of that type on file to compare it with." No chip, no notice, no pattern line, detail closed | response says not matched; headline, text, chip and notice equal the API's `plain` (no chip, no notice); no pattern line; detail closed |
+| `03-detail-single-open.png` | The same flagged clause with the detail open: today's card with its badges, the "SYNTHETIC outcomes" label over the dispute rate and loss figures, the caveats, then "How we got here" with four steps, the run reference and a clause fingerprint | detail open; "Flag:" heading, badge and Synthetic block visible with "fitted to simulated disputes"; one list item per trace step (at least 3); run reference and 12-character fingerprint equal the response |
+| `04-plain-contract.png` | A four-clause contract: the "Running with fewer checks" banner, "We checked 4 clauses. 3 are flagged for a closer look and 1 is not.", tiles "4 Clauses checked", "3 Flagged for a closer look", "1 Not flagged", a "Names, dates and amounts" card saying they could not be picked out, a closed "Show the detail for the whole contract", and one plain card per clause (Exclusivity, Change of control, Cap on liability, Nothing flagged) | request carried a UUID contract id with part 1 of 1; summary sentence, tile labels and tile numbers equal the response counts; each card's headline and text equal that clause's `plain`; notice and pattern line on every flagged card, no pattern line on the other; no detail open; banner equals `plain_run`; the contract detail is closed and the old tile labels are in the page but hidden; the visible text has none of five detail-only words (segmented, abstained, ScaleDown, verbatim, extraction) |
+| `05-progress-long-contract.png` | A 46,128-character contract mid-run: "Checking your contract: 0 of 4 sections done. Long contracts take about a minute." | the progress line matches the pattern, with at least 4 sections. (The retaken image is byte-identical to the earlier one) |
+| `06-failed-part-3.png` | Section 3 of 4 failed (real 503 from a local API with an unreachable embedding URL): a red block with "We could not finish checking this contract", two sentences on what happened and why nothing is shown, "Please try again in a few minutes." and a reference. No result cards | the 503 came from the API; the alert contains the headline, the section sentence, the API's plain text and next step, and the 503's reference; no result cards, tiles or banner; exactly one alert, not inside the status region |
+| `07-contract-detail-open.png` | The contract from 04 with "Show the detail for the whole contract" open: tiles "Clauses segmented", "Clauses flagged", "Unflagged / abstained", and the "Key terms" card with "Key-term extraction was unavailable for this contract." and the "Extracted by ScaleDown…" line | detail open; the three old tile labels, the "Key terms" heading and the "Extracted by ScaleDown…" line are visible |
+| `08-key-terms-patched.png` | The same contract with `key_terms` patched in the response: "Names, dates and amounts" lists Parties "Acme Corp.; Beta LLC", Dates "January 1, 2027", Amounts "$250,000", then "We only show words that appear exactly as written in your contract." | each of the four values is visible exactly once; the exact-words line is visible; the visible text has no "ScaleDown" and no "verbatim"; the contract detail is closed and still holds the "Key terms" card. Only `key_terms` is patched; the rest is the real local response |
 
-Outside the images: scenario G (stored rows) and Z (no page errors) are in `scenario-results.json`. The API logs for
-the run had no "trace write failed" line.
+Outside the images: scenario G (stored rows) and Z (no page errors) are in `scenario-results.json`, which also holds
+the exact text a user sees (`samples.reading`). The API logs for the run had no "trace write failed" line.
+`scenario-results.json` keeps the 503's `detail` string, which carries a local connection-refused message; that string
+is an existing response field and is unchanged.
 
 ## 4. Fails before, passes after
 
-New tests copied onto base `e216b2c` (temporary worktree):
+Second pass. The tests at `52ac8ca` were copied onto a copy of `119fe08` (the head before the second pass):
+
+```
+api/tests/test_plain.py                         65 failed, 37 passed
+  e.g. AttributeError: module 'api.plain' has no attribute '_GLOSS'
+four log-line tests (-k "not_text or never_its_text")   4 failed, 48 deselected
+  e.g. AssertionError: assert ('RuntimeError' in 'spend write failed (run 547b…): postgresql://u:CANARY-pw@h/db')
+node scripts/check-plain.ts                     AssertionError (exits non-zero)
+```
+
+The log-line failure shows the defect itself: on `119fe08` the log line printed a connection string. The pod lead also
+reverted only the five-line patch on the branch and saw the same four tests fail, then pass with the patch back.
+`verify-plain.mjs` was not run against `119fe08`.
+
+First pass (unchanged from the earlier packet). New tests copied onto base `e216b2c`:
 
 ```
 ImportError: cannot import name 'trace' from 'pipeline'
-!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!
 4 errors in 0.63s
 ```
 
-They fail at import because the feature does not exist on base; that is a weaker proof than an assertion failure. One
-test has true red-green proof: the thread test in `pipeline/tests/test_trace.py` failed on the first write
-implementation (`OutOfOrderTransactionNesting`, rows lost) and passes after commit 434979b.
+They fail at import because the feature does not exist on base; that is a weaker proof than an assertion failure. The
+thread test in `pipeline/tests/test_trace.py` has true red-green proof (it failed on the first write implementation and
+passes after commit 434979b).
 
-On the branch:
+On the branch at `52ac8ca`:
 
 ```
-334 passed in 45.53s          (base: 210 passed; no skip lines in either run)
+379 passed in 43.72s          (base e216b2c: 210 passed; 119fe08: 334 passed; no skip lines in any run)
 chunk self-check ok
 chunk edge self-check ok
 plain self-check ok
-✓ built in 98ms               (npm run build)
+✓ built in 99ms               (npm run build, 30 modules)
 oxlint: no output, exit 0
-verify-plain.mjs: ok: 8 scenarios passed
+verify-plain.mjs: ok: 9 scenarios passed
 ```
 
 ## 5. Diff audit
 
+`git diff --stat e216b2c 52ac8ca`: 35 files, 3777 insertions, 112 deletions. Second pass alone
+(`119fe08..52ac8ca`): 13 files, 535 insertions, 123 deletions.
+
 | Check | Answer |
 |---|---|
-| Tests or assertions deleted or loosened | none. No pre-existing test file is changed (`git diff --stat e216b2c -- api/tests pipeline/tests` lists only the four new files) |
-| skip, only, xfail, ts-ignore, lint disables, `any` | `pipeline/tests/test_trace.py` has one `pytest.skip("no Postgres…")` in a fixture, the same pattern as the existing `test_core.db` fixture; it did not fire (0 skipped). `# noqa: F401/F811` on fixture imports in the new test files, as the existing tests do. No `ts-ignore`, no `any` |
-| Fixtures or expected values edited to match new output | none in existing tests. `web/scripts/verify-specialist-models.mjs` and `verify-lawfirm-demo.mjs` each gained one line that opens the detail before clicking a button that now sits inside it; no assertion changed |
-| Behaviour stubbed where the real thing could run | Path tests stub the type model, embedder and paid clients (no keys, no spend allowed). The browser run used the real local API and Postgres; the 503 in scenario F came from a real API pointed at an unreachable embedding URL, routed for part 3 only |
-| Error swallowing or silent fallbacks | `pipeline/trace.py::write` and `log_trace` swallow a failed trace write and log the run id and exception class (by design: tracing must not fail a request). `api/main.py::_render` returns no plain text if the renderer raises, instead of a 500. The plain notice fails closed twice over: the trace marks a flag's figures as simulated unless its model run is named and is not a SYNTHETIC one, and the renderer shows the notice unless the trace says they are not simulated |
+| Tests or assertions deleted or loosened | none loosened. Against base, every test file shows additions only (`git diff --numstat e216b2c 52ac8ca -- api/tests pipeline/tests`: 0 deletions in all five files; `pipeline/tests/test_spend.py`, which existed on base, gained one test). In the second pass five assertion lines were replaced one for one with the new wording, each as strict or stricter: `test_plain.py` (`"an exclusivity clause"` became `"an exclusivity clause ("`; the "agreed" sentence), `check-plain.ts` (two exact failed-part texts), `verify-plain.mjs` (the failed-part sentence). 76 assertion lines were added |
+| skip, only, xfail, ts-ignore, lint disables, `any` | none added in the second pass (grep of the diff). From the first pass: `pipeline/tests/test_trace.py` has one `pytest.skip("no Postgres…")` in a fixture, the same pattern as the existing `test_core.db` fixture; it did not fire (0 skipped). `# noqa: F401/F811` on fixture imports in the new test files, as the existing tests do |
+| Fixtures or expected values edited to match new output | yes, by design: the second pass reworded the plain texts, so the exact sentences in `test_plain.py`, `check-plain.ts` and two strings in `verify-plain.mjs` were updated to the new wording. Those texts were all added on this branch; no string that existed on base changed. `web/scripts/verify-specialist-models.mjs:32` and `verify-lawfirm-demo.mjs:21` each gained one line that opens the detail before clicking a button that now sits inside it; no assertion changed |
+| Behaviour stubbed where the real thing could run | Path tests stub the type model, embedder and paid clients (no keys, no spend allowed). The browser run used the real local API and Postgres; the 503 in scenario F came from a real API pointed at an unreachable embedding URL, routed for part 3 only. Scenario H replaces `key_terms` in a real response (the extraction service needs a key) |
+| Error swallowing or silent fallbacks | none added in the second pass. From the first pass: `pipeline/trace.py::write` and `log_trace` swallow a failed trace write and log the run id and exception class (by design: tracing must not fail a request). `api/main.py::_render` returns no plain text if the renderer raises, instead of a 500. The plain notice fails closed twice over |
 | Flags, env or config diverging from production | none changed. The local run had no provider keys, so it took the type-only path |
 | Files the request did not need | the two one-line verify script edits above (kept so those scripts still work with the collapsed detail) |
 | Requirements not implemented | none known. Deviations are in section 6 |
 
 Also checked in the diff: no threshold or constant value changed in `api/repo.py` (two literals were named:
-`_MIN_WORDS = 6`, `_JEV_WAIT_S = 12`, same values); verification dicts gained an additive `reason` key; every string literal on a removed line of
-`api/repo.py` and `api/main.py` (58, checked by script) is still present byte-identical in the new files, except the `_metered` docstring, so existing
-`message`, `summary`, `explanation` and `detail` strings are unchanged.
+`_MIN_WORDS = 6`, `_JEV_WAIT_S = 12`, same values); verification dicts gained an additive `reason` key; every string
+literal on a removed line of `api/repo.py` and `api/main.py` is still present byte-identical in the new files, except
+the `_metered` docstring, so existing `message`, `summary`, `explanation` and `detail` strings are unchanged. In the
+second pass the only edits to `api/repo.py` and `pipeline/spend.py` are the five logging calls.
 
 ## Independent review
 
-A read-only reviewer checked this packet against the code. It found one real defect: the built-in sample flag (used
-when no estimates file or database is present) has no model run name, so its invented figures were not marked as
-simulated and the made-up notice was dropped. Fixed: `pipeline/trace.py::outcome` now fails closed, with a test in
-`api/tests/test_trace_api.py::test_memory_repo_trace_and_plain` that failed before the fix and passes after. It also
-found overstated rows (sentence count, two citations, three guide statements); those are corrected above and in
-`docs/setup/run-trace.md`. It found no path that puts clause text, headings, key terms or exception text into a
-trace or a new log line.
+First pass: a read-only reviewer checked the earlier packet against the code. It found one real defect (the built-in
+sample flag had no model run name, so its invented figures were not marked as simulated and the notice was dropped).
+Fixed in fc04bb3 with a test that failed before and passes after. It also found overstated rows, corrected at the time.
+
+Second pass: three audits by a separate reviewer are in section 9, and a second read-only review of this packet is
+recorded at the end of section 9.
 
 ## 6. Not verified, and deviations
 
@@ -140,19 +180,28 @@ Not verified:
 - Hosted Supabase: migration 0009 is not applied there; the write, the prune and RLS were exercised on local Postgres only.
 - Production: nothing deployed. Until 0009 is applied, a deployed build would log one failed trace write per request and
   store nothing (responses still carry the trace).
-- The wording-comparison (embedding) path, the paid cross-check, and the "High", "Fairly high", "Low" and "Very low" levels in a
-  real browser. Unit tests only.
+- No paid live check was run. The wording-comparison (embedding) path, the paid cross-check, and the "High",
+  "Fairly high", "Low" and "Very low" levels were not seen in a real browser. Unit tests only.
+- The real "names, dates and amounts found" branch (scenario H patches the response).
+- The 37 clause-type explanations in `api/plain.py::_GLOSS` have not had a legal review. Two are deliberately broad
+  (Post-Termination Services; Unlimited/All-You-Can-Eat-License).
+- Dark mode, phone width and a screen reader were not tried.
 - The Word add-in (receives the new fields; shows nothing new).
 - An unexpected error (HTTP 500): the stored trace for that path has a unit test only, and the response carries no trace.
   A 503 carries `run_id` and `plain` but not the trace.
-- The literal word "SYNTHETIC" appears only in the detail layer; the default view says "made up" and "simulated". The
-  reading-test reader understood the notice but listed "simulated" among terms not explained.
-- The browser screenshots were taken at a15095d. The later fix to the simulated-figures flag (below) changes only flags
-  with no named model run, which none of the screenshot paths use; the browser run was not repeated after it.
+- Ten offline command-line prints and one test skip message still print exception text or a database URL (section 9).
+  They are not API log lines and were left alone.
+- Whether a provider echoes request content in an error body, and whether the database driver echoes a password from
+  a malformed URL, were not tested. The five fixed log lines no longer print either.
 - Verify scripts that need keys or a review token or that change review rows (`verify-change-of-control`,
-  `verify-specialist-models`, `verify-lawfirm-demo`, `verify-demo-stack`, `verify-pr1`, `verify-live`). `verify-graph`
-  passed locally.
+  `verify-specialist-models`, `verify-lawfirm-demo`, `verify-demo-stack`, `verify-pr1`, `verify-live`).
 - `/specialists` trace on Postgres in a browser.
+- `verify-plain.mjs` was not run against `119fe08` to show its new assertions fail there.
+- Checks done by hand or by a one-off command, not by a committed test: the grep of the API logs for "trace write
+  failed"; that image 05 came out byte-identical (git showed no change to it); the git diffs behind R11 and R13; and
+  the check that every string on a removed line of `api/repo.py` and `api/main.py` is still present.
+- `web/src/clientPlain.ts:83` (a detail-layer label) says "fewer than 6 words", repeating `_MIN_WORDS = 6` from
+  `api/repo.py`; the two would drift apart if the constant ever changed.
 
 Deviations from the approved design:
 
@@ -162,15 +211,22 @@ Deviations from the approved design:
 - The `no_type_model` fallback reason is never emitted; the key-words path reports its own reason with path `keyword`.
 - One abstain reason (`no_family_of_type_at_floor`) covers two causes.
 - The failed-part wording is produced in the browser (`web/src/clientPlain.ts`), since only the browser knows which part failed.
-- The "Association, not causation…" caveat now sits inside the detail layer; the plain notice says the figures are made up
-  and not to be relied on.
-- The failure block (`role="alert"`) sits inside a `role="status"` region; a screen reader may announce it twice.
-- Process: the writing-plans skill was not used (the plan was written directly); some units were not test-first.
+- The "Association, not causation…" caveat stays inside the detail layer, unchanged; the plain view now carries its own
+  line under the notice ("The figures show a pattern across contracts, not that this clause causes disputes or losses.").
+- The design's decision 2 still says the plain view carries a "one-line" notice; the notice as shipped is two sentences.
+  The decision record was left as written.
+- Plain sentences are at most two per paragraph, but they are long: explaining each term in place makes single
+  sentences run to about 60 words (the longest about 85).
+- Process: the writing-plans skill was not used in the first pass; some units were not test-first.
 - Migrations 0008 and 0009 were applied to the local Docker Postgres that another worktree shares (additive, local only).
 
-Seen and left alone (pre-existing): on the keyless type-only path "1. Term" is flagged as Exclusivity; the key-terms card
-and stat tiles in the contract view still use internal words ("Extracted by ScaleDown", "abstained"); two older log lines
-print exception text.
+Resolved since the earlier packet: three-sentence texts (now at most two, with a test); the alert inside the status
+region (now a sibling, with an assertion); internal words on the contract tiles and key-terms card (now behind the
+contract detail); the log lines that printed exception text (five, not two as the earlier packet said; all fixed).
+
+Seen and left alone (pre-existing, and changing them would change what gets flagged): on the keyless type-only path
+"1. Term" is flagged as Exclusivity, and the cafeteria line reads as a volume restriction clause. One older alert
+(the provenance error inside the clause detail) is unchanged.
 
 ## 7. How to re-run
 
@@ -186,17 +242,103 @@ node scripts/check-chunk.ts && node scripts/check-chunk-edges.ts && node scripts
 APP_URL=http://localhost:5193 BROKEN_API=http://127.0.0.1:8013 node scripts/verify-plain.mjs ../docs/evidence/2026-12-03-plain-layer
 ```
 
+Restart both APIs after any change to `api/` or `pipeline/` before the browser run; a stale server gives a false pass.
+No step above makes a paid call when the key variables are unset (responses report `cost_usd: 0, calls: 0`).
+
 ## 8. Reading test
 
-A reader with no project context was given three screens of plain text and asked what was found, how sure, and what to do.
-3 of 3 correct:
+A reader with no project context (a small model, no tools, no files) was given three screens of the default view,
+copied from `scenario-results.json` `samples.reading` exactly as a user sees them: one flagged clause, one clause that
+is not flagged, and one contract view with the banner, tiles and four cards. It was asked what was found, how sure,
+and what to do, and to list any term the screen did not explain. **3 of 3 correct:**
 
-1. Flagged clause: it looks like a change of control clause; confidence is moderate because the second check did not finish
-   and the wording could not be compared; the figures cannot be relied on because they are made up.
-2. Not flagged: it reads as a volume restriction clause with no close example to compare; the message does not say the
-   clause is safe.
-3. Failed long contract: the check stopped because part 3 of 4 could not be checked; no results are shown because a partly
-   checked contract could be mistaken for a full one; try again in a few minutes and quote the reference.
+1. Flagged clause: the tool thinks the text is a change of control clause (terms that apply when ownership or control
+   changes); confidence is moderate because only one reading finished and the wording could not be compared, so the
+   sample wording is generic; the figures are invented and show a pattern, not a cause; do not rely on them.
+2. Not flagged: the tool reads it as a volume restriction clause and raised no flag; there is no confidence level and
+   no similar real clause to compare with; do not treat it as cleared.
+3. Contract: four clauses checked, three flagged for a closer look (exclusivity, change of control, cap on liability),
+   the cafeteria clause not flagged; results are less certain because the wording comparison was unavailable and the
+   second reading did not finish; names, dates and amounts could not be picked out, so check those by hand.
 
-Terms the reader said were not explained: "change of control clause", "volume restriction clause", "close example" / "the
-example shown", "simulated", "one of our models", "Part 3 of 4", "second check" / "one check only".
+Terms the reader said were not explained, verbatim:
+
+- Screen 1: "Confidence: Moderate" (the scale is not explained)
+- Screen 1: "second, independent reading of the clause type" (the method is not explained)
+- Screen 1: "sample wording in the details" (not clear what it is or where it appears)
+- Screen 1: "dispute and loss figures" (referred to, but not shown on the screen)
+- Screen 2: "on file" in "we have no similar real clause of that type on file" (unclear what the store is)
+- Screen 2: "Confidence" (the label is absent here, so it is unclear whether a level was expected)
+- Screen 3: "wording comparison" (not explained)
+- Screen 3: "clauses were identified by type only" (not clear what identification by type involves)
+- Screen 3: "Section: 1. Term" (the heading "Term" is not explained as a contract section)
+- Screen 3: "4. Cafeteria" (no clause type is given, so it is unclear what this clause is)
+
+None of the terms from the earlier test's list ("change of control clause", "volume restriction clause", "close
+example", "simulated", "one of our models", "Part 3 of 4", "second check") came back. The last two items above are the
+user's own contract headings. No rewording was done after this test.
+
+## 9. Second pass: audits of the earlier work
+
+A separate reviewer (read-only) checked three things in the first-pass diff.
+
+**A1. `api/repo.py`, hunk by hunk: no behaviour change found.** 177 insertions, 41 deletions, 49 hunks. Every hunk is
+either trace or log only, or additive: a new `"reason"` key on verification dicts (`spend_cap`, `rate_limit`,
+`no_answer`, `over_limit`), two named literals with the same values (`_MIN_WORDS = 6`, `_JEV_WAIT_S = 12`), and new
+methods `trace_context`, `log_trace`, `_no_embedder_reason`. The only new trace code inside an old broad `except` is in
+`_embed` (a timing wrapper), which cannot change what is caught. Two edge cases were classed as no change: in
+`_match_vec` a rounding of the similarity now runs before `_estimates()` (only a test double with no "similarity"
+could differ), and `_unavailable` now sets `__cause__`. All 27 distinct string literals on removed lines are still
+present.
+
+**A2. The two one-line verify script edits** (`web/scripts/verify-lawfirm-demo.mjs:21`,
+`web/scripts/verify-specialist-models.mjs:32`) each open the detail before a click. Neither weakens an assertion or
+can mask a failure. Caveat: a nearby `toContainText` never checked visibility, before or after.
+
+**A3. Lines that print exception text.**
+
+- Five API log lines, all older than this branch, now fixed (type only, plus the run id on four; `api/repo.py:1227` has no run): `api/repo.py:470`, `:847`, `:1227`;
+  `pipeline/spend.py:113`, `:127`. The earlier packet said two.
+- Ten offline command-line prints, older than this branch, untouched: `pipeline/models/bakeoff.py:260`;
+  `bakeoff_cls.py:141`, `:163`; `bakeoff_extract.py:136`; `bakeoff_flaws.py:123`, `:134` (indirect);
+  `bakeoff_rerank.py:82`, `:111` (indirect); `pipeline/link/severity.py:88`;
+  `pipeline/ingest/sources/courtlistener.py:145`.
+- Test only: `pipeline/tests/test_core.py:35` prints the full `DATABASE_URL` in a skip message.
+- Response fields that carry exception text and must stay byte-identical under the rules: `api/main.py:32` (the 503
+  `detail`), `api/main.py:113` (`/health` `error`), `api/repo.py:890`, `:898` (`/specialists` `error`).
+- `pipeline/db/export_supabase.py:58` lets a connection error surface as a traceback; whether that can include a
+  password was not checked.
+- The stored trace cannot receive exception text or draft text by any committed path.
+
+**Second review of this packet.** A read-only reviewer checked this packet against the code and the images. It could not run
+commands, so it did not re-check the test counts or the git diffs. It found no wrong row, and no change to flagging,
+thresholds or numbers in `api/plain.py`, `clientPlain.ts`, `App.tsx` or `FlagCard.tsx`. Its sweep of `api/`,
+`pipeline/spend.py` and `pipeline/trace.py` found no remaining logging call that formats an exception into a log line.
+It found five overstated lines, all corrected above: the run id is on four of the five log lines, not five; the
+red run was at `119fe08`, not base; the log grep and the 13-row count are not asserted by the script; the contract
+view's word check covers five words, not the full list; and the "Synthetic outcomes" label is seen, not asserted.
+It also noted that `api/repo.py:430`, `:445`, `:446` and `:575` build messages with exception text; they reach the
+user only through the 503 `detail` field listed above. The `api/repo.py` hunk audit (A1) was not redone by it.
+
+## 10. Second pass: how it was run
+
+Three tiers: one orchestrator, three lead reviewers (audit, wording, web view), and workers under each lead. One
+writer per file. All three leads could dispatch their own workers; no fallback was needed.
+
+| Step | UTC |
+|---|---|
+| Start, baseline checks at `119fe08` (334 passed, 0 skipped; 8 browser scenarios) | 2026-12-04 00:21:54 to 00:23:50 |
+| Wave 1 dispatched (audit; wording; web view) | 00:27:44 |
+| Wave 1 leads back | 00:40:00 (web view), 00:41:34 (audit), 00:42:55 (wording) |
+| Wave 1 spot-check of the diffs done (375 passed, 0 skipped) | 00:45:17 |
+| Wave 2 dispatched (log lines; browser check; design doc) | 00:45:55 |
+| Wave 2 leads back | 00:50:22 (log lines), 00:50:33 (browser check), 00:51:15 (design doc) |
+| Final checks on `52ac8ca` done (379 passed, 0 skipped; 9 browser scenarios) | 00:53:01 |
+| Reading test, second review, packet written | 2026-12-04 01:01:16 |
+
+Questions the leads raised: wave 1, audit 3, wording 2, web view 1; wave 2, audit 0, design doc 1, browser check 2
+observations. Seven were settled from the task and the repo. Four points are passed to Michael: a legal review of the
+clause-type explanations; the offline prints and the test skip message; sentence length; and the "one-line" wording in
+the design's decision 2. Fix cycles: none
+were needed after the leads' own reviews; each lead caught one worker slip itself (a missed indirect print, a missing
+digit rule, a dropped sentence in the design doc).

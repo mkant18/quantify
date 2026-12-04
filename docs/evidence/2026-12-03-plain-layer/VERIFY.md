@@ -1,15 +1,17 @@
 # Review packet: plain layer and run trace (2026-12-03)
 
-Branch `plain-layer-run-trace`, base `e216b2c` (origin/main), code head `4c87dc5`. **23 pass, 3 partial, 1 not run,
-0 fail** (27 claim rows). The partials: only the "Moderate" confidence level was seen in a browser; the
-"Names, dates and amounts" card was seen filled in only with a patched response (the real extraction service needs a
-key); and the offline print fixes were checked by reading and compiling (the skip message was also seen once), not by a
-committed test.
+Branch `plain-layer-run-trace`, base `e216b2c` (origin/main), code head `4c87dc5`. **25 pass, 2 partial, 0 not run,
+0 fail** (27 claim rows). The partials: the "Fairly high", "Low" and "Very low" confidence levels were not seen in a
+browser ("Moderate" was seen locally and "High" live); and the offline print fixes were checked by reading and
+compiling (the skip message was also seen once), not by a committed test.
 
-`4c87dc5` is the last commit that touches anything outside `docs/evidence`; every later commit is this packet.
+`4c87dc5` is the last commit that touches code, tests or scripts; every later commit is this packet, plus two
+sentences in `docs/setup/run-trace.md` brought up to date after the release.
 
-Not applied and not done: migration 0009 on hosted Supabase, any production deploy, the paid live check. Everything
-below ran on a local, keyless stack (no paid model call, local Docker Postgres only).
+Release (section 11), each step done after Michael's yes on 2026-12-04 UTC: migration 0009 applied to hosted Supabase
+and confirmed there; production deployed by CLI from this worktree; one paid live `/analyze` run and its stored row
+read back. The PR is not merged. Sections 2 to 10 ran on a local, keyless stack (no paid model call, local Docker
+Postgres only).
 
 This packet replaces the one written at `119fe08`. Since then a second pass (sections 9 and 10) audited the earlier
 work, reworded the plain texts, changed the contract view, fixed five log lines and then (wave 2b) fixed the offline
@@ -62,8 +64,8 @@ Requirements derived from the request and the approved design:
 | R1 | No model name or statistics term appears in any plain output | `test_plain.py::test_no_banned_words_and_no_percent_when_unmeasured`; scenario A and D word lists | 01, 02, 04 | pass |
 | R1 | Every clause type the tool can name is followed by a short explanation in brackets | `test_plain.py::test_every_label_on_every_path`, `::test_label_coverage`, `::test_gloss_values_are_plain`, `::test_unknown_label_is_bare` | 01, 02, 04 | pass (that each explanation is legally accurate is not reviewed; see section 6) |
 | R1 | The contract view opens with a plain summary sentence, three plain tiles and a "Names, dates and amounts" card; the older tiles and key-terms card sit in a closed "Show the detail for the whole contract" | scenario D (tile labels and numbers equal the response; old labels present but hidden; no internal word visible) | 04, 07 | pass |
-| R1 | When names, dates and amounts are found they are listed in plain words, each once | scenario H | 08 | partial: `key_terms` was patched into an otherwise real local response, because the extraction service needs a key. The real "found" branch was not exercised |
-| R2 | Confidence is one of Very low, Low, Moderate, Fairly high, High, with the held-out accuracy as a percentage when the cross-check supplies it | `test_plain.py` | 01 (Moderate only) | partial: only "Moderate" was seen in a browser; the other levels and the percentage wording are covered by unit tests only |
+| R1 | When names, dates and amounts are found they are listed in plain words, each once | scenario H (local, patched response); live check (section 11) | 08, 09 | pass: locally `key_terms` was patched into an otherwise real response; live, the real extraction listed the date and the amount once each (image 09). It listed no parties for that contract, which is the extractor's own result and not changed here |
+| R2 | Confidence is one of Very low, Low, Moderate, Fairly high, High, with the held-out accuracy as a percentage when the cross-check supplies it | `test_plain.py`; live check (section 11) | 01 (Moderate), 09 (High, with "right 89% of the time") | partial: "Moderate" was seen locally and "High" with the percentage wording live; "Fairly high", "Low" and "Very low" are covered by unit tests only |
 | R3 | A long contract shows "Checking your contract: N of M sections done…" | `check-plain.ts`; scenario E | 05 | pass |
 | R3 | When section 3 of 4 fails, the page says which section, that no results are shown and why, what to do, and gives a reference | `check-plain.ts` (exact text, at most two sentences), `api/tests/test_trace_api.py` (503 body); scenario F | 06 | pass |
 | R3 | The failure message is a single alert and is not inside the status region | scenario F (`closest('[role=status]')` is null; no alert inside a status region) | 06 | pass (not tried with a screen reader) |
@@ -83,7 +85,7 @@ Requirements derived from the request and the approved design:
 | R13 | No dependency, lockfile or config file changed | `git diff --name-only e216b2c 4c87dc5` lists no package, lock, requirements or config file; the only migration is 0009 | n/a | pass |
 | R14 | Guide, decisions row 46 and cross-reference exist | scenario G runs two of the guide's five queries; the other three were run by hand at `119fe08` and not repeated (the guide is unchanged since) | n/a | pass |
 | R15 | A reader with no context answered 3 of 3 correctly | section 8 | n/a | pass |
-| R17 | Hosted Supabase write and RLS; production behaviour; embedding and paid cross-check paths in a browser | n/a | n/a | not run (each needs Michael's yes) |
+| R17 | Hosted Supabase write and RLS; production behaviour; embedding and paid cross-check paths in a browser | section 11: destination queries on the hosted project; `/api/health`; `verify-plain-live.mjs` (one live `/analyze`) | 09 | pass (the 30-day prune has not fired on the hosted table: no row is old enough) |
 
 R16 was checked by reading the strings; there is no automated check.
 
@@ -186,12 +188,15 @@ recorded at the end of section 9. That review was done at `52ac8ca`; commit `4c8
 
 Not verified:
 
-- Hosted Supabase: migration 0009 is not applied there; the write, the prune and RLS were exercised on local Postgres only.
-- Production: nothing deployed. Until 0009 is applied, a deployed build would log one failed trace write per request and
-  store nothing (responses still carry the trace).
-- No paid live check was run. The wording-comparison (embedding) path, the paid cross-check, and the "High",
-  "Fairly high", "Low" and "Very low" levels were not seen in a real browser. Unit tests only.
-- The real "names, dates and amounts found" branch (scenario H patches the response).
+- Hosted Supabase: the 30-day prune has not fired there (no row is old enough). The write and RLS are confirmed
+  (section 11). The anon and authenticated roles hold the usual Supabase table grants, as on `spend_event`; with RLS
+  on and no policy they see no rows, but that rests on RLS alone.
+- Production: checked by `/api/health`, the served bundle and one `/analyze`. `/score`, `/specialists`, a long
+  contract in several parts and a failed part were not tried live. The Vercel function log was not read; the stored
+  row shows the trace write succeeded for the one run.
+- The "Fairly high", "Low" and "Very low" levels were not seen in a real browser. Unit tests only.
+- The live extraction listed no parties for a contract that names two. That is the extractor's own output, which this
+  work does not change; it was not looked into.
 - The 37 clause-type explanations in `api/plain.py::_GLOSS` have not had a legal review. Two are deliberately broad
   (Post-Termination Services; Unlimited/All-You-Can-Eat-License).
 - Dark mode, phone width and a screen reader were not tried.
@@ -396,3 +401,55 @@ as written; sentence length is an open point with no rewording now; the legal re
 stays with Michael. Wave 2b used one worker directly under the orchestrator, with no lead and no questions. Fix cycles: none
 were needed after the leads' own reviews; each lead caught one worker slip itself (a missed indirect print, a missing
 digit rule, a dropped sentence in the design doc).
+
+## 11. Release (2026-12-04 UTC)
+
+Each step ran only after Michael's explicit yes to that step. Nothing else was changed: no Vercel variable or setting,
+no other table, no merge.
+
+**Step 1, migration 0009 on hosted Supabase (project `jjmpgzvhypoxgrejvelg`), applied 01:17:10.** Before: no
+`run_trace` table; `public.schema_migrations` listed 0001 to 0005 and 0008. The file's SQL, unchanged, and the
+`0009_run_trace.sql` row in `schema_migrations` were run in one transaction, as `pipeline/db/export_supabase.py` does.
+Confirmed at the destination by query:
+
+- `run_trace` has the 12 columns of the file, with the same types and NOT NULLs.
+- Indexes: `run_trace_pkey` (run_id), `run_trace_at` (at), `run_trace_contract` (contract_id).
+- Row level security: enabled, 0 policies. With one row in the table, `SET LOCAL ROLE anon; SELECT count(*)` returns 0.
+- `schema_migrations` holds `0009_run_trace.sql`.
+
+**Step 2, production deploy, 01:17:52 to 01:18:33.** `vercel deploy --prod --yes` (CLI 68.5.0) from this worktree at
+`e13dfe2`, whose code equals `4c87dc5`. Deployment `dpl_5XKv1eSDhxTRipUEsPe835zuAgAS`
+(`quantify-demo-9xu7rqfzf-mk-e590.vercel.app`), serving at `https://quantify-demo-one.vercel.app`. Confirmed there:
+
+- `/api/health`, three times: 200, `status ok`, `repo postgres`, `type_model.canary_ok true`, `embeddings hosted`.
+- The page serves `assets/index-BuM3Ie9y.js`, the same file name the local build of this head produces, and it holds
+  the three new strings looked for ("Flagged for a closer look", "Names, dates and amounts", the pattern line).
+
+**Step 3, the one paid live check, 01:19:58 to 01:20:06.** `verify-plain-live.mjs` (kept in this folder; it needs
+`web/node_modules`, so copy it into `web/scripts/` to run it) opened the live site in a browser, pasted the four-clause
+sample contract and clicked "Analyze full contract" once. The script blocks any second `/analyze` request. It saved the
+response's trace, spend and plain texts to `live-check.json` (no clause text), then asserted, then took image 09.
+
+| What | Result |
+|---|---|
+| Response | 200, run `bb973c74-f051-4fea-9463-2e9812990e9f` |
+| Path | `embedding` (the wording comparison), no fallback |
+| Clauses | 4 checked, 2 flagged, 2 not |
+| Confidence shown | "High" on Change of control and on Cap on liability, each with "right 89% of the time"; no chip on the two that are not flagged |
+| Not flagged | "1. Term": the first reading suggested exclusivity, the second reading disagreed (`crosscheck_rejected`). "4. Cafeteria": no resemblance (`below_floor_any_type`). Locally, without the paid checks, "1. Term" was flagged |
+| Cost | $0.00010914 over 5 paid calls: Jev 3 calls $0.00008501, ScaleDown extract 1 call $0.00002244, embeddings 1 call $0.00000169 (`spend_event`, same run id) |
+| Page | each card's headline, text and chip equal the response's `plain`; the made-up-figures notice is on both flagged cards; no detail open |
+
+The stored row, read back by run id: one row in `run_trace`; route `/analyze`, outcome `ok`, 4 clauses, 2 flagged, part
+1 of 1 with a contract id, 4,007 ms, deployment `dpl_5XKv1eSDhxTRipUEsPe835zuAgAS`, path `embedding`, schema 1, 4,267
+characters of JSON. Its top-level keys are `path`, `error`, `input`, `route`, `models`, `run_id`, `schema`, `clauses`,
+`outcome`, `contract`, `ms_total`, `run_steps`, `thresholds`, `fallback_reason`; each clause holds only `position`,
+`start`, `end`, `chars`, `words`, `sha256`, `steps`, `outcome`. A case-insensitive search of the whole stored JSON for
+19 words and phrases from the contract (party names, the date, the amount, phrases from each clause, the two headings
+with their full stop) and for `postgres`, `password`, `sk-`, `Bearer`, `api key` and `token` found nothing.
+
+| File | What the image shows | Asserted first |
+|---|---|---|
+| `09-live-contract.png` | The live site after the one run: "We checked 4 clauses. 2 are flagged for a closer look and 2 are not.", the three plain tiles, "Names, dates and amounts" with Parties "None found", Dates "January 1, 2027 (agreement date)", Amounts "$250,000", then four cards: "Nothing flagged" for 1. Term, "Change of control" and "Cap on liability" each with "Confidence: High", the made-up-figures notice and the pattern line, and "Nothing flagged" for 4. Cafeteria | response 200; one card per clause; each card's headline, text and chip equal the response; notice contains "made up" where the response has one; no detail open; exactly one `/analyze` sent |
+
+Launcher's own reruns on the pushed head before the release: 379 passed, 0 skipped; the three check scripts ok; build ok.

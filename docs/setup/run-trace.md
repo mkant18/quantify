@@ -61,9 +61,10 @@ To get the same sentences the app showed, pass the stored `trace` to `api.plain.
   server instance (a fresh serverless instance prunes on its first write). There is no
   cron job.
 - Row level security is on with no policies: the anon and authenticated roles read nothing. Only the API's database role
-  and the service role can read or write. This was not checked on hosted Supabase (the migration is not applied there yet).
-- A failed write is logged (run id and exception class only) and never fails the request. Until migration 0009 is applied
-  to a database, every request logs one such line and stores nothing; the response still carries `trace`.
+  and the service role can read or write. Checked on hosted Supabase on 2026-12-04: with a row present, the anon role reads none.
+- A failed write is logged (run id and exception class only) and never fails the request. On a database without
+  migration 0009 every request logs one such line and stores nothing; the response still carries `trace`. Hosted
+  Supabase has had 0009 since 2026-12-04.
 - A trace is about 0.6 KB of JSON per clause, about 0.15 KB once Postgres compresses it (measured locally over 824
   clauses). At demo volumes with 30-day retention this is small against the Supabase Free
   500 MB limit, but check `pg_total_relation_size('run_trace')` if traffic grows.

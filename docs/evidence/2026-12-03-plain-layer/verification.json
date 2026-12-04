@@ -5,9 +5,7 @@
   "head": "4c87dc5 (the last commit that touches anything outside docs/evidence); the packet itself is committed after it",
   "note": "Screenshots and scenario-results.json are from one run of web/scripts/verify-plain.mjs on the code at 4c87dc5, with both local APIs restarted at that head. Keyless local stack: no paid model call (responses report cost_usd 0, calls 0), no hosted database. Images 01, 02, 04, 07 and 08 are byte-identical to the run at 52ac8ca.",
   "not_done": [
-    "migration 0009 is not applied to hosted Supabase",
-    "production is not deployed",
-    "no paid live check was run"
+    "PR 4 is not merged (Michael's to do)"
   ],
   "checks": {
     "baseline_119fe08": {
@@ -124,5 +122,50 @@
     "why_not_requested_ports": "8012 and 5183 (and 5184) were already held by other processes, left untouched"
   },
   "commands": "env -u <key vars> HF_HUB_OFFLINE=1 python -m uvicorn api.main:app --port 8011 ; same with EMBED_API_URL=http://127.0.0.1:9/embed on 8013 ; VITE_API_URL=http://127.0.0.1:8011 vite --port 5193 --strictPort",
-  "path_observed": "type_only, fallback_reason no_embedder (healthy API, keyless: no local embedder loads; crosscheck not completed, reason no_answer, shown as Confidence: Moderate)"
+  "path_observed": "type_only, fallback_reason no_embedder (healthy API, keyless: no local embedder loads; crosscheck not completed, reason no_answer, shown as Confidence: Moderate)",
+  "release": {
+    "migration_0009": {
+      "applied_utc": "2026-12-04T01:17:10Z",
+      "project": "jjmpgzvhypoxgrejvelg",
+      "columns": 12,
+      "indexes": [
+        "run_trace_pkey",
+        "run_trace_at",
+        "run_trace_contract"
+      ],
+      "rls_enabled": true,
+      "policies": 0,
+      "anon_rows_visible_with_one_row": 0,
+      "schema_migrations_row": true
+    },
+    "production_deploy": {
+      "utc": "2026-12-04T01:18:33Z",
+      "deployment": "dpl_5XKv1eSDhxTRipUEsPe835zuAgAS",
+      "url": "https://quantify-demo-one.vercel.app",
+      "from_head": "e13dfe2 (code equals 4c87dc5)",
+      "health": "200 ok, repo postgres, canary_ok true, embeddings hosted (3 of 3)",
+      "bundle": "assets/index-BuM3Ie9y.js"
+    },
+    "paid_live_check": {
+      "utc": "2026-12-04T01:20:06Z",
+      "requests": 1,
+      "run_id": "bb973c74-f051-4fea-9463-2e9812990e9f",
+      "path": "embedding",
+      "fallback_reason": null,
+      "clauses": 4,
+      "flagged": 2,
+      "confidence": [
+        null,
+        "High",
+        "High",
+        null
+      ],
+      "cost_usd": 0.00010914,
+      "paid_calls": 5,
+      "stored_row_found": true,
+      "clause_text_or_secret_in_stored_row": false,
+      "screenshot": "09-live-contract.png",
+      "saved": "live-check.json"
+    }
+  }
 }

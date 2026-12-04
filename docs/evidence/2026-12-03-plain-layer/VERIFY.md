@@ -186,10 +186,11 @@ They fail at import because the feature does not exist on base; that is a weaker
 thread test in `pipeline/tests/test_trace.py` has true red-green proof (it failed on the first write implementation and
 passes after commit 434979b).
 
-On the branch at `5a67543`:
+On the branch at `829e4bf` (the launcher's run, section 12; the orchestrator's run at `5a67543` gave 380 passed and the
+same other lines):
 
 ```
-380 passed in 44.06s          (base e216b2c: 210 passed; 119fe08: 334 passed; 4c87dc5: 379 passed; eafff3f: 380 passed; no skip lines in any run)
+381 passed in 49.01s          (base e216b2c: 210 passed; 119fe08: 334 passed; 4c87dc5: 379 passed; eafff3f and 5a67543: 380 passed; no skip lines in any run)
 chunk self-check ok
 chunk edge self-check ok
 plain self-check ok
@@ -713,3 +714,18 @@ Those five are `HTTP Request: POST <url> "HTTP/1.1 200 OK"` lines from the HTTP 
 `Traceback`, a `postgres://` URL, `password`, `Bearer ` and an `sk-` key found nothing. So for the one real run, no
 log line held clause text, a heading, key terms, exception text or a secret; the provider URLs carry no query string.
 What production prints on a 500 is still unobserved, because none has happened.
+
+## 13. The commit that holds this section is the final head
+
+Each time a run is written into this packet, the commit that records it moves the head one step past the run. To end
+that, this commit is the last one. After it, on this exact commit with a clean working tree, the launcher runs once
+more: pytest, the three check scripts, the build, `verify-plain.mjs` (writing its images and results to a scratch
+folder outside the repository, so the tree stays clean) and a fresh reading test with the method of section 8 on the
+`samples.reading` text of that run. Those results are in the session record and in the launcher's final report to
+Michael, not in this file; nothing is committed after this section. If one of those runs had failed, this section
+would have been followed by another commit saying so.
+
+What stays unobserved whatever is run locally: what production prints when an unhandled error happens there. None has
+happened, and causing one on purpose in production was not done and would need Michael's yes. The guard that keeps the
+exception from leaving the app is covered by two tests (response not started, response started), by a run on a real
+local server through the Vercel entry point, and by an independent read-only review of the code.

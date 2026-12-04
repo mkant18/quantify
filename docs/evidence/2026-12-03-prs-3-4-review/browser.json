@@ -1,0 +1,12 @@
+{
+  "app": "http://127.0.0.1:5191",
+  "passed": [
+    "real single score and fallback banner",
+    "trace details",
+    "stale result removed during rerun",
+    "failed rerun shows no stale flag",
+    "real contract analysis",
+    "390px layout"
+  ],
+  "pageErrors": []
+}

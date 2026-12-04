@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import threading
 
 import numpy as np
 from pgvector.psycopg import register_vector
@@ -80,9 +81,19 @@ def build(conn, embedder, types: list[str], threshold: float, version: int, min_
     return summary
 
 
+_VECTOR_LOCK = threading.Lock()
+
+
+def _ensure_vector(conn) -> None:
+    # pgvector's type lookup opens a transaction, so register once; the check stays under the lock because the type shows up before its ndarray dumper does.
+    with _VECTOR_LOCK:
+        if conn.adapters.types.get("vector") is None:
+            register_vector(conn)
+
+
 def match(conn, vec: np.ndarray, version: int, min_sim: float = -1.0, clause_type: str | None = None) -> dict | None:
     """Closest pattern by centroid, with its most typical member clause as `exemplar`; None if below min_sim or no patterns."""
-    register_vector(conn)
+    _ensure_vector(conn)
     if clause_type:
         rows = conn.execute(
             """SELECT pattern_id, label, clause_type, 1 - (centroid <=> %s) FROM clause_pattern

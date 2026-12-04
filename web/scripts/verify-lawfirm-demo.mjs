@@ -18,6 +18,7 @@ try {
   await page.getByRole('button', { name: 'Check' }).click()
   const status = page.getByRole('status')
   await expect(status).toContainText('Cap On Liability: wording family', { timeout: 60000 })
+  await page.locator('details.layer-detail > summary').first().click()
   await page.getByRole('button', { name: /Inspect underlying CUAD contracts/ }).click()
   await expect(status).toContainText('Source clauses in this wording family', { timeout: 15000 })
   await shot(page, 'draft-single-clause-provenance', true)

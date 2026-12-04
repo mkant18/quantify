@@ -1,2 +1,4 @@
 # Research evidence and source-text hashes must survive checkout on every platform.
 docs/research/litigation-2026-12-03/** -text
+# run by sh on Vercel (Linux), also when uploaded from a Windows checkout by the CLI
+*.sh text eol=lf

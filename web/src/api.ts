@@ -28,14 +28,56 @@ export type AlternativePattern = {
   severity_median: number | null
 }
 
+// Written by the server (api/plain.py); the browser shows it as given.
+export type Plain = { headline: string; confidence: string | null; text: string; notice: string | null }
+export type PlainRun = { headline: string; text: string; next?: string }
+
+export type TraceStep = { step: string; result?: string; why?: string; ms?: number; [k: string]: unknown }
+export type TraceOutcome = {
+  flagged?: boolean
+  method?: string | null
+  clause_type?: string | null
+  pattern_id?: number | string | null
+  unusual_wording?: boolean
+  synthetic_outcomes?: boolean
+  abstain_reason?: string | null
+}
+export type TraceClause = {
+  position: number
+  start?: number
+  end?: number
+  chars?: number
+  words?: number
+  sha256?: string
+  steps: TraceStep[]
+  outcome: TraceOutcome
+}
+export type Trace = {
+  schema?: number
+  run_id: string
+  route?: string
+  outcome?: string
+  error?: string | null
+  contract?: { id: string | null; part: number | null; parts: number | null }
+  ms_total?: number
+  run_steps?: TraceStep[]
+  clauses: TraceClause[]
+  [k: string]: unknown
+}
+// Attached by mergeAnalyses: the part's run id plus this clause's own trace entry.
+export type ClauseTrace = { run_id: string; part: number; sha256?: string; steps: TraceStep[]; outcome: TraceOutcome }
+
 export type Score = {
+  plain?: Plain
+  plain_run?: PlainRun | null
+  trace?: Trace
   matched: boolean
   message?: string
   pattern_id?: string | number
   clause_type?: string
   pattern_label?: string
   similarity?: number
-  matching_method?: 'keyword' | 'embedding'
+  matching_method?: 'keyword' | 'embedding' | 'type_only'
   margin?: number | null
   exemplar?: string | null
   explanation?: string
@@ -47,7 +89,7 @@ export type Score = {
   sources?: { disputes: number; contracts: number }
   alternatives?: AlternativePattern[]
   encoder_classification?: { label: string; score: number; backend: string }
-  verification?: { status: 'verified' | 'divergent' | 'single_model'; summary: string }
+  verification?: { status: 'verified' | 'divergent' | 'single_model'; summary: string; votes?: Record<string, string>; held_out_accuracy?: number } | null
   unusual_wording?: boolean
 }
 
@@ -96,13 +138,25 @@ export type AnalyzedClause = {
   text: string
   matched: boolean
   flag: Score
+  plain?: Plain
+  trace?: ClauseTrace
 }
 
 export type AnalyzeResponse = {
+  plain_run?: PlainRun | null
+  trace?: Trace
+  run_ids?: string[]
   total_clauses: number
   flagged_count: number
   abstained_count: number
   clauses: AnalyzedClause[]
+  key_terms?: {
+    ok: boolean
+    backend: string
+    parties: string[]
+    dates: { value: string; kind?: string | null }[]
+    amounts: { value: string; context?: string }[]
+  }
 }
 
 export type PatternSummary = {
@@ -249,8 +303,36 @@ export async function callApi<T>(path: string, body?: unknown): Promise<T> {
     headers,
     body: body === undefined ? undefined : JSON.stringify(body),
   })
-  if (!r.ok) throw new Error(`${r.status} ${r.statusText}`)
+  if (!r.ok) {
+    let body: { detail?: unknown; run_id?: unknown; plain?: unknown } = {}
+    try {
+      const j = await r.json()
+      if (j && typeof j === 'object') body = j
+    } catch {
+      // non-JSON body: keep the status line only
+    }
+    throw new ApiError(r.status, r.statusText, {
+      detail: typeof body.detail === 'string' ? body.detail : undefined,
+      plain: body.plain && typeof body.plain === 'object' ? (body.plain as PlainRun) : undefined,
+      runId: typeof body.run_id === 'string' ? body.run_id : undefined,
+    })
+  }
   return r.json()
+}
+
+export class ApiError extends Error {
+  status: number
+  statusText: string
+  detail?: string
+  plain?: PlainRun
+  runId?: string
+  constructor(status: number, statusText: string, extra: { detail?: string; plain?: PlainRun; runId?: string } = {}) {
+    super(`${status} ${statusText}`) // same text as before, so "401" checks still hold
+    this.name = 'ApiError'
+    this.status = status
+    this.statusText = statusText
+    Object.assign(this, extra)
+  }
 }
 
 export const CLAUSE_PRESETS: { label: string; text: string }[] = [

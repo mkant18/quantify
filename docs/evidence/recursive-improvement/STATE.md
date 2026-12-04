@@ -25,8 +25,7 @@ Read as reversing decision 2: this session did step 0.
 - **Not started**: phase 3 (plan: gate must be on origin/main first; ledger names not confirmed), phases 4 and 5.
 
 ## Waiting on Michael
-1. Merge PR 8, then PR 9 (then this branch's phase 6 files, if wanted, by a PR).
-2. Yes to the ledger names: `ri-campaign-2026-12-04` (campaign, $5 ceiling in code) and `ri-repeat-2026-12-04` ($1, 300 calls). $10 total means a second campaign ledger later.
+1. Merge PR 8 and delete its branch (or retarget PR 9 to main), then merge PR 9. Phase 3 starts after that with ledgers `ri-campaign-2026-12-04` and `ri-repeat-2026-12-04` ($1, 300 calls) unless Michael objects.
 3. Rule 13 direction for rejected-clause counts.
 4. Detector hand-off of `pipeline/defects.py` (decision 3): the benchmark owner's session has not confirmed.
 

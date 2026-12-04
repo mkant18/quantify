@@ -180,7 +180,8 @@ def run(folder):
     source = source_fingerprints()
     prereg = prereg_fingerprints()
     identity = cfg.snapshot_identity(SNAPSHOT)
-    if source != plan["source_sha256"] or prereg != plan["prereg_sha256"] or identity != plan["identity"]:
+    if (source != plan["source_sha256"] or prereg != plan["prereg_sha256"]
+            or pf.ae.digest(identity) != pf.ae.digest(plan["identity"])):
         raise ValueError("structural shape seal differs from runtime bytes")
     receipt_path = folder / cfg.STRUCTURAL_RECEIPT
     pf.write_new(folder / "started.json", {"shape_sha256": pf.ae.file_hash(shape_path)})

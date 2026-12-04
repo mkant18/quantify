@@ -29,5 +29,23 @@
     "rejected_abstained": 5,
     "null_similarity": 0
   },
-  "note": "Counts only; no rates. Links are matched on the research clause_quote; rejected clauses on clause_instance.text by id. One clause id is both a published link (one case) and a rejected link (another case). The plan does not say which direction is worse for the rejected counts."
+  "note": "Counts only; no rates. Links are matched on the research clause_quote; rejected clauses on clause_instance.text by id. One clause id is both a published link (one case) and a rejected link (another case). The plan does not say which direction is worse for the rejected counts.",
+  "rule_13": {
+    "decided": "2026-12-04, delegated by Michael to this session",
+    "not_worse_means": {
+      "links_matched": "not below 7",
+      "links_type_agree": "not below 7",
+      "null_similarity": "stays 0",
+      "rejected_text_found": "stays 6 (the probe could read every rejected clause)",
+      "repo": "postgres"
+    },
+    "report_only": [
+      "rejected_matched",
+      "rejected_abstained",
+      "links_abstained",
+      "links_in_handled_types",
+      "handled_types"
+    ],
+    "why": "A rejected link says a clause is not analogous to one named case. The matcher returns a wording family, not a case, so a rejected clause matching or not matching a family is neither right nor wrong. Gating on it would reward the matcher for abstaining on text it should recognise, which hurts both the demo and the real system. The published links are the only labelled positives, so only they gate."
+  }
 }

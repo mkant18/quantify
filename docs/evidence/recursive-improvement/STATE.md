@@ -30,12 +30,19 @@ Read as reversing decision 2: this session did step 0.
 - Removed worktrees: ri-step0, ri-gate, litigation-pr, continuation-main-baseline, .pr1-verified. Deleted 11 merged local and 13 merged remote branches.
 - This branch (`claude/ri-phase6-analogy-probe`) now has main merged in; it still holds the probe, its test and this file, with no PR.
 
+## Update 2026-12-04: phase 3 done
+- Michael: "Good on (2)" (ledger names), rule 13 and hand-off delegated to this session.
+- Rule 13: published links gate; rejected counts report-only (`baseline-main/analogy-probe.json`).
+- Hand-off: `pipeline/defects.py` treated as owned by this loop.
+- Baseline at main 295efeb: dev-fast 64/150 exact (42.7%), val 136/300 (45.3%). Cost about $0.36 total, $0.00077 per case.
+- Repeat run: 0 case flips in 30; 18 of 950 finding statuses changed. Thresholds = starting values (`ri-campaign-2026-12-04/gate-thresholds.json`).
+- Campaign cache: `M:/Coding_Projects/quantify-ri/ri-campaign-2026-12-04` (ledger used about $0.35 of $1.25; 1,561 of 4,500 calls). Predictions in `M:/Coding_Projects/quantify-ri/out/`.
+- Runner checkout: `.worktrees/ri-runner` (detached at main). Run with `doppler run --project quantify --config dev --only-secrets TYPESAFE_API_KEY -- env JEV_MODEL=jev-1.14.0 python -m pipeline.eval run ...`.
+- val_judgings: 0 (the baseline is not a judging).
+
 ## Waiting on Michael
-1. Phase 3 spend: nothing paid has run. Planned ledgers `ri-campaign-2026-12-04` ($5 ceiling in code) and `ri-repeat-2026-12-04` ($1, 300 calls).
-2. A PR for this branch (probe and evidence) if wanted on main; rule 13 has no baseline on main until then.
-3. Rule 13 direction for rejected-clause counts.
-4. Detector hand-off of `pipeline/defects.py` (decision 3) before phase 4.
+1. Sight of the phase 3 thresholds before any candidate is judged (plan, section 7). Phases 4 and 5 are approved but phase 4 has not started.
+2. PR for this branch (probe, rule 13 baseline, campaign evidence) to reach main.
 
 ## Next action
-Phase 3: unchanged detector on dev-fast and val with `python -m pipeline.eval run --split tune --ids <comma list from splits.json> --cache <campaign dir outside checkouts> --budget-usd <cap> --max-calls <n>`,
-30-case repeat under the second ledger, then `gate-thresholds.json`. Needs TYPESAFE_API_KEY (Doppler quantify/dev) and JEV_MODEL set explicitly.
+Phase 4: diagnose on dev-fast only (gold from `dev-fast-gold.jsonl`), one candidate changing only `pipeline/defects.py`, run dev-fast, then val if dev-fast improves, judge, packet, stop.

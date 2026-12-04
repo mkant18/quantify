@@ -1,0 +1,83 @@
+{
+  "recorded": "2026-12-04",
+  "code_commit": "295efeb789c2adc2f12fbe3b9c5f12343a86d8ec",
+  "detector_fingerprint": "8bda3c71b9fa11133121b6ac4061afd8f056cd109ead5d986b52cee7f0691db0",
+  "jev_model": "jev-1.14.0 (set explicitly)",
+  "runs_ok": {
+    "baseline-dev": [
+      true,
+      150,
+      150
+    ],
+    "baseline-val": [
+      true,
+      300,
+      300
+    ],
+    "repeat": [
+      true,
+      30,
+      30
+    ]
+  },
+  "summaries": {
+    "dev-fast": {
+      "cases": 150,
+      "exact_cases": 64,
+      "exact_case_accuracy": 0.4266666666666667,
+      "clean_cases": 25,
+      "clean_false_alarms": 1,
+      "context_cases": 11,
+      "context_overreach": 2,
+      "grounded_recall": 0.6370370370370371,
+      "legal_source_recall": 0.8260869565217391,
+      "full_corpus_recall": 0.725925925925926,
+      "precision": 0.5568181818181818,
+      "recall": 0.725925925925926,
+      "f1": 0.6302250803858521,
+      "execution_errors": 0
+    },
+    "val": {
+      "cases": 300,
+      "exact_cases": 136,
+      "exact_case_accuracy": 0.4533333333333333,
+      "clean_cases": 35,
+      "clean_false_alarms": 1,
+      "context_cases": 23,
+      "context_overreach": 5,
+      "grounded_recall": 0.6677966101694915,
+      "legal_source_recall": 0.8688524590163934,
+      "full_corpus_recall": 0.735593220338983,
+      "precision": 0.5849056603773585,
+      "recall": 0.735593220338983,
+      "f1": 0.6516516516516516,
+      "execution_errors": 0
+    }
+  },
+  "note": "Totals only. Predictions and per-case results stay in the campaign cache directory outside the repo; val per-case results are not for agents.",
+  "cost": {
+    "campaign_ledger": {
+      "name": "ri-campaign-2026-12-04",
+      "cap_usd": 1.25,
+      "max_calls": 4500,
+      "calls": 1561,
+      "estimated_usd": 0.3473,
+      "cases": 450,
+      "usd_per_case": 0.00077,
+      "calls_per_case": 3.47
+    },
+    "repeat_ledger": {
+      "name": "ri-repeat-2026-12-04",
+      "cap_usd": 1,
+      "max_calls": 300,
+      "calls": 69,
+      "estimated_usd": 0.0152,
+      "cases": 30
+    },
+    "total_estimated_usd": 0.3625,
+    "price_source": "https://help.typesafe.ai/articles/5187202169-how-much-does-jev-cost",
+    "basis": "the ledger's own estimate from reported input tokens; not checked against a provider invoice"
+  },
+  "holdout_access_rows": 0,
+  "gate_self_check": "baseline val run judged against itself with these thresholds: fails rules 1 and 2 only"
+}

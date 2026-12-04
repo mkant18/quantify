@@ -251,51 +251,88 @@ function DraftAnalyzer() {
         </div>
       </div>
 
+      {err != null && <FailureBlock err={err} />}
       <div role="status" aria-live="polite" aria-busy={loading || loadingSpec}>
         {loading && progress && <p className="muted">{progress}</p>}
-        {err != null && <FailureBlock err={err} />}
         {mode === 'single' && res && <FlagCard res={res} trace={singleTrace(res)} />}
 
         {mode === 'contract' && contractRes && (
           <>
             {contractRes.plain_run && <RunBanner run={contractRes.plain_run} />}
             <p className="plain-text">
-              We checked {contractRes.total_clauses} {contractRes.total_clauses === 1 ? 'clause' : 'clauses'}. {contractRes.flagged_count} {contractRes.flagged_count === 1 ? 'is' : 'are'} flagged for a closer look. {contractRes.abstained_count} {contractRes.abstained_count === 1 ? 'was' : 'were'} not flagged.
+              We checked {contractRes.total_clauses} {contractRes.total_clauses === 1 ? 'clause' : 'clauses'}. {contractRes.flagged_count} {contractRes.flagged_count === 1 ? 'is' : 'are'} flagged for a closer look and {contractRes.abstained_count} {contractRes.abstained_count === 1 ? 'is' : 'are'} not.
             </p>
             <div className="summary-strip">
               <div className="stat-card">
                 <div className="num">{contractRes.total_clauses}</div>
-                <div className="lbl">Clauses segmented</div>
+                <div className="lbl">Clauses checked</div>
               </div>
               <div className="stat-card">
                 <div className="num">{contractRes.flagged_count}</div>
-                <div className="lbl">Clauses flagged</div>
+                <div className="lbl">Flagged for a closer look</div>
               </div>
               <div className="stat-card">
                 <div className="num">{contractRes.abstained_count}</div>
-                <div className="lbl">Unflagged / abstained</div>
+                <div className="lbl">Not flagged</div>
               </div>
             </div>
             {contractRes.key_terms && (
               <div className="card" style={{ marginBottom: '1rem' }}>
-                <h3 style={{ marginTop: 0 }}>Key terms</h3>
+                <h3 style={{ marginTop: 0 }}>Names, dates and amounts</h3>
                 {contractRes.key_terms.ok ? (
                   <dl className="key-terms">
                     <dt>Parties</dt>
-                    <dd>{contractRes.key_terms.parties.join('; ') || 'none found verbatim'}</dd>
+                    <dd>{contractRes.key_terms.parties.join('; ') || 'None found'}</dd>
                     <dt>Dates</dt>
-                    <dd>{contractRes.key_terms.dates.map((d) => (d.kind ? `${d.value} (${d.kind})` : d.value)).join('; ') || 'none found verbatim'}</dd>
+                    <dd>{contractRes.key_terms.dates.map((d) => (d.kind ? `${d.value} (${d.kind})` : d.value)).join('; ') || 'None found'}</dd>
                     <dt>Amounts</dt>
-                    <dd>{contractRes.key_terms.amounts.map((a) => a.value).join('; ') || 'none found verbatim'}</dd>
+                    <dd>{contractRes.key_terms.amounts.map((a) => a.value).join('; ') || 'None found'}</dd>
                   </dl>
                 ) : (
-                  <p className="muted">Key-term extraction was unavailable for this contract.</p>
+                  <p className="muted">We could not pick out the names, dates and amounts for this contract.</p>
                 )}
                 <p className="muted" style={{ marginBottom: 0 }}>
-                  Extracted by ScaleDown; only terms that appear word for word in the contract are shown.
+                  We only show words that appear exactly as written in your contract.
                 </p>
               </div>
             )}
+            <details className="contract-detail">
+              <summary>Show the detail for the whole contract</summary>
+              <div className="detail-strip">
+                <div className="stat-card">
+                  <div className="num">{contractRes.total_clauses}</div>
+                  <div className="lbl">Clauses segmented</div>
+                </div>
+                <div className="stat-card">
+                  <div className="num">{contractRes.flagged_count}</div>
+                  <div className="lbl">Clauses flagged</div>
+                </div>
+                <div className="stat-card">
+                  <div className="num">{contractRes.abstained_count}</div>
+                  <div className="lbl">Unflagged / abstained</div>
+                </div>
+              </div>
+              {contractRes.key_terms && (
+                <div className="card" style={{ marginBottom: '1rem' }}>
+                  <h3 style={{ marginTop: 0 }}>Key terms</h3>
+                  {contractRes.key_terms.ok ? (
+                    <dl className="key-terms">
+                      <dt>Parties</dt>
+                      <dd>{contractRes.key_terms.parties.join('; ') || 'none found verbatim'}</dd>
+                      <dt>Dates</dt>
+                      <dd>{contractRes.key_terms.dates.map((d) => (d.kind ? `${d.value} (${d.kind})` : d.value)).join('; ') || 'none found verbatim'}</dd>
+                      <dt>Amounts</dt>
+                      <dd>{contractRes.key_terms.amounts.map((a) => a.value).join('; ') || 'none found verbatim'}</dd>
+                    </dl>
+                  ) : (
+                    <p className="muted">Key-term extraction was unavailable for this contract.</p>
+                  )}
+                  <p className="muted" style={{ marginBottom: 0 }}>
+                    Extracted by ScaleDown; only terms that appear word for word in the contract are shown.
+                  </p>
+                </div>
+              )}
+            </details>
             {contractRes.clauses.map((c) => (
               <FlagCard key={c.position} res={c.flag} heading={c.heading ?? `Clause ${c.position + 1}`} trace={c.trace} />
             ))}

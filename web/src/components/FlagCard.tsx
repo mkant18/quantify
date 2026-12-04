@@ -2,6 +2,9 @@ import { useState, type ReactNode } from 'react'
 import { callApi, pct, usd, type ClauseTrace, type PatternDetail, type Plain, type Score } from '../api'
 import { stepLabel } from '../clientPlain'
 
+// Shown under the made-up-figures notice, never in place of it.
+const PATTERN_NOT_CAUSE = 'The figures show a pattern across contracts, not that this clause causes disputes or losses.'
+
 // Default layer: server-written plain wording, shown as given. Everything else sits one click away in <details>.
 function Layered({ plain, heading, trace, abstained, children }: { plain: Plain; heading?: string | null; trace?: ClauseTrace; abstained?: boolean; children: ReactNode }) {
   const fp = trace?.sha256?.slice(0, 12)
@@ -14,6 +17,7 @@ function Layered({ plain, heading, trace, abstained, children }: { plain: Plain;
       </div>
       <p className="plain-text">{plain.text}</p>
       {plain.notice && <div role="note" className="notice-fake">{plain.notice}</div>}
+      {plain.notice && <p className="pattern-note">{PATTERN_NOT_CAUSE}</p>}
       <details className="layer-detail">
         <summary>Show the detail and how we got here</summary>
         {children}

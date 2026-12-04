@@ -931,3 +931,14 @@ blockquote {
   color: var(--warn-text); border-radius: var(--radius-sm); padding: 0.7rem 0.9rem; margin: 0.85rem 0;
 }
 .run-banner p { margin: 0.2rem 0; }
+
+/* Contract view: plain tiles and key terms first, today's tiles and key terms one click away */
+.contract-detail { margin: 0 0 1rem; }
+.detail-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.85rem;
+  margin: 0.5rem 0 1rem;
+}
+/* Pattern, not cause: one quiet line under the made-up-figures notice */
+.pattern-note { margin: -0.35rem 0 0.75rem; font-size: 0.86rem; color: var(--muted); }

@@ -1,6 +1,6 @@
 # Recursive improvement: running state
 
-Updated 2026-12-04. Branch `claude/ri-phase6-analogy-probe` (worktree `.worktrees/ri-loop`), cut from origin/main 8a9e4e5. Nothing pushed.
+Updated 2026-12-04. Branch `claude/ri-phase6-analogy-probe` (worktree `.worktrees/ri-loop`), cut from origin/main 8a9e4e5. Pushed to origin.
 
 ## Done
 - **A / phase 6**: `pipeline/link/analogy_probe.py` + `pipeline/tests/test_analogy_probe.py`. Run on Postgres, no keys.
@@ -18,12 +18,17 @@ Updated 2026-12-04. Branch `claude/ri-phase6-analogy-probe` (worktree `.worktree
 - Rule 13: which direction is "worse" for the rejected-clause counts (plan is silent).
 - Run env: owner `.venv` python; HF_HOME, HF_HUB_OFFLINE=1, QUANTIFY_DATA_DIR set; pytest needs `--basetemp`.
 
+## Michael's answers, 2026-12-04 (second message)
+- Branch pushed to origin on his go-ahead (no PR asked for).
+- Phase 3 cap: $10 total, no call cap. Ledger name: he expects it "in the supabase"; the plan's ledger is a file
+  (`pipeline/eval/budget.py`, one per campaign cache directory, hard $5 ceiling each, `--max-calls` default 60), so a name is still needed.
+- Phases 4 and 5: approved. Still need step 0, phase 3 thresholds, and the detector session's hand-off of `pipeline/defects.py`.
+
 ## Waiting on Michael (checked against origin/main 8a9e4e5, 2026-12-04)
-1. Step 0: hand `step0-brief.md` to the benchmark owner's session and merge its PR. Phase 2 (validate, splits, gate) starts only after that.
-2. Paid caps (dollar cap, call cap, ledger name; repeat-run dollar and call cap) are blank: no paid or API inference. Phase 3 not started.
-3. Push of `claude/ri-phase6-analogy-probe` (commits f8cc369, 0e1bf69 and this one) and a PR: not done, needs a yes.
-4. Rule 13 direction for the rejected-clause counts.
-5. Phases 4 and 5: each needs its own yes. Decision 3 hand-off of `pipeline/defects.py` needs the detector session's confirmation.
+1. Step 0 is still not on main and there are no open PRs. Either the benchmark owner's session does `step0-brief.md`, or Michael reverses decision 2 and tells this session to do it.
+2. Campaign ledger name (a directory name), and whether $10 means two $5 ledgers.
+3. Rule 13 direction for the rejected-clause counts.
+4. Rest of phase 6 (retrieval evaluator): needs `eval/` from `origin/codex/improve-wording-retrieval` merged to main.
 
 ## Next action after step 0 lands
 Cut a new branch from the new origin/main; run `python -m pipeline.eval validate`; write `splits.json` and `dev-fast-gold.jsonl`;

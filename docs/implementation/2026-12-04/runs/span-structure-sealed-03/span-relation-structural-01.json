@@ -1,0 +1,4184 @@
+{
+  "cold": {
+    "memory": [
+      {
+        "cuda_free_bytes": 15792603136,
+        "effective_free_bytes": 8083472384,
+        "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+        "nvsmi_free_bytes": 8083472384,
+        "peak_allocated_bytes": 0,
+        "peak_reserved_bytes": 0,
+        "phase": "before_load",
+        "required_free_bytes": 6442450944,
+        "reserved_bytes": 0,
+        "safe": true,
+        "total_bytes": 17170956288
+      },
+      {
+        "cuda_free_bytes": 14892924928,
+        "effective_free_bytes": 7216300032,
+        "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+        "nvsmi_free_bytes": 7216300032,
+        "peak_allocated_bytes": 835451392,
+        "peak_reserved_bytes": 899678208,
+        "phase": "after_load",
+        "required_free_bytes": 2147483648,
+        "reserved_bytes": 899678208,
+        "safe": true,
+        "total_bytes": 17170956288
+      }
+    ],
+    "wall_s": 9.49932840000838
+  },
+  "identity_sha256": "4be406489db825ec3b3801773e4d95d1580d88e8d45264bcad2e39b42f6de80d",
+  "mapping": {
+    "boundary_rejected": true,
+    "conflict_veto": true,
+    "last_span": true,
+    "support": true,
+    "swapped": true,
+    "unknown": true
+  },
+  "prereg_sha256": {
+    "span-relation-prereg-01.md": "3d41fec34a7e44bfa5812dce4ff9a898a87c294b0b20fa4886e86cc1c3741065",
+    "span-relation-runtime-prereg-01.md": "62158560a6881db92ba9986edee180ac69141d37f5fda382c6168f4717234e95"
+  },
+  "processor": {
+    "12": [
+      {
+        "problem": null,
+        "profile": 0,
+        "prompt_tokens": 850,
+        "word_tokens": 504
+      },
+      {
+        "problem": null,
+        "profile": 1,
+        "prompt_tokens": 499,
+        "word_tokens": 173
+      },
+      {
+        "problem": null,
+        "profile": 2,
+        "prompt_tokens": 509,
+        "word_tokens": 180
+      },
+      {
+        "problem": null,
+        "profile": 3,
+        "prompt_tokens": 560,
+        "word_tokens": 225
+      },
+      {
+        "problem": null,
+        "profile": 4,
+        "prompt_tokens": 579,
+        "word_tokens": 256
+      },
+      {
+        "problem": null,
+        "profile": 5,
+        "prompt_tokens": 608,
+        "word_tokens": 264
+      },
+      {
+        "problem": null,
+        "profile": 6,
+        "prompt_tokens": 599,
+        "word_tokens": 279
+      },
+      {
+        "problem": null,
+        "profile": 7,
+        "prompt_tokens": 609,
+        "word_tokens": 286
+      },
+      {
+        "problem": null,
+        "profile": 8,
+        "prompt_tokens": 705,
+        "word_tokens": 353
+      },
+      {
+        "problem": null,
+        "profile": 9,
+        "prompt_tokens": 649,
+        "word_tokens": 305
+      },
+      {
+        "problem": null,
+        "profile": 10,
+        "prompt_tokens": 631,
+        "word_tokens": 309
+      },
+      {
+        "problem": null,
+        "profile": 11,
+        "prompt_tokens": 825,
+        "word_tokens": 481
+      }
+    ],
+    "6": [
+      {
+        "problem": null,
+        "profile": 0,
+        "prompt_tokens": 850,
+        "word_tokens": 504
+      },
+      {
+        "problem": null,
+        "profile": 1,
+        "prompt_tokens": 499,
+        "word_tokens": 173
+      },
+      {
+        "problem": null,
+        "profile": 2,
+        "prompt_tokens": 606,
+        "word_tokens": 265
+      },
+      {
+        "problem": null,
+        "profile": 3,
+        "prompt_tokens": 595,
+        "word_tokens": 275
+      },
+      {
+        "problem": null,
+        "profile": 4,
+        "prompt_tokens": 630,
+        "word_tokens": 288
+      },
+      {
+        "problem": null,
+        "profile": 5,
+        "prompt_tokens": 827,
+        "word_tokens": 478
+      }
+    ]
+  },
+  "qualified_context_tokens": 850,
+  "shape_sha256": "6ab4a1049227599c4fba2a8f47d6ba8118f9a3d3d1c5d3130aea33aeee52e73f",
+  "source_sha256": {
+    "eval/implementation_span_relation_structural.py": "97f76c06efa025045c1d16a501d3a0ecd92ed60d31ffe3b97f1956d3d4000269",
+    "pipeline/models/span_relation.py": "a5fe9cefc74f3e89efb041e7497b22500b8638e47d6d74df8d97996a3ce784a6",
+    "pipeline/models/span_relation_config.py": "ac05cc1d61e7a3485091f863691f67b0e4700b95013e1294b6bfa3ffe6065cc9"
+  },
+  "state": "passed",
+  "timed": {
+    "12": [
+      {
+        "completed": 12,
+        "mask_lengths": [
+          [
+            850,
+            499
+          ],
+          [
+            509,
+            560
+          ],
+          [
+            579,
+            608
+          ],
+          [
+            599,
+            609
+          ],
+          [
+            705,
+            649
+          ],
+          [
+            631,
+            825
+          ]
+        ],
+        "memory": [
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6657409024,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6657409024,
+            "peak_allocated_bytes": 843971072,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "before_forward",
+            "required_free_bytes": 5007998976,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6657409024,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6657409024,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6657409024,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6657409024,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "before_forward",
+            "required_free_bytes": 5007998976,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6657409024,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6657409024,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6657409024,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6657409024,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "before_forward",
+            "required_free_bytes": 5007998976,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6657409024,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6657409024,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6657409024,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6657409024,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "before_forward",
+            "required_free_bytes": 5007998976,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6657409024,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6657409024,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6657409024,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6657409024,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "before_forward",
+            "required_free_bytes": 5007998976,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6657409024,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6657409024,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6657409024,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6657409024,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "before_forward",
+            "required_free_bytes": 5007998976,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6657409024,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6657409024,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          }
+        ],
+        "native_outputs": 12,
+        "pairs": 12,
+        "peak_working_set_bytes": 2621374464,
+        "problems": [],
+        "rows": [
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 850,
+            "word_tokens": 504
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 499,
+            "word_tokens": 173
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 509,
+            "word_tokens": 180
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 560,
+            "word_tokens": 225
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 579,
+            "word_tokens": 256
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 608,
+            "word_tokens": 264
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 599,
+            "word_tokens": 279
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 609,
+            "word_tokens": 286
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 705,
+            "word_tokens": 353
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 649,
+            "word_tokens": 305
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 631,
+            "word_tokens": 309
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 825,
+            "word_tokens": 481
+          }
+        ],
+        "rss_bytes": 2271760384,
+        "wall_s": 0.9641629999969155
+      },
+      {
+        "completed": 12,
+        "mask_lengths": [
+          [
+            850,
+            499
+          ],
+          [
+            509,
+            560
+          ],
+          [
+            579,
+            608
+          ],
+          [
+            599,
+            609
+          ],
+          [
+            705,
+            649
+          ],
+          [
+            631,
+            825
+          ]
+        ],
+        "memory": [
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6657409024,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6657409024,
+            "peak_allocated_bytes": 843971072,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "before_forward",
+            "required_free_bytes": 5007998976,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6657409024,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6657409024,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6657409024,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6657409024,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "before_forward",
+            "required_free_bytes": 5007998976,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6657409024,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6657409024,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6657409024,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6657409024,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "before_forward",
+            "required_free_bytes": 5007998976,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6657409024,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6657409024,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6657409024,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6657409024,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "before_forward",
+            "required_free_bytes": 5007998976,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6657409024,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6657409024,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6657409024,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6657409024,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "before_forward",
+            "required_free_bytes": 5007998976,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6657409024,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6657409024,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6657409024,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6657409024,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "before_forward",
+            "required_free_bytes": 5007998976,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6656360448,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6656360448,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          }
+        ],
+        "native_outputs": 12,
+        "pairs": 12,
+        "peak_working_set_bytes": 2621374464,
+        "problems": [],
+        "rows": [
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 850,
+            "word_tokens": 504
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 499,
+            "word_tokens": 173
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 509,
+            "word_tokens": 180
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 560,
+            "word_tokens": 225
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 579,
+            "word_tokens": 256
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 608,
+            "word_tokens": 264
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 599,
+            "word_tokens": 279
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 609,
+            "word_tokens": 286
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 705,
+            "word_tokens": 353
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 649,
+            "word_tokens": 305
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 631,
+            "word_tokens": 309
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 825,
+            "word_tokens": 481
+          }
+        ],
+        "rss_bytes": 2271821824,
+        "wall_s": 0.9943744000047445
+      },
+      {
+        "completed": 12,
+        "mask_lengths": [
+          [
+            850,
+            499
+          ],
+          [
+            509,
+            560
+          ],
+          [
+            579,
+            608
+          ],
+          [
+            599,
+            609
+          ],
+          [
+            705,
+            649
+          ],
+          [
+            631,
+            825
+          ]
+        ],
+        "memory": [
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6656360448,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6656360448,
+            "peak_allocated_bytes": 843971072,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "before_forward",
+            "required_free_bytes": 5007998976,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6656360448,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6656360448,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6656360448,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6656360448,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "before_forward",
+            "required_free_bytes": 5007998976,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6656360448,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6656360448,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6656360448,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6656360448,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "before_forward",
+            "required_free_bytes": 5007998976,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6656360448,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6656360448,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6656360448,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6656360448,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "before_forward",
+            "required_free_bytes": 5007998976,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6656360448,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6656360448,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6656360448,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6656360448,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "before_forward",
+            "required_free_bytes": 5007998976,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6656360448,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6656360448,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6656360448,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6656360448,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "before_forward",
+            "required_free_bytes": 5007998976,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6656360448,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6656360448,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          }
+        ],
+        "native_outputs": 12,
+        "pairs": 12,
+        "peak_working_set_bytes": 2621374464,
+        "problems": [],
+        "rows": [
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 850,
+            "word_tokens": 504
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 499,
+            "word_tokens": 173
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 509,
+            "word_tokens": 180
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 560,
+            "word_tokens": 225
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 579,
+            "word_tokens": 256
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 608,
+            "word_tokens": 264
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 599,
+            "word_tokens": 279
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 609,
+            "word_tokens": 286
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 705,
+            "word_tokens": 353
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 649,
+            "word_tokens": 305
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 631,
+            "word_tokens": 309
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 825,
+            "word_tokens": 481
+          }
+        ],
+        "rss_bytes": 2271838208,
+        "wall_s": 0.9618197999952827
+      }
+    ],
+    "6": [
+      {
+        "completed": 6,
+        "mask_lengths": [
+          [
+            850,
+            499
+          ],
+          [
+            606,
+            595
+          ],
+          [
+            630,
+            827
+          ]
+        ],
+        "memory": [
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6658457600,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6658457600,
+            "peak_allocated_bytes": 843971072,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "before_forward",
+            "required_free_bytes": 5007998976,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6658457600,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6658457600,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6658457600,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6658457600,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "before_forward",
+            "required_free_bytes": 5007998976,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6658457600,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6658457600,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6658457600,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6658457600,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "before_forward",
+            "required_free_bytes": 5007998976,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6666846208,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6666846208,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          }
+        ],
+        "native_outputs": 6,
+        "pairs": 6,
+        "peak_working_set_bytes": 2621374464,
+        "problems": [],
+        "rows": [
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 850,
+            "word_tokens": 504
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 499,
+            "word_tokens": 173
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 606,
+            "word_tokens": 265
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 595,
+            "word_tokens": 275
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 630,
+            "word_tokens": 288
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 827,
+            "word_tokens": 478
+          }
+        ],
+        "rss_bytes": 2271297536,
+        "wall_s": 0.49658869998529553
+      },
+      {
+        "completed": 6,
+        "mask_lengths": [
+          [
+            850,
+            499
+          ],
+          [
+            606,
+            595
+          ],
+          [
+            630,
+            827
+          ]
+        ],
+        "memory": [
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6666846208,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6666846208,
+            "peak_allocated_bytes": 843971072,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "before_forward",
+            "required_free_bytes": 5007998976,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6666846208,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6666846208,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6666846208,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6666846208,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "before_forward",
+            "required_free_bytes": 5007998976,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6666846208,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6666846208,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6666846208,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6666846208,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "before_forward",
+            "required_free_bytes": 5007998976,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6666846208,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6666846208,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          }
+        ],
+        "native_outputs": 6,
+        "pairs": 6,
+        "peak_working_set_bytes": 2621374464,
+        "problems": [],
+        "rows": [
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 850,
+            "word_tokens": 504
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 499,
+            "word_tokens": 173
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 606,
+            "word_tokens": 265
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 595,
+            "word_tokens": 275
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 630,
+            "word_tokens": 288
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 827,
+            "word_tokens": 478
+          }
+        ],
+        "rss_bytes": 2271342592,
+        "wall_s": 0.5094016999937594
+      },
+      {
+        "completed": 6,
+        "mask_lengths": [
+          [
+            850,
+            499
+          ],
+          [
+            606,
+            595
+          ],
+          [
+            630,
+            827
+          ]
+        ],
+        "memory": [
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6666846208,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6666846208,
+            "peak_allocated_bytes": 843971072,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "before_forward",
+            "required_free_bytes": 5007998976,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6666846208,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6666846208,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6666846208,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6666846208,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "before_forward",
+            "required_free_bytes": 5007998976,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6666846208,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6666846208,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6666846208,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6666846208,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "before_forward",
+            "required_free_bytes": 5007998976,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 14303625216,
+            "effective_free_bytes": 6671040512,
+            "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 6671040512,
+            "peak_allocated_bytes": 1307740160,
+            "peak_reserved_bytes": 1434451968,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 1434451968,
+            "safe": true,
+            "total_bytes": 17170956288
+          }
+        ],
+        "native_outputs": 6,
+        "pairs": 6,
+        "peak_working_set_bytes": 2621374464,
+        "problems": [],
+        "rows": [
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 850,
+            "word_tokens": 504
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 499,
+            "word_tokens": 173
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 606,
+            "word_tokens": 265
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 595,
+            "word_tokens": 275
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 630,
+            "word_tokens": 288
+          },
+          {
+            "decision": "unknown",
+            "facets": [
+              {
+                "conflict": [],
+                "facet": "actor",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "object",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "trigger",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "effect",
+                "status": "unknown",
+                "support": []
+              },
+              {
+                "conflict": [],
+                "facet": "qualification",
+                "status": "unknown",
+                "support": []
+              }
+            ],
+            "ignored_links": 0,
+            "problem": null,
+            "prompt_tokens": 827,
+            "word_tokens": 478
+          }
+        ],
+        "rss_bytes": 2271428608,
+        "wall_s": 0.5114300000132062
+      }
+    ]
+  },
+  "warmups": {
+    "12": {
+      "completed": 12,
+      "mask_lengths": [
+        [
+          850,
+          499
+        ],
+        [
+          509,
+          560
+        ],
+        [
+          579,
+          608
+        ],
+        [
+          599,
+          609
+        ],
+        [
+          705,
+          649
+        ],
+        [
+          631,
+          825
+        ]
+      ],
+      "memory": [
+        {
+          "cuda_free_bytes": 14303625216,
+          "effective_free_bytes": 6671040512,
+          "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 6671040512,
+          "peak_allocated_bytes": 843971072,
+          "peak_reserved_bytes": 1434451968,
+          "phase": "before_forward",
+          "required_free_bytes": 5007998976,
+          "reserved_bytes": 1434451968,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 14303625216,
+          "effective_free_bytes": 6671040512,
+          "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 6671040512,
+          "peak_allocated_bytes": 1307740160,
+          "peak_reserved_bytes": 1434451968,
+          "phase": "after_forward",
+          "required_free_bytes": 2147483648,
+          "reserved_bytes": 1434451968,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 14303625216,
+          "effective_free_bytes": 6659506176,
+          "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 6659506176,
+          "peak_allocated_bytes": 1307740160,
+          "peak_reserved_bytes": 1434451968,
+          "phase": "before_forward",
+          "required_free_bytes": 5007998976,
+          "reserved_bytes": 1434451968,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 14303625216,
+          "effective_free_bytes": 6657409024,
+          "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 6657409024,
+          "peak_allocated_bytes": 1307740160,
+          "peak_reserved_bytes": 1434451968,
+          "phase": "after_forward",
+          "required_free_bytes": 2147483648,
+          "reserved_bytes": 1434451968,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 14303625216,
+          "effective_free_bytes": 6657409024,
+          "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 6657409024,
+          "peak_allocated_bytes": 1307740160,
+          "peak_reserved_bytes": 1434451968,
+          "phase": "before_forward",
+          "required_free_bytes": 5007998976,
+          "reserved_bytes": 1434451968,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 14303625216,
+          "effective_free_bytes": 6657409024,
+          "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 6657409024,
+          "peak_allocated_bytes": 1307740160,
+          "peak_reserved_bytes": 1434451968,
+          "phase": "after_forward",
+          "required_free_bytes": 2147483648,
+          "reserved_bytes": 1434451968,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 14303625216,
+          "effective_free_bytes": 6657409024,
+          "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 6657409024,
+          "peak_allocated_bytes": 1307740160,
+          "peak_reserved_bytes": 1434451968,
+          "phase": "before_forward",
+          "required_free_bytes": 5007998976,
+          "reserved_bytes": 1434451968,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 14303625216,
+          "effective_free_bytes": 6657409024,
+          "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 6657409024,
+          "peak_allocated_bytes": 1307740160,
+          "peak_reserved_bytes": 1434451968,
+          "phase": "after_forward",
+          "required_free_bytes": 2147483648,
+          "reserved_bytes": 1434451968,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 14303625216,
+          "effective_free_bytes": 6657409024,
+          "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 6657409024,
+          "peak_allocated_bytes": 1307740160,
+          "peak_reserved_bytes": 1434451968,
+          "phase": "before_forward",
+          "required_free_bytes": 5007998976,
+          "reserved_bytes": 1434451968,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 14303625216,
+          "effective_free_bytes": 6657409024,
+          "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 6657409024,
+          "peak_allocated_bytes": 1307740160,
+          "peak_reserved_bytes": 1434451968,
+          "phase": "after_forward",
+          "required_free_bytes": 2147483648,
+          "reserved_bytes": 1434451968,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 14303625216,
+          "effective_free_bytes": 6657409024,
+          "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 6657409024,
+          "peak_allocated_bytes": 1307740160,
+          "peak_reserved_bytes": 1434451968,
+          "phase": "before_forward",
+          "required_free_bytes": 5007998976,
+          "reserved_bytes": 1434451968,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 14303625216,
+          "effective_free_bytes": 6657409024,
+          "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 6657409024,
+          "peak_allocated_bytes": 1307740160,
+          "peak_reserved_bytes": 1434451968,
+          "phase": "after_forward",
+          "required_free_bytes": 2147483648,
+          "reserved_bytes": 1434451968,
+          "safe": true,
+          "total_bytes": 17170956288
+        }
+      ],
+      "native_outputs": 12,
+      "pairs": 12,
+      "peak_working_set_bytes": 2621374464,
+      "problems": [],
+      "rows": [
+        {
+          "decision": "unknown",
+          "facets": [
+            {
+              "conflict": [],
+              "facet": "actor",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "object",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "trigger",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "effect",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "qualification",
+              "status": "unknown",
+              "support": []
+            }
+          ],
+          "ignored_links": 0,
+          "problem": null,
+          "prompt_tokens": 850,
+          "word_tokens": 504
+        },
+        {
+          "decision": "unknown",
+          "facets": [
+            {
+              "conflict": [],
+              "facet": "actor",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "object",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "trigger",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "effect",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "qualification",
+              "status": "unknown",
+              "support": []
+            }
+          ],
+          "ignored_links": 0,
+          "problem": null,
+          "prompt_tokens": 499,
+          "word_tokens": 173
+        },
+        {
+          "decision": "unknown",
+          "facets": [
+            {
+              "conflict": [],
+              "facet": "actor",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "object",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "trigger",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "effect",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "qualification",
+              "status": "unknown",
+              "support": []
+            }
+          ],
+          "ignored_links": 0,
+          "problem": null,
+          "prompt_tokens": 509,
+          "word_tokens": 180
+        },
+        {
+          "decision": "unknown",
+          "facets": [
+            {
+              "conflict": [],
+              "facet": "actor",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "object",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "trigger",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "effect",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "qualification",
+              "status": "unknown",
+              "support": []
+            }
+          ],
+          "ignored_links": 0,
+          "problem": null,
+          "prompt_tokens": 560,
+          "word_tokens": 225
+        },
+        {
+          "decision": "unknown",
+          "facets": [
+            {
+              "conflict": [],
+              "facet": "actor",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "object",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "trigger",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "effect",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "qualification",
+              "status": "unknown",
+              "support": []
+            }
+          ],
+          "ignored_links": 0,
+          "problem": null,
+          "prompt_tokens": 579,
+          "word_tokens": 256
+        },
+        {
+          "decision": "unknown",
+          "facets": [
+            {
+              "conflict": [],
+              "facet": "actor",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "object",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "trigger",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "effect",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "qualification",
+              "status": "unknown",
+              "support": []
+            }
+          ],
+          "ignored_links": 0,
+          "problem": null,
+          "prompt_tokens": 608,
+          "word_tokens": 264
+        },
+        {
+          "decision": "unknown",
+          "facets": [
+            {
+              "conflict": [],
+              "facet": "actor",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "object",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "trigger",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "effect",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "qualification",
+              "status": "unknown",
+              "support": []
+            }
+          ],
+          "ignored_links": 0,
+          "problem": null,
+          "prompt_tokens": 599,
+          "word_tokens": 279
+        },
+        {
+          "decision": "unknown",
+          "facets": [
+            {
+              "conflict": [],
+              "facet": "actor",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "object",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "trigger",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "effect",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "qualification",
+              "status": "unknown",
+              "support": []
+            }
+          ],
+          "ignored_links": 0,
+          "problem": null,
+          "prompt_tokens": 609,
+          "word_tokens": 286
+        },
+        {
+          "decision": "unknown",
+          "facets": [
+            {
+              "conflict": [],
+              "facet": "actor",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "object",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "trigger",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "effect",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "qualification",
+              "status": "unknown",
+              "support": []
+            }
+          ],
+          "ignored_links": 0,
+          "problem": null,
+          "prompt_tokens": 705,
+          "word_tokens": 353
+        },
+        {
+          "decision": "unknown",
+          "facets": [
+            {
+              "conflict": [],
+              "facet": "actor",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "object",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "trigger",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "effect",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "qualification",
+              "status": "unknown",
+              "support": []
+            }
+          ],
+          "ignored_links": 0,
+          "problem": null,
+          "prompt_tokens": 649,
+          "word_tokens": 305
+        },
+        {
+          "decision": "unknown",
+          "facets": [
+            {
+              "conflict": [],
+              "facet": "actor",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "object",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "trigger",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "effect",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "qualification",
+              "status": "unknown",
+              "support": []
+            }
+          ],
+          "ignored_links": 0,
+          "problem": null,
+          "prompt_tokens": 631,
+          "word_tokens": 309
+        },
+        {
+          "decision": "unknown",
+          "facets": [
+            {
+              "conflict": [],
+              "facet": "actor",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "object",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "trigger",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "effect",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "qualification",
+              "status": "unknown",
+              "support": []
+            }
+          ],
+          "ignored_links": 0,
+          "problem": null,
+          "prompt_tokens": 825,
+          "word_tokens": 481
+        }
+      ],
+      "rss_bytes": 2271711232,
+      "wall_s": 1.040128500026185
+    },
+    "6": {
+      "completed": 6,
+      "mask_lengths": [
+        [
+          850,
+          499
+        ],
+        [
+          606,
+          595
+        ],
+        [
+          630,
+          827
+        ]
+      ],
+      "memory": [
+        {
+          "cuda_free_bytes": 14892924928,
+          "effective_free_bytes": 7216300032,
+          "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 7216300032,
+          "peak_allocated_bytes": 835451392,
+          "peak_reserved_bytes": 899678208,
+          "phase": "before_forward",
+          "required_free_bytes": 5542772736,
+          "reserved_bytes": 899678208,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 14303625216,
+          "effective_free_bytes": 6658457600,
+          "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 6658457600,
+          "peak_allocated_bytes": 1307182080,
+          "peak_reserved_bytes": 1434451968,
+          "phase": "after_forward",
+          "required_free_bytes": 2147483648,
+          "reserved_bytes": 1434451968,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 14303625216,
+          "effective_free_bytes": 6658457600,
+          "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 6658457600,
+          "peak_allocated_bytes": 1307182080,
+          "peak_reserved_bytes": 1434451968,
+          "phase": "before_forward",
+          "required_free_bytes": 5007998976,
+          "reserved_bytes": 1434451968,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 14303625216,
+          "effective_free_bytes": 6658457600,
+          "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 6658457600,
+          "peak_allocated_bytes": 1307182080,
+          "peak_reserved_bytes": 1434451968,
+          "phase": "after_forward",
+          "required_free_bytes": 2147483648,
+          "reserved_bytes": 1434451968,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 14303625216,
+          "effective_free_bytes": 6658457600,
+          "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 6658457600,
+          "peak_allocated_bytes": 1307182080,
+          "peak_reserved_bytes": 1434451968,
+          "phase": "before_forward",
+          "required_free_bytes": 5007998976,
+          "reserved_bytes": 1434451968,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 14303625216,
+          "effective_free_bytes": 6658457600,
+          "gpu_uuid": "GPU-aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 6658457600,
+          "peak_allocated_bytes": 1307182080,
+          "peak_reserved_bytes": 1434451968,
+          "phase": "after_forward",
+          "required_free_bytes": 2147483648,
+          "reserved_bytes": 1434451968,
+          "safe": true,
+          "total_bytes": 17170956288
+        }
+      ],
+      "native_outputs": 6,
+      "pairs": 6,
+      "peak_working_set_bytes": 2621374464,
+      "problems": [],
+      "rows": [
+        {
+          "decision": "unknown",
+          "facets": [
+            {
+              "conflict": [],
+              "facet": "actor",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "object",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "trigger",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "effect",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "qualification",
+              "status": "unknown",
+              "support": []
+            }
+          ],
+          "ignored_links": 0,
+          "problem": null,
+          "prompt_tokens": 850,
+          "word_tokens": 504
+        },
+        {
+          "decision": "unknown",
+          "facets": [
+            {
+              "conflict": [],
+              "facet": "actor",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "object",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "trigger",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "effect",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "qualification",
+              "status": "unknown",
+              "support": []
+            }
+          ],
+          "ignored_links": 0,
+          "problem": null,
+          "prompt_tokens": 499,
+          "word_tokens": 173
+        },
+        {
+          "decision": "unknown",
+          "facets": [
+            {
+              "conflict": [],
+              "facet": "actor",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "object",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "trigger",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "effect",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "qualification",
+              "status": "unknown",
+              "support": []
+            }
+          ],
+          "ignored_links": 0,
+          "problem": null,
+          "prompt_tokens": 606,
+          "word_tokens": 265
+        },
+        {
+          "decision": "unknown",
+          "facets": [
+            {
+              "conflict": [],
+              "facet": "actor",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "object",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "trigger",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "effect",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "qualification",
+              "status": "unknown",
+              "support": []
+            }
+          ],
+          "ignored_links": 0,
+          "problem": null,
+          "prompt_tokens": 595,
+          "word_tokens": 275
+        },
+        {
+          "decision": "unknown",
+          "facets": [
+            {
+              "conflict": [],
+              "facet": "actor",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "object",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "trigger",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "effect",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "qualification",
+              "status": "unknown",
+              "support": []
+            }
+          ],
+          "ignored_links": 0,
+          "problem": null,
+          "prompt_tokens": 630,
+          "word_tokens": 288
+        },
+        {
+          "decision": "unknown",
+          "facets": [
+            {
+              "conflict": [],
+              "facet": "actor",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "object",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "trigger",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "effect",
+              "status": "unknown",
+              "support": []
+            },
+            {
+              "conflict": [],
+              "facet": "qualification",
+              "status": "unknown",
+              "support": []
+            }
+          ],
+          "ignored_links": 0,
+          "problem": null,
+          "prompt_tokens": 827,
+          "word_tokens": 478
+        }
+      ],
+      "rss_bytes": 2271072256,
+      "wall_s": 2.8833354999951553
+    }
+  }
+}

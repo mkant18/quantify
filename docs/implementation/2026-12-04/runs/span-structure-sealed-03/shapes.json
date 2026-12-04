@@ -1,0 +1,1403 @@
+{
+  "exposed_pair_shapes": 160,
+  "identity": {
+    "allocator_bytes": 4294967296,
+    "attention_backend": "standard",
+    "autocast": false,
+    "batch": 2,
+    "compile": false,
+    "context_tokens": 2048,
+    "deadline_s": 65,
+    "device": "cuda:0",
+    "dtype": "float32",
+    "encoder_positions": 512,
+    "files": {
+      "added_tokens.json": "3c274ca559be8b7b18febf616724ec05f8a8abccd428bd2744608f45f7a0b067",
+      "config.json": "33d8aa009deed4b5435d162e08b5a720b252a0084e59d30d366b37da8c0193c5",
+      "encoder_config/config.json": "9840a4db70bc007e6b65d336ebe2bddc53bc2ce210dc5757e50d5bb17122f7cd",
+      "model.safetensors": "845fc4bd93c525b86124c58ab4f56c9eacf8587953086b14c501fab25957c007",
+      "special_tokens_map.json": "84ea70143f533d7e99b393d87f20010887a9ac2cba955828ef313886e4e83f4f",
+      "spm.model": "c679fbf93643d19aab7ee10c0b99e460bdbc02fedf34b92b05af343b4af586fd",
+      "tokenizer.json": "1b7fbabfb4c690bed84c6793bfecae9b8dfe205751b04f9ffd1e76a1e7df9c16",
+      "tokenizer_config.json": "4e6c6a8d26478b670692916266438485403b0c54af31fd1a12bab8a465d062e9"
+    },
+    "format_results": false,
+    "gpu_capability": [
+      8,
+      9
+    ],
+    "gpu_name": "NVIDIA GeForce RTX 4080 SUPER",
+    "gpu_total_bytes": 17170956288,
+    "headroom_bytes": 2147483648,
+    "include_confidence": false,
+    "include_spans": true,
+    "libraries": {
+      "gliner2": "2.2.0",
+      "huggingface-hub": "2.5.0",
+      "peft": "0.22.0",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.14.1+cu126",
+      "transformers": "5.25.0"
+    },
+    "local_files_only": true,
+    "lock_wait_s": 0.05,
+    "max_candidates": 12,
+    "max_clauses": 4,
+    "max_width": 8,
+    "native_files": {
+      "__init__.py": "6a07d01efa036835e4de22f2d828ad1958ad4379286d58f6f28dceddeba7eced",
+      "api_client.py": "10eccfb4ed0fc63b45b015222b90bc6b603382f609b79835ef596815c1d4944e",
+      "auto.py": "a19ee6309370a922acd53c62c829092a57861246b467cdc7bd27d5a9768b3725",
+      "classification/__init__.py": "bace5a6a89e56af0886f60d38f959b2d9ebe85aeb2f5b6cc87b373ded50af17a",
+      "classification/candidates.py": "acfa434f33eea8bf340a4e6b43767205357df560c7d18abc65bc64ad84957ad1",
+      "classification/compiler.py": "8192f2040ae5a3bc928fd90d16a84d475309ed5bc5da5a23c7ebdd801b8617f7",
+      "classification/constraints.py": "632550b0d834b5ffa38a4667caf85d1eecc607c8c251175bca8f673822fe9eee",
+      "classification/decoding/__init__.py": "c2c17e3efde9dd4a58a0394061bf71ad17c4dc5b49b704075845a477d028cf9c",
+      "classification/decoding/base.py": "9fb8602cce9d034b0dea2900ebe6515d660f87421b1dc27158e13ace316f9e8a",
+      "classification/decoding/beam.py": "b4361006a7d27ec70b56265a7938d3673a3b4f3d9a62653c4490ebcd5137185c",
+      "classification/decoding/exact.py": "72f85fff6f72335bdaa43d623664a6c6dd1ecac88a2ccc7debdeed55be64e710",
+      "classification/decoding/independent.py": "85f67b1a0de4b48cd5efa2eef82acf6a129073ca6f3d31190b4543d814d20ea8",
+      "classification/engine.py": "f933159455fb175bfe1741f0eaf258500d6429743f7436fac15188317059d724",
+      "classification/errors.py": "e114f4f27e10fd9b64b17b21eae0f19ae6d3ad25b9d20f16abffc5473b5ff5c6",
+      "classification/long_text.py": "79f0eb53cedf44193013ab558c7eb779440bdbf4e8791131b898d269e3ba02e7",
+      "classification/result.py": "fb7c8883f944db6a3afcf94b59d9f509dcaf0f7430b6d864498dac865500fd07",
+      "classification/schema.py": "d3c6b1c95bbfb86cf5ed5fdd174582642bc6cf37bd0f0f76c306880c1db846ae",
+      "classification/scoring.py": "6ab8189071b92ca7a90802efb1af2bf5280bf3cef82477000a1f65716dcf32c7",
+      "configuration.py": "a73e0277a2284ffa4de29c110ee188ef59306c6498043f2018f2eef52c27194a",
+      "inference/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "inference/candidate_decoder.py": "ec0f8bdbacd9b3430a2e34a8abf51a40aa44dab1325cfb8a90cbb3de08f47b30",
+      "inference/chunking.py": "ab93229c1dbd0ae88e0366884e76d3fb95564e050f987e20437762215066a1eb",
+      "inference/engine.py": "989829498ef01dc84915b5b529cb6acafcf49da423b5719ce213ca1386111420",
+      "inference/overlap.py": "108a52e6705dd2e7e2a2d8169f9a5b4e6a9d65cca010dd4b1c56f0711ed2dfa4",
+      "inference/runtime.py": "acc500efe68209df7620c5810b5ff38a4d6151e8799063e0139ec60220183a60",
+      "inference/schema.py": "63f9f16a27d45bece89c7f7ebdf14afaa7150b0e8e58001161efe4b16de21898",
+      "inference/schema_model.py": "892bb91b30df46019bbbaf39593c8b1d06eacc54e4f5eee32946389b710d72eb",
+      "inference/span_decoder.py": "3a27698eb7f455ed9b111d4eadb077682da225e203a536d7cd493e61b73fcf4c",
+      "joint_ie/__init__.py": "d2247ff17bbf860306afc64a7447acc527ead03843bf5449506cd7655eece230",
+      "joint_ie/calibration.py": "1e638225fd29909a561fffbde68e4a7acb65789856be8e2e96ceaa4fb76f5543",
+      "joint_ie/candidate_scores.py": "18144bef75f1be900ef2569441fe746c86e7448a17336dd2b7ce1a3572c878aa",
+      "joint_ie/candidates.py": "192650271f5a85ecb4e32d0245bf2e4c126b2e70e60464808bd98a975631eb99",
+      "joint_ie/compiler.py": "d568d2dfff318cb4d9ccbdafcaa7efb84f23f7eb4c3743bd1841ddeb2ed9f0f3",
+      "joint_ie/constraints.py": "1ed05f1f2dee57b6c57569a61dac9da41082059f8393d9a908b0580754179d94",
+      "joint_ie/engine.py": "5f2dedc0458f1a9a25269e8e29e8f3c27bcb9cf86f254267668d7cd29bd9f9e4",
+      "joint_ie/lattice.py": "4c66d9d5ed9bcec3083c25a15d48e86a8be7d819d7222e66ed9fba39723c468e",
+      "joint_ie/long_text.py": "2e0d847ce73e5b14a84f24fa65c496c52d0814491360f32c9f4d2bb0efa52b28",
+      "joint_ie/optimizers/__init__.py": "0780c3406c05c4e2da8a8f757fd7e92d6275c06228e560b14ec6e5c702a6fed4",
+      "joint_ie/optimizers/base.py": "cbd41e3cfe1cd16e68e8e37b49d4da502589864f596ad1c1f3b5c97fa5b8c9b7",
+      "joint_ie/optimizers/beam.py": "0a0a01a77f9e33552d1b6b9d5e74dfbeb936442a83b9890197a48caa20489808",
+      "joint_ie/optimizers/greedy.py": "302a8b839ba40b7d95afb1a039b415a962b9f5ad0217adc78e2ac9e0b1b8aab3",
+      "joint_ie/result.py": "b8aa6d177a6f4d335c40abd307a85301f5dffd451f69781a59d00bf42656ad5f",
+      "joint_ie/schema.py": "8a3f2f36d283213d6fbef53cad85127dc817dd6b435ecd8d97c99c5628393a96",
+      "joint_ie/scoring.py": "01c8ddf432b568e328e0a116caf3d9fb8823377a08a6f7fa58da6b1a8f16b2ce",
+      "layers.py": "bfd2dd7f9f28021b0f00700c07417d383e510167c02f747c7cdca05ce4c58017",
+      "model.py": "6d1d9bd1419a08959a65fcd9cc5adecfb17b26c079af70a527b9f1183b1da3c6",
+      "models/__init__.py": "080bf3d15f32b5fca3092d98687e1260dcc1af67a2419bc617235c858626c7b2",
+      "models/base.py": "a00dc6f99bb72452d70793e89cf32bda515561c9e567846a14a643966cd2efe2",
+      "models/boundary/__init__.py": "fca2a1fc14e0e8e91db129578c27e262a231af588277c9c9a906bbbf0b567e57",
+      "models/boundary/constants.py": "ac3a6851b4f8bad99406c4db756ed56e3f82e386923b7665b7837a6d17e04684",
+      "models/boundary/content.py": "1f58f815e532dfbb50ba1ab1fc5af5268add5833d32e752c711497e901248227",
+      "models/boundary/encoding.py": "0c9860a063c527031db3547d2ee65cc36ac7de13e3b2059c357386c505956a51",
+      "models/boundary/engine.py": "3605b13884ff3d4f80522232a354e5d2dc43afe95c1b23199b6ffe2f18986ef9",
+      "models/boundary/heads.py": "61f34add8dfca1d1e668bac4d6fefe556b7dac3225737542be032edc70e96220",
+      "models/boundary/indexing.py": "1f105bb0992ec1c28348aa9b7415e917bb1386e712f8ae0c736761904a6e94bf",
+      "models/boundary/losses.py": "29d412d48d2d5583161c901daf14e62d2da82c42f7bf2229c5e87bb6d43429f1",
+      "models/boundary/model.py": "9873754e87c4df4657f6aff59542e262f92990290ca76545862d9c581b4006ec",
+      "models/boundary/pool.py": "1b6ab4f7af64cd499d474a9052823d2b0a3d2f8caf50ed8f037cbdb23d08ff9b",
+      "models/boundary/proposal.py": "265041372c798c92de6763e6619ad8d8379f720c398f7825567abc2e98b1a855",
+      "models/boundary/record_decode.py": "de67036e58f820e19d1bc305c8f7d386dd752ce74847adb26508902aa9394b62",
+      "models/boundary/record_loss.py": "17464aa6e68f4431b1754dc99b6fffc0460d35e131833835dd60f5f1dfec0186",
+      "models/boundary/records.py": "537741d440c3b362b3e7a61e47194a631191aa462f3bc7e7d77a369ca3be0431",
+      "models/boundary/relations.py": "3414adf02a17104a4817138fe58794f0264a27279e1ff3b5cd4f95e8e2fd98d3",
+      "models/boundary/rotary.py": "5bc1fb318e90b50b9ebba5e24a18c676b7ac01eded2ae3e5633583e38169b0b6",
+      "models/boundary/scoring.py": "b51a4ba99e8d88e750d1c1ffabefdda6b150022ee629fce7731c57e688939195",
+      "models/boundary/targets_device.py": "2849cbc20afbbade748e099c976b111d454889cf66447b095b53ab6180a9075c",
+      "models/boundary/validation.py": "e601a7f0e9193dd4fe025f558ce45742781a2df600b873097f4f01e4e4bf9873",
+      "models/candidates.py": "8f57172926cf48ab57b0657459846fb76081cc2fbac539fab2a92e67857ddc89",
+      "models/loading.py": "b552a4ebc60b0cc07121c71d636e675d0137b06678de91b51ff9413a741ba238",
+      "models/outputs.py": "7741a362558f2aff627ac3eba11b12e8190034e695da8f6b5c4076dece4d58f2",
+      "models/span/__init__.py": "6bf2ee80d715ef626f56bacd2da29a53a061af7c7745eee0dd8d470a55adef33",
+      "models/span/adapter.py": "e42e671f7839f4ff402dda7aa6a35ee383e53e03405da7ba332e05bfef6c755c",
+      "models/span/model.py": "4bfddfefe59fa2af91a848fd7c9c7115bc7b0882f59dc51c19ad3f581dd4cea4",
+      "processing/__init__.py": "0d902e990d2ec1e7d041475a3171cdeb252aa2d637198829a658e09ce7d7917f",
+      "processing/boundary_preprocessing.py": "68ae3b4934dfba08510fd44c837a70d7bb1b92e6ef54cca149570b5e5c063aa9",
+      "processing/layouts.py": "dde1438d845a676b2aa8d033e981627df17277ca3265811ea5c7e9afe0a8f47d",
+      "processing/records.py": "6dc6122e3d8bf9eed424f3077f06c1233ed1a2c1ead84d81093991d48ce43213",
+      "processing/surface.py": "963d2dc2a3cfec2869daa23588d4f061fe5099662e52e2f3e847bdfed90802b0",
+      "processing/targets.py": "9b891994c3f15c21237f7f61319a61b6c720dd2cc5ff7cf79f0e03c9a33b5d2f",
+      "processing/validation.py": "ebce02fb2b18819c979e46c2e1f5980a5b319abba28896b913ed1a538ac97a7d",
+      "processing/word_splitter.py": "13f53b701c29d96dc3241cb4feb2a567cca0a78e2ea08cf0863d7c3b38ae8875",
+      "processor.py": "c0f95f2699837501172050b4e11b7e2f38f1d84ca47991528bbe9ae762a6d9f0",
+      "training/__init__.py": "90550350560a22a100eb5918a4c1eec6981b68c4c5955362a44781d78172ea56",
+      "training/config.py": "cf1e6ef71722b0396489cd289d3b9679483fb71ff699ac20342dfead8147848d",
+      "training/data.py": "e0bbb1317262c6e63a8eb9b2077dfb1b6779db84be5122512adbff355470e38f",
+      "training/lora.py": "309abfcfa209e059ac7ac81fcb5687aade6bb56bda11be7e85cd779788c5e4c9",
+      "training/lora_targets.py": "a36264bd98bc2ee6fceee23a114dfc5b8cdfb980a6bff18760fb22e9f5d48c76",
+      "training/managed.py": "92e90860d3a003ec4519bb8254dee7644bf094343e5953f3a87b42e0eaaace69",
+      "training/matching.py": "009a44af6514e0585dfafabecc74ae2d1ad94f3c86c522f4307463e4d35de88b",
+      "training/metrics.py": "5440f37dfb8c6d7aee4d825a83b719616ba83834cddf0945d308f627b141bd33",
+      "training/row_order.py": "af1a72673a7da7c226b3f153ca894c2905ca788bb62931a67226918b9a8612fd",
+      "training/sampler.py": "9f62dbaf1907e60571b236adad05941329a0d02ed130c73707e85b017f902ebb",
+      "training/session.py": "72a464d6818f1c57108c7b40c537f6250d3b34be7791b4ae35d87bfb889dbf98",
+      "training/session_adapters.py": "0af33ba52c9f2d6e1eb806620c3d1bcbf0c987a9f26a4bf6cf1962a0784c7ccb",
+      "training/session_weights.py": "38c52b4183625b63820ad71d429f0cca20a972873cd28dca25b07ce2196fd407",
+      "training/trainer.py": "8640e5b94d7d4839b226edf5b005d5bb8edc7fc0f89a2f2ee517e41b2d2cff0a",
+      "utils/device_errors.py": "0ba7328adc6fd2649d00395becff07c69ecd63426dd81f74cc3b720385ecab73",
+      "utils/sync_probe.py": "8f72ebc2bc5186caaa9d8e59369ae8ac0d6d528d6d56e66278c3eddd728b733c"
+    },
+    "native_prompts": [
+      [
+        "supports_actor",
+        "supports_actor: The draft head and reviewed tail identify corresponding operative roles, including who acts and who benefits or is bound."
+      ],
+      [
+        "conflicts_actor",
+        "conflicts_actor: The draft head and reviewed tail place the relevant power or burden on incompatible roles."
+      ],
+      [
+        "supports_object",
+        "supports_object: The draft head and reviewed tail identify corresponding rights, duties or subject matter acted upon."
+      ],
+      [
+        "conflicts_object",
+        "conflicts_object: The draft head and reviewed tail expressly concern different objects that make the stated analogy inapplicable."
+      ],
+      [
+        "supports_trigger",
+        "supports_trigger: The draft head and reviewed tail identify corresponding conditions or events that activate the operative provision."
+      ],
+      [
+        "conflicts_trigger",
+        "conflicts_trigger: The draft head and reviewed tail state incompatible activating conditions or events for the operative provision."
+      ],
+      [
+        "supports_effect",
+        "supports_effect: The draft head and reviewed tail impose corresponding operative consequences in the same direction."
+      ],
+      [
+        "conflicts_effect",
+        "conflicts_effect: The draft head and reviewed tail impose incompatible operative consequences, permissions or prohibitions."
+      ],
+      [
+        "supports_qualification",
+        "supports_qualification: The draft head and reviewed tail expressly establish corresponding limits, exceptions or unconditional scope of the operative provision."
+      ],
+      [
+        "conflicts_qualification",
+        "conflicts_qualification: The draft head and reviewed tail expressly establish incompatible limits or exceptions that change the operative provision."
+      ]
+    ],
+    "num_workers": 0,
+    "relations": [
+      [
+        "supports_actor",
+        "The draft head and reviewed tail identify corresponding operative roles, including who acts and who benefits or is bound."
+      ],
+      [
+        "conflicts_actor",
+        "The draft head and reviewed tail place the relevant power or burden on incompatible roles."
+      ],
+      [
+        "supports_object",
+        "The draft head and reviewed tail identify corresponding rights, duties or subject matter acted upon."
+      ],
+      [
+        "conflicts_object",
+        "The draft head and reviewed tail expressly concern different objects that make the stated analogy inapplicable."
+      ],
+      [
+        "supports_trigger",
+        "The draft head and reviewed tail identify corresponding conditions or events that activate the operative provision."
+      ],
+      [
+        "conflicts_trigger",
+        "The draft head and reviewed tail state incompatible activating conditions or events for the operative provision."
+      ],
+      [
+        "supports_effect",
+        "The draft head and reviewed tail impose corresponding operative consequences in the same direction."
+      ],
+      [
+        "conflicts_effect",
+        "The draft head and reviewed tail impose incompatible operative consequences, permissions or prohibitions."
+      ],
+      [
+        "supports_qualification",
+        "The draft head and reviewed tail expressly establish corresponding limits, exceptions or unconditional scope of the operative provision."
+      ],
+      [
+        "conflicts_qualification",
+        "The draft head and reviewed tail expressly establish incompatible limits or exceptions that change the operative provision."
+      ]
+    ],
+    "repo": "fastino/gliner2-base-v1",
+    "revision": "f9634218e53580c56edf0de97ca1a7d3f1c2354e",
+    "serialization": {
+      "field_format": "[{key}]\n{text}\n[/{key}]\n",
+      "fields": [
+        [
+          "D",
+          "draft"
+        ],
+        [
+          "Q",
+          "quote"
+        ],
+        [
+          "B",
+          "basis"
+        ],
+        [
+          "I",
+          "issue"
+        ],
+        [
+          "M",
+          "differences"
+        ]
+      ],
+      "suffix": "."
+    },
+    "sha256": "4be406489db825ec3b3801773e4d95d1580d88e8d45264bcad2e39b42f6de80d",
+    "strict_extraction": true,
+    "tf32": false,
+    "threshold": 0.5,
+    "warm_limit_s": 3.0,
+    "warm_replicates": 3,
+    "word_cap": null,
+    "word_splitter": "whitespace"
+  },
+  "inventory_sha256": "5e66ca66425b1aee66016ef8321d07ac1b8487a252a578b723c916033f7f34f2",
+  "longest_quote_source": [
+    "jmd-holding-v-congress-financial-2005",
+    60047
+  ],
+  "mapping": {
+    "boundary_rejected": true,
+    "conflict_veto": true,
+    "last_span": true,
+    "support": true,
+    "swapped": true,
+    "unknown": true
+  },
+  "max_exposed_draft_any_published_pair_tokens": 850,
+  "prereg_sha256": {
+    "span-relation-prereg-01.md": "3d41fec34a7e44bfa5812dce4ff9a898a87c294b0b20fa4886e86cc1c3741065",
+    "span-relation-runtime-prereg-01.md": "62158560a6881db92ba9986edee180ac69141d37f5fda382c6168f4717234e95"
+  },
+  "processor": {
+    "12": [
+      {
+        "problem": null,
+        "profile": 0,
+        "prompt_tokens": 850,
+        "word_tokens": 504
+      },
+      {
+        "problem": null,
+        "profile": 1,
+        "prompt_tokens": 499,
+        "word_tokens": 173
+      },
+      {
+        "problem": null,
+        "profile": 2,
+        "prompt_tokens": 509,
+        "word_tokens": 180
+      },
+      {
+        "problem": null,
+        "profile": 3,
+        "prompt_tokens": 560,
+        "word_tokens": 225
+      },
+      {
+        "problem": null,
+        "profile": 4,
+        "prompt_tokens": 579,
+        "word_tokens": 256
+      },
+      {
+        "problem": null,
+        "profile": 5,
+        "prompt_tokens": 608,
+        "word_tokens": 264
+      },
+      {
+        "problem": null,
+        "profile": 6,
+        "prompt_tokens": 599,
+        "word_tokens": 279
+      },
+      {
+        "problem": null,
+        "profile": 7,
+        "prompt_tokens": 609,
+        "word_tokens": 286
+      },
+      {
+        "problem": null,
+        "profile": 8,
+        "prompt_tokens": 705,
+        "word_tokens": 353
+      },
+      {
+        "problem": null,
+        "profile": 9,
+        "prompt_tokens": 649,
+        "word_tokens": 305
+      },
+      {
+        "problem": null,
+        "profile": 10,
+        "prompt_tokens": 631,
+        "word_tokens": 309
+      },
+      {
+        "problem": null,
+        "profile": 11,
+        "prompt_tokens": 825,
+        "word_tokens": 481
+      }
+    ],
+    "6": [
+      {
+        "problem": null,
+        "profile": 0,
+        "prompt_tokens": 850,
+        "word_tokens": 504
+      },
+      {
+        "problem": null,
+        "profile": 1,
+        "prompt_tokens": 499,
+        "word_tokens": 173
+      },
+      {
+        "problem": null,
+        "profile": 2,
+        "prompt_tokens": 606,
+        "word_tokens": 265
+      },
+      {
+        "problem": null,
+        "profile": 3,
+        "prompt_tokens": 595,
+        "word_tokens": 275
+      },
+      {
+        "problem": null,
+        "profile": 4,
+        "prompt_tokens": 630,
+        "word_tokens": 288
+      },
+      {
+        "problem": null,
+        "profile": 5,
+        "prompt_tokens": 827,
+        "word_tokens": 478
+      }
+    ]
+  },
+  "source_sha256": {
+    "eval/implementation_span_relation_structural.py": "97f76c06efa025045c1d16a501d3a0ecd92ed60d31ffe3b97f1956d3d4000269",
+    "pipeline/models/span_relation.py": "a5fe9cefc74f3e89efb041e7497b22500b8638e47d6d74df8d97996a3ce784a6",
+    "pipeline/models/span_relation_config.py": "ac05cc1d61e7a3485091f863691f67b0e4700b95013e1294b6bfa3ffe6065cc9"
+  },
+  "unions": {
+    "12": [
+      {
+        "actual": {
+          "B": {
+            "subwords": 31,
+            "words": 27
+          },
+          "D": {
+            "subwords": 68,
+            "words": 68
+          },
+          "I": {
+            "subwords": 44,
+            "words": 40
+          },
+          "M": {
+            "subwords": 74,
+            "words": 62
+          },
+          "Q": {
+            "subwords": 283,
+            "words": 271
+          }
+        },
+        "fields": {
+          "B": "alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha",
+          "D": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "I": "alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "M": "xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha xx alpha alpha xxxxxxxxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha",
+          "Q": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha"
+        },
+        "prompt_tokens": 850,
+        "targets": {
+          "B": {
+            "subwords": 31,
+            "words": 27
+          },
+          "D": {
+            "subwords": 68,
+            "words": 68
+          },
+          "I": {
+            "subwords": 44,
+            "words": 40
+          },
+          "M": {
+            "subwords": 74,
+            "words": 62
+          },
+          "Q": {
+            "subwords": 283,
+            "words": 271
+          }
+        },
+        "text_sha256": "100553354bba0c00c55939c299155b0835abf62cf3df85eebfad4c9151ce4dec"
+      },
+      {
+        "actual": {
+          "B": {
+            "subwords": 21,
+            "words": 21
+          },
+          "D": {
+            "subwords": 40,
+            "words": 40
+          },
+          "I": {
+            "subwords": 31,
+            "words": 26
+          },
+          "M": {
+            "subwords": 36,
+            "words": 29
+          },
+          "Q": {
+            "subwords": 21,
+            "words": 21
+          }
+        },
+        "fields": {
+          "B": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "D": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "I": "alpha alpha alpha alpha alpha alpha alpha alpha alpha xx xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha",
+          "M": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxxxxxxxxxxxxxx alpha alpha",
+          "Q": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha"
+        },
+        "prompt_tokens": 499,
+        "targets": {
+          "B": {
+            "subwords": 21,
+            "words": 21
+          },
+          "D": {
+            "subwords": 40,
+            "words": 40
+          },
+          "I": {
+            "subwords": 31,
+            "words": 26
+          },
+          "M": {
+            "subwords": 36,
+            "words": 29
+          },
+          "Q": {
+            "subwords": 21,
+            "words": 21
+          }
+        },
+        "text_sha256": "a6172b265cd54242d7872a3278f0c80c416aa0dff28a4676df888315097b170f"
+      },
+      {
+        "actual": {
+          "B": {
+            "subwords": 16,
+            "words": 14
+          },
+          "D": {
+            "subwords": 45,
+            "words": 45
+          },
+          "I": {
+            "subwords": 30,
+            "words": 25
+          },
+          "M": {
+            "subwords": 35,
+            "words": 29
+          },
+          "Q": {
+            "subwords": 33,
+            "words": 31
+          }
+        },
+        "fields": {
+          "B": "alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "D": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "I": "alpha xxxxxxxxxx alpha alpha alpha alpha xx alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "M": "xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha xx alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha",
+          "Q": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha"
+        },
+        "prompt_tokens": 509,
+        "targets": {
+          "B": {
+            "subwords": 16,
+            "words": 14
+          },
+          "D": {
+            "subwords": 45,
+            "words": 45
+          },
+          "I": {
+            "subwords": 30,
+            "words": 25
+          },
+          "M": {
+            "subwords": 35,
+            "words": 29
+          },
+          "Q": {
+            "subwords": 33,
+            "words": 31
+          }
+        },
+        "text_sha256": "f2e0e136e770afb501e0b71ac5d61184117e0bd0db96f51670142bbdfdf11500"
+      },
+      {
+        "actual": {
+          "B": {
+            "subwords": 20,
+            "words": 18
+          },
+          "D": {
+            "subwords": 48,
+            "words": 48
+          },
+          "I": {
+            "subwords": 30,
+            "words": 24
+          },
+          "M": {
+            "subwords": 64,
+            "words": 51
+          },
+          "Q": {
+            "subwords": 48,
+            "words": 48
+          }
+        },
+        "fields": {
+          "B": "alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "D": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "I": "alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha xxxxxxxxxxxxxxxx alpha alpha xx alpha alpha alpha alpha alpha alpha",
+          "M": "alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha xxxxxxxxxx xxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxx alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "Q": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha"
+        },
+        "prompt_tokens": 560,
+        "targets": {
+          "B": {
+            "subwords": 20,
+            "words": 18
+          },
+          "D": {
+            "subwords": 48,
+            "words": 48
+          },
+          "I": {
+            "subwords": 30,
+            "words": 24
+          },
+          "M": {
+            "subwords": 64,
+            "words": 51
+          },
+          "Q": {
+            "subwords": 48,
+            "words": 48
+          }
+        },
+        "text_sha256": "7f7f33e1c759655ee738d4a0743456564a36a18cc8ce980d788624728031e5c0"
+      },
+      {
+        "actual": {
+          "B": {
+            "subwords": 31,
+            "words": 29
+          },
+          "D": {
+            "subwords": 49,
+            "words": 47
+          },
+          "I": {
+            "subwords": 32,
+            "words": 30
+          },
+          "M": {
+            "subwords": 49,
+            "words": 46
+          },
+          "Q": {
+            "subwords": 68,
+            "words": 68
+          }
+        },
+        "fields": {
+          "B": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha",
+          "D": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "I": "alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "M": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha",
+          "Q": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha"
+        },
+        "prompt_tokens": 579,
+        "targets": {
+          "B": {
+            "subwords": 31,
+            "words": 29
+          },
+          "D": {
+            "subwords": 49,
+            "words": 47
+          },
+          "I": {
+            "subwords": 32,
+            "words": 30
+          },
+          "M": {
+            "subwords": 49,
+            "words": 46
+          },
+          "Q": {
+            "subwords": 68,
+            "words": 68
+          }
+        },
+        "text_sha256": "c13047d149bbf0630a7380cd2df286945d4a389d8e8c1a09294b53fd41757c3e"
+      },
+      {
+        "actual": {
+          "B": {
+            "subwords": 34,
+            "words": 29
+          },
+          "D": {
+            "subwords": 50,
+            "words": 45
+          },
+          "I": {
+            "subwords": 30,
+            "words": 22
+          },
+          "M": {
+            "subwords": 64,
+            "words": 55
+          },
+          "Q": {
+            "subwords": 80,
+            "words": 77
+          }
+        },
+        "fields": {
+          "B": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx xx alpha alpha alpha xxxxxxxxxxxxxxxx alpha alpha alpha alpha alpha alpha",
+          "D": "alpha alpha alpha alpha alpha alpha xx alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "I": "alpha xx alpha alpha xxxxxxxxxxxxxxxx alpha alpha alpha alpha xx alpha alpha alpha alpha alpha xxxxxxxxxxxxxxxx alpha alpha alpha alpha alpha alpha",
+          "M": "xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha xx alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "Q": "xx alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha"
+        },
+        "prompt_tokens": 608,
+        "targets": {
+          "B": {
+            "subwords": 34,
+            "words": 29
+          },
+          "D": {
+            "subwords": 50,
+            "words": 45
+          },
+          "I": {
+            "subwords": 30,
+            "words": 22
+          },
+          "M": {
+            "subwords": 64,
+            "words": 55
+          },
+          "Q": {
+            "subwords": 80,
+            "words": 77
+          }
+        },
+        "text_sha256": "50cfb69c72397d2c718dff9b68221674a17377ccddf9b9e617acd183053c9565"
+      },
+      {
+        "actual": {
+          "B": {
+            "subwords": 26,
+            "words": 26
+          },
+          "D": {
+            "subwords": 52,
+            "words": 52
+          },
+          "I": {
+            "subwords": 28,
+            "words": 26
+          },
+          "M": {
+            "subwords": 49,
+            "words": 47
+          },
+          "Q": {
+            "subwords": 94,
+            "words": 92
+          }
+        },
+        "fields": {
+          "B": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "D": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "I": "alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "M": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha",
+          "Q": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha"
+        },
+        "prompt_tokens": 599,
+        "targets": {
+          "B": {
+            "subwords": 26,
+            "words": 26
+          },
+          "D": {
+            "subwords": 52,
+            "words": 52
+          },
+          "I": {
+            "subwords": 28,
+            "words": 26
+          },
+          "M": {
+            "subwords": 49,
+            "words": 47
+          },
+          "Q": {
+            "subwords": 94,
+            "words": 92
+          }
+        },
+        "text_sha256": "41aa5d1649762dca3105f1b3a5684a75c35dee2d8512070caaa64262a81d6cc9"
+      },
+      {
+        "actual": {
+          "B": {
+            "subwords": 34,
+            "words": 32
+          },
+          "D": {
+            "subwords": 53,
+            "words": 53
+          },
+          "I": {
+            "subwords": 31,
+            "words": 26
+          },
+          "M": {
+            "subwords": 43,
+            "words": 42
+          },
+          "Q": {
+            "subwords": 98,
+            "words": 97
+          }
+        },
+        "fields": {
+          "B": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "D": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "I": "alpha alpha alpha alpha alpha alpha alpha alpha alpha xx xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha",
+          "M": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "Q": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha"
+        },
+        "prompt_tokens": 609,
+        "targets": {
+          "B": {
+            "subwords": 34,
+            "words": 32
+          },
+          "D": {
+            "subwords": 53,
+            "words": 53
+          },
+          "I": {
+            "subwords": 31,
+            "words": 26
+          },
+          "M": {
+            "subwords": 43,
+            "words": 42
+          },
+          "Q": {
+            "subwords": 98,
+            "words": 97
+          }
+        },
+        "text_sha256": "415620509b28fe8609e10b2728c9bdfe0ae793cd20f38c656ad7c809d2e700ba"
+      },
+      {
+        "actual": {
+          "B": {
+            "subwords": 45,
+            "words": 37
+          },
+          "D": {
+            "subwords": 68,
+            "words": 68
+          },
+          "I": {
+            "subwords": 39,
+            "words": 32
+          },
+          "M": {
+            "subwords": 83,
+            "words": 60
+          },
+          "Q": {
+            "subwords": 120,
+            "words": 120
+          }
+        },
+        "fields": {
+          "B": "alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxxxxxxxx alpha alpha",
+          "D": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "I": "alpha alpha xxxxxxxxxx alpha alpha alpha xxxxxxxxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "M": "xx alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha xxxxxxxxxxxxxxxxxxxxxx alpha alpha alpha xxxxxxxxxxxxxxxx alpha alpha alpha alpha alpha xx xxxxxxxxxxxxxxxxxxxxxx alpha alpha xx alpha xx alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxxxxxxxx alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "Q": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha"
+        },
+        "prompt_tokens": 705,
+        "targets": {
+          "B": {
+            "subwords": 45,
+            "words": 37
+          },
+          "D": {
+            "subwords": 68,
+            "words": 68
+          },
+          "I": {
+            "subwords": 39,
+            "words": 32
+          },
+          "M": {
+            "subwords": 83,
+            "words": 60
+          },
+          "Q": {
+            "subwords": 120,
+            "words": 120
+          }
+        },
+        "text_sha256": "c98f8772b0cff57142a51972036e7014cafebb9f5b8eb608d6474ab28b64f195"
+      },
+      {
+        "actual": {
+          "B": {
+            "subwords": 42,
+            "words": 36
+          },
+          "D": {
+            "subwords": 40,
+            "words": 40
+          },
+          "I": {
+            "subwords": 36,
+            "words": 30
+          },
+          "M": {
+            "subwords": 60,
+            "words": 50
+          },
+          "Q": {
+            "subwords": 121,
+            "words": 113
+          }
+        },
+        "fields": {
+          "B": "alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha",
+          "D": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "I": "alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxxxxxxxxxxxxxx alpha alpha alpha alpha alpha",
+          "M": "xx alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha xx alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha",
+          "Q": "alpha alpha alpha xx alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha xx alpha alpha alpha alpha"
+        },
+        "prompt_tokens": 649,
+        "targets": {
+          "B": {
+            "subwords": 42,
+            "words": 36
+          },
+          "D": {
+            "subwords": 40,
+            "words": 40
+          },
+          "I": {
+            "subwords": 36,
+            "words": 30
+          },
+          "M": {
+            "subwords": 60,
+            "words": 50
+          },
+          "Q": {
+            "subwords": 121,
+            "words": 113
+          }
+        },
+        "text_sha256": "54d5dfe5ee42bf07a053772a7ee724f9a35b4e5790eef83f2416503ec236fd97"
+      },
+      {
+        "actual": {
+          "B": {
+            "subwords": 21,
+            "words": 19
+          },
+          "D": {
+            "subwords": 45,
+            "words": 45
+          },
+          "I": {
+            "subwords": 34,
+            "words": 34
+          },
+          "M": {
+            "subwords": 45,
+            "words": 40
+          },
+          "Q": {
+            "subwords": 136,
+            "words": 135
+          }
+        },
+        "fields": {
+          "B": "alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "D": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "I": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "M": "alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "Q": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha"
+        },
+        "prompt_tokens": 631,
+        "targets": {
+          "B": {
+            "subwords": 21,
+            "words": 19
+          },
+          "D": {
+            "subwords": 45,
+            "words": 45
+          },
+          "I": {
+            "subwords": 34,
+            "words": 34
+          },
+          "M": {
+            "subwords": 45,
+            "words": 40
+          },
+          "Q": {
+            "subwords": 136,
+            "words": 135
+          }
+        },
+        "text_sha256": "2d93ecc743873045f2884cad8cd240fe9a51d1d9a46f3171e2ffb923bc165a69"
+      },
+      {
+        "actual": {
+          "B": {
+            "subwords": 37,
+            "words": 33
+          },
+          "D": {
+            "subwords": 48,
+            "words": 48
+          },
+          "I": {
+            "subwords": 41,
+            "words": 31
+          },
+          "M": {
+            "subwords": 75,
+            "words": 67
+          },
+          "Q": {
+            "subwords": 274,
+            "words": 266
+          }
+        },
+        "fields": {
+          "B": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha xx alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "D": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "I": "alpha xx xx alpha alpha alpha alpha alpha xxxxxxxxxx alpha xxxxxxxxxx xx alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha xx alpha alpha alpha",
+          "M": "alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxxxxxxxxxxxxxx alpha alpha alpha xx alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "Q": "alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha"
+        },
+        "prompt_tokens": 825,
+        "targets": {
+          "B": {
+            "subwords": 37,
+            "words": 33
+          },
+          "D": {
+            "subwords": 48,
+            "words": 48
+          },
+          "I": {
+            "subwords": 41,
+            "words": 31
+          },
+          "M": {
+            "subwords": 75,
+            "words": 67
+          },
+          "Q": {
+            "subwords": 274,
+            "words": 266
+          }
+        },
+        "text_sha256": "533784bfe6c1858b19c044b2d06a4624888e00219de2d43b558f6f6ef07cdc6d"
+      }
+    ],
+    "6": [
+      {
+        "actual": {
+          "B": {
+            "subwords": 31,
+            "words": 27
+          },
+          "D": {
+            "subwords": 68,
+            "words": 68
+          },
+          "I": {
+            "subwords": 44,
+            "words": 40
+          },
+          "M": {
+            "subwords": 74,
+            "words": 62
+          },
+          "Q": {
+            "subwords": 283,
+            "words": 271
+          }
+        },
+        "fields": {
+          "B": "alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha",
+          "D": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "I": "alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "M": "xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha xx alpha alpha xxxxxxxxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha",
+          "Q": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha"
+        },
+        "prompt_tokens": 850,
+        "targets": {
+          "B": {
+            "subwords": 31,
+            "words": 27
+          },
+          "D": {
+            "subwords": 68,
+            "words": 68
+          },
+          "I": {
+            "subwords": 44,
+            "words": 40
+          },
+          "M": {
+            "subwords": 74,
+            "words": 62
+          },
+          "Q": {
+            "subwords": 283,
+            "words": 271
+          }
+        },
+        "text_sha256": "100553354bba0c00c55939c299155b0835abf62cf3df85eebfad4c9151ce4dec"
+      },
+      {
+        "actual": {
+          "B": {
+            "subwords": 21,
+            "words": 21
+          },
+          "D": {
+            "subwords": 40,
+            "words": 40
+          },
+          "I": {
+            "subwords": 31,
+            "words": 26
+          },
+          "M": {
+            "subwords": 36,
+            "words": 29
+          },
+          "Q": {
+            "subwords": 21,
+            "words": 21
+          }
+        },
+        "fields": {
+          "B": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "D": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "I": "alpha alpha alpha alpha alpha alpha alpha alpha alpha xx xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha",
+          "M": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxxxxxxxxxxxxxx alpha alpha",
+          "Q": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha"
+        },
+        "prompt_tokens": 499,
+        "targets": {
+          "B": {
+            "subwords": 21,
+            "words": 21
+          },
+          "D": {
+            "subwords": 40,
+            "words": 40
+          },
+          "I": {
+            "subwords": 31,
+            "words": 26
+          },
+          "M": {
+            "subwords": 36,
+            "words": 29
+          },
+          "Q": {
+            "subwords": 21,
+            "words": 21
+          }
+        },
+        "text_sha256": "a6172b265cd54242d7872a3278f0c80c416aa0dff28a4676df888315097b170f"
+      },
+      {
+        "actual": {
+          "B": {
+            "subwords": 50,
+            "words": 43
+          },
+          "D": {
+            "subwords": 45,
+            "words": 45
+          },
+          "I": {
+            "subwords": 35,
+            "words": 29
+          },
+          "M": {
+            "subwords": 78,
+            "words": 64
+          },
+          "Q": {
+            "subwords": 48,
+            "words": 48
+          }
+        },
+        "fields": {
+          "B": "alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxxxxxxxx alpha alpha",
+          "D": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "I": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxxxxxxxx alpha alpha alpha alpha alpha alpha",
+          "M": "alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha xxxxxxxxxx xxxxxxxxxxxxxxxx alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha",
+          "Q": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha"
+        },
+        "prompt_tokens": 606,
+        "targets": {
+          "B": {
+            "subwords": 50,
+            "words": 43
+          },
+          "D": {
+            "subwords": 45,
+            "words": 45
+          },
+          "I": {
+            "subwords": 35,
+            "words": 29
+          },
+          "M": {
+            "subwords": 78,
+            "words": 64
+          },
+          "Q": {
+            "subwords": 48,
+            "words": 48
+          }
+        },
+        "text_sha256": "860b145697d0a635bb4b49c80fc6bd7810252e6b89261e3968734fdeeb22b31f"
+      },
+      {
+        "actual": {
+          "B": {
+            "subwords": 26,
+            "words": 26
+          },
+          "D": {
+            "subwords": 48,
+            "words": 48
+          },
+          "I": {
+            "subwords": 28,
+            "words": 26
+          },
+          "M": {
+            "subwords": 49,
+            "words": 47
+          },
+          "Q": {
+            "subwords": 94,
+            "words": 92
+          }
+        },
+        "fields": {
+          "B": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "D": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "I": "alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "M": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha",
+          "Q": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha"
+        },
+        "prompt_tokens": 595,
+        "targets": {
+          "B": {
+            "subwords": 26,
+            "words": 26
+          },
+          "D": {
+            "subwords": 48,
+            "words": 48
+          },
+          "I": {
+            "subwords": 28,
+            "words": 26
+          },
+          "M": {
+            "subwords": 49,
+            "words": 47
+          },
+          "Q": {
+            "subwords": 94,
+            "words": 92
+          }
+        },
+        "text_sha256": "58e97f0097c82082b81b1ad8f87fb8cce40948744263aefd01cf68909c6929c7"
+      },
+      {
+        "actual": {
+          "B": {
+            "subwords": 34,
+            "words": 31
+          },
+          "D": {
+            "subwords": 49,
+            "words": 47
+          },
+          "I": {
+            "subwords": 30,
+            "words": 22
+          },
+          "M": {
+            "subwords": 46,
+            "words": 40
+          },
+          "Q": {
+            "subwords": 121,
+            "words": 112
+          }
+        },
+        "fields": {
+          "B": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha",
+          "D": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "I": "alpha xx alpha alpha xxxxxxxxxxxxxxxx alpha alpha alpha alpha xx alpha alpha alpha alpha alpha xxxxxxxxxxxxxxxx alpha alpha alpha alpha alpha alpha",
+          "M": "xx alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha xxxxxxxxxxxxxxxx alpha alpha alpha alpha alpha alpha alpha",
+          "Q": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha"
+        },
+        "prompt_tokens": 630,
+        "targets": {
+          "B": {
+            "subwords": 34,
+            "words": 31
+          },
+          "D": {
+            "subwords": 49,
+            "words": 47
+          },
+          "I": {
+            "subwords": 30,
+            "words": 22
+          },
+          "M": {
+            "subwords": 46,
+            "words": 40
+          },
+          "Q": {
+            "subwords": 121,
+            "words": 112
+          }
+        },
+        "text_sha256": "d8a73f2969de8089d9ae0ba0f6ba8fc98747ddd946bef2d8aa3e0d01b33eb178"
+      },
+      {
+        "actual": {
+          "B": {
+            "subwords": 37,
+            "words": 33
+          },
+          "D": {
+            "subwords": 50,
+            "words": 45
+          },
+          "I": {
+            "subwords": 41,
+            "words": 31
+          },
+          "M": {
+            "subwords": 75,
+            "words": 67
+          },
+          "Q": {
+            "subwords": 274,
+            "words": 266
+          }
+        },
+        "fields": {
+          "B": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha xx alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "D": "alpha alpha alpha alpha alpha alpha xx alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "I": "alpha xx xx alpha alpha alpha alpha alpha xxxxxxxxxx alpha xxxxxxxxxx xx alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxx alpha alpha alpha alpha alpha xx alpha alpha alpha",
+          "M": "alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xxxxxxxxxxxxxxxxxxxxxx alpha alpha alpha xx alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha",
+          "Q": "alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha xx alpha xx alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha"
+        },
+        "prompt_tokens": 827,
+        "targets": {
+          "B": {
+            "subwords": 37,
+            "words": 33
+          },
+          "D": {
+            "subwords": 50,
+            "words": 45
+          },
+          "I": {
+            "subwords": 41,
+            "words": 31
+          },
+          "M": {
+            "subwords": 75,
+            "words": 67
+          },
+          "Q": {
+            "subwords": 274,
+            "words": 266
+          }
+        },
+        "text_sha256": "dc3ce49b2c0f889ac0b713d02ce5aad98bc045f35b16ae0247f5bc9a1daffbed"
+      }
+    ]
+  }
+}

@@ -134,36 +134,62 @@ The same object is returned as `trace` and stored in `run_trace.trace`. It never
 ## Plain output
 
 `api/plain.py`: `render(trace) -> {"run": {...} | None, "clauses": [{"headline", "confidence", "text", "notice"}, ...]}`.
-Pure: no I/O, no clock, no environment. `run` is set for run-level events (model outage, spend cap, credit out) as
-`{"headline", "text", "next"}`.
+Pure: no I/O, no clock, no environment. `run` is set for run-level events (model outage, error, spend cap, wording
+comparison unavailable, key words only) as `{"headline", "text", "next"}`.
 
 The API adds `plain` to each flag (`/score`: top level; `/analyze`: `clauses[i].flag.plain`), `plain_run` and `trace`
 at the top level, and on a 503 keeps `detail` byte-identical and adds `run_id` and `plain`.
 
-Sentences (templates; the type name is the label in lower case, "a cap on liability clause"):
+Sentences (templates). `{type}` is `_type(label)` in `api/plain.py`: the label in lower case with its article and a short
+plain gloss from `_GLOSS`, for example "a cap on liability clause (terms that limit how much a party can be made to pay if
+something goes wrong)". A label with no gloss is shown bare ("a zzz clause"); a missing label reads "a clause type we
+track". `{other}` is the same for the second reading's label, or "something else" when there is none. Every label the
+repo can emit has a gloss (`api/tests/test_plain.py::test_label_coverage`). `{acc}` is the measured accuracy as a whole
+percentage; text in square brackets appears only when that accuracy is measured.
 
 | Case | Text |
 |---|---|
-| High | "This looks like {a type} clause. Two independent checks agreed on the clause type; in tests on public contracts that kind of result was right {acc}% of the time. Its wording is close to a known group of real clauses." |
-| Fairly high, unusual | "This looks like {a type} clause, but it is worded unlike the examples we hold. Two independent checks agreed on the clause type ({acc}% right in tests on public contracts); the comparison to known wording is loose." |
-| Fairly high, type only | "This looks like {a type} clause. Two independent checks agreed on the clause type ({acc}% right in tests on public contracts). We could not compare its wording this time, so the example shown is the most common wording of this type, not a match to your draft." |
-| Moderate | "This looks like {a type} clause. {The second check did not finish this time / was skipped: reason in words}, so this rests on one check only." plus the wording sentence for the method |
-| Low | "This looks like {a type} clause, but a second check read it as {other type}. In tests, when the two disagreed, the first was right {acc}% of the time. Worth a lawyer's look." |
-| Very low | "This may be {a type} clause. Our main checks were not available, so this rests only on key words in the text. Treat it as a prompt to look, not a finding." |
+| High | "This looks like {type}, and two independent readings of the clause agreed on its type[; in tests on public contracts that kind of result was right {acc}% of the time]. Its wording is close to a known group of real clauses." |
+| Fairly high, unusual | "This looks like {type}, and two independent readings of the clause agreed on its type[ ({acc}% right in tests on public contracts)]. It is worded unlike the real clauses we hold, so the comparison to known wording is loose." |
+| Fairly high, type only | "This looks like {type}, and two independent readings of the clause agreed on its type[ ({acc}% right in tests on public contracts)]. We could not compare its wording this time, so the sample wording in the details is the most common wording of this type, not a match to your draft." |
+| Moderate | "This looks like {type}, but a second, independent reading of the clause type {did not finish this time / was skipped because this month's budget for paid checks is used up / was skipped because the service was busy / was skipped because this section already had many flagged clauses}, so this rests on one reading only." plus the wording sentence for the method |
+| Moderate, no type model | "This looks like {type}, but only the comparison of its wording with real clauses ran this time, so this rests on that comparison alone." plus the wording sentence for the method |
+| Moderate, wording sentence | Close: "Its wording is close to a known group of real clauses." Unusual: "It is worded unlike the real clauses we hold, so the comparison to known wording is loose." Type only: "We could not compare its wording this time, so the sample wording in the details is the most common wording of this type, not a match to your draft." Any other method: none. |
+| Low | "This looks like {type}, but a second, independent reading of the clause type took it for {other}. In tests, when the two readings disagreed, the first was right {acc}% of the time, so this is worth a lawyer's look." |
+| Low, accuracy not measured | "This looks like {type}, but a second, independent reading of the clause type took it for {other}. Worth a lawyer's look." |
+| Very low | "This may be {type}, but our main checks were not available, so this rests only on key words in the text. Treat it as a prompt to look, not a finding." |
 | Abstain, default | "Nothing flagged here. This clause does not closely resemble any of the clause types we track." |
 | Abstain, too short | "Not checked: this is a heading or a fragment too short to assess." |
-| Abstain, typed but no family | "Nothing flagged here. It reads as {a type} clause, and we hold no close example of that type to compare it with." |
-| Abstain, cross-check rejected | "Nothing flagged here. Our first check suggested {a type} clause, but a second check disagreed and {the wording gave no strong match / the wording could not be compared}, so we are not flagging it." |
-| Notice (flagged, synthetic) | "The dispute and loss figures for this clause are made up. They are simulated to show how the tool will work and are not based on real disputes. Do not rely on them for any decision." |
-| Run: model outage | "We could not check this text because one of our models is not available right now. Nothing was guessed." Next: "Please try again in a few minutes." |
-| Run: spend cap | "This month's budget for paid checks is used up, so wording was not compared and the second check was skipped. Results are less certain until next month." |
+| Abstain, typed but no family | "Nothing flagged here. It reads as {type}, and we have no similar real clause of that type on file to compare it with." |
+| Abstain, cross-check rejected | "Nothing flagged here. Our first reading of the clause type suggested {type}, but a second, independent reading disagreed and {its wording gave no strong match to real clauses / its wording could not be compared with real clauses}, so we are not flagging it." |
+| Abstain, force majeure | "Nothing flagged here. This reads as a clause about events outside the parties' control, not a limit on liability." |
+| Notice (flagged, synthetic) | "The dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision." |
+| Run: model outage | Headline "We could not check this text". "A service we rely on to read the text is not available right now, so nothing was guessed." Next: "Please try again in a few minutes." |
+| Run: error | Headline "We could not check this text". "Something went wrong on our side before the check finished, so nothing was guessed." Next: "Please try again. If it keeps happening, send us the reference below." |
+| Run: spend cap | Headline "Running with fewer checks". "This month's budget for paid checks is used up, so wording was not compared with real clauses and the second, independent reading of each clause type was skipped. Results are less certain until next month." |
+| Run: wording comparison unavailable | Headline "Running with fewer checks". "The wording comparison is not available right now, so clauses were identified by type only. Results are less certain." |
+| Run: key words only | Headline "Running on key words only". "Our main checks are not available right now, so results rest only on key words in the text. Treat them as prompts to look, not findings." |
 
-No plain string may contain a model name (Legal-BERT, Jev, ScaleDown, Qwen), "cosine", "embedding", "margin" or "SYNTHETIC".
+Every clause text, notice, run text and next step is at most two sentences. The model-outage and error run texts are one
+sentence each, because on a failed part the browser puts one sentence in front of them. No plain string carries a digit
+other than a measured percentage. No plain string may contain a model name (Legal-BERT, Jev, ScaleDown, Qwen), "cosine",
+"embedding", "margin" or "SYNTHETIC".
 
-Browser-only (`clientPlain.ts`): progress "Checking your contract: {done} of {total} sections done. Long contracts take
-about a minute."; failed part "Part {k} of {n} could not be checked, so we stopped. No results are shown, because a partly
-checked contract could be mistaken for a full one. Please try again."; offline, timeout and too-long messages. The HTTP
-status stays in the message ("(error 401)") so existing assertions on status codes hold.
+Browser-only (`clientPlain.ts`): progress "Checking your text. This usually takes a few seconds." for a single part and
+"Checking your contract: {done} of {total} sections done. Long contracts take about a minute." for several. A failed part
+of a long contract shows the headline "We could not finish checking this contract" and the text "We check a long contract
+in sections, and section {k} of {n} could not be checked, so we stopped and show no results, because a partly checked
+contract could be mistaken for a full one.", followed by the server's `plain.text` when the failed response carries one.
+Otherwise a server `plain` with a headline and text is shown as given; failing that, the wording follows the HTTP status:
+401 or 403 "You are not signed in for this action" / "The server refused the request."; 413 or 422 "This text could not
+be sent" / "It is empty or too long for one check."; 429 "Too many requests" / "The service is busy."; no connection "We
+could not reach the service" / "Your text was not checked."; anything else "Something went wrong" / "Your text was not
+checked.". On the Wording Explorer, Review queue and Firm Beta pages, any failure but a 401 or 403 reads "Something went
+wrong" with the server's `detail`, or "The request did not go through." when there is none. The next step is the server's
+`plain.next`, else the status advice ("Check your review token and try again.", "Shorten the text or split it, then try
+again.", "Wait a minute and try again.", "Check your connection and try again."), else "Please try again."; the last
+fallback adds "If it keeps happening, send us the reference below." when there is a reference. The status code and run id
+are not in the sentences: the block ends with "Reference: {run id, or the HTTP status and its text}" when either exists.
 
 ## Storage
 
@@ -180,9 +206,19 @@ Indexes on `at` and `contract_id`; RLS on, no policies. Estimated size: under 10
 
 ## UI
 
-Default card: section heading, plain headline with a confidence chip, the plain text, the made-up-figures notice.
-One click: `<details>` "Show the detail and how we got here", holding today's card unchanged and a list of the clause's
-trace steps with timings and the run reference. Contract summary strip in plain words.
+Default card: section heading, plain headline with a confidence chip, the plain text, the made-up-figures notice and, under
+it, one line: "The figures show a pattern across contracts, not that this clause causes disputes or losses." One click:
+`<details>` "Show the detail and how we got here", holding today's card unchanged and a list of the clause's trace steps
+with timings and the run reference.
+
+Contract view, in order: a run banner when `plain_run` is set; the summary "We checked {N} {clause|clauses}. {X} {is|are}
+flagged for a closer look and {Y} {is|are} not."; plain tiles "Clauses checked", "Flagged for a closer look" and "Not
+flagged"; a plain card "Names, dates and amounts" (Parties, Dates, Amounts, each "None found" when empty; "We could not
+pick out the names, dates and amounts for this contract." when extraction failed; then "We only show words that appear
+exactly as written in your contract."); today's tiles and key-terms card, byte-identical, inside a closed
+`<details class="contract-detail">` labelled "Show the detail for the whole contract"; then one card per clause.
+
+The failure block (`role="alert"`) is a sibling placed before the `role="status"` region, not inside it.
 
 ## Left to the builder
 

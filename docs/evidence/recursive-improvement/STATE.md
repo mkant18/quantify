@@ -24,13 +24,18 @@ Read as reversing decision 2: this session did step 0.
 - **Phase 2 / 2b**: PR 9, branch `claude/ri-phase2-gate` (worktree `.worktrees/ri-gate`), stacked on PR 8. `gate.py`, `test_eval_gate.py` (10 tests), `splits.json` (150 / 300 / 800), `dev-fast-gold.jsonl`. pytest 453 passed, 1 failed, 0 skipped. Packet: `VERIFY-phase2.md` on that branch.
 - **Not started**: phase 3 (plan: gate must be on origin/main first; ledger names not confirmed), phases 4 and 5.
 
+## Update 2026-12-04, after "Merge all open prs and delete the branches and work trees that are stale"
+- PR 8 merged (4294871), PR 9 retargeted to main and merged (295efeb). origin/main = 295efeb has the benchmark, scorer, detector and gate.
+- 2b done-check met: `python -m pipeline.eval.gate` runs from a clean checkout of main; validate ok; pytest on 295efeb is 453 passed, 1 failed (ONNX), 0 skipped (`baseline-main/pytest-baselines.json`).
+- Removed worktrees: ri-step0, ri-gate, litigation-pr, continuation-main-baseline, .pr1-verified. Deleted 11 merged local and 13 merged remote branches.
+- This branch (`claude/ri-phase6-analogy-probe`) now has main merged in; it still holds the probe, its test and this file, with no PR.
+
 ## Waiting on Michael
-1. Merge PR 8 and delete its branch (or retarget PR 9 to main), then merge PR 9. Phase 3 starts after that with ledgers `ri-campaign-2026-12-04` and `ri-repeat-2026-12-04` ($1, 300 calls) unless Michael objects.
+1. Phase 3 spend: nothing paid has run. Planned ledgers `ri-campaign-2026-12-04` ($5 ceiling in code) and `ri-repeat-2026-12-04` ($1, 300 calls).
+2. A PR for this branch (probe and evidence) if wanted on main; rule 13 has no baseline on main until then.
 3. Rule 13 direction for rejected-clause counts.
-4. Detector hand-off of `pipeline/defects.py` (decision 3): the benchmark owner's session has not confirmed.
+4. Detector hand-off of `pipeline/defects.py` (decision 3) before phase 4.
 
-## Next action after the merges
-New branch from origin/main; re-record pytest baseline on the merge commit; phase 3: run unchanged detector on dev-fast and val
-(`python -m pipeline.eval run --split tune --ids ... --cache <campaign dir outside checkouts> --budget-usd ... --max-calls ...`),
-30-case repeat under the second ledger, write `gate-thresholds.json`.
-
+## Next action
+Phase 3: unchanged detector on dev-fast and val with `python -m pipeline.eval run --split tune --ids <comma list from splits.json> --cache <campaign dir outside checkouts> --budget-usd <cap> --max-calls <n>`,
+30-case repeat under the second ledger, then `gate-thresholds.json`. Needs TYPESAFE_API_KEY (Doppler quantify/dev) and JEV_MODEL set explicitly.

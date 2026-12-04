@@ -1,9 +1,34 @@
 {
-  "note": "Rule 8 baselines, keyed by commit. No provider keys, Postgres up. The one tolerated failure needs the gitignored ONNX model. Re-record on the merge commit after PR 8 and the gate PR are merged; these are branch heads, not main.",
+  "note": "Rule 8 baselines, keyed by commit. No provider keys, Postgres up. The one tolerated failure needs the gitignored ONNX model. Candidates cut from main at 295efeb are judged against that entry.",
   "tolerated_failure": "pipeline/tests/test_pipeline_unit.py::test_bundled_model_types_a_liability_cap_clause",
   "baselines": [
-    {"commit": "f6beb00", "what": "main, phase 1", "passed": 399, "failed": 1, "skipped": 0},
-    {"commit": "bf2b40d", "what": "step 0 branch head (PR 8)", "passed": 443, "failed": 1, "skipped": 0},
-    {"commit": "42e51a5", "what": "gate branch head, before evidence commit", "passed": 453, "failed": 1, "skipped": 0}
+    {
+      "commit": "f6beb00",
+      "what": "main, phase 1",
+      "passed": 399,
+      "failed": 1,
+      "skipped": 0
+    },
+    {
+      "commit": "bf2b40d",
+      "what": "step 0 branch head (PR 8)",
+      "passed": 443,
+      "failed": 1,
+      "skipped": 0
+    },
+    {
+      "commit": "42e51a5",
+      "what": "gate branch head, before evidence commit",
+      "passed": 453,
+      "failed": 1,
+      "skipped": 0
+    },
+    {
+      "commit": "295efeb",
+      "what": "main after PRs 8 and 9, clean detached checkout",
+      "passed": 453,
+      "failed": 1,
+      "skipped": 0
+    }
   ]
 }

@@ -137,8 +137,10 @@ def structural_mapping(fields):
 
 def prepare(folder):
     folder.mkdir(parents=False, exist_ok=False)
+    identity = cfg.snapshot_identity(SNAPSHOT)
     transformer, schema = processor()
     plan = build_profiles(transformer, schema)
+    plan["identity"] = identity
     plan["source_sha256"] = source_fingerprints()
     plan["prereg_sha256"] = prereg_fingerprints()
     plan["processor"] = {}
@@ -177,11 +179,13 @@ def run(folder):
     plan = json.loads(shape_path.read_bytes())
     source = source_fingerprints()
     prereg = prereg_fingerprints()
-    if source != plan["source_sha256"] or prereg != plan["prereg_sha256"]:
+    identity = cfg.snapshot_identity(SNAPSHOT)
+    if source != plan["source_sha256"] or prereg != plan["prereg_sha256"] or identity != plan["identity"]:
         raise ValueError("structural shape seal differs from runtime bytes")
     receipt_path = folder / cfg.STRUCTURAL_RECEIPT
     pf.write_new(folder / "started.json", {"shape_sha256": pf.ae.file_hash(shape_path)})
     receipt = {"state": "failed", "source_sha256": source, "prereg_sha256": prereg,
+               "identity_sha256": identity["sha256"],
                "shape_sha256": pf.ae.file_hash(shape_path), "mapping": plan["mapping"],
                "processor": plan["processor"], "warmups": {}, "timed": {}}
     problems = [p["problem"] for records in plan["processor"].values() for p in records if p["problem"]]
@@ -190,8 +194,6 @@ def run(folder):
         pf.write_new(receipt_path, receipt)
         return
 
-    identity = cfg.snapshot_identity(SNAPSHOT)
-    receipt["identity_sha256"] = identity["sha256"]
     try:
         start = time.perf_counter()
         engine = sr.LocalEngine(str(SNAPSHOT), identity["sha256"])

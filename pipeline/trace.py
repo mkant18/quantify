@@ -50,6 +50,7 @@ class Trace:
                 "input": self.input, "models": self.models, "thresholds": self.thresholds, "path": self.path,
                 "fallback_reason": self.fallback_reason, "ms_total": int((time.time() - run.started) * 1000),
                 "cost_complete": completion["cost_complete"], "pending_stages": completion["pending_stages"],
+                "spend": completion,
                 "run_steps": self.run_steps, "clauses": [self.clauses[k] for k in sorted(self.clauses)]}, default=_plain))
 
 

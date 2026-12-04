@@ -78,9 +78,10 @@ def mod(reason_text, wording):
 
 
 MOD_NA = "a second, independent reading of the clause type did not finish this time, so this rests on one reading only"
-DEFAULT_ABSTAIN = "Nothing flagged here. This clause does not closely resemble any of the clause types we track."
-NOFAM = (f"Nothing flagged here. It reads as {CAPT}, and we have no similar real clause of that type on file "
-         "to compare it with.")
+DEFAULT_ABSTAIN = "Nothing flagged here. The check did not return a wording-family flag."
+NOFAM_PLAIN = "The wording check did not select a family for a flag."
+NOFAM = f"The clause appears to be {CAPT}. {NOFAM_PLAIN}"
+NOEST = "The check could not provide a dispute or loss estimate for this clause."
 
 
 def rej(x):
@@ -123,12 +124,13 @@ CASES = [
      f"This may be {CAPT}, but our main checks were not available, so this rests only on key "
      "words in the text. Treat it as a prompt to look, not a finding.", None),
     ("abs_short", absent("too_short"), "Not checked", None,
-     "Not checked: this is a heading or a fragment too short to assess.", None),
-    ("abs_floor", absent("below_floor_any_type", [tm()]), "Nothing flagged", None, DEFAULT_ABSTAIN, None),
-    ("abs_nofam_floor", absent("no_family_of_type_at_floor", [tm()]), "Nothing flagged", None, NOFAM, None),
-    ("abs_nofam", absent("no_family_of_type", [tm()]), "Nothing flagged", None, NOFAM, None),
-    ("abs_noest", absent("no_estimate", [tm()]), "Nothing flagged", None, NOFAM, None),
-    ("abs_noest_nolabel", absent("no_estimate"), "Nothing flagged", None, DEFAULT_ABSTAIN, None),
+     "This is a heading or a fragment too short to assess.", None),
+    ("abs_floor", absent("below_floor_any_type", [tm()]), "No wording-family match", None,
+     "This wording fell below the initial similarity threshold.", None),
+    ("abs_nofam_floor", absent("no_family_of_type_at_floor", [tm()]), "No wording-family match", None, NOFAM, None),
+    ("abs_nofam", absent("no_family_of_type", [tm()]), "No wording-family match", None, NOFAM, None),
+    ("abs_noest", absent("no_estimate", [tm()]), "No estimate available", None, NOEST, None),
+    ("abs_noest_nolabel", absent("no_estimate"), "No estimate available", None, NOEST, None),
     ("abs_rej_nomatch", absent("crosscheck_rejected", [tm(), fm()]), "Nothing flagged", None,
      rej("its wording gave no strong match to real clauses"), None),
     ("abs_rej_nocompare", absent("crosscheck_rejected", [tm()]), "Nothing flagged", None,
@@ -140,8 +142,8 @@ CASES = [
     ("abs_fm", absent("force_majeure_guard"), "Nothing flagged", None,
      "Nothing flagged here. This reads as a clause about events outside the parties' control, not a limit on "
      "liability.", None),
-    ("abs_nocut", absent("no_family_above_cut"), "Nothing flagged", None, DEFAULT_ABSTAIN, None),
-    ("abs_nokw", absent("no_keyword"), "Nothing flagged", None, DEFAULT_ABSTAIN, None),
+    ("abs_nocut", absent("no_family_above_cut"), "No wording-family match", None, NOFAM_PLAIN, None),
+    ("abs_nokw", absent("no_keyword"), "Nothing flagged", None, "The keyword check did not return a flag.", None),
     ("abs_none", absent(None), "Nothing flagged", None, DEFAULT_ABSTAIN, None),
     ("abs_unknown", absent("brand_new_code"), "Nothing flagged", None, DEFAULT_ABSTAIN, None),
 ]

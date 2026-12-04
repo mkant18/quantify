@@ -1,6 +1,6 @@
 // Wording only the browser can own: progress, a failed call or part, and the labels of the "how we got here" list.
 // The per-clause wording comes from the server (api/plain.py) and is never composed here. Pure, no DOM.
-import type { PlainRun, TraceStep } from './api'
+import type { AccountingStatus, AccountingSummary, PlainRun, RetrievalStatus, TraceStep } from './api'
 
 export class PartError extends Error {
   part: number
@@ -79,6 +79,67 @@ export function failureText(err: unknown, context: 'check' | 'page' = 'check'): 
 const num = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x)
 const r2 = (x: number) => String(Number(x.toFixed(2)))
 
+export function readRetrievalStatus(value: unknown): RetrievalStatus | undefined {
+  if (!value || typeof value !== 'object' || !('result' in value) || !('coverage' in value)) return
+  const { result, coverage } = value
+  if (result !== 'found' && result !== 'none') return
+  if (coverage !== 'complete' && coverage !== 'partial' && coverage !== 'not_checked' && coverage !== 'unavailable') return
+  const reasons = 'reasons' in value && Array.isArray(value.reasons)
+    ? value.reasons.filter((reason): reason is string => typeof reason === 'string') : []
+  return { result, coverage, reasons }
+}
+
+const REFERENCE_REASON: Record<string, string> = {
+  too_short: 'The text is too short.',
+  spend_cap: 'The budget for paid checks was reached.',
+  reference_store_unavailable: 'The reference collection was unavailable.',
+  no_published_references: 'No published reference collection was available.',
+  no_embedder: 'The wording comparison service was unavailable.',
+  credit_out_402: 'The wording comparison service could not be used.',
+  clause_type_unavailable: 'The clause type was unavailable.',
+  local_qwen3_embedder_required: 'A required local wording model was unavailable.',
+  reference_budget_exhausted: 'The reference search reached its request limit.',
+  reference_embeddings_missing: 'Some stored references could not be compared.',
+}
+
+export function referenceSearchText(status?: RetrievalStatus, hasReferences = false, hasNote = false): string {
+  const found = status?.result === 'found' || hasReferences
+  const presence = found && !hasNote ? 'Reviewed references are available in the details. ' : ''
+  const reason = status?.reasons.find((code) => Object.hasOwn(REFERENCE_REASON, code))
+  const detail = reason ? ` ${REFERENCE_REASON[reason]}` : ''
+  switch (status?.coverage) {
+    case 'complete': return found ? presence.trim() : 'No reviewed reference met the acceptance rules for this collection.'
+    case 'partial': return `${presence}Only part of the configured reference search ran.${detail}`
+    case 'not_checked': return `${presence}The reference search did not run.${detail}`
+    case 'unavailable': return `${presence}The reference search was unavailable.${detail}`
+    default: return `${presence}Reference search coverage is unknown.`
+  }
+}
+
+export const ACCOUNTING_ORDER: readonly AccountingStatus[] = ['complete', 'pending', 'unknown', 'unavailable']
+
+export function readAccounting(spend: unknown): AccountingSummary {
+  if (!spend || typeof spend !== 'object') return { status: 'unknown', knownCost: null }
+  const knownCost = 'cost_usd' in spend && num(spend.cost_usd) && spend.cost_usd >= 0 ? spend.cost_usd : null
+  const reported = 'accounting_status' in spend ? spend.accounting_status : undefined
+  if (reported === 'pending' || reported === 'unavailable') return { status: reported, knownCost }
+  const complete = reported === 'complete' && knownCost !== null && 'cost_complete' in spend && spend.cost_complete === true
+  return { status: complete ? 'complete' : 'unknown', knownCost }
+}
+
+export function accountingText({ status, knownCost }: AccountingSummary): string {
+  const charge = knownCost === null ? null : knownCost.toLocaleString('en-US', {
+    style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 20,
+    roundingMode: status === 'complete' ? 'halfExpand' : 'floor',
+  })
+  if (status === 'complete' && charge !== null) return `Known provider cost at response time was ${charge}.`
+  const lowerBound = charge !== null && knownCost !== null && knownCost > 0
+    ? `Known provider cost at response time was at least ${charge}. ` : ''
+  if (status === 'unavailable') return `${lowerBound}Provider cost accounting was unavailable at response time.`
+  if (status === 'pending') return `${lowerBound}Provider cost accounting was still pending at response time.`
+  return `${lowerBound}Provider cost accounting was incomplete or unknown at response time.`
+}
+
 const WHY: Record<string, string> = {
   too_short: 'fewer than 6 words (a heading or number)',
   below_floor_any_type: 'too unlike every clause type we track',
@@ -102,6 +163,11 @@ const word = (m: Record<string, string>, k: unknown) => (typeof k === 'string' ?
 export function stepLabel(step: TraceStep): string {
   const s = (step ?? {}) as TraceStep & Record<string, unknown>
   const name = typeof s.step === 'string' && s.step ? s.step : 'unknown step'
+  if (name === 'retrieval_status') {
+    const status = readRetrievalStatus(s)
+    if (status?.coverage === 'complete' && status.result === 'found') return 'Reviewed references found in the configured collection'
+    return referenceSearchText(status)
+  }
   const bits: string[] = []
   if (num(s.similarity)) bits.push(`similarity ${r2(s.similarity)}`)
   if (num(s.score)) bits.push(`score ${r2(s.score)}`)

@@ -1,5 +1,5 @@
 """Repository layer: in-memory (synthetic seed) fallback and a Postgres implementation."""
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import CancelledError, ThreadPoolExecutor
 import json
 import logging
 import os
@@ -60,12 +60,21 @@ _KEYWORDS = {
 }
 
 
+def _reference_result(references, coverage, reasons=()):
+    status = {"result": "found" if references else "none", "coverage": coverage,
+              "reasons": sorted(set(reasons))}
+    trace.step("retrieval_status", **status)
+    if references:
+        trace.step("precedents", count=len(references), case_names=[p["case_name"] for p in references])
+    return {"precedents": references, "retrieval_status": status}
+
+
 def _format_flag(f: dict) -> dict:
     return {
         "matched": True,
         "pattern_id": f["pattern_id"],
         "clause_type": f["clause_type"],
-        **{k: f[k] for k in ("pattern_label", "similarity", "margin", "exemplar", "explanation", "model_run", "alternatives", "encoder_classification", "verification", "unusual_wording", "matching_method", "precedents") if k in f},
+        **{k: f[k] for k in ("pattern_label", "similarity", "margin", "exemplar", "explanation", "model_run", "alternatives", "encoder_classification", "verification", "unusual_wording", "matching_method", "precedents", "retrieval_status") if k in f},
         "rate": {
             "per_contract_year": f["rate_per_contract_year"],
             "interval_90": f["rate_interval_90"],
@@ -131,10 +140,26 @@ class RemoteEmbedder:
 
         token = self.token or os.getenv("AI_GATEWAY_API_KEY") or os.getenv("VERCEL_OIDC_TOKEN")
         headers = {"Authorization": f"Bearer {token}"} if token else {}
-        r = httpx.post(f"{self.url}/embeddings", json={"model": self.model, "input": list(texts)}, headers=headers, timeout=20)
+        endpoint = httpx.URL(self.url)
+        if (endpoint.scheme not in {"http", "https"} or not endpoint.host or endpoint.userinfo
+                or endpoint.query or endpoint.fragment):
+            raise ValueError("Invalid embedding service URL")
+        if "://" in self.model:
+            raise ValueError("Invalid embedding model identifier")
+        provider = {
+            "ai-gateway.vercel.sh": "vercel-ai-gateway",
+            "api.deepinfra.com": "deepinfra",
+        }.get(endpoint.host, "other-embedding")
+        payload = {"model": self.model, "input": list(texts)}
+        r, body = spend.http_attempt(
+            provider, self.model,
+            lambda: httpx.post(f"{self.url}/embeddings", json=payload, headers=headers, timeout=20),
+            stage="embedding",
+        )
         r.raise_for_status()
-        spend.record("vercel-ai-gateway" if "ai-gateway.vercel.sh" in self.url else self.url.split("/")[2], self.model, r.json().get("usage"))
-        rows = sorted(r.json()["data"], key=lambda d: d["index"])
+        if body is None:
+            raise ValueError("Embedding service returned an invalid response")
+        rows = sorted(body["data"], key=lambda d: d["index"])
         arr = np.asarray([d["embedding"] for d in rows], dtype=np.float32)
         if arr.shape != (len(texts), 1024):  # the stored vectors are 1024-d Qwen3; anything else would match nonsense
             raise ValueError(f"embedding service returned shape {arr.shape}, expected ({len(texts)}, 1024)")
@@ -145,6 +170,8 @@ _MAX_CROSSCHECKS = 40
 _MIN_WORDS = 6  # segments under this are headings or section numbers
 _MIN_ENC_SCORE = 0.15  # near-random across 34 CUAD labels (1/34 ~= 0.03) should abstain
 _JEV_WAIT_S = 12  # seconds to wait for the Jev cross-check
+_KEY_TERMS_WAIT_S = 15
+_SPECIALISTS_WAIT_S = 18
 
 
 def _trace_crosscheck(v: dict | None, ms: int | None) -> None:
@@ -257,12 +284,18 @@ class MemoryRepo:
                 flag = _format_flag(m)
             else:
                 flag = {"matched": False, "message": "No known clause pattern matched this text closely enough."}
+            with trace.clause(i):
+                if len(c["text"].split()) < _MIN_WORDS:
+                    search = _reference_result([], "not_checked", ["too_short"])
+                else:
+                    search = self.search_precedents(c["text"])
+            flag.update(search)
             out.append({
                 "position": c["position"],
                 "heading": c["heading"],
                 "text": c["text"],
                 "matched": bool(m),
-                "precedents": flag.setdefault("precedents", []),
+                **search,
                 "flag": flag,
             })
         return {
@@ -280,9 +313,6 @@ class MemoryRepo:
                            "deployment": os.getenv("VERCEL_DEPLOYMENT_ID") or os.getenv("VERCEL_URL") or "local"},
                 "thresholds": {"floor_sim": None, "typical_sim": None, "min_words": None, "max_crosschecks": None,
                                "crosscheck_wait_s": None}}
-
-    def log_spend(self, run) -> None:  # the in-memory demo makes no paid calls
-        pass
 
     def log_trace(self, record) -> None:
         pass
@@ -387,8 +417,12 @@ class MemoryRepo:
                 return r
         return None
 
-    def retrieve_precedents(self, text: str, vec=None, clause_type: str | None = None, limit: int = 3) -> list[dict]:
-        return []
+    def search_precedents(self, text, vec=None, clause_type=None, min_sim=0.72, limit=3):
+        return _reference_result([], "unavailable", ["reference_store_unavailable"])
+
+    def retrieve_precedents(self, text: str, vec=None, clause_type: str | None = None,
+                           min_sim: float = 0.72, limit: int = 3) -> list[dict]:
+        return self.search_precedents(text, vec, clause_type, min_sim, limit)["precedents"]
 
     def contract_litigation_summary(self, contract_id: int) -> dict:
         return {
@@ -409,12 +443,20 @@ class PgRepo(MemoryRepo):
     _REVIEWED_MECHANISM_MIN_SIM = 0.60
     _REVIEWED_MECHANISM_MIN_MARGIN = 0.03
 
-    def __init__(self, conn, embedder=None):
+    def __init__(self, conn, embedder=None, spend_ledger=None):
         super().__init__()
         self.conn, self._embedder = conn, embedder
+        self.spend_ledger = spend_ledger
         self.version = int(os.getenv("PATTERN_VERSION", "1"))
         self._est, self._est_at, self._lookups = None, 0.0, {}
         self._analogies, self._analogies_at = None, 0.0
+        self._reference_policy = os.getenv("QUANTIFY_RETRIEVAL_POLICY", "frozen")
+        if self._reference_policy not in {"frozen", "simple"}:
+            raise ValueError("Unknown reference retrieval policy")
+        self._reference_index = None
+        if self._reference_policy != "frozen":
+            from .reference_index import IndexCache
+            self._reference_index = IndexCache()
         self._encoder = None
         self._roberta_encoder = None
         self._gliner = None
@@ -506,15 +548,21 @@ class PgRepo(MemoryRepo):
         if not _paid_call_allowed():
             return {"status": "single_model", "votes": {}, "reason": "rate_limit", "summary": f"Legal-BERT typed this {label}. Cross-check skipped: rate limit reached."}
         pool = ThreadPoolExecutor(max_workers=1)
-        fut = pool.submit(spend.carry(lambda: SystemOneClassifier(get_client("jev")).classify(body, labels)))
-        spend.track_pending(fut, "jev")
-        wait([fut], timeout=_JEV_WAIT_S)
-        pool.shutdown(wait=False, cancel_futures=True)
+        stage = None
         try:
-            vote = fut.result(timeout=0)["label"]
+            stage, fut = spend.submit(pool, "jev", lambda: SystemOneClassifier(get_client("jev")).classify(body, labels))
+            done, _ = wait([fut], timeout=_JEV_WAIT_S)
+            if fut not in done:
+                stage.stop()
+                raise TimeoutError
+            vote = fut.result()["label"]
         except Exception as e:
             logging.getLogger(__name__).warning("jev corroboration failed: %s (run %s)", type(e).__name__, getattr(spend._RUN.get(), "id", None))
             return {"status": "single_model", "votes": {}, "reason": "no_answer", "summary": f"Legal-BERT typed this {label}. Cross-check incomplete (Jev did not answer)."}
+        finally:
+            if stage is not None:
+                stage.stop()
+            pool.shutdown(wait=False, cancel_futures=True)
         agree = vote == label
         acc = _AGREEMENT_ACCURACY["jev_agrees" if agree else "jev_differs"]
         summary = (f"Legal-BERT and Jev both typed this {label}: on held-out CUAD clauses Legal-BERT was right {acc:.0%} of the time when Jev agreed."
@@ -558,6 +606,13 @@ class PgRepo(MemoryRepo):
 
     def _published_analogies(self) -> list[dict]:
         from .litigation import load_published_analogies
+        if self._reference_policy != "frozen":
+            run = spend._RUN.get()
+            if run is None:
+                return load_published_analogies(self.conn)
+            if not hasattr(run, "_reference_sources"):
+                run._reference_sources = load_published_analogies(self.conn)
+            return run._reference_sources
         if self._analogies is None or time.time() - self._analogies_at > 60:
             self._analogies = load_published_analogies(self.conn)
             self._analogies_at = time.time()
@@ -593,25 +648,84 @@ class PgRepo(MemoryRepo):
             result["clause_similarity"] = round(clause_similarity, 3)
         return result
 
-    def retrieve_precedents(
-        self,
-        text: str,
-        vec=None,
-        clause_type: str | None = None,
-        min_sim: float = 0.72,
-        limit: int = 3,
-    ) -> list[dict]:
-        """Prefer clause-text retrieval; fall back to a conservative local reviewed-mechanism search."""
-        with trace.timed("precedent_retrieval") as timing:
+    def search_precedents(self, text, vec=None, clause_type=None, min_sim=0.72, limit=3):
+        """Search independently of the family outcome. Legacy callers can request just the list."""
+        with trace.timed("precedent_retrieval", policy=self._reference_policy) as timing:
+            run = spend._RUN.get()
+            fallback = run.trace.fallback_reason if run else None
+            if vec is None and fallback in {"no_embedder", "spend_cap", "credit_out_402"}:
+                trace.step("precedents", result="skipped", why=fallback)
+                timing["result"] = "empty"
+                return _reference_result([], "unavailable", [fallback])
             items = self._published_analogies()
             if items and clause_type is None:
                 enc_cls = self._classify_encoder(text)
                 clause_type = enc_cls["label"] if enc_cls else None
-            results = self._retrieve_precedents(text, vec, clause_type, min_sim, limit)
+            results, searched, problems = self._retrieve_precedents(text, vec, clause_type, min_sim, limit, items)
             if not results and items and limit > 0:
-                results = self._retrieve_reviewed_mechanisms(text, vec, clause_type, items)
+                results, completed, missing = self._retrieve_reviewed_mechanisms(text, vec, clause_type, items)
+                searched = searched or completed
+                problems.extend(missing)
+            if self._reference_policy != "frozen" and items and limit > 0:
+                results, completed, missing = self._retrieve_candidate(text, vec, items, results, limit, clause_type)
+                searched = searched or completed
+                problems.extend(missing)
             timing["result"] = "found" if results else "empty"
-            return results
+            coverage = "partial" if problems and searched else "unavailable" if problems else "complete"
+            return _reference_result(results, coverage, problems)
+
+    def _retrieve_candidate(self, text, vec, items, previous, limit, clause_type):
+        from . import reference_index as ri
+        from pipeline.models.embed import Local
+        from pipeline.link.patterns import normalise
+
+        try:
+            rows, identity = ri.inventory(items)
+        except ValueError as exc:
+            return [], False, [str(exc) if str(exc) in {"reference_identity_conflict", "reference_inventory_over_limit"}
+                                else "reference_inventory_invalid"]
+        allowed = {key for key, _, _ in rows}
+        results = [r for r in previous if (r["case_key"], r["clause_id"]) in allowed]
+        problems = ["incomplete_reviewed_metadata"] if len(rows) != len(items) else []
+        if not rows:
+            return results, False, problems or ["no_eligible_references"]
+        emb = self._paid_embedder()
+        if not isinstance(emb, Local) or getattr(emb, "name", None) != "qwen3-0.6b":
+            return results, False, problems + ["local_qwen3_embedder_required"]
+        if not ri.admit_clause(spend._RUN.get()):
+            return results, False, problems + ["reference_budget_exhausted"]
+        try:
+            index = self._reference_index.get(os.getenv("QUANTIFY_REFERENCE_INDEX"),
+                                              os.getenv("QUANTIFY_REFERENCE_INDEX_SHA256"), rows, identity)
+        except (OSError, KeyError, ValueError) as exc:
+            reason = str(exc)
+            known = {"reference_index_unconfigured", "reference_index_digest_mismatch",
+                     "reference_index_identity_mismatch", "reference_model_unavailable", "reference_vectors_invalid"}
+            return results, False, problems + [reason if reason in known else "reference_index_unavailable"]
+        if vec is None:
+            vec = self._embed(emb, [normalise(text)])[0]
+        try:
+            candidates, ranking = ri.rank(rows, index, vec, clause_type)
+        except (ValueError, TypeError) as exc:
+            raise _unavailable("embedding", "reviewed-reference scoring failed", exc) from exc
+
+        kept = {r["case_key"] for r in results}
+        admitted = sorted((r for r in candidates if r[3]["accepted"]),
+                          key=lambda r: (-r[3]["support"], -r[0], r[1]))
+        for similarity, (key, _), item, evidence in admitted:
+            if len(results) >= limit:
+                break
+            if key not in kept:
+                results.append(self._precedent_output(item, similarity, "reviewed_reference_fields"))
+                kept.add(key)
+        trace.step("reviewed_reference_candidates", policy=self._reference_policy, index_inventory=identity,
+                   depth_per_lane=ri.DEPTH, candidate_count=len(candidates), reported_depth_per_lane=min(12, len(ranking)),
+                   rows=[{"case_key": key, "clause_id": cid, "rank": position,
+                          "type_agrees": item.get("clause_type") == clause_type if clause_type else None,
+                          **{k: round(v, 6) if isinstance(v, float) else v for k, v in evidence.items()}}
+                         for position, (_, (key, cid), item, evidence) in enumerate(ranking, start=1)
+                         if position <= 12 or (evidence["typed_rank"] or 13) <= 12])
+        return results, True, problems
 
     def _retrieve_reviewed_mechanisms(self, text, vec, clause_type, items):
         """Search reviewed mechanism documents only after clause-text retrieval abstains."""
@@ -622,7 +736,9 @@ class PgRepo(MemoryRepo):
 
         def skipped(reason, **details):
             trace.step("reviewed_mechanism_retrieval", result="skipped", why=reason, **details)
-            return []
+            unavailable = {"clause_type_unavailable", "local_qwen3_embedder_required",
+                           "reviewed_mechanism_metadata_unavailable", "credit_out_402"}
+            return [], False, [reason] if reason in unavailable else []
 
         if clause_type is None:
             return skipped("clause_type_unavailable")
@@ -664,6 +780,20 @@ class PgRepo(MemoryRepo):
             cause = ValueError("invalid query vector")
             raise _unavailable("embedding", "embedding service returned an invalid query vector", cause) from cause
 
+        # The candidate store uses the identical frozen composite and doc-mode normalization.
+        # Seed its legacy fallback from that matrix as well, avoiding a corpus embed per request.
+        if self._reference_index is not None:
+            from . import reference_index as ri
+            try:
+                rows, source = ri.inventory(items)
+                index = self._reference_index.get(os.getenv("QUANTIFY_REFERENCE_INDEX"),
+                                                  os.getenv("QUANTIFY_REFERENCE_INDEX_SHA256"), rows, source)
+            except (OSError, KeyError, ValueError):
+                pass  # The candidate lane records the unavailable/stale index in the final outcome.
+            else:
+                for (_, _, item), vector in zip(rows, index.vectors[:, 0]):
+                    item["_reviewed_mechanism_embedder"] = emb
+                    item["_reviewed_mechanism_embedding"] = vector
         documents = []
         for item in items:
             issue = item.get("issue")
@@ -772,17 +902,17 @@ class PgRepo(MemoryRepo):
         return [self._precedent_output(
             item, top["similarity"], "reviewed_mechanism_embedding", retrieval_margin=margin,
             clause_similarity=clause_similarity,
-        )]
+        )], True, []
 
-    def _retrieve_precedents(self, text, vec, clause_type, min_sim, limit):
+    def _retrieve_precedents(self, text, vec, clause_type, min_sim, limit, items):
         import numpy as np
         from pipeline.link import patterns
 
         def skipped(reason):
             trace.step("precedents", result="skipped", why=reason)
-            return []
+            completed = reason == "no_compatible_reference_type"
+            return [], completed, [] if completed else [reason]
 
-        items = self._published_analogies()
         if not items:
             return skipped("no_published_references")
         if clause_type is None:
@@ -857,7 +987,8 @@ class PgRepo(MemoryRepo):
         results = sorted(scored.values(), key=lambda x: x["similarity"], reverse=True)[:limit]
         if not results:
             trace.step("precedents", result="empty", why="no_compatible_reference_above_threshold")
-        return results
+        missing_count = sum(it.get("embedding") is None for it in items)
+        return results, missing_count < len(items), ["reference_embeddings_missing"] if missing_count else []
 
     def contract_litigation_summary(self, contract_id: int) -> dict:
         from .litigation import contract_litigation_summary
@@ -984,7 +1115,7 @@ class PgRepo(MemoryRepo):
             "alternatives": self._alternatives_for(m["clause_type"], m["pattern_id"], limit=2),
             "unusual_wording": unusual,  # right type, but no family is close: statistics may not apply
             "matching_method": "embedding",
-            "precedents": self.retrieve_precedents(text, vec=vec, clause_type=enc_cls["label"] if enc_cls else m["clause_type"]),
+
         }
         if enc_cls:
             out["encoder_classification"] = enc_cls
@@ -996,6 +1127,8 @@ class PgRepo(MemoryRepo):
                 "status": "single_model",
                 "summary": "Matched by Qwen3-Embedding-0.6B (local CUAD encoder unavailable for cross-check).",
             }
+        if corroborate:
+            out.update(self.search_precedents(text, vec=vec, clause_type=enc_cls["label"] if enc_cls else m["clause_type"]))
         return out
 
 
@@ -1112,19 +1245,19 @@ class PgRepo(MemoryRepo):
             return {"total_clauses": 0, "flagged_count": 0, "abstained_count": 0, "clauses": []}
         pool = ThreadPoolExecutor(max_workers=6)
         try:
-            return self._analyze(text, clauses, pool)
+            with spend.stage_scope("analysis"):
+                return self._analyze(text, clauses, pool)
         finally:
             pool.shutdown(wait=False, cancel_futures=True)
 
     def _analyze(self, text: str, clauses: list[dict], pool) -> dict:
         from concurrent.futures import TimeoutError as FutureTimeout
         from pipeline.link import patterns
-        terms = None if self.spend_cap_reached() else pool.submit(spend.carry(self._key_terms), text)  # one ScaleDown call for the whole contract, in parallel with matching
-        if terms:
-            spend.track_pending(terms, "key_terms")
+        terms_stage, terms = (None, None) if self.spend_cap_reached() else spend.submit(pool, "key_terms", self._key_terms, text)
         emb = self._paid_embedder()
-        if not emb:
-            trace.set_run(fallback_reason=self._no_embedder_reason())
+        embedding_reason = None if emb else self._no_embedder_reason()
+        if embedding_reason:
+            trace.set_run(fallback_reason=embedding_reason)
         # Segments under 6 words are headings or bare section numbers ("12."); Legal-BERT typed 6 of 240 such fragments as a
         # flaggable type in a long test contract. Skipping them also saves CPU.
         real = [len(c["text"].split()) >= _MIN_WORDS for c in clauses]
@@ -1138,7 +1271,8 @@ class PgRepo(MemoryRepo):
                 vecs = self._embed(emb, [patterns.normalise(clauses[i]["text"]) for i in idx]) if idx else []
                 trace.set_run(path="embedding")
             except EmbeddingCreditOut:
-                trace.set_run(fallback_reason="credit_out_402")
+                embedding_reason = "credit_out_402"
+                trace.set_run(fallback_reason=embedding_reason)
                 emb = None
         if not emb:
             vec_by_idx = {}
@@ -1167,9 +1301,9 @@ class PgRepo(MemoryRepo):
         def check(cm):
             with trace.clause(cm[0]["position"]):  # set here: the worker thread has its own copy of the context
                 return self._crosscheck(cm[0]["text"], cm[1]["encoder_classification"]["label"])
-        checks = pool.map(spend.carry(check), typed)
-        for (_, m), v in zip(typed, checks):
-            m["verification"] = v
+        checks = [spend.submit(pool, "crosscheck", check, item)[1] for item in typed]
+        for (_, m), future in zip(typed, checks):
+            m["verification"] = future.result()
         unconfirmed = {}
         for i, m in enumerate(matches):
             if m and m.get("encoder_classification"):
@@ -1178,13 +1312,18 @@ class PgRepo(MemoryRepo):
                         unconfirmed[i] = m["matching_method"]
             elif _weak_and_rejected(m):
                 unconfirmed[i] = m["matching_method"]
+        reference_types = [((m.get("encoder_classification") or {}).get("label") or m.get("clause_type"))
+                           if m else None for m in matches]
         matches = [None if i in unconfirmed else m for i, m in enumerate(matches)]
         try:
-            key_terms = terms.result(timeout=15) if terms else {"ok": False, "backend": "scaledown-extract", "parties": [], "dates": [], "amounts": []}
+            key_terms = terms.result(timeout=_KEY_TERMS_WAIT_S) if terms else {"ok": False, "backend": "scaledown-extract", "parties": [], "dates": [], "amounts": []}
             kt_reason = None if terms else "spend_cap"
-        except FutureTimeout:
+        except (FutureTimeout, CancelledError) as exc:
             key_terms = {"ok": False, "backend": "scaledown-extract", "parties": [], "dates": [], "amounts": []}
-            kt_reason = "timeout"
+            kt_reason = "cancelled" if isinstance(exc, CancelledError) else "timeout"
+        finally:
+            if terms_stage is not None:
+                terms_stage.stop()
         trace.run_step("key_terms", ok=bool(key_terms.get("ok")), parties=len(key_terms.get("parties") or []), dates=len(key_terms.get("dates") or []),
                        amounts=len(key_terms.get("amounts") or []), reason=kt_reason)
         out = []
@@ -1199,22 +1338,20 @@ class PgRepo(MemoryRepo):
                 flag = {"matched": False, "message": f"Not flagged: Jev rejected Legal-BERT's clause type, and {why}."}
             else:
                 flag = {"matched": False, "message": "No known clause pattern matched this text closely enough."}
-                if i in vec_by_idx:
-                    with trace.clause(i):
-                        precs = self.retrieve_precedents(c["text"], vec=vec_by_idx[i])
-                    if precs:
-                        flag["precedents"] = precs
-            if flag.get("precedents"):
-                with trace.clause(i):
-                    trace.step("precedents", count=len(flag["precedents"]), case_names=[p["case_name"] for p in flag["precedents"]])
-            else:
-                flag.setdefault("precedents", [])
+            with trace.clause(i):
+                if not real[i]:
+                    search = _reference_result([], "not_checked", ["too_short"])
+                elif embedding_reason:
+                    search = _reference_result([], "unavailable", [embedding_reason])
+                else:
+                    search = self.search_precedents(c["text"], vec=vec_by_idx[i], clause_type=reference_types[i])
+            flag.update(search)
             out.append({
                 "position": c["position"],
                 "heading": c["heading"],
                 "text": c["text"],
                 "matched": bool(m),
-                "precedents": flag["precedents"],
+                **search,
                 "flag": flag,
             })
         return {
@@ -1239,15 +1376,12 @@ class PgRepo(MemoryRepo):
                 "dates": [d for d in r["dates"] if d.get("verbatim")],
                 "amounts": [a for a in r["amounts"] if a.get("in_source")]}
 
-    def log_spend(self, run) -> None:
-        spend.write(self.conn, run)
-
     def log_trace(self, record) -> None:
         trace.write(self.conn, record)
 
     def spend_cap_reached(self) -> bool:
-        """Hard monthly cap on all metered spend (SPEND_CAP_USD, default $10): past it, paid calls are skipped and labelled."""
-        return spend.month_to_date(self.conn) >= spend.CAP_USD
+        """Skip paid calls when known UTC-month spend reaches the threshold or its ledger is unavailable."""
+        return spend.cap_reached(getattr(self, "spend_ledger", None))
 
     def _paid_embedder(self):
         emb = self._get_embedder()
@@ -1321,22 +1455,29 @@ class PgRepo(MemoryRepo):
         from concurrent.futures import wait
 
         pool = ThreadPoolExecutor(max_workers=4)
-        f_jev = pool.submit(spend.carry(run_cls), paid(cls_jev))
-        f_sd_c = pool.submit(spend.carry(run_cls), paid(cls_sd))
-        f_sd_e = pool.submit(spend.carry(run_ext), "scaledown-extract", paid(ext_sd))
-        # Local PyTorch models run sequentially on the main/single thread to avoid CUDA contention
-        enc_res = run_cls(cls_enc)
-        rob_res = run_cls(cls_rob)
-        laya_res = run_cls(cls_laya)
-        gliner_res = run_ext("gliner2", ext_gliner)
-
-        wait([f_jev, f_sd_c, f_sd_e], timeout=18)
-        pool.shutdown(wait=False, cancel_futures=True)
+        try:
+            with spend.stage_scope("specialists"):
+                _, f_jev = spend.submit(pool, "jev", run_cls, paid(cls_jev))
+                _, f_sd_c = spend.submit(pool, "scaledown-classify", run_cls, paid(cls_sd))
+                _, f_sd_e = spend.submit(pool, "scaledown-extract", run_ext, "scaledown-extract", paid(ext_sd))
+                # Local PyTorch models run sequentially on the main thread to avoid CUDA contention.
+                enc_res = run_cls(cls_enc)
+                rob_res = run_cls(cls_rob)
+                laya_res = run_cls(cls_laya)
+                gliner_res = run_ext("gliner2", ext_gliner)
+                done, _ = wait([f_jev, f_sd_c, f_sd_e], timeout=_SPECIALISTS_WAIT_S)
+        finally:
+            pool.shutdown(wait=False, cancel_futures=True)
 
         def _take(fut, default):
-            if fut.done():
-                return fut.result()
-            return {**default, "ok": False, "error": "Timed out (>18s)", "seconds": 18.0}
+            if fut.cancelled():
+                return {**default, "ok": False, "error": "Cancelled", "seconds": 0.0}
+            if fut in done:
+                try:
+                    return fut.result()
+                except spend.AdmissionClosed:
+                    return {**default, "ok": False, "error": "Cancelled", "seconds": 0.0}
+            return {**default, "ok": False, "error": f"Timed out (>{_SPECIALISTS_WAIT_S:g}s)", "seconds": float(_SPECIALISTS_WAIT_S)}
 
         classifications = [
             {"model": "jev:jev-1.14.0", **_take(f_jev, {})},
@@ -1611,7 +1752,8 @@ class PgRepo(MemoryRepo):
 def get_repo():
     try:
         import psycopg
-        return PgRepo(psycopg.connect(config.DATABASE_URL, connect_timeout=5, autocommit=True, prepare_threshold=None))  # reads never hold a transaction open
+        conn = psycopg.connect(config.DATABASE_URL, connect_timeout=5, autocommit=True, prepare_threshold=None)
+        return PgRepo(conn, spend_ledger=spend.Ledger.postgres(config.DATABASE_URL))
     except Exception as e:  # no DB: run on SYNTHETIC seed; /health reports which repo is live
         logging.getLogger(__name__).warning("Postgres unavailable (%s); using in-memory SYNTHETIC repo", type(e).__name__)
         return MemoryRepo()

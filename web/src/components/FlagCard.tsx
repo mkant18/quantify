@@ -1,12 +1,12 @@
 import { useState, type ReactNode } from 'react'
-import { callApi, pct, usd, type ClauseTrace, type PatternDetail, type Plain, type Score } from '../api'
-import { stepLabel } from '../clientPlain'
+import { callApi, pct, usd, type ClauseTrace, type PatternDetail, type Plain, type RetrievalStatus, type Score } from '../api'
+import { readRetrievalStatus, referenceSearchText, stepLabel } from '../clientPlain'
 
 // Shown under the made-up-figures notice, never in place of it.
 const PATTERN_NOT_CAUSE = 'The figures show a pattern across contracts, not that this clause causes disputes or losses.'
 
 // Default layer: server-written plain wording, shown as given. Everything else sits one click away in <details>.
-function Layered({ plain, heading, trace, abstained, children }: { plain: Plain; heading?: string | null; trace?: ClauseTrace; abstained?: boolean; children: ReactNode }) {
+function Layered({ plain, heading, trace, abstained, referenceText, children }: { plain: Plain; heading?: string | null; trace?: ClauseTrace; abstained?: boolean; referenceText: string; children: ReactNode }) {
   const fp = trace?.sha256?.slice(0, 12)
   return (
     <article className={abstained ? 'flag abstained' : 'flag'}>
@@ -17,6 +17,7 @@ function Layered({ plain, heading, trace, abstained, children }: { plain: Plain;
       </div>
       <p className="plain-text">{plain.text}</p>
       {plain.precedent_note && <p role="note" className="muted" style={{ marginTop: 0 }}>{plain.precedent_note}</p>}
+      {referenceText && <p className="muted" style={{ marginTop: 0 }}>{referenceText}</p>}
       {plain.notice && <div role="note" className="notice-fake">{plain.notice}</div>}
       {plain.notice && <p className="pattern-note">{PATTERN_NOT_CAUSE}</p>}
       <details className="layer-detail">
@@ -62,7 +63,7 @@ function PrecedentsList({ precedents }: { precedents?: Score['precedents'] }) {
           ? p.limitations
           : typeof p.limitations === 'string' && p.limitations.trim() ? [p.limitations] : []
         return (
-        <div key={p.case_key} className="metric-box" style={{ marginBottom: '0.5rem' }}>
+        <div key={`${p.case_key}:${p.reference_clause?.clause_id ?? ''}`} className="metric-box" style={{ marginBottom: '0.5rem' }}>
           <div className="badge-row">
             <span className="badge badge-muted">
               {p.relationship === 'analogous_different_agreement' && p.different_agreement
@@ -121,15 +122,19 @@ export function FlagCard({
   res,
   heading,
   trace,
+  retrievalStatus,
 }: {
   res: Score
   heading?: string | null
   trace?: ClauseTrace
+  retrievalStatus?: RetrievalStatus
 }) {
   const [detail, setDetail] = useState<PatternDetail | null>(null)
   const [loadingProv, setLoadingProv] = useState(false)
   const [provErr, setProvErr] = useState('')
   const plain = res.plain
+  const search = readRetrievalStatus(retrievalStatus ?? res.retrieval_status ?? plain?.retrieval_status)
+  const referenceText = referenceSearchText(search, Boolean(res.precedents?.length), Boolean(plain?.precedent_note))
 
   if (!res.matched || !res.rate) {
     const msg = (
@@ -138,10 +143,11 @@ export function FlagCard({
         <PrecedentsList precedents={res.precedents} />
       </>
     )
-    if (plain) return <Layered plain={plain} heading={heading} trace={trace} abstained>{msg}</Layered>
+    if (plain) return <Layered plain={plain} heading={heading} trace={trace} referenceText={referenceText} abstained>{msg}</Layered>
     return (
       <article className="flag abstained">
         {heading && <p className="muted"><strong>{heading}</strong></p>}
+        {referenceText && <p className="muted">{referenceText}</p>}
         {msg}
       </article>
     )
@@ -353,10 +359,11 @@ export function FlagCard({
   )
 
   const head = heading ? `Section: ${heading}` : null
-  if (plain) return <Layered plain={plain} heading={head} trace={trace}>{body}</Layered>
+  if (plain) return <Layered plain={plain} heading={head} trace={trace} referenceText={referenceText}>{body}</Layered>
   return (
     <article className="flag">
       {head && <p className="muted" style={{ marginTop: 0 }}><strong>{head}</strong></p>}
+      {referenceText && <p className="muted">{referenceText}</p>}
       {body}
     </article>
   )

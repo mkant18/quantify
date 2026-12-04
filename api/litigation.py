@@ -97,14 +97,19 @@ def load_published_analogies(conn) -> list[dict]:
     if conn.execute("SELECT to_regclass('analogous_litigation_evidence')").fetchone()[0] is None:
         return []
     rows = conn.execute(
-        """SELECT e.dispute_id, e.clause_id, e.record, ci.text, ci.embedding::real[]
+        """SELECT e.dispute_id, e.clause_id, e.record, ci.text, ci.embedding::real[],
+                  CASE WHEN e.verification->>'source_url' = e.record->>'source_url'
+                            AND e.verification->>'checked_at' <> ''
+                            AND e.verification->>'source_observation' <> ''
+                       THEN e.verification->>'source_url' END,
+                  e.verification->>'record_sha256'
            FROM analogous_litigation_evidence e
            JOIN clause_instance ci ON ci.id = e.clause_id
            WHERE e.verification->>'disposition' = 'publish'
            ORDER BY e.dispute_id, e.clause_id"""
     ).fetchall()
     out = []
-    for did, cid, rec, text, emb in rows:
+    for did, cid, rec, text, emb, reviewed_url, reviewed_hash in rows:
         out.append({
             "dispute_id": did,
             "clause_id": cid,
@@ -125,6 +130,8 @@ def load_published_analogies(conn) -> list[dict]:
             "text": text,
             "embedding": emb,
             "reference_clause": {"clause_id": cid, "text": text},
+            "reviewed_source_url": reviewed_url,
+            "reviewed_record_sha256": reviewed_hash,
         })
     return out
 

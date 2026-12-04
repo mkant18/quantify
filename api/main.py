@@ -54,7 +54,9 @@ class _QuietServerErrors:
             logging.getLogger(__name__).error(
                 "Unhandled %s\n%s", type(exc).__name__, "".join(traceback.format_tb(exc.__traceback__)))
             if not started:
-                await PlainTextResponse("Internal Server Error", status_code=500)(scope, receive, send)
+                run_id = getattr(exc, "quantify_run_id", None)
+                headers = {"X-Run-Id": run_id} if run_id else None
+                await PlainTextResponse("Internal Server Error", status_code=500, headers=headers)(scope, receive, send)
 
 
 app.add_middleware(_QuietServerErrors)
@@ -63,7 +65,7 @@ app.add_middleware(_QuietServerErrors)
 @app.exception_handler(ModelUnavailable)
 def _model_unavailable(request: Request, exc: ModelUnavailable):
     content = {"detail": "A clause-type model is unavailable, so no type was guessed. Please try again later."}
-    content.update({k: getattr(exc, k) for k in ("run_id", "plain") if hasattr(exc, k)})
+    content.update({k: getattr(exc, k) for k in ("run_id", "plain", "spend", "retrieval_status") if hasattr(exc, k)})
     return JSONResponse(status_code=503, content=content)
 _repo = None
 
@@ -175,7 +177,7 @@ def _metered(route: str, fn, body: ScoreIn):
     summary = None
     model_unavailable = None
     outcome = "ok"
-    with spend.run(route) as run:
+    with spend.run(route, ledger=getattr(r, "spend_ledger", None)) as run:
         try:
             try:
                 ctx = r.trace_context()
@@ -193,15 +195,20 @@ def _metered(route: str, fn, body: ScoreIn):
                 trace.fail("unknown", exc)  # class names only, never the message
             model_unavailable = exc
             raise
-        except BaseException:
+        except BaseException as exc:
+            exc.quantify_run_id = run.id
             outcome = "error"
             raise
         finally:
-            r.log_spend(run)
-            summary = run.summary()
+            summary = run.close()
             record = run.trace.finish(run, outcome, summary)
             if model_unavailable:
                 model_unavailable.run_id, model_unavailable.plain = record["run_id"], _render(record)["run"]
+                model_unavailable.spend = summary
+                if route in ("/score", "/analyze"):
+                    model_unavailable.retrieval_status = {
+                        "result": "none", "coverage": "unavailable", "reasons": ["model_unavailable"],
+                    }
             try:
                 r.log_trace(record)
             except Exception:  # a repo double without log_trace, or a failed write: the answer still goes out
@@ -239,15 +246,11 @@ def _score(text: str):
         r = repo()
         f = r.match(text)
         trace.outcome(0, f)
-        if f is None:
-            precedents = r.retrieve_precedents(text)
-            if precedents:
-                trace.step("precedents", count=len(precedents), case_names=[p["case_name"] for p in precedents])
-                return {"matched": False, "message": "No known clause pattern matched this text closely enough.", "precedents": precedents}
-            return {"matched": False, "message": "No known clause pattern matched this text closely enough."}
-        if f.get("precedents"):
-            trace.step("precedents", count=len(f["precedents"]), case_names=[p["case_name"] for p in f["precedents"]])
-        return _format_flag(f)
+        flag = _format_flag(f) if f else {
+            "matched": False, "message": "No known clause pattern matched this text closely enough."}
+        if "retrieval_status" not in flag:
+            flag.update(r.search_precedents(text, clause_type=((f or {}).get("encoder_classification") or {}).get("label")))
+        return flag
 
 
 @app.get("/contracts/{contract_id}/litigation")

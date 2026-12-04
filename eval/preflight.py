@@ -1,0 +1,225 @@
+"""Freeze and verify isolated, exposed Quantify runs. No endpoint, inference or held-out option."""
+from __future__ import annotations
+
+import argparse
+import sysconfig
+import importlib.metadata
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+from eval import api_eval as ae
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = ROOT.parent / "wording-retrieval"
+EVIDENCE = ROOT / "docs/implementation/2026-12-04"
+RUNS = EVIDENCE / "runs"
+BASE_SHA = "db7fb366e30654240e6bc9585b12c59182503818f20c6b55ac123f56e2f40304"
+BASE_COMMIT = "e355a47e1e3d955f1c6fba1df1efa2765581ead7"
+HISTORICAL_EVALUATOR = "bb85c43d9053e7de32b64a0d6776a1b1123db64eb39638418ef89624bce258c0"
+SPLITS = ("prepare-index", "wording_dev", "extra_dev", "dev", "val")
+ENV = {**ae.SETTINGS, "CUDA_VISIBLE_DEVICES": "-1", "HF_HUB_DISABLE_TELEMETRY": "1",
+       "HF_HUB_CACHE": str(Path(ae.SETTINGS["HF_HOME"]) / "hub"),
+       "TOKENIZERS_PARALLELISM": "false", "OMP_NUM_THREADS": "4", "MKL_NUM_THREADS": "4"}
+POLICIES = ("frozen", "simple")
+DEPLOYMENT = ("requirements.txt", "vercel.json", "vercel-build.sh", ".env.example", "web/index.html",
+              "web/vite.config.ts", "web/eslint.config.js", "web/tsconfig.json", "web/tsconfig.app.json",
+              ".gitattributes", ".gitignore", "web/package-lock.json", "api/requirements.txt")
+EVAL_FILES = ("api_eval.py", "wording_eval.py", "prepare_cohort.py", "scoring.py", "preflight.py",
+              "implementation_regression.py", "manifest.json", "cohort.json", "new_queries.json",
+              "full_contracts.json", "wording_dev.json", "wording_label_overlay.json",
+              "wording_extra_dev.json", "wording_extra_dev_overlay.json")
+
+
+def write_new(path, value):
+    with path.open("x", encoding="utf-8", newline="\n") as stream:
+        json.dump(value, stream, sort_keys=True, indent=2, default=str)
+        stream.write("\n")
+
+
+def run_dir(name):
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,63}", name):
+        raise ValueError("invalid run name")
+    result = (RUNS / name).resolve()
+    if result.parent != RUNS.resolve() or ROOT != Path(ae.EVAL_ROOT).resolve():
+        raise ValueError("invalid run directory")
+    return result
+
+
+def deployment_files(root):
+    files = {name: ae.file_hash(root / name) for name in DEPLOYMENT if (root / name).is_file()}
+    for directory, pattern in (("api/models", "*"), ("web/scripts", "*.mjs"), ("eval", "*.mjs"),
+                               ("api/tests", "*.py"), ("pipeline/tests", "*.py"), ("eval", "test*.py")):
+        for path in (root / directory).rglob(pattern):
+            if path.is_file() and "__pycache__" not in path.parts:
+                files[path.relative_to(root).as_posix()] = ae.file_hash(path)
+    required = ("requirements.txt", "vercel.json", "vercel-build.sh", "web/index.html", "web/vite.config.ts")
+    if any(name not in files for name in required):
+        raise ValueError("missing build input")
+    return files
+
+
+def git_blobs(root, names):
+    records = subprocess.check_output(["git", "-C", str(root), "ls-tree", "HEAD", "-r", "-z"])
+    blobs = {}
+    for row in records.split(b"\0"):
+        if row:
+            metadata, name = row.split(b"\t", 1)
+            blobs[os.fsdecode(name)] = metadata.split()[2].decode()
+    return {name: blobs.get(name) for name in sorted(names)}
+
+
+def application(root):
+    source = ae.source_files(root)
+    runtime = deployment_files(root)
+    head = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
+    return {"root": str(root), "commit": head, "source": source, "source_sha256": ae.digest(source),
+            "build_tests_and_assets": runtime, "git_head_blobs": git_blobs(root, source.keys() | runtime.keys())}
+
+
+def evaluator():
+    from eval.prepare_cohort import RESEARCH_FILES, RESEARCH_DIR
+    paths = [ROOT / "eval" / n for n in EVAL_FILES]
+    paths.extend(RESEARCH_DIR / n for n in RESEARCH_FILES)
+    # Only named exposed overlays belong in this runner. Reserved custody stores are unreachable.
+    files = {p.relative_to(ROOT).as_posix(): ae.file_hash(p) for p in paths}
+    return {"files": files, "git_head_blobs": git_blobs(ROOT, files), "sha256": ae.digest(files)}
+
+
+def exposed(split):
+    if split not in SPLITS:
+        raise ValueError("only exposed development and validation splits are permitted")
+    if split == "prepare-index":
+        return [], []
+    if split in ("dev", "val"):
+        from eval.prepare_cohort import load_examples
+        return load_examples(split), []
+    from eval.wording_eval import _read_queries
+    query, overlay, tag = (("wording_dev.json", "wording_label_overlay.json", "dev") if split == "wording_dev"
+                           else ("wording_extra_dev.json", "wording_extra_dev_overlay.json", "extra_dev"))
+    _, _, rows, excluded = _read_queries(ROOT / "eval" / query, ROOT / "eval" / overlay, tag)
+    return rows, excluded
+
+
+def selected_examples(split, ids):
+    examples, excluded = exposed(split)
+    if len(ids) != len(set(ids)) or set(ids) - {x["id"] for x in examples}:
+        raise ValueError("unknown or duplicate exposed input")
+    selected = [x for x in examples if not ids or x["id"] in ids]
+    return selected, excluded
+
+
+def request_plan(split, ids):
+    examples, excluded = selected_examples(split, ids)
+    return {"requests": [{"id": x["id"], "group": x["group_id"], "lane": x.get("evaluation_lane"),
+                         "task": x["task"], "input_sha256": ae.digest(x["input"]),
+                         "expected_sha256": ae.digest(x["expected"]), "endpoints": ae.endpoints_for(x)}
+                        for x in examples], "quarantined": excluded}
+
+
+def safe_index(path):
+    if not path:
+        return None
+    path = Path(path).resolve()
+    if path.name != "index.npz" or path.parent.parent != RUNS.resolve() or not path.is_file():
+        raise ValueError("only an index from a completed preparation run is permitted")
+    receipt = json.loads((path.parent / "index-receipt.json").read_bytes())
+    fingerprint = ae.file_hash(path)
+    if receipt["sha256"] != fingerprint:
+        raise ValueError("prepared index differs from receipt")
+    return {"path": str(path), "sha256": fingerprint, "receipt_sha256": ae.file_hash(path.parent / "index-receipt.json")}
+
+
+def readonly_index():
+    import psycopg
+    with psycopg.connect("postgresql://quantify:quantify@localhost:5432/quantify", autocommit=True,
+                         options="-c default_transaction_read_only=on") as conn:
+        if conn.execute("SHOW transaction_read_only").fetchone()[0] != "on":
+            raise ValueError("evaluation database must be read only")
+        return ae.index_fingerprint(conn)
+
+
+def snapshot(split, ids, modes, policy, index, directory):
+    if split not in SPLITS or policy not in POLICIES or not modes or tuple(modes) != ae.parse_modes(",".join(modes)):
+        raise ValueError("invalid evaluation configuration")
+    if split == "prepare-index" and (ids or index or policy != "frozen"):
+        raise ValueError("preparation has no semantic inputs, candidate policy or existing index")
+    if policy != "frozen" and not index:
+        raise ValueError("the selected candidate requires a prepared index")
+    historical = json.loads((EVIDENCE / "baseline-integrity.json").read_bytes())
+    baseline = application(BASE)
+    if baseline["source_sha256"] != BASE_SHA or baseline["commit"] != historical["baseline_head"]:
+        raise ValueError("frozen baseline mismatch")
+    if historical["frozen_application_commit"] != BASE_COMMIT or historical["evaluator"]["sha256"] != HISTORICAL_EVALUATOR:
+        raise ValueError("historical provenance mismatch")
+    models = ae.model_fingerprints(ROOT)
+    db = readonly_index()
+    if models != historical["models"] or db != historical["index"]:
+        raise ValueError("installed model or reviewed database inventory mismatch")
+    packages = {p: importlib.metadata.version(p) for p in historical["packages"]}
+    return {"schema": 1, "directory": str(directory), "split": split, "ids": ids, "modes": modes,
+            "policy": policy, "prepared_index": safe_index(index), "baseline": baseline,
+            "candidate": application(ROOT), "historical_evaluator_sha256": HISTORICAL_EVALUATOR,
+            "frozen_application_commit": BASE_COMMIT, "evaluator": evaluator(), "database_index": db,
+            "models": models, "python": {"path": sys.executable, "version": sys.version},
+            "packages": packages, "platform": sysconfig.get_platform(), "environment": ENV,
+            "network": "loopback connections only; database read only; provider credentials removed",
+            "vectors": {"model": "Qwen/Qwen3-Embedding-0.6B", "dimensions": 1024, "normalization": "L2",
+                        "query_mode": "doc", "device": "CPU", "model_dtype": "float32", "max_tokens": 1024},
+            "plan": request_plan(split, ids)}
+
+
+def freeze(name, split, ids, modes, policy, index=None):
+    directory = run_dir(name)
+    directory.mkdir(parents=True, exist_ok=False)
+    manifest = snapshot(split, ids, modes, policy, index, directory)
+    path = directory / "manifest.json"
+    write_new(path, manifest)
+    write_new(directory / "seal.json", {"manifest_sha256": ae.file_hash(path)})
+    return path
+
+
+def verify(path):
+    path = Path(path).resolve()
+    if path.name != "manifest.json" or path.parent != run_dir(path.parent.name):
+        raise ValueError("manifest must be in an isolated run directory")
+    seal = json.loads((path.parent / "seal.json").read_bytes())
+    if ae.file_hash(path) != seal["manifest_sha256"]:
+        raise ValueError("manifest digest mismatch")
+    expected = json.loads(path.read_bytes())
+    index = expected["prepared_index"]
+    current = snapshot(expected["split"], expected["ids"], expected["modes"], expected["policy"],
+                       index["path"] if index else None, path.parent)
+    frozen_head = expected["candidate"]["commit"]
+    observed_head = current["candidate"]["commit"]
+    if frozen_head != observed_head:
+        # Evidence publication advances HEAD. Only documented evidence-only descendants can
+        # replay the freeze; every application, evaluator, test, asset and config byte still matches.
+        ancestor = subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor",
+                                   frozen_head, observed_head], check=False)
+        changed_paths = subprocess.check_output(["git", "-C", str(ROOT), "diff", "--name-only",
+                                                 frozen_head, observed_head], text=True).splitlines()
+        if ancestor.returncode or any(p != "task-state.md" and not p.startswith("docs/implementation/")
+                                      for p in changed_paths):
+            raise ValueError("candidate HEAD differs outside evidence-only descendants")
+        current["candidate"]["commit"] = frozen_head
+    if current != expected:
+        changed = [k for k in current.keys() | expected.keys() if current.get(k) != expected.get(k)]
+        raise ValueError("preflight mismatch: " + ", ".join(sorted(changed)))
+    return expected
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run", required=True)
+    parser.add_argument("--split", required=True, choices=SPLITS)
+    parser.add_argument("--ids", default="")
+    parser.add_argument("--modes", default="embedding")
+    parser.add_argument("--policy", choices=POLICIES, default="frozen")
+    parser.add_argument("--index", type=Path)
+    args = parser.parse_args()
+    print(freeze(args.run, args.split, args.ids.split(",") if args.ids else [], list(ae.parse_modes(args.modes)),
+                 args.policy, args.index))

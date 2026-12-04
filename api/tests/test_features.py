@@ -515,6 +515,7 @@ def _analysis_repo(monkeypatch, label="Cap On Liability"):
             return np.ones((len(texts), 4), dtype=np.float32)
 
     r._embedder = Emb()
+    monkeypatch.setattr(r, "_published_analogies", lambda: [])
     monkeypatch.setattr(r, "_match_vec", lambda text, v, corroborate=True: {**_flag(), "encoder_classification": {"label": label, "score": 0.9, "backend": "stub"},
                                                                           "matching_method": "embedding", "unusual_wording": False, "verification": None})
     return r, embedded

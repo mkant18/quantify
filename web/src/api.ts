@@ -29,8 +29,39 @@ export type AlternativePattern = {
 }
 
 // Written by the server (api/plain.py); the browser shows it as given.
-export type Plain = { headline: string; confidence: string | null; text: string; notice: string | null; precedent_note?: string | null }
-export type PlainRun = { headline: string; text: string; next?: string }
+export type Plain = { headline: string; confidence: string | null; text: string; notice: string | null; precedent_note?: string | null; retrieval_status?: RetrievalStatus }
+export type PlainRun = { headline: string; text: string; next?: string | null }
+
+export type RetrievalStatus = {
+  result: 'found' | 'none'
+  coverage: 'complete' | 'partial' | 'not_checked' | 'unavailable'
+  reasons: string[]
+}
+
+export type AccountingStatus = 'complete' | 'pending' | 'unknown' | 'unavailable'
+export type SpendSnapshot = {
+  run_id: string
+  cost_usd: number
+  calls: number
+  by_model: {
+    provider: string
+    model: string
+    calls: number
+    input_tokens: number
+    output_tokens: number
+    cost_usd: number
+    cost_basis: 'reported' | 'list_price' | 'partial' | 'unpriced'
+  }[]
+  cost_complete?: boolean
+  accounting_status?: AccountingStatus
+  attempts?: number
+  pending_attempts?: number
+  unknown_attempts?: number
+  pending_stages?: string[]
+  unknown_stages?: string[]
+}
+
+export type AccountingSummary = { status: AccountingStatus; knownCost: number | null }
 
 export type TraceStep = { step: string; result?: string; why?: string; ms?: number; [k: string]: unknown }
 export type TraceOutcome = {
@@ -57,7 +88,9 @@ export type Trace = {
   run_id: string
   route?: string
   outcome?: string
-  error?: string | null
+  error?: { class: string; stage: string; cause_class: string | null; status: number | null } | null
+  path?: string | null
+  fallback_reason?: string | null
   contract?: { id: string | null; part: number | null; parts: number | null }
   ms_total?: number
   run_steps?: TraceStep[]
@@ -113,6 +146,8 @@ export type Score = {
   verification?: { status: 'verified' | 'divergent' | 'single_model'; summary: string; votes?: Record<string, string>; held_out_accuracy?: number } | null
   unusual_wording?: boolean
   precedents?: PrecedentMatch[]
+  retrieval_status?: RetrievalStatus
+  spend?: SpendSnapshot
 }
 
 export type SpecialistClassification = {
@@ -152,6 +187,7 @@ export type SpecialistsResponse = {
     dates_total: number
   }
   note?: string
+  spend?: SpendSnapshot
 }
 
 export type AnalyzedClause = {
@@ -160,6 +196,7 @@ export type AnalyzedClause = {
   text: string
   matched: boolean
   flag: Score
+  retrieval_status?: RetrievalStatus
   plain?: Plain
   trace?: ClauseTrace
 }
@@ -168,6 +205,9 @@ export type AnalyzeResponse = {
   plain_run?: PlainRun | null
   trace?: Trace
   run_ids?: string[]
+  spend?: SpendSnapshot
+  spend_runs?: SpendSnapshot[]
+  accounting?: AccountingSummary
   total_clauses: number
   flagged_count: number
   abstained_count: number
@@ -326,7 +366,7 @@ export async function callApi<T>(path: string, body?: unknown): Promise<T> {
     body: body === undefined ? undefined : JSON.stringify(body),
   })
   if (!r.ok) {
-    let body: { detail?: unknown; run_id?: unknown; plain?: unknown } = {}
+    let body: { detail?: unknown; run_id?: unknown; plain?: unknown; spend?: unknown } = {}
     try {
       const j = await r.json()
       if (j && typeof j === 'object') body = j
@@ -337,6 +377,7 @@ export async function callApi<T>(path: string, body?: unknown): Promise<T> {
       detail: typeof body.detail === 'string' ? body.detail : undefined,
       plain: body.plain && typeof body.plain === 'object' ? (body.plain as PlainRun) : undefined,
       runId: typeof body.run_id === 'string' ? body.run_id : undefined,
+      spend: body.spend,
     })
   }
   return r.json()
@@ -348,7 +389,8 @@ export class ApiError extends Error {
   detail?: string
   plain?: PlainRun
   runId?: string
-  constructor(status: number, statusText: string, extra: { detail?: string; plain?: PlainRun; runId?: string } = {}) {
+  spend?: unknown
+  constructor(status: number, statusText: string, extra: { detail?: string; plain?: PlainRun; runId?: string; spend?: unknown } = {}) {
     super(`${status} ${statusText}`) // same text as before, so "401" checks still hold
     this.name = 'ApiError'
     this.status = status

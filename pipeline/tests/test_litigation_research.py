@@ -24,6 +24,24 @@ def setup_contract(db, external_id):
     return db.execute("INSERT INTO contract (source_id,external_id) VALUES (%s,%s) RETURNING id", (sid, external_id)).fetchone()[0]
 
 
+def test_direct_client_role_cannot_rewrite_reviewed_evidence(db):
+    # Role and grants roll back with the scratch schema; no persistent user changes.
+    db.execute("CREATE ROLE quantify_evidence_test_client NOLOGIN")
+    db.execute("GRANT USAGE ON SCHEMA scratch TO quantify_evidence_test_client")
+    tables = ('contract_litigation_research', 'contract_litigation_evidence', 'analogous_litigation_evidence')
+    for table in tables:
+        db.execute(f"GRANT ALL ON scratch.{table} TO quantify_evidence_test_client")
+    cid = setup_contract(db, "rls-contract")
+    record = observation(cid, "candidate_match")
+    ingest(db, [record], [], "rls-test")
+    db.execute("SET LOCAL ROLE quantify_evidence_test_client")
+    for table in tables:
+        assert db.execute(f"SELECT count(*) FROM scratch.{table}").fetchone()[0] == 0
+        assert db.execute(f"DELETE FROM scratch.{table}").rowcount == 0
+    db.execute("RESET ROLE")
+    assert db.execute("SELECT count(*) FROM contract_litigation_research").fetchone()[0] == 1
+
+
 def test_candidate_never_becomes_actual_litigation_and_claim_never_paid(db):
     cid = setup_contract(db, "agreement-v1")
     record = observation(cid, "candidate_match")

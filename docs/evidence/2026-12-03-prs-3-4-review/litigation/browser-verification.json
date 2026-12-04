@@ -1,0 +1,8 @@
+{
+  "ok": true,
+  "app": "http://127.0.0.1:5191",
+  "api": "http://127.0.0.1:8022",
+  "researched": 510,
+  "actual_contract_links": 14,
+  "page_errors": []
+}

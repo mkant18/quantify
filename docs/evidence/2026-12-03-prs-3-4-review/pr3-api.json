@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "repo": "postgres",
+    "disputes_total": 1222037,
+    "actual_contract_links": 14,
+    "relationship_counts": {
+      "bankruptcy_administration": 2,
+      "private_settlement": 2,
+      "court_litigation": 7,
+      "private_termination": 2,
+      "arbitration": 1
+    },
+    "expanded_search_contracts": 510,
+    "federal_contracts_checked": 510,
+    "research_contracts_total": 510,
+    "litigation_research": {
+      "verified_match": 12,
+      "candidate_match": 10,
+      "no_public_match_found": 488
+    },
+    "analogous_cases": 17,
+    "analogous_clause_links": 20,
+    "analogous_contracts": 12
+  },
+  "nodes": 732,
+  "edges": 1179,
+  "published_comparisons_match_review": 20,
+  "judicial_text_hashes_match": 17,
+  "preserved_table_counts": {
+    "outcome": 1220524,
+    "attribution": 18,
+    "estimate": 957,
+    "dispute_contract": 14
+  },
+  "scope": "Software/evidence consistency; not proof of legal truth, complete precedent coverage, payment beyond source reports or absence."
+}

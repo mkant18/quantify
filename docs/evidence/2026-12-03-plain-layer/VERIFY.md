@@ -1,14 +1,16 @@
 # Review packet: plain layer and run trace (2026-12-03)
 
-Branch `plain-layer-run-trace`, base `e216b2c` (origin/main), code head `5a67543`. **27 pass, 2 partial, 0 not run,
+Branch `plain-layer-run-trace`, base `e216b2c` (origin/main), code head `829e4bf`. **27 pass, 2 partial, 0 not run,
 0 fail** (29 claim rows). The reading test at this head is 3 of 3 (R15, section 8); the launcher's same test at
 `eafff3f` got 2 of 3, which is why the contract view changed. The partials: the "Fairly high", "Low" and "Very low" confidence levels were not seen in a
 browser ("Moderate" was seen locally and "High" live); and the offline print fixes were checked by reading and
 compiling (the skip message was also seen once), not by a committed test.
 
-`5a67543` is the last commit that touches code, tests or scripts (`git diff eafff3f 5a67543` outside this folder:
-`web/src/App.tsx` and `web/scripts/verify-plain.mjs`). Every commit after `5a67543` is this packet only. Production
-runs this code: it was redeployed from `5a67543` at 02:06 UTC (section 11, step 5).
+`829e4bf` is the last commit that touches code, tests or scripts. It adds one test only
+(`api/tests/test_trace_api.py`); the last commit that changes what is deployed is `5a67543` (`web/src/App.tsx`, with
+its check in `web/scripts/verify-plain.mjs`). Every commit after `829e4bf` is this packet only. Production runs the
+deployed code of this head: it was redeployed from `5a67543` at 02:06 UTC (section 11, step 5), and `api/tests` is
+not part of a deploy.
 
 Release (section 11), each step done after Michael's yes on 2026-12-04 UTC: migration 0009 applied to hosted Supabase
 and confirmed there; production deployed by CLI from this worktree; one paid live `/analyze` run and its stored row
@@ -19,7 +21,9 @@ This packet replaces the one written at `119fe08`. Since then a second pass (sec
 work, reworded the plain texts, changed the contract view, fixed five log lines, then (wave 2b) fixed the offline
 prints, then (wave 2c) stopped an unhandled API error from reaching the server's traceback with its text, then
 (wave 2d) added two lines to the top of the contract view, after the launcher's stricter reading test failed on that
-screen (section 8). Every check below was rerun on `5a67543`, with both local APIs restarted on that head first.
+screen (section 8). Every check below was rerun on `5a67543` by the orchestrator, with both local APIs restarted on that head first, and
+then again on the final head `829e4bf` by the launcher, with both local APIs and the web app freshly started on that
+head (section 12). The images and `scenario-results.json` in this folder are from the launcher's run.
 
 ## 1. Request
 
@@ -87,7 +91,7 @@ Requirements derived from the request and the approved design:
 | R9 | One row per run is written; concurrent requests on the shared connection lose none; a failed write never fails the request | `pipeline/tests/test_trace.py` (thread test, write-failure test), `test_trace_api.py`; scenario G | n/a | pass (local Postgres). Scenario G found 14 rows for the 14 run ids the browser saw (counts in `scenario-results.json`; the script itself asserts only that rows exist and hold no clause text). A grep of both API logs by hand found no "trace write failed" line |
 | R10 | Rows for one contract are found by contract id with their part numbers | `test_trace_api.py`; scenario G `query_by_contract_id` returns parts 1 to 4 of the failed contract, part 3 `model_unavailable` | n/a | pass |
 | R11 | Flagging, thresholds and existing strings are unchanged | the 210 pre-existing tests all pass; hunk-by-hunk audit of `api/repo.py` (section 9); since `119fe08` the only changes to `api/repo.py` and `pipeline/` code are the five log lines and the thirteen offline print lines of `4c87dc5`; `api/main.py` gained only the wave 2c middleware (`eafff3f`), which changes logging and not the response; `5a67543` touches only `web/src/App.tsx` (two fixed lines of text in the contract view, no number) and the browser check | n/a | pass |
-| R12 | 380 passed, 0 skipped at `5a67543` (210 on base, 334 at `119fe08`, 379 at `4c87dc5`, 380 at `eafff3f`); chunk checks, plain check, build and lint pass | commands in section 7 | n/a | pass |
+| R12 | 381 passed, 0 skipped at `829e4bf` (210 on base, 334 at `119fe08`, 379 at `4c87dc5`, 380 at `eafff3f` and `5a67543`); chunk checks, plain check, build and lint pass | commands in section 7 | n/a | pass |
 | R13 | No dependency, lockfile or config file changed | `git diff --name-only e216b2c 5a67543` lists no package, lock, requirements or config file; the only migration is 0009 | n/a | pass |
 | R14 | Guide, decisions row 46 and cross-reference exist | scenario G runs two of the guide's five queries; the other three were run by hand at `119fe08` and not repeated (the guide is unchanged since) | n/a | pass |
 | R15 | A reader with no context answers 3 of 3 correctly | section 8 | n/a | pass at `5a67543`: 3 of 3 on the third test (launcher, answer key set beforehand, a free summary and four fixed questions per screen). History: first test 3 of 3 with three looser questions and the orchestrator's own grading; second test (launcher, at `eafff3f`, same method as the third) 2 of 3, the contract screen failed; wave 2d is the fix. The reader is a small model reading the page's text, not a person looking at the page |
@@ -97,7 +101,7 @@ R16 was checked by reading the strings; there is no automated check.
 
 ## 3. Screenshots
 
-All from `web/scripts/verify-plain.mjs` against the local build at `5a67543`, in one run (`ok: 10 scenarios passed`, no
+All from `web/scripts/verify-plain.mjs` against the local build at `829e4bf`, the launcher's run at 02:15 UTC, in one run (`ok: 10 scenarios passed`, no
 rerun needed). Images 01, 02 and 05 came out byte-identical to the run at `eafff3f`; 03, 04, 06, 07 and 08 differ in
 bytes (04, 07 and 08 show the two new lines above the tiles; 03 and 06 show new run references and timings); the five
 were viewed again. The new scenario N (nothing flagged) takes no screenshot; the text it saw is in
@@ -182,10 +186,11 @@ They fail at import because the feature does not exist on base; that is a weaker
 thread test in `pipeline/tests/test_trace.py` has true red-green proof (it failed on the first write implementation and
 passes after commit 434979b).
 
-On the branch at `5a67543`:
+On the branch at `829e4bf` (the launcher's run, section 12; the orchestrator's run at `5a67543` gave 380 passed and the
+same other lines):
 
 ```
-380 passed in 44.06s          (base e216b2c: 210 passed; 119fe08: 334 passed; 4c87dc5: 379 passed; eafff3f: 380 passed; no skip lines in any run)
+381 passed in 49.01s          (base e216b2c: 210 passed; 119fe08: 334 passed; 4c87dc5: 379 passed; eafff3f and 5a67543: 380 passed; no skip lines in any run)
 chunk self-check ok
 chunk edge self-check ok
 plain self-check ok
@@ -253,7 +258,7 @@ Not verified:
   (section 11). The anon and authenticated roles hold the usual Supabase table grants, as on `spend_event`; with RLS
   on and no policy they see no rows, but that rests on RLS alone.
 - Production: checked by `/api/health`, the served bundle and one `/analyze`. `/score`, `/specialists`, a long
-  contract in several parts and a failed part were not tried live. The Vercel function log was not read; the stored
+  contract in several parts and a failed part were not tried live. The Vercel runtime log was read for the paid run only (section 12); the stored
   row shows the trace write succeeded for the one run.
 - The "Fairly high", "Low" and "Very low" levels were not seen in a real browser. Unit tests only.
 - The live extraction listed no parties for a contract that names two. That is the extractor's own output, which this
@@ -267,7 +272,8 @@ Not verified:
 - The paid live check ran on the first production build (code `4c87dc5`); it was not repeated on the two later
   builds (code `eafff3f`, then `5a67543`), because one paid check was agreed. The later builds differ from the first
   only in how an unhandled error is logged and in the two lines at the top of the contract view. What the Vercel Python runtime itself
-  prints on a 500 was not observed, before or after: the function log was not read. The local check used uvicorn
+  prints on a 500 was not observed, before or after: no 500 has happened in production and none was provoked. The
+  runtime log of the paid run was read (section 12). The local check used uvicorn
   through the same `api/index.py` entry.
 - `worker/embed_app.py` (a separate FastAPI app, the embedding worker) has no such guard: an unhandled error there
   still reaches its server's traceback with the exception text. It was in the wave 2b grep for prints and logging
@@ -657,3 +663,69 @@ each refactored condition is the same expression as before, the only numbers on 
 logging call in the served path passed all seven of its criteria; it could not run commands, and it noted that the
 "response already started" branch of the new middleware has no test and that third-party library logging was not
 checked.
+
+## 12. Final head: the launcher's own runs (`829e4bf`, 2026-12-04 02:12 to 02:20 UTC)
+
+Everything in this section was run by the launcher, not taken from a report.
+
+**The missing test.** The independent review of the wave 2c fix noted that the "response already started" branch of
+`_QuietServerErrors` had no test. `829e4bf` adds
+`test_unhandled_error_after_the_response_started_sends_nothing_more_and_logs_no_text`: an inner app sends the start
+and one body message and then raises with a canary message. The guard must not raise, must send nothing more, and must
+log one record with the class name and frames and no canary; a non-http scope must pass straight through. With
+`if not started:` changed to `if True:` the test fails ("Left contains 2 more items, first extra item:
+'http.response.start'"), and passes with the line restored. Test file only; nothing deployed changes.
+
+**Checks on `829e4bf`.**
+
+```
+381 passed in 49.01s                 (pytest -q -rs api/tests pipeline/tests; no skip lines)
+chunk self-check ok
+chunk edge self-check ok
+plain self-check ok
+✓ built in 117ms                     (npm run build; dist/assets/index-BTbJtNKW.js, the file production serves)
+verify-plain.mjs  02:15:17 to 02:15:32
+PASS A, B, C, D, N, E, F, H, Z, G
+ok: 10 scenarios passed              (exit 0, one run)
+```
+
+The browser run used a keyless shell (no provider key or Vercel variable set, no `.env` file in the worktree) and the
+local Docker Postgres, with the healthy API on 8011, the API with an unreachable embedding URL on 8013 and the web app
+on 5193, all started on `829e4bf` for this run and stopped after it. Scenario G read 14 stored rows for the 14 run ids
+the browser saw and found none of 17 text prefixes in them. Neither API log from the run has an "Unhandled",
+"Traceback" or "trace write failed" line, or any of five words from the test clauses.
+
+**Images.** 01, 02 and 07 came out byte-identical to the committed files, which the launcher had opened. 03, 04, 05,
+06 and 08 were compared pixel by pixel with the committed files: 03 differs only in the step timings and run
+reference lines, 06 only in the reference line, 04 and 08 only at the "Analyze full contract" button, 05 only in the
+text box and button area. 04 and 05 from this run were opened again and match their captions.
+
+**The 500 path on a real server.** A local uvicorn server serving the Vercel entry (`api/index.py`), with a route
+made to raise `RuntimeError` with a canary message: the response was 500, `text/plain; charset=utf-8`,
+`content-length: 21`, body `Internal Server Error`; the server log held the canary on 0 lines and one "Unhandled
+RuntimeError" record with stack frames. (The script is not committed; it sits in the session's scratch folder.)
+
+**Production's runtime log for the paid run.** `vercel logs runtime --deployment dpl_5XKv1eSDhxTRipUEsPe835zuAgAS
+--since 2026-12-04T01:17:00Z --until 2026-12-04T01:42:00Z --json`: 60 records, all level info: 55 on `/api/health`
+(dependency install lines at cold start and one onnxruntime telemetry warning) and 5 on `/api/analyze`, the paid run.
+Those five are `HTTP Request: POST <url> "HTTP/1.1 200 OK"` lines from the HTTP client: three to
+`https://api.typesafe.ai/v1/systemone`, one to `https://openrouter.ai/api/v1/chat/completions`, one to
+`https://ai-gateway.vercel.sh/v1/embeddings`. A search of all 60 records for 16 words and phrases from the contract,
+`Traceback`, a `postgres://` URL, `password`, `Bearer ` and an `sk-` key found nothing. So for the one real run, no
+log line held clause text, a heading, key terms, exception text or a secret; the provider URLs carry no query string.
+What production prints on a 500 is still unobserved, because none has happened.
+
+## 13. The commit that holds this section is the final head
+
+Each time a run is written into this packet, the commit that records it moves the head one step past the run. To end
+that, this commit is the last one. After it, on this exact commit with a clean working tree, the launcher runs once
+more: pytest, the three check scripts, the build, `verify-plain.mjs` (writing its images and results to a scratch
+folder outside the repository, so the tree stays clean) and a fresh reading test with the method of section 8 on the
+`samples.reading` text of that run. Those results are in the session record and in the launcher's final report to
+Michael, not in this file; nothing is committed after this section. If one of those runs had failed, this section
+would have been followed by another commit saying so.
+
+What stays unobserved whatever is run locally: what production prints when an unhandled error happens there. None has
+happened, and causing one on purpose in production was not done and would need Michael's yes. The guard that keeps the
+exception from leaving the app is covered by two tests (response not started, response started), by a run on a real
+local server through the Vercel entry point, and by an independent read-only review of the code.

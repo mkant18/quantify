@@ -1,4 +1,5 @@
 """Run trace and plain-language text in the API responses and in run_trace (unit U4)."""
+import asyncio
 import json
 import logging
 import re
@@ -156,6 +157,39 @@ def test_unhandled_error_is_a_plain_500_and_logs_no_exception_text(pgc, monkeypa
     assert CANARY not in caplog.text + out.out + out.err
     (row,) = rows(conn)
     assert row[5] == "error" and CANARY not in json.dumps(row[8])
+
+
+def test_unhandled_error_after_the_response_started_sends_nothing_more_and_logs_no_text(caplog, capsys):
+    sent, seen = [], []
+
+    async def inner(scope, receive, send):
+        seen.append(scope)
+        if scope["type"] != "http":
+            return
+        await send({"type": "http.response.start", "status": 200, "headers": []})
+        await send({"type": "http.response.body", "body": b"part", "more_body": True})
+        raise RuntimeError(CANARY)
+
+    async def receive():
+        return {"type": "http.request", "body": b"", "more_body": False}
+
+    async def send(message):
+        sent.append(message)
+
+    mw = main._QuietServerErrors(inner)
+    with caplog.at_level(logging.ERROR, logger="api.main"):
+        asyncio.run(mw({"type": "http", "method": "GET", "path": "/", "headers": []}, receive, send))
+        assert [m["type"] for m in sent] == ["http.response.start", "http.response.body"]
+        assert sent[1]["body"] == b"part"
+        (rec,) = [x for x in caplog.records if x.name == "api.main" and x.levelno == logging.ERROR]
+        assert "RuntimeError" in rec.getMessage() and any('File "' in ln for ln in rec.getMessage().splitlines())
+        out = capsys.readouterr()
+        assert CANARY not in caplog.text + out.out + out.err
+        # A non-http scope goes straight through: same scope object, nothing logged.
+        caplog.clear()
+        lifespan = {"type": "lifespan"}
+        asyncio.run(mw(lifespan, receive, send))
+    assert seen[-1] is lifespan and not caplog.records and len(sent) == 2
 
 
 def test_failing_trace_write_never_fails_the_request(pgc, monkeypatch):

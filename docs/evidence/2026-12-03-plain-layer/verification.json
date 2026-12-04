@@ -2,7 +2,7 @@
   "date": "2026-12-03",
   "branch": "plain-layer-run-trace",
   "base": "e216b2c",
-  "head": "5a67543 (the last commit that touches code, tests or scripts); the packet itself is committed after it. Production runs eafff3f and does not have the wave 2d change.",
+  "head": "829e4bf (the last commit that touches code, tests or scripts; a test-only commit). Deployed code last changed at 5a67543. The packet itself is committed after it",
   "note": "Screenshots and scenario-results.json are from one run of web/scripts/verify-plain.mjs on the code at 5a67543, with both local APIs restarted at that head. Keyless local stack: no paid model call (responses report cost_usd 0, calls 0), no hosted database. Images 01, 02 and 05 are byte-identical to the run at eafff3f. Image 09 and live-check.json are from the live run of section 11 and were not retaken.",
   "not_done": [
     "PR 4 is not merged (Michael's to do)"
@@ -253,5 +253,18 @@
       "new_lines_in_bundle": 2,
       "paid_requests_to_this_build": 0
     }
+  },
+  "launcher_final_runs_at_829e4bf": {
+    "utc": "2026-12-04T02:12Z to 02:20Z",
+    "pytest": "381 passed, 0 skipped (49.01s)",
+    "check_chunk": "ok",
+    "check_chunk_edges": "ok",
+    "check_plain": "ok",
+    "build": "ok (index-BTbJtNKW.js)",
+    "verify_plain": "ok: 10 scenarios passed, exit 0, one run, 02:15:17 to 02:15:32, servers freshly started on 829e4bf",
+    "api_logs": "no Unhandled, Traceback or trace-write-failed line; no test-clause words",
+    "hand_check_500_via_api_index": "500 text/plain 'Internal Server Error'; canary on 0 log lines; one 'Unhandled RuntimeError' record",
+    "vercel_runtime_log_paid_run": "60 records, 5 on /api/analyze, all HTTP client request lines to provider URLs with 200 OK; no clause text, traceback or secret",
+    "new_test": "test_unhandled_error_after_the_response_started_sends_nothing_more_and_logs_no_text; fails with the started check removed"
   }
 }

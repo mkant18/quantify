@@ -1,4 +1,2 @@
-# Research evidence and source-text hashes must survive checkout on every platform.
-docs/research/litigation-2026-12-03/** -text
-# run by sh on Vercel (Linux), also when uploaded from a Windows checkout by the CLI
-*.sh text eol=lf
+# Keep frozen corpus shard hashes stable across Windows and Unix checkouts.
+benchmarks/contracts/**/*.jsonl text eol=lf

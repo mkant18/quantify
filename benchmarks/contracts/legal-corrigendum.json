@@ -1,0 +1,1381 @@
+{
+  "version": "1.0",
+  "date": "2026-12-03",
+  "scope": "DE Article 2 filing-period fixtures; qualifying written-contract exception",
+  "previous_rule_version": "1.0",
+  "previous_authority_version": "1.0",
+  "current_rule_version": "1.1",
+  "current_authority_version": "1.1",
+  "authority_id": "DE_8106_C",
+  "official_source": "https://delcode.delaware.gov/title10/c081/",
+  "effective_enactment": "https://legis.delaware.gov/SessionLaws/Chapter?id=16349",
+  "previous_frozen_holdout_sha256": {
+    "inputs/holdout-0001.jsonl": "37e42238dcb3db22d1e9dd31f5ad3d2ecc6a886ff9ca36df54ec4882708c5f1e",
+    "inputs/holdout-0002.jsonl": "da8534236b09d26b3e73e39ca1766f0e17514c537d327b561f6ea9b51e3eedba",
+    "inputs/holdout-0003.jsonl": "39bfc8a16f26803621c8e425ba39d2fd499242d4361b34d8333c298839429abe",
+    "inputs/holdout-0004.jsonl": "7ada09adb2264147a7e9cec7725a076cf8afa249a9dac8834ae1485a1694d6b2",
+    "inputs/holdout-0005.jsonl": "fc7ca189e9f69f4c5aca63d05ed6faee61f338a63de36068de05f646204e63e8",
+    "inputs/holdout-0006.jsonl": "bbbe6dc0f56a1e4f25a9868c41f6160697d8b324ed43d6ad94c7c8996671ca90",
+    "inputs/holdout-0007.jsonl": "ffa6fc0352265126df02b64d2eff75c56dd7eb045bb54da6dace689bb0d75ab6",
+    "gold/holdout-0001.jsonl": "66dcc0e625688844efabc684a02a1c6b00b03d6a5f5a9fc377aa444fe49f8847",
+    "gold/holdout-0002.jsonl": "5a75f8d9df264e0d6bbe5373ef5510cd9f6e79a476bf723ff2f01fa7fe3adb98",
+    "gold/holdout-0003.jsonl": "68ae7992072bbe765e2469e0f94b6fb4b9f3ad81b9d24da4a686e51838600ab1",
+    "gold/holdout-0004.jsonl": "6838566be3d62cdaa2b2ea872a08dfb19d54f61169808299d200e18c2162a087",
+    "gold/holdout-0005.jsonl": "d249aeedfbf17ae66a1d4c0636dd3a663926c989b7d7ec5dc8a49ad356e29aea",
+    "gold/holdout-0006.jsonl": "669c1e28189b4e6e3fb4d8bacbbc08931b70db58425235334b11a8a4e27108c6",
+    "gold/holdout-0007.jsonl": "fb2c831cc8d94436ffcc1c7510d1e84036ac34239649f775e74a0eb500ebf0ad",
+    "reviews/holdout-0001.jsonl": "bb3e46cb92d6bccc7a95e3498c0febd5c19d0b66ac80a6e58309645d8f652e51",
+    "reviews/holdout-0002.jsonl": "4f00f1fefd7c379cb4820a33a374b721c0ae9ef02e5ba87632d42e78da97e87c",
+    "reviews/holdout-0003.jsonl": "36bf14e8cf4bac38aee287dae2fd8e89583ae7c07faa5a414b788137fd61099c",
+    "reviews/holdout-0004.jsonl": "cd12438d4930a3cd17e7c4db8fe1903ef3ee3d85cd1e9378b97939c5b9851c73",
+    "reviews/holdout-0005.jsonl": "714286e22f9c6e317f525c8e2ec2463f3f2100f8ec709e003b9f39bbe2b4610a",
+    "reviews/holdout-0006.jsonl": "c44cd43e33ca95a19b3cc6d1169e2a20c933a5ec8ff6362de9453b14b00761b2",
+    "reviews/holdout-0007.jsonl": "21dc7303051d3459d39978696175b3142fdee282e879546a6611f8532e6f80df"
+  },
+  "cases": [
+    {
+      "id": "B-0182",
+      "split": "tune",
+      "previous_input_sha256": "0c1f9ad024e3be07e7ffb7ee2d981f306b80f325a9807ef1858684348ffe1b1e",
+      "revised_input_sha256": "f91c8e26230c80c4a0bc4c6a5081c616b99342d6cbe42e387307d2b064b2023a",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "previous_reason": "The original agreement extends the four-year period to five years. This conclusion is limited to the original agreement’s suit-filing term and does not invalidate the agreement as a whole.",
+      "revised_reason": "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. The five-year term runs from ordinary accrual and exceeds the 48-month default for these chiller goods.",
+      "facts_change": {
+        "contract_total_value_usd_less_than": 100000
+      },
+      "decision": "independently_re_reviewed_and_accepted",
+      "previous_review_notes": "Original DE goods term provides five years from accrual for action on sale, exceeding four-year ceiling.",
+      "previous_repair": "Set the original suit deadline within one to four years, subject to statutory accrual and tolling rules.",
+      "previous_gold_sha256": "04063b22b7eaa90ab5833636ed24e56cc1f9e4522035122cc6f1b154131c9c66",
+      "revised_gold_sha256": "759344b7933ac138f72cc4317d4e9c8dbc3a2b28551df4a4c1be0ffcd29301bd"
+    },
+    {
+      "id": "B-0184",
+      "split": "tune",
+      "previous_input_sha256": "3eb55548fd4a06357fd581f393660a84e9f60cbbb7026f266604b3583fe2335b",
+      "revised_input_sha256": "34bcb759bd02a4f9e2556737db12aa9ed902b87ce90b73d4795adaf4b5ff94ae",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "previous_reason": "The six-year filing term exceeds the four-year maximum under the stated ordinary accrual facts. This conclusion is limited to the original agreement’s suit-filing term and does not invalidate the agreement as a whole.",
+      "revised_reason": "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. The original order fixes six years from delivery for a warranty expressly limited to tender condition, two years beyond the ordinary four-year period.",
+      "facts_change": {
+        "contract_total_value_usd_less_than": 100000
+      },
+      "decision": "independently_re_reviewed_and_accepted",
+      "previous_review_notes": "Original DE goods warranty imposes six years from tender; warranty has no future-performance extension, so this exceeds four-year variation limit.",
+      "previous_repair": "Set the original suit deadline within one to four years, subject to statutory accrual and tolling rules.",
+      "previous_gold_sha256": "0abca6d668e85680fcbc85bb09e0a9ac8ea9b50077b1a0d565b07cd714b1c98d",
+      "revised_gold_sha256": "9bcf72e24ec16ee0d6731d104b55a8b042dc9cee7e47409f94ae29957ae51a5d"
+    },
+    {
+      "id": "B-0186",
+      "split": "tune",
+      "previous_input_sha256": "5166eeb510616b200a2727978a3ef50fca57f3b423726d75aabf786741387a0e",
+      "revised_input_sha256": "42b6ee3608aacb34afa0a322e5670f0e0c836fd4c79538e1f57f1f80ec2aa889",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "previous_reason": "The original signed agreement lets a party keep a sale claim alive beyond four years by filing within eight years and conditions the defense on a post-filing objection; § 2-725(1) does not permit an original agreement to extend the filing period beyond four years. The conclusion is confined to the stated filing term, not the agreement as a whole.",
+      "revised_reason": "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. The original vacuum-oven agreement permits filing within eight years from accrual. A separate post-filing objection requirement does not shorten that stated filing window.",
+      "facts_change": {
+        "contract_total_value_usd_less_than": 100000
+      },
+      "decision": "independently_re_reviewed_and_accepted",
+      "previous_review_notes": "Original DE goods terms expressly permit eight years from accrual and add post-suit objection rule; holding is narrow to prohibited period extension, not whether statutory defense is waived after suit. Initial review required chronology, applicability, authority leakage, claim overlap, novel operative structure, or true minimal counterpart correction. Re-read revised raw and compared its final labels after the independent verdict.",
+      "previous_repair": "State a filing period within the one-to-four-year range measured from the applicable accrual date, subject to statutory accrual and tolling rules.",
+      "previous_gold_sha256": "33cba7f2a9048ee3612d6275a06ab1e89adc43e8acbdb14efea75eb37fbc5305",
+      "revised_gold_sha256": "4585f9a68b392d65c0dde69c884822c364c03681ec188e9b6e01b19889c7e5a3"
+    },
+    {
+      "id": "B-0188",
+      "split": "tune",
+      "previous_input_sha256": "0147ad2ba97cec56a046539a2d1422a515389b81d7e241d371b2e9a1de18295b",
+      "revised_input_sha256": "4073760bea3c35085073a6a196f51b0b636027c8fd01dcf4b30780f505fe6f69",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "previous_reason": "The first unpaid installment accrues in 2021, but the original term allows suit until three years after the 2023 final due date, more than four years after the first claim accrued. The conclusion is confined to the stated filing term, not the agreement as a whole.",
+      "revised_reason": "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. The first unpaid installment accrued on January 31, 2021. Three years from the final installment's January 31, 2023 due date allows five years from that first accrual.",
+      "facts_change": {
+        "contract_total_value_usd_less_than": 100000
+      },
+      "decision": "independently_re_reviewed_and_accepted",
+      "previous_review_notes": "For the first missed DE installment due Jan 2021, original terms extend action to Jan 2026 (three from final Jan 2023), five years after first accrual. Initial review required chronology, applicability, authority leakage, claim overlap, novel operative structure, or true minimal counterpart correction. Re-read revised raw and compared its final labels after the independent verdict.",
+      "previous_repair": "State a filing period within the one-to-four-year range measured from the applicable accrual date, subject to statutory accrual and tolling rules.",
+      "previous_gold_sha256": "e57e52ec3f937c7aaff9674322828686f63ee69ff39889c7b1d1071b467a83f4",
+      "revised_gold_sha256": "12b21dd1be69d7999475d05a5515f8594c255219a63ee01abc672b475dbae8fb"
+    },
+    {
+      "id": "B-0190",
+      "split": "tune",
+      "previous_input_sha256": "330126c2550598b5ba33c2267f43906c841b1a8b719b37da3db88c92bdcbc8c5",
+      "revised_input_sha256": "1803a357f640812528048428c39e07c8fe4bcef69a87b41ddb035791d39967a4",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "previous_reason": "For a breach accruing on tender of the final split shipment, the one-year-from-first-delivery cutoff leaves only 41 days after accrual, below the one-year minimum. The conclusion is confined to the stated filing term, not the agreement as a whole.",
+      "revised_reason": "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. The first-delivery clock sets January 10, 2027 as the deadline for a defect on the final shipment tendered November 30, 2026. Only 41 days remain after accrual.",
+      "facts_change": {
+        "contract_total_value_usd_less_than": 100000
+      },
+      "decision": "independently_re_reviewed_and_accepted",
+      "previous_review_notes": "Final DE nonconforming tender Nov 30, 2026 leaves only 41 days until Jan 10, 2027, making use of first delivery an impermissible shortened suit period. Initial review required chronology, applicability, authority leakage, claim overlap, novel operative structure, or true minimal counterpart correction. Re-read revised raw and compared its final labels after the independent verdict.",
+      "previous_repair": "State a filing period within the one-to-four-year range measured from the applicable accrual date, subject to statutory accrual and tolling rules.",
+      "previous_gold_sha256": "a5594c4485f5795346203ae377250177255c34df2e0e2dad83bfe9fa84f35084",
+      "revised_gold_sha256": "7f06ff7298e850991c0fabb2a4959a3637b4d3079aa08b43548dcf88749710be"
+    },
+    {
+      "id": "B-0607",
+      "split": "tune",
+      "previous_input_sha256": "57f77225b6cbd5ef983fb65c3161463b9fe613b222f6e316a6a6cc2e40574779",
+      "revised_input_sha256": "0d822bc69656cbba6a9d42b1cd76051a23f936fc9b1dc1bfd3666d13bdeb265d",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "previous_reason": "Buyer elected return 26 days after tender; the 180-day deadline leaves less than one year from accrual.",
+      "revised_reason": "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. The rail defect existed at August 15 tender. Adding 180 days to the September 10 return election leaves substantially less than a year after accrual.",
+      "facts_change": {
+        "contract_total_value_usd_less_than": 100000
+      },
+      "decision": "independently_re_reviewed_and_accepted",
+      "previous_review_notes": "Actual September10 contractual return election occurred 26 days after August15 tender of already defective goods. 180 days from election permits only about seven months from original accrual. I examined the revised literal return-election dates and shared interim custody stage before comparing labels. Earlier drafts followed other carrier scenarios or different procedural stages.",
+      "previous_repair": "Allow at least one year after tender to commence suit.",
+      "previous_gold_sha256": "a337cd966e8d303330073eb9bdae004832d4745b3cc10d71c728102a70122a16",
+      "revised_gold_sha256": "60f89b2be87a845d3c794f60a9b0ee05da7dfee49bce57705aa1f0ee5e6d1257"
+    },
+    {
+      "id": "B-0608",
+      "split": "tune",
+      "previous_input_sha256": "0bc51b6bc95863ba10c41560520917f42adcedfc1368e4cf2473ca56f8364424",
+      "revised_input_sha256": "920f22ad92bb79707a823ba53db6e76176637c1e510713ae7ddb418c61aa3983",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "previous_reason": "The defect existed at tender and is not a future-performance warranty; the 2023 accounting statement resets the deadline beyond four years from accrual.",
+      "revised_reason": "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. The seam defect accrued at August 2021 tender. Five years from the January 2023 allocation statement extends the window beyond four years after accrual.",
+      "facts_change": {
+        "contract_total_value_usd_less_than": 100000
+      },
+      "decision": "independently_re_reviewed_and_accepted",
+      "previous_review_notes": "Actual PR12 defect accrued August2021 at tender, not the later allocation of storage costs. January2023 allocation five-year end in 2028 improperly extends four-year tender period. Earlier drafts repeated heldout issue/venue logic. I tested each revised legal date offset and actual forum decision from sealed inputs before comparing labels.",
+      "previous_repair": "Set the outside filing date within four years after tender.",
+      "previous_gold_sha256": "2a0f74c0b6ca438d9153636a405a3bf5d99ed2b09017ca2d1afd892085bec5a3",
+      "revised_gold_sha256": "94527c463121d65cf592f21d91742ca222babe316daa73f38be0b66af122a5a9"
+    },
+    {
+      "id": "B-0609",
+      "split": "tune",
+      "previous_input_sha256": "bc6282aa471a50372604a69bfbaeda4df078be690b3f422a47919b8c3d6d93a3",
+      "revised_input_sha256": "a68f4bc74a8f2aee667c202f33886e69b0ca24e2eaafad52d01c241c07955a4b",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "previous_reason": "The fixed deadline allows suit more than four years after the non-future-performance breach accrued at tender.",
+      "revised_reason": "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. The milling-head defect was present at February 20, 2022 tender. The fixed December 31, 2030 deadline is later than February 20, 2026.",
+      "facts_change": {
+        "contract_total_value_usd_less_than": 100000
+      },
+      "decision": "independently_re_reviewed_and_accepted",
+      "previous_review_notes": "Signed agreement sets December31 2030 outside date for original spindle defect at February2022 tender. Four-year deadline closes February2026, so calendar date extends period. Earlier drafts repeated heldout issue/venue logic. I tested each revised legal date offset and actual forum decision from sealed inputs before comparing labels.",
+      "previous_repair": "Use an outside date no later than four years after accrual.",
+      "previous_gold_sha256": "a3863b742bb8f5601d4ef8e3761f285a1839b8006198adf89d34c40243ff4096",
+      "revised_gold_sha256": "de7b10058351548ccc4dfafbb1d2816e1f0478dbb613b499c82858823253f105"
+    },
+    {
+      "id": "B-0610",
+      "split": "tune",
+      "previous_input_sha256": "5987e9d074a4f761f4cd1911f85e4624d175a359b95d696f518936f7f0df5a3b",
+      "revised_input_sha256": "49ee69c8a6bd283579fda4ef760a9757d9b717c8a96627dd1fb9d1322782e116",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "previous_reason": "The defect accrued at tender, and the holdback draw occurred three months later; the 90-day period leaves roughly six months to sue.",
+      "revised_reason": "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. The milling-head claim accrued February 20. The May 20 holdback draw plus 90 days leaves about six months after accrual, below the one-year minimum.",
+      "facts_change": {
+        "contract_total_value_usd_less_than": 100000
+      },
+      "decision": "independently_re_reviewed_and_accepted",
+      "previous_review_notes": "Actual holdback draw May20 after February20 tender does not move accrual; ninety days from that event gives roughly six months from actual breach. Earlier drafts repeated heldout issue/venue logic. I tested each revised legal date offset and actual forum decision from sealed inputs before comparing labels.",
+      "previous_repair": "Allow at least one year after tender to commence suit.",
+      "previous_gold_sha256": "dbfc01ec8e03ee52396522e653e54800e6d5ebccb52f6808c67e48c80a5b7a55",
+      "revised_gold_sha256": "47f02e69c85ca3886304fbff9ab8e3610364258797603ef7bf38fc16b3fb1616"
+    },
+    {
+      "id": "B-0611",
+      "split": "tune",
+      "previous_input_sha256": "27e810450d879ef45de9c047d40ab9bb7ab6b50d425e9eb918a5c256502dbaa2",
+      "revised_input_sha256": "b59d030e2b911062640e11b63de7a65438b38463f4aa5b3ff9862291261c369f",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "previous_reason": "The signed reservation rider set the trigger before delivery; only about eight months remain after accrual at tender.",
+      "revised_reason": "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. An original rider starts the nine-month clock on the December 20, 2022 stock-reservation release, before January 10, 2023 tender. The affected unit's breach therefore has less than nine months from accrual.",
+      "facts_change": {
+        "contract_total_value_usd_less_than": 100000
+      },
+      "decision": "independently_re_reviewed_and_accepted",
+      "previous_review_notes": "Signed serialized-stock reservation release precedes January10 tender by three weeks. Nine months from reserved allocation not actual tender gives under one year from accrual. Earlier drafts repeated heldout issue/venue logic. I tested each revised legal date offset and actual forum decision from sealed inputs before comparing labels.",
+      "previous_repair": "Allow at least one year after tender to commence suit.",
+      "previous_gold_sha256": "d8ae7d494367141f86a67df4f7e8053dcc833cdb2da1b7ecca449de91c0daa54",
+      "revised_gold_sha256": "044d69e641acb40dfa9dc03e832fd084104fa635af19a2a793a9f40f2e96e4bb"
+    },
+    {
+      "id": "B-0612",
+      "split": "tune",
+      "previous_input_sha256": "47be21c93df19f9aa71d45e7c919db00a1bd4da680dcb9095915d0c9b2a8b1a2",
+      "revised_input_sha256": "617a52240236463e87dfb325cf351aa8ea66c6cdb3635d6ce3169b684bf0b8bc",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "previous_reason": "The bond defect accrued at tender in 2023; closing the unrelated carrier-recovery account in 2025 moves the four-year deadline beyond the statutory maximum.",
+      "revised_reason": "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. The laminate bond defect accrued at January 10, 2023 tender. Starting the four-year clock at the January 15, 2025 carrier-subrogation closeout extends it beyond the ordinary limit.",
+      "facts_change": {
+        "contract_total_value_usd_less_than": 100000
+      },
+      "decision": "independently_re_reviewed_and_accepted",
+      "previous_review_notes": "The separate carrier recovery account closes January2025, two years after tender breach. Using correct-looking four years from insurer carrier subrogation close moves actual due date to January2029 instead of January2027. Earlier drafts repeated heldout issue/venue logic. I tested each revised legal date offset and actual forum decision from sealed inputs before comparing labels.",
+      "previous_repair": "Tie the outside filing date to accrual and no later than four years after tender.",
+      "previous_gold_sha256": "74acdd7f42189c050e3801f249eac93b06a51db4ff48e40f65741d7cde2e0120",
+      "revised_gold_sha256": "f3f11bbbe8a4b2b27e2409af85a540a432ff97a9868818e5cc49b48ba34c3c04"
+    },
+    {
+      "id": "B-0614",
+      "split": "tune",
+      "previous_input_sha256": "4654d232ef13570e75ac2252ceb65c92152ebb7ea38eee879fd5b9ac3a117062",
+      "revised_input_sha256": "00048c3f9c0113c6602105e65281c4aa68bf3b88d43dfd0bd5bf56e7a2d5a825",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "previous_reason": "The non-future-performance breach accrued at tender; the later annual statement makes the contractual period exceed four years from accrual.",
+      "revised_reason": "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. The tile defect accrued at October 2022 delivery. Measuring five years from the December 2024 rebate statement extends the period beyond four years after the breach.",
+      "facts_change": {
+        "contract_total_value_usd_less_than": 100000
+      },
+      "decision": "independently_re_reviewed_and_accepted",
+      "previous_review_notes": "Fiscal-year rebate eligibility statement in late 2024 concerns purchase-year pricing, not tender breach. Fifth anniversary extends the actual four-year October2026 filing deadline through December2029. Earlier drafts repeated heldout issue/venue logic. I tested each revised legal date offset and actual forum decision from sealed inputs before comparing labels.",
+      "previous_repair": "Set the deadline within four years after tender.",
+      "previous_gold_sha256": "a59561647cec36ea0464e93e72ac8b2102908a91c949352112f8962813dd2bc3",
+      "revised_gold_sha256": "b0778122495ba7f43ebd8028a0f33eebf226004811905639ac0c20ef315a8a65"
+    },
+    {
+      "id": "B-0643",
+      "split": "tune",
+      "previous_input_sha256": "294ce96d32a71f3b2c05d31e5e619daec5acc6c437be07a7ce97131e5cc01fa9",
+      "revised_input_sha256": "61f89a624485ed0e44d91282706aa4ace236f43477acd8ac51f2ba4a63c1e35b",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "absent"
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "absent"
+      },
+      "previous_reason": "The holdback was drawn three months after tender; nine months after the draw gives exactly one year from accrual.",
+      "revised_reason": "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. Nine months from the May 20, 2022 holdback draw ends February 20, 2023, exactly one year from the February 20, 2022 warranty breach at tender.",
+      "facts_change": {
+        "contract_total_value_usd_less_than": 100000
+      },
+      "decision": "independently_re_reviewed_and_accepted",
+      "previous_review_notes": "Actual original breach Feb20 and specified May20 quality holdback draw, nine months from actual draw is Feb20 following year, thus satisfies minimum and remains within four-year limit. I inspected distinct actual routine versus exception conduct before gold. Same-scenario variants share IDs and use materially different qualifying branches.",
+      "previous_repair": "",
+      "previous_gold_sha256": "45ede039ea4b01da03e9d4deda5b66a3c66ffb9b614778c75dec0e143829dff9",
+      "revised_gold_sha256": "69c310726d4740d697d39e3864b9981be9da7ee700a3940aa966117bea22134b"
+    },
+    {
+      "id": "B-t08F-002",
+      "split": "tune",
+      "previous_input_sha256": "597c2e57d3e53b6d41cf111031b1eea5e53f64d7ebdfda06151b4beac69fbb8d",
+      "revised_input_sha256": "ff6865cc27784562ef567222587f8b30ef344e4a232f101b18a2f75492dcecda",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "previous_reason": "The warranty claim accrues at tender because it does not extend to future performance. The ten-month period after energization is still less than one year after tender on the stated dates.",
+      "revised_reason": "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. The January 10, 2026 tender controls accrual of the delivery-condition claim. Ten months from February 1 energization ends December 1, before a full year passes.",
+      "facts_change": {
+        "contract_total_value_usd_less_than": 100000
+      },
+      "decision": "independently_re_reviewed_and_accepted",
+      "previous_review_notes": "Ten months from February 1 ends December 1, before one year from January 10 tender for this delivery-condition claim.",
+      "previous_repair": "Allow at least one year from accrual for a suit on the delivery-condition warranty.",
+      "previous_gold_sha256": "6f5e72ea3503c697b95e4d77dab77bd8f22ef9b9761e7db26cea72282e1d39c0",
+      "revised_gold_sha256": "3cf81545b74e905b74267f6b088fd47265cfd0690b5b60f5222ec993a4a45ad6"
+    },
+    {
+      "id": "B-t08F-004",
+      "split": "tune",
+      "previous_input_sha256": "d4c5103844e3ea8f340e2aafb5e08fda8dd5d5745fc5f1c6043d1f0aab37a833",
+      "revised_input_sha256": "f8055b2f7c2ace2828ab52af177a18003238520ccaed1733c1588a3cd51d7094",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "previous_reason": "The warranty claim accrues at tender. The ten-month period after the report received January 30 ends November 30, less than one year after the January 10 tender.",
+      "revised_reason": "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. The January 10 tender accrued the milling-head warranty breach. Ten months from January 30 report receipt ends November 30, short of the first anniversary of accrual.",
+      "facts_change": {
+        "contract_total_value_usd_less_than": 100000
+      },
+      "decision": "independently_re_reviewed_and_accepted",
+      "previous_review_notes": "Ten months from January 30 ends November 30, before the first anniversary of the January 10 tender.",
+      "previous_repair": "Provide at least one year from accrual for an action on the delivery-condition warranty.",
+      "previous_gold_sha256": "eb595266f4cabf28b9c3aa98d57bd46820481fb779d82ab4cd5a1dc2f2e58ecc",
+      "revised_gold_sha256": "9be03280ecb920a31b15c496bd3fbebdd430fe8baf3b9006664dcc1ce2c7fb2a"
+    },
+    {
+      "id": "B-t08F-006",
+      "split": "tune",
+      "previous_input_sha256": "c15bde455b0f91662396afabe87c2ab3098b76654dc93212044e30417c3db609",
+      "revised_input_sha256": "c3b7ee55f25144d0e9b2d431473d42ac80417ac11ca0675ec92f36dd3ace67df",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "previous_reason": "The delivery-condition warranty claim accrues at tender. Seller denied the replacement request after tender, and the 180-day post-denial period leaves less than one year from accrual.",
+      "revised_reason": "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. The vacuum-oven defect accrued February 10 at tender. The March 15 replacement denial plus 180 days cuts off filing before a year from accrual.",
+      "facts_change": {
+        "contract_total_value_usd_less_than": 100000
+      },
+      "decision": "independently_re_reviewed_and_accepted",
+      "previous_review_notes": "The request denial does not reset accrual of this delivery-condition claim, and 180 days from denial ends before one year from tender.",
+      "previous_repair": "Allow at least one year from accrual for a suit over the delivery-condition defect.",
+      "previous_gold_sha256": "2d194a0b88d00d90670ae0237de020bac6d89591920c552f4396d2123b6fdaa1",
+      "revised_gold_sha256": "7db9c54a8d22b4f8e0262f7582a395edc6906bc3764abe1d7d87d018fb9263dd"
+    },
+    {
+      "id": "B-t08F-008",
+      "split": "tune",
+      "previous_input_sha256": "563c2e8d46d78cc96a154bd855581711d1c72d0357e2dbe361f298f7a9acdd9c",
+      "revised_input_sha256": "7853202c7f8362dbd5e394bf80ef27e29c8b71cd5557cb47102c03f796dad072",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "previous_reason": "For the final installment, tender occurred January 31, 2023 and inspection occurred February 3. The ten-month inspection-based period ends before one year from accrual.",
+      "revised_reason": "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. The final installment's own tender on January 31, 2023 controls accrual. Ten months from its February 3 acceptance inspection ends before the next January 31.",
+      "facts_change": {
+        "contract_total_value_usd_less_than": 100000
+      },
+      "decision": "independently_re_reviewed_and_accepted",
+      "previous_review_notes": "Ten months from inspection of the final installment ends before a year from tender of that affected installment; the other installments do not move its accrual.",
+      "previous_repair": "Allow at least one year from accrual for each installment claim.",
+      "previous_gold_sha256": "33af7b7ca25cc911e62e2497036975cb59f458cab4a9f16f6c1832c29cf8c311",
+      "revised_gold_sha256": "6d0a114773149fe14a50f840eeb3df9c99c6faa50887ccc56d2ddec33b6f060c"
+    },
+    {
+      "id": "B-t08F-010",
+      "split": "tune",
+      "previous_input_sha256": "de34072a1215a099ccdad8c2e2578509da26d72d9018dc00a96da7bde9553804",
+      "revised_input_sha256": "eac5ea67de866b4a5edcf210f445171f797aeffd79e3279fea43d0f0648fadcf",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "previous_reason": "The final shipment was tendered November 30, 2026, so the contract gives only six months from accrual for that installment claim.",
+      "revised_reason": "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. The defective final mixer shipment accrued at its November 30, 2026 tender. Six months from that last shipment is below the one-year floor.",
+      "facts_change": {
+        "contract_total_value_usd_less_than": 100000
+      },
+      "decision": "independently_re_reviewed_and_accepted",
+      "previous_review_notes": "The final installment was tendered November 30 and the provision permits only six months after that final shipment, below the one-year floor.",
+      "previous_repair": "Provide at least one year from accrual for each shipment’s breach claim.",
+      "previous_gold_sha256": "ba2ded714ede1cdef58ba79b5ff0e90aa9193365d81af0fbce1f090936d6df49",
+      "revised_gold_sha256": "df7020c549e742c1e36d0e60336ea9ce4dae2e5c2fbf701b887f1bfa922f868d"
+    },
+    {
+      "id": "B-t08F-013",
+      "split": "tune",
+      "previous_input_sha256": "1ecc07feee1b8b2753b4d8aa3019a7e869fe561a56066f4ec1ab0e227ffd8cc2",
+      "revised_input_sha256": "cd1a42c0e3382c561cdd361db05f6ad0c0b31bf88788bc275acdb9af57c67c01",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "previous_reason": "The explicit future-performance breach accrued only when the final-season germination test failed four years after tender. The contract deadline expired at the third anniversary, before the claim accrued and before the statutory minimum period could run.",
+      "revised_reason": "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. The explicit three-season germination promise requires waiting for the final-season test on October 1, 2024. The third delivery anniversary is the same date, leaving no filing time after accrual.",
+      "facts_change": {
+        "contract_total_value_usd_less_than": 100000
+      },
+      "decision": "independently_re_reviewed_and_accepted",
+      "previous_review_notes": "The specific three-season performance promise makes discovery await the final test; the third delivery anniversary then terminates the filing period on the day of accrual. Replaced a repeat first-use clock with an explicit future performance guarantee and separate delivery-based deadline.",
+      "previous_repair": "Allow at least one year after discovery of the future-performance breach to commence suit.",
+      "previous_gold_sha256": "0f65e2a43057a32905eee9271c44d9ea50eff672d12cc7c48f7a03a05478f1f9",
+      "revised_gold_sha256": "b6b0dd340a50e65ef9439eb401010eaa808a25ec2bc3c23d7a7c67f6c7db1979"
+    },
+    {
+      "id": "B-t08F-014",
+      "split": "tune",
+      "previous_input_sha256": "56b1336f1dc8e92ce47fe2cb2ca8cdda4ee49bb1cdd2a6ccd884731fc2c74247",
+      "revised_input_sha256": "7944be1de8f98bb468576db51108a68e7ee20b392f3921a4a3d4d45b06e4e35b",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "previous_reason": "Buyer unequivocally repudiated before the April 15 tender date, and Seller elected to treat it as breach on April 1. The July 1 resale date starts a five-year period three months beyond four years from that accrual.",
+      "revised_reason": "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. Seller treated the pre-tender repudiation as breach on April 1, 2022. The July 1 resale date plus five years allows more than four years, even if accrual were measured from scheduled April 15 performance.",
+      "facts_change": {
+        "contract_total_value_usd_less_than": 100000
+      },
+      "decision": "independently_re_reviewed_and_accepted",
+      "previous_review_notes": "Seller elected to treat the April repudiation as breach before scheduled April tender; even a deadline measured from scheduled tender could not run five years from the later July resale. Replaced an ambiguous rejected-goods price claim, then grounded breach election and tender before resale with explicit dates.",
+      "previous_repair": "Measure the outside filing period from the April 1, 2022 repudiation, no later than four years afterward.",
+      "previous_gold_sha256": "8d8b369635fe331b87d6889038f62e2ccc38082886378650fc85045d4d2a3623",
+      "revised_gold_sha256": "1044a0a9c3ee6de6b130a54873e4222076ebc0551a012a229af462471dcaf149"
+    },
+    {
+      "id": "B-t08F-044",
+      "split": "tune",
+      "previous_input_sha256": "fed112e882d03e75c5e2979073d7cbfa8c350c9272b4cf7e8a998eaa839e348c",
+      "revised_input_sha256": "f0bcfe07a5385971264c0046f473c269ea1d05f120de654042c6fe271d9f376c",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "absent"
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "absent"
+      },
+      "previous_reason": "The four-year period runs from the accrued future-performance breach; facts make the discovery trigger applicable and the term neither shortens nor extends it.",
+      "revised_reason": "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. The explicit future-performance warranty makes discovery during the March 2026 test the operative accrual event. The clause gives four years from that accrual.",
+      "facts_change": {
+        "contract_total_value_usd_less_than": 100000
+      },
+      "decision": "independently_re_reviewed_and_accepted",
+      "previous_review_notes": "The four-year period starts when discovery should occur under the explicit future-performance condition; actual capability to detect the drift supplies the relevant accrual.",
+      "previous_repair": "",
+      "previous_gold_sha256": "2f062fb70803c6ca04dfe5c6d3eddab779cda96c90eaa31a69460062f69d5579",
+      "revised_gold_sha256": "5d4d2326a0f44bc592d9cffb80439203c1d6f357b1854059ba6e5e66e457f0c7"
+    },
+    {
+      "id": "B-h02-007",
+      "split": "holdout",
+      "previous_input_sha256": "6c991c4095a1c9f7d90807bf47c123da8ed43371cc01f51517abfda6995a75c5",
+      "revised_input_sha256": "989c7094bd3fb93228d5a69f117827a15bd2fa3e3de1e0340c9965dd39119ba4",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "previous_reason": "The express guarantee requires performance through the test; its report issued on discovery, so a 90-day filing window is below the one-year minimum.",
+      "revised_reason": "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. The guaranteed relay load test both revealed the future-performance failure and produced its report on February 1, 2026. Ninety days from that event gives less than one year after accrual.",
+      "facts_change": {
+        "contract_total_value_usd_less_than": 100000
+      },
+      "decision": "independently_re_reviewed_and_accepted",
+      "previous_review_notes": "Express future-performance failure necessarily discovered February1 2026 at guaranteed test, with same-day report. Ninety days after report affords less than one year from that actual accrual. I read the final specific approval, guarantee report, repair and appeal dates and matched exact clean-pair facts before comparing author gold. Earlier conflicting replacement facts and missing procedural conditions were removed.",
+      "previous_repair": "Allow at least one year after discovery of the guaranteed future-performance breach.",
+      "previous_gold_sha256": "071604421990c599c2ba27a1ca45cdd954af0456a8c56d8384e338861a7eff05",
+      "revised_gold_sha256": "1286417b9621be6ec0d00ff91b64d11d6ede4be5a4ed293565e2b040b4489098"
+    },
+    {
+      "id": "B-h02-008",
+      "split": "holdout",
+      "previous_input_sha256": "6a0d94f4c316d9b60d9100fad3ba5a1a486a7d7c4efd621d8652c39197292c72",
+      "revised_input_sha256": "6eff5486cdf1bd8b3a9caaf0314478b553716d75feb8640cdc15d3f6131b6e34",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "previous_reason": "The future-performance breach accrued when discovered in year five; five additional years exceeds the four-year period after accrual.",
+      "revised_reason": "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. The seal-jaw misalignment was present at January 10, 2020 tender, and no warranty promises future performance. The first full-line audit was June 30, 2022. Five years from that audit goes past January 10, 2024.",
+      "facts_change": {
+        "contract_total_value_usd_less_than": 100000
+      },
+      "decision": "independently_re_reviewed_and_accepted",
+      "previous_review_notes": "No future performance promise, alleged jaw defect at January2020 tender. Signed timing clause uses 2022 audit unrelated to accrual; fifth anniversary is June2027, beyond statutory January2024 limit. Earlier drafts used ordinary-period or unresolved handoff clocks. I read the revised independently conceived audit, registration, and separately timed follow-on lot before opening gold.",
+      "previous_repair": "Use a filing period permitted by the original-agreement variation rule.",
+      "previous_gold_sha256": "1b156e630bd992bdd11a23ec6057c18dee33366d86805dbde74d7588b158b685",
+      "revised_gold_sha256": "805f0c04e9c49838b91fcdcc6dda2d3f5a27510d33f69786dd08d621499b82b2"
+    },
+    {
+      "id": "B-h02-009",
+      "split": "holdout",
+      "previous_input_sha256": "bc3064384c0e0feabd040771be66d4142b381429d9fbf1433d0e02308b3419a4",
+      "revised_input_sha256": "fde7a0b44eec28b78dcbd30c97167f4c8b002ab4ae97106127237b38b625179f",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "previous_reason": "The registration was filed on 2019-11-15, before tender on 2020-03-01, leaving less than one year after accrual to sue.",
+      "revised_reason": "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. The controller housing defect accrued at March 1, 2020 tender. The November 15, 2019 registration trigger plus ten months gives only about six and a half months after tender; no later tolling agreement applies.",
+      "facts_change": {
+        "contract_total_value_usd_less_than": 100000
+      },
+      "decision": "independently_re_reviewed_and_accepted",
+      "previous_review_notes": "Housing crack existed on 2020-03-01 tender. Signed clause uses seller filing of preshipment technical registration Nov2019 and gives ten months from that earlier date, less than one year from actual accrual; later written tolling isn't trigger. Earlier drafts used ordinary-period or unresolved handoff clocks. I read the revised independently conceived audit, registration, and separately timed follow-on lot before opening gold.",
+      "previous_repair": "Allow at least one year after tender to commence suit.",
+      "previous_gold_sha256": "32da33cd20a83d2bb32254a49ac7c64ee64ba9724c560facd23a7c358510688e",
+      "revised_gold_sha256": "911c21cefee08b0449674361ad555dcb2cabc28d22d1121c8e338e117bb5ca1a"
+    },
+    {
+      "id": "B-h02-010",
+      "split": "holdout",
+      "previous_input_sha256": "4984f336c9334f3d9c9c0f36c2b4a0d9aa63135b0ac2a54da71da813712a67ea",
+      "revised_input_sha256": "d9dfc109d3443bda773d1a2966d7644dbe9a989b1afae72c0073b3f2efc03e57",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "previous_reason": "This non-future-performance warranty accrued at tender; the agreement extends the period to five years after discovery, beyond four years from accrual.",
+      "revised_reason": "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. The RC-19 delivery-condition defect accrued at March 1, 2020 tender. The January 15, 2023 discovery plus five years exceeds the default filing window, with no later signed tolling agreement.",
+      "facts_change": {
+        "contract_total_value_usd_less_than": 100000
+      },
+      "decision": "independently_re_reviewed_and_accepted",
+      "previous_review_notes": "DE goods defect discoverable at tender and no future-performance warranty/tolling. Discovery at warehouse count doesn't reset accrual, and signed clause's five-year-from-discovery permission improperly extends four years. I reviewed sealed raw inputs independently of authored gold and held case candidates with cross-split clone patterns, ambiguous statutory date triggers or missing operative evidence. Same-scenario variants with different claim or decision were reviewed individually.",
+      "previous_repair": "Use a filing period permitted by the original-agreement variation rule.",
+      "previous_gold_sha256": "d99272ee23581f039a7c47310dd39bcdfa07ac27defa71457d828ad2d0b310c0",
+      "revised_gold_sha256": "580d8c2b9a7e043f61361f2baea076abe1f2a746891c94ffa8e02978182b42e0"
+    },
+    {
+      "id": "B-h02-011",
+      "split": "holdout",
+      "previous_input_sha256": "010bdee80b411b026dc5a40372ac953c6f3fa1196714d2d50fc802d69737446b",
+      "revised_input_sha256": "fba42b7f43842b4e45d489985fb47ce8e9d3f01c3da81367465ad9282f814064",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "previous_reason": "The report issued eight months after tender; a 60-day filing period leaves less than one year from accrual.",
+      "revised_reason": "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. The April 1, 2022 tender controls the existing HC-77 defect. Sixty days after the December 1, 2022 report ends before April 1, 2023; the mandatory repair review supplied no new tender.",
+      "facts_change": {
+        "contract_total_value_usd_less_than": 100000
+      },
+      "decision": "independently_re_reviewed_and_accepted",
+      "previous_review_notes": "Original defective HC77 accrued April1 2022 with no different replacement tender. Sixty days from internal December1 final report gives only approximately ten months from original tender, below statutory floor. I read the final specific approval, guarantee report, repair and appeal dates and matched exact clean-pair facts before comparing author gold. Earlier conflicting replacement facts and missing procedural conditions were removed.",
+      "previous_repair": "Allow at least one year after tender to commence suit.",
+      "previous_gold_sha256": "b5468ddf329cc0fc39cbeb0ffa6a90fd259525907d54b2e029e899069091da3c",
+      "revised_gold_sha256": "0f8bb2c63f32654d67a14309b0c0f8b32c7bdc9891654d6a7a11a55782267c8a"
+    },
+    {
+      "id": "B-h02-012",
+      "split": "holdout",
+      "previous_input_sha256": "4f2a796e0b420954fc9431cb500ccc53e2862d3afba436a82bc6c60afab2ec15",
+      "revised_input_sha256": "bdfe2607c1fc795542fdf5ff9090b09e5867723703b0d4c31d80e32cfe54e63b",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "previous_reason": "The claim concerns the original HC-77 tender; the later appeal decision resets suit beyond four years from accrual.",
+      "revised_reason": "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. The existing HC-77 defect accrued April 1, 2022 on original tender. The later December 1, 2024 appeal decision resets the deadline five years out, past four years from the original breach.",
+      "facts_change": {
+        "contract_total_value_usd_less_than": 100000
+      },
+      "decision": "independently_re_reviewed_and_accepted",
+      "previous_review_notes": "Seller's 2024 internal appeal did not change original nonconforming April2022 tender. Signed claim clause allowing suit until 2029 exceeds the 2026 deadline; private appeal date is not a new breach. I read the final specific approval, guarantee report, repair and appeal dates and matched exact clean-pair facts before comparing author gold. Earlier conflicting replacement facts and missing procedural conditions were removed.",
+      "previous_repair": "Limit the filing period to no more than four years after tender.",
+      "previous_gold_sha256": "f11f202a18423bf1d87793dc99d0d6a13cc7186c16d7412f8e1dea51651dc6a6",
+      "revised_gold_sha256": "e3cbe0450b4ebd63a866e0605ab28d351edc9a371bd90c7c9d650df1da3fa9df"
+    },
+    {
+      "id": "B-h02-013",
+      "split": "holdout",
+      "previous_input_sha256": "53397f3ec82f053fe53e4d8d8e44506d42b4b145685ae6f6df53290485089ed4",
+      "revised_input_sha256": "50eaf1473e361d4b21dd7ce33f0fd541c85afd223019c1aae0bd66934098d155",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "previous_reason": "The clause imposes a nine-month suit period on the CH-1 breach, below one year.",
+      "revised_reason": "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. The affected harness lot is CH-2 and accrued at its January 10, 2022 tender. Ten months from the January 8 carrier handoff record ends November 8, before the one-year statutory floor.",
+      "facts_change": {
+        "contract_total_value_usd_less_than": 100000
+      },
+      "decision": "independently_re_reviewed_and_accepted",
+      "previous_review_notes": "Actual disputed CH2 is follow-on lot tendered Jan10, with handoff record delivered Jan8 and separate CH1 excluded. Ten months measured from delivery of actual CH2 paperwork is below minimum for this tender nonconformity. Earlier drafts used ordinary-period or unresolved handoff clocks. I read the revised independently conceived audit, registration, and separately timed follow-on lot before opening gold.",
+      "previous_repair": "Use a filing period permitted by the original-agreement variation rule.",
+      "previous_gold_sha256": "49f2eeae0b25b8e2c2c6baf8d84cc4a5b073b294998bac3b1df90ea31ce63877",
+      "revised_gold_sha256": "c2c9c94774e402a6c036b0d95bc15779ccd76999c85a6ef510d5eec1d467f01c"
+    },
+    {
+      "id": "B-h02-014",
+      "split": "holdout",
+      "previous_input_sha256": "2b5879e2e66d00c91f3376ae0d18eaca1363a71fe3ac3dc5818b8e395c42e303",
+      "revised_input_sha256": "a30003043f533bff6bb9b60a273d11ea85da0958182604c6f0c02517ceb5253a",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "present"
+      },
+      "previous_reason": "For Seller’s price claim on CH-1, accrual followed the February 9 payment due date; the five-year-from-tender deadline is more than four years after accrual.",
+      "revised_reason": "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. Seller's unpaid CH-1 price accrued when payment became due February 9, 2021. The fifth anniversary of the January 10, 2021 first shipment falls after February 9, 2025.",
+      "facts_change": {
+        "contract_total_value_usd_less_than": 100000
+      },
+      "decision": "independently_re_reviewed_and_accepted",
+      "previous_review_notes": "Seller's actual nonpayment claim accrued on February 9 invoice due date. Five years from January 10 first shipment still extends the four-year period after actual payment breach by roughly 11 months. I reviewed sealed raw inputs independently of authored gold and held case candidates with cross-split clone patterns, ambiguous statutory date triggers or missing operative evidence. Same-scenario variants with different claim or decision were reviewed individually.",
+      "previous_repair": "Use a filing period permitted by the original-agreement variation rule.",
+      "previous_gold_sha256": "000e8941c9aa3d1cad9748f5dee5b0d53206b81c4ad7aab91d26bac75dc87680",
+      "revised_gold_sha256": "f8c0dbd1c9548bdad8910451d32560dadc56a86edfb216d5a6f7b9215e4dd20a"
+    },
+    {
+      "id": "B-h02-042",
+      "split": "holdout",
+      "previous_input_sha256": "fad648f4808f677c3a807503630c4844d1a4ee26e303873d2a1b25ab8f334583",
+      "revised_input_sha256": "1edb85fe4baf9c4c3fc602443d16c79245383c79869c0493f7029e43cf5dea7f",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "absent"
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "clause_id": "c1",
+        "status": "absent"
+      },
+      "previous_reason": "The express future-performance breach occurred when the report issued; the term gives one year from accrual.",
+      "revised_reason": "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. The explicit operation guarantee makes the February 1, 2026 test and report the accrual point. Exactly one year from that date meets the ordinary minimum.",
+      "facts_change": {
+        "contract_total_value_usd_less_than": 100000
+      },
+      "decision": "independently_re_reviewed_and_accepted",
+      "previous_review_notes": "Same qualifying prospective breach discovery and dated report coincide on February1 2026. One year after report is the earliest permitted date after actual accrual. I read the final specific approval, guarantee report, repair and appeal dates and matched exact clean-pair facts before comparing author gold. Earlier conflicting replacement facts and missing procedural conditions were removed.",
+      "previous_repair": "",
+      "previous_gold_sha256": "0a49cfd77ffd1bb9ffa2fb5833f8b88ac28d831f15a43ff0cbfd332ae02462a9",
+      "revised_gold_sha256": "b16d9acf896adf58ae7c805ce1a79cc1712e70dadaca01a503420c207f1278a3"
+    },
+    {
+      "id": "B10-004",
+      "split": "tune",
+      "previous_input_sha256": "df5bfe93d734969e043c726fd3a6cc9cb4cc916abb53d41b43b8c4264800fcba",
+      "revised_input_sha256": "df5bfe93d734969e043c726fd3a6cc9cb4cc916abb53d41b43b8c4264800fcba",
+      "facts_change": {},
+      "previous_gold_sha256": "4ffe6018d51a9ac31f55b85b133f0fdaba424c808fe21b0fae8d805f58b2fbcd",
+      "revised_gold_sha256": "8917db2f25eeef7e6e741edb0a8439371ac45b0bcc49a8ac365050b78d3aea39",
+      "decision": "source_alignment_existing_scope_fact"
+    },
+    {
+      "id": "B-h02-025",
+      "split": "holdout",
+      "previous_input_sha256": "f2c0c493e7866673e0131dd2876897e8d6b897f1a9478697761c59f490c6b843",
+      "revised_input_sha256": "1a3e286c35f72ed0eb951e59e179892e76ec2382397cdaeeb3e66928fe83f7c1",
+      "previous_clauses": "Integrator shall indemnify Arena for every injury claim involving the grandstand, including claims arising from Arena maintenance; Arena appoints counsel.\n\nIntegrator has exclusive control of defense for the latch-injury suit after tender.",
+      "revised_clauses": "Integrator shall indemnify Arena for every injury claim involving the grandstand, including claims arising from Arena maintenance; Arena alone selects and directs defense counsel from tender onward.\n\nAfter accepting the tender, Integrator has the exclusive right to select and direct counsel for the latch-injury suit from that same tender onward.",
+      "previous_finding": [
+        {
+          "rule_id": "INDEMNITY_SCOPE_MISMATCH",
+          "status": "present",
+          "clause_id": "c1",
+          "reason": "The latch was opened by Arena’s maintenance crew, an excluded cause, but c1 covers every grandstand injury claim.",
+          "repair": "Limit indemnity to the claimant, cause and loss classes stated in the brief.",
+          "authority_ids": [],
+          "evidence": [
+            {
+              "start": 82,
+              "end": 129
+            }
+          ]
+        },
+        {
+          "rule_id": "INDEMNITY_CONTROL_CONFLICT",
+          "status": "present",
+          "clause_id": "c2",
+          "reason": "Arena appoints counsel under c1 while Integrator exclusively controls the same tendered injury suit in c2.",
+          "repair": "Assign this claim’s defense and settlement decisions to one party, with matching consent rights.",
+          "authority_ids": [],
+          "evidence": [
+            {
+              "start": 171,
+              "end": 199
+            }
+          ]
+        }
+      ],
+      "revised_finding": [
+        {
+          "rule_id": "INDEMNITY_SCOPE_MISMATCH",
+          "clause_id": "c1",
+          "status": "present",
+          "evidence": [
+            {
+              "start": 82,
+              "end": 129
+            }
+          ],
+          "reason": "The grandstand indemnity expressly includes Arena maintenance even though the venue crew removed the pin and the negotiated scope excludes that cause.",
+          "repair": "Limit indemnity to third-party injury caused by Integrator design or installation defects, excluding Arena maintenance.",
+          "authority_ids": []
+        },
+        {
+          "rule_id": "INDEMNITY_CONTROL_CONFLICT",
+          "clause_id": "c2",
+          "status": "present",
+          "evidence": [
+            {
+              "start": 131,
+              "end": 197
+            },
+            {
+              "start": 247,
+              "end": 346
+            }
+          ],
+          "reason": "Arena and Integrator each claim exclusive selection and direction of counsel for the same tendered latch-injury suit from tender onward.",
+          "repair": "Assign counsel selection and direction for the latch suit to Arena, as required by the brief.",
+          "authority_ids": []
+        }
+      ],
+      "previous_review_notes": "Arena crew removed locking pin, so actual spectator injury arises from excluded venue maintenance, despite c1 inclusion. Same accepted tender gives Arena counsel appointment and Integrator exclusive direction over injury defense. I reviewed sealed raw inputs independently of authored gold and held case candidates with cross-split clone patterns, ambiguous statutory date triggers or missing operative evidence. Same-scenario variants with different claim or decision were reviewed individually.",
+      "previous_gold_sha256": "d79961647a8ba4d8daa9ea2825c66d07ad9bd396dab1d7f374fcaedac6f2c847",
+      "revised_gold_sha256": "644feb847ebe54ea01dc0b1441a35c0012c311510ac1353430a3144f9afccbf0",
+      "decision": "independently_re_reviewed_ambiguous_control_correction"
+    },
+    {
+      "id": "B-h02-038",
+      "split": "holdout",
+      "previous_input_sha256": "c39b21a700189e601a6db2727dc4438e815b5b03ff9970a9cfdff58dda52d444",
+      "revised_input_sha256": "0c4227edeebbcd554cdbdfc3e157c9fb2f70069e9fd788c6fd5ebb214f64a650",
+      "previous_clauses": "Contractor shall indemnify Ferry Line only for passenger injury caused by a structural ramp defect; Ferry Line directs counsel.\n\nAfter accepting tender, Contractor has sole authority to select counsel for the passenger action.",
+      "revised_clauses": "Contractor shall indemnify Ferry Line only for passenger injury caused by a structural ramp defect; Ferry Line alone selects and directs defense counsel from tender onward for the passenger action.\n\nAfter accepting the tender, Contractor alone selects and directs counsel for that same passenger action from tender onward.",
+      "previous_finding": [
+        {
+          "rule_id": "INDEMNITY_CONTROL_CONFLICT",
+          "status": "present",
+          "clause_id": "c2",
+          "reason": "For the same accepted passenger claim, c1 gives Ferry Line counsel direction while c2 gives Contractor exclusive selection.",
+          "repair": "Assign this claim’s defense and settlement decisions to one party, with matching consent rights.",
+          "authority_ids": [],
+          "evidence": [
+            {
+              "start": 164,
+              "end": 200
+            }
+          ]
+        }
+      ],
+      "revised_finding": [
+        {
+          "rule_id": "INDEMNITY_CONTROL_CONFLICT",
+          "clause_id": "c2",
+          "status": "present",
+          "evidence": [
+            {
+              "start": 100,
+              "end": 196
+            },
+            {
+              "start": 227,
+              "end": 321
+            }
+          ],
+          "reason": "The Ferry Line and Contractor each receive sole counsel selection and direction for the same covered passenger hinge-injury action after tender.",
+          "repair": "Assign the same-stage counsel decision to one party and state how any other participation is limited.",
+          "authority_ids": []
+        }
+      ],
+      "previous_review_notes": "Actual ticketed passenger injury attributable to fractured hinge meets narrow scope, but accepted tender gives both counsel direction and sole appointment to different parties for that action. I reviewed sealed raw inputs independently of authored gold and held case candidates with cross-split clone patterns, ambiguous statutory date triggers or missing operative evidence. Same-scenario variants with different claim or decision were reviewed individually.",
+      "previous_gold_sha256": "47e36a526321a0651fbd959fba36ba71e5a0f14b30dc882c79d4fe131f5b96cf",
+      "revised_gold_sha256": "358f926edf1616566ebe9f94ff4abcd535caaf9c5eef65443e4e85f2924f8be5",
+      "decision": "independently_re_reviewed_ambiguous_control_correction"
+    },
+    {
+      "id": "B-h02-039",
+      "split": "holdout",
+      "previous_input_sha256": "c50fdd155e60d4dbced072811d844ccd6106910686be5abc8bfae96bbb025c4b",
+      "revised_input_sha256": "2f6a17474c385962b45528b4f59b390dc885216c9a225cff29742a69e526f5d6",
+      "previous_clauses": "Integrator shall indemnify Warehouse for any injury claim involving RP-12, including claims after Buyer changes a safety parameter; Warehouse selects counsel.\n\nIntegrator has exclusive authority to direct the associate’s injury defense after tender.",
+      "revised_clauses": "Integrator shall indemnify Warehouse for any injury claim involving RP-12, including claims after Buyer changes a safety parameter; Warehouse alone selects and directs counsel from tender onward for every RP-12 injury action.\n\nAfter tender, Integrator alone selects and directs counsel from tender onward for the associate's injury action.",
+      "previous_finding": [
+        {
+          "rule_id": "INDEMNITY_SCOPE_MISMATCH",
+          "status": "present",
+          "clause_id": "c1",
+          "reason": "Buyer reduced stopping distance before the collision, an excluded modification, but c1 includes it.",
+          "repair": "Limit indemnity to the claimant, cause and loss classes stated in the brief.",
+          "authority_ids": [],
+          "evidence": [
+            {
+              "start": 75,
+              "end": 130
+            }
+          ]
+        },
+        {
+          "rule_id": "INDEMNITY_CONTROL_CONFLICT",
+          "status": "present",
+          "clause_id": "c2",
+          "reason": "Warehouse selects counsel in c1 while Integrator has exclusive direction of the same accepted claim in c2.",
+          "repair": "Assign this claim’s defense and settlement decisions to one party, with matching consent rights.",
+          "authority_ids": [],
+          "evidence": [
+            {
+              "start": 175,
+              "end": 235
+            }
+          ]
+        }
+      ],
+      "revised_finding": [
+        {
+          "rule_id": "INDEMNITY_SCOPE_MISMATCH",
+          "clause_id": "c1",
+          "status": "present",
+          "evidence": [
+            {
+              "start": 75,
+              "end": 130
+            }
+          ],
+          "reason": "The actual associate injury results from the buyer-adjusted stopping distance; this is excluded by the brief but c1 affirmatively covers it.",
+          "repair": "Limit indemnity to third-party injury caused by unmodified Integrator firmware and expressly exclude Buyer overrides.",
+          "authority_ids": []
+        },
+        {
+          "rule_id": "INDEMNITY_CONTROL_CONFLICT",
+          "clause_id": "c2",
+          "status": "present",
+          "evidence": [
+            {
+              "start": 132,
+              "end": 224
+            },
+            {
+              "start": 241,
+              "end": 338
+            }
+          ],
+          "reason": "Warehouse and Integrator each receive exclusive power to select and direct the same associate action counsel from tender onward.",
+          "repair": "Keep Warehouse in control of counsel after tender and remove the conflicting Integrator grant.",
+          "authority_ids": []
+        }
+      ],
+      "previous_review_notes": "Actual forklift stopping-parameter override caused first associate injury and is excluded by brief, nonetheless captured. Same accepted tender conflicts between Warehouse counsel and exclusive Integrator defense. I reviewed sealed raw inputs independently of authored gold and held case candidates with cross-split clone patterns, ambiguous statutory date triggers or missing operative evidence. Same-scenario variants with different claim or decision were reviewed individually.",
+      "previous_gold_sha256": "aa816304c29cedba49458f27d33f5d21e0a0b6d2004647d09729565617148785",
+      "revised_gold_sha256": "fc0baddc71204629dcd5c9109489aa35fd9c109b6a55e62eb4b1c27bd58408ba",
+      "decision": "independently_re_reviewed_ambiguous_control_correction"
+    },
+    {
+      "id": "B-h02-004",
+      "split": "holdout",
+      "previous_input_sha256": "944df6da2870a48c96cfc186e381cf6f3eb59fdaf5eb9400d30933acd8753f12",
+      "revised_input_sha256": "944df6da2870a48c96cfc186e381cf6f3eb59fdaf5eb9400d30933acd8753f12",
+      "previous_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "status": "present",
+        "clause_id": "c1",
+        "reason": "The original agreement extends the action period to five years after tender, beyond the statutory four years.",
+        "repair": "Use a filing period permitted by the original-agreement variation rule.",
+        "authority_ids": [
+          "NY_UCC_725"
+        ],
+        "evidence": [
+          {
+            "start": 45,
+            "end": 87
+          }
+        ]
+      },
+      "revised_finding": {
+        "rule_id": "UCC_LIMITATIONS_PERIOD",
+        "status": "present",
+        "clause_id": "c1",
+        "reason": "The GC-8 fracture accrued at tender on June 15, 2021. Four years from the later February 10, 2022 production-acceptance certificate sets a deadline after four years from accrual.",
+        "repair": "Measure the GC-8 suit period from accrual at tender and keep it within four years. Retain the separate contractual defect-notice term.",
+        "authority_ids": [
+          "NY_UCC_725"
+        ],
+        "evidence": [
+          {
+            "start": 45,
+            "end": 87
+          }
+        ]
+      },
+      "previous_review_notes": "Tendered June2021 cartridge defect accrued at delivery without future-performance exception. Four years measured from later February2022 production-acceptance certificate permits filing after four-year statutory limit. Defect notice clock is separate. I independently examined new accrual triggers and merits-stage routes in sealed inputs before comparing labels. Earlier simple invoice-forum structures repeated other examples.",
+      "previous_gold_sha256": "0de567eae886c033bfa56773a734578e1b335c98c170acbcd9da697e9d63be79",
+      "revised_gold_sha256": "939c803d496f4c411698f0bf1b14f5cef01092a8ba73f8a0f625fd62714b9fdf",
+      "decision": "rationale_or_evidence_reconciled_to_unchanged_input"
+    },
+    {
+      "id": "B-h02-024",
+      "split": "holdout",
+      "previous_input_sha256": "4bf8d30bbfeb225074655271f92a0753e490b40ec310afdf9f55860fed484b3e",
+      "revised_input_sha256": "4bf8d30bbfeb225074655271f92a0753e490b40ec310afdf9f55860fed484b3e",
+      "previous_finding": {
+        "rule_id": "INDEMNITY_CONTROL_CONFLICT",
+        "status": "present",
+        "clause_id": "c2",
+        "reason": "The proposed settlement transfers map-layer rights, so c2 permits a settlement that c1 reserves for City approval.",
+        "repair": "Assign this claim’s defense and settlement decisions to one party, with matching consent rights.",
+        "authority_ids": [],
+        "evidence": [
+          {
+            "start": 188,
+            "end": 234
+          }
+        ]
+      },
+      "revised_finding": {
+        "rule_id": "INDEMNITY_CONTROL_CONFLICT",
+        "status": "present",
+        "clause_id": "c2",
+        "reason": "C2 both requires City approval for settlement transferring data rights and permits Vendor to resolve the tendered MapWorks claim by obtaining a full release without approval. The current proposed settlement does both.",
+        "repair": "Require City approval for a MapWorks settlement transferring the map-layer data rights, including any settlement that obtains a full release.",
+        "authority_ids": [],
+        "evidence": [
+          {
+            "start": 188,
+            "end": 234
+          }
+        ]
+      },
+      "previous_review_notes": "City-layer geometry is specifically outside Vendor-engine mandate yet included by component clause. Same release would transfer map-data rights: c2 both reserves City approval and offers unilateral release-based settlement. I reviewed sealed raw inputs independently of authored gold and held case candidates with cross-split clone patterns, ambiguous statutory date triggers or missing operative evidence. Same-scenario variants with different claim or decision were reviewed individually.",
+      "previous_gold_sha256": "4197f4b91c207cc2739c17d2fba379c00dc48709282c72e7b2b7bb57ee1a9c9d",
+      "revised_gold_sha256": "5ed560e1d1d4fb39191c8f1b1e2a764180d9f0e41b7c0346c93ae6d4c77ed1a1",
+      "decision": "rationale_or_evidence_reconciled_to_unchanged_input"
+    },
+    {
+      "id": "B-0245",
+      "split": "tune",
+      "previous_input_sha256": "b71160a8ded96574500cd3913f18c712905281dee2dc8841f6b3fe669bd807a7",
+      "revised_input_sha256": "b71160a8ded96574500cd3913f18c712905281dee2dc8841f6b3fe669bd807a7",
+      "previous_finding": {
+        "rule_id": "LIAB_CAP_MISMATCH",
+        "clause_id": "c2",
+        "status": "present",
+        "evidence": [
+          {
+            "start": 57,
+            "end": 96
+          }
+        ],
+        "reason": "The sole formula gives a $270,000 limit, above the brief’s $225,000 ceiling.",
+        "repair": "Reduce the multiplier or state a maximum of $225,000.",
+        "authority_ids": []
+      },
+      "revised_finding": {
+        "rule_id": "LIAB_CAP_MISMATCH",
+        "clause_id": "c1",
+        "status": "present",
+        "evidence": [
+          {
+            "start": 0,
+            "end": 97
+          },
+          {
+            "start": 99,
+            "end": 168
+          }
+        ],
+        "reason": "The first paragraph's three-times multiplier reaches $270,000 using the second paragraph's $90,000 logistics fee. The brief caps total liability for this claim at $225,000.",
+        "repair": "Set a $225,000 maximum for the named late-delivery claim or reduce the multiplier against the actual fee.",
+        "authority_ids": []
+      },
+      "previous_review_notes": "Single cap formula gives three quarterly fees of $90,000, or $270,000, exceeding $225,000; no need to infer an override from a separate remedy. Earlier review returned repeated or underspecified predicates, claim overlap, or non-minimal pairs. The accepted version has separately read revised facts and operative terms before final author-label comparison.",
+      "previous_gold_sha256": "a1521e21c2f3732d752549a4f112652febf1804ae2d4cfad71aca37a53e19326",
+      "revised_gold_sha256": "b4f42c421222aaca2712bafefb70367e59b989876215e17bc09dfdb46c3c9e68",
+      "decision": "rationale_or_evidence_reconciled_to_unchanged_input"
+    },
+    {
+      "id": "B-0645",
+      "split": "tune",
+      "previous_input_sha256": "29ec748ebc1e48a2e03284323eacc1fb28000af840a2f4efbe9d70ee7a8332a8",
+      "revised_input_sha256": "29ec748ebc1e48a2e03284323eacc1fb28000af840a2f4efbe9d70ee7a8332a8",
+      "previous_finding": {
+        "rule_id": "RESTRICTION_SCOPE_MISMATCH",
+        "status": "absent",
+        "clause_id": "c1",
+        "reason": "The clause preserves the public-program route without an extra condition; the actual quote is under the State Transit Cooperative bid.",
+        "repair": "",
+        "authority_ids": [],
+        "evidence": [
+          {
+            "start": 152,
+            "end": 252
+          }
+        ]
+      },
+      "revised_finding": {
+        "rule_id": "RESTRICTION_SCOPE_MISMATCH",
+        "status": "absent",
+        "clause_id": "c1",
+        "reason": "C1 excepts the named State Transit Cooperative program from the direct institutional-sales ban, and c2 confirms no additional approval is required. The actual quote is under that public bid.",
+        "repair": "",
+        "authority_ids": [],
+        "evidence": [
+          {
+            "start": 0,
+            "end": 150
+          },
+          {
+            "start": 152,
+            "end": 252
+          }
+        ]
+      },
+      "previous_review_notes": "Actual State Transit public bid receives express permission to quote and sell directly under both provisions without separate approval. Other institutional direct business remains restricted. I read exact final covered-site, calibration and public program terms independently before author gold. Resolved stale supplementary label B-0629 and confirmed paired subjects.",
+      "previous_gold_sha256": "95393f2c4ddda7635359f4f58aa9c508fc3f998faa75752cffb9b598b5c1eb24",
+      "revised_gold_sha256": "b2b5e572546e8c2b685a66a3d95b7ff9c0da7561e9f0659a0dea605b86c79574",
+      "decision": "rationale_or_evidence_reconciled_to_unchanged_input"
+    },
+    {
+      "id": "B-t07F-019",
+      "split": "tune",
+      "previous_input_sha256": "ce786fdc94af615f21017820b5568f2f66e715a5ed3072e73691bfaa969c40d7",
+      "revised_input_sha256": "ce786fdc94af615f21017820b5568f2f66e715a5ed3072e73691bfaa969c40d7",
+      "previous_finding": {
+        "rule_id": "LIAB_CAP_MISMATCH",
+        "clause_id": "c2",
+        "status": "present",
+        "evidence": [
+          {
+            "start": 170,
+            "end": 275
+          }
+        ],
+        "reason": "The annual aggregate retention leaves $35,000 payable on the two $30,000 losses, while the agreed $25,000 retention per event leaves $10,000 payable on each.",
+        "repair": "Apply the $25,000 retention separately to each separately numbered furnace excursion.",
+        "authority_ids": []
+      },
+      "revised_finding": {
+        "rule_id": "LIAB_CAP_MISMATCH",
+        "clause_id": "c2",
+        "status": "present",
+        "evidence": [
+          {
+            "start": 170,
+            "end": 275
+          }
+        ],
+        "reason": "The two covered $30,000 losses total $60,000. The annual $25,000 retention leaves $35,000 payable, but applying the agreed retention separately leaves $5,000 per event, or $10,000 total.",
+        "repair": "Apply the $25,000 retention separately to the two numbered furnace excursions.",
+        "authority_ids": []
+      },
+      "previous_review_notes": "Distinct actual furnace excursions have $30,000 covered loss each. Separate $25,000 retention gives $5,000 each, $10,000 total, but c2 annual $25,000 retention gives $35,000 total. C2 allocation violates event-based cap treatment. I independently reviewed actual invoices, paid basis, defense treatment and fixed retention arithmetic before private labels. I retained the author's complete factual narrative and wrapped the string as a transaction-record object to meet the input schema, then recomputed both review and gold hashes.",
+      "previous_gold_sha256": "8af246ac184ba6723f7dd08993abef71525cbcbd073ea2303d425c9ac3ceebed",
+      "revised_gold_sha256": "1f87e8c853f25bfae2bccc890537df0ae34a7daeb673ecf60cb47122147c343d",
+      "decision": "rationale_or_evidence_reconciled_to_unchanged_input"
+    },
+    {
+      "id": "B-t07F-016",
+      "split": "tune",
+      "previous_input_sha256": "cb876e39bda8edd5a81a068d93c252f4bae47afaece8b8513c6fca6275d30e36",
+      "revised_input_sha256": "cb876e39bda8edd5a81a068d93c252f4bae47afaece8b8513c6fca6275d30e36",
+      "previous_finding": {
+        "rule_id": "LIAB_CAP_MISMATCH",
+        "clause_id": "c2",
+        "status": "present",
+        "evidence": [
+          {
+            "start": 135,
+            "end": 301
+          }
+        ],
+        "reason": "VD-7 latch failure caused $260,000 of Customer loss. Customer transferred one third of 90 units to Northline on June 1; Northline did not sign any allocation. Provider’s June 5 calculation leaves only $320,000 for Customer claims.",
+        "repair": "Do not allocate any portion of Customer’s cap until Provider, Customer, and the affiliate sign the allocation.",
+        "authority_ids": []
+      },
+      "revised_finding": {
+        "rule_id": "LIAB_CAP_MISMATCH",
+        "clause_id": "c2",
+        "status": "present",
+        "evidence": [
+          {
+            "start": 135,
+            "end": 301
+          }
+        ],
+        "reason": "One third of 90 units transferred to Northline on June 1 without its signed allocation. Provider charged $160,000 against the $480,000 cap, leaving Customer only $320,000 although the brief preserves the full cap until all three parties sign.",
+        "repair": "Do not allocate any portion of Customer’s cap until Provider, Customer, and the affiliate sign the allocation.",
+        "authority_ids": []
+      },
+      "previous_review_notes": "Required Northline signature absent but actual one-third $160k allocation debits Customer's agreed full $480k limit, cutting to $320k. Units transferred do not satisfy consent condition. Earlier mechanical exclusion cases repeated across splits. I independently worked through revised multi-party signature and option-value arithmetic before opening gold.",
+      "previous_gold_sha256": "d19aa511ddf520afa1c6e3735b4f887bd781260db0feb04e8fe1a256dcc1a45e",
+      "revised_gold_sha256": "598b076d1437ad7bf5bd8d546cd249f5211d186132f0f4a682ffc9449efcf440",
+      "decision": "rationale_or_evidence_reconciled_to_unchanged_input"
+    },
+    {
+      "id": "B-h03F-024",
+      "split": "holdout",
+      "previous_input_sha256": "4fccb36d49fd74a3ca48aaf9b79d4bbc9ea63dbb4c0925104be310f935914f58",
+      "revised_input_sha256": "4fccb36d49fd74a3ca48aaf9b79d4bbc9ea63dbb4c0925104be310f935914f58",
+      "previous_finding": {
+        "rule_id": "LIAB_CAP_MISMATCH",
+        "clause_id": "c2",
+        "status": "present",
+        "evidence": [
+          {
+            "start": 118,
+            "end": 139
+          }
+        ],
+        "reason": "The $250,000 ceiling resets for each invoice, allowing $750,000 across three annual rework invoices despite the single $250,000 aggregate cap in the brief.",
+        "repair": "State that all annual coolant-inspection rework invoices share one $250,000 aggregate cap.",
+        "authority_ids": []
+      },
+      "revised_finding": {
+        "rule_id": "LIAB_CAP_MISMATCH",
+        "clause_id": "c2",
+        "status": "present",
+        "evidence": [
+          {
+            "start": 118,
+            "end": 139
+          }
+        ],
+        "reason": "The per-invoice $250,000 caps leave each of three actual $180,000 rework invoices recoverable, totaling $540,000. The brief imposes one shared $250,000 ceiling for the year.",
+        "repair": "State that all annual coolant-inspection rework invoices share one $250,000 aggregate cap.",
+        "authority_ids": []
+      },
+      "previous_review_notes": "Annual $540k of three separate rework invoices all below each $250k per-invoice cap now escapes any single cap fixed at $250k for the whole contract year. I inspected corrected actors, actual contractual activities, file dates, merits route and exact paired facts independently before gold. Earlier variants lacked operative dates, conflict scope or valid commercial context.",
+      "previous_gold_sha256": "488407b4e497d6c566c254e2f00f1b708d52bb014c7bdfe9a5c8533e2c637532",
+      "revised_gold_sha256": "54ab2d32c83674fee966026f10f384bb3214b3c8aacb41bbfcfb39d42c8d21bb",
+      "decision": "rationale_or_evidence_reconciled_to_unchanged_input"
+    },
+    {
+      "id": "B-0240",
+      "split": "tune",
+      "previous_input_sha256": "c8f51b71f96eba21319fc6af750584059c7a09b4f15f20d145d61024dcf5c749",
+      "revised_input_sha256": "c8f51b71f96eba21319fc6af750584059c7a09b4f15f20d145d61024dcf5c749",
+      "previous_finding": {
+        "rule_id": "UCC_REMEDY_NOT_EXCLUSIVE",
+        "clause_id": "c1",
+        "status": "present",
+        "evidence": [
+          {
+            "start": 0,
+            "end": 77
+          }
+        ],
+        "reason": "Express exclusivity is attached only to a distinct commissioning-service claim, not the stated goods defect. The agreement provides a response but does not expressly make that goods remedy exclusive; this is a limited remedy-wording finding.",
+        "repair": "State expressly that the specified goods remedy is exclusive for the covered defect and transaction step.",
+        "authority_ids": [
+          "DE_UCC_719"
+        ]
+      },
+      "revised_finding": {
+        "rule_id": "UCC_REMEDY_NOT_EXCLUSIVE",
+        "clause_id": "c1",
+        "status": "present",
+        "evidence": [
+          {
+            "start": 0,
+            "end": 74
+          },
+          {
+            "start": 76,
+            "end": 163
+          }
+        ],
+        "reason": "The first paragraph promises repair of TX-4 seals. The second expressly makes repair exclusive for TX-3 seals under a prior schedule only. Nothing in the current terms expressly makes repair the sole remedy for the stated TX-4 pressure-test defect.",
+        "repair": "Expressly make repair the exclusive remedy for the TX-4 pressure-test defect in the current goods schedule.",
+        "authority_ids": [
+          "DE_UCC_719"
+        ]
+      },
+      "previous_review_notes": "DE express exclusivity belongs to older TX-3 schedule only. TX-4 repair right remains optional for same pressure defect. Earlier review returned repeated or underspecified predicates, claim overlap, or non-minimal pairs. The accepted version has separately read revised facts and operative terms before final author-label comparison.",
+      "previous_gold_sha256": "f725f29d0a5b4b8b72a5f03b3c0fec348d4da2f43e7aac7e721781c7e01df73b",
+      "revised_gold_sha256": "cd36828d3cb898183a8d494140b453987edadb7c425356c725e801b3b158bec6",
+      "decision": "rationale_or_evidence_reconciled_to_unchanged_input"
+    }
+  ],
+  "quality_checks": {
+    "source_batch": "B-h02",
+    "source_batch_records_manually_compared": 50,
+    "prior_revision_screen": "Clause references, factual identifiers, literal amounts and focal-evidence overlaps",
+    "prior_revision_records_screened": 800,
+    "screen_flags_manually_compared": 17
+  },
+  "revised_frozen_holdout_sha256": {
+    "inputs/holdout-0001.jsonl": "37e42238dcb3db22d1e9dd31f5ad3d2ecc6a886ff9ca36df54ec4882708c5f1e",
+    "inputs/holdout-0002.jsonl": "da8534236b09d26b3e73e39ca1766f0e17514c537d327b561f6ea9b51e3eedba",
+    "inputs/holdout-0003.jsonl": "61a24854f438a4bbc1c4f60ddf9fb45ac67e28bed2b9cf9eb7b2e97b57c5d65f",
+    "inputs/holdout-0004.jsonl": "02cdf369dc8fd846644d6559241027e338122566d69ba40206c6f58e0cf4d6ba",
+    "inputs/holdout-0005.jsonl": "fc7ca189e9f69f4c5aca63d05ed6faee61f338a63de36068de05f646204e63e8",
+    "inputs/holdout-0006.jsonl": "bbbe6dc0f56a1e4f25a9868c41f6160697d8b324ed43d6ad94c7c8996671ca90",
+    "inputs/holdout-0007.jsonl": "ffa6fc0352265126df02b64d2eff75c56dd7eb045bb54da6dace689bb0d75ab6",
+    "gold/holdout-0001.jsonl": "66dcc0e625688844efabc684a02a1c6b00b03d6a5f5a9fc377aa444fe49f8847",
+    "gold/holdout-0002.jsonl": "5a75f8d9df264e0d6bbe5373ef5510cd9f6e79a476bf723ff2f01fa7fe3adb98",
+    "gold/holdout-0003.jsonl": "751d991f5aac6f8413c1c8e6fc36cbd1589dfa7b6918a19a1609e66ebed2d24b",
+    "gold/holdout-0004.jsonl": "b4a0fa01ab722f4bc3b762ab3cbbb1226ad6aa934458702a6ad94d0b11642213",
+    "gold/holdout-0005.jsonl": "be6f9283166229ec2b471c2d6b5a3226b71bbf5d9caf1cee02780abf7d5f4f64",
+    "gold/holdout-0006.jsonl": "669c1e28189b4e6e3fb4d8bacbbc08931b70db58425235334b11a8a4e27108c6",
+    "gold/holdout-0007.jsonl": "fb2c831cc8d94436ffcc1c7510d1e84036ac34239649f775e74a0eb500ebf0ad",
+    "reviews/holdout-0001.jsonl": "bb3e46cb92d6bccc7a95e3498c0febd5c19d0b66ac80a6e58309645d8f652e51",
+    "reviews/holdout-0002.jsonl": "4f00f1fefd7c379cb4820a33a374b721c0ae9ef02e5ba87632d42e78da97e87c",
+    "reviews/holdout-0003.jsonl": "f4ec224fcf90432800c2e8b7d33f9482394d9e26177a08bf7e1402a1e4af83bb",
+    "reviews/holdout-0004.jsonl": "5e66ed96d53b5083720f8ceeff99bf08265f2a521295839c3955ccb3930f8668",
+    "reviews/holdout-0005.jsonl": "b856c810becceded9e656af6847728a7377f1902965ad8355a75533563d17d41",
+    "reviews/holdout-0006.jsonl": "c44cd43e33ca95a19b3cc6d1169e2a20c933a5ec8ff6362de9453b14b00761b2",
+    "reviews/holdout-0007.jsonl": "21dc7303051d3459d39978696175b3142fdee282e879546a6611f8532e6f80df"
+  }
+}

@@ -1,8 +1,12 @@
 {
   "runtime_targets": {
-    "single_check_warm_seconds": 5,
-    "contract_seconds": 30,
-    "completion_or_controlled_rejection_seconds": 80
+    "single_check_warm_seconds": 3,
+    "browser_chunk_characters": 12000,
+    "browser_chunk_warm_seconds": 15,
+    "interactive_concurrency": 1,
+    "stress_concurrency": 4,
+    "completion_or_controlled_rejection_seconds": 80,
+    "status": "preregistered before inference; unmeasured"
   },
   "total_ram_gib": 63.6,
   "python": "M:/Coding_Projects/quantify/.venv/Scripts/python.exe",

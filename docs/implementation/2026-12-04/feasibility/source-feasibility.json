@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "created_utc_date": "2026-12-04",
+  "scope": "metadata_only_source_feasibility_no_new_semantic_text_or_labels",
+  "finding": "conditionally_feasible_candidate_frame_not_qualified_evaluation_set",
+  "historical_allocation": {
+    "slots": 200,
+    "status": "fully_consumed_immutable",
+    "reserved_campaigns_status": "both_consumed_immutable"
+  },
+  "new_allocation_ceiling": 200,
+  "local_source_frame": {
+    "source": "CUAD v1 local raw archive",
+    "archive_path": "M:/Coding_Projects/quantify/data/raw/cuad/data.zip",
+    "sha256": "F8161D18BEA4E9C05E78FA6DDA61C19C846FB8087EA969C172753BC2F45B999A",
+    "bytes": 18309308,
+    "agreement_records": 510,
+    "distinct_contract_ids_in_metadata": 510,
+    "coarse_grouping": {
+      "normalized_title_date_signatures": 510,
+      "normalized_parties_date_nonempty_signatures": 507,
+      "duplicate_rows_beyond_first_for_parties_date": 2,
+      "records_missing_date": 40,
+      "records_missing_party": 1,
+      "independent_group_count_certified": 0,
+      "candidate_group_ceiling": 510,
+      "interpretation": "coarse linkage diagnostics only; title/date/party metadata cannot identify all amendments, related filings, near duplicates, or common templates"
+    },
+    "existing_annotation_presence_counts_not_evaluation_labels": {
+      "Exclusivity": 180,
+      "Revenue/Profit Sharing": 166,
+      "Liquidated Damages": 61,
+      "Anti-Assignment": 374,
+      "Non-Transferable License": 138,
+      "Anti-Assignment_or_Non-Transferable_License_union": 382,
+      "both_transfer_categories": 130
+    },
+    "limitations": [
+      "existing CUAD categories are candidate source strata only, not relevance or negative labels",
+      "no count of source-qualified exact-reference positives is established",
+      "no defensible no-supported-reference negative count is established",
+      "actual independent group counts after template and amendment review are unknown",
+      "local source limitation does not establish global infeasibility"
+    ]
+  },
+  "other_local_metadata": {
+    "edgar_exhibit_10": "empty",
+    "research_package_full_contract_exports": "outside_worktree_not_in_portable_docs_package",
+    "court_opinions": "available_as_analogous_reference_sources_not_fresh_agreement_groups"
+  },
+  "proposed_slot_plan": {
+    "development": {
+      "total": 60,
+      "positive_groups_each_mechanism": 15,
+      "positive_groups_total": 45,
+      "negative_groups": 15
+    },
+    "reserved": {
+      "total": 120,
+      "positive_groups_each_mechanism": 30,
+      "positive_groups_total": 90,
+      "negative_groups": 30,
+      "negative_strata": {
+        "representative": 20,
+        "hard_negative_stress": 10
+      }
+    },
+    "attrition_quarantine_buffer": 20,
+    "input_limit": "at most one semantic input per independent agreement group; all authored, quarantined, abandoned, and replacement items consume slots",
+    "status": "proposed_not_started"
+  },
+  "proposed_preregistration": {
+    "candidate_frame": "510 CUAD agreement records; candidate strata from existing annotation presence only",
+    "split_unit": "reviewer-collapsed agreement/template group",
+    "randomization": "freeze seed and script before custodian draws from independently source-qualified roster",
+    "review": "two independent source reviewers blinded to model outputs/ranks; adjudicate disagreement; unknown remains quarantined",
+    "primary_metric": "paired exact-reference all-required-case success on supported positive agreement groups",
+    "primary_gain_target": 0.2,
+    "uncertainty": "paired bootstrap over agreement groups, stratified by mechanism, equal mechanism weights, 10000 replicates, report 95% percentile interval overall and per mechanism",
+    "safety": "zero newly introduced forbidden, irrelevant, unresolved-extra, wrong-reference, wrong-source/status, or critical error in judged reserve/stress set",
+    "negative_reporting": "representative and enriched stress strata separate; do not use enriched stress stratum as population precision estimate",
+    "stop_rule": "if qualified roster cannot satisfy target group counts within 200 slots, do not author; report exact deficit and seek smallest scope/budget adjustment or narrow claim"
+  },
+  "custody_proposal": {
+    "minimum": "separate non-admin Windows custodian account; encrypted volume outside worktree; explicit NTFS ACL; test implementer denial; custodian-only fixed runner after freeze; aggregate-only outputs; access and digest logs",
+    "limitation": "host administrator can take ownership/recover local data; same-login ACL, hidden path, or mounted encryption is not secure separation",
+    "strong_separation": "custodian holds key and runs on separate machine/VM not administrable by implementer",
+    "current_host_acl_or_account_configured_or_verified": false
+  },
+  "evidence_paths": [
+    "docs/research/litigation-2026-12-03/README.md",
+    "docs/research/litigation-2026-12-03/coverage.csv",
+    "data/MANIFEST.md",
+    "docs/plans/investigation-2026-12-04/retrieval-and-judgments.md",
+    "docs/evidence/2026-12-04-wording/REPORT.md",
+    "docs/evidence/2026-12-04-wording/PROTOCOL.md"
+  ],
+  "prohibited_actions_not_taken": [
+    "no new evaluation text selected or authored",
+    "no reserved/consumed query text or labels opened",
+    "no inference or database query",
+    "no historic evidence or budget mutated",
+    "no account, ACL, encryption, or secret inspection/configuration"
+  ]
+}

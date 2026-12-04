@@ -1,0 +1,37 @@
+{
+  "historical": {
+    "baseline_receipt": "baseline-integrity.json",
+    "immutable": true,
+    "campaigns_consumed": 2,
+    "charged": 200
+  },
+  "additional": {
+    "remaining": 200,
+    "entries": [],
+    "charged": 0,
+    "selection_authorized_after": [
+      "metadata-only feasibility",
+      "preregistered sampling/grouping/allocation/metrics/stopping",
+      "two independent blinded source reviewers",
+      "reserved custody separate from implementation"
+    ],
+    "ceiling": 200
+  },
+  "combined": {
+    "ceiling": 400,
+    "charged": 200
+  },
+  "status": "No new semantic inputs selected or authored; only historical exposed development may be repeated under new run identities",
+  "schema_version": 1,
+  "authorization_date": "2026-12-04",
+  "preregistration": {
+    "status": "Frozen decision before text selection; source/custody prerequisites pending",
+    "path": "preregistration.md",
+    "allocation": {
+      "development": 60,
+      "reserved": 90,
+      "charged_attrition": 50
+    },
+    "sha256": "6f2b2a2462e4f0781bbee780d905bbb3df59cac2488fb7ab498f027b41eaca29"
+  }
+}

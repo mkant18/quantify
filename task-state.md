@@ -10,8 +10,9 @@ Active ownership: Astra retrieval architecture/selection and integration; Sol du
 
 Verified outcomes: new isolated worktree created; full brief, plan and linked investigations read. Baseline byte/model/index verification in progress; evidence baseline-integrity.json. No inference or new semantic input selection yet. No consumed wrapper executed.
 
-Runtime target: installed full-precision CUAD encoder and local Qwen3-Embedding-0.6B, loopback read-only reference DB plus isolated scratch accounting. Existing hosted Vercel packaging uses root api/index.py, 90-second function and lacks local embedding stack. Local result will not qualify hosting. Reserve unused ports 5176/8877 subject to launch-time check. Provisional useful latency target before runs: warm single Check <=5 seconds; contract analysis <=30 seconds up to supported input; completion or controlled rejection <=80 seconds. These are targets, not observed promises.
+Runtime target: installed full-precision CUAD encoder and local Qwen3-Embedding-0.6B, loopback read-only reference DB plus isolated scratch accounting. Existing hosted Vercel packaging uses root api/index.py, 90-second function and lacks local embedding stack. Local result will not qualify hosting. Reserve unused ports 5176/8877 subject to launch-time check. Provisional useful latency target before runs: warm single Check <=3 seconds; warm 12,000-character browser chunk <=15 seconds at concurrency 1; completion or controlled rejection <=80 seconds. These are targets, not observed promises.
 
 Unresolved: feasibility/power and defensible fresh labels; sealed custodian setup; candidate selection; manifest/preflight runner; trust/state UI; durable ledger and fault verification; integrated tests, real Terra browser/runtime verification, matched evidence, local commits and rollback.
 
 Next action: finish preflight foundation before any inference; implement independent correctness/accounting concurrently; use feasibility result to preregister new evidence before selecting text. Enable improved policy only after all preregistered semantic/safety gates pass. Preserve failed arms and unmet gates.
+

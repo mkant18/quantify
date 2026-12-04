@@ -1,0 +1,37 @@
+train 7227  test 1799  spans whose text has more than one gold label: 0.175
+
+all-34: right | lenient | in-scope right / wrong type / abstain | out-of-scope false flag
+  vote: roberta + legal-bert + kNN10 + jev + scaledown 0.811 | 0.907 | 0.811 / 0.189 / 0.000 |   n/a
+  roberta-large                                        0.809 | 0.905 | 0.809 / 0.191 / 0.000 |   n/a
+  vote: roberta + kNN10 + jev                          0.808 | 0.903 | 0.808 / 0.192 / 0.000 |   n/a
+  vote: roberta + legal-bert + kNN10 (local only)      0.807 | 0.902 | 0.807 / 0.193 / 0.000 |   n/a
+  legal-bert                                           0.798 | 0.886 | 0.798 / 0.202 / 0.000 |   n/a
+  jev                                                  0.772 | 0.866 | 0.772 / 0.228 / 0.000 |   n/a
+  scaledown                                            0.724 | 0.819 | 0.724 / 0.276 / 0.000 |   n/a
+  kNN k=10 over train clauses                          0.702 | 0.788 | 0.702 / 0.298 / 0.000 |   n/a
+  kNN k=1 over train clauses                           0.654 | 0.729 | 0.654 / 0.346 / 0.000 |   n/a
+  family, no cut                                       0.601 | 0.677 | 0.601 / 0.399 / 0.000 |   n/a
+  laya                                                 0.490 | 0.555 | 0.490 / 0.510 / 0.000 |   n/a
+  family, cut 0.6 (old demo)                           0.473 | 0.538 | 0.473 / 0.212 / 0.315 |   n/a
+  family, cut 0.6 + guard (current)                    0.473 | 0.538 | 0.473 / 0.212 / 0.315 |   n/a
+  family matcher by cut (in-scope right / out-of-scope false flag): 0.40: 0.600/  n/a  0.50: 0.580/  n/a  0.55: 0.546/  n/a  0.60: 0.473/  n/a  0.65: 0.359/  n/a  0.70: 0.274/  n/a  0.80: 0.143/  n/a
+  legal-bert type, then family within type: in_scope_type_right 0.798  right_with_family_at_0.6 0.499  right_with_family_at_0.5 0.693  right_with_any_family 0.794
+  roberta-large type, then family within type: in_scope_type_right 0.809  right_with_family_at_0.6 0.504  right_with_family_at_0.5 0.700  right_with_any_family 0.805
+
+demo-7: right | lenient | in-scope right / wrong type / abstain | out-of-scope false flag
+  vote: roberta + kNN10 + jev                          0.911 | 0.923 | 0.763 / 0.085 / 0.152 | 0.043
+  vote: roberta + legal-bert + kNN10 + jev + scaledown 0.909 | 0.922 | 0.772 / 0.087 / 0.140 | 0.047
+  roberta-large                                        0.906 | 0.918 | 0.779 / 0.076 / 0.145 | 0.054
+  vote: roberta + legal-bert + kNN10 (local only)      0.904 | 0.917 | 0.777 / 0.085 / 0.138 | 0.055
+  legal-bert                                           0.900 | 0.912 | 0.770 / 0.090 / 0.140 | 0.059
+  jev                                                  0.897 | 0.909 | 0.745 / 0.106 / 0.149 | 0.055
+  scaledown                                            0.879 | 0.892 | 0.694 / 0.108 / 0.198 | 0.062
+  family, cut 0.6 + guard (current)                    0.861 | 0.872 | 0.494 / 0.140 / 0.366 | 0.022
+  kNN k=10 over train clauses                          0.856 | 0.868 | 0.637 / 0.138 / 0.225 | 0.074
+  kNN k=1 over train clauses                           0.834 | 0.847 | 0.595 / 0.163 / 0.241 | 0.089
+  laya                                                 0.755 | 0.759 | 0.329 / 0.223 / 0.448 | 0.109
+  family, cut 0.6 (old demo)                           0.726 | 0.737 | 0.529 / 0.154 / 0.317 | 0.211
+  family, no cut                                       0.176 | 0.189 | 0.726 / 0.274 / 0.000 | 1.000
+  family matcher by cut (in-scope right / out-of-scope false flag): 0.40: 0.724/0.922  0.50: 0.697/0.603  0.55: 0.639/0.389  0.60: 0.529/0.211  0.65: 0.423/0.127  0.70: 0.313/0.064  0.80: 0.159/0.019
+  legal-bert type, then family within type: in_scope_type_right 0.770  right_with_family_at_0.6 0.513  right_with_family_at_0.5 0.694  right_with_any_family 0.770
+  roberta-large type, then family within type: in_scope_type_right 0.779  right_with_family_at_0.6 0.510  right_with_family_at_0.5 0.699  right_with_any_family 0.779

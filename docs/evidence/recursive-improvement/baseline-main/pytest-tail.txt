@@ -1,0 +1,12 @@
+........................................                                 [100%]
+================================== FAILURES ===================================
+_______________ test_bundled_model_types_a_liability_cap_clause _______________
+
+    def test_bundled_model_types_a_liability_cap_clause():
+        d = ROOT / "api" / "models" / "legal-bert-cuad-int8"
+        if not (d / "model.onnx").exists():
+>           pytest.fail("bundled ONNX model missing from api/models/legal-bert-cuad-int8")
+E           Failed: bundled ONNX model missing from api/models/legal-bert-cuad-int8
+
+pipeline\tests\test_pipeline_unit.py:104: Failed
+1 failed, 399 passed in 49.31s

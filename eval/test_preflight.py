@@ -9,6 +9,34 @@ from pipeline.models import qwen_reranker_config as qc
 from pipeline.models import rerank
 
 
+def test_span_relation_manifest_roundtrips_ordered_pairs_and_rejects_mutation(tmp_path, monkeypatch):
+    from pipeline.models import span_relation_config as cfg
+
+    monkeypatch.setattr(pf, "RUNS", tmp_path)
+    relations = list(cfg.RELATIONS.items())
+
+    def snapshot(split, ids, modes, policy, index, directory):
+        return {"split": split, "ids": ids, "modes": modes, "policy": policy,
+                "candidate": {"commit": "candidate"}, "prepared_index": {"path": str(index)},
+                "reranker": {"relations": relations, "serialization": {"fields": list(cfg.FIELDS.items())}}}
+
+    monkeypatch.setattr(pf, "snapshot", snapshot)
+    path = pf.freeze("span-json-roundtrip", "dev", ["ex_113"], ["embedding"], "span_relation", tmp_path / "index.npz")
+    assert pf.verify(path)["reranker"]["relations"] == [list(pair) for pair in relations]
+
+    relations.reverse()
+    with pytest.raises(ValueError, match="^preflight mismatch: reranker$"):
+        pf.verify(path)
+    relations.reverse()
+    label, description = relations[0]
+    relations[0] = (label, description + " changed")
+    with pytest.raises(ValueError, match="^preflight mismatch: reranker$"):
+        pf.verify(path)
+    path.write_bytes(path.read_bytes() + b" ")
+    with pytest.raises(ValueError, match="^manifest digest mismatch$"):
+        pf.verify(path)
+
+
 @pytest.mark.parametrize("prompt_field", ["JOINT_DOCUMENT", "JOINT_INSTRUCTION"])
 def test_joint_prompt_mutation_invalidates_frozen_preflight_and_runtime(tmp_path, monkeypatch, prompt_field):
     config_source = pf.ROOT / "pipeline/models/qwen_reranker_config.py"

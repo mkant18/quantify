@@ -344,8 +344,10 @@ def verify(path):
                                       for p in changed_paths):
             raise ValueError("candidate HEAD differs outside evidence-only descendants")
         current["candidate"]["commit"] = frozen_head
-    if current != expected:
-        changed = [k for k in current.keys() | expected.keys() if current.get(k) != expected.get(k)]
+    # Freeze serializes ordered pairs as JSON arrays, including pairs built as tuples.
+    if ae.digest(current) != ae.digest(expected):
+        changed = [k for k in current.keys() | expected.keys()
+                   if k not in current or k not in expected or ae.digest(current[k]) != ae.digest(expected[k])]
         raise ValueError("preflight mismatch: " + ", ".join(sorted(changed)))
     return expected
 

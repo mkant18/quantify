@@ -1,47 +1,24 @@
 {
-  "version": "1.0",
+  "authority_version": "1.2",
+  "checkpoint": {
+    "known_corrections_pending": [],
+    "release_ready": true,
+    "remaining_tuning": 0
+  },
   "counts": {
-    "total": 1245,
-    "tune": {
-      "faulty": 738,
-      "clean": 120,
-      "insufficient_context": 77
-    },
     "holdout": {
-      "faulty": 250,
       "clean": 36,
+      "faulty": 250,
       "insufficient_context": 24
+    },
+    "total": 1560,
+    "tune": {
+      "clean": 150,
+      "faulty": 1000,
+      "insufficient_context": 100
     }
   },
   "files": {
-    "inputs": [
-      "inputs/tune-0001.jsonl",
-      "inputs/tune-0002.jsonl",
-      "inputs/tune-0003.jsonl",
-      "inputs/tune-0004.jsonl",
-      "inputs/tune-0005.jsonl",
-      "inputs/tune-0006.jsonl",
-      "inputs/tune-0007.jsonl",
-      "inputs/tune-0008.jsonl",
-      "inputs/tune-0009.jsonl",
-      "inputs/tune-0010.jsonl",
-      "inputs/tune-0011.jsonl",
-      "inputs/tune-0012.jsonl",
-      "inputs/tune-0013.jsonl",
-      "inputs/tune-0014.jsonl",
-      "inputs/tune-0015.jsonl",
-      "inputs/tune-0016.jsonl",
-      "inputs/tune-0017.jsonl",
-      "inputs/tune-0018.jsonl",
-      "inputs/tune-0019.jsonl",
-      "inputs/holdout-0001.jsonl",
-      "inputs/holdout-0002.jsonl",
-      "inputs/holdout-0003.jsonl",
-      "inputs/holdout-0004.jsonl",
-      "inputs/holdout-0005.jsonl",
-      "inputs/holdout-0006.jsonl",
-      "inputs/holdout-0007.jsonl"
-    ],
     "gold": [
       "gold/tune-0001.jsonl",
       "gold/tune-0002.jsonl",
@@ -62,6 +39,12 @@
       "gold/tune-0017.jsonl",
       "gold/tune-0018.jsonl",
       "gold/tune-0019.jsonl",
+      "gold/tune-0020.jsonl",
+      "gold/tune-0021.jsonl",
+      "gold/tune-0022.jsonl",
+      "gold/tune-0023.jsonl",
+      "gold/tune-0024.jsonl",
+      "gold/tune-0025.jsonl",
       "gold/holdout-0001.jsonl",
       "gold/holdout-0002.jsonl",
       "gold/holdout-0003.jsonl",
@@ -69,6 +52,40 @@
       "gold/holdout-0005.jsonl",
       "gold/holdout-0006.jsonl",
       "gold/holdout-0007.jsonl"
+    ],
+    "inputs": [
+      "inputs/tune-0001.jsonl",
+      "inputs/tune-0002.jsonl",
+      "inputs/tune-0003.jsonl",
+      "inputs/tune-0004.jsonl",
+      "inputs/tune-0005.jsonl",
+      "inputs/tune-0006.jsonl",
+      "inputs/tune-0007.jsonl",
+      "inputs/tune-0008.jsonl",
+      "inputs/tune-0009.jsonl",
+      "inputs/tune-0010.jsonl",
+      "inputs/tune-0011.jsonl",
+      "inputs/tune-0012.jsonl",
+      "inputs/tune-0013.jsonl",
+      "inputs/tune-0014.jsonl",
+      "inputs/tune-0015.jsonl",
+      "inputs/tune-0016.jsonl",
+      "inputs/tune-0017.jsonl",
+      "inputs/tune-0018.jsonl",
+      "inputs/tune-0019.jsonl",
+      "inputs/tune-0020.jsonl",
+      "inputs/tune-0021.jsonl",
+      "inputs/tune-0022.jsonl",
+      "inputs/tune-0023.jsonl",
+      "inputs/tune-0024.jsonl",
+      "inputs/tune-0025.jsonl",
+      "inputs/holdout-0001.jsonl",
+      "inputs/holdout-0002.jsonl",
+      "inputs/holdout-0003.jsonl",
+      "inputs/holdout-0004.jsonl",
+      "inputs/holdout-0005.jsonl",
+      "inputs/holdout-0006.jsonl",
+      "inputs/holdout-0007.jsonl"
     ],
     "reviews": [
       "reviews/tune-0001.jsonl",
@@ -90,6 +107,12 @@
       "reviews/tune-0017.jsonl",
       "reviews/tune-0018.jsonl",
       "reviews/tune-0019.jsonl",
+      "reviews/tune-0020.jsonl",
+      "reviews/tune-0021.jsonl",
+      "reviews/tune-0022.jsonl",
+      "reviews/tune-0023.jsonl",
+      "reviews/tune-0024.jsonl",
+      "reviews/tune-0025.jsonl",
       "reviews/holdout-0001.jsonl",
       "reviews/holdout-0002.jsonl",
       "reviews/holdout-0003.jsonl",
@@ -99,31 +122,62 @@
       "reviews/holdout-0007.jsonl"
     ]
   },
-  "rule_version": "1.0",
-  "status": "paused_incomplete",
+  "frozen_holdout_sha256": {
+    "gold/holdout-0001.jsonl": "66dcc0e625688844efabc684a02a1c6b00b03d6a5f5a9fc377aa444fe49f8847",
+    "gold/holdout-0002.jsonl": "5a75f8d9df264e0d6bbe5373ef5510cd9f6e79a476bf723ff2f01fa7fe3adb98",
+    "gold/holdout-0003.jsonl": "751d991f5aac6f8413c1c8e6fc36cbd1589dfa7b6918a19a1609e66ebed2d24b",
+    "gold/holdout-0004.jsonl": "b4a0fa01ab722f4bc3b762ab3cbbb1226ad6aa934458702a6ad94d0b11642213",
+    "gold/holdout-0005.jsonl": "be6f9283166229ec2b471c2d6b5a3226b71bbf5d9caf1cee02780abf7d5f4f64",
+    "gold/holdout-0006.jsonl": "669c1e28189b4e6e3fb4d8bacbbc08931b70db58425235334b11a8a4e27108c6",
+    "gold/holdout-0007.jsonl": "fb2c831cc8d94436ffcc1c7510d1e84036ac34239649f775e74a0eb500ebf0ad",
+    "inputs/holdout-0001.jsonl": "37e42238dcb3db22d1e9dd31f5ad3d2ecc6a886ff9ca36df54ec4882708c5f1e",
+    "inputs/holdout-0002.jsonl": "da8534236b09d26b3e73e39ca1766f0e17514c537d327b561f6ea9b51e3eedba",
+    "inputs/holdout-0003.jsonl": "61a24854f438a4bbc1c4f60ddf9fb45ac67e28bed2b9cf9eb7b2e97b57c5d65f",
+    "inputs/holdout-0004.jsonl": "02cdf369dc8fd846644d6559241027e338122566d69ba40206c6f58e0cf4d6ba",
+    "inputs/holdout-0005.jsonl": "fc7ca189e9f69f4c5aca63d05ed6faee61f338a63de36068de05f646204e63e8",
+    "inputs/holdout-0006.jsonl": "bbbe6dc0f56a1e4f25a9868c41f6160697d8b324ed43d6ad94c7c8996671ca90",
+    "inputs/holdout-0007.jsonl": "ffa6fc0352265126df02b64d2eff75c56dd7eb045bb54da6dace689bb0d75ab6",
+    "reviews/holdout-0001.jsonl": "bb3e46cb92d6bccc7a95e3498c0febd5c19d0b66ac80a6e58309645d8f652e51",
+    "reviews/holdout-0002.jsonl": "4f00f1fefd7c379cb4820a33a374b721c0ae9ef02e5ba87632d42e78da97e87c",
+    "reviews/holdout-0003.jsonl": "f4ec224fcf90432800c2e8b7d33f9482394d9e26177a08bf7e1402a1e4af83bb",
+    "reviews/holdout-0004.jsonl": "5e66ed96d53b5083720f8ceeff99bf08265f2a521295839c3955ccb3930f8668",
+    "reviews/holdout-0005.jsonl": "b856c810becceded9e656af6847728a7377f1902965ad8355a75533563d17d41",
+    "reviews/holdout-0006.jsonl": "c44cd43e33ca95a19b3cc6d1169e2a20c933a5ec8ff6362de9453b14b00761b2",
+    "reviews/holdout-0007.jsonl": "21dc7303051d3459d39978696175b3142fdee282e879546a6611f8532e6f80df"
+  },
+  "legal_corrigendum": "legal-corrigendum.json",
+  "rule_version": "1.2",
   "split_files": {
-    "tune": {
-      "inputs": [
-        "inputs/tune-0001.jsonl",
-        "inputs/tune-0002.jsonl",
-        "inputs/tune-0003.jsonl",
-        "inputs/tune-0004.jsonl",
-        "inputs/tune-0005.jsonl",
-        "inputs/tune-0006.jsonl",
-        "inputs/tune-0007.jsonl",
-        "inputs/tune-0008.jsonl",
-        "inputs/tune-0009.jsonl",
-        "inputs/tune-0010.jsonl",
-        "inputs/tune-0011.jsonl",
-        "inputs/tune-0012.jsonl",
-        "inputs/tune-0013.jsonl",
-        "inputs/tune-0014.jsonl",
-        "inputs/tune-0015.jsonl",
-        "inputs/tune-0016.jsonl",
-        "inputs/tune-0017.jsonl",
-        "inputs/tune-0018.jsonl",
-        "inputs/tune-0019.jsonl"
+    "holdout": {
+      "gold": [
+        "gold/holdout-0001.jsonl",
+        "gold/holdout-0002.jsonl",
+        "gold/holdout-0003.jsonl",
+        "gold/holdout-0004.jsonl",
+        "gold/holdout-0005.jsonl",
+        "gold/holdout-0006.jsonl",
+        "gold/holdout-0007.jsonl"
       ],
+      "inputs": [
+        "inputs/holdout-0001.jsonl",
+        "inputs/holdout-0002.jsonl",
+        "inputs/holdout-0003.jsonl",
+        "inputs/holdout-0004.jsonl",
+        "inputs/holdout-0005.jsonl",
+        "inputs/holdout-0006.jsonl",
+        "inputs/holdout-0007.jsonl"
+      ],
+      "reviews": [
+        "reviews/holdout-0001.jsonl",
+        "reviews/holdout-0002.jsonl",
+        "reviews/holdout-0003.jsonl",
+        "reviews/holdout-0004.jsonl",
+        "reviews/holdout-0005.jsonl",
+        "reviews/holdout-0006.jsonl",
+        "reviews/holdout-0007.jsonl"
+      ]
+    },
+    "tune": {
       "gold": [
         "gold/tune-0001.jsonl",
         "gold/tune-0002.jsonl",
@@ -143,7 +197,40 @@
         "gold/tune-0016.jsonl",
         "gold/tune-0017.jsonl",
         "gold/tune-0018.jsonl",
-        "gold/tune-0019.jsonl"
+        "gold/tune-0019.jsonl",
+        "gold/tune-0020.jsonl",
+        "gold/tune-0021.jsonl",
+        "gold/tune-0022.jsonl",
+        "gold/tune-0023.jsonl",
+        "gold/tune-0024.jsonl",
+        "gold/tune-0025.jsonl"
+      ],
+      "inputs": [
+        "inputs/tune-0001.jsonl",
+        "inputs/tune-0002.jsonl",
+        "inputs/tune-0003.jsonl",
+        "inputs/tune-0004.jsonl",
+        "inputs/tune-0005.jsonl",
+        "inputs/tune-0006.jsonl",
+        "inputs/tune-0007.jsonl",
+        "inputs/tune-0008.jsonl",
+        "inputs/tune-0009.jsonl",
+        "inputs/tune-0010.jsonl",
+        "inputs/tune-0011.jsonl",
+        "inputs/tune-0012.jsonl",
+        "inputs/tune-0013.jsonl",
+        "inputs/tune-0014.jsonl",
+        "inputs/tune-0015.jsonl",
+        "inputs/tune-0016.jsonl",
+        "inputs/tune-0017.jsonl",
+        "inputs/tune-0018.jsonl",
+        "inputs/tune-0019.jsonl",
+        "inputs/tune-0020.jsonl",
+        "inputs/tune-0021.jsonl",
+        "inputs/tune-0022.jsonl",
+        "inputs/tune-0023.jsonl",
+        "inputs/tune-0024.jsonl",
+        "inputs/tune-0025.jsonl"
       ],
       "reviews": [
         "reviews/tune-0001.jsonl",
@@ -164,69 +251,16 @@
         "reviews/tune-0016.jsonl",
         "reviews/tune-0017.jsonl",
         "reviews/tune-0018.jsonl",
-        "reviews/tune-0019.jsonl"
-      ]
-    },
-    "holdout": {
-      "inputs": [
-        "inputs/holdout-0001.jsonl",
-        "inputs/holdout-0002.jsonl",
-        "inputs/holdout-0003.jsonl",
-        "inputs/holdout-0004.jsonl",
-        "inputs/holdout-0005.jsonl",
-        "inputs/holdout-0006.jsonl",
-        "inputs/holdout-0007.jsonl"
-      ],
-      "gold": [
-        "gold/holdout-0001.jsonl",
-        "gold/holdout-0002.jsonl",
-        "gold/holdout-0003.jsonl",
-        "gold/holdout-0004.jsonl",
-        "gold/holdout-0005.jsonl",
-        "gold/holdout-0006.jsonl",
-        "gold/holdout-0007.jsonl"
-      ],
-      "reviews": [
-        "reviews/holdout-0001.jsonl",
-        "reviews/holdout-0002.jsonl",
-        "reviews/holdout-0003.jsonl",
-        "reviews/holdout-0004.jsonl",
-        "reviews/holdout-0005.jsonl",
-        "reviews/holdout-0006.jsonl",
-        "reviews/holdout-0007.jsonl"
+        "reviews/tune-0019.jsonl",
+        "reviews/tune-0020.jsonl",
+        "reviews/tune-0021.jsonl",
+        "reviews/tune-0022.jsonl",
+        "reviews/tune-0023.jsonl",
+        "reviews/tune-0024.jsonl",
+        "reviews/tune-0025.jsonl"
       ]
     }
   },
-  "frozen_holdout_sha256": {
-    "inputs/holdout-0001.jsonl": "37e42238dcb3db22d1e9dd31f5ad3d2ecc6a886ff9ca36df54ec4882708c5f1e",
-    "inputs/holdout-0002.jsonl": "da8534236b09d26b3e73e39ca1766f0e17514c537d327b561f6ea9b51e3eedba",
-    "inputs/holdout-0003.jsonl": "39bfc8a16f26803621c8e425ba39d2fd499242d4361b34d8333c298839429abe",
-    "inputs/holdout-0004.jsonl": "7ada09adb2264147a7e9cec7725a076cf8afa249a9dac8834ae1485a1694d6b2",
-    "inputs/holdout-0005.jsonl": "fc7ca189e9f69f4c5aca63d05ed6faee61f338a63de36068de05f646204e63e8",
-    "inputs/holdout-0006.jsonl": "bbbe6dc0f56a1e4f25a9868c41f6160697d8b324ed43d6ad94c7c8996671ca90",
-    "inputs/holdout-0007.jsonl": "ffa6fc0352265126df02b64d2eff75c56dd7eb045bb54da6dace689bb0d75ab6",
-    "gold/holdout-0001.jsonl": "66dcc0e625688844efabc684a02a1c6b00b03d6a5f5a9fc377aa444fe49f8847",
-    "gold/holdout-0002.jsonl": "5a75f8d9df264e0d6bbe5373ef5510cd9f6e79a476bf723ff2f01fa7fe3adb98",
-    "gold/holdout-0003.jsonl": "68ae7992072bbe765e2469e0f94b6fb4b9f3ad81b9d24da4a686e51838600ab1",
-    "gold/holdout-0004.jsonl": "6838566be3d62cdaa2b2ea872a08dfb19d54f61169808299d200e18c2162a087",
-    "gold/holdout-0005.jsonl": "d249aeedfbf17ae66a1d4c0636dd3a663926c989b7d7ec5dc8a49ad356e29aea",
-    "gold/holdout-0006.jsonl": "669c1e28189b4e6e3fb4d8bacbbc08931b70db58425235334b11a8a4e27108c6",
-    "gold/holdout-0007.jsonl": "fb2c831cc8d94436ffcc1c7510d1e84036ac34239649f775e74a0eb500ebf0ad",
-    "reviews/holdout-0001.jsonl": "bb3e46cb92d6bccc7a95e3498c0febd5c19d0b66ac80a6e58309645d8f652e51",
-    "reviews/holdout-0002.jsonl": "4f00f1fefd7c379cb4820a33a374b721c0ae9ef02e5ba87632d42e78da97e87c",
-    "reviews/holdout-0003.jsonl": "36bf14e8cf4bac38aee287dae2fd8e89583ae7c07faa5a414b788137fd61099c",
-    "reviews/holdout-0004.jsonl": "cd12438d4930a3cd17e7c4db8fe1903ef3ee3d85cd1e9378b97939c5b9851c73",
-    "reviews/holdout-0005.jsonl": "714286e22f9c6e317f525c8e2ec2463f3f2100f8ec709e003b9f39bbe2b4610a",
-    "reviews/holdout-0006.jsonl": "c44cd43e33ca95a19b3cc6d1169e2a20c933a5ec8ff6362de9453b14b00761b2",
-    "reviews/holdout-0007.jsonl": "21dc7303051d3459d39978696175b3142fdee282e879546a6611f8532e6f80df"
-  },
-  "checkpoint": {
-    "release_ready": false,
-    "remaining_tuning": 315,
-    "known_corrections_pending": [
-      "Delaware 10 Del. C. section8106(c) applicability and linked cases",
-      "h02 ambiguous controls and stale gold rationale/evidence",
-      "targeted revised-record gold corrections"
-    ]
-  }
+  "status": "complete",
+  "version": "1.0"
 }

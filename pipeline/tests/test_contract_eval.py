@@ -390,6 +390,7 @@ def test_one_character_evidence_overlap_is_not_grounded():
     ("jurisdiction", "authority jurisdiction"), ("rule_source", "authority outside rule"),
     ("source_version", "catalogue version"), ("freeze", "frozen holdout hash differs"),
     ("freeze_coverage", "cover exactly"),
+    ("effective_date", "incomplete authority"),
 ])
 def test_corpus_acceptance_rejects_custody_and_label_mismatches(registry, fault, expected):
     import hashlib
@@ -405,7 +406,9 @@ def test_corpus_acceptance_rejects_custody_and_label_mismatches(registry, fault,
     rules["rules"][0].update(basis="legal", authority_ids=["NY_TEST"])
     source = {"id": "NY_TEST", "jurisdiction": "NY", "url": "https://example.invalid/statute",
               "pinpoint": "1", "rule_summary": "fixture", "applicability": "fixture",
-              "exceptions": "fixture", "effective_version": "fixture", "accessed_on": "2026-12-03"}
+              "exceptions": "fixture", "effective_version": "fixture", "accessed_on": "2026-12-03",
+              "original_effective_date": "2000-01-01", "effective_date_source": "https://example.invalid/enactment",
+              "effective_date_basis": "fixture", "applicable_as_of": "2026-12-03"}
     sources = {"version": "test-1", "authorities": [source]}
     if fault == "review":
         review["independent_labels"][0]["status"] = "absent"
@@ -418,6 +421,8 @@ def test_corpus_acceptance_rejects_custody_and_label_mismatches(registry, fault,
         sources["authorities"].append({**source, "id": "OTHER"})
     elif fault == "source_version":
         sources["version"] = "stale"
+    elif fault == "effective_date":
+        del source["original_effective_date"]
     for filename, data in (("rules.json", rules), ("authorities.json", sources)):
         (registry / filename).write_text(json.dumps(data), encoding="utf-8")
     partitions = {s: {k: [f"{s}-{k}.jsonl"] for k in ("inputs", "gold", "reviews")} for s in ("tune", "holdout")}

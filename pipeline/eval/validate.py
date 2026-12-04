@@ -84,7 +84,9 @@ def validate(root: Path = ROOT, *, require_complete=True) -> dict:
         if not set(rule.get("authority_ids", [])) <= authorities.keys():
             errors.append(f"unknown rule authority {rule['id']}")
     for authority in authorities.values():
-        if not all(authority.get(k) for k in ("jurisdiction", "url", "pinpoint", "rule_summary", "applicability", "exceptions", "effective_version", "accessed_on")):
+        if not all(authority.get(k) for k in ("jurisdiction", "url", "pinpoint", "rule_summary", "applicability", "exceptions",
+                                             "effective_version", "original_effective_date", "effective_date_source",
+                                             "effective_date_basis", "applicable_as_of", "accessed_on")):
             errors.append(f"incomplete authority {authority['id']}")
     counts, faulty_families, legal = Counter(), Counter(), Counter()
     multiple, paired_controls = Counter(), Counter()

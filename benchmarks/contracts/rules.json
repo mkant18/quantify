@@ -1,5 +1,5 @@
 {
-  "version": "1.0",
+  "version": "1.2",
   "rules": [
     {
       "id": "COC_REORG",
@@ -365,13 +365,14 @@
       ],
       "basis": "legal",
       "title": "Impermissible contractual limitations period",
-      "question": "Does the original contract shorten the period for an Article 2 action below one year or extend it beyond the statute’s four years?",
-      "applicability": "Pure domestic B2B goods sale governed by NY or DE with a term expressly prescribing the filing deadline for an Article 2 breach action.",
-      "context_requirements": "Original signed term, Article 2 transaction facts, applicable law and as-of date. Distinguish notice deadlines, future-performance accrual and tolling.",
+      "question": "Does the original contract shorten the period for an Article 2 action below one year or extend it beyond the ordinary four-year period on the supplied accrual facts?",
+      "applicability": "Pure domestic B2B goods sale governed by NY or DE with a term expressly prescribing when an Article 2 breach action must be filed. The Delaware branch covers ordinary Article 2 periods outside 10 Del. C. § 8106(c).",
+      "context_requirements": "Original signed filing term, Article 2 transaction facts, governing law and as-of date. In Delaware only, require facts excluding the 10 Del. C. § 8106(c) exception, including total written contract value, before returning a definitive ordinary § 2-725 result. When the Delaware exception could apply and the necessary facts are missing, classify as insufficient context. Distinguish notice deadlines, future-performance accrual and tolling.",
       "reason": "The original goods-sale agreement prescribes a time to sue outside the variation allowed by the applicable Article 2 provision.",
       "authority_ids": [
         "NY_UCC_725",
-        "DE_UCC_725"
+        "DE_UCC_725",
+        "DE_8106_C"
       ],
       "jurisdictions": [
         "NY",

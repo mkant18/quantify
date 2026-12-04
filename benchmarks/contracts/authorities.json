@@ -1,5 +1,5 @@
 {
-  "version": "1.0",
+  "version": "1.2",
   "authorities": [
     {
       "id": "NY_UCC_316",
@@ -11,7 +11,11 @@
       "exceptions": "Subsection (3) may apply for as-is wording, examination, and relevant commercial practice. Scope includes only the stated implied warranty.",
       "effective_version": "New York Senate current text, site revision dated 2014-09-22",
       "accessed_on": "2026-12-03",
-      "jurisdiction": "NY"
+      "jurisdiction": "NY",
+      "original_effective_date": "1964-09-27",
+      "effective_date_source": "https://www.nysenate.gov/legislation/laws/UCC/13-105",
+      "effective_date_basis": "Original New York UCC enactment, § 13-105. The Senate code page shows September 22, 2014 as a site revision; the benchmark uses its official text as accessed.",
+      "applicable_as_of": "2026-12-03"
     },
     {
       "id": "NY_UCC_718",
@@ -23,7 +27,11 @@
       "exceptions": "Exclude option prices and close reasonableness calls; assess proof difficulty and reasonably anticipated harm, including any offsets.",
       "effective_version": "New York Senate current text, site revision dated 2014-09-22",
       "accessed_on": "2026-12-03",
-      "jurisdiction": "NY"
+      "jurisdiction": "NY",
+      "original_effective_date": "1964-09-27",
+      "effective_date_source": "https://www.nysenate.gov/legislation/laws/UCC/13-105",
+      "effective_date_basis": "Original New York UCC enactment, § 13-105. The Senate code page shows September 22, 2014 as a site revision; the benchmark uses its official text as accessed.",
+      "applicable_as_of": "2026-12-03"
     },
     {
       "id": "NY_UCC_719",
@@ -35,7 +43,11 @@
       "exceptions": "Subsections (2) and (3) address separate essential-purpose and unconscionability issues. Do not infer invalidity of the whole term.",
       "effective_version": "New York Senate current text, site revision dated 2014-09-22",
       "accessed_on": "2026-12-03",
-      "jurisdiction": "NY"
+      "jurisdiction": "NY",
+      "original_effective_date": "1964-09-27",
+      "effective_date_source": "https://www.nysenate.gov/legislation/laws/UCC/13-105",
+      "effective_date_basis": "Original New York UCC enactment, § 13-105. The Senate code page shows September 22, 2014 as a site revision; the benchmark uses its official text as accessed.",
+      "applicable_as_of": "2026-12-03"
     },
     {
       "id": "NY_UCC_725",
@@ -47,7 +59,11 @@
       "exceptions": "Accrual, tolling and later litigation agreements require separate treatment. Contractual claim notice is distinct.",
       "effective_version": "New York Senate current text, site revision dated 2014-09-22",
       "accessed_on": "2026-12-03",
-      "jurisdiction": "NY"
+      "jurisdiction": "NY",
+      "original_effective_date": "1964-09-27",
+      "effective_date_source": "https://www.nysenate.gov/legislation/laws/UCC/13-105",
+      "effective_date_basis": "Original New York UCC enactment, § 13-105. The Senate code page shows September 22, 2014 as a site revision; the benchmark uses its official text as accessed.",
+      "applicable_as_of": "2026-12-03"
     },
     {
       "id": "DE_UCC_316",
@@ -57,9 +73,13 @@
       "rule_summary": "A written disclaimer under subsection (2) must name merchantability and be conspicuous to disclaim that warranty.",
       "applicability": "Domestic B2B goods sale with a merchant seller and a written subsection (2) disclaimer.",
       "exceptions": "Subsection (3) may apply for as-is wording, examination, and relevant commercial practice. Scope includes only the stated implied warranty.",
-      "effective_version": "Delaware Code Online current text as accessed; §§ 2-718, 2-719 and 2-725 cite 55 Del. Laws, c. 349; § 2-316 includes later technical and statutory history",
+      "effective_version": "Delaware Code Online current text as accessed. Original section enacted by 55 Del. Laws, ch. 349. The controlling requirements in subsections (2) and (3) trace to that act and were verified against the current code. The code’s ch. 391 history link resolves to an unrelated appropriation; this catalogue does not assign a date to that entry. The 70 Del. Laws, ch. 186 history item authorizes gender-neutral editorial revisions.",
       "accessed_on": "2026-12-03",
-      "jurisdiction": "DE"
+      "jurisdiction": "DE",
+      "original_effective_date": "1967-06-30",
+      "effective_date_source": "https://legis.delaware.gov/SessionLaws/Chapter?id=29287",
+      "effective_date_basis": "Original Delaware UCC enactment, 55 Del. Laws, ch. 349, § 10-101, says June 30, 1967 at midnight. The benchmark uses the Delaware Code Online text as accessed.",
+      "applicable_as_of": "2026-12-03"
     },
     {
       "id": "DE_UCC_718",
@@ -69,9 +89,13 @@
       "rule_summary": "An unreasonably large stipulated remedy for breach is void as a penalty. Assess anticipated or actual loss, proof difficulty and access to an adequate remedy.",
       "applicability": "Domestic B2B goods sale and a stipulated remedy for breach.",
       "exceptions": "Exclude option prices and close reasonableness calls; assess proof difficulty and reasonably anticipated harm, including any offsets.",
-      "effective_version": "Delaware Code Online current text as accessed; §§ 2-718, 2-719 and 2-725 cite 55 Del. Laws, c. 349; § 2-316 includes later technical and statutory history",
+      "effective_version": "Delaware Code Online current text as accessed. Original section enacted by 55 Del. Laws, ch. 349.",
       "accessed_on": "2026-12-03",
-      "jurisdiction": "DE"
+      "jurisdiction": "DE",
+      "original_effective_date": "1967-06-30",
+      "effective_date_source": "https://legis.delaware.gov/SessionLaws/Chapter?id=29287",
+      "effective_date_basis": "Original Delaware UCC enactment, 55 Del. Laws, ch. 349, § 10-101, says June 30, 1967 at midnight. The benchmark uses the Delaware Code Online text as accessed.",
+      "applicable_as_of": "2026-12-03"
     },
     {
       "id": "DE_UCC_719",
@@ -81,21 +105,45 @@
       "rule_summary": "Resort to a contractual remedy remains optional unless the parties expressly make it exclusive.",
       "applicability": "Domestic B2B goods sale with a contractual remedy and an identified exclusivity requirement.",
       "exceptions": "Subsections (2) and (3) address separate essential-purpose and unconscionability issues. Do not infer invalidity of the whole term.",
-      "effective_version": "Delaware Code Online current text as accessed; §§ 2-718, 2-719 and 2-725 cite 55 Del. Laws, c. 349; § 2-316 includes later technical and statutory history",
+      "effective_version": "Delaware Code Online current text as accessed. Original section enacted by 55 Del. Laws, ch. 349.",
       "accessed_on": "2026-12-03",
-      "jurisdiction": "DE"
+      "jurisdiction": "DE",
+      "original_effective_date": "1967-06-30",
+      "effective_date_source": "https://legis.delaware.gov/SessionLaws/Chapter?id=29287",
+      "effective_date_basis": "Original Delaware UCC enactment, 55 Del. Laws, ch. 349, § 10-101, says June 30, 1967 at midnight. The benchmark uses the Delaware Code Online text as accessed.",
+      "applicable_as_of": "2026-12-03"
     },
     {
       "id": "DE_UCC_725",
       "title": "6 Del. C. § 2-725: Statute of limitations in contracts for sale",
       "url": "https://delcode.delaware.gov/title6/c002/sc07/index.html",
       "pinpoint": "Subsection (1)",
-      "rule_summary": "The period for a goods-sale breach action is four years. The original agreement can shorten it to at least one year and cannot extend it.",
-      "applicability": "Domestic B2B contracts for sale of goods and the actual suit-filing period in the original agreement.",
-      "exceptions": "Accrual, tolling and later litigation agreements require separate treatment. Contractual claim notice is distinct.",
-      "effective_version": "Delaware Code Online current text as accessed; §§ 2-718, 2-719 and 2-725 cite 55 Del. Laws, c. 349; § 2-316 includes later technical and statutory history",
+      "rule_summary": "The ordinary period for a goods-sale breach action is four years. The original agreement can shorten it to at least one year. The separate written-contract provision in 10 Del. C. § 8106(c) can supersede those ordinary bounds.",
+      "applicability": "Domestic B2B goods-sale actions and the actual filing period prescribed in the original agreement, subject to the separate Delaware written-contract limitation provision.",
+      "exceptions": "10 Del. C. § 8106(c) applies to qualifying written contracts involving at least USD 100,000. The benchmark's ordinary Delaware § 2-725 cases stipulate value below that threshold. Accrual, tolling and later litigation agreements require distinct treatment. Contractual notice is not suit filing.",
+      "effective_version": "Delaware Code Online current text as accessed. Original section enacted by 55 Del. Laws, ch. 349.",
       "accessed_on": "2026-12-03",
-      "jurisdiction": "DE"
+      "jurisdiction": "DE",
+      "original_effective_date": "1967-06-30",
+      "effective_date_source": "https://legis.delaware.gov/SessionLaws/Chapter?id=29287",
+      "effective_date_basis": "Original Delaware UCC enactment, 55 Del. Laws, ch. 349, § 10-101, says June 30, 1967 at midnight. The benchmark uses the Delaware Code Online text as accessed.",
+      "applicable_as_of": "2026-12-03"
+    },
+    {
+      "id": "DE_8106_C",
+      "jurisdiction": "DE",
+      "title": "10 Del. C. § 8106(c), contractual limitations for certain written agreements",
+      "url": "https://delcode.delaware.gov/title10/c081/",
+      "pinpoint": "§ 8106(c)",
+      "rule_summary": "The specified limitations period in a written contract involving at least USD 100,000 can govern despite § 2-725 when the action is brought before twenty years from accrual.",
+      "applicability": "Written agreements involving at least USD 100,000 that specify their limitations period. The benchmark's Delaware Article 2 limitations cases stipulate total written contract value below that threshold.",
+      "exceptions": "The text preserves the separate property-insurance provision in subsection (b). The benchmark covers the ordinary goods-sale branch below the threshold.",
+      "effective_version": "Added by 79 Del. Laws, ch. 353, § 1, effective August 1, 2014; Delaware Code Online text accessed December 3, 2026.",
+      "accessed_on": "2026-12-03",
+      "original_effective_date": "2014-08-01",
+      "effective_date_source": "https://legis.delaware.gov/SessionLaws/Chapter?id=16349",
+      "effective_date_basis": "Effective date for adding subsection (c) under 79 Del. Laws, ch. 353, § 2.",
+      "applicable_as_of": "2026-12-03"
     }
   ]
 }

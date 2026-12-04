@@ -1,5 +1,6 @@
 """Run trace and plain-language text in the API responses and in run_trace (unit U4)."""
 import json
+import logging
 import re
 import uuid
 
@@ -123,6 +124,25 @@ def test_model_outage_is_503_with_run_id_and_plain(pgc):
     assert row[5] == "model_unavailable"
     msg = body["detail"].split(": ", 1)[1]
     assert msg not in json.dumps(row[8]) and "secret-onnx-explosion-text" not in json.dumps(row[8])
+
+
+def test_unhandled_error_is_a_plain_500_and_logs_no_exception_text(pgc, monkeypatch, caplog, capsys):
+    c, conn = pgc
+    secret = CANARY
+
+    def boom(*a, **k):
+        raise RuntimeError(secret)
+    monkeypatch.setattr(conn, "analyze", boom)
+    with caplog.at_level(logging.ERROR, logger="api.main"):
+        r = c.post("/analyze", json={"text": TEXT}, headers={"Origin": "http://localhost:5173"})
+    assert r.status_code == 500 and r.text == "Internal Server Error"
+    assert r.headers["content-type"] == "text/plain; charset=utf-8" and "access-control-allow-origin" not in r.headers
+    (rec,) = [x for x in caplog.records if x.name == "api.main" and x.levelno == logging.ERROR]
+    assert "RuntimeError" in rec.getMessage() and any('File "' in ln for ln in rec.getMessage().splitlines())
+    out = capsys.readouterr()
+    assert CANARY not in caplog.text + out.out + out.err
+    (row,) = rows(conn)
+    assert row[5] == "error" and CANARY not in json.dumps(row[8])
 
 
 def test_failing_trace_write_never_fails_the_request(pgc, monkeypatch):

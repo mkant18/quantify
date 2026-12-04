@@ -62,7 +62,8 @@ To get the same sentences the app showed, pass the stored `trace` to `api.plain.
   and the service role can read or write.
 - A failed write is logged (run id and exception class only) and never fails the request. Until migration 0009 is applied
   to a database, every request logs one such line and stores nothing; the response still carries `trace`.
-- One row is roughly 1 KB per clause. At demo volumes with 30-day retention this is small against the Supabase Free
+- A trace is about 0.6 KB of JSON per clause, about 0.15 KB once Postgres compresses it (measured locally over 824
+  clauses). At demo volumes with 30-day retention this is small against the Supabase Free
   500 MB limit, but check `pg_total_relation_size('run_trace')` if traffic grows.
 
 ## Risk: fingerprints of guessable text

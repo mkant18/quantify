@@ -1,6 +1,8 @@
 # Quantify isolated implementation and evidence
 
-Current implementation: grounded policy6ddd2e2 with preflight correctiondd4ec62, branch codex/substantial-improvement. See [the continuation report](next-policy/REPORT.md) for the five-facet implementation, matched failures, CPU feasibility, current runtime and rollback. Subsequent report/evidence commits do not change application bytes. No merge, push, deployment or production mutation. Application/provider spend: USD0. None of the five experimental policies qualified for promotion; frozen remains the default and substantial semantic improvement has not been established.
+Current delivery: cached GPU span-relation and constrained grounded decoding implemented and tested; no new policy passed all gates. Frozen remains default. The final603backend tests, frontend build/lint, headless Check/natural-contract journeys and actual frozen rollback passed within their documented scope. See [the faster-policy report](fast-policy/REPORT.md) for code, preserved failures, matched results, constrained-GPU latency failure and the final whole-union memory stop. USD0 and no computer-use. The requested prior-delivery checkpoint was pushed to codex/quantify-grounded-checkpoint-20261204 at60200b7 with automatic deployment disabled for that branch; final delivery is being published to that same authorized branch. No merge, deployment or production mutation.
+
+Prior grounded implementation6ddd2e2 with preflight correctiondd4ec62 is preserved in [its report](next-policy/REPORT.md). Neither its malformed/partial outputs nor the new complete unknown decisions establish substantial semantic improvement.
 
 The earlier correctness, accounting and request-limit delivery below was verified at162c048f3f6f65d2341956caa7d8e2b65b0ce3ae. Its evidence is retained as history; current-head verification and viewer receipts are in the continuation report.
 

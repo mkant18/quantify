@@ -1,8 +1,8 @@
 # Isolated exposed runner
 
-Current viewer: http://127.0.0.1:5176, API http://127.0.0.1:8877. The frozen API receipt binds evidence-only commit92b61ab, application implementation6ddd2e2 and preflightdd4ec62. Current process identity and real rollback are in runtime/grounded-ui-01/verification.json; the API listener was PID76940 at verification. This is local to this computer. Three actual grounded journeys (two Check inputs and the two-clause full-contract sentinel) produced partial reference checks and complete zero-cost receipts. Their same responses were rendered at desktop/mobile sizes. Frozen was restored and the same contract returned its expected baseline Vernor reference. No computer-use or desktop-control tools. Earlier heading/natural-agreement/error/source-popup evidence remains at162c048; the source popup was403, not access success.
+Current viewer: http://127.0.0.1:5176; frozen API: http://127.0.0.1:8877. Runtime manifest `runtime-frozen-fast-rollback-01` binds2681251, an evidence-only descendant of final application0d3c6de. Actual listener102156 and full command are recorded in `runtime/span-relation-ui-01/verification.json`; check live identity before stopping anything. Terra completed two Check inputs, ex_113 and the already-charged natural agreement using headless Playwright only. Frozen rollback returned expected Vernor in10.647seconds. No new policy passed activation gates. See `fast-policy/REPORT.md` for failures, source-fidelity correction and limits. This is a local viewer, not hosted qualification.
 
-Use the isolated implementation worktree as the working directory. Commit the application/evaluator first, including new files. Use a new lowercase run name on every attempt. The first command creates its entire directory exclusively. Verification precedes any model import or endpoint call. A failed attempt retains its marker, log and partial data. Every paired arm runs in its own CPU-only process through the real root ASGI entry point, with a loopback-only connection guard and temporary PostgreSQL logging tables. The production database/index is read only. Evidence-only descendant commits can replay the package if the frozen app, evaluator, manifests, dependencies, model, DB and Git-blob checks still match.
+Use the isolated implementation worktree as the working directory. Commit the application/evaluator first, including new files. Use a new lowercase run name on every attempt. The first command creates its entire directory exclusively. Verification precedes any model import or endpoint call. A failed attempt retains its marker, log and partial data. Every paired arm runs in its own process; span_relation alone uses its registered GPU while protected embedding/classification components remain CPU-pinned. Each process runs through the real root ASGI entry point, with a loopback-only connection guard and temporary PostgreSQL logging tables. The production database/index is read only. Evidence-only descendant commits can replay the package if the frozen app, evaluator, manifests, dependencies, model, DB and Git-blob checks still match.
 
 ```powershell
 $py = 'M:/Coding_Projects/quantify/.venv/Scripts/python.exe'
@@ -33,7 +33,7 @@ The current viewer is already running. For another local viewer, select unused p
 ```powershell
 Set-Location -LiteralPath 'M:/Coding_Projects/quantify/.worktrees/substantial-improvement'
 & ./eval/implementation_launch.ps1 `
-  -Manifest 'docs/implementation/2026-12-04/runs/runtime-frozen-grounded-rollback-01/manifest.json' `
+  -Manifest 'docs/implementation/2026-12-04/runs/runtime-frozen-fast-rollback-01/manifest.json' `
   -OutputDirectory 'docs/implementation/2026-12-04/runtime/viewer-replay-01' `
   -ApiPort 8878 -WebPort 5177
 ```
@@ -44,7 +44,7 @@ Rollback was exercised by verifying the actual 8877 listener PID and full comman
 
 ```powershell
 & 'M:/Coding_Projects/quantify/.venv/Scripts/python.exe' -B -m eval.implementation_server `
-  --manifest 'docs/implementation/2026-12-04/runs/runtime-frozen-grounded-rollback-01/manifest.json' `
+  --manifest 'docs/implementation/2026-12-04/runs/runtime-frozen-fast-rollback-01/manifest.json' `
   --port 8877 --receipt 'docs/implementation/2026-12-04/runtime/frozen-replay-01-receipt.json'
 ```
 
@@ -66,3 +66,10 @@ The grounded policy failed its gates and is not enabled in the delivered viewer.
 
 For the registered two-case contract use a new run name with `--split dev --ids ex_113`. Structural CPU feasibility is reproducible with the committed helper under next-policy/prefill-feasibility-01 and a fresh result filename. Its measured45.490–66.480-second prefill batches already fail the3-second warm Check target before generation. Retain all failed outputs and preserve the original gates.
 
+
+
+## Faster-policy replay and stopped registrations
+
+The current viewer intentionally uses frozen retrieval. To repeat the already-exposed span-relation comparison, create fresh manifests with `--policy span_relation`, `--split wording_dev --ids wd_001,wd_002,wd_003,wd_004,wd_005,wd_007,wd_009`, or `--split dev --ids ex_113`, plus the prepared index. Invoke `eval.implementation_regression` with that manifest. Keep the registered CUDA identity, model receipt, original labels and zero-cost guard; no concurrent weighted server. This is an explicit failed-policy experiment, not activation.
+
+The two-row constrained decoder is preserved at08e36f3 and its sealed runs. It failed latency. The direct whole-union configuration0d3c6de stopped on its memory guard before its first forward; its registration explicitly forbids capacity polling, retries, smaller-batch fallback or closing owner applications. Do not rerun it as if its original gate were still open. The application branch requires a passing structural receipt and semantic preflight was intentionally not opened for either failed configuration. No new semantic inputs were consumed by these structural checks.

@@ -1,0 +1,27 @@
+{
+  "helper_sha256": "be32fd7079be9704368905c7803e29c9907c607dd98ea58c77457eaede84e42a",
+  "sources": {
+    "eval/wording_dev.json": "564f9c88038aa0db1854e067756c6cad622cf184bbc410c8e4cf03b8f43eff73",
+    "eval/manifest.json": "b97d5e00903aca2157ad93db7f943b4166f40f607cd7dd286c01f23560c5e772"
+  },
+  "phases": {
+    "wording": {
+      "manifest": "docs/implementation/2026-12-04/runs/runtime-wording-fast-ui-01/manifest.json",
+      "manifest_sha256": "22e90ca41d7a0755175a65cf2449ead961e4900d30603b554b5554d9471d8830",
+      "receipt": "docs/implementation/2026-12-04/runtime/span-relation-ui-01/wording-api-receipt.json",
+      "input_sha256": {
+        "wd_001": "4abbceb06393a1d59ad56023055aef4f295320a8ded4b196cc63e179e4f97395",
+        "wd_002": "176e45f52584bf2accaf596ed88f6af46ffba6e296380f79b6f71a690c50369f"
+      }
+    },
+    "multicase": {
+      "manifest": "docs/implementation/2026-12-04/runs/runtime-multicase-fast-ui-01/manifest.json",
+      "manifest_sha256": "e5aeb600939f5845a60856c3cd46e1ad7be83b625b080df83c9b3bac5a2ece17",
+      "receipt": "docs/implementation/2026-12-04/runtime/span-relation-ui-01/multicase-api-receipt.json",
+      "input_sha256": {
+        "ex_113": "73c2936d7b5f04253dee7dae6dfb223eca41cceb2540d4989530ce2ef27d76bc"
+      }
+    }
+  },
+  "prereg_sha256": "315e63e2ea212cc0595037c0d06d0cd032f5dbee312cd9f76125d16ed5ad9e36"
+}

@@ -59,3 +59,13 @@ python -m pytest pipeline/tests/test_defect_dedupe.py -q
 | The same code changed exact status on 22 of 300 val cases between its two runs | `rerun1.json` | pass |
 
 Not verified: why the two runs differ so much (model non-determinism is the working explanation; provider-side changes between runs were not ruled out). External rules 8 to 13 were not re-run for the second judging; the candidate commit is the same. The baseline is itself a single run, so its 136 carries the same uncertainty.
+
+## Addendum 2: re-judged under the re-fixed thresholds (2026-12-05)
+Michael chose the run-to-run difference in the total as the noise measure, with two runs per side; a candidate must pass the gate in both pairings. No new model calls.
+| Claim | Evidence | Status |
+|---|---|---|
+| Pairing 1 (baseline run 1 vs candidate run 1): every rule passes; rise 6.3 points, lower bound +2.7 | `gate-v2-pairing1.json` | pass |
+| Pairing 2 (baseline run 2 vs candidate run 2): rule 1 fails; rise 2.0 points, lower bound -1.7 | `gate-v2-pairing2.json` | fail |
+| Candidate 01 does not pass both pairings; it stays dropped | | pass |
+
+Not verified: the thresholds were re-fixed after candidate 01's results were known. The rule chosen does not favour it (it still fails), but later candidates are the first clean test of the new procedure.

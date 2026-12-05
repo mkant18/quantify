@@ -59,9 +59,15 @@ Read as reversing decision 2: this session did step 0.
 - Candidate 01 against these: both runs would fail rule 2 (rises 6.3 and 2.3). Not re-judged.
 - Spend about $1.18 over four ledgers. Val judgings used: 2 of 10.
 
+## Update 2026-12-05: noise definition changed by Michael ("Use total difference")
+- `gate-thresholds.json`: noise = 0.33 points (136 vs 137), rule 2 needs 2 points; overreach allowance 3; recall drops 3.4 / 6.6; family loss 5.
+- Procedure: two runs per side, empty caches; candidate run 1 vs `baseline-val`, run 2 vs `baseline-val-rerun1`; must pass the gate in both. gate.py unchanged.
+- Candidate 01 re-judged on stored runs: pairing 1 passes, pairing 2 fails rule 1. Dropped for good.
+- Cost per candidate now about $0.60 (dev-fast $0.11, val twice $0.48). Spend so far about $1.18. Val judgings: 2 of 10 (count each candidate once).
+
 ## Waiting on Michael
-1. The plan's noise formula (flip share) makes rule 2 need 14 points. Choices: keep it; or use the run-to-run difference in the total instead; or average two runs per side. Each is a change to the plan and his call.
+1. Go-ahead to start phase 5, iteration 02 (already approved in principle; about $0.60).
 2. PR 11 (evidence) is open.
 
 ## Next action
-Wait. Do not start iteration 02 until he chooses.
+Iteration 02: new diagnosis on dev-fast. Leading idea: the detector's answers flip between runs mostly on insufficient_context vs absent at the applicability stage; and "other rule, same clause" extras (33 on dev-fast) are the next largest error group.

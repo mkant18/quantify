@@ -1,6 +1,6 @@
 {
   "min_rise": 0.02,
-  "noise": 0.07,
+  "noise": 0.0033,
   "clean_allowance": 0,
   "context_allowance": 3,
   "grounded_drop": 0.0339,
@@ -25,6 +25,8 @@
     "largest_family_cases": 60,
     "largest_family_net_exact_diff": 2
   },
-  "rule_2_needed_rise": 0.14,
-  "caution": "Plan formula: rule 2 noise is the share of cases that changed exact status (7 points), so a candidate needs a 14-point rise. The two baseline totals differ by only 1 case (0.3 points); the flip share overstates noise in the total. Using a different noise measure is Michael's decision."
+  "rule_2_needed_rise": 0.02,
+  "caution": "Two baseline runs are a small sample; candidate 01's own two runs differed by 4 points in the total. The both-pairings rule is the guard against a lucky run.",
+  "noise_definition": "Changed by Michael on 2026-12-05 ('Use total difference'): noise is the difference in exact-case accuracy between two runs of the unchanged detector on val (136 vs 137 of 300), not the share of cases that flipped (0.07).",
+  "two_runs_per_side": "A candidate is judged twice: run 1 against baseline run 1 (baseline-val) and run 2 against baseline run 2 (baseline-val-rerun1), each with an empty cache. It is offered for promotion only if the gate passes in both. No change to gate.py."
 }

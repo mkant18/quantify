@@ -53,12 +53,15 @@ Read as reversing decision 2: this session did step 0.
 - Same code, two runs: 22 of 300 val cases change exact status. Phase 3's noise figure (0, from 30 cases) is far too low; thresholds NOT changed.
 - Val judgings used: 2 of 10. Spend about $0.95 across three ledgers (campaign $0.695, repeat $0.015, rerun1 $0.237).
 
+## Update 2026-12-04: noise re-measured on 300 val cases
+- Baseline re-run (ede5742, same fingerprint, ledger ri-campaign-2026-12-04-noise, 1,064 calls, $0.237): 137 exact vs 136; 21 of 300 cases flip exact status; 3 of 23 overreach flips; 0 of 35 clean flips.
+- `gate-thresholds.json` re-fixed once by the plan's formulas: needed rise 14 points, context allowance 3, grounded drop 3.4, source drop 6.6, family loss 5. Old file kept as `gate-thresholds.phase3-superseded.json`.
+- Candidate 01 against these: both runs would fail rule 2 (rises 6.3 and 2.3). Not re-judged.
+- Spend about $1.18 over four ledgers. Val judgings used: 2 of 10.
+
 ## Waiting on Michael
-1. The gate cannot judge gains of a few points with one run per side. Choices:
-   (a) Re-measure noise properly: re-run the baseline on val once more (about $0.24), set rule 2's noise and the rule 3/4/7 allowances from 300 cases, and re-fix `gate-thresholds.json` once. Changing thresholds is his decision under the plan.
-   (b) For candidates that only post-process the model's answers (like candidate 01), judge by replaying the stored baseline answers through the candidate: free and free of run-to-run variation. This changes the gate procedure, so it is also his decision.
-   (c) Stop the campaign here.
+1. The plan's noise formula (flip share) makes rule 2 need 14 points. Choices: keep it; or use the run-to-run difference in the total instead; or average two runs per side. Each is a change to the plan and his call.
 2. PR 11 (evidence) is open.
 
 ## Next action
-Wait for Michael's choice. Do not start iteration 02 against thresholds known to be wrong.
+Wait. Do not start iteration 02 until he chooses.

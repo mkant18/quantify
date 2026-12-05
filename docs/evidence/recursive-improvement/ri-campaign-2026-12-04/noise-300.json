@@ -1,0 +1,56 @@
+{
+ "run": {
+  "ok": true,
+  "completed": 300,
+  "commit": "ede5742",
+  "fingerprint": "8bda3c71",
+  "calls": 1064,
+  "usd": 0.2368
+ },
+ "sha256": "47d02a7b78115ce22055f9e120d0842e13275693330e6ab15c860c9337b304a9",
+ "totals": [
+  {
+   "exact_cases": 136,
+   "fp": 154,
+   "fn": 78,
+   "clean_false_alarms": 1,
+   "context_overreach": 5,
+   "grounded_recall": 0.6678,
+   "legal_source_recall": 0.8689
+  },
+  {
+   "exact_cases": 137,
+   "fp": 151,
+   "fn": 80,
+   "clean_false_alarms": 1,
+   "context_overreach": 6,
+   "grounded_recall": 0.6508,
+   "legal_source_recall": 0.9016
+  }
+ ],
+ "noise": {
+  "cases": 300,
+  "exact_status_flips": 21,
+  "flip_rate": 0.07,
+  "net_exact_difference": 1,
+  "clean_cases": 35,
+  "clean_flips": 0,
+  "context_cases": 23,
+  "context_overreach_flips": 3,
+  "grounded_recall_diff": 0.0169,
+  "legal_source_recall_diff": 0.0328,
+  "largest_family_cases": 60,
+  "largest_family_net_exact_diff": 2
+ },
+ "plan_formula_thresholds": {
+  "min_rise": 0.02,
+  "noise": 0.07,
+  "needed_rise_rule_2": 0.14,
+  "clean_allowance": 0,
+  "context_allowance": 3,
+  "grounded_drop": 0.0339,
+  "source_drop": 0.0656,
+  "family_loss": 5,
+  "regression_allowance": 0
+ }
+}

@@ -100,3 +100,22 @@ Automated and manual runs by the independent `adversarial-clause-auditor` subage
   - **Before Fix:** Unnumbered `\n\n`-separated paragraphs were merged into 1 blob, hiding `Liquidated Damages`.
   - **After Fix:** `split_clauses()` splits multi-paragraph unnumbered drafts on blank lines so all 3 clauses are analyzed separately (`Severability` abstains, `Non-Compete` & `Liquidated Damages` both flagged).
 - **`/graph` Citations:** All matched `pattern_id`s verified in `/graph` with valid `HAS_PATTERN` and `APPEARS_IN` edges and real CUAD provenance.
+
+
+---
+
+## Adversarial Run 6 — 2026-12-05T23:56:54Z (Scheduled Cron Iteration 21)
+
+> Note: Subagent `adversarial-clause-auditor` hit `RESOURCE_EXHAUSTED (code 429)`, so this audit ran directly against `PgRepo` via Python with 5 newly authored adversarial clauses and a 3-clause mini-contract.
+
+### 5 Brand-New Subtly Faulty Clauses Tested
+- **ADV-1 (Subtle Cap Carve-Out — Data Breach, IP Indemnification, Gross Negligence):** Caught as `Cap On Liability` (`pat:14`, `sim=0.768`, `margin=0.005`, `verified` by `legal-bert-base-cuad`; `specialists_top=Cap On Liability`).
+- **ADV-2 (Disguised 24-Month Non-Compete under "Shared Goodwill"):** Caught as `Non-Compete` (`pat:73`, `sim=0.748`, `margin=0.053`, `verified`; `specialists_top=Non-Compete`).
+- **ADV-3 (Asymmetric 15-Day Termination for Convenience w/ Non-Refundable Prepaid Fees):** Caught as `Termination For Convenience` (`pat:60`, `sim=0.778`, `margin=0.045`, `verified`; `specialists_top=Termination For Convenience`).
+- **ADV-4 (Buried 100% Sole-Source Exclusivity under "Preferred Tier Pricing"):** Caught as `Exclusivity` (`pat:138`, `sim=0.565`, `margin=0.016`, `verified` via **Encoder-Corroborated Rescue** — `legal-bert-base-cuad` 97%; `specialists_top=Exclusivity`).
+- **ADV-5 (Penalty-Like Liquidated Damages — 250% Remaining Fee Acceleration):** Caught as `Liquidated Damages` (`pat:148`, `sim=0.748`, `margin=0.003`, `verified`; `specialists_top=Liquidated Damages`).
+- **3-Clause Mini-Contract (`analyze()`):**
+  - Clause 1 (`1. Liability Cap`): Flagged as `Cap On Liability` (`pat:4`, `sim=0.745`, `margin=0.002`, `verified` by `legal-bert-base-cuad` 79%).
+  - Clause 2 (`2. Convenience Exit`): Flagged as `Termination For Convenience` (`pat:60`, `sim=0.735`, `margin=0.063`, `verified` by `legal-bert-base-cuad` 99.1%).
+  - Clause 3 (`3. Governing Notices` — benign): Abstained cleanly (`matched=False`).
+- **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:14`, `pat:73`, `pat:60`, `pat:138`, `pat:148`) verified in `/graph` with valid `HAS_PATTERN` edges (`True` on all 5), `APPEARS_IN` edges (`2`, `2`, `2`, `1`, `2`), and CUAD pattern members (`11`, `9`, `25`, `4`, `23`).

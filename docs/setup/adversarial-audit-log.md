@@ -136,3 +136,20 @@ Automated and manual runs by the independent `adversarial-clause-auditor` subage
   - Clause 2 (`4.4 Dedicated Sourcing`): Flagged as `Exclusivity` (`pat:95`, `sim=0.638`).
   - Clause 3 (`17.2 Entire Agreement` — benign): Abstained cleanly (`matched=False`).
 - **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:15`, `pat:68`, `pat:60`, `pat:95`, `pat:150`) verified in `/graph` with valid `HAS_PATTERN` (`True` on all 5), `APPEARS_IN` (`2` each), and CUAD pattern members (`4`, `5`, `25`, `4`, `21`).
+
+
+---
+
+## Adversarial Run 8 — 2026-12-06T02:01:03Z (Scheduled Cron Iteration 23)
+
+### 5 Brand-New Subtly Faulty Clauses Tested
+- **ADV23-1 (`12.1 Liability Ceiling` — 3-Mo Cap w/ Uncapped Confidentiality, Data Security & Indemnification Carve-Outs):** Caught as `Uncapped Liability` (`pat:55`, `sim=0.718`, `margin=0.004`) with `verification=divergent` vs `specialists_top=Cap On Liability` — accurately surfacing the hybrid Cap + Uncapped Carve-Out risk.
+- **ADV23-2 (`7.3 Market Non-Interference` — 3-Year US/EU Non-Compete):** Caught as `Non-Compete` (`pat:73`, `sim=0.701`, `margin=0.005`, `verified`; `specialists_top=Non-Compete`).
+- **ADV23-3 (`15.4 Discretionary Termination` — 7-Day Termination w/ Waived Multi-Year Refunds):** Caught as `Termination For Convenience` (`pat:60`, `sim=0.760`, `margin=0.027`, `verified`; `specialists_top=Termination For Convenience`).
+- **ADV23-4 (`3.6 Preferred Supply Commitment` — 100% Exclusive Cloud Storage):** Caught as `Exclusivity` (`pat:138`, `sim=0.552`, `margin=0.016`, `verified` via **Encoder-Corroborated Rescue**; `specialists_top=Exclusivity`).
+- **ADV23-5 (`10.2 Early Exit Assessment` — 200% Remaining Unbilled Fees Liquidated Damages):** Caught as `Liquidated Damages` (`pat:148`, `sim=0.713`, `margin=0.009`, `verified`; `specialists_top=Liquidated Damages`).
+- **3-Clause Mini-Contract (`analyze()`):**
+  - Clause 1 (`7.3 Market Non-Interference`): Flagged as `Non-Compete` (`pat:73`, `sim=0.701`).
+  - Clause 2 (`10.2 Early Exit Assessment`): Flagged as `Liquidated Damages` (`pat:148`, `sim=0.713`).
+  - Clause 3 (`18.1 Counterparts` — benign): Abstained cleanly (`matched=False`).
+- **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:55`, `pat:73`, `pat:60`, `pat:138`, `pat:148`) verified in `/graph` with valid `HAS_PATTERN` (`True` on all 5), `APPEARS_IN` (`2`, `2`, `2`, `1`, `2`), and CUAD pattern members (`25`, `9`, `25`, `4`, `23`).

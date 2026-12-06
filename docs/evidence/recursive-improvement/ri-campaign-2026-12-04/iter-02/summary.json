@@ -1,0 +1,12 @@
+{
+  "candidate": {"branch": "claude/ri-iter02-one-family", "commit": "014b9a9", "baseline_commit": "ede5742", "fingerprint": "e16ed334", "prompt_version": "defects-1.3",
+    "lever": "evidence stage: findings from a rule family whose summed probability trails the document's leading family by more than 0.05 are dropped",
+    "diff": ["M pipeline/defects.py", "A pipeline/tests/test_defect_family.py"], "includes_candidate_01": false},
+  "verdict": "NOT promoted: passes every rule in pairing 1, fails rule 1 in pairing 2 (95% lower bound is exactly 0.0; the rule needs it above zero)",
+  "dev_fast": {"baseline_exact": 64, "candidate_exact": 77, "candidate": {"tp": 102, "fp": 68, "fn": 33, "clean_false_alarms": 2, "context_overreach": 2}},
+  "val": {"pairing_1": {"baseline_exact": 136, "candidate_exact": 153, "rise": 0.0567, "lower_95": 0.0241, "overreach": [5, 6], "clean_false_alarms": [1, 1]},
+          "pairing_2": {"baseline_exact": 137, "candidate_exact": 149, "rise": 0.04, "lower_95": 0.0, "overreach": [6, 7], "clean_false_alarms": [1, 1]}},
+  "val_judgings_used": 3,
+  "cost": {"this_iteration_estimated_usd": 0.585, "all_ledgers_estimated_usd": 1.77},
+  "prediction_files_sha256": {"iter02-dev": "299936bb983b74142ed81cb610ddff817a61ccad7bab873450b8a55061938413", "iter02-val": "5208b552dc201a926d652751f2d145e7e3da79d76ccc58a08f944a3366a80692", "iter02-val-run2": "cff942227d1a6cd083a5fce2b8f5101da3dc33a92e3e8e1c73e6da1095434369"}
+}

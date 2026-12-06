@@ -1,0 +1,8 @@
+{
+  "8": {"status": "pass", "baseline": {"commit": "ede5742", "passed": 456, "failed": 1, "skipped": 0}, "candidate": {"commit": "014b9a9", "passed": 459, "failed": 1, "skipped": 0}, "note": "same single tolerated failure (missing ONNX model)"},
+  "9": {"status": "pass", "files": 143, "contracts": 510, "note": "run on the committed bytes (git archive, core.autocrlf=false)"},
+  "10": {"status": "pass", "ok": true},
+  "11": {"status": "pass", "repo": "postgres", "top1": "12/12", "abstain": "4/4", "dangling_edges": 0, "null_similarities": 0},
+  "12": {"status": "not applicable", "note": "diff touches no api/ or web/ file"},
+  "13": {"status": "pass", "links_matched": 7, "links_type_agree": 7, "null_similarity": 0, "rejected_text_found": 6, "repo": "postgres"}
+}

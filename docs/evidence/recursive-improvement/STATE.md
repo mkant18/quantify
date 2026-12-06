@@ -65,9 +65,15 @@ Read as reversing decision 2: this session did step 0.
 - Candidate 01 re-judged on stored runs: pairing 1 passes, pairing 2 fails rule 1. Dropped for good.
 - Cost per candidate now about $0.60 (dev-fast $0.11, val twice $0.48). Spend so far about $1.18. Val judgings: 2 of 10 (count each candidate once).
 
+## Update 2026-12-05: iteration 02
+- Candidate 02: `claude/ri-iter02-one-family` (014b9a9, worktree `.worktrees/ri-cand-02`). Drops findings from a rule family trailing the document's leading family.
+- dev-fast 64 -> 77. Val pairing 1: 136 -> 153, all rules pass. Pairing 2: 137 -> 149, rule 1 fails (lower bound exactly 0.0). NOT promoted. Evidence: `ri-campaign-2026-12-04/iter-02/`.
+- Val judgings used: 3 of 10. Spend about $1.77.
+- Pattern: both candidates gain 4 to 6 points on val in each run but the paired bootstrap on 300 cases cannot clear zero twice.
+
 ## Waiting on Michael
-1. Go-ahead to start phase 5, iteration 02 (already approved in principle; about $0.60).
+1. Choices: (a) iteration 03 combining both levers (candidate 01 dedupe + candidate 02 family rule) as one candidate, about $0.60, expected gain larger; (b) stop the campaign with no promotion; (c) change the both-pairings rule (his call).
 2. PR 11 (evidence) is open.
 
 ## Next action
-Iteration 02: new diagnosis on dev-fast. Leading idea: the detector's answers flip between runs mostly on insufficient_context vs absent at the applicability stage; and "other rule, same clause" extras (33 on dev-fast) are the next largest error group.
+Wait for his choice.

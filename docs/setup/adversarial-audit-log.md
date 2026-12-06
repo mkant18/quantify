@@ -119,3 +119,20 @@ Automated and manual runs by the independent `adversarial-clause-auditor` subage
   - Clause 2 (`2. Convenience Exit`): Flagged as `Termination For Convenience` (`pat:60`, `sim=0.735`, `margin=0.063`, `verified` by `legal-bert-base-cuad` 99.1%).
   - Clause 3 (`3. Governing Notices` — benign): Abstained cleanly (`matched=False`).
 - **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:14`, `pat:73`, `pat:60`, `pat:138`, `pat:148`) verified in `/graph` with valid `HAS_PATTERN` edges (`True` on all 5), `APPEARS_IN` edges (`2`, `2`, `2`, `1`, `2`), and CUAD pattern members (`11`, `9`, `25`, `4`, `23`).
+
+
+---
+
+## Adversarial Run 7 — 2026-12-06T00:01:03Z (Scheduled Cron Iteration 22)
+
+### 5 Brand-New Subtly Faulty Clauses Tested
+- **ADV22-1 (`11.3 Limitation of Damages` — Lesser-of-6mo/$100k Cap w/ Uncapped Confidentiality/IP/Data):** Caught as `Cap On Liability` (`pat:15`, `sim=0.724`, `margin=0.020`, `verified`; `specialists_top=Cap On Liability`).
+- **ADV22-2 (`8.2 Industry Focus Covenant` — 18-Month US/Canada Non-Compete):** Caught as `Non-Compete` (`pat:68`, `sim=0.693`, `margin=0.108`, `verified`; `specialists_top=Non-Compete`).
+- **ADV22-3 (`14.1 Flexible Exit` — 10-Business-Day Termination w/ Non-Refundable Fees):** Caught as `Termination For Convenience` (`pat:60`, `sim=0.746`, `margin=0.061`, `verified`; `specialists_top=Termination For Convenience`).
+- **ADV22-4 (`4.4 Dedicated Sourcing` — 100% Exclusive Hardware Sourcing):** Caught as `Exclusivity` (`pat:95`, `sim=0.638`, `margin=0.044`, `verified`; `specialists_top=Exclusivity`).
+- **ADV22-5 (`9.5 Service Transition Fee` — 150% Remaining Fee Liquidated Damages):** Caught as `Liquidated Damages` (`pat:150`, `sim=0.728`, `margin=0.018`, `verified`; `specialists_top=Liquidated Damages`).
+- **3-Clause Mini-Contract (`analyze()`):**
+  - Clause 1 (`11.3 Limitation of Damages`): Flagged as `Cap On Liability` (`pat:15`, `sim=0.724`).
+  - Clause 2 (`4.4 Dedicated Sourcing`): Flagged as `Exclusivity` (`pat:95`, `sim=0.638`).
+  - Clause 3 (`17.2 Entire Agreement` — benign): Abstained cleanly (`matched=False`).
+- **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:15`, `pat:68`, `pat:60`, `pat:95`, `pat:150`) verified in `/graph` with valid `HAS_PATTERN` (`True` on all 5), `APPEARS_IN` (`2` each), and CUAD pattern members (`4`, `5`, `25`, `4`, `21`).

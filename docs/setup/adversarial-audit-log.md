@@ -187,3 +187,20 @@ Automated and manual runs by the independent `adversarial-clause-auditor` subage
   - Clause 2 (`3.2 Exclusive Supply`): Flagged as `Exclusivity` (`pat:105`, `sim=0.606`).
   - Clause 3 (`20.1 Notices` — benign): Abstained cleanly (`matched=False`).
 - **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:31`, `pat:77`, `pat:60`, `pat:105`, `pat:150`) verified in `/graph` with valid `HAS_PATTERN` (`True` on all 5), `APPEARS_IN` (`2`, `2`, `2`, `1`, `2`), and CUAD pattern members (`10`, `12`, `25`, `4`, `21`).
+
+
+---
+
+## Adversarial Run 11 — 2026-12-06T08:01:10Z (Scheduled Cron Iteration 26)
+
+### 5 Brand-New Subtly Faulty Clauses Tested
+- **ADV26-1 (`10.3 Maximum Liability` — 12-Mo Cap w/ Confidentiality, Third-Party Indemnity & Willful Misconduct Carve-Outs):** Caught as `Cap On Liability` (`pat:31`, `sim=0.798`, `margin=0.057`, `verified`; `specialists_top=Cap On Liability`).
+- **ADV26-2 (`6.1 Competitive Covenant` — 12-Month North America Non-Compete):** Caught as `Non-Compete` (`pat:73`, `sim=0.684`, `margin=0.021`, `verified`; `specialists_top=Non-Compete`).
+- **ADV26-3 (`15.1 Convenience Exit` — 10-Business-Day Termination w/ Non-Refundable Annual Fees):** Caught as `Termination For Convenience` (`pat:60`, `sim=0.733`, `margin=0.045`, `verified`; `specialists_top=Termination For Convenience`).
+- **ADV26-4 (`4.2 Sole Sourcing` — 100% Exclusive Diagnostic Assay Kit Sourcing):** Caught as `Exclusivity` (`pat:95`, `sim=0.559`, `margin=0.028`, `verified` via **Encoder-Corroborated Rescue**; `specialists_top=Exclusivity`).
+- **ADV26-5 (`9.4 Early Exit Damages` — 150% Remaining Fees Liquidated Damages):** Caught as `Liquidated Damages` (`pat:148`, `sim=0.793`, `margin=0.091`, `verified`; `specialists_top=Liquidated Damages`).
+- **3-Clause Mini-Contract (`analyze()`):**
+  - Clause 1 (`10.3 Maximum Liability`): Flagged as `Cap On Liability` (`pat:31`, `sim=0.798`).
+  - Clause 2 (`9.4 Early Exit Damages`): Flagged as `Liquidated Damages` (`pat:148`, `sim=0.793`).
+  - Clause 3 (`21.1 Headings` — benign): Abstained cleanly (`matched=False`).
+- **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:31`, `pat:73`, `pat:60`, `pat:95`, `pat:148`) verified in `/graph` with valid `HAS_PATTERN` (`True` on all 5), `APPEARS_IN` (`2` each), and CUAD pattern members (`10`, `9`, `25`, `4`, `23`).

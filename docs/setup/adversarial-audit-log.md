@@ -170,3 +170,20 @@ Automated and manual runs by the independent `adversarial-clause-auditor` subage
   - Clause 2 (`16.3 Convenience Cancellation`): Flagged as `Termination For Convenience` (`pat:60`, `sim=0.645`).
   - Clause 3 (`19.1 Severability` — benign): Abstained cleanly (`matched=False`).
 - **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:31`, `pat:79`, `pat:60`, `pat:138`, `pat:150`) verified in `/graph` with valid `HAS_PATTERN` (`True` on all 5), `APPEARS_IN` (`2`, `2`, `2`, `1`, `2`), and CUAD pattern members (`10`, `15`, `25`, `4`, `21`).
+
+
+---
+
+## Adversarial Run 10 — 2026-12-06T06:01:17Z (Scheduled Cron Iteration 25)
+
+### 5 Brand-New Subtly Faulty Clauses Tested
+- **ADV25-1 (`11.1 Limitation of Liability` — 6-Mo Cap w/ Confidentiality, IP & Gross Negligence Carve-Outs):** Caught as `Cap On Liability` (`pat:31`, `sim=0.766`, `margin=0.023`, `verified`; `specialists_top=Cap On Liability`).
+- **ADV25-2 (`5.5 Post-Term Restriction` — 24-Month North America Non-Compete):** Caught as `Non-Compete` (`pat:77`, `sim=0.642`, `margin=0.020`, `verified`; `specialists_top=Non-Compete`).
+- **ADV25-3 (`14.2 At-Will Termination` — 15-Day Termination w/ Forfeited Annual Fees):** Caught as `Termination For Convenience` (`pat:60`, `sim=0.765`, `margin=0.028`, `verified`; `specialists_top=Termination For Convenience`).
+- **ADV25-4 (`3.2 Exclusive Supply` — 100% Optical Transceiver Exclusivity):** Caught as `Exclusivity` (`pat:105`, `sim=0.606`, `margin=0.013`, `verified`; `specialists_top=Exclusivity`).
+- **ADV25-5 (`8.4 Early Cancellation Fee` — 150% Remaining Unpaid Fees Liquidated Damages):** Caught as `Liquidated Damages` (`pat:150`, `sim=0.797`, `margin=0.065`, `verified`; `specialists_top=Liquidated Damages`).
+- **3-Clause Mini-Contract (`analyze()`):**
+  - Clause 1 (`5.5 Post-Term Restriction`): Flagged as `Non-Compete` (`pat:77`, `sim=0.642`).
+  - Clause 2 (`3.2 Exclusive Supply`): Flagged as `Exclusivity` (`pat:105`, `sim=0.606`).
+  - Clause 3 (`20.1 Notices` — benign): Abstained cleanly (`matched=False`).
+- **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:31`, `pat:77`, `pat:60`, `pat:105`, `pat:150`) verified in `/graph` with valid `HAS_PATTERN` (`True` on all 5), `APPEARS_IN` (`2`, `2`, `2`, `1`, `2`), and CUAD pattern members (`10`, `12`, `25`, `4`, `21`).

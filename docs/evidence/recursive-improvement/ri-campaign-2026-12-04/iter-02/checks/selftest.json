@@ -1,0 +1,164 @@
+{
+  "timestamp": "2026-12-06T06:05:50.912668+00:00",
+  "repo": "postgres",
+  "positive_total": 12,
+  "evaluation_scope": "Development regression examples used during refinement; not held-out accuracy. pg metrics are null unless Postgres is actually in use.",
+  "pg_top1_correct": 12,
+  "pg_top1_accuracy": 1.0,
+  "mem_top1_correct": 12,
+  "mem_top1_accuracy": 1.0,
+  "cross_model_verified": 0,
+  "cross_model_agreement_rate": 0.0,
+  "abstain_correct": 4,
+  "abstain_total": 4,
+  "abstain_rate": 1.0,
+  "abstain_failures": [],
+  "divergent_cases": [],
+  "low_margin_cases": [
+    {
+      "expected": "Cap On Liability",
+      "matched": "Cap On Liability",
+      "margin": 0.011,
+      "text": "Each party's total aggregate liability under this Agreement shall not exceed the fees paid"
+    },
+    {
+      "expected": "Cap On Liability",
+      "matched": "Cap On Liability",
+      "margin": 0.005,
+      "text": "In no event shall Vendor's maximum liability for all claims arising out of this Agreement "
+    },
+    {
+      "expected": "Uncapped Liability",
+      "matched": "Uncapped Liability",
+      "margin": 0.001,
+      "text": "Nothing in this Agreement shall limit or exclude either party's liability for indemnificat"
+    },
+    {
+      "expected": "Exclusivity",
+      "matched": "Exclusivity",
+      "margin": 0.022,
+      "text": "Vendor grants Customer the exclusive right to distribute the Software within the Territory"
+    }
+  ],
+  "specialists_consensus": {
+    "top_label": "Cap On Liability",
+    "agreement_count": 3,
+    "active_models": 3,
+    "total_models": 5,
+    "amounts_verified": 1,
+    "amounts_total": 1,
+    "dates_verified": 1,
+    "dates_total": 1
+  },
+  "graph_summary": {
+    "type": 7,
+    "family": 166,
+    "contract": 510,
+    "dispute": 49
+  },
+  "graph_dangling_edges": 0,
+  "review_summary": {
+    "proposed": 18,
+    "approved": 0,
+    "rejected": 0,
+    "edited": 0
+  },
+  "details": [
+    {
+      "expected": "Cap On Liability",
+      "got": "Cap On Liability",
+      "ok": true,
+      "similarity": 0.79,
+      "margin": 0.011,
+      "verification": "single_model"
+    },
+    {
+      "expected": "Cap On Liability",
+      "got": "Cap On Liability",
+      "ok": true,
+      "similarity": 0.754,
+      "margin": 0.005,
+      "verification": "single_model"
+    },
+    {
+      "expected": "Uncapped Liability",
+      "got": "Uncapped Liability",
+      "ok": true,
+      "similarity": 0.823,
+      "margin": 0.001,
+      "verification": "single_model"
+    },
+    {
+      "expected": "Uncapped Liability",
+      "got": "Uncapped Liability",
+      "ok": true,
+      "similarity": 0.788,
+      "margin": 0.134,
+      "verification": "single_model"
+    },
+    {
+      "expected": "Termination For Convenience",
+      "got": "Termination For Convenience",
+      "ok": true,
+      "similarity": 0.868,
+      "margin": 0.134,
+      "verification": "single_model"
+    },
+    {
+      "expected": "Termination For Convenience",
+      "got": "Termination For Convenience",
+      "ok": true,
+      "similarity": 0.791,
+      "margin": 0.098,
+      "verification": "single_model"
+    },
+    {
+      "expected": "Non-Compete",
+      "got": "Non-Compete",
+      "ok": true,
+      "similarity": 0.822,
+      "margin": 0.041,
+      "verification": "single_model"
+    },
+    {
+      "expected": "Non-Compete",
+      "got": "Non-Compete",
+      "ok": true,
+      "similarity": 0.722,
+      "margin": 0.049,
+      "verification": "single_model"
+    },
+    {
+      "expected": "Exclusivity",
+      "got": "Exclusivity",
+      "ok": true,
+      "similarity": 0.729,
+      "margin": 0.045,
+      "verification": "single_model"
+    },
+    {
+      "expected": "Exclusivity",
+      "got": "Exclusivity",
+      "ok": true,
+      "similarity": 0.656,
+      "margin": 0.022,
+      "verification": "single_model"
+    },
+    {
+      "expected": "Liquidated Damages",
+      "got": "Liquidated Damages",
+      "ok": true,
+      "similarity": 0.691,
+      "margin": 0.046,
+      "verification": "single_model"
+    },
+    {
+      "expected": "Liquidated Damages",
+      "got": "Liquidated Damages",
+      "ok": true,
+      "similarity": 0.847,
+      "margin": 0.121,
+      "verification": "single_model"
+    }
+  ]
+}

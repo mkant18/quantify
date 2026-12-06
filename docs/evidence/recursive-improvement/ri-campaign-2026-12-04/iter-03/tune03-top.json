@@ -1,0 +1,838 @@
+{
+ "base": {
+  "dev-fast": {
+   "tp": 99,
+   "fp": 57,
+   "fn": 36,
+   "positive_support": 135,
+   "unsupported_positives": 0,
+   "grounded_tp": 88,
+   "wrong_evidence": 11,
+   "sourced_positive_support": 23,
+   "source_matched_tp": 20,
+   "wrong_authority": 0,
+   "cases": 150,
+   "exact_cases": 81,
+   "annotated_decisions": 171,
+   "answered_decisions": 171,
+   "all_defects_found": 79,
+   "all_defects_grounded": 68,
+   "faulty_cases": 114,
+   "clean_cases": 25,
+   "clean_false_alarms": 1,
+   "context_cases": 11,
+   "context_overreach": 1,
+   "context_negative_overreach": 1,
+   "context_correct": 10,
+   "execution_errors": 0,
+   "error_decisions": 0,
+   "unsupported_decisions": 0,
+   "abstentions": 369,
+   "precision": 0.6346153846153846,
+   "recall": 0.7333333333333333,
+   "f1": 0.6804123711340206,
+   "exact_case_accuracy": 0.54,
+   "clean_false_alarm_rate": 0.04,
+   "context_overreach_rate": 0.09090909090909091,
+   "all_defects_found_rate": 0.6929824561403509,
+   "decision_coverage": 1.0,
+   "full_corpus_recall": 0.7333333333333333,
+   "grounded_recall": 0.6518518518518519,
+   "legal_source_recall": 0.8695652173913043,
+   "macro_f1": 0.659905069296054
+  },
+  "dev-wide": {
+   "tp": 216,
+   "fp": 96,
+   "fn": 80,
+   "positive_support": 296,
+   "unsupported_positives": 0,
+   "grounded_tp": 190,
+   "wrong_evidence": 26,
+   "sourced_positive_support": 64,
+   "source_matched_tp": 55,
+   "wrong_authority": 0,
+   "cases": 300,
+   "exact_cases": 155,
+   "annotated_decisions": 358,
+   "answered_decisions": 358,
+   "all_defects_found": 169,
+   "all_defects_grounded": 146,
+   "faulty_cases": 242,
+   "clean_cases": 34,
+   "clean_false_alarms": 2,
+   "context_cases": 24,
+   "context_overreach": 8,
+   "context_negative_overreach": 7,
+   "context_correct": 16,
+   "execution_errors": 0,
+   "error_decisions": 0,
+   "unsupported_decisions": 0,
+   "abstentions": 688,
+   "precision": 0.6923076923076923,
+   "recall": 0.7297297297297297,
+   "f1": 0.7105263157894737,
+   "exact_case_accuracy": 0.5166666666666667,
+   "clean_false_alarm_rate": 0.058823529411764705,
+   "context_overreach_rate": 0.3333333333333333,
+   "all_defects_found_rate": 0.6983471074380165,
+   "decision_coverage": 1.0,
+   "full_corpus_recall": 0.7297297297297297,
+   "grounded_recall": 0.6418918918918919,
+   "legal_source_recall": 0.859375,
+   "macro_f1": 0.6857869284928109
+  }
+ },
+ "top": [
+  {
+   "settings": {
+    "cuts": {
+     "gate": 0.5,
+     "defect": 0.5,
+     "reason": 0.5,
+     "location": 0.5
+    },
+    "prune_margin": 0.05,
+    "dedupe": true
+   },
+   "dev-fast": {
+    "exact_cases": 93,
+    "tp": 97,
+    "fp": 33,
+    "fn": 38,
+    "clean_false_alarms": 1,
+    "context_overreach": 1,
+    "grounded_recall": 0.6592592592592592
+   },
+   "dev-wide": {
+    "exact_cases": 172,
+    "tp": 213,
+    "fp": 72,
+    "fn": 83,
+    "clean_false_alarms": 2,
+    "context_overreach": 8,
+    "grounded_recall": 0.6418918918918919
+   }
+  },
+  {
+   "settings": {
+    "cuts": {
+     "gate": 0.5,
+     "defect": 0.5,
+     "reason": 0.6,
+     "location": 0.5
+    },
+    "prune_margin": 0.05,
+    "dedupe": true
+   },
+   "dev-fast": {
+    "exact_cases": 91,
+    "tp": 94,
+    "fp": 30,
+    "fn": 41,
+    "clean_false_alarms": 0,
+    "context_overreach": 1,
+    "grounded_recall": 0.6370370370370371
+   },
+   "dev-wide": {
+    "exact_cases": 173,
+    "tp": 204,
+    "fp": 60,
+    "fn": 92,
+    "clean_false_alarms": 1,
+    "context_overreach": 8,
+    "grounded_recall": 0.6148648648648649
+   }
+  },
+  {
+   "settings": {
+    "cuts": {
+     "gate": 0.5,
+     "defect": 0.5,
+     "reason": 0.5,
+     "location": 0.5
+    },
+    "prune_margin": 0.1,
+    "dedupe": true
+   },
+   "dev-fast": {
+    "exact_cases": 91,
+    "tp": 96,
+    "fp": 36,
+    "fn": 39,
+    "clean_false_alarms": 1,
+    "context_overreach": 1,
+    "grounded_recall": 0.6518518518518519
+   },
+   "dev-wide": {
+    "exact_cases": 171,
+    "tp": 213,
+    "fp": 73,
+    "fn": 83,
+    "clean_false_alarms": 2,
+    "context_overreach": 8,
+    "grounded_recall": 0.6418918918918919
+   }
+  },
+  {
+   "settings": {
+    "cuts": {
+     "gate": 0.5,
+     "defect": 0.5,
+     "reason": 0.6,
+     "location": 0.5
+    },
+    "prune_margin": 0.1,
+    "dedupe": true
+   },
+   "dev-fast": {
+    "exact_cases": 89,
+    "tp": 93,
+    "fp": 33,
+    "fn": 42,
+    "clean_false_alarms": 0,
+    "context_overreach": 1,
+    "grounded_recall": 0.6296296296296297
+   },
+   "dev-wide": {
+    "exact_cases": 173,
+    "tp": 204,
+    "fp": 60,
+    "fn": 92,
+    "clean_false_alarms": 1,
+    "context_overreach": 8,
+    "grounded_recall": 0.6148648648648649
+   }
+  },
+  {
+   "settings": {
+    "cuts": {
+     "gate": 0.6,
+     "defect": 0.5,
+     "reason": 0.5,
+     "location": 0.5
+    },
+    "prune_margin": 0.05,
+    "dedupe": true
+   },
+   "dev-fast": {
+    "exact_cases": 88,
+    "tp": 94,
+    "fp": 30,
+    "fn": 41,
+    "clean_false_alarms": 1,
+    "context_overreach": 1,
+    "grounded_recall": 0.6370370370370371
+   },
+   "dev-wide": {
+    "exact_cases": 174,
+    "tp": 206,
+    "fp": 64,
+    "fn": 90,
+    "clean_false_alarms": 1,
+    "context_overreach": 5,
+    "grounded_recall": 0.6216216216216216
+   }
+  },
+  {
+   "settings": {
+    "cuts": {
+     "gate": 0.6,
+     "defect": 0.5,
+     "reason": 0.5,
+     "location": 0.5
+    },
+    "prune_margin": 0.1,
+    "dedupe": true
+   },
+   "dev-fast": {
+    "exact_cases": 88,
+    "tp": 94,
+    "fp": 31,
+    "fn": 41,
+    "clean_false_alarms": 1,
+    "context_overreach": 1,
+    "grounded_recall": 0.6370370370370371
+   },
+   "dev-wide": {
+    "exact_cases": 174,
+    "tp": 206,
+    "fp": 64,
+    "fn": 90,
+    "clean_false_alarms": 1,
+    "context_overreach": 5,
+    "grounded_recall": 0.6216216216216216
+   }
+  },
+  {
+   "settings": {
+    "cuts": {
+     "gate": 0.5,
+     "defect": 0.6,
+     "reason": 0.5,
+     "location": 0.5
+    },
+    "prune_margin": 0.05,
+    "dedupe": true
+   },
+   "dev-fast": {
+    "exact_cases": 91,
+    "tp": 93,
+    "fp": 31,
+    "fn": 42,
+    "clean_false_alarms": 1,
+    "context_overreach": 1,
+    "grounded_recall": 0.6296296296296297
+   },
+   "dev-wide": {
+    "exact_cases": 169,
+    "tp": 204,
+    "fp": 66,
+    "fn": 92,
+    "clean_false_alarms": 1,
+    "context_overreach": 8,
+    "grounded_recall": 0.6148648648648649
+   }
+  },
+  {
+   "settings": {
+    "cuts": {
+     "gate": 0.5,
+     "defect": 0.6,
+     "reason": 0.6,
+     "location": 0.5
+    },
+    "prune_margin": 0.05,
+    "dedupe": true
+   },
+   "dev-fast": {
+    "exact_cases": 90,
+    "tp": 91,
+    "fp": 28,
+    "fn": 44,
+    "clean_false_alarms": 0,
+    "context_overreach": 1,
+    "grounded_recall": 0.6148148148148148
+   },
+   "dev-wide": {
+    "exact_cases": 169,
+    "tp": 196,
+    "fp": 56,
+    "fn": 100,
+    "clean_false_alarms": 1,
+    "context_overreach": 8,
+    "grounded_recall": 0.5912162162162162
+   }
+  },
+  {
+   "settings": {
+    "cuts": {
+     "gate": 0.5,
+     "defect": 0.5,
+     "reason": 0.6,
+     "location": 0.5
+    },
+    "prune_margin": 0.2,
+    "dedupe": true
+   },
+   "dev-fast": {
+    "exact_cases": 88,
+    "tp": 93,
+    "fp": 34,
+    "fn": 42,
+    "clean_false_alarms": 0,
+    "context_overreach": 1,
+    "grounded_recall": 0.6296296296296297
+   },
+   "dev-wide": {
+    "exact_cases": 170,
+    "tp": 205,
+    "fp": 67,
+    "fn": 91,
+    "clean_false_alarms": 1,
+    "context_overreach": 8,
+    "grounded_recall": 0.6182432432432432
+   }
+  },
+  {
+   "settings": {
+    "cuts": {
+     "gate": 0.5,
+     "defect": 0.6,
+     "reason": 0.5,
+     "location": 0.5
+    },
+    "prune_margin": 0.1,
+    "dedupe": true
+   },
+   "dev-fast": {
+    "exact_cases": 90,
+    "tp": 92,
+    "fp": 33,
+    "fn": 43,
+    "clean_false_alarms": 1,
+    "context_overreach": 1,
+    "grounded_recall": 0.6222222222222222
+   },
+   "dev-wide": {
+    "exact_cases": 168,
+    "tp": 204,
+    "fp": 67,
+    "fn": 92,
+    "clean_false_alarms": 1,
+    "context_overreach": 8,
+    "grounded_recall": 0.6148648648648649
+   }
+  },
+  {
+   "settings": {
+    "cuts": {
+     "gate": 0.5,
+     "defect": 0.6,
+     "reason": 0.6,
+     "location": 0.5
+    },
+    "prune_margin": 0.1,
+    "dedupe": true
+   },
+   "dev-fast": {
+    "exact_cases": 89,
+    "tp": 90,
+    "fp": 30,
+    "fn": 45,
+    "clean_false_alarms": 0,
+    "context_overreach": 1,
+    "grounded_recall": 0.6074074074074074
+   },
+   "dev-wide": {
+    "exact_cases": 169,
+    "tp": 196,
+    "fp": 56,
+    "fn": 100,
+    "clean_false_alarms": 1,
+    "context_overreach": 8,
+    "grounded_recall": 0.5912162162162162
+   }
+  },
+  {
+   "settings": {
+    "cuts": {
+     "gate": 0.6,
+     "defect": 0.5,
+     "reason": 0.6,
+     "location": 0.5
+    },
+    "prune_margin": 0.05,
+    "dedupe": true
+   },
+   "dev-fast": {
+    "exact_cases": 86,
+    "tp": 91,
+    "fp": 29,
+    "fn": 44,
+    "clean_false_alarms": 0,
+    "context_overreach": 1,
+    "grounded_recall": 0.6148148148148148
+   },
+   "dev-wide": {
+    "exact_cases": 171,
+    "tp": 197,
+    "fp": 58,
+    "fn": 99,
+    "clean_false_alarms": 1,
+    "context_overreach": 5,
+    "grounded_recall": 0.5945945945945946
+   }
+  },
+  {
+   "settings": {
+    "cuts": {
+     "gate": 0.6,
+     "defect": 0.5,
+     "reason": 0.6,
+     "location": 0.5
+    },
+    "prune_margin": 0.1,
+    "dedupe": true
+   },
+   "dev-fast": {
+    "exact_cases": 86,
+    "tp": 91,
+    "fp": 30,
+    "fn": 44,
+    "clean_false_alarms": 0,
+    "context_overreach": 1,
+    "grounded_recall": 0.6148148148148148
+   },
+   "dev-wide": {
+    "exact_cases": 171,
+    "tp": 197,
+    "fp": 58,
+    "fn": 99,
+    "clean_false_alarms": 1,
+    "context_overreach": 5,
+    "grounded_recall": 0.5945945945945946
+   }
+  },
+  {
+   "settings": {
+    "cuts": {
+     "gate": 0.6,
+     "defect": 0.6,
+     "reason": 0.5,
+     "location": 0.5
+    },
+    "prune_margin": 0.05,
+    "dedupe": true
+   },
+   "dev-fast": {
+    "exact_cases": 87,
+    "tp": 90,
+    "fp": 28,
+    "fn": 45,
+    "clean_false_alarms": 1,
+    "context_overreach": 1,
+    "grounded_recall": 0.6074074074074074
+   },
+   "dev-wide": {
+    "exact_cases": 169,
+    "tp": 197,
+    "fp": 59,
+    "fn": 99,
+    "clean_false_alarms": 1,
+    "context_overreach": 5,
+    "grounded_recall": 0.5945945945945946
+   }
+  },
+  {
+   "settings": {
+    "cuts": {
+     "gate": 0.6,
+     "defect": 0.6,
+     "reason": 0.5,
+     "location": 0.5
+    },
+    "prune_margin": 0.1,
+    "dedupe": true
+   },
+   "dev-fast": {
+    "exact_cases": 87,
+    "tp": 90,
+    "fp": 29,
+    "fn": 45,
+    "clean_false_alarms": 1,
+    "context_overreach": 1,
+    "grounded_recall": 0.6074074074074074
+   },
+   "dev-wide": {
+    "exact_cases": 169,
+    "tp": 197,
+    "fp": 59,
+    "fn": 99,
+    "clean_false_alarms": 1,
+    "context_overreach": 5,
+    "grounded_recall": 0.5945945945945946
+   }
+  },
+  {
+   "settings": {
+    "cuts": {
+     "gate": 0.6,
+     "defect": 0.5,
+     "reason": 0.5,
+     "location": 0.5
+    },
+    "prune_margin": 0.2,
+    "dedupe": true
+   },
+   "dev-fast": {
+    "exact_cases": 87,
+    "tp": 94,
+    "fp": 32,
+    "fn": 41,
+    "clean_false_alarms": 1,
+    "context_overreach": 1,
+    "grounded_recall": 0.6370370370370371
+   },
+   "dev-wide": {
+    "exact_cases": 168,
+    "tp": 207,
+    "fp": 73,
+    "fn": 89,
+    "clean_false_alarms": 1,
+    "context_overreach": 5,
+    "grounded_recall": 0.625
+   }
+  },
+  {
+   "settings": {
+    "cuts": {
+     "gate": 0.5,
+     "defect": 0.5,
+     "reason": 0.5,
+     "location": 0.5
+    },
+    "prune_margin": 0.2,
+    "dedupe": true
+   },
+   "dev-fast": {
+    "exact_cases": 89,
+    "tp": 96,
+    "fp": 38,
+    "fn": 39,
+    "clean_false_alarms": 1,
+    "context_overreach": 1,
+    "grounded_recall": 0.6518518518518519
+   },
+   "dev-wide": {
+    "exact_cases": 165,
+    "tp": 214,
+    "fp": 84,
+    "fn": 82,
+    "clean_false_alarms": 2,
+    "context_overreach": 8,
+    "grounded_recall": 0.6452702702702703
+   }
+  },
+  {
+   "settings": {
+    "cuts": {
+     "gate": 0.5,
+     "defect": 0.6,
+     "reason": 0.6,
+     "location": 0.5
+    },
+    "prune_margin": 0.2,
+    "dedupe": true
+   },
+   "dev-fast": {
+    "exact_cases": 88,
+    "tp": 90,
+    "fp": 31,
+    "fn": 45,
+    "clean_false_alarms": 0,
+    "context_overreach": 1,
+    "grounded_recall": 0.6074074074074074
+   },
+   "dev-wide": {
+    "exact_cases": 166,
+    "tp": 197,
+    "fp": 63,
+    "fn": 99,
+    "clean_false_alarms": 1,
+    "context_overreach": 8,
+    "grounded_recall": 0.5945945945945946
+   }
+  },
+  {
+   "settings": {
+    "cuts": {
+     "gate": 0.6,
+     "defect": 0.5,
+     "reason": 0.6,
+     "location": 0.5
+    },
+    "prune_margin": 0.2,
+    "dedupe": true
+   },
+   "dev-fast": {
+    "exact_cases": 86,
+    "tp": 91,
+    "fp": 30,
+    "fn": 44,
+    "clean_false_alarms": 0,
+    "context_overreach": 1,
+    "grounded_recall": 0.6148148148148148
+   },
+   "dev-wide": {
+    "exact_cases": 168,
+    "tp": 198,
+    "fp": 63,
+    "fn": 98,
+    "clean_false_alarms": 1,
+    "context_overreach": 5,
+    "grounded_recall": 0.597972972972973
+   }
+  },
+  {
+   "settings": {
+    "cuts": {
+     "gate": 0.5,
+     "defect": 0.6,
+     "reason": 0.5,
+     "location": 0.5
+    },
+    "prune_margin": 0.2,
+    "dedupe": true
+   },
+   "dev-fast": {
+    "exact_cases": 88,
+    "tp": 92,
+    "fp": 35,
+    "fn": 43,
+    "clean_false_alarms": 1,
+    "context_overreach": 1,
+    "grounded_recall": 0.6222222222222222
+   },
+   "dev-wide": {
+    "exact_cases": 164,
+    "tp": 205,
+    "fp": 76,
+    "fn": 91,
+    "clean_false_alarms": 1,
+    "context_overreach": 8,
+    "grounded_recall": 0.6182432432432432
+   }
+  },
+  {
+   "settings": {
+    "cuts": {
+     "gate": 0.6,
+     "defect": 0.6,
+     "reason": 0.6,
+     "location": 0.5
+    },
+    "prune_margin": 0.05,
+    "dedupe": true
+   },
+   "dev-fast": {
+    "exact_cases": 86,
+    "tp": 88,
+    "fp": 26,
+    "fn": 47,
+    "clean_false_alarms": 0,
+    "context_overreach": 1,
+    "grounded_recall": 0.5925925925925926
+   },
+   "dev-wide": {
+    "exact_cases": 166,
+    "tp": 189,
+    "fp": 54,
+    "fn": 107,
+    "clean_false_alarms": 1,
+    "context_overreach": 5,
+    "grounded_recall": 0.5709459459459459
+   }
+  },
+  {
+   "settings": {
+    "cuts": {
+     "gate": 0.6,
+     "defect": 0.6,
+     "reason": 0.6,
+     "location": 0.5
+    },
+    "prune_margin": 0.1,
+    "dedupe": true
+   },
+   "dev-fast": {
+    "exact_cases": 86,
+    "tp": 88,
+    "fp": 27,
+    "fn": 47,
+    "clean_false_alarms": 0,
+    "context_overreach": 1,
+    "grounded_recall": 0.5925925925925926
+   },
+   "dev-wide": {
+    "exact_cases": 166,
+    "tp": 189,
+    "fp": 54,
+    "fn": 107,
+    "clean_false_alarms": 1,
+    "context_overreach": 5,
+    "grounded_recall": 0.5709459459459459
+   }
+  },
+  {
+   "settings": {
+    "cuts": {
+     "gate": 0.5,
+     "defect": 0.5,
+     "reason": 0.7,
+     "location": 0.5
+    },
+    "prune_margin": 0.05,
+    "dedupe": true
+   },
+   "dev-fast": {
+    "exact_cases": 87,
+    "tp": 87,
+    "fp": 30,
+    "fn": 48,
+    "clean_false_alarms": 0,
+    "context_overreach": 1,
+    "grounded_recall": 0.5851851851851851
+   },
+   "dev-wide": {
+    "exact_cases": 164,
+    "tp": 188,
+    "fp": 51,
+    "fn": 108,
+    "clean_false_alarms": 1,
+    "context_overreach": 8,
+    "grounded_recall": 0.5743243243243243
+   }
+  },
+  {
+   "settings": {
+    "cuts": {
+     "gate": 0.6,
+     "defect": 0.6,
+     "reason": 0.5,
+     "location": 0.5
+    },
+    "prune_margin": 0.2,
+    "dedupe": true
+   },
+   "dev-fast": {
+    "exact_cases": 86,
+    "tp": 90,
+    "fp": 30,
+    "fn": 45,
+    "clean_false_alarms": 1,
+    "context_overreach": 1,
+    "grounded_recall": 0.6074074074074074
+   },
+   "dev-wide": {
+    "exact_cases": 165,
+    "tp": 198,
+    "fp": 66,
+    "fn": 98,
+    "clean_false_alarms": 1,
+    "context_overreach": 5,
+    "grounded_recall": 0.597972972972973
+   }
+  },
+  {
+   "settings": {
+    "cuts": {
+     "gate": 0.5,
+     "defect": 0.5,
+     "reason": 0.6,
+     "location": 0.5
+    },
+    "prune_margin": 9,
+    "dedupe": true
+   },
+   "dev-fast": {
+    "exact_cases": 83,
+    "tp": 93,
+    "fp": 40,
+    "fn": 42,
+    "clean_false_alarms": 0,
+    "context_overreach": 1,
+    "grounded_recall": 0.6296296296296297
+   },
+   "dev-wide": {
+    "exact_cases": 167,
+    "tp": 206,
+    "fp": 73,
+    "fn": 90,
+    "clean_false_alarms": 1,
+    "context_overreach": 8,
+    "grounded_recall": 0.6216216216216216
+   }
+  }
+ ]
+}

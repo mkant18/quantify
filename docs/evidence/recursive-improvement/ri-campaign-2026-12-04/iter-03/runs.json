@@ -1,0 +1,52 @@
+{
+ "main2c5-devwide": {
+  "ok": true,
+  "selected": 300,
+  "completed": 300,
+  "code_commit": "2c5a0dbc50a5ec5721e3bae4707ddc678dcd1991",
+  "fingerprint": "178ae3fe1a28705a43695c458617b2c6211522c84a933d8afe3ef5e20719c8b0",
+  "at": "2026-12-06T22:25:29.264189+00:00",
+  "calls": 1098,
+  "estimated_usd": 0.2361
+ },
+ "main2c5-val-run3": {
+  "ok": true,
+  "selected": 300,
+  "completed": 300,
+  "code_commit": "2c5a0dbc50a5ec5721e3bae4707ddc678dcd1991",
+  "fingerprint": "178ae3fe1a28705a43695c458617b2c6211522c84a933d8afe3ef5e20719c8b0",
+  "at": "2026-12-06T22:25:44.656908+00:00",
+  "calls": 1109,
+  "estimated_usd": 0.2419
+ },
+ "iter03-dev": {
+  "ok": true,
+  "selected": 150,
+  "completed": 150,
+  "code_commit": "8667662b39dceaecbe796f78f901d2fa28b78cc8",
+  "fingerprint": "87fdd46427a5b776f5af4e4ad6978cad15866352d90c382ff4672e4caa7e5b26",
+  "at": "2026-12-06T23:43:11.215718+00:00",
+  "calls": 525,
+  "estimated_usd": 0.1138
+ },
+ "iter03-val": {
+  "ok": true,
+  "selected": 300,
+  "completed": 300,
+  "code_commit": "8667662b39dceaecbe796f78f901d2fa28b78cc8",
+  "fingerprint": "87fdd46427a5b776f5af4e4ad6978cad15866352d90c382ff4672e4caa7e5b26",
+  "at": "2026-12-06T23:56:10.641996+00:00",
+  "calls": 1104,
+  "estimated_usd": 0.2413
+ },
+ "iter03-val-rerun1": {
+  "ok": true,
+  "selected": 300,
+  "completed": 300,
+  "code_commit": "8667662b39dceaecbe796f78f901d2fa28b78cc8",
+  "fingerprint": "87fdd46427a5b776f5af4e4ad6978cad15866352d90c382ff4672e4caa7e5b26",
+  "at": "2026-12-06T23:56:01.791322+00:00",
+  "calls": 1103,
+  "estimated_usd": 0.2411
+ }
+}

@@ -462,3 +462,28 @@ def test_rule_selection_output_scores(sibling_registry):
     out = score([c], [g], [pred], rule_version="test-1")
     # the fixture flags NOTICE on both clauses; only the sibling TRIGGER extras must be gone
     assert out["summary"]["tp"] == 1 and not [e for e in out["details"][0]["extra"] if e[0] == "TRIGGER"]
+
+
+def test_rule_selection_prunes_weaker_other_family_first(sibling_registry):
+    det = DefectDetector(SelectingClient("NOTICE"), sibling_registry)
+    fam = det.rules[0]["families"][0]
+    det.rules.append({**det.rules[0], "id": "OTHER", "families": ["zz-" + fam]})
+    mk = lambda r: {"rule_id": r, "clause_id": "c1", "status": "present", "probability": .9, "evidence": [{"start": 0, "end": 1}],
+                    "reason_code": r, "evidence_kind": "clause", "reason": "x"}
+    findings, raw = [mk("NOTICE"), mk("TRIGGER"), mk("OTHER")], []
+    strength = {("NOTICE", "c1"): .9, ("TRIGGER", "c1"): .85, ("OTHER", "c1"): .75}  # OTHER loses by > 0.1
+    det.select_rules({}, findings, raw, strength)
+    assert [f["status"] for f in findings] == ["present", "absent", "absent"]
+    assert "family" in findings[2]["reason"] and findings[2]["probability"] is None and "reason_code" not in findings[2]
+    assert set(det.client.selection_questions[0]["criteria"]) == {"NOTICE", "TRIGGER", "several_distinct"}
+    assert {f["rule_id"] for f in raw[-1]["candidates"]["c1"]} == {"NOTICE", "TRIGGER", "OTHER"}
+
+
+def test_rule_selection_skips_question_when_pruning_leaves_one(sibling_registry):
+    det = DefectDetector(SelectingClient("NOTICE"), sibling_registry)
+    det.rules.append({**det.rules[0], "id": "OTHER", "families": ["zz-other"]})
+    mk = lambda r: {"rule_id": r, "clause_id": "c1", "status": "present", "probability": .9, "evidence": [], "reason": "x"}
+    findings, raw = [mk("NOTICE"), mk("OTHER")], []
+    det.select_rules({}, findings, raw, {("NOTICE", "c1"): .5, ("OTHER", "c1"): .9})
+    assert [f["status"] for f in findings] == ["absent", "present"]
+    assert det.client.selection_questions == [] and raw[-1]["answers"] == {} and len(raw[-1]["candidates"]["c1"]) == 2

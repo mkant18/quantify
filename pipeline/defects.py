@@ -11,6 +11,13 @@ from pipeline.eval.common import ROOT, clauses, digest, input_hash, read_json
 PROMPT_VERSION = "defects-1.3"
 THRESHOLD = 0.5
 SEVERAL = "several_distinct"
+PRUNE_MARGIN = 0.1  # other-family rule on the same clause must beat this one by more than this
+
+
+def absent(finding: dict, reason: str):
+    for k in ("evidence_kind", "reason_code"):
+        finding.pop(k, None)
+    finding.update(status="absent", probability=None, evidence=[], reason=reason)
 
 
 class DefectInput(BaseModel):
@@ -88,21 +95,32 @@ class DefectDetector:
             answers.update(response)
         return answers
 
-    def select_rules(self, state, findings, raw):
-        """When several rules are present on one clause, ask one comparative question per clause.
+    def select_rules(self, state, findings, raw, strength):
+        """When several rules are present on one clause, prune weaker other-family rules, then ask
+        one comparative question per clause among the survivors.
 
         Independent per-rule checks over-accept sibling rules (e.g. COC_TRIGGER beside COC_NOTICE);
         a single comparison makes the model name the defect actually established. In the tune gold,
-        97.6% of defective clauses carry exactly one rule, so SEVERAL is an explicit, separate option."""
+        97.6% of defective clauses carry exactly one rule, so SEVERAL is an explicit, separate option.
+        strength maps (rule_id, clause_id) to P(assessable) x P(defect)."""
         from pipeline.models.systemone import choice
 
         by_clause = {}
         for i, f in enumerate(findings):
             if f["status"] == "present":
                 by_clause.setdefault(f["clause_id"], []).append(i)
-        groups = {cid: idx for cid, idx in by_clause.items() if len(idx) > 1}
-        if not groups:
+        candidates = {cid: [dict(findings[i]) for i in idx] for cid, idx in by_clause.items() if len(idx) > 1}
+        if not candidates:
             return
+        family = {r["id"]: r["families"][0] for r in self.rules}
+        s = lambda i: strength[(findings[i]["rule_id"], findings[i]["clause_id"])]
+        pruned = {i for idx in by_clause.values() for i in idx
+                  if any(family[findings[j]["rule_id"]] != family[findings[i]["rule_id"]] and s(j) > s(i) + PRUNE_MARGIN
+                         for j in idx)}
+        for i in pruned:
+            absent(findings[i], "Another rule family is clearly stronger on this clause.")
+        groups = {cid: [i for i in idx if i not in pruned] for cid, idx in by_clause.items()}
+        groups = {cid: idx for cid, idx in groups.items() if len(idx) > 1}
         rule_by_id = {r["id"]: r for r in self.rules}
         questions = {}
         for cid, idx in groups.items():
@@ -117,10 +135,9 @@ class DefectDetector:
                 ids + [SEVERAL],
                 {**{r: f"{rule_by_id[r]['title']}: {rule_by_id[r]['applicability']}" for r in ids},
                  SEVERAL: "Each listed rule is independently established on this target."})
-        answers = self.ask(state, questions)
-        # keep the pre-selection findings so offline what-ifs can replay any selection policy
-        raw.append({"stage": "rule_selection", "answers": answers,
-                    "candidates": {cid: [dict(findings[i]) for i in idx] for cid, idx in groups.items()}})
+        answers = self.ask(state, questions) if questions else {}
+        # keep the pre-pruning findings so offline what-ifs can replay any pruning/selection policy
+        raw.append({"stage": "rule_selection", "answers": answers, "candidates": candidates})
         if set(answers) != set(questions):
             raise ValueError("missing or unexpected rule-selection answers")
         for cid, idx in groups.items():
@@ -130,11 +147,7 @@ class DefectDetector:
                 continue
             for i in idx:
                 if findings[i]["rule_id"] != picked:
-                    f = findings[i]
-                    for k in ("evidence_kind", "reason_code"):
-                        f.pop(k, None)
-                    f.update(status="absent", probability=None, evidence=[],
-                             reason=f"Another rule ({picked}) names the defect established on this clause.")
+                    absent(findings[i], f"Another rule ({picked}) names the defect established on this clause.")
 
     def analyze(self, payload: DefectInput) -> dict:
         from pipeline.models.systemone import choice
@@ -238,7 +251,9 @@ class DefectDetector:
                 findings.append({**item, "status": "present", "evidence": spans,
                                  "evidence_kind": "omission_scope" if location == "missing_protection" else "clause",
                                  "reason_code": rule["id"], "reason": rule["reason"]})
-            self.select_rules(state, findings, raw)
+            strength = {(item["rule_id"], item["clause_id"]): gates[key]["probabilities"]["assessable"] * item["probability"]
+                        for key, (_, _, item) in positives.items()}
+            self.select_rules(state, findings, raw, strength)
             status = "completed"
         except Exception as exc:
             existing = {(x["rule_id"], x["clause_id"]) for x in findings}

@@ -244,3 +244,20 @@ Automated and manual runs by the independent `adversarial-clause-auditor` subage
   - Clause 2 (`3.8 Dedicated Procurement`): Flagged as `Exclusivity` (`pat:138`, `sim=0.562`).
   - Clause 3 (`23.1 Force Majeure` — benign): Abstained cleanly (`matched=False`).
 - **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:55`, `pat:69`, `pat:60`, `pat:138`, `pat:150`) verified in `/graph` with valid `HAS_PATTERN` (`True`), `APPEARS_IN` (`2`, `2`, `2`, `1`, `2`), and CUAD pattern members (`25`, `14`, `25`, `4`, `21`).
+
+
+---
+
+## Adversarial Run 14 — 2026-12-06T14:01:16Z (Scheduled Cron Iteration 29)
+
+### 5 Brand-New Subtly Faulty Clauses Tested
+- **ADV29-1 (`12.2 Limitation of Liability` — 12-Mo Cap w/ IP & Confidentiality Carve-Outs):** Caught as `Cap On Liability` (`pat:31`, `sim=0.772`, `margin=0.024`, `verified`; `specialists_top=Cap On Liability`).
+- **ADV29-2 (`7.2 Competitive Activity Restriction` — 18-Month North America Non-Compete):** Caught as `Non-Compete` (`pat:77`, `sim=0.689`, `margin=0.011`, `verified`; `specialists_top=Non-Compete`).
+- **ADV29-3 (`16.1 Termination Without Cause` — 30-Day Termination w/ Non-Refundable Annual Fees):** Caught as `Termination For Convenience` (`pat:60`, `sim=0.757`, `margin=0.037`, `verified`; `specialists_top=Termination For Convenience`).
+- **ADV29-4 (`4.1 Exclusive Supply Covenant` — 100% Exclusive Optical Lens Assembly Sourcing):** Caught as `Exclusivity` (`pat:105`, `sim=0.622`, `margin=0.002`, `verified`; `specialists_top=Exclusivity`).
+- **ADV29-5 (`9.7 Early Cancellation Charge` — 150% Remaining Fees Liquidated Damages):** Caught as `Liquidated Damages` (`pat:150`, `sim=0.773`, `margin=0.019`, `verified`; `specialists_top=Liquidated Damages`).
+- **3-Clause Mini-Contract (`analyze()`):**
+  - Clause 1 (`12.2 Limitation of Liability`): Flagged as `Cap On Liability` (`pat:31`, `sim=0.772`).
+  - Clause 2 (`9.7 Early Cancellation Charge`): Flagged as `Liquidated Damages` (`pat:150`, `sim=0.773`).
+  - Clause 3 (`24.1 Assignment`): Flagged as `Change Of Control` (`pat:160`, `sim=0.829` — anti-assignment / consent-to-assign is a tracked `Change Of Control` family in CUAD).
+- **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:31`, `pat:77`, `pat:60`, `pat:105`, `pat:150`) verified in `/graph` with valid `HAS_PATTERN` (`True`), `APPEARS_IN` (`2`, `2`, `2`, `1`, `2`), and CUAD pattern members (`10`, `12`, `25`, `4`, `21`).

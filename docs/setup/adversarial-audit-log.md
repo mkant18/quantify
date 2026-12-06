@@ -261,3 +261,20 @@ Automated and manual runs by the independent `adversarial-clause-auditor` subage
   - Clause 2 (`9.7 Early Cancellation Charge`): Flagged as `Liquidated Damages` (`pat:150`, `sim=0.773`).
   - Clause 3 (`24.1 Assignment`): Flagged as `Change Of Control` (`pat:160`, `sim=0.829` — anti-assignment / consent-to-assign is a tracked `Change Of Control` family in CUAD).
 - **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:31`, `pat:77`, `pat:60`, `pat:105`, `pat:150`) verified in `/graph` with valid `HAS_PATTERN` (`True`), `APPEARS_IN` (`2`, `2`, `2`, `1`, `2`), and CUAD pattern members (`10`, `12`, `25`, `4`, `21`).
+
+
+---
+
+## Adversarial Run 15 — 2026-12-06T16:01:18Z (Scheduled Cron Iteration 30)
+
+### 5 Brand-New Subtly Faulty Clauses Tested
+- **ADV30-1 (`11.5 Liability Cap` — 3-Mo Cap w/ Indemnification, Data Security & Willful Misconduct Carve-Outs):** Caught as `Cap On Liability` (`pat:31`, `sim=0.714`, `margin=0.009`, `verified`; `specialists_top=Cap On Liability`).
+- **ADV30-2 (`6.2 Post-Termination Non-Compete` — 24-Month North America Non-Compete):** Caught as `Non-Compete` (`pat:77`, `sim=0.692`, `margin=0.048`, `verified`; `specialists_top=Non-Compete`).
+- **ADV30-3 (`14.3 Convenience Exit` — 10-Day Termination w/ Non-Refundable Annual Fees):** Caught as `Termination For Convenience` (`pat:60`, `sim=0.717`, `margin=0.043`, `verified`; `specialists_top=Termination For Convenience`).
+- **ADV30-4 (`3.3 Sole-Source Supply` — 100% Exclusive Specialty Ceramic Substrates):** Caught as `Exclusivity` (`pat:138`, `sim=0.575`, `margin=0.012`, `verified` via calibrated **Encoder-Corroborated Rescue**; `specialists_top=Exclusivity`).
+- **ADV30-5 (`8.6 Early Termination Damages` — 150% Remaining Unpaid Fees Liquidated Damages):** Caught as `Liquidated Damages` (`pat:148`, `sim=0.782`, `margin=0.060`, `verified`; `specialists_top=Liquidated Damages`).
+- **3-Clause Mini-Contract (`analyze()`):**
+  - Clause 1 (`6.2 Post-Termination Non-Compete`): Flagged as `Non-Compete` (`pat:77`, `sim=0.692`).
+  - Clause 2 (`3.3 Sole-Source Supply`): Flagged as `Exclusivity` (`pat:138`, `sim=0.574`).
+  - Clause 3 (`25.1 Governing Law` — benign): Abstained cleanly (`matched=False`).
+- **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:31`, `pat:77`, `pat:60`, `pat:138`, `pat:148`) verified in `/graph` with valid `HAS_PATTERN` (`True`), `APPEARS_IN` (`2`, `2`, `2`, `1`, `2`), and CUAD pattern members (`10`, `12`, `25`, `4`, `23`).

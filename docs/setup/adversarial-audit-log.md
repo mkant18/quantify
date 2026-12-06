@@ -153,3 +153,20 @@ Automated and manual runs by the independent `adversarial-clause-auditor` subage
   - Clause 2 (`10.2 Early Exit Assessment`): Flagged as `Liquidated Damages` (`pat:148`, `sim=0.713`).
   - Clause 3 (`18.1 Counterparts` — benign): Abstained cleanly (`matched=False`).
 - **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:55`, `pat:73`, `pat:60`, `pat:138`, `pat:148`) verified in `/graph` with valid `HAS_PATTERN` (`True` on all 5), `APPEARS_IN` (`2`, `2`, `2`, `1`, `2`), and CUAD pattern members (`25`, `9`, `25`, `4`, `23`).
+
+
+---
+
+## Adversarial Run 9 — 2026-12-06T04:01:10Z (Scheduled Cron Iteration 24)
+
+### 5 Brand-New Subtly Faulty Clauses Tested
+- **ADV24-1 (`13.2 Aggregate Cap` — 4-Mo Cap w/ Uncapped Personal Data & License Scope Carve-Outs):** Caught as `Cap On Liability` (`pat:31`, `sim=0.673`, `margin=0.028`, `verified`; `specialists_top=Cap On Liability`).
+- **ADV24-2 (`6.4 Competitive Restriction` — 2-Year NA/UK Non-Compete):** Caught as `Non-Compete` (`pat:79`, `sim=0.621`, `margin=0.001`, `verified`; `specialists_top=Non-Compete`).
+- **ADV24-3 (`16.3 Convenience Cancellation` — 10-Day Termination w/ No Pro-Rata Refund):** Caught as `Termination For Convenience` (`pat:60`, `sim=0.645`, `margin=0.030`, `verified`; `specialists_top=Termination For Convenience`).
+- **ADV24-4 (`2.5 Sole Supplier Obligation` — 100% Exclusive Sensor Sourcing):** Caught as `Exclusivity` (`pat:138`, `sim=0.586`, `margin=0.026`, `verified` via **Encoder-Corroborated Rescue**; `specialists_top=Exclusivity`).
+- **ADV24-5 (`9.8 Early Exit Charge` — 175% Remaining Monthly Minimums Liquidated Damages):** Caught as `Liquidated Damages` (`pat:150`, `sim=0.765`, `margin=0.011`, `verified`; `specialists_top=Liquidated Damages`).
+- **3-Clause Mini-Contract (`analyze()`):**
+  - Clause 1 (`13.2 Aggregate Cap`): Flagged as `Cap On Liability` (`pat:31`, `sim=0.673`).
+  - Clause 2 (`16.3 Convenience Cancellation`): Flagged as `Termination For Convenience` (`pat:60`, `sim=0.645`).
+  - Clause 3 (`19.1 Severability` — benign): Abstained cleanly (`matched=False`).
+- **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:31`, `pat:79`, `pat:60`, `pat:138`, `pat:150`) verified in `/graph` with valid `HAS_PATTERN` (`True` on all 5), `APPEARS_IN` (`2`, `2`, `2`, `1`, `2`), and CUAD pattern members (`10`, `15`, `25`, `4`, `21`).

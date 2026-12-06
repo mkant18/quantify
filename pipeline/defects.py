@@ -8,7 +8,8 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from pipeline.eval.common import ROOT, clauses, digest, input_hash, read_json
 
-PROMPT_VERSION = "defects-1.1"
+PROMPT_VERSION = "defects-1.3"
+FAMILY_MARGIN = 0.05
 THRESHOLD = 0.5
 
 
@@ -168,6 +169,7 @@ class DefectDetector:
             if set(evidence) != set(locations):
                 raise ValueError("missing or unexpected evidence answers")
             by_id = {p["id"]: p for p in parts}
+            placed = []
             for key, (rule, part, item) in positives.items():
                 reason, reason_p = selected(evidence[key + "_reason"], {"rule_reason", "unsubstantiated"})
                 if reason != "rule_reason" or reason_p < THRESHOLD:
@@ -189,6 +191,19 @@ class DefectDetector:
                 findings.append({**item, "status": "present", "evidence": spans,
                                  "evidence_kind": "omission_scope" if location == "missing_protection" else "clause",
                                  "reason_code": rule["id"], "reason": rule["reason"]})
+                placed.append((findings[-1], rule["families"]))
+            # One document, one defect family: a finding from a family whose summed probability trails the leading
+            # family's is treated as a stray match from an unrelated rule.
+            weight = {}
+            for finding, families in placed:
+                for family in families:
+                    weight[family] = weight.get(family, 0) + finding["probability"]
+            for finding, families in placed:
+                if max(weight[f] for f in families) < max(weight.values()) - FAMILY_MARGIN:
+                    for field in ("evidence_kind", "reason_code"):
+                        del finding[field]
+                    finding.update(status="absent", probability=None, evidence=[],
+                                   reason="Outweighed by findings from another rule family in this document.")
             status = "completed"
         except Exception as exc:
             existing = {(x["rule_id"], x["clause_id"]) for x in findings}

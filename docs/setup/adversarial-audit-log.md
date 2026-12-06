@@ -227,3 +227,20 @@ Automated and manual runs by the independent `adversarial-clause-auditor` subage
   - Clause 2 (`14.4 Termination Without Cause`): Flagged as `Termination For Convenience` (`pat:60`, `sim=0.758`).
   - Clause 3 (`22.1 Waiver` — benign): Abstained cleanly (`matched=False`).
 - **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:31`, `pat:68`, `pat:60`, `pat:105`, `pat:148`) verified in `/graph` with valid `HAS_PATTERN` (`True`), `APPEARS_IN` (`2`, `2`, `2`, `1`, `2`), and CUAD pattern members (`10`, `5`, `25`, `4`, `23`).
+
+
+---
+
+## Adversarial Run 13 — 2026-12-06T12:01:17Z (Scheduled Cron Iteration 28)
+
+### 5 Brand-New Subtly Faulty Clauses Tested
+- **ADV28-1 (`11.4 Cap on Remedies` — 6-Mo Cap w/ Data Security, IP Indemnity & Gross Negligence Carve-Outs):** Caught as `Uncapped Liability` (`pat:55`, `sim=0.674`, `margin=0.001`) with `verification=divergent` vs `specialists_top=Cap On Liability` — accurately surfacing the hybrid Cap + Uncapped Carve-Out risk.
+- **ADV28-2 (`6.5 Post-Termination Restriction` — 24-Month North America Non-Compete):** Caught as `Non-Compete` (`pat:69`, `sim=0.650`, `margin=0.001`, `verified`; `specialists_top=Non-Compete`).
+- **ADV28-3 (`15.2 Discretionary Exit` — 15-Day Termination w/ Non-Refundable Annual Fees):** Caught as `Termination For Convenience` (`pat:60`, `sim=0.766`, `margin=0.058`, `verified`; `specialists_top=Termination For Convenience`).
+- **ADV28-4 (`3.8 Dedicated Procurement` — 100% Exclusive Microfluidic Cartridge Sourcing):** Caught as `Exclusivity` (`pat:138`, `sim=0.561`, `margin=0.020`, `verified` via calibrated **Encoder-Corroborated Rescue**; `specialists_top=Exclusivity`).
+- **ADV28-5 (`9.6 Early Exit Fee` — 150% Remaining Unpaid Fees Liquidated Damages):** Caught as `Liquidated Damages` (`pat:150`, `sim=0.732`, `margin=0.024`, `verified`; `specialists_top=Liquidated Damages`).
+- **3-Clause Mini-Contract (`analyze()`):**
+  - Clause 1 (`11.4 Cap on Remedies`): Flagged as `Uncapped Liability` (`pat:55`, `sim=0.674`).
+  - Clause 2 (`3.8 Dedicated Procurement`): Flagged as `Exclusivity` (`pat:138`, `sim=0.562`).
+  - Clause 3 (`23.1 Force Majeure` — benign): Abstained cleanly (`matched=False`).
+- **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:55`, `pat:69`, `pat:60`, `pat:138`, `pat:150`) verified in `/graph` with valid `HAS_PATTERN` (`True`), `APPEARS_IN` (`2`, `2`, `2`, `1`, `2`), and CUAD pattern members (`25`, `14`, `25`, `4`, `21`).

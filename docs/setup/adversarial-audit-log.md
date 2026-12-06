@@ -278,3 +278,20 @@ Automated and manual runs by the independent `adversarial-clause-auditor` subage
   - Clause 2 (`3.3 Sole-Source Supply`): Flagged as `Exclusivity` (`pat:138`, `sim=0.574`).
   - Clause 3 (`25.1 Governing Law` — benign): Abstained cleanly (`matched=False`).
 - **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:31`, `pat:77`, `pat:60`, `pat:138`, `pat:148`) verified in `/graph` with valid `HAS_PATTERN` (`True`), `APPEARS_IN` (`2`, `2`, `2`, `1`, `2`), and CUAD pattern members (`10`, `12`, `25`, `4`, `23`).
+
+
+---
+
+## Adversarial Run 16 — 2026-12-06T18:01:15Z (Scheduled Cron Iteration 31)
+
+### 5 Brand-New Subtly Faulty Clauses Tested
+- **ADV31-1 (`11.6 Aggregate Liability Limit` — 6-Mo Cap w/ Confidentiality & IP Indemnity Carve-Outs):** Caught as `Cap On Liability` (`pat:31`, `sim=0.761`, `margin=0.051`, `verified`; `specialists_top=Cap On Liability`).
+- **ADV31-2 (`6.3 Competitive Restriction` — 18-Month North America Non-Compete):** Caught as `Non-Compete` (`pat:73`, `sim=0.720`, `margin=0.011`, `verified`; `specialists_top=Non-Compete`).
+- **ADV31-3 (`14.5 Termination Without Cause` — 15-Day Termination w/ Non-Refundable Annual Fees):** Caught as `Termination For Convenience` (`pat:60`, `sim=0.750`, `margin=0.046`, `verified`; `specialists_top=Termination For Convenience`).
+- **ADV31-4 (`3.5 Exclusive Supply` — 100% Exclusive Diagnostic Reagent Cartridge Sourcing):** Caught as `Exclusivity` (`pat:95`, `sim=0.590`, `margin=0.005`, `verified` via calibrated **Encoder-Corroborated Rescue**; `specialists_top=Exclusivity`).
+- **ADV31-5 (`9.1 Early Exit Damages` — 150% Remaining Unpaid Fees Liquidated Damages):** Caught as `Liquidated Damages` (`pat:148`, `sim=0.788`, `margin=0.096`, `verified`; `specialists_top=Liquidated Damages`).
+- **3-Clause Mini-Contract (`analyze()`):**
+  - Clause 1 (`11.6 Aggregate Liability Limit`): Flagged as `Cap On Liability` (`pat:31`, `sim=0.761`).
+  - Clause 2 (`9.1 Early Exit Damages`): Flagged as `Liquidated Damages` (`pat:148`, `sim=0.788`).
+  - Clause 3 (`26.1 Relationship of Parties` — benign): Abstained cleanly (`matched=False`).
+- **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:31`, `pat:73`, `pat:60`, `pat:95`, `pat:148`) verified in `/graph` with valid `HAS_PATTERN` (`True`), `APPEARS_IN` (`2` each), and CUAD pattern members (`10`, `9`, `25`, `4`, `23`).

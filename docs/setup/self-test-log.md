@@ -296,3 +296,28 @@ Automated and manual runs of `uv run python -m pipeline.link.self_test` + test &
 
 ### Status
 - All gates passed with zero regressions; no further code changes required.
+
+
+---
+
+## Run 13 — 2026-12-06T11:54:02Z (Scheduled Cron Iteration 28)
+
+### Gate Results
+- **Backend & Pipeline (`uv run pytest -q`):** `103 passed` (37.07s)
+- **Frontend (`npm run build && npm run lint`):** `vite build` passed in 183ms; `oxlint` 0 errors / 0 warnings in `web/src/`
+- **Live Playwright E2E:** All checks passed across `/`, `/patterns`, `/graph` (147 SVG nodes), `/review`, `/guide`, and 375px mobile viewport (0 horizontal overflow)
+
+### Accuracy, Consensus & Grounding Metrics
+| Metric | Result | Notes |
+|---|---|---|
+| `PgRepo` Top-1 Accuracy | `12 / 12` (`100%`) | All 6 `DEMO_TYPES` matched |
+| `MemoryRepo` Fallback Top-1 Accuracy | `12 / 12` (`100%`) | All 6 `DEMO_TYPES` matched |
+| Cross-Model Agreement (`Qwen3` vs `legal-bert-base-cuad`) | `12 / 12` (`100%`) | 0 divergent cases |
+| Adversarial Abstention Rate | `4 / 4` (`100%`) | 0 false positives |
+| Specialists Consensus (`Cap On Liability` probe) | `3 / 3` active | `legal-bert-base-cuad`, `roberta-large-cuad`, `laya` agree (`5` total configured) |
+| Verbatim Grounding (`GLiNER2`) | `1/1` amounts, `1/1` dates | 100% verified in source |
+| Graph Integrity (`/graph`) | `0` dangling edges | 7 clause types, 60 patterns, 84 contracts, 18 disputes, 188 edges |
+| Review Queue (`/review/summary`) | `18` proposed | `0` approved, `0` rejected, `0` edited |
+
+### Status
+- All gates passed with zero regressions after the calibrated corroborated rescue update (`8ab4fef`); no further code changes required.

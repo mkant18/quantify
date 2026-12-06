@@ -40,17 +40,34 @@ Read as reversing decision 2: this session did step 0.
 - Runner checkout: `.worktrees/ri-runner` (detached at main). Run with `doppler run --project quantify --config dev --only-secrets TYPESAFE_API_KEY -- env JEV_MODEL=jev-1.14.0 python -m pipeline.eval run ...`.
 - val_judgings: 0 (the baseline is not a judging).
 
+## Update 2026-12-04: phase 4, iteration 01
+- PR 10 merged; main ede5742; pytest baseline there 456 passed, 1 failed, 0 skipped. Evidence branch now `claude/ri-campaign-2026-12-04-evidence` (this worktree).
+- Candidate 01: branch `claude/ri-iter01-dedupe` (208f175, worktree `.worktrees/ri-cand-01`). One finding per defect, placed by the evidence answer.
+- dev-fast 64 -> 77 exact; val 136 -> 155 exact (45.3% -> 51.7%), lower bound +2.7 points.
+- Gate: FAIL on rule 4 only (overreach 5 -> 6 of 23, allowance 0). Possible noise failure; not promoted. Details: `ri-campaign-2026-12-04/iter-01/`.
+- Val judgings used: 1 of 10. Spend so far about $0.71 (campaign ledger 3,127 calls, $0.695; repeat ledger $0.015).
+- Machine note: new checkouts get CRLF line endings (system git `core.autocrlf=true`), which breaks `verify-package.py` byte hashes; run rule 9 on `git -c core.autocrlf=false archive` output.
+
+## Update 2026-12-04: candidate 01, second judging
+- Michael approved one val re-run. Result: exact 143 of 300 (run 1 was 155; baseline 136). Gate fails rules 1 and 4. Candidate 01 dropped, not promoted.
+- Same code, two runs: 22 of 300 val cases change exact status. Phase 3's noise figure (0, from 30 cases) is far too low; thresholds NOT changed.
+- Val judgings used: 2 of 10. Spend about $0.95 across three ledgers (campaign $0.695, repeat $0.015, rerun1 $0.237).
+
+## Update 2026-12-04: noise re-measured on 300 val cases
+- Baseline re-run (ede5742, same fingerprint, ledger ri-campaign-2026-12-04-noise, 1,064 calls, $0.237): 137 exact vs 136; 21 of 300 cases flip exact status; 3 of 23 overreach flips; 0 of 35 clean flips.
+- `gate-thresholds.json` re-fixed once by the plan's formulas: needed rise 14 points, context allowance 3, grounded drop 3.4, source drop 6.6, family loss 5. Old file kept as `gate-thresholds.phase3-superseded.json`.
+- Candidate 01 against these: both runs would fail rule 2 (rises 6.3 and 2.3). Not re-judged.
+- Spend about $1.18 over four ledgers. Val judgings used: 2 of 10.
+
+## Update 2026-12-05: noise definition changed by Michael ("Use total difference")
+- `gate-thresholds.json`: noise = 0.33 points (136 vs 137), rule 2 needs 2 points; overreach allowance 3; recall drops 3.4 / 6.6; family loss 5.
+- Procedure: two runs per side, empty caches; candidate run 1 vs `baseline-val`, run 2 vs `baseline-val-rerun1`; must pass the gate in both. gate.py unchanged.
+- Candidate 01 re-judged on stored runs: pairing 1 passes, pairing 2 fails rule 1. Dropped for good.
+- Cost per candidate now about $0.60 (dev-fast $0.11, val twice $0.48). Spend so far about $1.18. Val judgings: 2 of 10 (count each candidate once).
+
 ## Waiting on Michael
-1. Sight of the phase 3 thresholds before any candidate is judged (plan, section 7). Phases 4 and 5 are approved but phase 4 has not started.
-2. PR for this branch (probe, rule 13 baseline, campaign evidence) to reach main.
+1. Go-ahead to start phase 5, iteration 02 (already approved in principle; about $0.60).
+2. PR 11 (evidence) is open.
 
 ## Next action
-Phase 4: diagnose on dev-fast only (gold from `dev-fast-gold.jsonl`), one candidate changing only `pipeline/defects.py`, run dev-fast, then val if dev-fast improves, judge, packet, stop.
-
-## Notes for phase 4 (read before starting)
-- Baseline commit: if PR 10 is merged first, cut the candidate from that merge commit and use it as `--baseline-commit` too; otherwise the probe and docs show up outside the allow-list and rule 14 fails. Then re-record pytest there (probe adds 3 tests: expect 456 passed) and confirm the detector fingerprint is still 8bda3c71... with a cached `run --limit 1` that makes no new call.
-- Ledger: caps are passed per run, not stored in the ledger (`budget.py`). 1,561 calls used; one candidate on dev-fast plus val is about 1,560 more. Raise `--max-calls` (for example 12,000) and `--budget-usd` (up to the $5 code ceiling) for phases 4 and 5, inside Michael's $10.
-- Hand-off caveat: `origin/codex/contract-benchmark` still has unmerged commits and its own `defects.py`. If that session lands a detector change on main, the fingerprint moves and this baseline is void.
-- The baseline-against-itself gate run was a tooling check, not a val judging.
-- Baseline prediction hashes are in `ri-campaign-2026-12-04/baseline.json`; a copy of the files is in `C:/Users/micha/quantify-ri-backup/`.
-- Michael's last message was cut off at "I don't"; ask for the rest.
+Iteration 02: new diagnosis on dev-fast. Leading idea: the detector's answers flip between runs mostly on insufficient_context vs absent at the applicability stage; and "other rule, same clause" extras (33 on dev-fast) are the next largest error group.

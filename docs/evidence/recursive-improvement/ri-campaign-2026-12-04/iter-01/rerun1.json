@@ -1,0 +1,14 @@
+{
+  "what": "Second val judging of candidate 01 (208f175), approved by Michael: full val re-run with an empty cache under ledger ri-campaign-2026-12-04-rerun1 ($1, 3,000 calls)",
+  "verdict": "gate FAILED on rules 1 and 4; candidate 01 is dropped, not promoted",
+  "val": {"baseline": {"exact": 136, "fp": 154, "fn": 78, "context_overreach": 5},
+          "candidate_run1": {"exact": 155, "fp": 109, "fn": 85, "context_overreach": 6, "paired_lower_95": 0.0271},
+          "candidate_run2": {"exact": 143, "fp": 121, "fn": 88, "context_overreach": 6, "paired_lower_95": -0.0103}},
+  "noise_between_the_two_runs_of_the_same_code": {"cases": 300, "cases_changing_exact_status": 22, "share": 0.073, "exact_only_in_run1": 17, "exact_only_in_run2": 5,
+    "finding_statuses_compared": 13825, "finding_statuses_changed": 300},
+  "what_this_shows": "Phase 3 measured 0 exact-status flips in 30 repeat cases and fixed the gate's noise figure at 0. On 300 cases the same code flips 22 cases (7.3 points of cases; the totals differ by 4 points). A single val run cannot separate a gain of a few points from this variation, and rules 3, 4 and 7 with zero allowance will fail by chance. The thresholds in gate-thresholds.json were not changed; the plan fixes them once and changing them is Michael's decision.",
+  "offline_estimate": "Applying the candidate's rule to the stored baseline val answers (same model answers, so no run-to-run variation) gives 147 exact against 136, overreach unchanged at 5. This is not a gate result.",
+  "val_judgings_used": 2,
+  "cost": {"rerun_ledger_calls": 1061, "rerun_estimated_usd": 0.2366, "all_ledgers_estimated_usd": 0.947},
+  "prediction_file_sha256": {"iter01-val-rerun1.predictions.jsonl": "56ca8821a5937fb17843e5c81eee0f109951dd6919754b09509c174c0bd95f4b"}
+}

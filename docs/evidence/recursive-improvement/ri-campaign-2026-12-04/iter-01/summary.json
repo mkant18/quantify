@@ -1,0 +1,18 @@
+{
+  "candidate": {"branch": "claude/ri-iter01-dedupe", "commit": "208f175", "baseline_commit": "ede5742", "fingerprint": "035c3c86", "prompt_version": "defects-1.2",
+    "lever": "evidence stage: when a rule fires on two targets and one target's evidence answer points at the other, which grounds itself, only the other is reported",
+    "diff": ["M pipeline/defects.py (12 lines added, 1 changed)", "A pipeline/tests/test_defect_dedupe.py"]},
+  "verdict": "gate FAILED on rule 4 only; not promoted; reported as a possible noise failure",
+  "dev_fast": {"baseline": {"exact": 64, "accuracy": 0.427, "tp": 98, "fp": 78, "fn": 37, "clean_false_alarms": 1, "context_overreach": 2, "grounded_recall": 0.637, "legal_source_recall": 0.826},
+               "candidate": {"exact": 77, "accuracy": 0.513, "tp": 98, "fp": 57, "fn": 37, "clean_false_alarms": 1, "context_overreach": 1, "grounded_recall": 0.667, "legal_source_recall": 0.870}},
+  "val": {"baseline": {"exact": 136, "accuracy": 0.4533, "tp": 217, "fp": 154, "fn": 78, "clean_false_alarms": 1, "context_overreach": 5, "grounded_recall": 0.668, "legal_source_recall": 0.869},
+          "candidate": {"exact": 155, "accuracy": 0.5167, "tp": 210, "fp": 109, "fn": 85, "clean_false_alarms": 1, "context_overreach": 6, "grounded_recall": 0.671, "legal_source_recall": 0.902},
+          "paired_lower_95": 0.0271},
+  "rule_4": {"baseline": 5, "candidate": 6, "allowance": 0, "of_context_cases": 23,
+    "why_possibly_noise": "The dedupe rule only turns a present finding into absent, on a case that already had a present finding, so it cannot create a new overreach. Applying the same rule offline to the stored baseline val answers leaves overreach at 5 (and gives 147 exact). The sixth case comes from the model answering differently on the re-run; phase 3 saw 7 insufficient_context->absent changes in 950 findings between two runs of the unchanged detector.",
+    "not_done": "No re-run: the plan requires a further paid approval. No val case was inspected."},
+  "val_judgings_used": 1,
+  "cost": {"campaign_ledger_calls_total": 3127, "campaign_ledger_estimated_usd_total": 0.6952, "this_iteration_estimated_usd": 0.348, "caps_passed": {"budget_usd": 2.5, "max_calls": 12000}, "all_ledgers_estimated_usd": 0.71},
+  "prediction_files_sha256": {"iter01-dev.predictions.jsonl": "a47fd566cdd8e90b47c8c71657fb69013abbca4d16e985ecadbb1774e3f0ae2e", "iter01-val.predictions.jsonl": "39aafbfd7e6051b4f21f8ee95f5b1f202eff8af2fff858a85f0b30c67c80a98a"},
+  "pytest_baseline_main_ede5742": {"passed": 456, "failed": 1, "skipped": 0}
+}

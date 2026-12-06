@@ -1,34 +1,37 @@
 {
   "min_rise": 0.02,
-  "noise": 0.0,
+  "noise": 0.0033,
   "clean_allowance": 0,
-  "context_allowance": 0,
-  "grounded_drop": 0.02,
-  "source_drop": 0.02,
-  "family_loss": 2,
+  "context_allowance": 3,
+  "grounded_drop": 0.0339,
+  "source_drop": 0.0656,
+  "family_loss": 5,
   "regression_allowance": 0,
-  "fixed_on": "2026-12-04",
-  "not_adjusted_afterwards": true,
-  "from_repeat_run": {
-    "repeat_cases": 30,
-    "exact_status_flips": 0,
-    "clean_cases": 10,
+  "fixed_on": "2026-12-04 (second fixing, approved by Michael: 'Yes, re-measure'); noise re-defined 2026-12-05 (third change, see noise_definition)",
+  "not_adjusted_afterwards": false,
+  "supersedes": "gate-thresholds.phase3-superseded.json (30-case repeat, all zero flips)",
+  "from": "two runs of the unchanged detector (fingerprint 8bda3c71) on all 300 val cases; see noise-300.json",
+  "measured": {
+    "cases": 300,
+    "exact_status_flips": 21,
+    "flip_rate": 0.07,
+    "net_exact_difference": 1,
+    "clean_cases": 35,
     "clean_flips": 0,
-    "context_cases": 10,
-    "context_overreach_flips": 0,
-    "grounded_recall_diff": 0.0,
-    "legal_source_recall_diff": 0,
-    "finding_statuses_compared": 950,
-    "finding_statuses_changed": 18,
-    "finding_changes": {
-      "absent->insufficient_context": 10,
-      "insufficient_context->absent": 7,
-      "insufficient_context->present": 1
-    },
-    "max_probability_difference": 0.11,
-    "the_one_change_to_present": "In a faulty case that was already not exact in both runs: an extra finding on a pair with no gold label (false positives 0 -> 1). No clean or insufficient-context case was involved, so rules 3 and 4 counters did not move."
+    "context_cases": 23,
+    "context_overreach_flips": 3,
+    "grounded_recall_diff": 0.0169,
+    "legal_source_recall_diff": 0.0328,
+    "largest_family_cases": 60,
+    "largest_family_net_exact_diff": 2
   },
-  "largest_family_val_cases": 60,
-  "regressions_listed": 0,
-  "caution": "No flip in 10 repeats per class does not show a zero flip rate. Finding-level statuses did change between runs, so an unchanged detector can still fail rule 3, 4 or 7 by chance; report such a failure as possible noise."
+  "rule_2_needed_rise": 0.02,
+  "caution": "Two baseline runs are a small sample; candidate 01's own two runs differed by 4 points in the total. The both-pairings rule is the guard against a lucky run.",
+  "noise_definition": "Changed by Michael on 2026-12-05 ('Use total difference'): noise is the difference in exact-case accuracy between two runs of the unchanged detector on val (136 vs 137 of 300), not the share of cases that flipped (0.07).",
+  "two_runs_per_side": "A candidate is judged twice: run 1 against baseline run 1 (baseline-val) and run 2 against baseline run 2 (baseline-val-rerun1), each with an empty cache. It is offered for promotion only if the gate passes in both. No change to gate.py.",
+  "adjustment_history": [
+    "2026-12-04 phase 3: fixed from a 30-case repeat (kept as gate-thresholds.phase3-superseded.json).",
+    "2026-12-04 after candidate 01's second judging: re-fixed by the plan's formulas from 300-case noise; context_allowance 0 -> 3, grounded_drop 0.02 -> 0.0339, source_drop 0.02 -> 0.0656, family_loss 2 -> 5.",
+    "2026-12-05: noise changed to the total difference (0.0033) by Michael ('Use total difference'). Candidate 01 was judged before these changes and stays dropped."
+  ]
 }

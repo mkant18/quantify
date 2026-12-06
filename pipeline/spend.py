@@ -20,6 +20,7 @@ PRICES = {
     ("typesafe", "jev-1.14.0"): (0.042, 0.0),  # output free: docs/setup/decisions.md row 20
     ("openrouter", "scaledown/classify-1"): (0.04, None),  # input price from the 2026-12-02 bake-off; output price not stated
     ("openrouter", "scaledown/extract"): (0.04, 0.0),  # output free: docs/setup/decisions.md row 33
+    ("openrouter", "jaredpalmer/kev-4b"): (0.042, 0.0),  # openrouter.ai/jaredpalmer/kev-4b, read 2026-12-06
 }
 CAP_USD = float(os.getenv("SPEND_CAP_USD", "10"))  # per calendar month (UTC), all providers together
 

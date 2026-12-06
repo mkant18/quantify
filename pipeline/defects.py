@@ -87,8 +87,9 @@ class DefectDetector:
         """Bound question count without cutting any document context."""
         answers = {}
         keys = list(questions)
-        for start in range(0, len(keys), 32):
-            batch = {k: questions[k] for k in keys[start:start + 32]}
+        size = getattr(self.client, "max_questions", 32)  # 32 for Jev; smaller for short-context backends (Kev-4B)
+        for start in range(0, len(keys), size):
+            batch = {k: questions[k] for k in keys[start:start + size]}
             response = self.client.ask(state, batch)
             if set(response) != set(batch):
                 raise ValueError("missing or unexpected typed answers")

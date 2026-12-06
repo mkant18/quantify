@@ -438,12 +438,12 @@ class PgRepo(MemoryRepo):
         enc_cls = self._classify_encoder(text)
         corroborated = False
         if m is None and enc_cls and enc_cls["score"] >= 0.65:
-            m_soft = patterns.match(self.conn, vec, self.version, min_sim=min(0.50, min_sim))
+            m_soft = patterns.match(self.conn, vec, self.version, min_sim=min(0.52, min_sim))
             if m_soft and m_soft["clause_type"] == enc_cls["label"]:
                 m = m_soft
                 corroborated = True
-            elif enc_cls["score"] >= 0.75:
-                m_typed = patterns.match(self.conn, vec, self.version, min_sim=0.45, clause_type=enc_cls["label"])
+            elif enc_cls["score"] >= 0.85:
+                m_typed = patterns.match(self.conn, vec, self.version, min_sim=0.52, clause_type=enc_cls["label"])
                 if m_typed:
                     m = m_typed
                     corroborated = True

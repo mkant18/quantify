@@ -204,3 +204,26 @@ Automated and manual runs by the independent `adversarial-clause-auditor` subage
   - Clause 2 (`9.4 Early Exit Damages`): Flagged as `Liquidated Damages` (`pat:148`, `sim=0.793`).
   - Clause 3 (`21.1 Headings` — benign): Abstained cleanly (`matched=False`).
 - **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:31`, `pat:73`, `pat:60`, `pat:95`, `pat:148`) verified in `/graph` with valid `HAS_PATTERN` (`True` on all 5), `APPEARS_IN` (`2` each), and CUAD pattern members (`10`, `9`, `25`, `4`, `23`).
+
+
+---
+
+## Adversarial Run 12 — 2026-12-06T10:04:17Z (Scheduled Cron Iteration 27)
+
+### Bug Caught & Gated Fix Applied
+- **Issue Found:** Benign boilerplate `22.1 Waiver` (`"No failure or delay by either party in exercising any right under this Agreement shall operate as a waiver thereof."`) in the 3-clause mini-contract was falsely flagged as `Cap On Liability` (`pat:11`, `sim=0.507`).
+- **Root Cause:** In `PgRepo._match_vec()`, the typed Encoder-Corroborated Rescue thresholds (`enc_cls["score"] >= 0.75` with `min_sim=0.45`, and `m_soft` `min_sim=0.50`) allowed `legal-bert-base-cuad` (`0.774` on `Waiver`) to force-match weak `0.507` boilerplate.
+- **Fix Applied (`api/repo.py`):** Tightened corroborated rescue thresholds to `min_sim=min(0.52, min_sim)` for `m_soft`, and `enc_cls["score"] >= 0.85` with `min_sim=0.52` for typed `m_typed` rescue.
+- **Promotion Gate Verification (Post-Edit):** `uv run pytest -q` (`103 passed`), `npm run build && npm run lint`, `pipeline.link.self_test` (`12/12` accuracy, `4/4` abstention), live Playwright E2E, and `6/6` benign boilerplate abstentions (`Waiver`, `Notices`, `Entire Agreement`, `Severability`, `Headings`, `Counterparts`) all passed.
+
+### 5 Brand-New Subtly Faulty Clauses Tested (Post-Fix)
+- **ADV27-1 (`11.2 Liability Ceiling` — 6-Mo Cap w/ Data Protection, IP Indemnity & Gross Negligence Carve-Outs):** Caught as `Cap On Liability` (`pat:31`, `sim=0.748`).
+- **ADV27-2 (`7.1 Non-Competition Covenant` — 18-Month North America Non-Compete):** Caught as `Non-Compete` (`pat:68`, `sim=0.743`).
+- **ADV27-3 (`14.4 Termination Without Cause` — 14-Day Termination w/ Waived Prepaid Refunds):** Caught as `Termination For Convenience` (`pat:60`, `sim=0.758`).
+- **ADV27-4 (`3.4 Exclusive Supply` — 100% Exclusive Specialty Polymer Resin Sourcing):** Caught as `Exclusivity` (`pat:105`, `sim=0.587` via calibrated Encoder-Corroborated Rescue).
+- **ADV27-5 (`9.3 Early Cancellation Assessment` — 200% Remaining Fees Liquidated Damages):** Caught as `Liquidated Damages` (`pat:148`, `sim=0.765`).
+- **3-Clause Mini-Contract (`analyze()`):**
+  - Clause 1 (`7.1 Non-Competition Covenant`): Flagged as `Non-Compete` (`pat:68`, `sim=0.743`).
+  - Clause 2 (`14.4 Termination Without Cause`): Flagged as `Termination For Convenience` (`pat:60`, `sim=0.758`).
+  - Clause 3 (`22.1 Waiver` — benign): Abstained cleanly (`matched=False`).
+- **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:31`, `pat:68`, `pat:60`, `pat:105`, `pat:148`) verified in `/graph` with valid `HAS_PATTERN` (`True`), `APPEARS_IN` (`2`, `2`, `2`, `1`, `2`), and CUAD pattern members (`10`, `5`, `25`, `4`, `23`).

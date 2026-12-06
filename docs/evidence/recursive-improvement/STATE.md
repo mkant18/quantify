@@ -65,9 +65,14 @@ Read as reversing decision 2: this session did step 0.
 - Candidate 01 re-judged on stored runs: pairing 1 passes, pairing 2 fails rule 1. Dropped for good.
 - Cost per candidate now about $0.60 (dev-fast $0.11, val twice $0.48). Spend so far about $1.18. Val judgings: 2 of 10 (count each candidate once).
 
+## Update 2026-12-06: iteration 02 passes the gate in both pairings
+- Candidate: cross-family pruning (margin 0.1 on P(assessable) x P(defect)) then one rule-selection question per multi-rule clause. Branch `claude/project-thread-x0lb0d`, judged commit a8c5ff9 (runs at 4093b6d, same detector bytes).
+- Val exact 136 -> 159 and 137 -> 166 of 300; every rule passes in both pairings. Packet: `ri-campaign-2026-12-04/iter-02/VERIFY-iter02.md`.
+- Spend about $1.90 (this iteration $0.72 including a first dev-fast run of selection alone). Val judgings 3 of 10.
+- Rule 14 judged against main 2d5dbca (docs-only difference from ede5742).
+
 ## Waiting on Michael
-1. Go-ahead to start phase 5, iteration 02 (already approved in principle; about $0.60).
-2. PR 11 (evidence) is open.
+1. Merge decision for the iteration 02 PR.
 
 ## Next action
-Iteration 02: new diagnosis on dev-fast. Leading idea: the detector's answers flip between runs mostly on insufficient_context vs absent at the applicability stage; and "other rule, same clause" extras (33 on dev-fast) are the next largest error group.
+If merged, re-record the pytest baseline and the val baseline on the new main before judging the next candidate (the noise-reduction candidate, applicability voting, branch `claude/project-thread-basazd`, edits the same file).

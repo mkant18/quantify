@@ -1,0 +1,2 @@
+M	pipeline/defects.py
+A	pipeline/tests/test_rule_selection.py

@@ -1,0 +1,18 @@
+== iter02ps-dev.predictions.jsonl
+selection questions 37, answered several_distinct: 9
+as-run         exact  81  tp  99 fp  57 fn  36  clean_fa 1 overreach 1  grounded 0.652
+no-selection   exact  69  tp 101 fp  82 fn  34  clean_fa 1 overreach 1  grounded 0.667
+prune-only     exact  76  tp 101 fp  71 fn  34  clean_fa 1 overreach 1  grounded 0.667
+prune+select   exact  81  tp  99 fp  57 fn  36  clean_fa 1 overreach 1  grounded 0.652
+== iter02sel-dev.predictions.jsonl
+selection questions 34, answered several_distinct: 7
+as-run         exact  79  tp  99 fp  62 fn  36  clean_fa 1 overreach 2  grounded 0.630
+no-selection   exact  71  tp 101 fp  79 fn  34  clean_fa 1 overreach 2  grounded 0.644
+prune-only     exact  80  tp 100 fp  65 fn  35  clean_fa 1 overreach 2  grounded 0.637
+prune+select   exact  83  tp 100 fp  57 fn  35  clean_fa 1 overreach 2  grounded 0.637
+== baseline-dev.predictions.jsonl
+selection questions 0, answered several_distinct: 0
+as-run         exact  64  tp  98 fp  78 fn  37  clean_fa 1 overreach 2  grounded 0.637
+no-selection   exact  64  tp  98 fp  78 fn  37  clean_fa 1 overreach 2  grounded 0.637
+prune-only     exact  75  tp  98 fp  62 fn  37  clean_fa 1 overreach 2  grounded 0.637
+prune+select   exact  75  tp  98 fp  62 fn  37  clean_fa 1 overreach 2  grounded 0.637

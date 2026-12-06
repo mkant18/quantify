@@ -7,6 +7,7 @@ RUN pip install --no-cache-dir torch==2.8.0 --index-url https://download.pytorch
 RUN git clone https://github.com/jaredpalmer/kev /opt/kev && cd /opt/kev && git checkout 0588f85f17efe63b02b759afce26e2a40e5fad52 \
  && pip install --no-cache-dir -e ".[serve]" "bitsandbytes>=0.45"
 COPY serve_int8.py /opt/
+ENV USE_HUB_KERNELS=0
 WORKDIR /opt/kev
 EXPOSE 8009
 CMD ["python3", "/opt/serve_int8.py", "--port", "8009"]

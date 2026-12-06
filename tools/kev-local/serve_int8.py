@@ -41,7 +41,7 @@ from kev.model import load_tokenizer  # noqa: E402
 quant = None if a.bits == 16 else (BitsAndBytesConfig(load_in_8bit=True) if a.bits == 8 else
                                    BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.bfloat16, bnb_4bit_quant_type="nf4"))
 lm = AutoModel.from_pretrained(merged, dtype=torch.bfloat16, quantization_config=quant, device_map={"": 0},
-                               attn_implementation="sdpa")
+                               attn_implementation="sdpa", use_kernels=False)  # hub kernels (fla) break on this triton; plain torch path
 from kev.model import DecisionModel, PointerHead, is_hybrid, pad_id  # noqa: E402
 
 meta = ck.meta

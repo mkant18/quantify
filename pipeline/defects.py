@@ -10,6 +10,12 @@ from pipeline.eval.common import ROOT, clauses, digest, input_hash, read_json
 
 PROMPT_VERSION = "defects-1.1"
 THRESHOLD = 0.5
+# The Jev API exposes no temperature or seed, so the applicability gate is asked this many times
+# with identical requests and the answers are pooled (mean probability per label) to damp run-to-run flips.
+APPLICABILITY_SAMPLES = 3
+GATE_LABELS = ("not_applicable", "insufficient_context", "assessable")
+# Tie order when pooled probabilities are equal: the conservative outcome first.
+GATE_TIE_ORDER = ("insufficient_context", "not_applicable", "assessable")
 
 
 class DefectInput(BaseModel):
@@ -56,6 +62,18 @@ def selected(answer: dict, allowed: set[str]) -> tuple[str, float]:
     return value, probability(probs[value])
 
 
+def pooled(samples: list[dict], allowed: set[str], tie_order=GATE_TIE_ORDER) -> dict:
+    """Validate every sample, then return one answer whose probabilities are the per-label means
+    and whose choice is the label with the highest mean (ties: majority of choices, then tie_order)."""
+    if not samples:
+        raise ValueError("no samples to pool")
+    picks = [selected(s, allowed)[0] for s in samples]
+    mean = {label: sum(float(s["probabilities"][label]) for s in samples) / len(samples) for label in allowed}
+    rank = {label: i for i, label in enumerate(tie_order)}
+    best = max(allowed, key=lambda label: (round(mean[label], 9), picks.count(label), -rank.get(label, len(rank))))
+    return {"choice": best, "probabilities": mean, "votes": {label: picks.count(label) for label in allowed}}
+
+
 class DefectDetector:
     def __init__(self, client, root: Path = ROOT):
         self.client = client
@@ -71,6 +89,7 @@ class DefectDetector:
         from pipeline.eval import common
         return digest({"model": self.client.name, "rules": self.rule_hash,
                        "prompt": PROMPT_VERSION, "threshold": THRESHOLD,
+                       "applicability_samples": APPLICABILITY_SAMPLES,
                        "detector_source": Path(__file__).read_text(encoding="utf-8"),
                        "client_source": Path(systemone.__file__).read_text(encoding="utf-8"),
                        "input_source": Path(common.__file__).read_text(encoding="utf-8")})
@@ -86,6 +105,12 @@ class DefectDetector:
                 raise ValueError("missing or unexpected typed answers")
             answers.update(response)
         return answers
+
+    def ask_pooled(self, state, questions, samples=None):
+        """Ask the same choice questions `samples` times and pool each question's answers."""
+        runs = [self.ask(state, questions) for _ in range(samples or APPLICABILITY_SAMPLES)]
+        pooled_answers = {k: pooled([r[k] for r in runs], set(questions[k]["criteria"])) for k in questions}
+        return pooled_answers, runs
 
     def analyze(self, payload: DefectInput) -> dict:
         from pipeline.models.systemone import choice
@@ -118,16 +143,16 @@ class DefectDetector:
                     f"Applicability: {rule['applicability']}. Required context: {rule['context_requirements']}. "
                     "A missing protective term is not a defect without an applicable rule or explicit brief. "
                     "Choose not_applicable when this rule does not govern the target, insufficient_context when material facts or referenced provisions are missing, otherwise assessable.",
-                    ["not_applicable", "insufficient_context", "assessable"])
+                    list(GATE_LABELS))
         raw = []
         try:
-            gates = self.ask(state, questions) if questions else {}
-            raw.append({"stage": "applicability", "answers": gates})
+            gates, samples = self.ask_pooled(state, questions) if questions else ({}, [])
+            raw.append({"stage": "applicability", "answers": gates, "samples": samples})
             if set(gates) != set(questions):
                 raise ValueError("missing or unexpected applicability answers")
             checks, assessable = {}, {}
             for key, (rule, part, item) in pending.items():
-                gate, p = selected(gates[key], {"not_applicable", "insufficient_context", "assessable"})
+                gate, p = selected(gates[key], set(GATE_LABELS))
                 if gate != "assessable" or p < THRESHOLD:
                     status = "absent" if gate == "not_applicable" and p >= THRESHOLD else "insufficient_context"
                     findings.append({**item, "status": status, "probability": None,
@@ -200,5 +225,5 @@ class DefectDetector:
         return {"status": status, "input_sha256": input_hash(document), "rule_version": self.registry["version"],
                 "rule_hash": self.rule_hash, "prompt_version": PROMPT_VERSION, "fingerprint": self.fingerprint,
                 "backend": self.client.name, "served_by": getattr(self.client, "served_by", None),
-                "threshold": THRESHOLD, "findings": findings, "raw": raw,
+                "threshold": THRESHOLD, "applicability_samples": APPLICABILITY_SAMPLES, "findings": findings, "raw": raw,
                 "scope": "Synthetic benchmark rules; not a general legal opinion or dispute-risk estimate."}

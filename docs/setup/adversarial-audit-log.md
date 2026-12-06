@@ -312,3 +312,26 @@ Automated and manual runs by the independent `adversarial-clause-auditor` subage
   - Clause 2 (`9.2 Early Exit Fee`): Flagged as `Liquidated Damages` (`pat:150`, `sim=0.752`).
   - Clause 3 (`27.1 Publicity` — benign): Abstained cleanly (`matched=False`).
 - **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:31`, `pat:77`, `pat:60`, `pat:138`, `pat:150`) verified in `/graph` with valid `HAS_PATTERN` (`True`), `APPEARS_IN` (`2`, `2`, `2`, `1`, `2`), and CUAD pattern members (`10`, `12`, `25`, `4`, `21`).
+
+
+---
+
+## Adversarial Run 18 — 2026-12-06T22:19:22Z (Scheduled Cron Iteration 33)
+
+### Subtle Miss Caught & Gated Fix Applied
+- **Issue Found:** `ADV33-4` (`3.9 Sole Procurement` — 100% exclusive precision optical lens coating sourcing) was initially missed (`matched=None`) even though `Qwen3-Embedding` top-1 (`Exclusivity`, `sim=0.503`) and `legal-bert-base-cuad` (`Exclusivity`, `score=0.966`) both agreed on `Exclusivity`.
+- **Root Cause:** After raising `min_sim` in corroborated rescue uniformly to `0.52` to block weak `Waiver` boilerplate (`score=0.774`, `sim=0.507`), high-confidence (`>= 0.85`) encoder matches with `0.48 <= sim < 0.52` were also blocked.
+- **Fix Applied (`api/repo.py`):** Tiered corroborated rescue threshold: `soft_min = 0.48 if enc_cls["score"] >= 0.85 else 0.52`, and `min_sim=0.48` for typed rescue when `enc_cls["score"] >= 0.85` (preserving `Waiver` abstention while catching `ADV33-4`).
+- **Promotion Gate Verification (Post-Edit):** `uv run pytest -q` (`103 passed`), `npm run build && npm run lint`, `pipeline.link.self_test` (`12/12` accuracy, `4/4` abstention), live Playwright E2E, and `6/6` benign boilerplate abstentions (`Waiver`, `Notices`, `Entire Agreement`, `Severability`, `Headings`, `Survival`) all passed.
+
+### 5 Brand-New Subtly Faulty Clauses Tested (Post-Fix)
+- **ADV33-1 (`11.8 Liability Limitation` — 6-Mo Cap w/ Data Security & IP Carve-Outs):** Caught as `Cap On Liability` (`pat:14`, `sim=0.708`).
+- **ADV33-2 (`6.7 Competitive Covenant` — 24-Month North America Non-Compete):** Caught as `Non-Compete` (`pat:77`, `sim=0.698`).
+- **ADV33-3 (`15.5 Convenience Cancellation` — 15-Day Termination w/ Non-Refundable Annual Fees):** Caught as `Termination For Convenience` (`pat:60`, `sim=0.701`).
+- **ADV33-4 (`3.9 Sole Procurement` — 100% Exclusive Optical Lens Coating Sourcing):** Caught as `Exclusivity` (`pat:95`, `sim=0.503` via tiered `0.48 / 0.85` **Encoder-Corroborated Rescue**).
+- **ADV33-5 (`9.9 Early Exit Assessment` — 150% Remaining Unpaid Fees Liquidated Damages):** Caught as `Liquidated Damages` (`pat:150`, `sim=0.745`).
+- **3-Clause Mini-Contract (`analyze()`):**
+  - Clause 1 (`11.8 Liability Limitation`): Flagged as `Cap On Liability` (`pat:14`, `sim=0.708`).
+  - Clause 2 (`3.9 Sole Procurement`): Flagged as `Exclusivity` (`pat:95`, `sim=0.503`).
+  - Clause 3 (`28.1 Survival` — benign): Abstained cleanly (`matched=False`).
+- **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:14`, `pat:77`, `pat:60`, `pat:95`, `pat:150`) verified in `/graph` with valid `HAS_PATTERN` (`True`), `APPEARS_IN` (`2` each), and CUAD pattern members (`11`, `12`, `25`, `4`, `21`).

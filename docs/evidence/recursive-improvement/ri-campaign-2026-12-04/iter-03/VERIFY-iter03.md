@@ -19,7 +19,16 @@ Michael: "I want to have it tuned for general accuracy" (no narrow fix); "Pick A
 | R4 | Pairing 2 (vs main val run 2): 166 -> 177, rise 3.7, lower 95% 0.0; rule 1 fails, every other rule passes | `iter03-gate-pairing2.json` | **fail** |
 | R4 | Rules 8 to 13: pytest 468 passed / 1 failed (tolerated ONNX; main 464 / 1); verify-package 143 / 510; validate ok; self_test postgres 12/12, 4/4, 0 dangling, 0 null; analogy probe unchanged | `external.json`, `checks/` | pass |
 
-Gate verdict under the agreed procedure (pass both pairings): **FAIL** (pairing 2, rule 1, lower bound exactly 0).
+Gate verdict under the two-pairing procedure: **FAIL** (pairing 2, rule 1, lower bound exactly 0).
+
+## Re-judged under the means rule (adopted by Michael 2026-12-07, "Sure yea, go ahead"; see STATE.md)
+| Claim | Evidence | Status |
+|---|---|---|
+| Third candidate val run: 300/300, 176 exact, 1,104 calls, $0.241 | `runs.json` | pass |
+| Means: main 159/166/162 (54.1%) vs candidate 187/177/176 (60.0%); rise 5.9 points (bar 2), paired bootstrap lower 95% +3.3 points | `means-rule-result.txt`, `means03.py` | pass |
+| Rules 3 to 14 pass in all three pairings (pairing 3: run 3 vs main run 3 passes every rule, overreach 5 -> 6 within allowance 3) | `iter03-gate-pairing1/2/3.json` | pass |
+
+Verdict under the means rule: **PASS**. The rule was adopted after the first two runs were seen, so this is weaker evidence than a clean test.
 
 Information only, not part of the procedure: against main's third val run (162), both candidate runs pass rule 1 (lower bounds +4.9 and +1.3; `info-*.json`). Means: main 162.3 over three runs (159, 166, 162), candidate 182 over two (187, 177).
 

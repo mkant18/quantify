@@ -352,3 +352,20 @@ Automated and manual runs by the independent `adversarial-clause-auditor` subage
   - Clause 2 (`3.10 Exclusive Sourcing`): Flagged as `Exclusivity` (`pat:138`, `sim=0.511`).
   - Clause 3 (`29.1 Interpretation` — benign): Abstained cleanly (`matched=False`).
 - **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:31`, `pat:73`, `pat:60`, `pat:138`, `pat:150`) verified in `/graph` with valid `HAS_PATTERN` (`True`), `APPEARS_IN` (`2`, `2`, `2`, `1`, `2`), and CUAD pattern members (`10`, `9`, `25`, `4`, `21`).
+
+
+---
+
+## Adversarial Run 20 — 2026-12-07T02:01:23Z (Scheduled Cron Iteration 35)
+
+### 5 Brand-New Subtly Faulty Clauses Tested
+- **ADV35-1 (`11.10 Liability Ceiling` — 6-Mo Cap w/ IP & Confidentiality Carve-Outs):** Caught as `Cap On Liability` (`pat:31`, `sim=0.756`, `margin=0.035`, `verified`; `specialists_top=Cap On Liability`).
+- **ADV35-2 (`6.9 Competitive Restriction` — 24-Month North America Non-Compete):** Caught as `Non-Compete` (`pat:77`, `sim=0.692`, `margin=0.011`, `verified`; `specialists_top=Non-Compete`).
+- **ADV35-3 (`15.7 Discretionary Exit` — 15-Day Termination w/ Non-Refundable Annual Fees):** Caught as `Termination For Convenience` (`pat:60`, `sim=0.757`, `margin=0.048`, `verified`; `specialists_top=Termination For Convenience`).
+- **ADV35-4 (`3.11 Sole Supply` — 100% Exclusive Optical Waveguide Couplers Sourcing):** Caught as `Exclusivity` (`pat:95`, `sim=0.548`, `margin=0.009`, `verified` via tiered `0.48 / 0.85` **Encoder-Corroborated Rescue**; `specialists_top=Exclusivity`).
+- **ADV35-5 (`9.11 Early Cancellation Damages` — 150% Remaining Unpaid Fees Liquidated Damages):** Caught as `Liquidated Damages` (`pat:148`, `sim=0.761`, `margin=0.072`, `verified`; `specialists_top=Liquidated Damages`).
+- **3-Clause Mini-Contract (`analyze()`):**
+  - Clause 1 (`11.10 Liability Ceiling`): Flagged as `Cap On Liability` (`pat:31`, `sim=0.756`).
+  - Clause 2 (`9.11 Early Cancellation Damages`): Flagged as `Liquidated Damages` (`pat:148`, `sim=0.761`).
+  - Clause 3 (`30.1 Order of Precedence` — benign): Abstained cleanly (`matched=False`).
+- **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:31`, `pat:77`, `pat:60`, `pat:95`, `pat:148`) verified in `/graph` with valid `HAS_PATTERN` (`True`), `APPEARS_IN` (`2` each), and CUAD pattern members (`10`, `12`, `25`, `4`, `23`).

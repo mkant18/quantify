@@ -498,3 +498,19 @@ Automated and manual runs by the independent `adversarial-clause-auditor` subage
   - Clause 2 (`5.4 Sole Supplier`): Flagged as `Exclusivity` (`pat:138`, `verified`).
   - Clause 3 (`27.1 Headings` — benign): Abstained cleanly (`matched=False`).
 - **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:55`, `pat:73`, `pat:60`, `pat:138`, `pat:149`) verified in `/graph` with valid `HAS_PATTERN` (`True`), `APPEARS_IN` (`2`, `2`, `2`, `1`, `2`), and CUAD pattern members (`25`, `9`, `25`, `4`, `3`).
+
+
+---
+
+## Adversarial Run 29 — 2026-12-07T20:01:14Z (Cron Iteration 44)
+
+- **ADV44-1 (`12.5 Unlimited Liability Exceptions` — Confidentiality, IP & Willful Misconduct):** Caught as `Uncapped Liability` (`pat:55`, `sim=0.813`, `margin=0.034`, `verified`; `specialists_top=Uncapped Liability`).
+- **ADV44-2 (`9.2 Restricted Competition` — 24-Month Tax Compliance Non-Compete):** Caught as `Non-Compete` (`pat:73`, `sim=0.665`, `margin=0.003`, `verified`; `specialists_top=Non-Compete`).
+- **ADV44-3 (`16.1 Termination Without Cause` — 15-Day Termination Without Fee):** Caught as `Termination For Convenience` (`pat:60`, `sim=0.785`, `margin=0.087`, `verified`; `specialists_top=Termination For Convenience`).
+- **ADV44-4 (`4.7 Exclusive Purchasing` — Sole Silicon Wafers Procurement):** Caught as `Exclusivity` (`pat:105`, `sim=0.691`, `margin=0.056`, `verified`; `specialists_top=Exclusivity`).
+- **ADV44-5 (`10.2 Delay Liquidated Damages` — $4,000/Day Liquidated Damages):** Caught as `Liquidated Damages` (`pat:149`, `sim=0.700`, `margin=0.041`, `verified`; `specialists_top=Liquidated Damages`).
+- **3-Clause Mini-Contract (`analyze()`):**
+  - Clause 1 (`9.2 Restricted Competition`): Flagged as `Non-Compete` (`pat:73`, `verified`).
+  - Clause 2 (`16.1 Termination Without Cause`): Flagged as `Termination For Convenience` (`pat:60`, `verified`).
+  - Clause 3 (`23.4 Waiver` — benign): Abstained cleanly (`matched=False`).
+- **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:55`, `pat:73`, `pat:60`, `pat:105`, `pat:149`) verified in `/graph` with valid `HAS_PATTERN` (`True`), `APPEARS_IN` (`2`, `2`, `2`, `1`, `2`), and CUAD pattern members (`25`, `9`, `25`, `4`, `3`).

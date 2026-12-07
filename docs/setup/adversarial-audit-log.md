@@ -335,3 +335,20 @@ Automated and manual runs by the independent `adversarial-clause-auditor` subage
   - Clause 2 (`3.9 Sole Procurement`): Flagged as `Exclusivity` (`pat:95`, `sim=0.503`).
   - Clause 3 (`28.1 Survival` — benign): Abstained cleanly (`matched=False`).
 - **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:14`, `pat:77`, `pat:60`, `pat:95`, `pat:150`) verified in `/graph` with valid `HAS_PATTERN` (`True`), `APPEARS_IN` (`2` each), and CUAD pattern members (`11`, `12`, `25`, `4`, `21`).
+
+
+---
+
+## Adversarial Run 19 — 2026-12-07T00:02:25Z (Scheduled Cron Iteration 34)
+
+### 5 Brand-New Subtly Faulty Clauses Tested
+- **ADV34-1 (`11.9 Aggregate Cap` — 12-Mo Cap w/ Personal Data & IP Carve-Outs):** Caught as `Cap On Liability` (`pat:31`, `sim=0.688`, `margin=0.039`, `verified`; `specialists_top=Cap On Liability`).
+- **ADV34-2 (`6.8 Competitive Restriction` — 18-Month North America Non-Compete):** Caught as `Non-Compete` (`pat:73`, `sim=0.732`, `margin=0.012`, `verified`; `specialists_top=Non-Compete`).
+- **ADV34-3 (`15.6 Discretionary Termination` — 10-Business-Day Termination w/ Non-Refundable Annual Fees):** Caught as `Termination For Convenience` (`pat:60`, `sim=0.744`, `margin=0.017`, `verified`; `specialists_top=Termination For Convenience`).
+- **ADV34-4 (`3.10 Exclusive Sourcing` — 100% Exclusive Cleanroom Filtration Membrane Sourcing):** Caught as `Exclusivity` (`pat:138`, `sim=0.511`, `margin=0.002`, `verified` via tiered `0.48 / 0.85` **Encoder-Corroborated Rescue**; `specialists_top=Exclusivity`).
+- **ADV34-5 (`9.10 Early Exit Charge` — 150% Remaining Unpaid Fees Liquidated Damages):** Caught as `Liquidated Damages` (`pat:150`, `sim=0.740`, `margin=0.004`, `verified`; `specialists_top=Liquidated Damages`).
+- **3-Clause Mini-Contract (`analyze()`):**
+  - Clause 1 (`6.8 Competitive Restriction`): Flagged as `Non-Compete` (`pat:73`, `sim=0.732`).
+  - Clause 2 (`3.10 Exclusive Sourcing`): Flagged as `Exclusivity` (`pat:138`, `sim=0.511`).
+  - Clause 3 (`29.1 Interpretation` — benign): Abstained cleanly (`matched=False`).
+- **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:31`, `pat:73`, `pat:60`, `pat:138`, `pat:150`) verified in `/graph` with valid `HAS_PATTERN` (`True`), `APPEARS_IN` (`2`, `2`, `2`, `1`, `2`), and CUAD pattern members (`10`, `9`, `25`, `4`, `21`).

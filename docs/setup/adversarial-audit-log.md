@@ -418,3 +418,19 @@ Automated and manual runs by the independent `adversarial-clause-auditor` subage
   - Clause 2 (`11.3 Delay Damages`): Flagged as `Liquidated Damages` (`pat:149`, `verified`).
   - Clause 3 (`29.2 Notices` — benign): Abstained cleanly (`matched=False`).
 - **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:55`, `pat:77`, `pat:150`, `pat:138`, `pat:149`) verified in `/graph` with valid `HAS_PATTERN` (`True`), `APPEARS_IN` (`2`, `2`, `2`, `1`, `2`), and CUAD pattern members (`25`, `12`, `21`, `4`, `3`).
+
+
+---
+
+## Adversarial Run 24 — 2026-12-07T10:01:21Z (Cron Iteration 39)
+
+- **ADV39-1 (`13.4 Uncapped Exceptions` — Third-Party IP & Fraud Carve-Out):** Caught as `Uncapped Liability` (`pat:55`, `sim=0.763`, `margin=0.023`, `verification=divergent` due to `Section 13.1` cap cross-reference; `/specialists` top label `Uncapped Liability`).
+- **ADV39-2 (`7.3 Non-Competition Covenant` — 12-Month North America Restriction):** Caught as `Non-Compete` (`pat:79`, `sim=0.771`, `margin=0.016`, `verified`; `specialists_top=Non-Compete`).
+- **ADV39-3 (`18.1 Discretionary Termination` — 20-Day Notice Without Fee):** Caught as `Termination For Convenience` (`pat:60`, `sim=0.791`, `margin=0.071`, `verified`; `specialists_top=Termination For Convenience`).
+- **ADV39-4 (`5.2 Exclusive Purchasing` — Sole Cartridge Procurement):** Caught as `Exclusivity` (`pat:105`, `sim=0.698`, `margin=0.033`, `verified`; `specialists_top=Exclusivity`).
+- **ADV39-5 (`10.6 Late Delivery Damages` — $4,000/Day Liquidated Damages):** Caught as `Liquidated Damages` (`pat:149`, `sim=0.620`, `margin=0.019`, `verified`; `specialists_top=Liquidated Damages`).
+- **3-Clause Mini-Contract (`analyze()`):**
+  - Clause 1 (`7.3 Non-Competition Covenant`): Flagged as `Non-Compete` (`pat:79`, `verified`).
+  - Clause 2 (`18.1 Discretionary Termination`): Flagged as `Termination For Convenience` (`pat:60`, `verified`).
+  - Clause 3 (`28.1 Entire Agreement` — benign): Abstained cleanly (`matched=False`).
+- **`/graph` Citations:** `5 / 5` matched `pattern_id`s (`pat:55`, `pat:79`, `pat:60`, `pat:105`, `pat:149`) verified in `/graph` with valid `HAS_PATTERN` (`True`), `APPEARS_IN` (`2`, `2`, `2`, `1`, `2`), and CUAD pattern members (`25`, `15`, `25`, `4`, `3`).

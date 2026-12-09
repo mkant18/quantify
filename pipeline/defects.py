@@ -16,6 +16,12 @@ CUTS = {"gate": 0.5, "not_applicable": 0.5, "defect": 0.5, "reason": 0.5, "locat
 DEDUPE = True  # drop a rule's finding whose evidence answer points at another clause where the same rule is reported
 SEVERAL = "several_distinct"
 PRUNE_MARGIN = 0.05  # other-family rule on the same clause must beat this one by more than this
+# The Jev API exposes no temperature or seed, so the applicability gate is asked this many times
+# with identical requests and the answers are pooled (mean probability per label) to damp run-to-run flips.
+APPLICABILITY_SAMPLES = 3
+GATE_LABELS = ("not_applicable", "insufficient_context", "assessable")
+# Tie order when pooled probabilities are equal: the conservative outcome first.
+GATE_TIE_ORDER = ("insufficient_context", "not_applicable", "assessable")
 # Pre-compiled regex for heading stripping (avoids re.compile per call)
 _HEADING_RE = re.compile(r"^\s*(?:#+\s*)?(?:(?:section|article)\s+[\dIVXivx]+|\d+(?:\.\d+)*[.)]?)\s+[^.\n:]{2,80}[.:]\s*", re.I)
 
@@ -70,6 +76,20 @@ def selected(answer: dict, allowed: set[str]) -> tuple[str, float]:
     return value, probability(probs[value])
 
 
+def pooled(samples: list[dict], allowed: set[str], tie_order=GATE_TIE_ORDER) -> dict:
+    """Validate every sample, then return one answer whose probabilities are the per-label means
+    and whose choice is the label with the highest mean (ties: majority of choices, then tie_order).
+    Keys are emitted in sorted label order so the output does not depend on set iteration order."""
+    if not samples:
+        raise ValueError("no samples to pool")
+    picks = [selected(s, allowed)[0] for s in samples]
+    labels = tuple(sorted(allowed))
+    mean = {label: sum(float(s["probabilities"][label]) for s in samples) / len(samples) for label in labels}
+    rank = {label: i for i, label in enumerate(tie_order)}
+    best = max(labels, key=lambda label: (round(mean[label], 9), picks.count(label), -rank.get(label, len(rank))))
+    return {"choice": best, "probabilities": mean, "votes": {label: picks.count(label) for label in labels}}
+
+
 class DefectDetector:
     def __init__(self, client, root: Path = ROOT):
         self.client = client
@@ -105,6 +125,7 @@ class DefectDetector:
         return digest({"model": self.client.name, "rules": self.rule_hash,
                        "prompt": PROMPT_VERSION, "threshold": THRESHOLD, "cuts": CUTS, "dedupe": DEDUPE,
                        "prune_margin": PRUNE_MARGIN,
+                       "applicability_samples": APPLICABILITY_SAMPLES,
                        "detector_source": det_src,
                        "client_source": sys_src,
                        "input_source": inp_src})
@@ -125,6 +146,14 @@ class DefectDetector:
                 raise ValueError("missing or unexpected typed answers")
             answers.update(response)
         return answers
+
+    def ask_pooled(self, state, questions, samples=None):
+        """Ask the same choice questions `samples` times and pool each question's answers.
+
+        `samples=0` asks nothing and pooling raises, rather than silently falling back to the default."""
+        runs = [self.ask(state, questions) for _ in range(APPLICABILITY_SAMPLES if samples is None else samples)]
+        pooled_answers = {k: pooled([r[k] for r in runs], set(questions[k]["criteria"])) for k in questions}
+        return pooled_answers, runs
 
     def select_rules(self, state, findings, raw, strength):
         """When several rules are present on one clause, prune weaker other-family rules, then ask
@@ -224,16 +253,16 @@ class DefectDetector:
                     f"Applicability: {rule['applicability']}. Required context: {rule['context_requirements']}. "
                     "A missing protective term is not a defect without an applicable rule or explicit brief. "
                     "Choose not_applicable when this rule does not govern the target, insufficient_context when material facts or referenced provisions are missing, otherwise assessable.",
-                    ["not_applicable", "insufficient_context", "assessable"])
+                    list(GATE_LABELS))
         raw = []
         try:
-            gates = self.ask(state, questions) if questions else {}
-            raw.append({"stage": "applicability", "answers": gates})
+            gates, samples = self.ask_pooled(state, questions) if questions else ({}, [])
+            raw.append({"stage": "applicability", "answers": gates, "samples": samples})
             if set(gates) != set(questions):
                 raise ValueError("missing or unexpected applicability answers")
             checks, assessable = {}, {}
             for key, (rule, part, item) in pending.items():
-                gate, p = selected(gates[key], {"not_applicable", "insufficient_context", "assessable"})
+                gate, p = selected(gates[key], set(GATE_LABELS))
                 if gate != "assessable" or p < CUTS["gate"]:
                     status = "absent" if gate == "not_applicable" and p >= CUTS["not_applicable"] else "insufficient_context"
                     findings.append({**item, "status": status, "probability": None,
@@ -316,5 +345,5 @@ class DefectDetector:
         return {"status": status, "input_sha256": input_hash(document), "rule_version": self.registry["version"],
                 "rule_hash": self.rule_hash, "prompt_version": PROMPT_VERSION, "fingerprint": self.fingerprint,
                 "backend": self.client.name, "served_by": getattr(self.client, "served_by", None),
-                "threshold": THRESHOLD, "findings": findings, "raw": raw,
+                "threshold": THRESHOLD, "applicability_samples": APPLICABILITY_SAMPLES, "findings": findings, "raw": raw,
                 "scope": "Synthetic benchmark rules; not a general legal opinion or dispute-risk estimate."}

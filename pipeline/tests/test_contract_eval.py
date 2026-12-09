@@ -183,7 +183,12 @@ def test_heading_keeps_operative_sentence_and_fallback_keeps_types(monkeypatch):
     assert fallback["matched"] and fallback["clause_type"] == "Termination For Convenience"
     assert fallback["matching_method"] == "keyword" and "similarity" not in fallback
     assert fallback["model_run"] == "SYNTHETIC-fallback" and "invented" in fallback["explanation"]
-    assert client.post("/score", json={"text": "Supplier shall use best efforts."}).json()["clause_type"] == "efforts"
+    # main's newer admission rule abstains on a bare short segment, so a full clause is needed to reach the fallback.
+    short = client.post("/score", json={"text": "Supplier shall use best efforts."}).json()
+    assert not short["matched"] and "too_short" in short["retrieval_status"]["reasons"]
+    efforts = client.post(
+        "/score", json={"text": "Supplier shall use best efforts to deliver the Goods by the Delivery Date."}).json()
+    assert efforts["matched"] and efforts["clause_type"] == "efforts"
 
 
 def test_budget_reserves_before_call_and_stops_unknown(tmp_path):

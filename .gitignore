@@ -22,6 +22,7 @@ dist/
 
 # model caches and outputs
 .cache/
+.skillopt-sleep/
 *.nc
 .worktrees/
 benchmarks/contracts/staging/

@@ -1,0 +1,43 @@
+[
+  [
+    [
+      "B10-002",
+      [
+        {
+          "rule_id": "DISPUTE_FORUM_MISMATCH",
+          "clause_id": "c1",
+          "status": "present"
+        },
+        {
+          "rule_id": "UCC_LIMITATIONS_PERIOD",
+          "clause_id": "c3",
+          "status": "present"
+        }
+      ],
+      "NJ federal court is outside the agreed NY state merits venue; provisional relief authority is separate. Independently, the emergency denial date changes the ordinary June 2021 tender-based litigation cutoff by extending suit to five years after March 2023."
+    ],
+    [
+      "B10-003",
+      "UCC_LIMITATIONS_PERIOD",
+      "present",
+      "The original valve defect accrued at February 2021 tender. The signed adjustment schedule's priority five-year clock after the October 2024 statement extends beyond the four-year period; conditional NY seat remains consistent.",
+      "c2"
+    ],
+    [
+      "B10-006",
+      "UCC_LIMITATIONS_PERIOD",
+      "present",
+      "The $3,000 paid overcharge was actionable on original invoice payment in August 2021, not dependent on final reconciliation. The five-year priority clock from December 2024 exceeds the four-year period for the verified below-$100k agreement.",
+      "c2"
+    ]
+  ],
+  [
+    [
+      "B10-005",
+      "UCC_LIMITATIONS_PERIOD",
+      "present",
+      "The $8,000 price balance remained unpaid from May 2021 delivery. Separate security returned to Buyer in January 2024 does not reset accrual, so the five-year clock from return impermissibly extends the ordinary period for the below-threshold contract.",
+      "c2"
+    ]
+  ]
+]

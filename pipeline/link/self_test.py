@@ -39,8 +39,14 @@ SPECIALIST_PROBE = (
 )
 
 
-def run_audit() -> dict:
+def run_audit(require_backend: str | None = None) -> dict:
     repo = get_repo()
+    actual_backend = "postgres" if repo.name == "postgres" else "memory"
+    if require_backend and actual_backend != require_backend:
+        raise RuntimeError(f"Required {require_backend}; actual backend is {repo.name}")
+    fallback = repo.name != "postgres" or not repo._estimates()
+    if require_backend == "postgres" and fallback:
+        raise RuntimeError("Postgres has no estimates; synthetic fallback is not a production result")
     mem = MemoryRepo()
 
     pg_results = []
@@ -96,12 +102,17 @@ def run_audit() -> dict:
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "repo": repo.name,
         "positive_total": len(GOLDEN_POSITIVE),
+        "actual_backend": actual_backend,
+        "synthetic_fallback": fallback,
         "evaluation_scope": "Development regression examples used during refinement; not held-out accuracy. pg metrics are null unless Postgres is actually in use.",
+        "classification_top1_correct": pg_hits,
+        "classification_top1_accuracy": round(pg_hits / len(GOLDEN_POSITIVE), 4),
+        "defect_detection": "Not assessed by this classification audit; use --suite drafting",
         "pg_top1_correct": pg_hits if repo.name == "postgres" else None,
         "pg_top1_accuracy": round(pg_hits / len(GOLDEN_POSITIVE), 4) if repo.name == "postgres" else None,
         "mem_top1_correct": mem_hits,
         "mem_top1_accuracy": round(mem_hits / len(GOLDEN_POSITIVE), 4),
-        "cross_model_verified": verified_count,
+        "cross_model_agreed": verified_count,
         "cross_model_agreement_rate": round(verified_count / len(GOLDEN_POSITIVE), 4),
         "abstain_correct": abstain_ok,
         "abstain_total": len(ADVERSARIAL_UNRELATED),
@@ -117,5 +128,21 @@ def run_audit() -> dict:
     }
 
 
+def main(argv=None):
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--suite", choices=["classification", "drafting"], default="classification")
+    parser.add_argument("--require-backend", choices=["postgres", "memory"])
+    args, remaining = parser.parse_known_args(argv)
+    if args.suite == "drafting":
+        from pipeline.eval.__main__ import main as evaluate
+        return evaluate(remaining or ["validate"])
+    if remaining:
+        parser.error(f"unexpected arguments: {remaining}")
+    report = run_audit(args.require_backend)
+    print(json.dumps(report, indent=2))
+    return 0
+
+
 if __name__ == "__main__":
-    print(json.dumps(run_audit(), indent=2))
+    raise SystemExit(main())

@@ -3,7 +3,10 @@ import json
 from pathlib import Path
 
 import pytest
+from fastapi.testclient import TestClient
 
+from api import main
+from api.repo import MemoryRepo, PgRepo
 from pipeline.defects import DefectDetector, DefectInput
 from pipeline.eval.budget import BudgetExceeded, BudgetTransport
 from pipeline.eval.common import clauses, input_hash
@@ -61,6 +64,22 @@ def examples(kind="faulty"):
     return c, gold, pred
 
 
+def test_api_real_route_and_complete_context(registry, monkeypatch):
+    client = Client()
+    detector = DefectDetector(client, registry)
+    monkeypatch.setattr(main, "_defect_detector", detector)
+    payload = {k: v for k, v in case().items() if k in DefectInput.model_fields}
+    response = TestClient(main.app).post("/defects", json=payload)
+    assert response.status_code == 200
+    r = response.json()
+    assert r["status"] == "completed" and r["findings"][0]["status"] == "present"
+    assert len(client.seen[0]["clauses"]) == 2
+    assert client.seen[0]["text"] == payload["text"] and "raw" not in r
+    assert r["findings"][0]["evidence"] == [{"start": 0, "end": 35}]
+    assert r["findings"][0]["reason_code"] == "NOTICE"
+    assert TestClient(main.app).post("/defects", json={**payload, "labels": []}).status_code == 422
+
+
 @pytest.mark.parametrize("mode,status", [("negative", "absent"), ("missing", "insufficient_context")])
 def test_clean_and_missing_context(registry, mode, status):
     r = DefectDetector(Client(mode), registry).analyze(DefectInput(text="A clause", brief="A brief"))
@@ -73,6 +92,14 @@ def test_positive_probability_cannot_bypass_typed_reason(registry):
     assert r["findings"][0]["status"] == "insufficient_context"
     assert r["findings"][0]["probability"] is None
     assert r["raw"][-1]["answers"]["q0_reason"]["choice"] == "unsubstantiated"
+
+
+def test_failures_are_errors_not_clean(registry, monkeypatch):
+    client = Client()
+    client.ask = lambda *_: {}
+    monkeypatch.setattr(main, "_defect_detector", DefectDetector(client, registry))
+    r = TestClient(main.app).post("/defects", json={"text": "An operative clause"}).json()
+    assert r["status"] == "error" and r["findings"][0]["status"] == "error"
 
 
 def test_unsupported_law(registry):
@@ -142,6 +169,26 @@ def test_insufficient_context_overreach_in_both_directions(state):
     assert r["context_correct"] == int(state == "insufficient_context")
     assert r["error_decisions"] == int(state == "error")
     assert r["unsupported_decisions"] == int(state == "unsupported")
+
+
+def test_heading_keeps_operative_sentence_and_fallback_keeps_types(monkeypatch):
+    text = "1. Supplier shall pay all fees. Customer may terminate without cause."
+    assert PgRepo._strip_heading(text) == text
+    assert PgRepo._strip_heading("3. Limitation of Liability. Vendor liability is capped.") == "Vendor liability is capped."
+    monkeypatch.setattr(main, "_repo", MemoryRepo())
+    client = TestClient(main.app)
+    # The memory fallback keeps the keyword-matched type, never borrows another type's similarity, and
+    # labels its outcomes as invented rather than presenting them as retrieved statistics.
+    fallback = client.post("/score", json={"text": "Customer may terminate for convenience without cause."}).json()
+    assert fallback["matched"] and fallback["clause_type"] == "Termination For Convenience"
+    assert fallback["matching_method"] == "keyword" and "similarity" not in fallback
+    assert fallback["model_run"] == "SYNTHETIC-fallback" and "invented" in fallback["explanation"]
+    # main's newer admission rule abstains on a bare short segment, so a full clause is needed to reach the fallback.
+    short = client.post("/score", json={"text": "Supplier shall use best efforts."}).json()
+    assert not short["matched"] and "too_short" in short["retrieval_status"]["reasons"]
+    efforts = client.post(
+        "/score", json={"text": "Supplier shall use best efforts to deliver the Goods by the Delivery Date."}).json()
+    assert efforts["matched"] and efforts["clause_type"] == "efforts"
 
 
 def test_budget_reserves_before_call_and_stops_unknown(tmp_path):
@@ -272,6 +319,20 @@ def test_score_rejects_missing_provenance(field):
     del p[field]
     with pytest.raises(ValueError, match="provenance"):
         score([c], [g], [p], rule_version="1")
+
+
+def test_required_postgres_cannot_be_satisfied_by_memory(monkeypatch):
+    from pipeline.link import self_test
+    monkeypatch.setattr(self_test, "get_repo", MemoryRepo)
+    with pytest.raises(RuntimeError, match="Required postgres"):
+        self_test.run_audit(require_backend="postgres")
+
+
+def test_api_is_disabled_without_budget(monkeypatch):
+    monkeypatch.setattr(main, "_defect_detector", None)
+    monkeypatch.delenv("DEFECT_BUDGET_USD", raising=False)
+    r = TestClient(main.app).post("/defects", json={"text": "A valid clause"})
+    assert r.status_code == 503
 
 
 def test_legal_findings_only_reference_governing_jurisdiction(registry):

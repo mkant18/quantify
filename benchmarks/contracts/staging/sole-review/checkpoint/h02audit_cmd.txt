@@ -1,0 +1,8 @@
+@'
+import json
+from pathlib import Path
+p=Path('benchmarks/contracts');m=json.loads((p/'manifest.json').read_text(encoding='utf8'))
+ds={k:{z['id']:z for f in m['split_files']['holdout'][k] for l in (p/f).read_text(encoding='utf8').splitlines() for z in [json.loads(l)]} for k in ('inputs','gold')}
+for n in __N__:
+ c=f'B-h02-{n:03}'; x=ds['inputs'][c]; print(c,x['text'].replace('\n\n',' / ')); print('BRIEF',x['brief']); print('FACT',json.dumps(x['facts'])); print('LABELS',[(z['clause_id'],z['reason'],z['repair']) for z in ds['gold'][c]['labels']])
+'@ | python -

@@ -23,6 +23,8 @@ dist/
 # model caches and outputs
 .cache/
 *.nc
+.worktrees/
+benchmarks/contracts/staging/
 supabase/.temp/
 
 # int8 ONNX clause-type model, 110 MB: rebuilt by `python -m pipeline.models.encoder_onnx export`, shipped by the Vercel CLI

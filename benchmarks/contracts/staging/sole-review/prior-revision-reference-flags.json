@@ -1,0 +1,182 @@
+[
+  {
+    "id": "A-2038",
+    "issues": [
+      [
+        "reason",
+        "amount",
+        "72,000"
+      ]
+    ]
+  },
+  {
+    "id": "B-0243",
+    "issues": [
+      [
+        "reason",
+        "amount",
+        "255,000,"
+      ]
+    ]
+  },
+  {
+    "id": "B-0245",
+    "issues": [
+      [
+        "reason",
+        "amount",
+        "270,000"
+      ],
+      [
+        "evidence",
+        "outside_focal_paragraph",
+        "c2"
+      ]
+    ]
+  },
+  {
+    "id": "B-0515",
+    "issues": [
+      [
+        "reason",
+        "amount",
+        "48,000,"
+      ]
+    ]
+  },
+  {
+    "id": "B-0517",
+    "issues": [
+      [
+        "reason",
+        "amount",
+        "342,000"
+      ]
+    ]
+  },
+  {
+    "id": "B-0520",
+    "issues": [
+      [
+        "reason",
+        "amount",
+        "240,000"
+      ]
+    ]
+  },
+  {
+    "id": "A-8005",
+    "issues": [
+      [
+        "reason",
+        "amount",
+        "88,000,"
+      ]
+    ]
+  },
+  {
+    "id": "B-0645",
+    "issues": [
+      [
+        "evidence",
+        "outside_focal_paragraph",
+        "c1"
+      ]
+    ]
+  },
+  {
+    "id": "A-8011",
+    "issues": [
+      [
+        "reason",
+        "amount",
+        "32,000"
+      ]
+    ]
+  },
+  {
+    "id": "B-t07F-018",
+    "issues": [
+      [
+        "reason",
+        "amount",
+        "240,000"
+      ]
+    ]
+  },
+  {
+    "id": "B-t07F-016",
+    "issues": [
+      [
+        "reason",
+        "amount",
+        "320,000"
+      ]
+    ]
+  },
+  {
+    "id": "B-t07F-020",
+    "issues": [
+      [
+        "reason",
+        "amount",
+        "440,000"
+      ]
+    ]
+  },
+  {
+    "id": "B-t07F-019",
+    "issues": [
+      [
+        "reason",
+        "amount",
+        "35,000"
+      ],
+      [
+        "reason",
+        "amount",
+        "10,000"
+      ]
+    ]
+  },
+  {
+    "id": "B-t07F-013",
+    "issues": [
+      [
+        "reason",
+        "amount",
+        "464,000"
+      ]
+    ]
+  },
+  {
+    "id": "B-h01-020",
+    "issues": [
+      [
+        "reason",
+        "amount",
+        "270,000"
+      ]
+    ]
+  },
+  {
+    "id": "A-7003",
+    "issues": [
+      [
+        "reason",
+        "amount",
+        "300,000"
+      ]
+    ]
+  },
+  {
+    "id": "B-h03F-024",
+    "issues": [
+      [
+        "reason",
+        "amount",
+        "750,000"
+      ]
+    ]
+  }
+]

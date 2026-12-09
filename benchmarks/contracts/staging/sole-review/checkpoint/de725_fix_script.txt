@@ -1,0 +1,156 @@
+import hashlib
+import json
+from pathlib import Path
+
+base = Path("benchmarks/contracts")
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+def key_digest(x):
+    fields = ("text", "client_side", "brief", "jurisdiction", "facts")
+    return hashlib.sha256(json.dumps({k:x[k] for k in fields}, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+def rowfile(path):
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+def index(rows):
+    by_id = {r["id"]:r for r in rows}
+    assert len(by_id) == len(rows)
+    return by_id
+def serialize(x):
+    return json.dumps(x, ensure_ascii=False, indent=2) + "\n"
+def write(path, text):
+    candidate = path.with_suffix(path.suffix + ".correction.tmp")
+    candidate.write_text(text, encoding="utf-8", newline="\n")
+    candidate.replace(path)
+
+manifest = read(base / "manifest.json")
+rules = read(base / "rules.json")
+authorities = read(base / "authorities.json")
+assert manifest["rule_version"] == rules["version"] == authorities["version"] == "1.0"
+original_holdout = manifest["frozen_holdout_sha256"].copy()
+assert len(original_holdout) == 21 and all(digest(base / p) == h for p,h in original_holdout.items())
+shards = {p:rowfile(base / p) for paths in manifest["files"].values() for p in paths}
+indexed = {
+    kind:index([r for p in paths for r in shards[p]])
+    for kind,paths in manifest["files"].items()
+}
+case_verdicts = json.loads(r'''__VERDICTS__''')
+stages = json.loads(r'''__STAGES__''')
+source = json.loads(r'''__SOURCE__''')
+raws, authored = {}, {}
+for pair in stages:
+    for collection, stage in zip((raws, authored),pair):
+        packet = index(rowfile(base / stage))
+        assert not set(packet) & set(collection)
+        collection.update(packet)
+expected = {r[0] for r in case_verdicts}
+assert expected == set(raws) == set(authored) and len(expected) == 30
+assert all(c in indexed["inputs"] for c in expected)
+rule_id = "UCC_LIMITATIONS_PERIOD"
+source_ids = ["DE_UCC_725", source["id"]]
+audit = {
+    "version":"1.0",
+    "date":"2026-12-03",
+    "scope":"DE Article 2 filing-period fixtures; qualifying written-contract exception",
+    "previous_rule_version":"1.0",
+    "previous_authority_version":"1.0",
+    "current_rule_version":"1.1",
+    "current_authority_version":"1.1",
+    "authority_id":source["id"],
+    "official_source":source["url"],
+    "effective_enactment":"https://legis.delaware.gov/SessionLaws/Chapter?id=16349",
+    "previous_frozen_holdout_sha256":original_holdout,
+    "cases":[]
+}
+edited = {g:set() for g in indexed}
+for cid, clause, status, judgment in case_verdicts:
+    before, revised = indexed["inputs"][cid], raws[cid]
+    before_gold, author_gold = indexed["gold"][cid], authored[cid]
+    before_review = indexed["reviews"][cid]
+    assert before["jurisdiction"] == "DE" and before["family"] == "disputes"
+    assert set(before) == set(revised) and all(before[k] == revised[k] for k in before if k != "facts"), cid
+    assert revised["facts"] == {**before["facts"], "contract_total_value_usd_less_than":100000}, cid
+    old_hash, new_hash = key_digest(before), key_digest(revised)
+    assert old_hash == before_gold["input_sha256"] == before_review["input_sha256"] and old_hash != new_hash
+    assert author_gold["input_sha256"] == new_hash and author_gold["primary_basis"] == "legal", cid
+    assert len(before_gold["labels"]) == len(author_gold["labels"]) == 1, cid
+    old_label, new_label = before_gold["labels"][0], author_gold["labels"][0]
+    assert old_label["rule_id"] == new_label["rule_id"] == rule_id, cid
+    assert old_label["status"] == new_label["status"] == status, cid
+    paragraphs = revised["text"].split("\n\n")
+    k = int(clause[1:])-1
+    bounds = {"start":sum(len(p)+2 for p in paragraphs[:k]),
+              "end":sum(len(p)+2 for p in paragraphs[:k])+len(paragraphs[k])}
+    if status == "present":
+        assert new_label["repair"].strip(), cid
+    note = "DE § 8106(c) excluded by the newly stipulated total written contract value below USD 100,000. " + judgment
+    if new_label["clause_id"] != clause:
+        note += " Reconciled author clause anchor " + new_label["clause_id"] + " to " + clause + "."
+    new_label.update(clause_id=clause, evidence=[bounds], reason=note, authority_ids=source_ids)
+    old_keys = {k:old_label[k] for k in ("rule_id","clause_id","status")}
+    new_keys = {k:new_label[k] for k in ("rule_id","clause_id","status")}
+    audit["cases"].append({
+        "id":cid, "split":before["split"], "previous_input_sha256":old_hash, "revised_input_sha256":new_hash,
+        "previous_finding":old_keys, "revised_finding":new_keys, "previous_reason":old_label["reason"],
+        "revised_reason":note, "facts_change":{"contract_total_value_usd_less_than":100000},
+        "decision":"independently_re_reviewed_and_accepted"
+    })
+    before.clear()
+    before.update(revised)
+    before_gold.clear()
+    before_gold.update(author_gold)
+    before_review.update(input_sha256=new_hash, independent_labels=[new_keys], notes=note)
+    before_review["checks"] = list(dict.fromkeys(before_review["checks"] + [
+        "documented_review_revision", "reviewed_ordinary_delaware_limitations_applicability",
+        "reconciled_private_gold_after_blind_input_review"
+    ]))
+    for group in edited: edited[group].add(cid)
+# The subsequently authored same rule case already stated its qualifying amount.
+for cid in ["B10-004"]:
+    same_raw, same_gold, same_review = [indexed[k][cid] for k in ("inputs","gold","reviews")]
+    assert same_raw["facts"]["contract_value_usd"] < 100000
+    assert same_raw["jurisdiction"] == "DE"
+    label = next(l for l in same_gold["labels"] if l["rule_id"] == rule_id)
+    label["authority_ids"] = source_ids
+    same_review["notes"] += " Updated the supporting authority list to reflect the $84,000 contract value already present and the Delaware exception correction."
+    same_review["checks"] = list(dict.fromkeys(same_review["checks"] + ["reviewed_ordinary_delaware_limitations_applicability"]))
+    edited["gold"].add(cid)
+    edited["reviews"].add(cid)
+    original_hash = key_digest(same_raw)
+    audit["cases"].append({"id":cid,"split":"tune","previous_input_sha256":original_hash,
+                           "revised_input_sha256":original_hash,"facts_change":{},
+                           "decision":"source_alignment_existing_scope_fact"})
+assert sum(a["split"] == "holdout" for a in audit["cases"]) == 9
+for group,ids in edited.items():
+    for p in manifest["files"][group]:
+        if ids.intersection(r["id"] for r in shards[p]):
+            proposed = "".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n" for r in shards[p])
+            write(base / p,proposed)
+for p in original_holdout:
+    relevant = any(r["id"] in expected for r in shards[p])
+    assert relevant or digest(base / p) == original_holdout[p], p
+audit["revised_frozen_holdout_sha256"] = {p:digest(base / p) for p in original_holdout}
+manifest["frozen_holdout_sha256"] = audit["revised_frozen_holdout_sha256"]
+manifest["rule_version"] = "1.1"
+manifest["authority_version"] = "1.1"
+manifest["legal_corrigendum"] = "legal-corrigendum.json"
+r = next(r for r in rules["rules"] if r["id"] == rule_id)
+r.update(
+    question="Does the original contract shorten the period for an Article 2 action below one year or extend it beyond the ordinary four-year period on the supplied accrual facts?",
+    applicability="Pure domestic B2B goods sale governed by NY or DE with a term expressly prescribing when an Article 2 breach action must be filed. The Delaware branch covers ordinary Article 2 periods outside 10 Del. C. § 8106(c).",
+    context_requirements="Original signed filing term, Article 2 transaction facts, governing law and as-of date. In Delaware only, require facts excluding the 10 Del. C. § 8106(c) exception, including total written contract value, before returning a definitive ordinary § 2-725 result. When the Delaware exception could apply and the necessary facts are missing, classify as insufficient context. Distinguish notice deadlines, future-performance accrual and tolling.",
+    authority_ids=["NY_UCC_725",*source_ids],
+)
+de = next(a for a in authorities["authorities"] if a["id"] == "DE_UCC_725")
+de.update(
+    rule_summary="The ordinary period for a goods-sale breach action is four years. The original agreement can shorten it to at least one year. The separate written-contract provision in 10 Del. C. § 8106(c) can supersede those ordinary bounds.",
+    applicability="Domestic B2B goods-sale actions and the actual filing period prescribed in the original agreement, subject to the separate Delaware written-contract limitation provision.",
+    exceptions="10 Del. C. § 8106(c) applies to qualifying written contracts involving at least USD 100,000. The benchmark's ordinary Delaware § 2-725 cases stipulate value below that threshold. Accrual, tolling and later litigation agreements require distinct treatment. Contractual notice is not suit filing."
+)
+rules["version"] = authorities["version"] = "1.1"
+authorities["authorities"].append(source)
+write(base / "rules.json",serialize(rules))
+write(base / "authorities.json",serialize(authorities))
+write(base / "legal-corrigendum.json",serialize(audit))
+write(base / "manifest.json",serialize(manifest))
+print(json.dumps({"cases":len(audit["cases"]), "holdout_corrected":9, "holdout_shards_changed":sum(audit["revised_frozen_holdout_sha256"][p]!=h for p,h in original_holdout.items())}))

@@ -14,6 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, model_validator
 
 from pipeline import spend, trace
+from pipeline.defects import DefectDetector, DefectInput
 
 from . import plain
 from .repo import AnalyzeAdmissionError, ModelUnavailable, _format_flag, _reference_result, get_repo, meaningful_segment
@@ -68,6 +69,28 @@ def _model_unavailable(request: Request, exc: ModelUnavailable):
     content.update({k: getattr(exc, k) for k in ("run_id", "plain", "spend", "retrieval_status") if hasattr(exc, k)})
     return JSONResponse(status_code=503, content=content)
 _repo = None
+_defect_detector = None
+
+
+def defect_detector():
+    """Keyed inference is opt-in and uses a persistent $5-or-less budget ledger."""
+    global _defect_detector
+    if _defect_detector is None:
+        import os
+        from pathlib import Path
+        from pipeline.eval.budget import make_client
+        try:
+            limit = float(os.getenv("DEFECT_BUDGET_USD", "0"))
+        except ValueError as exc:
+            raise HTTPException(503, "Invalid DEFECT_BUDGET_USD configuration.") from exc
+        if not 0 < limit <= 5:
+            raise HTTPException(503, "Defect inference requires DEFECT_BUDGET_USD greater than 0 and at most 5.")
+        try:
+            client = make_client(limit, Path(os.getenv("DEFECT_BUDGET_LEDGER", ".cache/contract-eval/budget.sqlite")))
+            _defect_detector = DefectDetector(client)
+        except Exception as exc:
+            raise HTTPException(503, f"Defect backend unavailable: {type(exc).__name__}") from exc
+    return _defect_detector
 
 
 def repo():
@@ -288,6 +311,16 @@ def analyze(body: ScoreIn, user=Depends(current_user)):
 @app.post("/specialists")
 def specialists(body: ScoreIn, user=Depends(current_user)):
     return _metered("/specialists", lambda: repo().specialists(body.text), body)
+
+
+@app.post("/defects")
+def defects(body: DefectInput, user=Depends(current_user)):
+    try:
+        result = defect_detector().analyze(body)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    # Raw typed answers remain in evaluation artifacts, not the product response.
+    return {k: v for k, v in result.items() if k != "raw"}
 
 
 @app.get("/patterns")

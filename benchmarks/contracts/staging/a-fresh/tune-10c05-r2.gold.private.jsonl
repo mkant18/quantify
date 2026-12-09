@@ -1,0 +1,1 @@
+{"id":"A-h10T-046","input_sha256":"6d5b93772c192a85eccd58e2e4a7ef040ed49ed0a7275e4ebced0a0186ce905a","labels":[{"rule_id":"COC_TRANSITION","clause_id":"c2","status":"absent","evidence":[{"start":55,"end":160}],"reason":"The clause preserves the historical verification materials for five years, as the brief requires.","repair":"","authority_ids":[]}],"primary_basis":"brief"}

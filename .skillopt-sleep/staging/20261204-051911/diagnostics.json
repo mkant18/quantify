@@ -1,0 +1,50 @@
+{
+  "night": 1,
+  "backend": "codex",
+  "opencode_tool_replay": false,
+  "gate_mode": "on",
+  "gate_no_regression": false,
+  "n_tasks": 1,
+  "baseline_score": 0.0,
+  "candidate_score": 0.0,
+  "accepted": false,
+  "gate_action": "reject",
+  "holdout_leaked": true,
+  "n_applied_edits": 0,
+  "n_rejected_edits": 0,
+  "n_unmatched_edits": 0,
+  "call_error": "codex exec exited 1: 2026-12-04T10:20:53.576202Z  WARN codex_skills::interface: ignoring interface.icon_small: icon path with '..' must resolve under plugin assets/\n2026-12-04T10:20:53.576264Z  WARN codex_skills::interface: ignoring interface.icon_large: icon path with '..' must resolve under plugin assets/\n2026-12-04T10:20:53.691339Z  WARN codex_core::shell_snapshot: Failed to create shell snapshot for powershell: Shell snapshot not supported yet for PowerShell\n2026-12-04T10:20:53.754950Z  WARN codex_skills_extensi",
+  "reflect_raw_head": "",
+  "holdout_detail": [
+    {
+      "id": "task_bd5f79c554b3",
+      "reference_kind": "none",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 0,
+      "response_head": "",
+      "why": "judge-parse-failed"
+    }
+  ],
+  "gate_trials": [
+    {
+      "target": "final",
+      "baseline_score": 0.0,
+      "candidate_score": 0.0,
+      "accepted": false,
+      "blocked_by_regression": false,
+      "task_deltas": [
+        {
+          "task_id": "task_bd5f79c554b3",
+          "tags": [
+            "tools:exec+spawn_agent+send_message+js"
+          ],
+          "baseline_score": 0.0,
+          "candidate_score": 0.0,
+          "status": "unchanged",
+          "scores_are_finite": true
+        }
+      ]
+    }
+  ]
+}

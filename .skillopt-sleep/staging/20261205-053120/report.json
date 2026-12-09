@@ -1,0 +1,84 @@
+{
+  "night": 2,
+  "project": "M:\\Coding_Projects\\quantify",
+  "started_at": "2026-12-05T05:31:20",
+  "ended_at": "2026-12-05T05:53:31",
+  "n_sessions": 4,
+  "n_tasks": 4,
+  "n_replayed": 4,
+  "baseline_score": 0.125,
+  "candidate_score": 0.15,
+  "accepted": true,
+  "gate_action": "accept_new_best",
+  "holdout_leaked": false,
+  "no_edits_reason": "",
+  "edits": [
+    {
+      "target": "skill",
+      "op": "add",
+      "content": "For explicitly requested review, fix, merge, and redeploy work, findings are intermediate results. Resolve actionable findings, pass required checks, merge, deploy, and verify deployed behavior within existing authorization. Report completion with evidence; identify any genuinely blocked stage separately.",
+      "anchor": "",
+      "rationale": "Prevents stopping after review when the requested outcome includes fixes and release."
+    },
+    {
+      "target": "skill",
+      "op": "add",
+      "content": "After a SQL connector failure, inspect the error, discovered tool arguments, and project scope; attempt cause-specific recovery within the existing 2–3-attempt limit and permissions. Preserve any explicitly required connector. Declare a blocker only after applicable recovery fails; never treat a failed call as a completed query.",
+      "anchor": "",
+      "rationale": "Prevents premature abandonment after one connector error while preserving access restrictions and truthful reporting."
+    },
+    {
+      "target": "skill",
+      "op": "add",
+      "content": "For spending audits, execute live SQL against the authoritative tracker and establish the applicable budget for matching scope, period, and currency. Report recorded spending, the cap, remaining allowance or overage, and coverage gaps. Keep experiment allocations and incomplete provider billing separate from recorded spending.",
+      "anchor": "",
+      "rationale": "Makes the audit deliver a supported budget comparison without overstating tracker coverage."
+    }
+  ],
+  "rejected_edits": [],
+  "unmatched_edits": [],
+  "skill_groups": [],
+  "tokens_used": 25671,
+  "notes": [],
+  "gate_no_regression": false,
+  "gate_trials": [
+    {
+      "target": "skill",
+      "baseline_score": 0.125,
+      "candidate_score": 0.15,
+      "accepted": true,
+      "blocked_by_regression": false,
+      "task_deltas": [
+        {
+          "task_id": "llm_040127ff90ea",
+          "tags": [
+            "mined:llm"
+          ],
+          "baseline_score": 0.125,
+          "candidate_score": 0.15,
+          "status": "improved",
+          "scores_are_finite": true
+        }
+      ]
+    },
+    {
+      "target": "final",
+      "baseline_score": 0.125,
+      "candidate_score": 0.15,
+      "accepted": true,
+      "blocked_by_regression": false,
+      "task_deltas": [
+        {
+          "task_id": "llm_040127ff90ea",
+          "tags": [
+            "mined:llm"
+          ],
+          "baseline_score": 0.125,
+          "candidate_score": 0.15,
+          "status": "improved",
+          "scores_are_finite": true
+        }
+      ]
+    }
+  ]
+}

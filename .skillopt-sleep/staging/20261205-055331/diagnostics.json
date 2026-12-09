@@ -1,0 +1,69 @@
+{
+  "night": 2,
+  "backend": "codex",
+  "opencode_tool_replay": false,
+  "gate_mode": "on",
+  "gate_no_regression": false,
+  "n_tasks": 3,
+  "baseline_score": 0.0,
+  "candidate_score": 0.0,
+  "accepted": false,
+  "gate_action": "reject",
+  "holdout_leaked": false,
+  "n_applied_edits": 0,
+  "n_rejected_edits": 3,
+  "n_unmatched_edits": 0,
+  "call_error": "codex exec timed out after 240s",
+  "reflect_raw_head": "[\n  {\n    \"op\": \"add\",\n    \"content\": \"When review, fixes, validation, and merge are authorized, complete the sequence for every requested pull request: inspect the changes, fix in-scope issues, validate the final revision, and merge into the requested target branch after required checks pass.\",\n    \"rationale\": \"Makes the authorized outcome explicit so work does not stop after review or fixes.\"\n  },\n  {\n    \"op\": \"add\",\n    \"content\": \"Before declaring an environment blocker, check documented CI workflows and connected remote execution or deployment tools for an authorized alternative. Require local tools or artifacts only when the selected workflow demonstrably needs them.\",\n    \"rationale\": \"Prevents unavailable local execution from prematurely blocking work that supported remote workflows can complete.\"\n  },\n  {\n    \"op\": \"add\",\n    \"content\": \"For an authorized redeployment, deploy the merged revision through the established release workflow, then verify the live revision and a representative user flow. Report the revision and verification evidence; a build or deployment trigger alone does not establish completion.\",\n    \"rationale\": \"Connects deployment to the merged changes ",
+  "holdout_detail": [
+    {
+      "id": "llm_8e0c782b69b1",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 0,
+      "response_head": "",
+      "why": "The response is empty. It does not account for any contract-defect instances, provide verified litigation links or documented search gaps, distinguish directly connected litigation from analogous case"
+    }
+  ],
+  "gate_trials": [
+    {
+      "target": "skill",
+      "baseline_score": 0.0,
+      "candidate_score": 0.0,
+      "accepted": false,
+      "blocked_by_regression": false,
+      "task_deltas": [
+        {
+          "task_id": "llm_8e0c782b69b1",
+          "tags": [
+            "mined:llm"
+          ],
+          "baseline_score": 0.0,
+          "candidate_score": 0.0,
+          "status": "unchanged",
+          "scores_are_finite": true
+        }
+      ]
+    },
+    {
+      "target": "final",
+      "baseline_score": 0.0,
+      "candidate_score": 0.0,
+      "accepted": false,
+      "blocked_by_regression": false,
+      "task_deltas": [
+        {
+          "task_id": "llm_8e0c782b69b1",
+          "tags": [
+            "mined:llm"
+          ],
+          "baseline_score": 0.0,
+          "candidate_score": 0.0,
+          "status": "unchanged",
+          "scores_are_finite": true
+        }
+      ]
+    }
+  ]
+}

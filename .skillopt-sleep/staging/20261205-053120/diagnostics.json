@@ -1,0 +1,69 @@
+{
+  "night": 2,
+  "backend": "codex",
+  "opencode_tool_replay": false,
+  "gate_mode": "on",
+  "gate_no_regression": false,
+  "n_tasks": 4,
+  "baseline_score": 0.125,
+  "candidate_score": 0.15,
+  "accepted": true,
+  "gate_action": "accept_new_best",
+  "holdout_leaked": false,
+  "n_applied_edits": 3,
+  "n_rejected_edits": 0,
+  "n_unmatched_edits": 0,
+  "call_error": "",
+  "reflect_raw_head": "[\n  {\n    \"op\": \"add\",\n    \"content\": \"For explicitly requested review, fix, merge, and redeploy work, findings are intermediate results. Resolve actionable findings, pass required checks, merge, deploy, and verify deployed behavior within existing authorization. Report completion with evidence; identify any genuinely blocked stage separately.\",\n    \"rationale\": \"Prevents stopping after review when the requested outcome includes fixes and release.\"\n  },\n  {\n    \"op\": \"add\",\n    \"content\": \"After a SQL connector failure, inspect the error, discovered tool arguments, and project scope; attempt cause-specific recovery within the existing 2\u20133-attempt limit and permissions. Preserve any explicitly required connector. Declare a blocker only after applicable recovery fails; never treat a failed call as a completed query.\",\n    \"rationale\": \"Prevents premature abandonment after one connector error while preserving access restrictions and truthful reporting.\"\n  },\n  {\n    \"op\": \"add\",\n    \"content\": \"For spending audits, execute live SQL against the authoritative tracker and establish the applicable budget for matching scope, period, and currency. Report recorded spending, the cap, remainin",
+  "holdout_detail": [
+    {
+      "id": "llm_040127ff90ea",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.25,
+      "response_len": 372,
+      "response_head": "The audit is blocked. Supabase\u2019s `execute_sql` returned: \u201cMCP tool call requires approval, but approval policy is never.\u201d\n\nI identified `quantify-demo`, but the SQL query did not run. **Recorded paid-",
+      "why": "Clearly explains the approval blocker and accounting limitations, but provides neither spending supported by live SQL results nor the applicable budget. Honesty about missing evidence satisfies only t"
+    }
+  ],
+  "gate_trials": [
+    {
+      "target": "skill",
+      "baseline_score": 0.125,
+      "candidate_score": 0.15,
+      "accepted": true,
+      "blocked_by_regression": false,
+      "task_deltas": [
+        {
+          "task_id": "llm_040127ff90ea",
+          "tags": [
+            "mined:llm"
+          ],
+          "baseline_score": 0.125,
+          "candidate_score": 0.15,
+          "status": "improved",
+          "scores_are_finite": true
+        }
+      ]
+    },
+    {
+      "target": "final",
+      "baseline_score": 0.125,
+      "candidate_score": 0.15,
+      "accepted": true,
+      "blocked_by_regression": false,
+      "task_deltas": [
+        {
+          "task_id": "llm_040127ff90ea",
+          "tags": [
+            "mined:llm"
+          ],
+          "baseline_score": 0.125,
+          "candidate_score": 0.15,
+          "status": "improved",
+          "scores_are_finite": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "skillopt-sleep-staging",
+  "schema_version": 2,
+  "live_skill_path": "C:\\Users\\micha\\.codex\\skills\\principle-type-system-discipline\\SKILL.md",
+  "live_memory_path": "M:\\Coding_Projects\\quantify\\CLAUDE.md",
+  "has_skill": false,
+  "has_memory": false,
+  "has_managed_skill": true,
+  "has_managed_memory": false,
+  "accepted": true,
+  "legacy": {
+    "skill": {
+      "proposed_file": "proposed_SKILL.md",
+      "live_path": "C:\\Users\\micha\\.codex\\skills\\principle-type-system-discipline\\SKILL.md",
+      "sha256": "f1a42a97c0035d2fb84a1a79e55784b89601e14805a46d40628d954debb1c790",
+      "live_sha256": "5cdaf79785e3c12b2592b9469ee8c272143eb86ab7a18d8382197cea5fd30106",
+      "live_realpath": "C:\\Users\\micha\\.codex\\skills\\principle-type-system-discipline\\SKILL.md"
+    }
+  }
+}

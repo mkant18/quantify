@@ -1,0 +1,20 @@
+{
+  "schema": "skillopt-sleep-staging",
+  "schema_version": 2,
+  "live_skill_path": "C:\\Users\\micha\\.codex\\skills\\supabase\\SKILL.md",
+  "live_memory_path": "M:\\Coding_Projects\\quantify\\CLAUDE.md",
+  "has_skill": false,
+  "has_memory": false,
+  "has_managed_skill": true,
+  "has_managed_memory": false,
+  "accepted": true,
+  "legacy": {
+    "skill": {
+      "proposed_file": "proposed_SKILL.md",
+      "live_path": "C:\\Users\\micha\\.codex\\skills\\supabase\\SKILL.md",
+      "sha256": "58fb32688ea82b2caff2b46e3d2ca3961edecc13849eedbdf439d8a37ee165ac",
+      "live_sha256": "697e0e949f97621c6fc1784169eb3ccbf673747d6bb8299a52962d3d84d93dc6",
+      "live_realpath": "C:\\Users\\micha\\.codex\\skills\\supabase\\SKILL.md"
+    }
+  }
+}

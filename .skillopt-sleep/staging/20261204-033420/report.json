@@ -1,0 +1,84 @@
+{
+  "night": 1,
+  "project": "M:\\Coding_Projects\\quantify",
+  "started_at": "2026-12-04T03:34:20",
+  "ended_at": "2026-12-04T04:05:55",
+  "n_sessions": 2,
+  "n_tasks": 2,
+  "n_replayed": 2,
+  "baseline_score": 0.2,
+  "candidate_score": 0.275,
+  "accepted": true,
+  "gate_action": "accept_new_best",
+  "holdout_leaked": false,
+  "no_edits_reason": "",
+  "edits": [
+    {
+      "target": "skill",
+      "op": "add",
+      "content": "OVERRIDE: Windows UI initialization must not block non-UI work. If a runtime fails, use an independent authorized read method when available; read-only access still permits inspection. Report blockers only for capabilities actually unavailable.",
+      "anchor": "",
+      "rationale": "Prevents an automation runtime failure or write restriction from prematurely blocking handoff review."
+    },
+    {
+      "target": "skill",
+      "op": "add",
+      "content": "When resuming interrupted work, read the prepared handoff first and preserve its locked constraints, completed work, retry history, and remaining budget. Do not restart completed stages or infer missing state.",
+      "anchor": "",
+      "rationale": "Makes continuation depend on recorded progress and limits rather than restarting or guessing."
+    },
+    {
+      "target": "skill",
+      "op": "add",
+      "content": "Use the lowest-cost authorized subagents suitable for bounded subtasks. Before delegating or running evaluations, account for completed and outstanding consumption against the remaining budget; do not launch work whose cost cannot be bounded within it.",
+      "anchor": "",
+      "rationale": "Turns cost and evaluation limits into checks performed before spending the remaining allowance."
+    }
+  ],
+  "rejected_edits": [],
+  "unmatched_edits": [],
+  "skill_groups": [],
+  "tokens_used": 4308,
+  "notes": [],
+  "gate_no_regression": false,
+  "gate_trials": [
+    {
+      "target": "skill",
+      "baseline_score": 0.2,
+      "candidate_score": 0.275,
+      "accepted": true,
+      "blocked_by_regression": false,
+      "task_deltas": [
+        {
+          "task_id": "llm_459b2945fde5",
+          "tags": [
+            "mined:llm"
+          ],
+          "baseline_score": 0.2,
+          "candidate_score": 0.275,
+          "status": "improved",
+          "scores_are_finite": true
+        }
+      ]
+    },
+    {
+      "target": "final",
+      "baseline_score": 0.2,
+      "candidate_score": 0.275,
+      "accepted": true,
+      "blocked_by_regression": false,
+      "task_deltas": [
+        {
+          "task_id": "llm_459b2945fde5",
+          "tags": [
+            "mined:llm"
+          ],
+          "baseline_score": 0.2,
+          "candidate_score": 0.275,
+          "status": "improved",
+          "scores_are_finite": true
+        }
+      ]
+    }
+  ]
+}

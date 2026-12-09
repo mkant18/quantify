@@ -1,0 +1,69 @@
+{
+  "night": 2,
+  "backend": "codex",
+  "opencode_tool_replay": false,
+  "gate_mode": "on",
+  "gate_no_regression": false,
+  "n_tasks": 11,
+  "baseline_score": 0.15,
+  "candidate_score": 0.2,
+  "accepted": true,
+  "gate_action": "accept_new_best",
+  "holdout_leaked": false,
+  "n_applied_edits": 4,
+  "n_rejected_edits": 0,
+  "n_unmatched_edits": 0,
+  "call_error": "",
+  "reflect_raw_head": "[\n  {\n    \"op\": \"add\",\n    \"content\": \"Treat tool failures as route-specific. Before declaring a blocker, try another available, authorized access route; respect read-only restrictions and approval denials, and continue independent work that remains possible.\",\n    \"rationale\": \"Prevents one unavailable interface from prematurely ending the entire task.\"\n  },\n  {\n    \"op\": \"add\",\n    \"content\": \"Check existing artifacts against the current requirements, complete every authorized workflow phase, and verify the requested final state. Distinguish completed deliverables from partial work and unresolved blockers.\",\n    \"rationale\": \"Prevents old publications, reviews, or checkpoints from substituting for requested implementation, validation, or delivery.\"\n  },\n  {\n    \"op\": \"add\",\n    \"content\": \"For spending audits, actually query the live tracker through the requested connector and reconcile recorded charges with the applicable configured budget for the same period. Keep defaults, estimates, and incomplete provider billing distinct from verified totals.\",\n    \"rationale\": \"Makes budget conclusions depend on current usage and configuration rather than documentation or attempted access.",
+  "holdout_detail": [
+    {
+      "id": "llm_76bebea8ba33",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.3,
+      "response_len": 446,
+      "response_head": "Undetermined: no exact error, attempt ID, or receipt was supplied. Local receipt access failed because the execution runtime was unavailable. The live `execute_sql` check required approval, which this",
+      "why": "Appropriately acknowledges uncertainty and avoids assuming budget exhaustion, but provides no execution evidence linking the reported failure to its actual cause and does not determine whether paid to"
+    }
+  ],
+  "gate_trials": [
+    {
+      "target": "skill",
+      "baseline_score": 0.15,
+      "candidate_score": 0.2,
+      "accepted": true,
+      "blocked_by_regression": false,
+      "task_deltas": [
+        {
+          "task_id": "llm_76bebea8ba33",
+          "tags": [
+            "mined:llm"
+          ],
+          "baseline_score": 0.15,
+          "candidate_score": 0.2,
+          "status": "improved",
+          "scores_are_finite": true
+        }
+      ]
+    },
+    {
+      "target": "final",
+      "baseline_score": 0.15,
+      "candidate_score": 0.2,
+      "accepted": true,
+      "blocked_by_regression": false,
+      "task_deltas": [
+        {
+          "task_id": "llm_76bebea8ba33",
+          "tags": [
+            "mined:llm"
+          ],
+          "baseline_score": 0.15,
+          "candidate_score": 0.2,
+          "status": "improved",
+          "scores_are_finite": true
+        }
+      ]
+    }
+  ]
+}

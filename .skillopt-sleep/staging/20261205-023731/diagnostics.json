@@ -1,0 +1,69 @@
+{
+  "night": 2,
+  "backend": "codex",
+  "opencode_tool_replay": false,
+  "gate_mode": "on",
+  "gate_no_regression": false,
+  "n_tasks": 1,
+  "baseline_score": 0.1,
+  "candidate_score": 0.1,
+  "accepted": false,
+  "gate_action": "reject",
+  "holdout_leaked": true,
+  "n_applied_edits": 0,
+  "n_rejected_edits": 3,
+  "n_unmatched_edits": 0,
+  "call_error": "",
+  "reflect_raw_head": "[\n  {\n    \"op\": \"add\",\n    \"content\": \"OVERRIDE: A runtime failure blocks only the affected access path. Try other available, authorized tools and continue independent work using verified inputs. Preserve access restrictions; identify inaccessible inputs and their effect on coverage without inventing their contents.\",\n    \"rationale\": \"Prevents one unavailable runtime from prematurely ending research that other available tools can support.\"\n  },\n  {\n    \"op\": \"add\",\n    \"content\": \"For exhaustive research, establish a source-backed inventory and track every item through direct findings, analogous findings, citations, and remaining gaps. Claim complete coverage only after every item receives the requested investigation; disclose an unavailable or incomplete inventory.\",\n    \"rationale\": \"Makes every-item coverage accountable and distinguishes researched gaps from work never performed.\"\n  },\n  {\n    \"op\": \"add\",\n    \"content\": \"When analogous cases are requested, investigate them even where direct cases exist. Verify relevant facts, holdings, and dispositions against authoritative sources; link the evidence and explain each analogy's shared mechanism and material differences. Report ",
+  "holdout_detail": [
+    {
+      "id": "llm_6b0f4c8bedf3",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.2,
+      "response_len": 723,
+      "response_head": "Blocked before research: the local runtime failed with **\u201capp runtime provisioning service is unavailable\u201d**, preventing access to the documented defects and required ARS workflow files.\n\nYour supplie",
+      "why": "Appropriately withholds unsupported findings and states that coverage is unassessed. However, it accounts for no defect instances, provides no verified case or docket links, makes no substantive disti"
+    }
+  ],
+  "gate_trials": [
+    {
+      "target": "skill",
+      "baseline_score": 0.1,
+      "candidate_score": 0.0,
+      "accepted": false,
+      "blocked_by_regression": false,
+      "task_deltas": [
+        {
+          "task_id": "llm_6b0f4c8bedf3",
+          "tags": [
+            "mined:llm"
+          ],
+          "baseline_score": 0.1,
+          "candidate_score": 0.0,
+          "status": "regressed",
+          "scores_are_finite": true
+        }
+      ]
+    },
+    {
+      "target": "final",
+      "baseline_score": 0.1,
+      "candidate_score": 0.1,
+      "accepted": false,
+      "blocked_by_regression": false,
+      "task_deltas": [
+        {
+          "task_id": "llm_6b0f4c8bedf3",
+          "tags": [
+            "mined:llm"
+          ],
+          "baseline_score": 0.1,
+          "candidate_score": 0.1,
+          "status": "unchanged",
+          "scores_are_finite": true
+        }
+      ]
+    }
+  ]
+}

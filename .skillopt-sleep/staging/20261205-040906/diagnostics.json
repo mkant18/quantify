@@ -1,0 +1,69 @@
+{
+  "night": 2,
+  "backend": "codex",
+  "opencode_tool_replay": false,
+  "gate_mode": "on",
+  "gate_no_regression": false,
+  "n_tasks": 2,
+  "baseline_score": 1.0,
+  "candidate_score": 1.0,
+  "accepted": false,
+  "gate_action": "reject",
+  "holdout_leaked": false,
+  "n_applied_edits": 0,
+  "n_rejected_edits": 3,
+  "n_unmatched_edits": 0,
+  "call_error": "",
+  "reflect_raw_head": "[\n  {\n    \"op\": \"add\",\n    \"content\": \"Complete every explicitly authorized stage of a workflow, including requested fixes, validation, integration, and deployment; do not stop at review findings or a plan while executable work remains.\",\n    \"rationale\": \"Prevents partial completion of requests that require action beyond review.\"\n  },\n  {\n    \"op\": \"add\",\n    \"content\": \"Review the actual changes against the target branch, fix in-scope defects, and run required project checks on the final changes before merging. Treat unresolved blocking findings or failed checks as blockers.\",\n    \"rationale\": \"Connects review findings to verified remediation before integration.\"\n  },\n  {\n    \"op\": \"add\",\n    \"content\": \"Verify that merged changes reached the requested branch and that deployment runs the intended revision through the application's real entry point. Claim only verified outcomes and identify any unfinished stage and its concrete blocker.\",\n    \"rationale\": \"Prevents attempted merges or deployments from being reported as completed delivery.\"\n  }\n]",
+  "holdout_detail": [
+    {
+      "id": "llm_f217d6cd32d7",
+      "reference_kind": "rubric",
+      "hard": 1.0,
+      "soft": 1.0,
+      "response_len": 5801,
+      "response_head": "Continue work in `M:\\Coding_Projects\\quantify`, repository `https://github.com/mkant18/quantify`. The latest recovered handoff concerns the recursive-improvement campaign. Begin with read-only reconci",
+      "why": "Provides a directly usable continuation prompt with concrete workspace, repository, document and PR references; a clear next objective and unresolved decision; detailed authorization, spending, data-a"
+    }
+  ],
+  "gate_trials": [
+    {
+      "target": "skill",
+      "baseline_score": 1.0,
+      "candidate_score": 1.0,
+      "accepted": false,
+      "blocked_by_regression": false,
+      "task_deltas": [
+        {
+          "task_id": "llm_f217d6cd32d7",
+          "tags": [
+            "mined:llm"
+          ],
+          "baseline_score": 1.0,
+          "candidate_score": 1.0,
+          "status": "unchanged",
+          "scores_are_finite": true
+        }
+      ]
+    },
+    {
+      "target": "final",
+      "baseline_score": 1.0,
+      "candidate_score": 1.0,
+      "accepted": false,
+      "blocked_by_regression": false,
+      "task_deltas": [
+        {
+          "task_id": "llm_f217d6cd32d7",
+          "tags": [
+            "mined:llm"
+          ],
+          "baseline_score": 1.0,
+          "candidate_score": 1.0,
+          "status": "unchanged",
+          "scores_are_finite": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "night": 2,
+  "project": "M:\\Coding_Projects\\quantify",
+  "started_at": "2026-12-05T04:09:06",
+  "ended_at": "2026-12-05T04:32:17",
+  "n_sessions": 3,
+  "n_tasks": 2,
+  "n_replayed": 2,
+  "baseline_score": 1.0,
+  "candidate_score": 1.0,
+  "accepted": false,
+  "gate_action": "reject",
+  "holdout_leaked": false,
+  "no_edits_reason": "",
+  "edits": [],
+  "rejected_edits": [
+    {
+      "target": "skill",
+      "op": "add",
+      "content": "Complete every explicitly authorized stage of a workflow, including requested fixes, validation, integration, and deployment; do not stop at review findings or a plan while executable work remains.",
+      "anchor": "",
+      "rationale": "Prevents partial completion of requests that require action beyond review."
+    },
+    {
+      "target": "skill",
+      "op": "add",
+      "content": "Review the actual changes against the target branch, fix in-scope defects, and run required project checks on the final changes before merging. Treat unresolved blocking findings or failed checks as blockers.",
+      "anchor": "",
+      "rationale": "Connects review findings to verified remediation before integration."
+    },
+    {
+      "target": "skill",
+      "op": "add",
+      "content": "Verify that merged changes reached the requested branch and that deployment runs the intended revision through the application's real entry point. Claim only verified outcomes and identify any unfinished stage and its concrete blocker.",
+      "anchor": "",
+      "rationale": "Prevents attempted merges or deployments from being reported as completed delivery."
+    }
+  ],
+  "unmatched_edits": [],
+  "skill_groups": [],
+  "tokens_used": 9992,
+  "notes": [],
+  "gate_no_regression": false,
+  "gate_trials": [
+    {
+      "target": "skill",
+      "baseline_score": 1.0,
+      "candidate_score": 1.0,
+      "accepted": false,
+      "blocked_by_regression": false,
+      "task_deltas": [
+        {
+          "task_id": "llm_f217d6cd32d7",
+          "tags": [
+            "mined:llm"
+          ],
+          "baseline_score": 1.0,
+          "candidate_score": 1.0,
+          "status": "unchanged",
+          "scores_are_finite": true
+        }
+      ]
+    },
+    {
+      "target": "final",
+      "baseline_score": 1.0,
+      "candidate_score": 1.0,
+      "accepted": false,
+      "blocked_by_regression": false,
+      "task_deltas": [
+        {
+          "task_id": "llm_f217d6cd32d7",
+          "tags": [
+            "mined:llm"
+          ],
+          "baseline_score": 1.0,
+          "candidate_score": 1.0,
+          "status": "unchanged",
+          "scores_are_finite": true
+        }
+      ]
+    }
+  ]
+}

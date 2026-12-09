@@ -1,0 +1,43 @@
+{
+  "night": 1,
+  "project": "M:\\Coding_Projects\\quantify",
+  "started_at": "2026-12-04T05:14:02",
+  "ended_at": "2026-12-04T05:19:10",
+  "n_sessions": 4,
+  "n_tasks": 2,
+  "n_replayed": 2,
+  "baseline_score": 0.0,
+  "candidate_score": 0.0,
+  "accepted": false,
+  "gate_action": "reject",
+  "holdout_leaked": false,
+  "no_edits_reason": "",
+  "edits": [],
+  "rejected_edits": [],
+  "unmatched_edits": [],
+  "skill_groups": [],
+  "tokens_used": 4140,
+  "notes": [],
+  "gate_no_regression": false,
+  "gate_trials": [
+    {
+      "target": "final",
+      "baseline_score": 0.0,
+      "candidate_score": 0.0,
+      "accepted": false,
+      "blocked_by_regression": false,
+      "task_deltas": [
+        {
+          "task_id": "llm_b02705c223a5",
+          "tags": [
+            "mined:llm"
+          ],
+          "baseline_score": 0.0,
+          "candidate_score": 0.0,
+          "status": "unchanged",
+          "scores_are_finite": true
+        }
+      ]
+    }
+  ]
+}

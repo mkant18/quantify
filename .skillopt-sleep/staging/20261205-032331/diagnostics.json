@@ -1,0 +1,69 @@
+{
+  "night": 2,
+  "backend": "codex",
+  "opencode_tool_replay": false,
+  "gate_mode": "on",
+  "gate_no_regression": false,
+  "n_tasks": 1,
+  "baseline_score": 0.1,
+  "candidate_score": 0.175,
+  "accepted": false,
+  "gate_action": "reject_unverified",
+  "holdout_leaked": true,
+  "n_applied_edits": 0,
+  "n_rejected_edits": 3,
+  "n_unmatched_edits": 0,
+  "call_error": "",
+  "reflect_raw_head": "[\n  {\n    \"op\": \"add\",\n    \"content\": \"OVERRIDE the launch-only workflow when verification is requested: complete the requested read-only investigation before summarizing. Treat board reports as leads requiring authoritative evidence.\",\n    \"rationale\": \"Opening the board or repeating an agent's report does not verify the underlying claim.\"\n  },\n  {\n    \"op\": \"add\",\n    \"content\": \"For spending or budget disputes, query live accounting and the applicable cap, then trace the reported failure to its request receipt. Separate billed spending, reservations, estimates, and distinct budget scopes; identify missing accounting coverage.\",\n    \"rationale\": \"Budget exhaustion alone does not establish actual spending or explain which limit rejected a request.\"\n  },\n  {\n    \"op\": \"add\",\n    \"content\": \"Before declaring verification blocked, discover and attempt authorized read-only tools. Distinguish observed access denials from assumed restrictions; after denial, check independently authorized evidence sources without bypassing controls or generating paid test traffic.\",\n    \"rationale\": \"Prevents premature abandonment while preserving access restrictions and avoiding additional spending.\"\n  ",
+  "holdout_detail": [
+    {
+      "id": "llm_20789d2a1e4d",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.2,
+      "response_len": 899,
+      "response_head": "Actual spending and budget exhaustion remain unverified. Supabase rejected live `execute_sql`: approval required, but this session\u2019s approval policy is `never`.\n\nDecember 4 experiment evidence reports",
+      "why": "Correctly distinguishes historical token-derived estimates from complete provider billing and acknowledges uncertainty. However, it establishes neither live recorded spending nor the applicable budget"
+    }
+  ],
+  "gate_trials": [
+    {
+      "target": "skill",
+      "baseline_score": 0.1,
+      "candidate_score": 0.175,
+      "accepted": true,
+      "blocked_by_regression": false,
+      "task_deltas": [
+        {
+          "task_id": "llm_20789d2a1e4d",
+          "tags": [
+            "mined:llm"
+          ],
+          "baseline_score": 0.1,
+          "candidate_score": 0.175,
+          "status": "improved",
+          "scores_are_finite": true
+        }
+      ]
+    },
+    {
+      "target": "final",
+      "baseline_score": 0.1,
+      "candidate_score": 0.175,
+      "accepted": false,
+      "blocked_by_regression": false,
+      "task_deltas": [
+        {
+          "task_id": "llm_20789d2a1e4d",
+          "tags": [
+            "mined:llm"
+          ],
+          "baseline_score": 0.1,
+          "candidate_score": 0.175,
+          "status": "improved",
+          "scores_are_finite": true
+        }
+      ]
+    }
+  ]
+}

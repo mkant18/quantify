@@ -1,0 +1,69 @@
+{
+  "night": 1,
+  "backend": "codex",
+  "opencode_tool_replay": false,
+  "gate_mode": "on",
+  "gate_no_regression": false,
+  "n_tasks": 1,
+  "baseline_score": 0.275,
+  "candidate_score": 0.275,
+  "accepted": false,
+  "gate_action": "reject",
+  "holdout_leaked": true,
+  "n_applied_edits": 0,
+  "n_rejected_edits": 3,
+  "n_unmatched_edits": 0,
+  "call_error": "",
+  "reflect_raw_head": "[\n  {\n    \"op\": \"add\",\n    \"content\": \"For review-and-deploy requests, track review, merge status, redeployment, and live verification separately. An already-merged PR does not complete the remaining work; continue all authorized steps.\",\n    \"rationale\": \"Prevents reporting existing merge status as fulfillment of a request that also requires redeployment.\"\n  },\n  {\n    \"op\": \"add\",\n    \"content\": \"When review finds a regression, verify whether it affects the deployment candidate and explain whether it blocks release. Resolve it within authorized scope, or identify the concrete blocker and remaining work.\",\n    \"rationale\": \"Makes review findings actionable instead of allowing a finding alone to end the workflow.\"\n  },\n  {\n    \"op\": \"add\",\n    \"content\": \"After a requested redeployment, confirm a new successful deployment of the intended commit, open the production URL, and exercise the affected user flow. Report the URL and observed verification results; claim completion only for verified outcomes.\",\n    \"rationale\": \"Requires evidence of both redeployment and working production behavior.\"\n  }\n]",
+  "holdout_detail": [
+    {
+      "id": "task_b7a4c741478a",
+      "reference_kind": "none",
+      "hard": 0.0,
+      "soft": 0.55,
+      "response_len": 849,
+      "response_head": "[PR #1](https://github.com/mkant18/quantify/pull/1) was already merged into `main` as `128394f`.\n\nReview found a **P2 regression**, still present on current `main`: [`api/repo.py:564`](https://github.",
+      "why": "Provides a concrete, actionable review finding and confirms PR #1 was already merged. However, the requested Vercel redeployment was not completed, and fresh tests could not run. Blockers and verifica"
+    }
+  ],
+  "gate_trials": [
+    {
+      "target": "skill",
+      "baseline_score": 0.275,
+      "candidate_score": 0.25,
+      "accepted": false,
+      "blocked_by_regression": false,
+      "task_deltas": [
+        {
+          "task_id": "task_b7a4c741478a",
+          "tags": [
+            "tools:exec+js+wait"
+          ],
+          "baseline_score": 0.275,
+          "candidate_score": 0.25,
+          "status": "regressed",
+          "scores_are_finite": true
+        }
+      ]
+    },
+    {
+      "target": "final",
+      "baseline_score": 0.275,
+      "candidate_score": 0.275,
+      "accepted": false,
+      "blocked_by_regression": false,
+      "task_deltas": [
+        {
+          "task_id": "task_b7a4c741478a",
+          "tags": [
+            "tools:exec+js+wait"
+          ],
+          "baseline_score": 0.275,
+          "candidate_score": 0.275,
+          "status": "unchanged",
+          "scores_are_finite": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 """The applicability gate is asked APPLICABILITY_SAMPLES times and pooled, so one stray answer cannot flip a finding."""
 import json
+import os
+import subprocess
+import sys
+from pathlib import Path
 
 import pytest
 
@@ -93,6 +97,52 @@ def test_majority_breaks_a_tie_in_mean_probability():
     b = dict(a, choice="not_applicable")
     c = {"choice": "insufficient_context", "probabilities": dict(a["probabilities"])}
     assert pooled([a, b, c], LABELS)["choice"] == "not_applicable"
+
+
+def test_pooled_rejects_a_surplus_probability_key():
+    # The extra key keeps the total at 1.0, so only the key-set check can reject this sample.
+    sample = {"choice": "assessable", "probabilities": {**answer("assessable", .6)["probabilities"], "maybe": 0.0}}
+    assert sum(sample["probabilities"].values()) == pytest.approx(1)
+    with pytest.raises(ValueError, match="probability keys"):
+        pooled([sample], LABELS)
+
+
+def test_pooled_output_keys_are_sorted_and_hash_seed_independent():
+    out = pooled([answer("assessable", .6)], LABELS)
+    assert list(out["probabilities"]) == sorted(LABELS)
+    assert list(out["votes"]) == sorted(LABELS)
+    # A fresh interpreter per seed makes the check independent of this process's hash order.
+    script = '''
+import json
+from pipeline.defects import pooled
+
+labels = {"not_applicable", "insufficient_context", "assessable"}
+sample = {"choice": "assessable", "probabilities": {"not_applicable": 0.2, "insufficient_context": 0.2, "assessable": 0.6}}
+out = pooled([sample], labels)
+print(json.dumps([list(out["probabilities"]), list(out["votes"])]))
+'''
+    root = Path(__file__).resolve().parents[2]
+    for seed in ("0", "1", "2", "3"):
+        done = subprocess.run([sys.executable, "-B", "-c", script], capture_output=True, text=True, check=False, timeout=60,
+                              cwd=root, env={**os.environ, "PYTHONHASHSEED": seed})
+        assert done.returncode == 0, done.stderr
+        assert json.loads(done.stdout) == [sorted(LABELS), sorted(LABELS)]
+
+
+def test_raw_samples_keep_each_original_answer(registry):
+    script = [answer("not_applicable", .9), answer("insufficient_context", .6), answer("assessable", .8)]
+    _, result = run(registry, script)
+    stage = result["raw"][0]
+    assert [sample["q0"] for sample in stage["samples"]] == script
+    assert stage["samples"][2]["q0"]["probabilities"]["assessable"] == .8
+    assert all(stage["answers"]["q0"] is not sample["q0"] for sample in stage["samples"])
+
+
+def test_zero_samples_is_not_treated_as_the_default(registry):
+    det = DefectDetector(Client([]), registry)
+    with pytest.raises(ValueError, match="no samples to pool"):
+        det.ask_pooled({}, {"q0": {"type": "choice", "criteria": list(LABELS)}}, samples=0)
+    assert det.client.calls == 0
 
 
 @pytest.mark.parametrize("bad", [

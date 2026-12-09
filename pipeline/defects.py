@@ -78,14 +78,16 @@ def selected(answer: dict, allowed: set[str]) -> tuple[str, float]:
 
 def pooled(samples: list[dict], allowed: set[str], tie_order=GATE_TIE_ORDER) -> dict:
     """Validate every sample, then return one answer whose probabilities are the per-label means
-    and whose choice is the label with the highest mean (ties: majority of choices, then tie_order)."""
+    and whose choice is the label with the highest mean (ties: majority of choices, then tie_order).
+    Keys are emitted in sorted label order so the output does not depend on set iteration order."""
     if not samples:
         raise ValueError("no samples to pool")
     picks = [selected(s, allowed)[0] for s in samples]
-    mean = {label: sum(float(s["probabilities"][label]) for s in samples) / len(samples) for label in allowed}
+    labels = tuple(sorted(allowed))
+    mean = {label: sum(float(s["probabilities"][label]) for s in samples) / len(samples) for label in labels}
     rank = {label: i for i, label in enumerate(tie_order)}
-    best = max(allowed, key=lambda label: (round(mean[label], 9), picks.count(label), -rank.get(label, len(rank))))
-    return {"choice": best, "probabilities": mean, "votes": {label: picks.count(label) for label in allowed}}
+    best = max(labels, key=lambda label: (round(mean[label], 9), picks.count(label), -rank.get(label, len(rank))))
+    return {"choice": best, "probabilities": mean, "votes": {label: picks.count(label) for label in labels}}
 
 
 class DefectDetector:
@@ -146,8 +148,10 @@ class DefectDetector:
         return answers
 
     def ask_pooled(self, state, questions, samples=None):
-        """Ask the same choice questions `samples` times and pool each question's answers."""
-        runs = [self.ask(state, questions) for _ in range(samples or APPLICABILITY_SAMPLES)]
+        """Ask the same choice questions `samples` times and pool each question's answers.
+
+        `samples=0` asks nothing and pooling raises, rather than silently falling back to the default."""
+        runs = [self.ask(state, questions) for _ in range(APPLICABILITY_SAMPLES if samples is None else samples)]
         pooled_answers = {k: pooled([r[k] for r in runs], set(questions[k]["criteria"])) for k in questions}
         return pooled_answers, runs
 

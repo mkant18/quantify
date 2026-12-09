@@ -1,0 +1,7 @@
+4:54:36 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+
+  VITE v8.4.1  ready in 1325 ms
+
+  ➜  Local:   http://127.0.0.1:5176/
+  ➜  press h + enter to show help
+6:15:22 AM [vite] (client) hmr update /src/App.tsx, /src/components/GraphView.tsx, /src/components/HowToUse.tsx, /src/components/FlagCard.tsx

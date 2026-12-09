@@ -1,0 +1,8 @@
+{
+  "candidate": "278df938d00d044e023f49122a1caefd57db35a2",
+  "fault": "missing_index",
+  "fault_server_sha256": "8f836fc62a45287ecf626476d51e16f4dd8d7f3f6c1f380d52d67be87452283c",
+  "manifest_sha256": "947e8d2dab2d07e1cd55d9798f89fc5b849c73c2501d4d552c6f47f0540c5ebd",
+  "policy": "qwen_joint",
+  "port": 8877
+}

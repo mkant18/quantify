@@ -1,0 +1,34 @@
+{
+  "scoring_limit": "Scores are ranking evidence, not calibrated legal probabilities",
+  "resources": "Only 1697 MiB GPU free at initial inventory. Preserve apps; CPU child processes and serialized model work unless subsequently verified memory permits.",
+  "models": [
+    {
+      "snapshot_bytes": 2293242108,
+      "cached_files": 6,
+      "name": "models--BAAI--bge-reranker-v2-m3",
+      "license": "Apache-2.0 per official model card checked 2026-12-04",
+      "source": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
+      "weight_files": [
+        {
+          "name": "model.safetensors",
+          "bytes": 2271071852
+        }
+      ]
+    },
+    {
+      "snapshot_bytes": 1207471291,
+      "cached_files": 11,
+      "name": "models--Qwen--Qwen3-Reranker-0.6B",
+      "license": "Apache-2.0 per official model card checked 2026-12-04",
+      "source": "https://huggingface.co/Qwen/Qwen3-Reranker-0.6B",
+      "weight_files": [
+        {
+          "name": "model.safetensors",
+          "bytes": 1191588280
+        }
+      ]
+    }
+  ],
+  "precondition": "Run simple acceptance first; investigate one reranker only when candidate recall is adequate but discrimination fails",
+  "new_downloads": 0
+}

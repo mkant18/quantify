@@ -1,0 +1,13 @@
+INFO:     Started server process [56860]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8875 (Press CTRL+C to quit)
+INFO:     127.0.0.1:61427 - "POST /score HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:61427 - "POST /score HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:61427 - "POST /score HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:61427 - "POST /analyze HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:61427 - "POST /analyze HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:61439 - "OPTIONS /score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61439 - "POST /score HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:61439 - "OPTIONS /analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61440 - "POST /analyze HTTP/1.1" 503 Service Unavailable

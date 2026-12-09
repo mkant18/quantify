@@ -1,0 +1,10 @@
+{
+  "input": "wd_009",
+  "input_sha256": "7138d2b5a768052e71a1191ba468421d777acfb177d8a46690c71cb6921bfd26",
+  "source_sha256": "564f9c88038aa0db1854e067756c6cad622cf184bbc410c8e4cf03b8f43eff73",
+  "manifest_sha256": "ef7c7026705d3e5c4620eccd8efd7c0c882a8cb977af40be42bcf7f2adedea67",
+  "endpoints": [
+    "/score"
+  ],
+  "purpose": "exposed family/reference trust presentation"
+}

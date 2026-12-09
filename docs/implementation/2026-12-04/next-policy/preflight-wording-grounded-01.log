@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "M:\Coding_Projects\quantify\.worktrees\substantial-improvement\eval\preflight.py", line 297, in <module>
+    print(freeze(args.run, args.split, args.ids.split(",") if args.ids else [], list(ae.parse_modes(args.modes)),
+          ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 args.policy, args.index))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "M:\Coding_Projects\quantify\.worktrees\substantial-improvement\eval\preflight.py", line 251, in freeze
+    manifest = snapshot(split, ids, modes, policy, index, directory)
+  File "M:\Coding_Projects\quantify\.worktrees\substantial-improvement\eval\preflight.py", line 234, in snapshot
+    raise ValueError("grounded run inputs must be committed")
+ValueError: grounded run inputs must be committed

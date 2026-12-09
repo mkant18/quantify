@@ -1,0 +1,627 @@
+{
+  "schema": 1,
+  "scope": "Canonical Git blob bytes of wording evidence; this manifest excludes itself. Raw working-tree custody/source hashes remain separately bound by the challenge locks.",
+  "application_commit": "e355a47e1e3d955f1c6fba1df1efa2765581ead7",
+  "entries": {
+    "docs/evidence/2026-12-04-wording/.gitignore": {
+      "git_blob_oid": "ffdda30e1039941733a2c8f8957a42ea1b483fe8",
+      "sha256": "57b0b51862b7a50c92e6ebbddbf7ed604b0ec38ce4b90f28f43c65ad42b26bc7",
+      "bytes": 32
+    },
+    "docs/evidence/2026-12-04-wording/AUTHORING-LEDGER.md": {
+      "git_blob_oid": "552fd4deab101e992a578d5a5fd0a65399202aa6",
+      "sha256": "00f669292a9be866b90aa0793621c27775893a40e126ae35205c119cab129343",
+      "bytes": 6315
+    },
+    "docs/evidence/2026-12-04-wording/EVAL-REVIEW.md": {
+      "git_blob_oid": "4d07c01e1461b47bd6cf473882e7f19421e9c524",
+      "sha256": "282ebbd09c71f81b46dff7328565ac620f3056a9164f767c29ff76e2217311e7",
+      "bytes": 1910
+    },
+    "docs/evidence/2026-12-04-wording/FINAL-REVIEW.md": {
+      "git_blob_oid": "2e8fd84865d6166b0aa807fad9c0689ea5922ad9",
+      "sha256": "2a285e1ab3f27024f5816833d8401e7b9bd916a034643460ef6f287dda88f53c",
+      "bytes": 6603
+    },
+    "docs/evidence/2026-12-04-wording/PROTOCOL.md": {
+      "git_blob_oid": "96f790904904b2e3edbcd9f04a0001671e1605f2",
+      "sha256": "489f81afca3fa5b046898b4653ee3e17c0f63e0e3f73679674c4b86388ced8db",
+      "bytes": 4373
+    },
+    "docs/evidence/2026-12-04-wording/REPAIR.md": {
+      "git_blob_oid": "6777226025dc5e1afb6e1f196bfe1e6f59e54cb5",
+      "sha256": "09234c1109006da5f485fef3332faaaa0524e7c4d88e14d1e5ad6f5a95194b12",
+      "bytes": 3251
+    },
+    "docs/evidence/2026-12-04-wording/REPORT.md": {
+      "git_blob_oid": "2bae098f04e80338ee45c23168ff7c703a4d5362",
+      "sha256": "552d719e04f6f1c9f56a9a25ce7bde611eb5477da5fe768fc16d5de353c2c007",
+      "bytes": 13728
+    },
+    "docs/evidence/2026-12-04-wording/REPRODUCE.md": {
+      "git_blob_oid": "86c185e3925ca71a9745c1abe0d33209f801c175",
+      "sha256": "b938920c76c1dd57dfb5bf97dbb5bfb8cbe9830d6242fd7e409e6aaaf40ae0d6",
+      "bytes": 7160
+    },
+    "docs/evidence/2026-12-04-wording/SELECTION-DECISION.md": {
+      "git_blob_oid": "008db8f307bb285aee0d72faccf2f2a7798be56f",
+      "sha256": "59aa8f3ce1eec59c8abba2730287a0bc560a8801c9595a39f8d94b77cb8d88e0",
+      "bytes": 3526
+    },
+    "docs/evidence/2026-12-04-wording/SELECTION-REVIEW.md": {
+      "git_blob_oid": "dc9ea4ceffe3cc785bad9f795029e5258a55f542",
+      "sha256": "3bf018ed106526e4e4fbf3444af4e03889f063bd7263a5627917636a1263b82f",
+      "bytes": 4565
+    },
+    "docs/evidence/2026-12-04-wording/browser-visible-journey.json": {
+      "git_blob_oid": "77174fa04e0d94fc8bcc4e3185de46d6202f14e9",
+      "sha256": "273a9a5aa5c964ebe13421970b2d6d45f3b9c37d79c97c939effd65e97d9e6c6",
+      "bytes": 1036
+    },
+    "docs/evidence/2026-12-04-wording/browser-wording-1440.png": {
+      "git_blob_oid": "8ecdb0e90b59c45ce6a2c1c3294b84b8744e9e96",
+      "sha256": "7c7911595432e59311308aab9e5dd0344ea8d5d90aeccbee3cf32d1350115428",
+      "bytes": 306801
+    },
+    "docs/evidence/2026-12-04-wording/browser-wording-375.png": {
+      "git_blob_oid": "2a65841a83f2268f59f948cc8f23d41508effc61",
+      "sha256": "9b4d7dca4be93dd472e3e9a8acccf7f276f49a3b0c990d71f040c1d4add7322b",
+      "bytes": 318532
+    },
+    "docs/evidence/2026-12-04-wording/browser-wording.json": {
+      "git_blob_oid": "83283e5c13cd37942efa88e0774c118ed27a52c4",
+      "sha256": "1c29d0d2d77596301670b32926f4fec5d6080aa8be03098af43e06614b072053",
+      "bytes": 64432
+    },
+    "docs/evidence/2026-12-04-wording/browser-wording.log": {
+      "git_blob_oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "docs/evidence/2026-12-04-wording/budget.json": {
+      "git_blob_oid": "193be8403d284b4a45af65f2a03924e73c2f2b2c",
+      "sha256": "82b0a56fc4298f7ae1f38a78e10d2d44d5ddb6a6017f43578ddd28670305fd8a",
+      "bytes": 1584
+    },
+    "docs/evidence/2026-12-04-wording/bundled-model-copy.json": {
+      "git_blob_oid": "5bfc174154ded49a29a9c1db5f9e835347cb65c8",
+      "sha256": "0f93322db5ad4154763670e16a2c5021dfcf00b8b0394587fe70e1313fc88d37",
+      "bytes": 1044
+    },
+    "docs/evidence/2026-12-04-wording/challenge-baseline.started": {
+      "git_blob_oid": "fc3a0756e3d31bfb482b76e5b946381f126f6750",
+      "sha256": "5fecc785bbf7439483a2d7c8bff29bd159f002b4e8753fb9315d16a459b64c8c",
+      "bytes": 83
+    },
+    "docs/evidence/2026-12-04-wording/challenge-candidate.started": {
+      "git_blob_oid": "fc3a0756e3d31bfb482b76e5b946381f126f6750",
+      "sha256": "5fecc785bbf7439483a2d7c8bff29bd159f002b4e8753fb9315d16a459b64c8c",
+      "bytes": 83
+    },
+    "docs/evidence/2026-12-04-wording/challenge-freeze.log": {
+      "git_blob_oid": "5372eee6afdceec51a1ee1464f42977314815ccb",
+      "sha256": "5968a2c838975b1cb4a66c2d2036eeb4495b1ac7b43edb3700ff7effffc30958",
+      "bytes": 251
+    },
+    "docs/evidence/2026-12-04-wording/challenge-lock-repaired.json": {
+      "git_blob_oid": "14b8d9628c23d08b557d4131bb7ff89bddba69c6",
+      "sha256": "6458b8d9fc7d08379bf81c8112ffaffaab9f9e0a64925ab01f17219961a3e1a5",
+      "bytes": 87604
+    },
+    "docs/evidence/2026-12-04-wording/challenge-lock.json": {
+      "git_blob_oid": "7c3c9bd5afeee73a7e571f62acb834d7e309c391",
+      "sha256": "51b414bbcb31e4f131036484859e2a8636cff1d4c289a73ef1bdec80693b1820",
+      "bytes": 86221
+    },
+    "docs/evidence/2026-12-04-wording/challenge-refreeze.log": {
+      "git_blob_oid": "61cf8ae4ddc9981cf99e77c8930876638156f2e7",
+      "sha256": "ad0e98ea198b503278deeeb592083fe55f4b1dd9bc776ce644b33a4b975dc3ce",
+      "bytes": 499
+    },
+    "docs/evidence/2026-12-04-wording/challenge-resume-history.json": {
+      "git_blob_oid": "8d57605347d60b70da7ccaf1963f7363247612d4",
+      "sha256": "90d57714bc0f3ca2c5a356a5b5419c69d3e5f08f734532598bd56ae636bbb9a6",
+      "bytes": 1704
+    },
+    "docs/evidence/2026-12-04-wording/challenge-resumed.started": {
+      "git_blob_oid": "bd154fd5195565f4e44762c61b1a546cee73b821",
+      "sha256": "5f4446743baa4313309ec873e3f7c0d8a8ea51a54a29ba806be7adaba135fd3f",
+      "bytes": 261
+    },
+    "docs/evidence/2026-12-04-wording/challenge.started": {
+      "git_blob_oid": "d50b761cbdbf8e86f6f1c7d0bd1f0bc8e641d07c",
+      "sha256": "7a5029463f6670d27ec435e3b7f939f25cab1390a048621d7f16285497a04e5e",
+      "bytes": 169
+    },
+    "docs/evidence/2026-12-04-wording/checkout-byte-repair.json": {
+      "git_blob_oid": "9c96cb38a99f9bbdb57c1071a7ff30b07f7eddee",
+      "sha256": "bb193a82a80879843b7c6d19e15954f4fe236a02aef5fc1cf1eec041e4f9219e",
+      "bytes": 931
+    },
+    "docs/evidence/2026-12-04-wording/comparison-exposed-dev-v2.json": {
+      "git_blob_oid": "f583894c28a0438bacc2bd39e572f6a2b07337df",
+      "sha256": "e7b1fcc60abe555b64cbade863db601b8a4e1dc02d8089ce1e70910e4a0b1c61",
+      "bytes": 49227
+    },
+    "docs/evidence/2026-12-04-wording/comparison-exposed-dev.json": {
+      "git_blob_oid": "3ed06dea1715e5b26c98fa728fb687033c00d5f5",
+      "sha256": "f973d425be16064a96a8f111cd29d8e5d05a43439fb4c2b3cc88445908d740f5",
+      "bytes": 49652
+    },
+    "docs/evidence/2026-12-04-wording/comparison-exposed-val-v2.json": {
+      "git_blob_oid": "aa68b0443115ba15b59b1796694a0e212744b12c",
+      "sha256": "67cdd4913b8efc609bc73c6c53434f8b0c7906420b7e8ceb8448cdb00152f51e",
+      "bytes": 46439
+    },
+    "docs/evidence/2026-12-04-wording/comparison-exposed-val.json": {
+      "git_blob_oid": "c5f7f4531b35a75b12e97736171767c031032add",
+      "sha256": "6ab57745483ad5d75242e01c882d2f7005b234fa4711e23d0b7e30bf6accaf20",
+      "bytes": 46435
+    },
+    "docs/evidence/2026-12-04-wording/dev-matrix.json": {
+      "git_blob_oid": "53c63f0710062f6c8d186a1031c5176dac78cae5",
+      "sha256": "19690ff5a0fb4b0c8305f8f87e64c42611494f894da240b15f7b389099682398",
+      "bytes": 393951
+    },
+    "docs/evidence/2026-12-04-wording/diagnose_retrieval.py": {
+      "git_blob_oid": "171fec9b9f9fd1613ff3a7fe858d697d51c7c0f1",
+      "sha256": "c505123044faf0938e11367448ef7ecc42ac2023b742cc39de9b75e6c0581ba0",
+      "bytes": 11217
+    },
+    "docs/evidence/2026-12-04-wording/diagnosis.md": {
+      "git_blob_oid": "33fe1dca76a36b0ebeabe1f9e744fa45edced662",
+      "sha256": "3ca632922de28acbefe2baf7c118551664b2507a35e5873ee44a4238625f9434",
+      "bytes": 6245
+    },
+    "docs/evidence/2026-12-04-wording/eval-design.md": {
+      "git_blob_oid": "52813946029146e9f0ab88fe00087f974d2afb4a",
+      "sha256": "d45a1a793400f0583cf7bc7d6421d9e5bf4975f64ed4c75c3712cf400917425b",
+      "bytes": 5784
+    },
+    "docs/evidence/2026-12-04-wording/exposed-baseline-dev.json": {
+      "git_blob_oid": "5e9c6ae1b4cae2ab00c08a314d0983cfb2cccda9",
+      "sha256": "ac367f58b3f1e5ce7555fd13f44ee61ba1fbd8ff5a532fc6f3975e1c6a50c36b",
+      "bytes": 5402511
+    },
+    "docs/evidence/2026-12-04-wording/exposed-baseline-dev.log": {
+      "git_blob_oid": "e557fd7855bc0ad16d364c57c80eadf9b28c8817",
+      "sha256": "dff3920f58dae49951d104fe4251ba85500e8616e71c2c40aff6fc8aa238fb4c",
+      "bytes": 1052
+    },
+    "docs/evidence/2026-12-04-wording/exposed-baseline-val.json": {
+      "git_blob_oid": "8c85e4d212a5db97164fd6eb04a5b9b7e664da72",
+      "sha256": "a3d546bd3bd44593542cbbcb4ffd55d97f84248663bc29ebc98f8aa88cb909f6",
+      "bytes": 1906338
+    },
+    "docs/evidence/2026-12-04-wording/exposed-baseline-val.log": {
+      "git_blob_oid": "efb352a5ea9e70f9dd18b7887d1d2583a94b2c72",
+      "sha256": "6e005cbbd1f554396129df4058d70e4aae63859f1548c1a7a624c1f7b9b5a8ef",
+      "bytes": 1051
+    },
+    "docs/evidence/2026-12-04-wording/exposed-candidate-dev-v2.json": {
+      "git_blob_oid": "734718dd25ec69cd151c2c15d8f91b09e86c3275",
+      "sha256": "b599cc1536b5159bb06c901e86ba9e795e2cdb92e656e563414d589f01603a71",
+      "bytes": 5499679
+    },
+    "docs/evidence/2026-12-04-wording/exposed-candidate-dev-v2.log": {
+      "git_blob_oid": "a59fc25f51f619291d9d54452e9f71f49143a039",
+      "sha256": "3b8ba219b1d12616f788734e87674343b0f855dc01ba816a078657de0688480b",
+      "bytes": 1059
+    },
+    "docs/evidence/2026-12-04-wording/exposed-candidate-dev.json": {
+      "git_blob_oid": "02d1005a53a6457c348c2fc33b5494c29dab49e8",
+      "sha256": "f13462cbbbf716e70be7f9c5485e5cf0e2c676fbdb52491c670b558285d66bbb",
+      "bytes": 5646129
+    },
+    "docs/evidence/2026-12-04-wording/exposed-candidate-dev.log": {
+      "git_blob_oid": "2f9b053aac3507932399da6fe600c24ba702c130",
+      "sha256": "8d4119b9fb7106a87f5072ecdf1719a646d5b124ad7d1e1859dddb47511762a4",
+      "bytes": 1056
+    },
+    "docs/evidence/2026-12-04-wording/exposed-candidate-val-v2.json": {
+      "git_blob_oid": "7c599e781fe0deb8457851b29c63a4463006be79",
+      "sha256": "c1182a8f2e7a55727150ecf5d2a5afc739b89ae338965ca473f55727d058f695",
+      "bytes": 1944062
+    },
+    "docs/evidence/2026-12-04-wording/exposed-candidate-val-v2.log": {
+      "git_blob_oid": "e8fdad053074e092d50e726955a049595b331f16",
+      "sha256": "ca1e9ec93b72042684e47567713ea289218dd0ec109d2db0ef9071dd19fa535a",
+      "bytes": 1058
+    },
+    "docs/evidence/2026-12-04-wording/exposed-candidate-val.json": {
+      "git_blob_oid": "8025795458896016509dc749553e01ff12bf02ac",
+      "sha256": "7d832cc4a34a3c3e70bf39f2e02b7eaba10e546f294df6df81542e10bf70c421",
+      "bytes": 1978202
+    },
+    "docs/evidence/2026-12-04-wording/exposed-candidate-val.log": {
+      "git_blob_oid": "3d9f6a9a7225354922612028d67aa7fd272de77c",
+      "sha256": "27ccc4ae5024aee1efb4214cf175f055379439df4ac2863015bbf1f793ae078c",
+      "bytes": 1055
+    },
+    "docs/evidence/2026-12-04-wording/integrity-verification.json": {
+      "git_blob_oid": "c1bc9b94b279c27e751d9a87b86049d822370013",
+      "sha256": "131205105d571808771a8a223614c19523ca8a3b0ffcfdeb719ce539ee65b4c2",
+      "bytes": 896
+    },
+    "docs/evidence/2026-12-04-wording/paired-challenge-resumed-attempts/baseline.json": {
+      "git_blob_oid": "b7ad74bd48170132b2a0a6835486b437320d3a24",
+      "sha256": "10c0b1a05a3660620a354cf39e3480ddd93893262587f69f2ff56321cd608005",
+      "bytes": 604486
+    },
+    "docs/evidence/2026-12-04-wording/paired-challenge-resumed-attempts/baseline.jsonl": {
+      "git_blob_oid": "47d47ac5f14bd34a7c2268b55d435af761d70186",
+      "sha256": "b242ee2966e99b14f37b2f2b279de2ade708ba14d97a9fd98ef64861691e54aa",
+      "bytes": 406802
+    },
+    "docs/evidence/2026-12-04-wording/paired-challenge-resumed-attempts/candidate.json": {
+      "git_blob_oid": "6dfb0a36ab161cecb3e7852ae1472e50a606e972",
+      "sha256": "0cae57af51957b4ce673c0d94d9af6a4d574ca13fd015d33f0f0d4d5c5686901",
+      "bytes": 627991
+    },
+    "docs/evidence/2026-12-04-wording/paired-challenge-resumed-attempts/candidate.jsonl": {
+      "git_blob_oid": "e17eb43a987ce8599307760caba7e4e5811cde50",
+      "sha256": "a4c6a7ae801696c8b7ec34e01c16c1b0b3ece3fcb72d95ca8e456aeb9368e429",
+      "bytes": 421974
+    },
+    "docs/evidence/2026-12-04-wording/paired-challenge-resumed.json": {
+      "git_blob_oid": "3784073e30de222069b50cff0a8cc18a2dba269c",
+      "sha256": "930f157643da1879f19027f953520e436071cb31057049a5a91245cb18e89c78",
+      "bytes": 1361319
+    },
+    "docs/evidence/2026-12-04-wording/paired-challenge-resumed.log": {
+      "git_blob_oid": "56419afacd22afcc8d03a02e8228eaface34ee4d",
+      "sha256": "fd8fe0f3a2e21d16ac3edc7e3b52756ff6596f42132d2f9f0aef3e6a9c7897f4",
+      "bytes": 1991
+    },
+    "docs/evidence/2026-12-04-wording/paired-challenge.log": {
+      "git_blob_oid": "86c6d6d9fb25aae18f9846f773c5c8e892618ee4",
+      "sha256": "0ec6dd304b9436322973ed2296b7e2d32080643ecfc51141210c19a73c80aad4",
+      "bytes": 1012
+    },
+    "docs/evidence/2026-12-04-wording/paired-dev-v1-attempts/baseline.jsonl": {
+      "git_blob_oid": "c46e0f485f21301bb4ab676c4808f6093a0abdcb",
+      "sha256": "de6e238f4da21996bf9878a88559ecb84c799f747d2436aaa8c1898e0ce40d27",
+      "bytes": 311847
+    },
+    "docs/evidence/2026-12-04-wording/paired-dev-v1-attempts/preflight.json": {
+      "git_blob_oid": "5eb9b549827c77e06634b14848a335e2266977ac",
+      "sha256": "d480dfad0da843a082f97e7cf1b7c20d75fa10fb39d6c5df71ea824d4290f502",
+      "bytes": 84715
+    },
+    "docs/evidence/2026-12-04-wording/paired-dev-v1.log": {
+      "git_blob_oid": "85171869e3074567126ca3c18bcbcd0a2ae3a46d",
+      "sha256": "030e61658275635256d76d66d987c6d5ec3727ecc8ca0f66eba21806ea79579e",
+      "bytes": 3610
+    },
+    "docs/evidence/2026-12-04-wording/paired-dev-v2-attempts/baseline.json": {
+      "git_blob_oid": "9f611b5698162ff8fffa85fd601513c26e8ee11a",
+      "sha256": "2ec2f0849d9b5ef637c28510ad739699e1eeb5c9734ec8032bd1cb13baabf5f1",
+      "bytes": 462758
+    },
+    "docs/evidence/2026-12-04-wording/paired-dev-v2-attempts/baseline.jsonl": {
+      "git_blob_oid": "6f0ace3414e24db609eb9ce771f30a8955d401dc",
+      "sha256": "351388f7ad427c0ba12190cf6509639a47691a4e9b421f1cbeefa6b7c261835f",
+      "bytes": 311939
+    },
+    "docs/evidence/2026-12-04-wording/paired-dev-v2-attempts/candidate.json": {
+      "git_blob_oid": "5c7c28904de7f61829eab66f6c295f10adaefafa",
+      "sha256": "08f2453635f7e8395d3a5238a8ea8d80ebbae7d82d0ba3832e59ace3365a2a35",
+      "bytes": 484967
+    },
+    "docs/evidence/2026-12-04-wording/paired-dev-v2-attempts/candidate.jsonl": {
+      "git_blob_oid": "a4b8f916fb6a71e245252308b8efed4ad2bd3d3c",
+      "sha256": "9930e470f789e21b4ae07aeee6148ddefe9872348e46d8e86528e173e34d43ec",
+      "bytes": 324887
+    },
+    "docs/evidence/2026-12-04-wording/paired-dev-v2-attempts/preflight.json": {
+      "git_blob_oid": "475e25608fd89e3159bca8a1be3ea23b6043f708",
+      "sha256": "8ef446d7d1499983174b38724358ad15c0ca45777f9396e9747b4a16a65542c4",
+      "bytes": 84715
+    },
+    "docs/evidence/2026-12-04-wording/paired-dev-v2.json": {
+      "git_blob_oid": "d02cba6ae4246e7c23db355af636c53192be183f",
+      "sha256": "5d47ee32a69526a5146ccc6ca657dd4defcd48e2df67911908af8842c9a63adc",
+      "bytes": 1055887
+    },
+    "docs/evidence/2026-12-04-wording/paired-dev-v3-attempts/baseline.json": {
+      "git_blob_oid": "e92d512c96dc0f40d4008963bdcaa63711dd8a66",
+      "sha256": "36a63fec4c4478ddb3ad6c37bd69449af07bbfb6abe1d8fcd29711f31625da26",
+      "bytes": 462797
+    },
+    "docs/evidence/2026-12-04-wording/paired-dev-v3-attempts/baseline.jsonl": {
+      "git_blob_oid": "6ffe798ad247a5f99e55b5b8ae6819300d15ec10",
+      "sha256": "eaab90348a6c31f5c68677f0a1174cdf815141d52a2a9fbd2071dafda81958b1",
+      "bytes": 311978
+    },
+    "docs/evidence/2026-12-04-wording/paired-dev-v3-attempts/candidate.json": {
+      "git_blob_oid": "6c6e624341a1da546c9d3135d7ac94253cdd925c",
+      "sha256": "0d7ac95f8e0fde26ba9a637e05b32d8904f2694f6e21ec36657a4c61eea2b7a0",
+      "bytes": 494111
+    },
+    "docs/evidence/2026-12-04-wording/paired-dev-v3-attempts/candidate.jsonl": {
+      "git_blob_oid": "8707b055678e8b2ee3e9c2a5b077229e71aae728",
+      "sha256": "dd2d4a99f05a1af3f92a47d5ce0f05dd4ac8b0feac63b6204996a214679bd09c",
+      "bytes": 331933
+    },
+    "docs/evidence/2026-12-04-wording/paired-dev-v3-attempts/preflight.json": {
+      "git_blob_oid": "73600513063a8e441ebab38a0ba3e70e9dbcd8b9",
+      "sha256": "d428f72588861d08e19516ffbc4b26fe7fb576021d383d1f21483edab4158afa",
+      "bytes": 84715
+    },
+    "docs/evidence/2026-12-04-wording/paired-dev-v3.json": {
+      "git_blob_oid": "0020749a35a0bc70ca0d90c083ddfff79ab0e843",
+      "sha256": "80023e7b218868c9d07db72e4de204826d1024c41a4ee2d60fe765fad9b8dd7b",
+      "bytes": 1065321
+    },
+    "docs/evidence/2026-12-04-wording/paired-dev-v3.log": {
+      "git_blob_oid": "00149f4fe8d09a7b006e447f8859e98f6204e646",
+      "sha256": "94e96ae80c85a08058b9004b4d67a6abe23abc2bce2ec5f3a8d24f7efdf797e2",
+      "bytes": 1844
+    },
+    "docs/evidence/2026-12-04-wording/paired-dev-v4-attempts/baseline.json": {
+      "git_blob_oid": "c85d5111fdf8fc53b1f69cd8a1ceb9336b8ed124",
+      "sha256": "6ed2b63391375266f9c26799cd25c61785a2289e3b47158d55e04c03a2d2b8c0",
+      "bytes": 462745
+    },
+    "docs/evidence/2026-12-04-wording/paired-dev-v4-attempts/baseline.jsonl": {
+      "git_blob_oid": "25cc96303c3cbda0dd10d3a841827c7f89b78be8",
+      "sha256": "f2d0146c3e3206843a6815246395c62d274d5a6dc100712bd68996bafa8ca0af",
+      "bytes": 311926
+    },
+    "docs/evidence/2026-12-04-wording/paired-dev-v4-attempts/candidate.json": {
+      "git_blob_oid": "71e1d95df119278fbc2ddcc381eb493820b1c1a8",
+      "sha256": "3a5a81069e2647f8ad7c82488f635ed0ee182f6048e69128da31bf4eb94d4292",
+      "bytes": 483558
+    },
+    "docs/evidence/2026-12-04-wording/paired-dev-v4-attempts/candidate.jsonl": {
+      "git_blob_oid": "e2def187e5e9ebdb2e36b49079dd729c961788e5",
+      "sha256": "1c02e2beb55dc41cbfe17dbaf88d5a9e7e50a0d800b5888309950016506dc3f2",
+      "bytes": 325614
+    },
+    "docs/evidence/2026-12-04-wording/paired-dev-v4-attempts/preflight.json": {
+      "git_blob_oid": "ad71134b8bfc6547ea83acc9e6f98803be44b220",
+      "sha256": "68c2de9d17d6e8324d4f7fc39c1ee37613042165b7ad8579ea15df49e0600beb",
+      "bytes": 84715
+    },
+    "docs/evidence/2026-12-04-wording/paired-dev-v4.json": {
+      "git_blob_oid": "6bc8a4c610ae72e9bb0ba08ff97b0e10437df134",
+      "sha256": "aa45a775e4ed344bcefd4a293107c894f0615e415e47c931183200f6aa3b3ed7",
+      "bytes": 1054195
+    },
+    "docs/evidence/2026-12-04-wording/paired-dev-v4.log": {
+      "git_blob_oid": "dbf42d52fbc3dd9d41ffd6ca5a453c1195689b14",
+      "sha256": "abc7c0c24ff8ddc84c9f07716c29b2d38a523cc2e577fe4b6703a004992eff31",
+      "bytes": 1844
+    },
+    "docs/evidence/2026-12-04-wording/paired-extra-v1-attempts/baseline.json": {
+      "git_blob_oid": "6b576507238ce91156bcb6e9d9bc27ee0c3d4bf1",
+      "sha256": "0625127bfc28ba5756a3753d20a49712bfb7d31378e5ddf73a3037abecbbdc99",
+      "bytes": 212682
+    },
+    "docs/evidence/2026-12-04-wording/paired-extra-v1-attempts/baseline.jsonl": {
+      "git_blob_oid": "545d89ee7c65b5bad65433ce4be7c94cb968fc5a",
+      "sha256": "d0f430fa5b9f9c1142ba5c610e1e0cb46c43c643223140c1d233229d50cc7ef8",
+      "bytes": 148592
+    },
+    "docs/evidence/2026-12-04-wording/paired-extra-v1-attempts/candidate.json": {
+      "git_blob_oid": "d5f06e9c99c06fdc70d9ebcd015a5e824d534e57",
+      "sha256": "31653ebe59b9f9ea63624b0e4efa398b193131b3775db33fc7ed1a75061479a6",
+      "bytes": 222780
+    },
+    "docs/evidence/2026-12-04-wording/paired-extra-v1-attempts/candidate.jsonl": {
+      "git_blob_oid": "87de3dc3cbfa19cbe7cff85d4311d39c99cea8d7",
+      "sha256": "121b6aab1a1544fa7c89a1d415cf6e24e0a781dd26466d79f15ccf54d9314350",
+      "bytes": 154504
+    },
+    "docs/evidence/2026-12-04-wording/paired-extra-v1-attempts/preflight.json": {
+      "git_blob_oid": "475e25608fd89e3159bca8a1be3ea23b6043f708",
+      "sha256": "8ef446d7d1499983174b38724358ad15c0ca45777f9396e9747b4a16a65542c4",
+      "bytes": 84715
+    },
+    "docs/evidence/2026-12-04-wording/paired-extra-v1.json": {
+      "git_blob_oid": "33146a8a680933be098df75183d7f49d5646bd80",
+      "sha256": "8c1511d24c5c386ddafd29d6eea6b57d59dda575d7573e0fa1f8b28eb4c09f01",
+      "bytes": 473211
+    },
+    "docs/evidence/2026-12-04-wording/paired-extra-v1.log": {
+      "git_blob_oid": "5d5b5cb62b3690c256afabb9baacf67bca58734d",
+      "sha256": "969fd2716c8b3bdea9950e34417a98c3600bcc8b8e91e89a42e53f7c1d5daa1d",
+      "bytes": 1846
+    },
+    "docs/evidence/2026-12-04-wording/paired-extra-v2-attempts/baseline.json": {
+      "git_blob_oid": "8eda025215199dc74be512a900ea4ab5443394e7",
+      "sha256": "42efa186a01983ed79d4904d44f12876b2fbce226c06f00ba14708088a1f16d5",
+      "bytes": 212674
+    },
+    "docs/evidence/2026-12-04-wording/paired-extra-v2-attempts/baseline.jsonl": {
+      "git_blob_oid": "ea04a9465f421db42a1dd9d527a7130cf28713f5",
+      "sha256": "72bc1f12f8daa583698f9b7e36df9ff1c8e7bdf1323ad8acbd24e4c0f15d8e88",
+      "bytes": 148584
+    },
+    "docs/evidence/2026-12-04-wording/paired-extra-v2-attempts/candidate.json": {
+      "git_blob_oid": "ffe6f17c716b1b14296f94398ebfa0803134fcdc",
+      "sha256": "a1275ca5e3a639b6a4a19af115d62a40ce15fe9ae710d2a2f61c7d78f699c3b7",
+      "bytes": 222783
+    },
+    "docs/evidence/2026-12-04-wording/paired-extra-v2-attempts/candidate.jsonl": {
+      "git_blob_oid": "99363177a0e2ff96166956e69677e48758d4eb90",
+      "sha256": "2d3fc6515e2932d9ae76fbfe4ae534733289a0b13548adfc4c158d28f0f433f6",
+      "bytes": 154507
+    },
+    "docs/evidence/2026-12-04-wording/paired-extra-v2-attempts/preflight.json": {
+      "git_blob_oid": "73600513063a8e441ebab38a0ba3e70e9dbcd8b9",
+      "sha256": "d428f72588861d08e19516ffbc4b26fe7fb576021d383d1f21483edab4158afa",
+      "bytes": 84715
+    },
+    "docs/evidence/2026-12-04-wording/paired-extra-v2.json": {
+      "git_blob_oid": "535f7adbb01d859e2d6e0898cd2f828ddb52cca4",
+      "sha256": "656e7bc8358c38bdec08eed335f2f4aac49c4157a280dee7f5f2c028082aa21d",
+      "bytes": 473209
+    },
+    "docs/evidence/2026-12-04-wording/paired-extra-v2.log": {
+      "git_blob_oid": "e5667100134a4fb11a8a8f32bf694fd05b1f9cc4",
+      "sha256": "ab59e01f228b31e32025e89c40935c02f1aeb357c64cb5a3f66a9323a2549fe5",
+      "bytes": 1846
+    },
+    "docs/evidence/2026-12-04-wording/paired-extra-v3-attempts/baseline.json": {
+      "git_blob_oid": "d82be090f9b3cb55e03705dee353eb638e13c393",
+      "sha256": "9d97b7d0d5e5e58c231bfb9d57e4ad62207332abdfad2df50d4769900a142cf6",
+      "bytes": 212667
+    },
+    "docs/evidence/2026-12-04-wording/paired-extra-v3-attempts/baseline.jsonl": {
+      "git_blob_oid": "73cb93a53a4ceaca2ef076ee36e034acae206850",
+      "sha256": "002bf5f9d356a2da82a01fce0d97096883db94c07867d5358864f8d4c2a81e4a",
+      "bytes": 148577
+    },
+    "docs/evidence/2026-12-04-wording/paired-extra-v3-attempts/candidate.json": {
+      "git_blob_oid": "398e982ee4f5c10654a89b4c1518454487fbe886",
+      "sha256": "c2fbbfb88a33777cea56ed6b2ff16fb0bf5c8824a032a29d9a02a8bcc8973f61",
+      "bytes": 219055
+    },
+    "docs/evidence/2026-12-04-wording/paired-extra-v3-attempts/candidate.jsonl": {
+      "git_blob_oid": "bfb469385afdc366e0d3e010dd38c3334532cb2f",
+      "sha256": "6b40935c65afcf7d1bf5e47d8bd33427f99af6f9f81b452bf603daaf4fd21313",
+      "bytes": 152255
+    },
+    "docs/evidence/2026-12-04-wording/paired-extra-v3-attempts/preflight.json": {
+      "git_blob_oid": "ad71134b8bfc6547ea83acc9e6f98803be44b220",
+      "sha256": "68c2de9d17d6e8324d4f7fc39c1ee37613042165b7ad8579ea15df49e0600beb",
+      "bytes": 84715
+    },
+    "docs/evidence/2026-12-04-wording/paired-extra-v3.json": {
+      "git_blob_oid": "035163e9c6382307b79f2fa1c98fe4121a3b4c55",
+      "sha256": "5ccd5ca09f7358335dcd98fb5973a4543d26a9da50788b66b497a73ac2c45a44",
+      "bytes": 469283
+    },
+    "docs/evidence/2026-12-04-wording/paired-extra-v3.log": {
+      "git_blob_oid": "ac7f08bc1a8ef587e03eeb4ca79b691e0523b877",
+      "sha256": "5e4ca74587d059eac9c4354769fb30af53cfe240fdc7d16b346b43acb5570f95",
+      "bytes": 1846
+    },
+    "docs/evidence/2026-12-04-wording/preservation-after.json": {
+      "git_blob_oid": "abe883fb4be3ebd064966660c8ec309bed611955",
+      "sha256": "4c494e757ab27a5a1bc746e27ec6e7cc66dd5ffabb60d188d0659715a836f35d",
+      "bytes": 796
+    },
+    "docs/evidence/2026-12-04-wording/preservation-before.json": {
+      "git_blob_oid": "8f79afa7248e13eaad1794f8aff897a453021893",
+      "sha256": "d78b26e5aaecb2ea71eda557617a5ff7c493c52cca55ec89b138f178964d667a",
+      "bytes": 593
+    },
+    "docs/evidence/2026-12-04-wording/pytest-application-final.txt": {
+      "git_blob_oid": "11e041650444cd44e4b095c0d58a654c18630f50",
+      "sha256": "8da3f7beb502c6582e9aefcd71eb2d017cbbb90964eb151e7e3c285832ab5603",
+      "bytes": 501
+    },
+    "docs/evidence/2026-12-04-wording/pytest-application.txt": {
+      "git_blob_oid": "6c74f5b5e1dbf116c894f3a9ebdbc888a133d492",
+      "sha256": "fec2915e7bce486243e03f4cf6a9c51c5cd44d523b569e40019161e5fc74bf41",
+      "bytes": 1244
+    },
+    "docs/evidence/2026-12-04-wording/pytest-evaluator-final.txt": {
+      "git_blob_oid": "4a0826830bfa85743813dea7ff6da20d1f082afa",
+      "sha256": "505f1d3c9795bf6512520aae60f472e91ad3ff5b4224c2f1af157e0cb240a291",
+      "bytes": 99
+    },
+    "docs/evidence/2026-12-04-wording/pytest-evaluator-repaired-final.txt": {
+      "git_blob_oid": "469dbd97e5e351df2cd7188fd583a6d3b0d3baac",
+      "sha256": "67a1ef9dd7f33405be857eb62fa5c3d5ee64e49820f4f0b1697584e237be6f3a",
+      "bytes": 99
+    },
+    "docs/evidence/2026-12-04-wording/pytest-evaluator.txt": {
+      "git_blob_oid": "1949ac8a95b92eab09343842028869f24c2ea275",
+      "sha256": "4465369e22905e2ac991b84e791ebc2f36cf1b585cbbbd4b8d240596089f24f0",
+      "bytes": 18099
+    },
+    "docs/evidence/2026-12-04-wording/pytest-historical-evaluator-repaired.txt": {
+      "git_blob_oid": "c6fd2ce4233beefc8506385a541f041bd5ab19c5",
+      "sha256": "17d41b0ebeab1007f4db5bf35eda710e7e837a0266b277b5cf80aa3907504f88",
+      "bytes": 99
+    },
+    "docs/evidence/2026-12-04-wording/pytest-license-context.txt": {
+      "git_blob_oid": "b0e35013943fbd38ed6f48755b07ca04ed877a00",
+      "sha256": "b5b558ca9b355ec9af7fe8ec6b3fc70b1864b0051a70ff091a18340fa05cfdfb",
+      "bytes": 99
+    },
+    "docs/evidence/2026-12-04-wording/pytest-onnx-repaired.txt": {
+      "git_blob_oid": "425e9653bfbe1ac6c963fda09bde3e2a5b2e0c80",
+      "sha256": "18f46c04e14671be81e081e7cd3910b913bc643549561cc325d37b98e03206e1",
+      "bytes": 98
+    },
+    "docs/evidence/2026-12-04-wording/pytest-precedent-api.txt": {
+      "git_blob_oid": "60ac7be3e4b0e6126d92ec61d15ea3f557da378c",
+      "sha256": "4104d22d5d3f053ff39afc2a8f6d82eff29d36c0b5358cf3cc40ea7641ef5b7c",
+      "bytes": 99
+    },
+    "docs/evidence/2026-12-04-wording/pytest-qualified-scope-v2.txt": {
+      "git_blob_oid": "7c29817303bd861d5a86d5b224b3e4d8c812271d",
+      "sha256": "6c828f2ad53287a85273fe51aea3549857fa864b0fcd71f1354c48e66902e99f",
+      "bytes": 99
+    },
+    "docs/evidence/2026-12-04-wording/pytest-qualified-scope.txt": {
+      "git_blob_oid": "a9958d5d4a2083e7b687dc19bb0d4934e3af9d2f",
+      "sha256": "82b79851cf35f48bdbc898c324a4ed63117db1ecf68e54d413024c5f514a236f",
+      "bytes": 2089
+    },
+    "docs/evidence/2026-12-04-wording/reserved/label_overlay.json": {
+      "git_blob_oid": "53ee8097224c6fb69cc32658d7914c35490a539d",
+      "sha256": "bf9e0f6f15acdda11105b0ee31d5916f9b15620cbb6571bb75fc553f7f5d678b",
+      "bytes": 896
+    },
+    "docs/evidence/2026-12-04-wording/reserved/queries.json": {
+      "git_blob_oid": "27ca62d8e6ccb7779cfad4f4d50405a6f3d4ec0e",
+      "sha256": "5709e0e5e9370f7897a900c44e49272cfe9fc9e50a3ee87aaa9f8b79dce33d20",
+      "bytes": 16116
+    },
+    "docs/evidence/2026-12-04-wording/results-summary.json": {
+      "git_blob_oid": "9b89aef7845fbd932c27d72d9967f06730a9f381",
+      "sha256": "aa894a83d0eb8ef9df0c3320ee5c655346310dd5b168628d6596677052954746",
+      "bytes": 247803
+    },
+    "docs/evidence/2026-12-04-wording/resume-tests-final.txt": {
+      "git_blob_oid": "5b02893393c7727c6b8f15caa982b3deffc5ed4b",
+      "sha256": "59e8569e335e712b7b3689626c19904a7ffef44f3acf7d26c903f91628d214f2",
+      "bytes": 99
+    },
+    "docs/evidence/2026-12-04-wording/resume-tests-initial-failure.txt": {
+      "git_blob_oid": "d1fec42fa62ef7e8f826b8d260bf30742a20d388",
+      "sha256": "5c24e2020bb177dbb7ba9944d27e86bb5d19fa38dd5680e160bea42bdb8e9ce0",
+      "bytes": 640
+    },
+    "docs/evidence/2026-12-04-wording/retrieval-diagnostic.json": {
+      "git_blob_oid": "344b2122d6734c7a8449d8c133eee20c051abf1b",
+      "sha256": "beca2f465d0d9306d7db714045dc0b2979de8d2f165234e75f192d98969a5d0f",
+      "bytes": 92077
+    },
+    "docs/evidence/2026-12-04-wording/retrieval-spillover.json": {
+      "git_blob_oid": "c81a3ed3bafec4b0d67a0670fc38801414f14348",
+      "sha256": "1597bfb89d5292b4ef76fc816f8aee57e32ca5c16e6a6ca8d06a52f3f8b73eac",
+      "bytes": 4375
+    },
+    "docs/evidence/2026-12-04-wording/summarize_results.py": {
+      "git_blob_oid": "b36b1afc556cc8e4b7b483c0da2fb62b146b193c",
+      "sha256": "97b4037e1c26a6a9c4745f097afe95a6b9121b5317d4103767f166e19917e487",
+      "bytes": 21445
+    },
+    "docs/evidence/2026-12-04-wording/web-build-final.log": {
+      "git_blob_oid": "0c55ddbcfc89cdf26c57d45b44f52b762f852b6b",
+      "sha256": "9ca1d93b883bfc59ca63d51e2a5adfe05038e67f6e658b3a62baaa651168b873",
+      "bytes": 394
+    },
+    "docs/evidence/2026-12-04-wording/web-build.log": {
+      "git_blob_oid": "abddb292ad65de28f3ba5cdce77bfb33c364af00",
+      "sha256": "475f79bf6dd1129df1bb61a076be82ef2d479d6f84cd93902489551823651892",
+      "bytes": 394
+    },
+    "docs/evidence/2026-12-04-wording/web-lint-final.log": {
+      "git_blob_oid": "da872b94124e08ffc6f61c0da8a165633e9811e9",
+      "sha256": "0bd43e2b580da074963dea1d8a6c1069aabc43e5f79b6092b9178b927f56c800",
+      "bytes": 28
+    },
+    "docs/evidence/2026-12-04-wording/web-lint.log": {
+      "git_blob_oid": "da872b94124e08ffc6f61c0da8a165633e9811e9",
+      "sha256": "0bd43e2b580da074963dea1d8a6c1069aabc43e5f79b6092b9178b927f56c800",
+      "bytes": 28
+    }
+  }
+}

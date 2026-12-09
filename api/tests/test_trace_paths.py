@@ -88,8 +88,8 @@ def out(rec, i=0):
 def test_a_embedding_match_verified(pg):
     a, rec = analyze(pg, CAPTXT)
     assert a["flagged_count"] == 1
-    assert names(rec) == ["segment", "prefilter_floor", "type_model", "family_match", "gate_force_majeure", "gate_typical", "crosscheck",
-                          "gate_weak_and_rejected"]
+    assert names(rec) == ["segment", "prefilter_floor", "type_model", "family_match", "gate_force_majeure", "gate_typical",
+                          "crosscheck", "gate_weak_and_rejected", "precedents", "retrieval_status", "precedent_retrieval"]
     assert step(rec, "family_match")["result"] == "pass" and step(rec, "crosscheck")["status"] == "verified"
     assert step(rec, "crosscheck")["held_out_accuracy"] == 0.894 and step(rec, "gate_typical")["unusual_wording"] is False
     assert out(rec)["flagged"] is True and out(rec)["method"] == "embedding" and out(rec)["abstain_reason"] is None
@@ -100,7 +100,8 @@ def test_a_embedding_match_verified(pg):
 
 def test_a_score_path_records_the_same_steps(pg):
     m, rec = match(pg, CAP[0])
-    assert m and names(rec)[0] == "type_model" and names(rec)[-2:] == ["crosscheck", "gate_weak_and_rejected"]
+    assert m and names(rec)[0] == "type_model"
+    assert names(rec)[-5:] == ["crosscheck", "gate_weak_and_rejected", "precedents", "retrieval_status", "precedent_retrieval"]
     assert rec["path"] == "embedding" and out(rec)["flagged"]
 
 
@@ -117,7 +118,7 @@ def test_c_type_only_without_embedder(pg):
     a, rec = analyze(pg, TYPED)
     assert a["clauses"][0]["flag"]["matching_method"] == "type_only"
     assert rec["path"] == "type_only" and rec["fallback_reason"] == "no_embedder"
-    assert names(rec) == ["segment", "type_model", "family_pick", "crosscheck", "gate_weak_and_rejected"]
+    assert names(rec) == ["segment", "type_model", "family_pick", "crosscheck", "gate_weak_and_rejected", "retrieval_status"]
     assert step(rec, "family_pick")["result"] == "pass" and "family_match" not in names(rec)
     assert out(rec)["method"] == "type_only"
     m, rec = match(pg, TYPED)
@@ -128,7 +129,7 @@ def test_d_keyword_last_resort(pg):
     pg._embedder, pg._encoder = False, False
     a, rec = analyze(pg, CAP[0])
     assert rec["path"] == "keyword" and rec["fallback_reason"] == "no_embedder"
-    assert names(rec) == ["segment", "keyword_match"] and step(rec, "keyword_match")["result"] == "pass"
+    assert names(rec) == ["segment", "keyword_match", "retrieval_status"] and step(rec, "keyword_match")["result"] == "pass"
     assert step(rec, "keyword_match")["clause_type"] == "Cap On Liability"
     assert out(rec)["flagged"] and out(rec)["method"] == "keyword"
     assert "type_model" not in names(rec)
@@ -136,13 +137,15 @@ def test_d_keyword_last_resort(pg):
 
 def test_e_too_short(pg):
     a, rec = analyze(pg, "1. Fees\n" + CAPTXT)
-    assert names(rec, 0) == ["segment"] and step(rec, "segment", 0) == {"step": "segment", "result": "abstain", "why": "too_short"}
+    assert names(rec, 0) == ["segment", "retrieval_status"]
+    assert step(rec, "segment", 0) == {"step": "segment", "result": "abstain", "why": "too_short"}
+    assert a["clauses"][0]["retrieval_status"]["coverage"] == "not_checked"
     assert out(rec, 0)["abstain_reason"] == "too_short" and out(rec, 1)["flagged"]
 
 
 def test_e_below_floor_any_type(pg):
     a, rec = analyze(pg, LUNCH)
-    assert names(rec) == ["segment", "prefilter_floor"]
+    assert names(rec) == ["segment", "prefilter_floor", "precedents", "retrieval_status", "precedent_retrieval"]
     assert step(rec, "prefilter_floor")["why"] == "below_floor_any_type" and out(rec)["abstain_reason"] == "below_floor_any_type"
 
 
@@ -210,8 +213,9 @@ def test_f_rate_limit(pg, monkeypatch):
     assert step(rec, "crosscheck")["reason"] == "rate_limit" and a["flagged_count"] == 1
 
 
-def test_f_over_forty_skip_reason(pg):
+def test_f_over_forty_skip_reason(pg, monkeypatch):
     n = R._MAX_CROSSCHECKS + 1
+    monkeypatch.setattr(R, "_MAX_ANALYZE_CLAUSES", n)
     a, rec = analyze(pg, "\n".join(f"{i}. Cap. {CAP[0]}" for i in range(1, n + 1)))
     assert a["flagged_count"] == n
     last = step(rec, "crosscheck", n - 1)

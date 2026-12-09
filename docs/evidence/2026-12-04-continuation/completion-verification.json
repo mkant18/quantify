@@ -1,0 +1,10 @@
+{
+  "application_sha256": "6ff1ad87eb23cb7edf065be4cf180ed382fe73a2b91513cecd51852b70aa7ac0",
+  "evaluator_sha256": "a8e87b520b88b932a003c9808152447a82f282f68dcd026f40a9873fd52feb7e",
+  "runner_sha256": "b0b372139a1f2130923a13818bab1a0f78873807aa4804aec8999079b30de5d6",
+  "additional_inference_requests": 0,
+  "lock_hash_method": "api_eval.digest parsed JSON, as recorded by final protocol",
+  "baseline_application_unchanged": true,
+  "final_results_and_consumption_markers_match_lock": true,
+  "report_and_reproduction_file_links_exist": true
+}

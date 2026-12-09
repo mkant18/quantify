@@ -1,0 +1,11 @@
+{
+  "count": 120,
+  "construction": "120 numbered sections; each contains exactly 100 neutral tokens; no legal semantics",
+  "upper_bound_chars": 100000,
+  "case": "many_sections",
+  "script_sha256": "efd32830e073353ce30c45b4bab90eba6cc434467686283810e1c771dda2305e",
+  "manifest_sha256": "947e8d2dab2d07e1cd55d9798f89fc5b849c73c2501d4d552c6f47f0540c5ebd",
+  "endpoint": "/analyze",
+  "deadline_seconds": 80,
+  "sequencing": "serialized after warm and boundary checks; timeout is failure and pending work must finish before further heavy requests"
+}

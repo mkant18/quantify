@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "scope": "Read-only audit of completed wording-span-relation-02 and multicase-span-relation-02 artifacts. No inference run.",
+  "summary": "Both runs completed. Current output hashes match completion receipts. Exact reference coverage is complete at tested depths, but all 102 span assessments remained unknown. CPU protected projection cross-check: 16 paired rows, 0 mismatches (see referenced audit).",
+  "wording-span-relation-02": {
+    "scorer": {"requests": 14, "endpoints": {"/score": 7, "/analyze": 7}, "positive": 6, "hard_negative": 8, "per_endpoint_labels": "3 positive, 4 hard negative", "groups": 3},
+    "paired_input_identity": "14/14 identical input hashes, expected labels, and group IDs",
+    "group_success": {"groups_per_endpoint": 3, "baseline": 0.75, "candidate": 0.416667, "paired_gain": -0.333333},
+    "run_seconds": {"baseline": 44.455898, "candidate": 36.525470},
+    "latency_ms_first_request_flag": {
+      "/score": {"baseline_cold": 9354.841, "baseline_warm_n": 6, "baseline_warm_median": 429.313, "baseline_warm_mean": 4832.871, "baseline_warm_max": 26970.322, "candidate_cold": 14558.648, "candidate_warm_n": 6, "candidate_warm_median": 1550.213, "candidate_warm_mean": 1428.550, "candidate_warm_max": 1780.054},
+      "/analyze": {"baseline_warm_n": 7, "baseline_warm_median": 479.233, "baseline_warm_mean": 464.756, "candidate_warm_n": 7, "candidate_warm_median": 1650.621, "candidate_warm_mean": 1493.734}
+    },
+    "reference_recall": "Raw trace recomputation: 3/3 required cases per endpoint at depths 3, 6, 12; paired receipt has corresponding per-case 1/1 checks.",
+    "span_raw": {"rows": 84, "empty_outputs": 82, "outputs_with_proposals": 2, "proposed_pairs": 2, "ignored_ineligible_pairs": 2, "facets": 420, "decisions": "84/84 unknown", "problems": 0, "sha256": "4c272e7a3b19d7c3b22b0b99df8a0f96ed2def43a049344c7208193520cac12c"},
+    "spend": {"records": 28, "complete": 28, "no_paid_calls": 28, "ledger_rows": 0, "calls": 0, "cost_usd": 0}
+  },
+  "multicase-span-relation-02": {
+    "scorer": {"requests": 2, "endpoints": {"/score": 1, "/analyze": 1}, "groups": 1, "polarity_labels": "not assigned; each request specifies 2 required references and 1 forbidden reference"},
+    "paired_input_identity": "2/2 identical input hashes, expected labels, and group IDs",
+    "group_success": {"groups_per_endpoint": 1, "baseline": 0, "candidate": 0, "paired_gain": 0},
+    "run_seconds": {"baseline": 12.737622, "candidate": 19.635032},
+    "latency_ms_first_request_flag": {"/score": {"baseline_cold": 9086.270, "candidate_cold": 14031.332}, "/analyze": {"baseline_warm": 766.200, "candidate_warm": 2385.266}},
+    "reference_recall": "Raw trace recomputation and paired receipt: 2/2 required cases per endpoint at depths 3, 6, 12.",
+    "span_raw": {"rows": 18, "empty_outputs": 18, "outputs_with_proposals": 0, "ignored_ineligible_pairs": 0, "facets": 90, "decisions": "18/18 unknown", "problems": 0, "sha256": "5edf8923c8ec9423e11c54b9a7322b6a7fe40ea1ec0ffe8fb92f09b22f08637a"},
+    "spend": {"records": 4, "complete": 4, "no_paid_calls": 4, "ledger_rows": 0, "calls": 0, "cost_usd": 0}
+  },
+  "receipt_hashes": {
+    "wording-span-relation-02": {"manifest": "beea43972e7ed6764fb9d69cbd163ca3a9f39e54c28c71690e923c73eba17c55", "baseline_raw": "d5627a04af7dd524d2d992f4e8d912d4c75196d7c25851f18d2e9d6976f157ea", "candidate_raw": "7d55ff1384c0a06dce9f19c592f7193e75ab62cc9a898096368bf22c864d19e3", "span_raw_matches_receipt": true},
+    "multicase-span-relation-02": {"manifest": "fdbe04a43d713de9f6f6ea6fd3a51e932ed76e42533535e5ad8e31f63cf910f0", "baseline_raw": "53dfc6014e3d76ab79a3760b947f543400d33aede611d46c0b8fc1e9cc5419ce", "candidate_raw": "8937858de6c30c2fcb4031cd8bd94791abe78836e001ae279281d114020b516c", "span_raw_matches_receipt": true}
+  },
+  "protected_cpu_projection": {"paired_rows": 16, "mismatches": 0, "evidence": "docs/implementation/2026-12-04/fast-policy/span-runtime-protected-audit-01.json", "runtime_device_dtype": "embedder and encoder reported CPU float32"},
+  "unresolved": ["Cold/warm attribution for individual span-relation batches was not established; raw batch_ms rows lack a verified unique event identifier.", "The independent aggregate wording reference check groups three per-case receipt rows into one endpoint/depth total; both show complete coverage, but their row granularity differs."]
+}

@@ -1,0 +1,1206 @@
+{
+  "base_url": "http://127.0.0.1:8875",
+  "mode": "keyword",
+  "permanent_data_read_only": true,
+  "requests": [
+    {
+      "id": "ex_101",
+      "route": "/score",
+      "status": 200,
+      "request_ms": 140.34,
+      "response": {
+        "matched": true,
+        "pattern_id": 94,
+        "clause_type": "Exclusivity",
+        "pattern_label": "Exclusivity: wording family 1 (39 clauses)",
+        "exemplar": "Company  hereby   appoints                            Distributor as Company's exclusive distributor within                            the Market and grants to  Distributor  the  exclusive                            right  to sell and  distribute  Products  within  the                            Market,   and   Distributor   hereby   accepts   such                            appointment  and such grant,  in accordance  with the                            terms and conditions of this  Agreement.",
+        "explanation": "Keywords suggest this clause type. The displayed family is the largest of that type; its synthetic figures do not measure this draft.",
+        "model_run": "SYNTHETIC-outcomes:2026-12-03",
+        "alternatives": [
+          {
+            "pattern_id": 96,
+            "label": "Exclusivity: wording family 3 (14 clauses)",
+            "member_count": 14,
+            "rate_per_contract_year": 0.0635432387067697,
+            "rate_interval_90": [
+              0.05361085253695834,
+              0.07443581373032493
+            ],
+            "severity_median": 248321.9368627253
+          },
+          {
+            "pattern_id": 127,
+            "label": "Exclusivity: wording family 34 (11 clauses)",
+            "member_count": 11,
+            "rate_per_contract_year": 0.024125923197830457,
+            "rate_interval_90": [
+              0.018601322629493117,
+              0.03031472482403758
+            ],
+            "severity_median": 339604.64240506286
+          }
+        ],
+        "verification": {
+          "status": "single_model",
+          "summary": "Keyword-only type match; vector and encoder models were unavailable. This is a representative family, not a measured wording match."
+        },
+        "unusual_wording": true,
+        "matching_method": "keyword",
+        "rate": {
+          "per_contract_year": 0.022938133562123052,
+          "interval_90": [
+            0.01778691081555768,
+            0.028551579899383443
+          ],
+          "interval_95": [
+            0.016987159768165377,
+            0.02991374959764183
+          ]
+        },
+        "severity": {
+          "median": 525763.53672933,
+          "interval_90": [
+            309064.68493300315,
+            930568.3150730773
+          ]
+        },
+        "caveats": [
+          "SYNTHETIC outcomes: no public data links these clauses to disputes yet. The wording family is real (CUAD).",
+          "Association, not causation; unmeasured confounders remain.",
+          "Median loss is at the reference deal-size band, for amounts on basis awarded/paid.",
+          "Undisclosed/unknown amounts are assumed missing at random given deal size (disclosure is modelled on size); if undisclosed settlements differ in size, the median is biased in an unknown direction.",
+          "Non-monetary outcomes and other amount bases (claimed, legal costs) are excluded from severity.",
+          "'estimated' amounts are treated like disclosed ones.",
+          "Most disputes have no disclosed amount."
+        ],
+        "covariates_adjusted": [
+          "deal_size_band",
+          "governing_law",
+          "industry"
+        ],
+        "sources": {
+          "disputes": 38,
+          "contracts": 252
+        },
+        "precedents": [],
+        "spend": {
+          "run_id": "a7130234-eecd-4ca3-905e-4febcc259fb5",
+          "cost_usd": 0,
+          "calls": 0,
+          "by_model": [],
+          "cost_complete": true,
+          "pending_stages": []
+        },
+        "trace": {
+          "schema": 1,
+          "run_id": "a7130234-eecd-4ca3-905e-4febcc259fb5",
+          "route": "/score",
+          "outcome": "ok",
+          "error": null,
+          "contract": {
+            "id": null,
+            "part": null,
+            "parts": null
+          },
+          "input": {
+            "chars": 232,
+            "sha256": "a1a1ad73c16fe4bcc00fab0e99b639e16afeb08d43b53a3e96c758cf200109a3"
+          },
+          "models": {
+            "type": null,
+            "embed": null,
+            "crosscheck": "jev-1.14.0",
+            "pattern_version": 1,
+            "estimates_run": "SYNTHETIC-outcomes:2026-12-03",
+            "deployment": "local"
+          },
+          "thresholds": {
+            "floor_sim": 0.4,
+            "typical_sim": 0.6,
+            "min_words": 6,
+            "max_crosschecks": 40,
+            "crosscheck_wait_s": 12
+          },
+          "path": "keyword",
+          "fallback_reason": "no_embedder",
+          "ms_total": 117,
+          "cost_complete": true,
+          "pending_stages": [],
+          "run_steps": [],
+          "clauses": [
+            {
+              "position": 0,
+              "start": 0,
+              "end": 232,
+              "chars": 232,
+              "words": 33,
+              "sha256": "a1a1ad73c16fe4bcc00fab0e99b639e16afeb08d43b53a3e96c758cf200109a3",
+              "steps": [
+                {
+                  "step": "keyword_match",
+                  "result": "pass",
+                  "clause_type": "Exclusivity"
+                }
+              ],
+              "outcome": {
+                "flagged": true,
+                "method": "keyword",
+                "clause_type": "Exclusivity",
+                "pattern_id": 94,
+                "unusual_wording": true,
+                "synthetic_outcomes": true,
+                "abstain_reason": null
+              }
+            }
+          ]
+        },
+        "plain_run": {
+          "headline": "Running on key words only",
+          "text": "Our main checks are not available right now, so results rest only on key words in the text. Treat them as prompts to look, not findings.",
+          "next": null
+        },
+        "plain": {
+          "headline": "Exclusivity",
+          "confidence": "Very low",
+          "text": "This may be an exclusivity clause (terms that require a party to deal only with the other party, or bar it from dealing with others), but our main checks were not available, so this rests only on key words in the text. Treat it as a prompt to look, not a finding.",
+          "notice": "The dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision."
+        }
+      }
+    },
+    {
+      "id": "ex_153",
+      "route": "/score",
+      "status": 200,
+      "request_ms": 5.13,
+      "response": {
+        "matched": true,
+        "pattern_id": 2,
+        "clause_type": "Cap On Liability",
+        "pattern_label": "Cap On Liability: wording family 2 (262 clauses)",
+        "exemplar": "Neither Party shall be liable to the other for special, incidental, or          consequential damages, even if such Party has been advised of the          possibility of such damages.",
+        "explanation": "Keywords suggest this clause type. The displayed family is the largest of that type; its synthetic figures do not measure this draft.",
+        "model_run": "SYNTHETIC-outcomes:2026-12-03",
+        "alternatives": [
+          {
+            "pattern_id": 12,
+            "label": "Cap On Liability: wording family 12 (31 clauses)",
+            "member_count": 31,
+            "rate_per_contract_year": 0.03911074797807384,
+            "rate_interval_90": [
+              0.03232079902290589,
+              0.04652957278658412
+            ],
+            "severity_median": 329339.3855111792
+          },
+          {
+            "pattern_id": 8,
+            "label": "Cap On Liability: wording family 8 (20 clauses)",
+            "member_count": 20,
+            "rate_per_contract_year": 0.06131490777774201,
+            "rate_interval_90": [
+              0.05178544610280472,
+              0.0712148961229278
+            ],
+            "severity_median": 454044.318000823
+          }
+        ],
+        "verification": {
+          "status": "single_model",
+          "summary": "Keyword-only type match; vector and encoder models were unavailable. This is a representative family, not a measured wording match."
+        },
+        "unusual_wording": true,
+        "matching_method": "keyword",
+        "rate": {
+          "per_contract_year": 0.0371741880905994,
+          "interval_90": [
+            0.030054118457492947,
+            0.045135787268519266
+          ],
+          "interval_95": [
+            0.029079344228278906,
+            0.04616854172350778
+          ]
+        },
+        "severity": {
+          "median": 163764.51707302622,
+          "interval_90": [
+            112230.14209404739,
+            233917.46413427906
+          ]
+        },
+        "caveats": [
+          "SYNTHETIC outcomes: no public data links these clauses to disputes yet. The wording family is real (CUAD).",
+          "Association, not causation; unmeasured confounders remain.",
+          "Median loss is at the reference deal-size band, for amounts on basis awarded/paid.",
+          "Undisclosed/unknown amounts are assumed missing at random given deal size (disclosure is modelled on size); if undisclosed settlements differ in size, the median is biased in an unknown direction.",
+          "Non-monetary outcomes and other amount bases (claimed, legal costs) are excluded from severity.",
+          "'estimated' amounts are treated like disclosed ones.",
+          "Most disputes have no disclosed amount."
+        ],
+        "covariates_adjusted": [
+          "deal_size_band",
+          "governing_law",
+          "industry"
+        ],
+        "sources": {
+          "disputes": 63,
+          "contracts": 240
+        },
+        "precedents": [],
+        "spend": {
+          "run_id": "028751a1-841e-4dca-81db-3c9c3da29f26",
+          "cost_usd": 0,
+          "calls": 0,
+          "by_model": [],
+          "cost_complete": true,
+          "pending_stages": []
+        },
+        "trace": {
+          "schema": 1,
+          "run_id": "028751a1-841e-4dca-81db-3c9c3da29f26",
+          "route": "/score",
+          "outcome": "ok",
+          "error": null,
+          "contract": {
+            "id": null,
+            "part": null,
+            "parts": null
+          },
+          "input": {
+            "chars": 137,
+            "sha256": "e3a88e64efc69240bf2599b15bd1826fe2de5e1e877ac49fa15cbe14aecbc2f5"
+          },
+          "models": {
+            "type": null,
+            "embed": null,
+            "crosscheck": "jev-1.14.0",
+            "pattern_version": 1,
+            "estimates_run": "SYNTHETIC-outcomes:2026-12-03",
+            "deployment": "local"
+          },
+          "thresholds": {
+            "floor_sim": 0.4,
+            "typical_sim": 0.6,
+            "min_words": 6,
+            "max_crosschecks": 40,
+            "crosscheck_wait_s": 12
+          },
+          "path": "keyword",
+          "fallback_reason": "no_embedder",
+          "ms_total": 2,
+          "cost_complete": true,
+          "pending_stages": [],
+          "run_steps": [],
+          "clauses": [
+            {
+              "position": 0,
+              "start": 0,
+              "end": 137,
+              "chars": 137,
+              "words": 20,
+              "sha256": "e3a88e64efc69240bf2599b15bd1826fe2de5e1e877ac49fa15cbe14aecbc2f5",
+              "steps": [
+                {
+                  "step": "keyword_match",
+                  "result": "pass",
+                  "clause_type": "Cap On Liability"
+                }
+              ],
+              "outcome": {
+                "flagged": true,
+                "method": "keyword",
+                "clause_type": "Cap On Liability",
+                "pattern_id": 2,
+                "unusual_wording": true,
+                "synthetic_outcomes": true,
+                "abstain_reason": null
+              }
+            }
+          ]
+        },
+        "plain_run": {
+          "headline": "Running on key words only",
+          "text": "Our main checks are not available right now, so results rest only on key words in the text. Treat them as prompts to look, not findings.",
+          "next": null
+        },
+        "plain": {
+          "headline": "Cap on liability",
+          "confidence": "Very low",
+          "text": "This may be a cap on liability clause (terms that limit how much a party can be made to pay if something goes wrong), but our main checks were not available, so this rests only on key words in the text. Treat it as a prompt to look, not a finding.",
+          "notice": "The dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision."
+        }
+      }
+    },
+    {
+      "id": "ex_148",
+      "route": "/score",
+      "status": 200,
+      "request_ms": 7.27,
+      "response": {
+        "matched": false,
+        "message": "No known clause pattern matched this text closely enough.",
+        "precedents": [],
+        "spend": {
+          "run_id": "fd2e2d54-76a7-4cc9-b22a-4f7ce7130217",
+          "cost_usd": 0,
+          "calls": 0,
+          "by_model": [],
+          "cost_complete": true,
+          "pending_stages": []
+        },
+        "trace": {
+          "schema": 1,
+          "run_id": "fd2e2d54-76a7-4cc9-b22a-4f7ce7130217",
+          "route": "/score",
+          "outcome": "ok",
+          "error": null,
+          "contract": {
+            "id": null,
+            "part": null,
+            "parts": null
+          },
+          "input": {
+            "chars": 176,
+            "sha256": "a3bfebcbb4e105827f17b577c50da98eaa542d10fc18e2d15b5e2fab18109ea8"
+          },
+          "models": {
+            "type": null,
+            "embed": null,
+            "crosscheck": "jev-1.14.0",
+            "pattern_version": 1,
+            "estimates_run": "SYNTHETIC-outcomes:2026-12-03",
+            "deployment": "local"
+          },
+          "thresholds": {
+            "floor_sim": 0.4,
+            "typical_sim": 0.6,
+            "min_words": 6,
+            "max_crosschecks": 40,
+            "crosscheck_wait_s": 12
+          },
+          "path": "keyword",
+          "fallback_reason": "no_embedder",
+          "ms_total": 5,
+          "cost_complete": true,
+          "pending_stages": [],
+          "run_steps": [],
+          "clauses": [
+            {
+              "position": 0,
+              "start": 0,
+              "end": 176,
+              "chars": 176,
+              "words": 29,
+              "sha256": "a3bfebcbb4e105827f17b577c50da98eaa542d10fc18e2d15b5e2fab18109ea8",
+              "steps": [
+                {
+                  "step": "keyword_match",
+                  "result": "abstain",
+                  "why": "no_keyword"
+                },
+                {
+                  "step": "precedents",
+                  "result": "skipped",
+                  "why": "clause_type_unavailable"
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "result": "empty",
+                  "ms": 5
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "no_keyword"
+              }
+            }
+          ]
+        },
+        "plain_run": {
+          "headline": "Running on key words only",
+          "text": "Our main checks are not available right now, so results rest only on key words in the text. Treat them as prompts to look, not findings.",
+          "next": null
+        },
+        "plain": {
+          "headline": "Nothing flagged",
+          "confidence": null,
+          "text": "Nothing flagged here. This clause does not closely resemble any of the clause types we track.",
+          "notice": null
+        }
+      }
+    },
+    {
+      "id": "fc_001",
+      "route": "/analyze",
+      "status": 200,
+      "request_ms": 3.35,
+      "response": {
+        "total_clauses": 3,
+        "flagged_count": 2,
+        "abstained_count": 1,
+        "clauses": [
+          {
+            "position": 0,
+            "heading": "1. Reference provision",
+            "text": "1. Reference provision\nCONSULTANT hereby gives and grants to ADAMS GOLF the exclusive right and license to use CONSULTANT'S ENDORSEMENT in connection with the manufacture, sale, distribution, advertising and promotion of PRODUCT in the CONTRACT TERRITORY.",
+            "matched": true,
+            "precedents": [],
+            "flag": {
+              "matched": true,
+              "pattern_id": 94,
+              "clause_type": "Exclusivity",
+              "pattern_label": "Exclusivity: wording family 1 (39 clauses)",
+              "exemplar": "Company  hereby   appoints                            Distributor as Company's exclusive distributor within                            the Market and grants to  Distributor  the  exclusive                            right  to sell and  distribute  Products  within  the                            Market,   and   Distributor   hereby   accepts   such                            appointment  and such grant,  in accordance  with the                            terms and conditions of this  Agreement.",
+              "explanation": "Keywords suggest this clause type. The displayed family is the largest of that type; its synthetic figures do not measure this draft.",
+              "model_run": "SYNTHETIC-outcomes:2026-12-03",
+              "alternatives": [
+                {
+                  "pattern_id": 96,
+                  "label": "Exclusivity: wording family 3 (14 clauses)",
+                  "member_count": 14,
+                  "rate_per_contract_year": 0.0635432387067697,
+                  "rate_interval_90": [
+                    0.05361085253695834,
+                    0.07443581373032493
+                  ],
+                  "severity_median": 248321.9368627253
+                },
+                {
+                  "pattern_id": 127,
+                  "label": "Exclusivity: wording family 34 (11 clauses)",
+                  "member_count": 11,
+                  "rate_per_contract_year": 0.024125923197830457,
+                  "rate_interval_90": [
+                    0.018601322629493117,
+                    0.03031472482403758
+                  ],
+                  "severity_median": 339604.64240506286
+                }
+              ],
+              "verification": {
+                "status": "single_model",
+                "summary": "Keyword-only type match; vector and encoder models were unavailable. This is a representative family, not a measured wording match."
+              },
+              "unusual_wording": true,
+              "matching_method": "keyword",
+              "rate": {
+                "per_contract_year": 0.022938133562123052,
+                "interval_90": [
+                  0.01778691081555768,
+                  0.028551579899383443
+                ],
+                "interval_95": [
+                  0.016987159768165377,
+                  0.02991374959764183
+                ]
+              },
+              "severity": {
+                "median": 525763.53672933,
+                "interval_90": [
+                  309064.68493300315,
+                  930568.3150730773
+                ]
+              },
+              "caveats": [
+                "SYNTHETIC outcomes: no public data links these clauses to disputes yet. The wording family is real (CUAD).",
+                "Association, not causation; unmeasured confounders remain.",
+                "Median loss is at the reference deal-size band, for amounts on basis awarded/paid.",
+                "Undisclosed/unknown amounts are assumed missing at random given deal size (disclosure is modelled on size); if undisclosed settlements differ in size, the median is biased in an unknown direction.",
+                "Non-monetary outcomes and other amount bases (claimed, legal costs) are excluded from severity.",
+                "'estimated' amounts are treated like disclosed ones.",
+                "Most disputes have no disclosed amount."
+              ],
+              "covariates_adjusted": [
+                "deal_size_band",
+                "governing_law",
+                "industry"
+              ],
+              "sources": {
+                "disputes": 38,
+                "contracts": 252
+              },
+              "precedents": [],
+              "plain": {
+                "headline": "Exclusivity",
+                "confidence": "Very low",
+                "text": "This may be an exclusivity clause (terms that require a party to deal only with the other party, or bar it from dealing with others), but our main checks were not available, so this rests only on key words in the text. Treat it as a prompt to look, not a finding.",
+                "notice": "The dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision."
+              }
+            },
+            "plain": {
+              "headline": "Exclusivity",
+              "confidence": "Very low",
+              "text": "This may be an exclusivity clause (terms that require a party to deal only with the other party, or bar it from dealing with others), but our main checks were not available, so this rests only on key words in the text. Treat it as a prompt to look, not a finding.",
+              "notice": "The dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision."
+            }
+          },
+          {
+            "position": 1,
+            "heading": "2. Liability",
+            "text": "2. Liability\nExcept for breaches of confidentiality, neither party's maximum liability for damages of any kind shall exceed $500,000 in the aggregate.",
+            "matched": true,
+            "precedents": [],
+            "flag": {
+              "matched": true,
+              "pattern_id": 2,
+              "clause_type": "Cap On Liability",
+              "pattern_label": "Cap On Liability: wording family 2 (262 clauses)",
+              "exemplar": "Neither Party shall be liable to the other for special, incidental, or          consequential damages, even if such Party has been advised of the          possibility of such damages.",
+              "explanation": "Keywords suggest this clause type. The displayed family is the largest of that type; its synthetic figures do not measure this draft.",
+              "model_run": "SYNTHETIC-outcomes:2026-12-03",
+              "alternatives": [
+                {
+                  "pattern_id": 12,
+                  "label": "Cap On Liability: wording family 12 (31 clauses)",
+                  "member_count": 31,
+                  "rate_per_contract_year": 0.03911074797807384,
+                  "rate_interval_90": [
+                    0.03232079902290589,
+                    0.04652957278658412
+                  ],
+                  "severity_median": 329339.3855111792
+                },
+                {
+                  "pattern_id": 8,
+                  "label": "Cap On Liability: wording family 8 (20 clauses)",
+                  "member_count": 20,
+                  "rate_per_contract_year": 0.06131490777774201,
+                  "rate_interval_90": [
+                    0.05178544610280472,
+                    0.0712148961229278
+                  ],
+                  "severity_median": 454044.318000823
+                }
+              ],
+              "verification": {
+                "status": "single_model",
+                "summary": "Keyword-only type match; vector and encoder models were unavailable. This is a representative family, not a measured wording match."
+              },
+              "unusual_wording": true,
+              "matching_method": "keyword",
+              "rate": {
+                "per_contract_year": 0.0371741880905994,
+                "interval_90": [
+                  0.030054118457492947,
+                  0.045135787268519266
+                ],
+                "interval_95": [
+                  0.029079344228278906,
+                  0.04616854172350778
+                ]
+              },
+              "severity": {
+                "median": 163764.51707302622,
+                "interval_90": [
+                  112230.14209404739,
+                  233917.46413427906
+                ]
+              },
+              "caveats": [
+                "SYNTHETIC outcomes: no public data links these clauses to disputes yet. The wording family is real (CUAD).",
+                "Association, not causation; unmeasured confounders remain.",
+                "Median loss is at the reference deal-size band, for amounts on basis awarded/paid.",
+                "Undisclosed/unknown amounts are assumed missing at random given deal size (disclosure is modelled on size); if undisclosed settlements differ in size, the median is biased in an unknown direction.",
+                "Non-monetary outcomes and other amount bases (claimed, legal costs) are excluded from severity.",
+                "'estimated' amounts are treated like disclosed ones.",
+                "Most disputes have no disclosed amount."
+              ],
+              "covariates_adjusted": [
+                "deal_size_band",
+                "governing_law",
+                "industry"
+              ],
+              "sources": {
+                "disputes": 63,
+                "contracts": 240
+              },
+              "precedents": [],
+              "plain": {
+                "headline": "Cap on liability",
+                "confidence": "Very low",
+                "text": "This may be a cap on liability clause (terms that limit how much a party can be made to pay if something goes wrong), but our main checks were not available, so this rests only on key words in the text. Treat it as a prompt to look, not a finding.",
+                "notice": "The dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision."
+              }
+            },
+            "plain": {
+              "headline": "Cap on liability",
+              "confidence": "Very low",
+              "text": "This may be a cap on liability clause (terms that limit how much a party can be made to pay if something goes wrong), but our main checks were not available, so this rests only on key words in the text. Treat it as a prompt to look, not a finding.",
+              "notice": "The dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision."
+            }
+          },
+          {
+            "position": 2,
+            "heading": "3. Excusable delay",
+            "text": "3. Excusable delay\nForce Majeure. Neither party shall be liable for any delay or failure in performance due to acts of God, war, terrorism, strikes, or other causes beyond its reasonable control.",
+            "matched": false,
+            "precedents": [],
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "plain": {
+                "headline": "Nothing flagged",
+                "confidence": null,
+                "text": "Nothing flagged here. This clause does not closely resemble any of the clause types we track.",
+                "notice": null
+              }
+            },
+            "plain": {
+              "headline": "Nothing flagged",
+              "confidence": null,
+              "text": "Nothing flagged here. This clause does not closely resemble any of the clause types we track.",
+              "notice": null
+            }
+          }
+        ],
+        "key_terms": {
+          "ok": false,
+          "backend": "scaledown-extract",
+          "parties": [],
+          "dates": [],
+          "amounts": []
+        },
+        "spend": {
+          "run_id": "b51d701c-8a42-438d-aaa1-a04fe4542fc1",
+          "cost_usd": 0,
+          "calls": 0,
+          "by_model": [],
+          "cost_complete": true,
+          "pending_stages": []
+        },
+        "trace": {
+          "schema": 1,
+          "run_id": "b51d701c-8a42-438d-aaa1-a04fe4542fc1",
+          "route": "/analyze",
+          "outcome": "ok",
+          "error": null,
+          "contract": {
+            "id": null,
+            "part": null,
+            "parts": null
+          },
+          "input": {
+            "chars": 604,
+            "sha256": "fc383d09e0ff1d18b8468838dfeaf4c67ee164f5c302b0cbbc8b4113e4e007c5"
+          },
+          "models": {
+            "type": null,
+            "embed": null,
+            "crosscheck": "jev-1.14.0",
+            "pattern_version": 1,
+            "estimates_run": "SYNTHETIC-outcomes:2026-12-03",
+            "deployment": "local"
+          },
+          "thresholds": {
+            "floor_sim": 0.4,
+            "typical_sim": 0.6,
+            "min_words": 6,
+            "max_crosschecks": 40,
+            "crosscheck_wait_s": 12
+          },
+          "path": "keyword",
+          "fallback_reason": "no_embedder",
+          "ms_total": 1,
+          "cost_complete": true,
+          "pending_stages": [],
+          "run_steps": [
+            {
+              "step": "segment",
+              "clauses": 3,
+              "ms": 0
+            },
+            {
+              "step": "key_terms",
+              "ok": false,
+              "parties": 0,
+              "dates": 0,
+              "amounts": 0,
+              "reason": "spend_cap"
+            }
+          ],
+          "clauses": [
+            {
+              "position": 0,
+              "start": 0,
+              "end": 257,
+              "chars": 255,
+              "words": 36,
+              "sha256": "427afeded2db9b4104c78bc56f382198a7e0c83d070da6fa4e5cc9dd0b4d0e95",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "keyword_match",
+                  "result": "pass",
+                  "clause_type": "Exclusivity"
+                }
+              ],
+              "outcome": {
+                "flagged": true,
+                "method": "keyword",
+                "clause_type": "Exclusivity",
+                "pattern_id": 94,
+                "unusual_wording": true,
+                "synthetic_outcomes": true,
+                "abstain_reason": null
+              }
+            },
+            {
+              "position": 1,
+              "start": 257,
+              "end": 409,
+              "chars": 150,
+              "words": 22,
+              "sha256": "97e63d0980687e35b3764203f88766c714caf909c23016c06b84a9cdd8d6aa92",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "keyword_match",
+                  "result": "pass",
+                  "clause_type": "Cap On Liability"
+                }
+              ],
+              "outcome": {
+                "flagged": true,
+                "method": "keyword",
+                "clause_type": "Cap On Liability",
+                "pattern_id": 2,
+                "unusual_wording": true,
+                "synthetic_outcomes": true,
+                "abstain_reason": null
+              }
+            },
+            {
+              "position": 2,
+              "start": 409,
+              "end": 604,
+              "chars": 195,
+              "words": 32,
+              "sha256": "5afdceeaefaf281e847d550771b14d5ffa9a9f3f899d6fbdc3a6fd11273b249d",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "keyword_match",
+                  "result": "abstain",
+                  "why": "no_keyword"
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "no_keyword"
+              }
+            }
+          ]
+        },
+        "plain_run": {
+          "headline": "Running on key words only",
+          "text": "Our main checks are not available right now, so results rest only on key words in the text. Treat them as prompts to look, not findings.",
+          "next": null
+        }
+      }
+    },
+    {
+      "id": "fc_002",
+      "route": "/analyze",
+      "status": 200,
+      "request_ms": 2.35,
+      "response": {
+        "total_clauses": 3,
+        "flagged_count": 2,
+        "abstained_count": 1,
+        "clauses": [
+          {
+            "position": 0,
+            "heading": "1. Excusable delay",
+            "text": "1. Excusable delay\nForce Majeure. Neither party shall be liable for any delay or failure in performance due to acts of God, war, terrorism, strikes, or other causes beyond its reasonable control.",
+            "matched": false,
+            "precedents": [],
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "plain": {
+                "headline": "Nothing flagged",
+                "confidence": null,
+                "text": "Nothing flagged here. This clause does not closely resemble any of the clause types we track.",
+                "notice": null
+              }
+            },
+            "plain": {
+              "headline": "Nothing flagged",
+              "confidence": null,
+              "text": "Nothing flagged here. This clause does not closely resemble any of the clause types we track.",
+              "notice": null
+            }
+          },
+          {
+            "position": 1,
+            "heading": "2. Liability",
+            "text": "2. Liability\nExcept for breaches of confidentiality, neither party's maximum liability for damages of any kind shall exceed $500,000 in the aggregate.",
+            "matched": true,
+            "precedents": [],
+            "flag": {
+              "matched": true,
+              "pattern_id": 2,
+              "clause_type": "Cap On Liability",
+              "pattern_label": "Cap On Liability: wording family 2 (262 clauses)",
+              "exemplar": "Neither Party shall be liable to the other for special, incidental, or          consequential damages, even if such Party has been advised of the          possibility of such damages.",
+              "explanation": "Keywords suggest this clause type. The displayed family is the largest of that type; its synthetic figures do not measure this draft.",
+              "model_run": "SYNTHETIC-outcomes:2026-12-03",
+              "alternatives": [
+                {
+                  "pattern_id": 12,
+                  "label": "Cap On Liability: wording family 12 (31 clauses)",
+                  "member_count": 31,
+                  "rate_per_contract_year": 0.03911074797807384,
+                  "rate_interval_90": [
+                    0.03232079902290589,
+                    0.04652957278658412
+                  ],
+                  "severity_median": 329339.3855111792
+                },
+                {
+                  "pattern_id": 8,
+                  "label": "Cap On Liability: wording family 8 (20 clauses)",
+                  "member_count": 20,
+                  "rate_per_contract_year": 0.06131490777774201,
+                  "rate_interval_90": [
+                    0.05178544610280472,
+                    0.0712148961229278
+                  ],
+                  "severity_median": 454044.318000823
+                }
+              ],
+              "verification": {
+                "status": "single_model",
+                "summary": "Keyword-only type match; vector and encoder models were unavailable. This is a representative family, not a measured wording match."
+              },
+              "unusual_wording": true,
+              "matching_method": "keyword",
+              "rate": {
+                "per_contract_year": 0.0371741880905994,
+                "interval_90": [
+                  0.030054118457492947,
+                  0.045135787268519266
+                ],
+                "interval_95": [
+                  0.029079344228278906,
+                  0.04616854172350778
+                ]
+              },
+              "severity": {
+                "median": 163764.51707302622,
+                "interval_90": [
+                  112230.14209404739,
+                  233917.46413427906
+                ]
+              },
+              "caveats": [
+                "SYNTHETIC outcomes: no public data links these clauses to disputes yet. The wording family is real (CUAD).",
+                "Association, not causation; unmeasured confounders remain.",
+                "Median loss is at the reference deal-size band, for amounts on basis awarded/paid.",
+                "Undisclosed/unknown amounts are assumed missing at random given deal size (disclosure is modelled on size); if undisclosed settlements differ in size, the median is biased in an unknown direction.",
+                "Non-monetary outcomes and other amount bases (claimed, legal costs) are excluded from severity.",
+                "'estimated' amounts are treated like disclosed ones.",
+                "Most disputes have no disclosed amount."
+              ],
+              "covariates_adjusted": [
+                "deal_size_band",
+                "governing_law",
+                "industry"
+              ],
+              "sources": {
+                "disputes": 63,
+                "contracts": 240
+              },
+              "precedents": [],
+              "plain": {
+                "headline": "Cap on liability",
+                "confidence": "Very low",
+                "text": "This may be a cap on liability clause (terms that limit how much a party can be made to pay if something goes wrong), but our main checks were not available, so this rests only on key words in the text. Treat it as a prompt to look, not a finding.",
+                "notice": "The dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision."
+              }
+            },
+            "plain": {
+              "headline": "Cap on liability",
+              "confidence": "Very low",
+              "text": "This may be a cap on liability clause (terms that limit how much a party can be made to pay if something goes wrong), but our main checks were not available, so this rests only on key words in the text. Treat it as a prompt to look, not a finding.",
+              "notice": "The dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision."
+            }
+          },
+          {
+            "position": 2,
+            "heading": "3. Reference provision",
+            "text": "3. Reference provision\nCONSULTANT hereby gives and grants to ADAMS GOLF the exclusive right and license to use CONSULTANT'S ENDORSEMENT in connection with the manufacture, sale, distribution, advertising and promotion of PRODUCT in the CONTRACT TERRITORY.",
+            "matched": true,
+            "precedents": [],
+            "flag": {
+              "matched": true,
+              "pattern_id": 94,
+              "clause_type": "Exclusivity",
+              "pattern_label": "Exclusivity: wording family 1 (39 clauses)",
+              "exemplar": "Company  hereby   appoints                            Distributor as Company's exclusive distributor within                            the Market and grants to  Distributor  the  exclusive                            right  to sell and  distribute  Products  within  the                            Market,   and   Distributor   hereby   accepts   such                            appointment  and such grant,  in accordance  with the                            terms and conditions of this  Agreement.",
+              "explanation": "Keywords suggest this clause type. The displayed family is the largest of that type; its synthetic figures do not measure this draft.",
+              "model_run": "SYNTHETIC-outcomes:2026-12-03",
+              "alternatives": [
+                {
+                  "pattern_id": 96,
+                  "label": "Exclusivity: wording family 3 (14 clauses)",
+                  "member_count": 14,
+                  "rate_per_contract_year": 0.0635432387067697,
+                  "rate_interval_90": [
+                    0.05361085253695834,
+                    0.07443581373032493
+                  ],
+                  "severity_median": 248321.9368627253
+                },
+                {
+                  "pattern_id": 127,
+                  "label": "Exclusivity: wording family 34 (11 clauses)",
+                  "member_count": 11,
+                  "rate_per_contract_year": 0.024125923197830457,
+                  "rate_interval_90": [
+                    0.018601322629493117,
+                    0.03031472482403758
+                  ],
+                  "severity_median": 339604.64240506286
+                }
+              ],
+              "verification": {
+                "status": "single_model",
+                "summary": "Keyword-only type match; vector and encoder models were unavailable. This is a representative family, not a measured wording match."
+              },
+              "unusual_wording": true,
+              "matching_method": "keyword",
+              "rate": {
+                "per_contract_year": 0.022938133562123052,
+                "interval_90": [
+                  0.01778691081555768,
+                  0.028551579899383443
+                ],
+                "interval_95": [
+                  0.016987159768165377,
+                  0.02991374959764183
+                ]
+              },
+              "severity": {
+                "median": 525763.53672933,
+                "interval_90": [
+                  309064.68493300315,
+                  930568.3150730773
+                ]
+              },
+              "caveats": [
+                "SYNTHETIC outcomes: no public data links these clauses to disputes yet. The wording family is real (CUAD).",
+                "Association, not causation; unmeasured confounders remain.",
+                "Median loss is at the reference deal-size band, for amounts on basis awarded/paid.",
+                "Undisclosed/unknown amounts are assumed missing at random given deal size (disclosure is modelled on size); if undisclosed settlements differ in size, the median is biased in an unknown direction.",
+                "Non-monetary outcomes and other amount bases (claimed, legal costs) are excluded from severity.",
+                "'estimated' amounts are treated like disclosed ones.",
+                "Most disputes have no disclosed amount."
+              ],
+              "covariates_adjusted": [
+                "deal_size_band",
+                "governing_law",
+                "industry"
+              ],
+              "sources": {
+                "disputes": 38,
+                "contracts": 252
+              },
+              "precedents": [],
+              "plain": {
+                "headline": "Exclusivity",
+                "confidence": "Very low",
+                "text": "This may be an exclusivity clause (terms that require a party to deal only with the other party, or bar it from dealing with others), but our main checks were not available, so this rests only on key words in the text. Treat it as a prompt to look, not a finding.",
+                "notice": "The dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision."
+              }
+            },
+            "plain": {
+              "headline": "Exclusivity",
+              "confidence": "Very low",
+              "text": "This may be an exclusivity clause (terms that require a party to deal only with the other party, or bar it from dealing with others), but our main checks were not available, so this rests only on key words in the text. Treat it as a prompt to look, not a finding.",
+              "notice": "The dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision."
+            }
+          }
+        ],
+        "key_terms": {
+          "ok": false,
+          "backend": "scaledown-extract",
+          "parties": [],
+          "dates": [],
+          "amounts": []
+        },
+        "spend": {
+          "run_id": "dd2af50e-f4b0-41c4-bda4-3d7987d9fc55",
+          "cost_usd": 0,
+          "calls": 0,
+          "by_model": [],
+          "cost_complete": true,
+          "pending_stages": []
+        },
+        "trace": {
+          "schema": 1,
+          "run_id": "dd2af50e-f4b0-41c4-bda4-3d7987d9fc55",
+          "route": "/analyze",
+          "outcome": "ok",
+          "error": null,
+          "contract": {
+            "id": null,
+            "part": null,
+            "parts": null
+          },
+          "input": {
+            "chars": 604,
+            "sha256": "e0bba012355cead33a74d61636d95a77d9a9d9c7cdfa4f55bca480ac2b0c003d"
+          },
+          "models": {
+            "type": null,
+            "embed": null,
+            "crosscheck": "jev-1.14.0",
+            "pattern_version": 1,
+            "estimates_run": "SYNTHETIC-outcomes:2026-12-03",
+            "deployment": "local"
+          },
+          "thresholds": {
+            "floor_sim": 0.4,
+            "typical_sim": 0.6,
+            "min_words": 6,
+            "max_crosschecks": 40,
+            "crosscheck_wait_s": 12
+          },
+          "path": "keyword",
+          "fallback_reason": "no_embedder",
+          "ms_total": 0,
+          "cost_complete": true,
+          "pending_stages": [],
+          "run_steps": [
+            {
+              "step": "segment",
+              "clauses": 3,
+              "ms": 0
+            },
+            {
+              "step": "key_terms",
+              "ok": false,
+              "parties": 0,
+              "dates": 0,
+              "amounts": 0,
+              "reason": "spend_cap"
+            }
+          ],
+          "clauses": [
+            {
+              "position": 0,
+              "start": 0,
+              "end": 197,
+              "chars": 195,
+              "words": 32,
+              "sha256": "7d099a7b41a58d54f7fc736d357c4e0a8d3e73bbd43b1a7b3156766c6f995821",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "keyword_match",
+                  "result": "abstain",
+                  "why": "no_keyword"
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "no_keyword"
+              }
+            },
+            {
+              "position": 1,
+              "start": 197,
+              "end": 349,
+              "chars": 150,
+              "words": 22,
+              "sha256": "97e63d0980687e35b3764203f88766c714caf909c23016c06b84a9cdd8d6aa92",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "keyword_match",
+                  "result": "pass",
+                  "clause_type": "Cap On Liability"
+                }
+              ],
+              "outcome": {
+                "flagged": true,
+                "method": "keyword",
+                "clause_type": "Cap On Liability",
+                "pattern_id": 2,
+                "unusual_wording": true,
+                "synthetic_outcomes": true,
+                "abstain_reason": null
+              }
+            },
+            {
+              "position": 2,
+              "start": 349,
+              "end": 604,
+              "chars": 255,
+              "words": 36,
+              "sha256": "4fd1d4aef0b8f7b69e6ee7476ad99908b3a657dfe00cdd479c509e8225867884",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "keyword_match",
+                  "result": "pass",
+                  "clause_type": "Exclusivity"
+                }
+              ],
+              "outcome": {
+                "flagged": true,
+                "method": "keyword",
+                "clause_type": "Exclusivity",
+                "pattern_id": 94,
+                "unusual_wording": true,
+                "synthetic_outcomes": true,
+                "abstain_reason": null
+              }
+            }
+          ]
+        },
+        "plain_run": {
+          "headline": "Running on key words only",
+          "text": "Our main checks are not available right now, so results rest only on key words in the text. Treat them as prompts to look, not findings.",
+          "next": null
+        }
+      }
+    }
+  ]
+}

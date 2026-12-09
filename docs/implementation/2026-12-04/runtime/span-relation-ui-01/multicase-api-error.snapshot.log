@@ -1,0 +1,8 @@
+INFO:     Started server process [97832]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8877 (Press CTRL+C to quit)
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'Qwen/Qwen3-Embedding-0.6B'.
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  33%|###2      | 101/310 [00:00<00:00, 996.10it/s]Loading weights:  65%|######4   | 201/310 [00:00<00:00, 796.15it/s]Loading weights:  92%|#########1| 284/310 [00:00<00:00, 740.89it/s]Loading weights: 100%|##########| 310/310 [00:00<00:00, 780.31it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:  26%|##5       | 52/201 [00:00<00:00, 512.17it/s]Loading weights: 100%|##########| 201/201 [00:00<00:00, 1335.69it/s]
+[transformers] You are using a model of type `extractor` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.

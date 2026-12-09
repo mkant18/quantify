@@ -1,0 +1,52 @@
+{
+  "mode": "failure",
+  "frontend": "http://127.0.0.1:5174",
+  "backend": "http://127.0.0.1:8875",
+  "real_services_only": true,
+  "inputs_used": [
+    "ex_153"
+  ],
+  "assertions": [
+    {
+      "name": "frontend_loaded",
+      "passed": true,
+      "details": "http://127.0.0.1:5174/"
+    },
+    {
+      "name": "failure_is_visible_and_not_a_flag",
+      "passed": false,
+      "details": {
+        "status": 503,
+        "text": "We could not check this text\n\nA service we rely on to read the text is not available right now, so nothing was guessed.\n\nPlease try again in a few minutes.\n\nReference: 5d139d31-30a6-467c-9fac-41f498f0de2e"
+      }
+    }
+  ],
+  "requests": [
+    {
+      "id": "ex_153",
+      "route": "/score",
+      "status": 503,
+      "response": {
+        "detail": "A clause-type model is unavailable, so no type was guessed. Please try again later.",
+        "run_id": "5d139d31-30a6-467c-9fac-41f498f0de2e",
+        "plain": {
+          "headline": "We could not check this text",
+          "text": "A service we rely on to read the text is not available right now, so nothing was guessed.",
+          "next": "Please try again in a few minutes."
+        }
+      }
+    }
+  ],
+  "screenshots": [
+    "browser-failure-failure.png"
+  ],
+  "source_navigation": null,
+  "started_at": "2026-12-04T05:48:23.291Z",
+  "error": {
+    "name": "Error",
+    "message": "Journey assertion failed: failure_is_visible_and_not_a_flag ({\"status\":503,\"text\":\"We could not check this text\\n\\nA service we rely on to read the text is not available right now, so nothing was guessed.\\n\\nPlease try again in a few minutes.\\n\\nReference: 5d139d31-30a6-467c-9fac-41f498f0de2e\"})",
+    "stack": "Error: Journey assertion failed: failure_is_visible_and_not_a_flag ({\"status\":503,\"text\":\"We could not check this text\\n\\nA service we rely on to read the text is not available right now, so nothing was guessed.\\n\\nPlease try again in a few minutes.\\n\\nReference: 5d139d31-30a6-467c-9fac-41f498f0de2e\"})\n    at check (file:///M:/Coding_Projects/quantify/.worktrees/audit-antigravity-tuning/eval/browser_journeys.mjs:37:22)\n    at main (file:///M:/Coding_Projects/quantify/.worktrees/audit-antigravity-tuning/eval/browser_journeys.mjs:195:9)\n    at async file:///M:/Coding_Projects/quantify/.worktrees/audit-antigravity-tuning/eval/browser_journeys.mjs:261:1"
+  },
+  "finished_at": "2026-12-04T05:48:23.802Z",
+  "complete": false
+}

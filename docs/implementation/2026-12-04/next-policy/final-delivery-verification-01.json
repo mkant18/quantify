@@ -1,0 +1,29 @@
+{
+  "commit": "1da76010ef29e46e489778e8cb2f67b9dea417a6",
+  "manifest_verification": [
+    {
+      "run": "wording-grounded-02",
+      "manifest_sha256": "ab5957a10efed1d06c3378c88348957c5125ac93a0745ad54ca67875080e9f4c",
+      "policy": "grounded"
+    },
+    {
+      "run": "multicase-grounded-02",
+      "manifest_sha256": "e3cf0e411f73c37120bf63fbcead04ef803180152727656c96c828ba081c1859",
+      "policy": "grounded"
+    },
+    {
+      "run": "runtime-frozen-grounded-rollback-01",
+      "manifest_sha256": "cb6f783ba66479602ce75fec025767c28be3214bc626d9055fac3831909a8221",
+      "policy": "frozen"
+    }
+  ],
+  "raw_response_and_sidecar_hashes_match": true,
+  "api_pid": 76940,
+  "api_command_and_listener_match": true,
+  "api_health_http": 200,
+  "viewer_http": 200,
+  "effective_policy": "frozen",
+  "paid_calls_in_this_verification": 0,
+  "semantic_inputs_in_this_verification": 0,
+  "passed": true
+}

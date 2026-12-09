@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "roster_id": "cuad-metadata-frame-20261204-v1",
+  "status": "frozen_metadata_only_sealed_draw_lists",
+  "seed": 20261204,
+  "ciphertext": {
+    "path": "sealed-roster-v1.json.enc",
+    "bytes": 717999,
+    "sha256": "6cee46b33da519387a004a809d70aa65756e241b2420dbd45be80e483450094f",
+    "wrong_key_authentication_failed": true
+  },
+  "source_scope": {
+    "candidate_frame_records": 510,
+    "historical_source_ref_contract_ids": 65,
+    "historical_ids_present_in_frame": 64,
+    "historical_groups_excluded": 63,
+    "candidate_groups_remaining": 432,
+    "candidate_records_remaining": 445,
+    "published_reference_rows": 20,
+    "published_reference_inventory_sha256": "5e66ca66425b1aee66016ef8321d07ac1b8487a252a578b723c916033f7f34f2",
+    "candidate_groups_by_metadata_category": {
+      "Exclusivity": 149,
+      "Liquidated Damages": 48,
+      "Revenue/Profit Sharing": 140,
+      "Anti-Assignment": 315,
+      "Non-Transferable License": 116,
+      "Anti-Assignment_or_Non-Transferable_License_union": 323
+    },
+    "groups_meeting_runtime_metadata_length_15000_to_50000_chars": 136
+  },
+  "grouping_rule": "same normalized party metadata plus broad title-derived agreement-type markers; all family members excluded if any member links to an historical source_ref.contract_id. Source reviewers still need to merge linked versions and near-duplicate/common-template text conservatively.",
+  "ordered_draw_targets": {
+    "development_positive_candidates": 30,
+    "development_representative_candidates": 29,
+    "development_runtime_only_slots": 1,
+    "reserved_positive_candidates": 45,
+    "reserved_representative_candidates": 30,
+    "reserved_hard_stress_candidates": 15,
+    "charged_attrition_capacity": 50
+  },
+  "selection_and_text_status": {
+    "candidate_groups_drawn_by_metadata": true,
+    "source_excerpts_read_or_selected": false,
+    "new_slots_charged": 0,
+    "labels_created": false,
+    "source_review_started": false
+  },
+  "known_limits": [
+    "party plus broad agreement type can overmerge distinct contracts and cannot prove common template identity",
+    "metadata category presence is only a source sampling proxy, not a relevance label",
+    "reviewers must confirm exact primary source locators, source status, near duplicates and reference relevance",
+    "same Windows administrator could read raw source data; this is procedural, not adversarial, separation"
+  ],
+  "current_custody_state_2026_12_04": {
+    "roster_summary_scope": "the fields above remain the frozen pre-selection metadata-roster receipt",
+    "new_inputs_charged": 40,
+    "new_inputs_remaining_budget": 160,
+    "sealed_review_packet": "sealed-review-batch-01.json.enc",
+    "sealed_review_packet_sha256": "5a1da5a95b7ccdc676bcdaca6ab90cea7382a94893cf2a69656b1b1ba50c9be3",
+    "custodian_key_available_in_current_context": false,
+    "released_source_review_scope": "first ten development source dispositions; see development-source-overlay-v1.json",
+    "other_charged_entries": "twenty-nine remaining entries inaccessible and unreleased",
+    "runtime_only_entry": "two independent source-provenance checks complete; runtime-only artifact released at ../runtime/source-agreement-v1.txt; semantic status unknown/quarantined",
+    "no_additional_selection_charge_replay_or_reseal": true
+  }
+}

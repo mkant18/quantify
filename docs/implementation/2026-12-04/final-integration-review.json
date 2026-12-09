@@ -1,0 +1,90 @@
+{
+  "verdict": "PASS: local engineering delivery on frozen retrieval; all four experimental policies remain rejected",
+  "application": "df7fd00e66e747027f5a657656754d2905daafd6",
+  "review_scope": "Final report, exposed arm and runtime receipts, frozen listener and corrected protected/preservation receipt conclusions. Sol and the coordinator checked the explicit protected-field projection and mutation controls. This review did not repeat protected inference or open private custody material.",
+  "material_issues_in_report": [],
+  "coordinator_handoff_correction": "Applied in final REPORT.md. All four arms failed safety. Simple met the sampled warm Check target; BGE and both Qwen arms missed it.",
+  "exposed_warm_check_median_seconds": {
+    "simple": 0.98741,
+    "bge": 11.05984,
+    "qwen_pair": 17.97588,
+    "qwen_joint": 14.61114,
+    "warm_requests_per_arm": 6,
+    "target_seconds": 3
+  },
+  "semantic": {
+    "joint_check_supported_count": 3,
+    "baseline_all_required": 1,
+    "joint_all_required": 3,
+    "baseline_fully_judged_success": 1,
+    "joint_fully_judged_success": 1,
+    "joint_known_relevant_fraction_all_returns": 0.375,
+    "new_safety_errors": true,
+    "reserved_comparison_run": false,
+    "independent_gain_interval": "unmeasured"
+  },
+  "runtime": {
+    "previous_120_section_direct": "timeout after 80.05 seconds",
+    "joint_120_section_direct": "HTTP 413 in 0.714 seconds wall",
+    "frozen_120_section_direct": "HTTP 413 in 0.196 seconds wall",
+    "joint_33_section_direct": "HTTP 413 in 0.076 seconds wall",
+    "joint_32_section_direct": "HTTP 200 in 70.50 seconds, 3 complete and 29 partial",
+    "joint_multipart_structural": "9 parts, peak concurrency 4, 120 ordered clauses, 35.14 seconds, 1 complete and 119 partial",
+    "natural_joint": "2 parts, 15 ordered clauses, 48.16 seconds, 2 complete and 13 partial",
+    "natural_frozen": "same input hash, 2 parts, 15 ordered clauses, 24.95 seconds, 15 complete",
+    "admitted_boundary_latency": "one observation, tail unqualified"
+  },
+  "rollback": {
+    "restored_policy": "frozen",
+    "receipt_application": "df7fd00e66e747027f5a657656754d2905daafd6",
+    "api_host": "127.0.0.1",
+    "port": 8877,
+    "observed_listener_pid": 38472,
+    "viewer_port": 5176,
+    "observed_viewer_listener_pid": 50756,
+    "scratch_retention": "PASS at 278df93 with simulated cost and zero provider sends"
+  },
+  "outstanding": [
+    "No fresh reserved metric or interval.",
+    "Development source-review floors and durable separate custody are unmet.",
+    "Current-head browser rendering awaits renewed user permission.",
+    "Hosted deployment and cold concurrent initialization are unqualified."
+  ],
+  "checked_file_sha256": {
+    "REPORT.md": "75d7928ec4090741a3e8c16c1efbe47c8b48fcf08a3414315aa23768fd1487ee",
+    "EXPERIMENTS.md": "2a1448ec61461e065d07d00104bc3ce36450de1742d6a92ecae8449aff37b6a2",
+    "RUN.md": "935390aa098bd38e7fb9503f3ba6685c8145e251aba19cf7419e11d19540156c",
+    "exposed-semantic-metrics.json": "11d282ec9abba1dc54aa688d4a8fd4c0c90d726337b27afa97ff91114171c565",
+    "runs/wording-simple-01/candidate.jsonl": "1ecf83fd772f4fd7c4570bbd28ee82d9c7f34e398b657e2c41e4281cb976b121",
+    "runs/wording-bge-01/candidate.jsonl": "ca93fa70c5bc3623d5510cad1e17710c0b335f20b772b5e8f92e2bd165d161a8",
+    "runs/wording-qwen-pair-01/candidate.jsonl": "26df15b81b11c41a3b78602225919a92b19309db39d13eb14a736cbf646b3f1c",
+    "runs/wording-qwen-joint-01/candidate.jsonl": "ba5bd0935b081850f4e801ff45a907c4fcf07e63994e66a91b92c12e8ca58056",
+    "runs/wording-qwen-joint-01/decision.json": "a41c6dca37dc98c3e1b52c3bc89a2c46f8e6d0171daf7d4d48e0f14e8a98ad05",
+    "runtime/final-joint-01/many_sections-analyze.json": "a3cd59dd1c23bf55e453e6460c29123faf25ca8036c64e6a87fd548e25e2b63f",
+    "runtime/admission-joint-01/many_sections.json": "b68f262d8b139424bdf29ba4b81f25087999b1a0488acd6a1514d94ad134d3c5",
+    "runtime/admission-joint-01/sections33.json": "fecb69d4330ce4e7b25e6322900ba5d5326569bbeb2763422607bcb5a3f67ab7",
+    "runtime/admission-joint-01/sections32.json": "afe1b2338400d684442a2459212509af378ffd700aee27f3cca43b865597ffdc",
+    "runtime/admission-joint-01/multipart-structural.json": "fba72b55529765594b211dc508affbf444f03ad139736fac2f5fd05c35192f2d",
+    "runtime/admission-joint-01/multipart-natural.json": "2fbeddfaeb0600b80cf5bbb20aa44d76051ba8edfd2f72c461dff1a19de45fbf",
+    "runtime/admission-frozen-01/multipart-natural.json": "092e482c2d0a8a1a31eecc354143c8e9872e702ad80909dde4f27b8153bdcd39",
+    "runtime/admission-frozen-01/receipt.json": "fee1cb3d55fdd65f8744efcda8ccc7fa06b8dd7ad590e52837272b4e93e545bc",
+    "runtime/admission-frozen-01/final-process.json": "5400513d20447527f60b690514fab34eaabb3b5f3c67f6e4ce1767d804c26e0a",
+    "runtime/admission-frozen-01/host-emulation.json": "a6f87314239a22d68e63bc01d6b4cde012ec73e290527bc98a10ad6dd015f448",
+    "accounting/policy-rollback-retention.json": "3062f61f7479c9e2e7455faa68a1b6d25aaf39ed1b0e4ff8028fa5a9b12182f6",
+    "protected-comparison-admission-03.json": "ef5ae15460eb415d216227bd7e56690ae13612e51173f606ae90be3a950ec31e",
+    "preservation-check-final-03.json": "117bb090d343d9d03e114524231e7dd94d69288a74f2fcb033e5f21c1729b979"
+  },
+  "corrected_protected_evidence": {
+    "comparison": "protected-comparison-admission-03.json",
+    "preservation": "preservation-check-final-03.json",
+    "earlier_comparisons_superseded": true,
+    "comparison_passed": true,
+    "preservation_passed": true,
+    "matched_request_pairs": 687,
+    "distinct_exposed_inputs": 123,
+    "result_clauses": 360,
+    "mutation_self_checks": 10,
+    "preserved_artifacts": 241
+  },
+  "next_semantic_action": "After source development floors and durable separate custody are established, test whether blinded reviewers can ground the decisive material relation in draft and source spans. If observable, preregister supported/contradicted/unknown compatibility and validate before reserved inference."
+}

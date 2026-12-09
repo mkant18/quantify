@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "input_path": "docs\\implementation\\2026-12-04\\next-policy\\source-observability-inputs-01.json",
+  "input_sha256": "14e7879b9d42e4f838fb2edccb948e684bae91e3dba07c0b9fdee796c1d92351",
+  "scope": "Diagnostic source-observability audit; selected examples, not a gold set or exhaustive 140-pair score. No frozen labels changed; no runtime feature store created.",
+  "reviewed_inventory": {
+    "draft_count": 7,
+    "reference_count": 20,
+    "coverage": "All seven draft texts and twenty published reference records inspected unsorted. Findings are selected examples.",
+    "offsets": "Zero-based Unicode code-point indices, half-open [start,end), in exact indicated source field."
+  },
+  "limits": [
+    "Issue, basis and material_differences can contextualize but cannot supply missing clause facts.",
+    "Distinguish court issue from quoted provision where source agreement differs.",
+    "No case-law or legal-validity claim; no model outputs/ranks, labels, prior failures, custody, or external research used."
+  ],
+  "findings": [
+    {
+      "id": "wd002-referral-commission",
+      "diagnostic_only": true,
+      "observation": "Observable overlap: both texts tie compensation to introduced/referred accounts. WD_002 pays on accounts the consultant independently introduces; Bloor 59660 pays a redacted commission on Net Sales to eligible referred customers and states exclusions.",
+      "limitation": "Bloor 59660 does not itself impose a promotion duty; linked 59657 does so separately.",
+      "evidence": [
+        {
+          "side": "draft",
+          "field": "inputs[wd_002].text",
+          "quote": "The consultant receives half of the fees on accounts it independently introduces",
+          "start": 161,
+          "end": 241
+        },
+        {
+          "side": "reference",
+          "field": "references[bloor-v-falstaff-1979/59660].clause_quote",
+          "quote": "NTC shall pay ALFA AESAR a commission at the rate of [***] on the Net Sales made to each such customer so referred to NTC under Section 6.",
+          "start": 380,
+          "end": 518
+        },
+        {
+          "side": "reference",
+          "field": "references[bloor-v-falstaff-1979/59660].clause_quote",
+          "quote": "except where NTC has evidence that it referral the customer",
+          "start": 37,
+          "end": 96
+        }
+      ]
+    },
+    {
+      "id": "wd003-marketing-conflict",
+      "diagnostic_only": true,
+      "observation": "Clear direction conflict: WD_003 denies authority to endorse, advertise, sell or contact buyers; Bloor 59657 grants an exclusive marketing/sales/distribution right and requires reasonable efforts to promote.",
+      "limitation": "Clause mechanism only; no holding applied to WD_003.",
+      "evidence": [
+        {
+          "side": "draft",
+          "field": "inputs[wd_003].text",
+          "quote": "The representative is not authorized to endorse, advertise, or sell the creator's work, and may not contact prospective buyers on the creator's behalf.",
+          "start": 105,
+          "end": 256
+        },
+        {
+          "side": "reference",
+          "field": "references[bloor-v-falstaff-1979/59657].clause_quote",
+          "quote": "the exclusive right to market, sell and distribute Research Quantities of the Products within the Territory",
+          "start": 70,
+          "end": 177
+        },
+        {
+          "side": "reference",
+          "field": "references[bloor-v-falstaff-1979/59657].clause_quote",
+          "quote": "agrees to use its reasonable efforts to promote the marketing, sale and distribution of Research Quantities of the Products",
+          "start": 220,
+          "end": 343
+        }
+      ]
+    },
+    {
+      "id": "wd005-jmd-source-ambiguity",
+      "diagnostic_only": true,
+      "observation": "WD_005 states borrower-initiated early closure and a fee based on maximum commitment. JMD issue describes a revolving-credit termination fee, but JMD 60047 clause_quote is a Microsoft/Inktomi termination option based on outstanding loan amounts. Issue-level context does not supply the quoted clause’s missing lending/actor/denominator facts.",
+      "limitation": "The record’s material_differences field says the quoted CUAD agreement is unrelated to JMD. Keep issue and agreement quote distinct.",
+      "evidence": [
+        {
+          "side": "draft",
+          "field": "inputs[wd_005].text",
+          "quote": "If the borrower elects to close the revolving line before its current term ends",
+          "start": 0,
+          "end": 79
+        },
+        {
+          "side": "draft",
+          "field": "inputs[wd_005].text",
+          "quote": "the lender may charge an exit amount equal to 1.4 percent of the facility's maximum commitment",
+          "start": 81,
+          "end": 175
+        },
+        {
+          "side": "reference",
+          "field": "references[jmd-holding-v-congress-financial-2005/60047].issue",
+          "quote": "a $600,000 early-termination fee in a $40 million asset-based revolving credit agreement",
+          "start": 8,
+          "end": 96
+        },
+        {
+          "side": "reference",
+          "field": "references[jmd-holding-v-congress-financial-2005/60047].clause_quote",
+          "quote": "should Microsoft exercise its termination right",
+          "start": 59,
+          "end": 106
+        },
+        {
+          "side": "reference",
+          "field": "references[jmd-holding-v-congress-financial-2005/60047].clause_quote",
+          "quote": "all outstanding principal, interest and other amounts owed or owing to Microsoft by Inktomi on the date of termination",
+          "start": 518,
+          "end": 636
+        },
+        {
+          "side": "reference",
+          "field": "references[jmd-holding-v-congress-financial-2005/60047].material_differences",
+          "quote": "is unrelated to JMD.",
+          "start": 320,
+          "end": 340
+        }
+      ]
+    },
+    {
+      "id": "wd007-trigger-conflict",
+      "diagnostic_only": true,
+      "observation": "WD_007 says no pre-maturity termination premium; its percentage charge applies only to an advance unpaid after scheduled due date. JMD 60047 quote describes a penalty triggered by termination. The trigger/effect differ on the supplied wording.",
+      "limitation": "JMD quote is from a separate software-hosting agreement; wording comparison only.",
+      "evidence": [
+        {
+          "side": "draft",
+          "field": "inputs[wd_007].text",
+          "quote": "No termination premium is payable by the borrower if it ends the revolving line before maturity.",
+          "start": 0,
+          "end": 96
+        },
+        {
+          "side": "draft",
+          "field": "inputs[wd_007].text",
+          "quote": "A percentage charge applies only to each advance that remains unpaid after its scheduled due date",
+          "start": 97,
+          "end": 194
+        },
+        {
+          "side": "reference",
+          "field": "references[jmd-holding-v-congress-financial-2005/60047].clause_quote",
+          "quote": "early termination penalty",
+          "start": 325,
+          "end": 350
+        }
+      ]
+    },
+    {
+      "id": "wd009-merger-consent-relation",
+      "diagnostic_only": true,
+      "observation": "Strong observable mechanism overlap: WD_009 expressly restricts successor transfer on merger by operation of law absent written consent. Meso 60053 bars transfer by contract or operation of law without written consent and expressly includes mergers, including when the entity survives.",
+      "limitation": "Meso quote has exceptions and enumerated events not present in WD_009 excerpt; different transaction. No legal-validity claim.",
+      "evidence": [
+        {
+          "side": "draft",
+          "field": "inputs[wd_009].text",
+          "quote": "may not pass to a successor without the owner's written consent.",
+          "start": 76,
+          "end": 140
+        },
+        {
+          "side": "draft",
+          "field": "inputs[wd_009].text",
+          "quote": "This restriction applies if Meridian combines with another corporation and the license would otherwise vest in the surviving entity by operation of law.",
+          "start": 141,
+          "end": 293
+        },
+        {
+          "side": "reference",
+          "field": "references[meso-scale-roche-reverse-triangular-merger/60053].clause_quote",
+          "quote": "whether by contract or by operation of law, except with the express written consent of the other party",
+          "start": 169,
+          "end": 271
+        },
+        {
+          "side": "reference",
+          "field": "references[meso-scale-roche-reverse-triangular-merger/60053].clause_quote",
+          "quote": "a merger or any other combination of an entity with another party",
+          "start": 513,
+          "end": 578
+        },
+        {
+          "side": "reference",
+          "field": "references[meso-scale-roche-reverse-triangular-merger/60053].clause_quote",
+          "quote": "whether or not the entity is the surviving entity",
+          "start": 676,
+          "end": 725
+        }
+      ]
+    },
+    {
+      "id": "wd009-cincom-ppg-trigger-gap",
+      "diagnostic_only": true,
+      "observation": "Cincom and PPG issue fields mention statutory merger, but their quoted clauses state general transfer/assignment consent and do not state operation-of-law merger. PPG 59914 also supplies a conditional no-consent exception on successor assumption of obligations; WD_009 excerpt does not state that condition, so applicability is unknown.",
+      "limitation": "Issue text cannot substitute for an absent clause trigger. Meso 60053 is the supplied quote with explicit merger/op-law language.",
+      "evidence": [
+        {
+          "side": "draft",
+          "field": "inputs[wd_009].text",
+          "quote": "This restriction applies if Meridian combines with another corporation and the license would otherwise vest in the surviving entity by operation of law.",
+          "start": 141,
+          "end": 293
+        },
+        {
+          "side": "reference",
+          "field": "references[cincom-novelis-software-license-merger/60461].issue",
+          "quote": "a corporate restructuring and statutory merger transferred a nonexclusive software license",
+          "start": 8,
+          "end": 98
+        },
+        {
+          "side": "reference",
+          "field": "references[cincom-novelis-software-license-merger/60461].clause_quote",
+          "quote": "transfer, assign or sublicense its license rights to any other person or entity",
+          "start": 137,
+          "end": 216
+        },
+        {
+          "side": "reference",
+          "field": "references[ppg-guardian-patent-license-statutory-merger/59913].clause_quote",
+          "quote": "This Agreement may not be assigned by Licensee without the consent of Licensor",
+          "start": 0,
+          "end": 78
+        },
+        {
+          "side": "reference",
+          "field": "references[ppg-guardian-patent-license-statutory-merger/59914].clause_quote",
+          "quote": "the resulting, surviving or transferee Person assumes all the obligations of the Licensee",
+          "start": 156,
+          "end": 245
+        }
+      ]
+    }
+  ]
+}

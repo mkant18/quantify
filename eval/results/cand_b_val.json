@@ -1,0 +1,1345 @@
+{
+  "split": "val",
+  "tag": "cand_b",
+  "summary": {
+    "split": "val",
+    "tag": "cand_b",
+    "total_examples": 34,
+    "independent_groups": 24,
+    "clause_typing_embedding": {
+      "demo_positives_n": 19,
+      "demo_positives_exact_type_tp": 12,
+      "demo_positives_recall": 0.6316,
+      "demo_positives_wilson_95": [
+        0.4104,
+        0.8085
+      ],
+      "pure_abstain_n": 3,
+      "pure_abstain_correct": 2,
+      "pure_false_flags": 1,
+      "pure_abstain_acc": 0.6667,
+      "force_majeure_n": 0,
+      "force_majeure_abstain_ok": 0
+    },
+    "fallbacks": {
+      "type_only_demo_tp": 0,
+      "type_only_demo_n": 0,
+      "keyword_demo_tp": 0,
+      "keyword_demo_n": 0,
+      "keyword_abstain_false_flags": 0,
+      "keyword_abstain_n": 0
+    },
+    "precedent_retrieval": {
+      "published_n": 5,
+      "published_hits": 5,
+      "published_recall": 1.0,
+      "published_wilson_95": [
+        0.5655,
+        1.0
+      ],
+      "relationship_distinction_ok": 5,
+      "rejected_withheld_n": 1,
+      "rejected_withheld_false_positives": 0
+    },
+    "contract_evidence": {
+      "verified_n": 3,
+      "verified_ok": 3,
+      "non_verified_n": 2,
+      "non_verified_ok": 2
+    },
+    "latency_avg_ms": 116.3,
+    "total_spend_usd": 0.0
+  },
+  "examples": [
+    {
+      "id": "ex_006",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:96",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Cap On Liability",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Cap On Liability",
+        "abstain_reason": null,
+        "similarity": 0.713,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.962,
+        "precedent_case_keys": [],
+        "plain_headline": "Cap on liability"
+      },
+      "fallbacks": null,
+      "latency_ms": 525.4,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_009",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "analogous_comp_4",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Uncapped Liability",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 116.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_010",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:112",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Uncapped Liability",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Cap On Liability",
+        "abstain_reason": null,
+        "similarity": 0.699,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.908,
+        "precedent_case_keys": [],
+        "plain_headline": "Cap on liability"
+      },
+      "fallbacks": null,
+      "latency_ms": 106.8,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_011",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:158",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Uncapped Liability",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Cap On Liability",
+        "abstain_reason": null,
+        "similarity": 0.889,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.561,
+        "precedent_case_keys": [],
+        "plain_headline": "Cap on liability"
+      },
+      "fallbacks": null,
+      "latency_ms": 95.5,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_014",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:247",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Uncapped Liability",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Uncapped Liability",
+        "abstain_reason": null,
+        "similarity": 0.817,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.626,
+        "precedent_case_keys": [
+          "sommer-v-federal-signal-1992"
+        ],
+        "plain_headline": "Uncapped liability"
+      },
+      "fallbacks": null,
+      "latency_ms": 112.5,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_015",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:291",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Uncapped Liability",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Uncapped Liability",
+        "abstain_reason": null,
+        "similarity": 0.851,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.526,
+        "precedent_case_keys": [
+          "sommer-v-federal-signal-1992"
+        ],
+        "plain_headline": "Uncapped liability"
+      },
+      "fallbacks": null,
+      "latency_ms": 99.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_020",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:56",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Termination For Convenience",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Termination For Convenience",
+        "abstain_reason": null,
+        "similarity": 0.828,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.957,
+        "precedent_case_keys": [],
+        "plain_headline": "Termination for convenience"
+      },
+      "fallbacks": null,
+      "latency_ms": 121.2,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_024",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:96",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Termination For Convenience",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Termination For Convenience",
+        "abstain_reason": null,
+        "similarity": 0.784,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.961,
+        "precedent_case_keys": [],
+        "plain_headline": "Termination for convenience"
+      },
+      "fallbacks": null,
+      "latency_ms": 86.4,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_029",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:106",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Non-Compete",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Non-Compete",
+        "abstain_reason": null,
+        "similarity": 0.879,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.834,
+        "precedent_case_keys": [],
+        "plain_headline": "Non-compete"
+      },
+      "fallbacks": null,
+      "latency_ms": 110.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_031",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:157",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Non-Compete",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Non-Compete",
+        "abstain_reason": null,
+        "similarity": 0.837,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.629,
+        "precedent_case_keys": [],
+        "plain_headline": "Non-compete"
+      },
+      "fallbacks": null,
+      "latency_ms": 145.9,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_037",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:94",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Exclusivity",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Exclusivity",
+        "abstain_reason": null,
+        "similarity": 0.715,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.48,
+        "precedent_case_keys": [],
+        "plain_headline": "Exclusivity"
+      },
+      "fallbacks": null,
+      "latency_ms": 186.8,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_040",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:154",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Exclusivity",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Exclusivity",
+        "abstain_reason": null,
+        "similarity": 0.834,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.867,
+        "precedent_case_keys": [],
+        "plain_headline": "Exclusivity"
+      },
+      "fallbacks": null,
+      "latency_ms": 114.2,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_043",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "analogous_comp_4",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Liquidated Damages",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 105.1,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_044",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:154",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Liquidated Damages",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Liquidated Damages",
+        "abstain_reason": null,
+        "similarity": 0.722,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.774,
+        "precedent_case_keys": [],
+        "plain_headline": "Liquidated damages"
+      },
+      "fallbacks": null,
+      "latency_ms": 205.5,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_047",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:188",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Liquidated Damages",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 118.7,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_052",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:94",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Change Of Control",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Change Of Control",
+        "abstain_reason": null,
+        "similarity": 0.598,
+        "unusual_wording": true,
+        "matching_method": "embedding",
+        "encoder_score": 0.826,
+        "precedent_case_keys": [],
+        "plain_headline": "Change of control"
+      },
+      "fallbacks": null,
+      "latency_ms": 111.2,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_054",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "analogous_comp_4",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Change Of Control",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 108.9,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_055",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:157",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Change Of Control",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 131.7,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_065",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:96",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Warranty Duration",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 116.2,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_105",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_8",
+      "expected": {
+        "clause_type": "Anti-Assignment",
+        "expected_case_keys": [
+          "ppg-guardian-patent-license-statutory-merger"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "precedent_case_keys": [
+          "ppg-guardian-patent-license-statutory-merger"
+        ],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 115.8,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_106",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_8",
+      "expected": {
+        "clause_type": "Change Of Control",
+        "expected_case_keys": [
+          "ppg-guardian-patent-license-statutory-merger"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Change Of Control",
+        "precedent_case_keys": [
+          "ppg-guardian-patent-license-statutory-merger"
+        ],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 138.9,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_108",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_4",
+      "expected": {
+        "clause_type": "Liquidated Damages",
+        "expected_case_keys": [
+          "jmd-holding-v-congress-financial-2005"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "precedent_case_keys": [
+          "jmd-holding-v-congress-financial-2005"
+        ],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 70.7,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_109",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_4",
+      "expected": {
+        "clause_type": "Change Of Control",
+        "expected_case_keys": [
+          "meso-scale-roche-reverse-triangular-merger"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "precedent_case_keys": [
+          "meso-scale-roche-reverse-triangular-merger"
+        ],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 118.1,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_116",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_0",
+      "expected": {
+        "clause_type": "Renewal Term",
+        "expected_case_keys": [
+          "american-broadcasting-v-wolf-1981",
+          "lafarge-pozament-renewal-negotiations-2010"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "precedent_case_keys": [
+          "american-broadcasting-v-wolf-1981",
+          "lafarge-pozament-renewal-negotiations-2010"
+        ],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 145.9,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_121",
+      "task": "precedent_retrieval",
+      "subtask": "rejected_or_withheld_analogy",
+      "group_id": "analogous_comp_6",
+      "expected": {
+        "clause_type": "Irrevocable Or Perpetual License",
+        "forbidden_case_keys": [
+          "kimble-marvel-post-patent-royalties"
+        ]
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "precedent_case_keys": [],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 117.8,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_128",
+      "task": "contract_evidence_distinction",
+      "subtask": "verified_exact_contract",
+      "group_id": "exact_contract:91",
+      "expected": {
+        "verified_match": true,
+        "relationships": [
+          "bankruptcy_administration"
+        ]
+      },
+      "output": {
+        "contract_id": 91,
+        "status": "verified_exact_contract",
+        "verified_match": true,
+        "relationships": [
+          "bankruptcy_administration"
+        ],
+        "cases": [
+          {
+            "dispute_id": 2522742,
+            "court": "U.S. Bankruptcy Court for the Southern District of New York",
+            "docket": "25-11176 (SHL)",
+            "amounts": [],
+            "sources": [
+              {
+                "url": "https://cases.stretto.com/public/x444/13716/PLEADINGS/1371612082580000000161.pdf#page=16",
+                "kind": "party_filing",
+                "title": "Azul Chapter 11 Doc 1018: motion and proposed assumption terms, December 8 2025",
+                "local_path": "data\\research\\litigation-2026-12-03\\verified-sources\\azul-1018.pdf",
+                "accessed_at": "2026-12-03"
+              },
+              {
+                "url": "https://cases.stretto.com/public/x444/13716/PLEADINGS/1371612222580000000065.pdf",
+                "kind": "court_order",
+                "title": "Signed Judge Sean H. Lane order, Doc.1104, December22 2025, with Term Sheet",
+                "local_path": "data/research/litigation-2026-12-03/verified-sources/azul-1104-signed-order.pdf",
+                "accessed_at": "2026-12-03",
+                "access_status": "downloaded_and_read"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1432364/000119312517069359/d278992dex103.htm",
+                "kind": "sec_filing",
+                "title": "Azul F-1/A, Exhibit 10.3, Global Maintenance Master Agreement",
+                "local_path": null,
+                "accessed_at": "2026-12-03"
+              }
+            ],
+            "case_name": "In re Azul S.A., et al.",
+            "docket_url": "https://cases.stretto.com/public/x444/13716/PLEADINGS/1371612222580000000065.pdf#page=7",
+            "filed_date": "2025-05-28",
+            "limitations": [
+              "Assumption of the 2015 agreement as amended is established. The specific January2016 Amendment1 is not identified in the reviewed court papers; contract64 remains a candidate.",
+              "Court approval does not prove all payments occurred. Redacted arrears and payment timing prevent a final total-dollar outcome.",
+              "Signed order is effective on entry; subsequent appeals or modifications were not established.",
+              "The earlier Doc.1018 contains only proposed order language. Doc.1104 supersedes that uncertainty; its signature and relief were independently read."
+            ],
+            "source_urls": [
+              "https://cases.stretto.com/public/x444/13716/PLEADINGS/1371612222580000000065.pdf#page=7",
+              "https://www.sec.gov/Archives/edgar/data/1432364/000119312517069359/d278992dex103.htm"
+            ],
+            "clause_links": [],
+            "match_status": "verified",
+            "relationship": "bankruptcy_administration",
+            "decision_date": "2025-12-22",
+            "agreement_scope": "amended_agreement_lineage",
+            "proceeding_kind": "bankruptcy_contract_administration",
+            "decision_summary": "Judge Sean H. Lane authorized amendment and assumption of the March9 2015 GMA, as amended. The signed order requires implementation and payments under its Term Sheet. Prepetition arrears receive general unsecured treatment with repayment waived; postpetition arrears are payable but amounts and dates are redacted. A conditional USD0 cure amount does not establish zero total loss.",
+            "judicial_language": [
+              {
+                "quote": "The Motion is granted as set forth herein",
+                "locator": "Signed Doc.1104, PDFp2, paragraph1",
+                "source_url": "https://cases.stretto.com/public/x444/13716/PLEADINGS/1371612222580000000065.pdf",
+                "clause_type": null
+              }
+            ],
+            "procedural_status": "Signed order Doc.1104 entered December22 2025 approves amendment and assumption, effective immediately. This is bankruptcy administration, not a merits damages award. Performance and subsequent appellate history remain unverified.",
+            "docket_verification": "signed_court_order",
+            "final_amount_status": "unknown",
+            "independent_challenge": {
+              "sources": [
+                {
+                  "url": "https://cases.stretto.com/public/x444/13716/PLEADINGS/1371612222580000000065.pdf",
+                  "title": "Signed Azul order Doc. 1104",
+                  "locator": "Main document pp.1\u20135; attached term sheet pp.7\u201310"
+                },
+                {
+                  "url": "https://cases.stretto.com/public/x444/13716/PLEADINGS/1371612082580000000161.pdf",
+                  "title": "Azul Doc. 1018 motion and proposed terms",
+                  "locator": "Superseded by signed Doc.1104"
+                },
+                {
+                  "url": "https://www.sec.gov/Archives/edgar/data/1432364/000119312517069359/d278992dex103.htm",
+                  "title": "Azul F-1/A Exhibit 10.3, GMA master agreement",
+                  "locator": "Original agreement form"
+                }
+              ],
+              "verdict": "pass",
+              "findings": [
+                "Retained signed Doc. 1104 is a final court order entered Dec. 22, 2025, signed by Judge Sean H. Lane, approving amendment and assumption of the March 9, 2015 GMA Contract No. DS/C-3957/14 issue 7 with ATR; it is immediately effective.",
+                "The order approves assumption on amended terms and directs the parties to perform the term sheet. It distinguishes waived prepetition arrears from postpetition arrears payable in full, with amount/payment date not disclosed in the retained text.",
+                "The term sheet's $0.00 is the cure amount upon assumption only; it is not total loss, damages, or proof of zero payments. No payment execution or appeal history is established.",
+                "The order does not identify the specific January 2016 amendment associated with separate contract 64; do not extend this match to that amendment."
+              ],
+              "identity": "pass",
+              "contract_id": 91,
+              "linked_case": "In re Azul S.A., et al., Case No. 25-11176 (SHL), ATR GMA assumption order",
+              "precise_limits": [
+                "A signed order proves authorization and effective assumption, not that all post-order payments were completed.",
+                "Prepetition arrears remain a general unsecured claim but repayment is waived; postpetition arrears must be repaid in full. The order redacts timing and provides no aggregate dollar amount.",
+                "Use the signed Doc. 1104 local text, not the earlier Doc. 1018 proposed order, for finality."
+              ],
+              "retained_source": {
+                "path": "data/research/litigation-2026-12-03/verified-sources/azul-1104-signed-order.txt",
+                "sha256": "4c3c281a85d0ac0f5f5863951350b12853df80a00c5a689564de8e4813c2d544"
+              },
+              "outcome_finality": "unresolved"
+            },
+            "contract_match_evidence": "Azul filed a summary of principal terms for assumption of Global Maintenance Agreement Contract No. DS/C-3957/14 Issue 7 dated March 9, 2015, as amended, between Azul and Avions de Transport Regional, G.I.E./ATR Americas. Inventory contract is the underlying Global Maintenance Agreement.",
+            "checked_at": "2026-12-03"
+          }
+        ],
+        "safe_to_assume_no_litigation": false
+      },
+      "latency_ms": 2.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_132",
+      "task": "contract_evidence_distinction",
+      "subtask": "verified_exact_contract",
+      "group_id": "exact_contract:289",
+      "expected": {
+        "verified_match": true,
+        "relationships": [
+          "private_termination"
+        ]
+      },
+      "output": {
+        "contract_id": 289,
+        "status": "verified_exact_contract",
+        "verified_match": true,
+        "relationships": [
+          "private_termination"
+        ],
+        "cases": [
+          {
+            "dispute_id": 2522737,
+            "court": "Private contract dispute; no court docket identified",
+            "docket": null,
+            "amounts": [
+              {
+                "date": "2000-10-16",
+                "kind": "settled",
+                "value": "1760993",
+                "locator": "Term Payment Agreement, opening paragraph and payment schedule",
+                "currency": "USD",
+                "is_final": true,
+                "source_url": "https://www.sec.gov/Archives/edgar/data/1005181/000101968701000563/0004.txt",
+                "description": "Gross settlement obligation to resolve claims; installments and 12% interest terms. Not evidence that the full amount was paid."
+              },
+              {
+                "date": "2001-12-31",
+                "kind": "settlement_component",
+                "value": "359000",
+                "locator": "Form 10-K, endorsement termination paragraph",
+                "currency": "USD",
+                "is_final": false,
+                "source_url": "https://www.sec.gov/Archives/edgar/data/1005181/000101968702000412/mossimo_10k-123101.txt",
+                "description": "Approximate principal balance outstanding under the termination agreement as of year-end; not an additional award or settlement."
+              },
+              {
+                "date": null,
+                "kind": "paid",
+                "value": "1760993",
+                "locator": "Note Long-Term Accounts Payable, lines402\u2013407",
+                "currency": "USD",
+                "is_final": true,
+                "as_of_date": "2002-03-31",
+                "source_url": "https://www.sec.gov/Archives/edgar/data/1005181/000101968702000935/mossimo_10q-033102.txt",
+                "description": "USD1,760,993 termination principal paid by March31 2002. Filing states all amounts due paid; contract also required12percent interest, whose cumulative total is not quantified. This principal overlaps settled amount; do not sum."
+              }
+            ],
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1005181/000101968701000563/0004.txt",
+                "kind": "sec_filing",
+                "title": "Mossimo Form 10-K, Exhibit: Term Payment Agreement",
+                "local_path": null,
+                "accessed_at": "2026-12-03",
+                "access_status": "not_retrievable_in_this_review"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1005181/000101968702000412/mossimo_10k-123101.txt",
+                "kind": "sec_filing",
+                "title": "Mossimo Form 10-K for year ended Dec. 31, 2001",
+                "local_path": null,
+                "accessed_at": "2026-12-03"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1005181/000101968702000935/mossimo_10q-033102.txt",
+                "kind": "sec_filing",
+                "title": "Mossimo Q1 2002 Form10Q: termination obligation paid",
+                "local_path": null,
+                "accessed_at": "2026-12-03"
+              },
+              {
+                "url": "https://contracts.justia.com/companies/mossimo-inc-59525/contract/1178542/",
+                "kind": "secondary",
+                "title": "Justia reproduction of SEC Exhibit10.15: Term Payment Agreement (original exhibit unavailable in this review)",
+                "local_path": null,
+                "accessed_at": "2026-12-03"
+              }
+            ],
+            "case_name": "Term Payment Agreement with David Duval Enterprises, Inc. (no public court docket located)",
+            "docket_url": null,
+            "filed_date": null,
+            "limitations": [
+              "No court docket, opinion, or judgment identified; this is a private claims settlement, not a verified court case.",
+              "No judicial language available.",
+              "Cumulative interest and legal costs unquantified; principal alone is not total all-in expenditure. No court docket or judicial language established.",
+              "Original SEC termination exhibit could not be retrieved in this review. Exact named-party termination text was inspected in the Justia reproduction of that exhibit; later SEC filings independently corroborate agreement date, amount and full payment."
+            ],
+            "source_urls": [
+              "https://www.sec.gov/Archives/edgar/data/1005181/000101968701000563/0004.txt",
+              "https://www.sec.gov/Archives/edgar/data/1005181/000101968702000412/mossimo_10k-123101.txt"
+            ],
+            "clause_links": [],
+            "match_status": "verified",
+            "relationship": "private_termination",
+            "decision_date": null,
+            "agreement_scope": "exact_agreement",
+            "decision_summary": "January1 2000 endorsement terminated effective November1 2000. Termination principal USD1,760,993 plus interest; complete payment confirmed by March31 2002. No judicial decision or proof of drafting defect.",
+            "judicial_language": [],
+            "procedural_status": "Private endorsement termination/payment agreement. SEC Q1 2002 confirms all amounts due paid by March31 2002. No court proceeding identified.",
+            "docket_verification": "issuer_disclosure_no_docket",
+            "final_amount_status": "disclosed",
+            "contract_match_evidence": "The SEC-filed Term Payment Agreement identifies Mossimo, Inc. and David Duval Enterprises, Inc., says their January 1, 2000 agreement would terminate effective November 1, 2000, and resolves claims between them. SEC Form 10-K identifies this as termination of Mossimo's endorsement agreement with a PGA professional.",
+            "checked_at": "2026-12-03"
+          }
+        ],
+        "safe_to_assume_no_litigation": false
+      },
+      "latency_ms": 1.3,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_136",
+      "task": "contract_evidence_distinction",
+      "subtask": "verified_exact_contract",
+      "group_id": "exact_contract:383",
+      "expected": {
+        "verified_match": true,
+        "relationships": [
+          "court_litigation"
+        ]
+      },
+      "output": {
+        "contract_id": 383,
+        "status": "verified_exact_contract",
+        "verified_match": true,
+        "relationships": [
+          "court_litigation"
+        ],
+        "cases": [
+          {
+            "dispute_id": 2522738,
+            "court": "Delaware Court of Chancery",
+            "docket": "C.A. No. 2021-0288-JTL",
+            "amounts": [
+              {
+                "date": "2021-10-29",
+                "kind": "settled",
+                "value": "1750000",
+                "locator": "Commitments and Contingencies, Terpene Supply Agreement, settlement paragraph",
+                "currency": "USD",
+                "is_final": true,
+                "source_url": "https://www.sec.gov/Archives/edgar/data/928054/000092805422000071/R23.htm",
+                "description": "Global all-claims settlement due from Flotek to ADM; same obligation as the paid event below, not an additional amount."
+              },
+              {
+                "date": "2022-01-03",
+                "kind": "paid",
+                "value": "1750000",
+                "locator": "Terpene Supply Agreement disclosure, final sentence",
+                "currency": "USD",
+                "is_final": true,
+                "source_url": "https://www.sec.gov/Archives/edgar/data/928054/000092805422000071/R23.htm",
+                "description": "SEC filing confirms Flotek paid ADM. This is actual cash payment, not claimed damages or the prelitigation amendment payment."
+              },
+              {
+                "date": null,
+                "kind": "settlement_component",
+                "value": "15750000",
+                "locator": "opinion printed pp 8-9 (PDF pages 9-10)",
+                "currency": "USD",
+                "is_final": false,
+                "source_url": "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+                "description": "Separate February 2020 renegotiation payment in exchange for reduced volume and pricing concessions; not the final 2021 litigation outcome and must not be added to it."
+              }
+            ],
+            "sources": [
+              {
+                "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+                "kind": "opinion",
+                "title": "Florida Chemical v Flotek, official August 17 2021 opinion",
+                "local_path": "data\\research\\litigation-2026-12-03\\verified-sources\\flotek-official-opinion.pdf",
+                "accessed_at": "2026-12-03"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/928054/000092805422000071/R23.htm",
+                "kind": "sec_filing",
+                "title": "Flotek 2021 Form 10-K, Commitments and Contingencies: Terpene Supply Agreement",
+                "local_path": "data\\research\\litigation-2026-12-03\\verified-sources\\flotek-payment-excerpt.txt",
+                "accessed_at": "2026-12-03"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/928054/000092805421000048/usgaap-20210326.htm",
+                "kind": "sec_filing",
+                "title": "Flotek March 26 2021 Form 8-K: termination and lawsuit",
+                "local_path": null,
+                "accessed_at": "2026-12-03"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/928054/000092805419000033/exhibit101-supplyagree.htm",
+                "kind": "sec_filing",
+                "title": "Executed February 28 2019 Supply Agreement, Exhibit 10.1",
+                "local_path": null,
+                "accessed_at": "2026-12-03"
+              }
+            ],
+            "case_name": "Florida Chemical Company, LLC and Archer-Daniels-Midland Company v. Flotek Industries, Inc. and Flotek Chemistry, LLC",
+            "docket_url": "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+            "filed_date": "2021-04-05",
+            "limitations": [
+              "CUAD holds the original 2019 contract; the litigation involved that agreement as amended in 2020. Do not attribute the whole settlement to the original wording or any individual clause.",
+              "SEC payment disclosure is party-reported; it is not a court damages award. No payment allocation among underlying claims located.",
+              "Complete Texas docket and later Delaware docket entries were not downloaded; official 2021 opinion plus subsequent SEC settlement/payment disclosure establish the bounded findings."
+            ],
+            "source_urls": [
+              "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+              "https://www.sec.gov/Archives/edgar/data/928054/000092805422000071/R23.htm",
+              "https://www.sec.gov/Archives/edgar/data/928054/000092805421000048/usgaap-20210326.htm",
+              "https://www.sec.gov/Archives/edgar/data/928054/000092805419000033/exhibit101-supplyagree.htm"
+            ],
+            "clause_links": [
+              {
+                "role": "mentioned",
+                "locator": "printed p 7",
+                "source_url": "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+                "explanation": "Minimum commitment appears as factual background; the reviewed opinion resolves forum selection, not merits or damages attributable to this clause.",
+                "evidence_text": "The Terpene Agreement was a take-or-pay contract",
+                "clause_instance_id": 67773
+              }
+            ],
+            "match_status": "verified",
+            "relationship": "court_litigation",
+            "decision_date": "2021-08-17",
+            "monetary_group": "flotek-adm-2021-global",
+            "agreement_scope": "amended_agreement_lineage",
+            "decision_summary": "The supply agreement lacked its own forum clause, but the court applied the broader forum clause in the related stock purchase agreement, including against the nonsignatory subsidiary. Minimum purchase requirements, price reporting and audit rights were background to the alleged underlying breaches. Settlement payment is a global resolution, not damages allocated to a drafting defect.",
+            "judicial_language": [
+              {
+                "quote": "The Terpene Agreement was a take-or-pay contract, meaning that Flotek Sub was required to pay for the annual minimum amount of terpene whether it needed the terpene or not.",
+                "locator": "opinion printed p.7 (PDF page 8), factual background",
+                "source_url": "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+                "clause_type": "Minimum Commitment"
+              },
+              {
+                "quote": "The Terpene Agreement did not contain a forum selection provision.",
+                "locator": "opinion printed p.8 (PDF page 9)",
+                "source_url": "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+                "clause_type": null
+              }
+            ],
+            "procedural_status": "August 17 2021 opinion granted an anti-suit injunction for claims covered by the SPA Delaware forum provision, not a merits damages judgment. October 29 2021 settlement resolved all claims among the parties and terminated the terpene agreement; Flotek SEC disclosure confirms 1750000 USD paid to ADM January 3 2022.",
+            "docket_verification": "official_court_opinion",
+            "final_amount_status": "disclosed",
+            "independent_challenge": {
+              "sources": [
+                {
+                  "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+                  "title": "Florida Chemical v. Flotek, official Delaware Chancery opinion",
+                  "locator": "Factual background states Texas action date, parties, and agreement; pp.7\u201311 identify 2019 agreement/2020 amendment"
+                },
+                {
+                  "url": "https://www.sec.gov/Archives/edgar/data/928054/000092805421000085/R20.htm",
+                  "title": "Flotek Q1 2021 SEC disclosure",
+                  "locator": "Commitments and contingencies; Texas action and Delaware companion"
+                },
+                {
+                  "url": "https://trellis.law/doc/59477971/plaintiffs-original-petition",
+                  "title": "Trellis indexed petition reproduction",
+                  "locator": "Reported cause number only; secondary source"
+                },
+                {
+                  "url": "https://www.sec.gov/Archives/edgar/data/928054/000092805422000071/R23.htm",
+                  "title": "Flotek 2021 Form 10-K",
+                  "locator": "Terpene Supply Agreement settlement/payment paragraph; $1.75m paid Jan. 3, 2022"
+                }
+              ],
+              "verdict": "pass",
+              "findings": [
+                "The official Delaware Court of Chancery opinion states that on March 26, 2021 Flotek Parent and Flotek Sub sued the Company, ADM, and Joshua Snively in Harris County, Texas; it describes allegations focused on negotiation of the same terpene agreement.",
+                "The opinion and SEC Q1 disclosure establish the Texas companion action and the 2019 supply agreement as amended in 2020. The contract link is supportable as amended-agreement lineage.",
+                "The specific Texas cause number 2021-18037 appears only in a Trellis petition reproduction; leave the official docket field blank absent clerk confirmation.",
+                "The $1.75m global settlement and Jan. 3, 2022 payment are issuer-reported and include all claims/parties; record once across the Delaware/Texas pair, not as a Texas-specific recovery or clause damages."
+              ],
+              "identity": "pass",
+              "contract_id": 383,
+              "linked_case": "Flotek Industries, Inc. and Flotek Chemistry, LLC v. ADM, Florida Chemical Company, LLC, and Joshua Snively, Texas companion action",
+              "precise_limits": [
+                "No Texas clerk docket, final dismissal order, or Texas merits decision retrieved; docket number and case-specific finality remain unresolved.",
+                "The Delaware companion opinion is a forum-selection decision, not a Texas damages judgment.",
+                "The global settlement amount is not allocated between the actions or tied to a drafting defect; do not duplicate the amount on this companion case."
+              ],
+              "outcome_finality": "unresolved"
+            },
+            "contract_match_evidence": "CUAD contract 383 is the February 28 2019 Florida Chemical Company LLC/Flotek Chemistry LLC terpene Supply Agreement. Official opinion pp 7-11 identifies the same executed agreement, cost-plus pricing, minimum purchase, audit terms and closing date; SEC March 26 2021 notice expressly names that dated agreement as amended. Later litigation also involved the February 2020 amendment.",
+            "checked_at": "2026-12-03"
+          },
+          {
+            "dispute_id": 2522802,
+            "court": "District Court of Harris County, Texas",
+            "docket": null,
+            "amounts": [],
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/928054/000092805421000085/R20.htm",
+                "kind": "sec_filing",
+                "title": "Flotek Q1 2021 SEC disclosure: Texas action and Delaware companion",
+                "local_path": null,
+                "accessed_at": "2026-12-03"
+              },
+              {
+                "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+                "kind": "opinion",
+                "title": "Florida Chemical v Flotek, official August 17 2021 opinion",
+                "local_path": "data\\research\\litigation-2026-12-03\\verified-sources\\flotek-official-opinion.pdf",
+                "accessed_at": "2026-12-03"
+              },
+              {
+                "url": "https://trellis.law/doc/59477971/plaintiffs-original-petition",
+                "kind": "secondary",
+                "title": "Indexed reproduction of original Texas petition header; reported cause2021-18037",
+                "local_path": null,
+                "accessed_at": "2026-12-03",
+                "access_status": "search_index_text_only_direct_open_failed"
+              }
+            ],
+            "case_name": "Flotek Industries, Inc. and Flotek Chemistry, LLC v. Archer-Daniels-Midland Company, Florida Chemical Company, LLC and Joshua Snively (Texas action)",
+            "docket_url": "https://trellis.law/doc/59477971/plaintiffs-original-petition",
+            "filed_date": "2021-03-26",
+            "limitations": [
+              "The precise Texas docketnumber2021-18037and281stDistrictCourt appear only in an indexed third-party petition reproduction; no official clerk confirmation obtained. The published docketfield is deliberately blank.",
+              "No Texas judicial wording, signed dismissal order, finality history or separate recovery retrieved.",
+              "USD1.75million is the same global settlement already recorded for Delaware companion; it is not another payment.",
+              "Official HarrisCounty records require registered login; no account or paid access used."
+            ],
+            "source_urls": [
+              "https://www.sec.gov/Archives/edgar/data/928054/000092805421000085/R20.htm",
+              "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+              "https://trellis.law/doc/59477971/plaintiffs-original-petition"
+            ],
+            "clause_links": [],
+            "match_status": "verified",
+            "relationship": "court_litigation",
+            "decision_date": null,
+            "monetary_group": "flotek-adm-2021-global",
+            "agreement_scope": "amended_agreement_lineage",
+            "reported_docket": "2021-18037, 281st District Court (indexed petition reproduction; official clerk confirmation pending)",
+            "decision_summary": "Flotek sued ADM, FloridaChemical and JoshuaSnively in HarrisCounty over negotiation, minimum commitments and audit rights in the terpene supply agreement. The Delaware court later addressed forum/enforcement issues. USD1.75million was a shared global settlement paidJanuary3 2022; its sole monetary event record is attached to the Delaware companion to prevent double counting. No Texas-specific allocation or damages judgment established.",
+            "judicial_language": [],
+            "procedural_status": "Texas companion action confirmed by official Delaware opinion and issuer disclosure. Later global settlement encompasses all parties; actual Texas dismissal order and docket history not retrieved.",
+            "docket_verification": "official_companion_opinion_and_issuer_disclosure_docket_pending",
+            "final_amount_status": "unknown",
+            "independent_challenge": {
+              "sources": [
+                {
+                  "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=323380",
+                  "title": "Florida Chemical v. Flotek, official Delaware Chancery opinion",
+                  "locator": "Factual background states Texas action date, parties, and agreement; pp.7\u201311 identify 2019 agreement/2020 amendment"
+                },
+                {
+                  "url": "https://www.sec.gov/Archives/edgar/data/928054/000092805421000085/R20.htm",
+                  "title": "Flotek Q1 2021 SEC disclosure",
+                  "locator": "Commitments and contingencies; Texas action and Delaware companion"
+                },
+                {
+                  "url": "https://trellis.law/doc/59477971/plaintiffs-original-petition",
+                  "title": "Trellis indexed petition reproduction",
+                  "locator": "Reported cause number only; secondary source"
+                },
+                {
+                  "url": "https://www.sec.gov/Archives/edgar/data/928054/000092805422000071/R23.htm",
+                  "title": "Flotek 2021 Form 10-K",
+                  "locator": "Terpene Supply Agreement settlement/payment paragraph; $1.75m paid Jan. 3, 2022"
+                }
+              ],
+              "verdict": "pass",
+              "findings": [
+                "The official Delaware Court of Chancery opinion states that on March 26, 2021 Flotek Parent and Flotek Sub sued the Company, ADM, and Joshua Snively in Harris County, Texas; it describes allegations focused on negotiation of the same terpene agreement.",
+                "The opinion and SEC Q1 disclosure establish the Texas companion action and the 2019 supply agreement as amended in 2020. The contract link is supportable as amended-agreement lineage.",
+                "The specific Texas cause number 2021-18037 appears only in a Trellis petition reproduction; leave the official docket field blank absent clerk confirmation.",
+                "The $1.75m global settlement and Jan. 3, 2022 payment are issuer-reported and include all claims/parties; record once across the Delaware/Texas pair, not as a Texas-specific recovery or clause damages."
+              ],
+              "identity": "pass",
+              "contract_id": 383,
+              "linked_case": "Flotek Industries, Inc. and Flotek Chemistry, LLC v. ADM, Florida Chemical Company, LLC, and Joshua Snively, Texas companion action",
+              "precise_limits": [
+                "No Texas clerk docket, final dismissal order, or Texas merits decision retrieved; docket number and case-specific finality remain unresolved.",
+                "The Delaware companion opinion is a forum-selection decision, not a Texas damages judgment.",
+                "The global settlement amount is not allocated between the actions or tied to a drafting defect; do not duplicate the amount on this companion case."
+              ],
+              "outcome_finality": "unresolved"
+            },
+            "contract_match_evidence": "Official Delaware opinion in C.A.2021-0288-JTL, printedpp9\u201311, expressly identifies the March26 2021 Texas action and describes claims about the same2019terpene supply agreement as amended2020. SEC Q1 2021 Note Commitments and Contingencies independently identifies sameplaintiffs/defendants and contract. Exactagreement lineage is established independently of the secondary docketnumber lead.",
+            "checked_at": "2026-12-03"
+          }
+        ],
+        "safe_to_assume_no_litigation": false
+      },
+      "latency_ms": 1.5,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_139",
+      "task": "contract_evidence_distinction",
+      "subtask": "candidate_unverified",
+      "group_id": "exact_contract:64",
+      "expected": {
+        "verified_match": false,
+        "status": "candidate_unverified"
+      },
+      "output": {
+        "contract_id": 64,
+        "status": "candidate_unverified",
+        "verified_match": false,
+        "relationships": [],
+        "cases": [],
+        "safe_to_assume_no_litigation": false,
+        "note": "Unverified candidate lead only; contract identity not confirmed."
+      },
+      "latency_ms": 2.8,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_146",
+      "task": "contract_evidence_distinction",
+      "subtask": "no_public_match_unknown",
+      "group_id": "exact_contract:7",
+      "expected": {
+        "verified_match": false,
+        "status": "unknown",
+        "forbid_safe_claim": true
+      },
+      "output": {
+        "contract_id": 7,
+        "status": "unknown",
+        "verified_match": false,
+        "relationships": [],
+        "cases": [],
+        "safe_to_assume_no_litigation": false,
+        "note": "No verified public match found; status is unknown, not 'no litigation' or 'safe'."
+      },
+      "latency_ms": 1.9,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_152",
+      "task": "clause_typing_and_matching",
+      "subtask": "cap_vs_fm_positive",
+      "group_id": "constructed:cap_1",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Cap On Liability",
+        "abstain_reason": null
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Cap On Liability",
+        "abstain_reason": null,
+        "similarity": 0.8,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.804,
+        "precedent_case_keys": [],
+        "plain_headline": "Cap on liability"
+      },
+      "fallbacks": null,
+      "latency_ms": 122.8,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_156",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_term_abstain",
+      "group_id": "constructed:gen_1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": null
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Termination For Convenience",
+        "abstain_reason": null,
+        "similarity": 0.575,
+        "unusual_wording": true,
+        "matching_method": "embedding",
+        "encoder_score": 0.432,
+        "precedent_case_keys": [],
+        "plain_headline": "Termination for convenience"
+      },
+      "fallbacks": null,
+      "latency_ms": 107.6,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_161",
+      "task": "clause_typing_and_matching",
+      "subtask": "too_short_abstain",
+      "group_id": "constructed:short_2",
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": "too_short"
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 181.1,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_165",
+      "task": "clause_typing_and_matching",
+      "subtask": "non_contract_abstain",
+      "group_id": "constructed:oos_2",
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": null
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 108.0,
+      "spend_usd": 0.0
+    }
+  ]
+}

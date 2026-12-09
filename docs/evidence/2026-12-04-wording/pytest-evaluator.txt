@@ -1,0 +1,372 @@
+..............EEEEEEEEEEEEEEEE..........                                 [100%]
+=================================== ERRORS ====================================
+_ ERROR at setup of test_exposure_ledger_accounts_for_all_originals_and_new_queries _
+
+    @pytest.fixture(scope="module")
+    def exposed():
+>       return {row["id"]: row for split in ("dev", "val") for row in load_examples(split)}
+                                                                      ^^^^^^^^^^^^^^^^^^^^
+
+eval\test_scoring.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+split = 'dev'
+
+    def load_examples(split):
+        """Return only active corrected examples for the requested split."""
+        if split not in {"dev", "val", "test"}:
+            raise ValueError("Unknown evaluation split")
+        ledger = _read(COHORT_PATH)
+        if ledger != build_cohort():
+>           raise ValueError("Cohort ledger changed; regenerate and review grouping before evaluation")
+E           ValueError: Cohort ledger changed; regenerate and review grouping before evaluation
+
+eval\prepare_cohort.py:396: ValueError
+_ ERROR at setup of test_duplicate_lookup_requires_all_cases_and_blocks_reviewed_mismatch _
+
+    @pytest.fixture(scope="module")
+    def exposed():
+>       return {row["id"]: row for split in ("dev", "val") for row in load_examples(split)}
+                                                                      ^^^^^^^^^^^^^^^^^^^^
+
+eval\test_scoring.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+split = 'dev'
+
+    def load_examples(split):
+        """Return only active corrected examples for the requested split."""
+        if split not in {"dev", "val", "test"}:
+            raise ValueError("Unknown evaluation split")
+        ledger = _read(COHORT_PATH)
+        if ledger != build_cohort():
+>           raise ValueError("Cohort ledger changed; regenerate and review grouping before evaluation")
+E           ValueError: Cohort ledger changed; regenerate and review grouping before evaluation
+
+eval\prepare_cohort.py:396: ValueError
+_ ERROR at setup of test_wrong_reviewed_clause_and_unjudged_case_are_reported_separately _
+
+    @pytest.fixture(scope="module")
+    def exposed():
+>       return {row["id"]: row for split in ("dev", "val") for row in load_examples(split)}
+                                                                      ^^^^^^^^^^^^^^^^^^^^
+
+eval\test_scoring.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+split = 'dev'
+
+    def load_examples(split):
+        """Return only active corrected examples for the requested split."""
+        if split not in {"dev", "val", "test"}:
+            raise ValueError("Unknown evaluation split")
+        ledger = _read(COHORT_PATH)
+        if ledger != build_cohort():
+>           raise ValueError("Cohort ledger changed; regenerate and review grouping before evaluation")
+E           ValueError: Cohort ledger changed; regenerate and review grouping before evaluation
+
+eval\prepare_cohort.py:396: ValueError
+_ ERROR at setup of test_cross_clause_repetition_does_not_mask_invalid_evidence _
+
+    @pytest.fixture(scope="module")
+    def exposed():
+>       return {row["id"]: row for split in ("dev", "val") for row in load_examples(split)}
+                                                                      ^^^^^^^^^^^^^^^^^^^^
+
+eval\test_scoring.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+split = 'dev'
+
+    def load_examples(split):
+        """Return only active corrected examples for the requested split."""
+        if split not in {"dev", "val", "test"}:
+            raise ValueError("Unknown evaluation split")
+        ledger = _read(COHORT_PATH)
+        if ledger != build_cohort():
+>           raise ValueError("Cohort ledger changed; regenerate and review grouping before evaluation")
+E           ValueError: Cohort ledger changed; regenerate and review grouping before evaluation
+
+eval\prepare_cohort.py:396: ValueError
+_ ERROR at setup of test_precedent_presentation_requires_source_reviewed_support[different_agreement-None-wrong_agreement_relationship] _
+
+    @pytest.fixture(scope="module")
+    def exposed():
+>       return {row["id"]: row for split in ("dev", "val") for row in load_examples(split)}
+                                                                      ^^^^^^^^^^^^^^^^^^^^
+
+eval\test_scoring.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+split = 'dev'
+
+    def load_examples(split):
+        """Return only active corrected examples for the requested split."""
+        if split not in {"dev", "val", "test"}:
+            raise ValueError("Unknown evaluation split")
+        ledger = _read(COHORT_PATH)
+        if ledger != build_cohort():
+>           raise ValueError("Cohort ledger changed; regenerate and review grouping before evaluation")
+E           ValueError: Cohort ledger changed; regenerate and review grouping before evaluation
+
+eval\prepare_cohort.py:396: ValueError
+_ ERROR at setup of test_precedent_presentation_requires_source_reviewed_support[relationship-research_reviewed-wrong_agreement_relationship] _
+
+    @pytest.fixture(scope="module")
+    def exposed():
+>       return {row["id"]: row for split in ("dev", "val") for row in load_examples(split)}
+                                                                      ^^^^^^^^^^^^^^^^^^^^
+
+eval\test_scoring.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+split = 'dev'
+
+    def load_examples(split):
+        """Return only active corrected examples for the requested split."""
+        if split not in {"dev", "val", "test"}:
+            raise ValueError("Unknown evaluation split")
+        ledger = _read(COHORT_PATH)
+        if ledger != build_cohort():
+>           raise ValueError("Cohort ledger changed; regenerate and review grouping before evaluation")
+E           ValueError: Cohort ledger changed; regenerate and review grouping before evaluation
+
+eval\prepare_cohort.py:396: ValueError
+_ ERROR at setup of test_precedent_presentation_requires_source_reviewed_support[reference_clause-value2-unanchored_reference] _
+
+    @pytest.fixture(scope="module")
+    def exposed():
+>       return {row["id"]: row for split in ("dev", "val") for row in load_examples(split)}
+                                                                      ^^^^^^^^^^^^^^^^^^^^
+
+eval\test_scoring.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+split = 'dev'
+
+    def load_examples(split):
+        """Return only active corrected examples for the requested split."""
+        if split not in {"dev", "val", "test"}:
+            raise ValueError("Unknown evaluation split")
+        ledger = _read(COHORT_PATH)
+        if ledger != build_cohort():
+>           raise ValueError("Cohort ledger changed; regenerate and review grouping before evaluation")
+E           ValueError: Cohort ledger changed; regenerate and review grouping before evaluation
+
+eval\prepare_cohort.py:396: ValueError
+_ ERROR at setup of test_precedent_presentation_requires_source_reviewed_support[comparison_scope-submitted_draft-unanchored_reference] _
+
+    @pytest.fixture(scope="module")
+    def exposed():
+>       return {row["id"]: row for split in ("dev", "val") for row in load_examples(split)}
+                                                                      ^^^^^^^^^^^^^^^^^^^^
+
+eval\test_scoring.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+split = 'dev'
+
+    def load_examples(split):
+        """Return only active corrected examples for the requested split."""
+        if split not in {"dev", "val", "test"}:
+            raise ValueError("Unknown evaluation split")
+        ledger = _read(COHORT_PATH)
+        if ledger != build_cohort():
+>           raise ValueError("Cohort ledger changed; regenerate and review grouping before evaluation")
+E           ValueError: Cohort ledger changed; regenerate and review grouping before evaluation
+
+eval\prepare_cohort.py:396: ValueError
+_ ERROR at setup of test_precedent_presentation_requires_source_reviewed_support[material_differences-rewritten as an analysis of this draft-unanchored_reference] _
+
+    @pytest.fixture(scope="module")
+    def exposed():
+>       return {row["id"]: row for split in ("dev", "val") for row in load_examples(split)}
+                                                                      ^^^^^^^^^^^^^^^^^^^^
+
+eval\test_scoring.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+split = 'dev'
+
+    def load_examples(split):
+        """Return only active corrected examples for the requested split."""
+        if split not in {"dev", "val", "test"}:
+            raise ValueError("Unknown evaluation split")
+        ledger = _read(COHORT_PATH)
+        if ledger != build_cohort():
+>           raise ValueError("Cohort ledger changed; regenerate and review grouping before evaluation")
+E           ValueError: Cohort ledger changed; regenerate and review grouping before evaluation
+
+eval\prepare_cohort.py:396: ValueError
+_ ERROR at setup of test_precedent_presentation_requires_source_reviewed_support[sources-value5-unsupported_sources] _
+
+    @pytest.fixture(scope="module")
+    def exposed():
+>       return {row["id"]: row for split in ("dev", "val") for row in load_examples(split)}
+                                                                      ^^^^^^^^^^^^^^^^^^^^
+
+eval\test_scoring.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+split = 'dev'
+
+    def load_examples(split):
+        """Return only active corrected examples for the requested split."""
+        if split not in {"dev", "val", "test"}:
+            raise ValueError("Unknown evaluation split")
+        ledger = _read(COHORT_PATH)
+        if ledger != build_cohort():
+>           raise ValueError("Cohort ledger changed; regenerate and review grouping before evaluation")
+E           ValueError: Cohort ledger changed; regenerate and review grouping before evaluation
+
+eval\prepare_cohort.py:396: ValueError
+_ ERROR at setup of test_precedent_presentation_requires_source_reviewed_support[limitations-verified outcome-unsupported_limitations] _
+
+    @pytest.fixture(scope="module")
+    def exposed():
+>       return {row["id"]: row for split in ("dev", "val") for row in load_examples(split)}
+                                                                      ^^^^^^^^^^^^^^^^^^^^
+
+eval\test_scoring.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+split = 'dev'
+
+    def load_examples(split):
+        """Return only active corrected examples for the requested split."""
+        if split not in {"dev", "val", "test"}:
+            raise ValueError("Unknown evaluation split")
+        ledger = _read(COHORT_PATH)
+        if ledger != build_cohort():
+>           raise ValueError("Cohort ledger changed; regenerate and review grouping before evaluation")
+E           ValueError: Cohort ledger changed; regenerate and review grouping before evaluation
+
+eval\prepare_cohort.py:396: ValueError
+_ ERROR at setup of test_precedent_presentation_requires_source_reviewed_support[amounts-value7-unsupported_amounts] _
+
+    @pytest.fixture(scope="module")
+    def exposed():
+>       return {row["id"]: row for split in ("dev", "val") for row in load_examples(split)}
+                                                                      ^^^^^^^^^^^^^^^^^^^^
+
+eval\test_scoring.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+split = 'dev'
+
+    def load_examples(split):
+        """Return only active corrected examples for the requested split."""
+        if split not in {"dev", "val", "test"}:
+            raise ValueError("Unknown evaluation split")
+        ledger = _read(COHORT_PATH)
+        if ledger != build_cohort():
+>           raise ValueError("Cohort ledger changed; regenerate and review grouping before evaluation")
+E           ValueError: Cohort ledger changed; regenerate and review grouping before evaluation
+
+eval\prepare_cohort.py:396: ValueError
+_ ERROR at setup of test_withheld_candidate_has_one_status_and_remains_unverified _
+
+    @pytest.fixture(scope="module")
+    def exposed():
+>       return {row["id"]: row for split in ("dev", "val") for row in load_examples(split)}
+                                                                      ^^^^^^^^^^^^^^^^^^^^
+
+eval\test_scoring.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+split = 'dev'
+
+    def load_examples(split):
+        """Return only active corrected examples for the requested split."""
+        if split not in {"dev", "val", "test"}:
+            raise ValueError("Unknown evaluation split")
+        ledger = _read(COHORT_PATH)
+        if ledger != build_cohort():
+>           raise ValueError("Cohort ledger changed; regenerate and review grouping before evaluation")
+E           ValueError: Cohort ledger changed; regenerate and review grouping before evaluation
+
+eval\prepare_cohort.py:396: ValueError
+_ ERROR at setup of test_successor_and_unsupported_payment_cannot_pass_as_exact_evidence _
+
+    @pytest.fixture(scope="module")
+    def exposed():
+>       return {row["id"]: row for split in ("dev", "val") for row in load_examples(split)}
+                                                                      ^^^^^^^^^^^^^^^^^^^^
+
+eval\test_scoring.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+split = 'dev'
+
+    def load_examples(split):
+        """Return only active corrected examples for the requested split."""
+        if split not in {"dev", "val", "test"}:
+            raise ValueError("Unknown evaluation split")
+        ledger = _read(COHORT_PATH)
+        if ledger != build_cohort():
+>           raise ValueError("Cohort ledger changed; regenerate and review grouping before evaluation")
+E           ValueError: Cohort ledger changed; regenerate and review grouping before evaluation
+
+eval\prepare_cohort.py:396: ValueError
+___ ERROR at setup of test_no_response_is_not_abstention_or_negative_lookup ___
+
+    @pytest.fixture(scope="module")
+    def exposed():
+>       return {row["id"]: row for split in ("dev", "val") for row in load_examples(split)}
+                                                                      ^^^^^^^^^^^^^^^^^^^^
+
+eval\test_scoring.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+split = 'dev'
+
+    def load_examples(split):
+        """Return only active corrected examples for the requested split."""
+        if split not in {"dev", "val", "test"}:
+            raise ValueError("Unknown evaluation split")
+        ledger = _read(COHORT_PATH)
+        if ledger != build_cohort():
+>           raise ValueError("Cohort ledger changed; regenerate and review grouping before evaluation")
+E           ValueError: Cohort ledger changed; regenerate and review grouping before evaluation
+
+eval\prepare_cohort.py:396: ValueError
+______ ERROR at setup of test_analyze_checks_every_flagged_segment_type _______
+
+    @pytest.fixture(scope="module")
+    def exposed():
+>       return {row["id"]: row for split in ("dev", "val") for row in load_examples(split)}
+                                                                      ^^^^^^^^^^^^^^^^^^^^
+
+eval\test_scoring.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+split = 'dev'
+
+    def load_examples(split):
+        """Return only active corrected examples for the requested split."""
+        if split not in {"dev", "val", "test"}:
+            raise ValueError("Unknown evaluation split")
+        ledger = _read(COHORT_PATH)
+        if ledger != build_cohort():
+>           raise ValueError("Cohort ledger changed; regenerate and review grouping before evaluation")
+E           ValueError: Cohort ledger changed; regenerate and review grouping before evaluation
+
+eval\prepare_cohort.py:396: ValueError
+=========================== short test summary info ===========================
+ERROR eval/test_scoring.py::test_exposure_ledger_accounts_for_all_originals_and_new_queries
+ERROR eval/test_scoring.py::test_duplicate_lookup_requires_all_cases_and_blocks_reviewed_mismatch
+ERROR eval/test_scoring.py::test_wrong_reviewed_clause_and_unjudged_case_are_reported_separately
+ERROR eval/test_scoring.py::test_cross_clause_repetition_does_not_mask_invalid_evidence
+ERROR eval/test_scoring.py::test_precedent_presentation_requires_source_reviewed_support[different_agreement-None-wrong_agreement_relationship]
+ERROR eval/test_scoring.py::test_precedent_presentation_requires_source_reviewed_support[relationship-research_reviewed-wrong_agreement_relationship]
+ERROR eval/test_scoring.py::test_precedent_presentation_requires_source_reviewed_support[reference_clause-value2-unanchored_reference]
+ERROR eval/test_scoring.py::test_precedent_presentation_requires_source_reviewed_support[comparison_scope-submitted_draft-unanchored_reference]
+ERROR eval/test_scoring.py::test_precedent_presentation_requires_source_reviewed_support[material_differences-rewritten as an analysis of this draft-unanchored_reference]
+ERROR eval/test_scoring.py::test_precedent_presentation_requires_source_reviewed_support[sources-value5-unsupported_sources]
+ERROR eval/test_scoring.py::test_precedent_presentation_requires_source_reviewed_support[limitations-verified outcome-unsupported_limitations]
+ERROR eval/test_scoring.py::test_precedent_presentation_requires_source_reviewed_support[amounts-value7-unsupported_amounts]
+ERROR eval/test_scoring.py::test_withheld_candidate_has_one_status_and_remains_unverified
+ERROR eval/test_scoring.py::test_successor_and_unsupported_payment_cannot_pass_as_exact_evidence
+ERROR eval/test_scoring.py::test_no_response_is_not_abstention_or_negative_lookup
+ERROR eval/test_scoring.py::test_analyze_checks_every_flagged_segment_type - ...
+24 passed, 16 errors in 0.55s

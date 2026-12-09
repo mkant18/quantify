@@ -1,0 +1,22 @@
+{
+  "policy": "span_relation",
+  "helper_sha256": "0fe2cd8907e7f38199d10715a061b6eeeff43a8031fa3cd87f2a89df34b304c9",
+  "source": "docs/implementation/2026-12-04/runtime/source-agreement-v1.txt",
+  "source_sha256": "c9c939c124076c8aeec0cbdf6f0cd6f3328a1c3ce5f1afe90d11449172122a4c",
+  "source_provenance": "docs/implementation/2026-12-04/runtime/source-agreement-v1.provenance.json",
+  "source_provenance_sha256": "e55975128e1df757902a89aa86da19be2653831ccd6c932b155bf2fbe6242150",
+  "input_status": "Already charged ni_031; runtime only, quarantined, semantics unknown. No relevance or accuracy judgment.",
+  "route": "/analyze",
+  "viewports": [
+    [
+      1440,
+      1000
+    ],
+    [
+      375,
+      812
+    ]
+  ],
+  "method": "One full-contract UI submission, production chunking permitted; capture same response at desktop and mobile. Verify ordered clauses, all actual requests, coverage and reasons, $0 complete accounting, console/network failures, document overflow, source notes if any and screenshot readability. Prior run had 15 clauses and two production chunks; record actual values and do not assume counts.",
+  "binding": "Create-once plan binds current manifest, helper/source/provenance hashes and receipt before call; verify manifest and process identity. No execution before root GO."
+}

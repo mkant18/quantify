@@ -1,0 +1,11 @@
+# Candidate selected before final use
+
+Selected the repaired source integration, with no further threshold/model changes. On corrected validation, typing/abstention is unchanged in every mode and endpoint (embedding /score 10/16, /analyze 11/16; 10 source groups). No critical evidence errors occurred. Exact contract lookup improves from unavailable on main to 4/4 qualified statuses (3 groups). Strict complete indexed precedent lookup improves to 3/6 on /score and 4/6 on /analyze (4 groups), including rejection checks. These are integration results, not retrieval accuracy on unseen agreements.
+
+The two positive new-wording validation probes retrieve none of their required cases. Together with the missed development wording probe, this gives no demonstrated positive unseen-wording retrieval gain. The one development rejection probe passes without returning the forbidden case. Preserve these failures. Do not loosen the gate after seeing validation or repurpose the cases as fresh tests.
+
+Development typing/abstention improves by three rows (embedding /score 53 to 56 of 67; /analyze 52 to 55; 16 groups). Validation does not replicate that gain. The final comparison is reserved for measuring the locked candidate, not selecting a new threshold or making fixes afterward.
+
+One operational evaluator correction between development and validation moved namespace pinning from general environment configuration into the benchmark entry point: the earlier helper deleted the imported review-server module. Both development source arms used the same earlier evaluator, and both validation arms use the corrected evaluator. Inference/scoring behavior and application source are unchanged. The corrected helper passed all 32 evaluator tests and an actual server import. Preliminary smoke/development evidence before evaluator review remains retained separately.
+
+Selection constraints from SELECTION.md are satisfied: no validation typing regression, zero critical evidence errors, improved qualified lookup integration. No unseen-language generalization or globally optimal model claim is supported. The next action is to commit and freeze source/configuration/index/model/evaluator hashes, then use the retained original final rows once per prescribed mode/endpoint.

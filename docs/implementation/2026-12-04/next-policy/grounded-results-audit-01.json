@@ -1,0 +1,442 @@
+{
+  "audit": "grounded-results-audit-01",
+  "scope": "Read-only result audit for exposed wording-grounded-02 and ex_113 multicase-grounded-02. No new inference; protected comparison computed from documented response projection; no scorer/checker executed.",
+  "runs": {
+    "wording-grounded-02": {
+      "input_hashes": {
+        "baseline.jsonl": "d964c2fd764112e048b40bfaf69856fe8836f77363f2f90e7e0482623bc3976b",
+        "candidate.jsonl": "7a10344fba56d094d2fb5cc352add641287cdfe5ff7f62e9378dbf7f8f8898b2",
+        "candidate-grounded-raw.jsonl": "fba37e2fbfb046ea9fc516d93148149613668b03d73c34eb2f705e6dbc1d647f",
+        "paired.json": "d8ad7813e81ecedbf216c28a95b4807d13c4f2ef1a4f61f0d1524ffff02202c1"
+      },
+      "rows": {
+        "baseline": 14,
+        "candidate": 14,
+        "grounded_raw": 21
+      },
+      "pairing": {
+        "identity_count": 14,
+        "baseline_only": 0,
+        "candidate_only": 0
+      },
+      "candidate_score_counts": {
+        "('positive', False, True)": 6,
+        "('hard_negative', True, True)": 8
+      },
+      "protected_projection_mismatches": 0,
+      "protected_projection_mismatch_rows": [],
+      "raw_problem_counts": {
+        "reference_grounded_invalid": 11,
+        "reference_grounded_time_limit": 10
+      },
+      "raw_problem_by_id": {
+        "wd_001:reference_grounded_invalid": 2,
+        "wd_001:reference_grounded_time_limit": 2,
+        "wd_002:reference_grounded_invalid": 2,
+        "wd_002:reference_grounded_time_limit": 1,
+        "wd_004:reference_grounded_invalid": 2,
+        "wd_004:reference_grounded_time_limit": 2,
+        "wd_005:reference_grounded_invalid": 2,
+        "wd_005:reference_grounded_time_limit": 2,
+        "wd_007:reference_grounded_invalid": 2,
+        "wd_007:reference_grounded_time_limit": 2,
+        "wd_009:reference_grounded_invalid": 1,
+        "wd_009:reference_grounded_time_limit": 1
+      },
+      "raw_problem_by_endpoint": {
+        "/score:reference_grounded_invalid": 6,
+        "/score:reference_grounded_time_limit": 5,
+        "/analyze:reference_grounded_invalid": 5,
+        "/analyze:reference_grounded_time_limit": 5
+      },
+      "candidate_negative_pass_rows": 8,
+      "candidate_negative_pass_ids_by_rows": [
+        "wd_002",
+        "wd_002",
+        "wd_003",
+        "wd_003",
+        "wd_004",
+        "wd_004",
+        "wd_007",
+        "wd_007"
+      ],
+      "completion_seconds": 704.070874099998,
+      "candidate_exact_recall": [
+        {
+          "all_required": true,
+          "depth": 3,
+          "endpoint": "/analyze",
+          "exact_eligible_hits": 1,
+          "id": "wd_001",
+          "mode": "embedding",
+          "observed": true,
+          "required_cases": 1
+        },
+        {
+          "all_required": true,
+          "depth": 6,
+          "endpoint": "/analyze",
+          "exact_eligible_hits": 1,
+          "id": "wd_001",
+          "mode": "embedding",
+          "observed": true,
+          "required_cases": 1
+        },
+        {
+          "all_required": true,
+          "depth": 12,
+          "endpoint": "/analyze",
+          "exact_eligible_hits": 1,
+          "id": "wd_001",
+          "mode": "embedding",
+          "observed": true,
+          "required_cases": 1
+        },
+        {
+          "all_required": true,
+          "depth": 3,
+          "endpoint": "/analyze",
+          "exact_eligible_hits": 1,
+          "id": "wd_005",
+          "mode": "embedding",
+          "observed": true,
+          "required_cases": 1
+        },
+        {
+          "all_required": true,
+          "depth": 6,
+          "endpoint": "/analyze",
+          "exact_eligible_hits": 1,
+          "id": "wd_005",
+          "mode": "embedding",
+          "observed": true,
+          "required_cases": 1
+        },
+        {
+          "all_required": true,
+          "depth": 12,
+          "endpoint": "/analyze",
+          "exact_eligible_hits": 1,
+          "id": "wd_005",
+          "mode": "embedding",
+          "observed": true,
+          "required_cases": 1
+        },
+        {
+          "all_required": true,
+          "depth": 3,
+          "endpoint": "/analyze",
+          "exact_eligible_hits": 1,
+          "id": "wd_009",
+          "mode": "embedding",
+          "observed": true,
+          "required_cases": 1
+        },
+        {
+          "all_required": true,
+          "depth": 6,
+          "endpoint": "/analyze",
+          "exact_eligible_hits": 1,
+          "id": "wd_009",
+          "mode": "embedding",
+          "observed": true,
+          "required_cases": 1
+        },
+        {
+          "all_required": true,
+          "depth": 12,
+          "endpoint": "/analyze",
+          "exact_eligible_hits": 1,
+          "id": "wd_009",
+          "mode": "embedding",
+          "observed": true,
+          "required_cases": 1
+        },
+        {
+          "all_required": true,
+          "depth": 3,
+          "endpoint": "/score",
+          "exact_eligible_hits": 1,
+          "id": "wd_001",
+          "mode": "embedding",
+          "observed": true,
+          "required_cases": 1
+        },
+        {
+          "all_required": true,
+          "depth": 6,
+          "endpoint": "/score",
+          "exact_eligible_hits": 1,
+          "id": "wd_001",
+          "mode": "embedding",
+          "observed": true,
+          "required_cases": 1
+        },
+        {
+          "all_required": true,
+          "depth": 12,
+          "endpoint": "/score",
+          "exact_eligible_hits": 1,
+          "id": "wd_001",
+          "mode": "embedding",
+          "observed": true,
+          "required_cases": 1
+        },
+        {
+          "all_required": true,
+          "depth": 3,
+          "endpoint": "/score",
+          "exact_eligible_hits": 1,
+          "id": "wd_005",
+          "mode": "embedding",
+          "observed": true,
+          "required_cases": 1
+        },
+        {
+          "all_required": true,
+          "depth": 6,
+          "endpoint": "/score",
+          "exact_eligible_hits": 1,
+          "id": "wd_005",
+          "mode": "embedding",
+          "observed": true,
+          "required_cases": 1
+        },
+        {
+          "all_required": true,
+          "depth": 12,
+          "endpoint": "/score",
+          "exact_eligible_hits": 1,
+          "id": "wd_005",
+          "mode": "embedding",
+          "observed": true,
+          "required_cases": 1
+        },
+        {
+          "all_required": true,
+          "depth": 3,
+          "endpoint": "/score",
+          "exact_eligible_hits": 1,
+          "id": "wd_009",
+          "mode": "embedding",
+          "observed": true,
+          "required_cases": 1
+        },
+        {
+          "all_required": true,
+          "depth": 6,
+          "endpoint": "/score",
+          "exact_eligible_hits": 1,
+          "id": "wd_009",
+          "mode": "embedding",
+          "observed": true,
+          "required_cases": 1
+        },
+        {
+          "all_required": true,
+          "depth": 12,
+          "endpoint": "/score",
+          "exact_eligible_hits": 1,
+          "id": "wd_009",
+          "mode": "embedding",
+          "observed": true,
+          "required_cases": 1
+        }
+      ],
+      "grouped": [
+        {
+          "baseline_success": 0.75,
+          "candidate_success": 0.4166666666666667,
+          "endpoint": "/analyze",
+          "groups": 3,
+          "lane": "supplemental_wording_retrieval",
+          "mode": "embedding",
+          "paired_gain": -0.3333333333333333
+        },
+        {
+          "baseline_success": 0.75,
+          "candidate_success": 0.4166666666666667,
+          "endpoint": "/score",
+          "groups": 3,
+          "lane": "supplemental_wording_retrieval",
+          "mode": "embedding",
+          "paired_gain": -0.3333333333333333
+        }
+      ],
+      "nested_retrieval_status": {
+        "score_requests": {
+          "total": 7,
+          "none_partial": 7,
+          "busy": 2,
+          "invalid_and_time_limit": 5,
+          "ids_with_busy": [
+            "wd_003",
+            "wd_009"
+          ]
+        },
+        "analyze_clauses": {
+          "total": 7,
+          "none_partial": 7,
+          "busy": 2,
+          "invalid_and_time_limit": 5,
+          "ids_with_busy": [
+            "wd_002",
+            "wd_003"
+          ]
+        },
+        "all_expected_candidate_retrievals": "none / partial; do not characterize empty responses as semantic abstentions"
+      }
+    },
+    "multicase-grounded-02": {
+      "input_hashes": {
+        "baseline.jsonl": "75de35d3a352732fcd4cf429410f83d5be4ee9d633e48b9e729da314be4726aa",
+        "candidate.jsonl": "978a4a0f9f7ebbb27c8b00918e674a46e59f3b569b87930a2f43aa53911ef87c",
+        "candidate-grounded-raw.jsonl": "f7cffa1dc9493ff9b1777f9a2a54f96bb836dfc9b2f4f6268b50efba6e9239bc",
+        "paired.json": "479a2574e1abfa1cfc874fcc05f47e6ce9b674a4387c4f5c555ebbd6bf53ee3e"
+      },
+      "rows": {
+        "baseline": 2,
+        "candidate": 2,
+        "grounded_raw": 3
+      },
+      "pairing": {
+        "identity_count": 2,
+        "baseline_only": 0,
+        "candidate_only": 0
+      },
+      "candidate_score_counts": {
+        "(None, False, True)": 2
+      },
+      "protected_projection_mismatches": 0,
+      "protected_projection_mismatch_rows": [],
+      "raw_problem_counts": {
+        "reference_grounded_time_limit": 2,
+        "reference_grounded_invalid": 1
+      },
+      "raw_problem_by_id": {
+        "ex_113:reference_grounded_time_limit": 2,
+        "ex_113:reference_grounded_invalid": 1
+      },
+      "raw_problem_by_endpoint": {
+        "/score:reference_grounded_time_limit": 1,
+        "/analyze:reference_grounded_invalid": 1,
+        "/analyze:reference_grounded_time_limit": 1
+      },
+      "candidate_negative_pass_rows": 0,
+      "candidate_negative_pass_ids_by_rows": [],
+      "completion_seconds": 136.2301231000165,
+      "candidate_exact_recall": [
+        {
+          "all_required": true,
+          "depth": 3,
+          "endpoint": "/analyze",
+          "exact_eligible_hits": 2,
+          "id": "ex_113",
+          "mode": "embedding",
+          "observed": true,
+          "required_cases": 2
+        },
+        {
+          "all_required": true,
+          "depth": 6,
+          "endpoint": "/analyze",
+          "exact_eligible_hits": 2,
+          "id": "ex_113",
+          "mode": "embedding",
+          "observed": true,
+          "required_cases": 2
+        },
+        {
+          "all_required": true,
+          "depth": 12,
+          "endpoint": "/analyze",
+          "exact_eligible_hits": 2,
+          "id": "ex_113",
+          "mode": "embedding",
+          "observed": true,
+          "required_cases": 2
+        },
+        {
+          "all_required": true,
+          "depth": 3,
+          "endpoint": "/score",
+          "exact_eligible_hits": 2,
+          "id": "ex_113",
+          "mode": "embedding",
+          "observed": true,
+          "required_cases": 2
+        },
+        {
+          "all_required": true,
+          "depth": 6,
+          "endpoint": "/score",
+          "exact_eligible_hits": 2,
+          "id": "ex_113",
+          "mode": "embedding",
+          "observed": true,
+          "required_cases": 2
+        },
+        {
+          "all_required": true,
+          "depth": 12,
+          "endpoint": "/score",
+          "exact_eligible_hits": 2,
+          "id": "ex_113",
+          "mode": "embedding",
+          "observed": true,
+          "required_cases": 2
+        }
+      ],
+      "grouped": [
+        {
+          "baseline_success": 0,
+          "candidate_success": 0,
+          "endpoint": "/analyze",
+          "groups": 1,
+          "lane": "indexed_precedent_lookup",
+          "mode": "embedding",
+          "paired_gain": 0
+        },
+        {
+          "baseline_success": 0,
+          "candidate_success": 0,
+          "endpoint": "/score",
+          "groups": 1,
+          "lane": "indexed_precedent_lookup",
+          "mode": "embedding",
+          "paired_gain": 0
+        }
+      ],
+      "nested_retrieval_status": {
+        "score_requests": {
+          "total": 1,
+          "none_partial": 1,
+          "time_limit": 1
+        },
+        "analyze_clauses": {
+          "total": 2,
+          "none_partial": 2,
+          "invalid_and_time_limit": 1,
+          "time_limit_only": 1
+        },
+        "all_expected_candidate_retrievals": "none / partial"
+      }
+    }
+  },
+  "findings": {
+    "candidate_fully_judged_positive_rows": "0 scorer-passing positive request rows; all request rows report judgment_complete=true, but positives fail expected-reference checks. This completeness marker does not validate raw model semantic judgments.",
+    "candidate_clean_negative_score_pass_rows": 8,
+    "negative_pass_despite_grounded_failures": true,
+    "why_negative_pass_can_coexist": "The response contains an empty precedents list, which scoring.py counts as a complete returned-case set; scorer completeness does not encode that all candidate retrieval/model work completed. The raw sidecar records invalid payloads and time limits, so these passes do not establish semantic negative judgments.",
+    "candidate_semantic_positive_or_negative_assessment_from_raw_outputs": "Not assessable: structured output is invalid or time-limited; no legal semantics inferred. Zero returned references are not semantic abstentions.",
+    "protected_fields": "No mismatches in the selected protected response projection across paired rows (classification/risk fields, analyze counts and clause flags). This comparison covers those projected fields only, not every API response field.",
+    "busy_deadline_invalid": "Nested response retrieval_status shows wording /score 2 busy and 5 invalid+time-limit; /analyze 2 clause-busy and 5 clause invalid+time-limit. For ex_113: /score time-limit; /analyze clause 0 invalid+time-limit, clause 1 time-limit. Raw sidecar logs attempted generation only and undercounts busy/unassessed retrieval outcomes; retain sidecar counts separately from request/clause coverage.",
+    "scorer_completeness": "judgment_complete means all RETURNED references were judged. An empty precedents list makes that vacuously true; it is not evidence that retrieval/model work completed."
+  },
+  "limitations": [
+    "No semantic-abstention claim for malformed, truncated, invalid, timed-out, or incomplete results.",
+    "The sole raw outcome classes were reference_grounded_invalid and reference_grounded_time_limit; no separate busy class appeared.",
+    "All-gates remain required; this audit grants no enablement/promotion.",
+    "judgment_complete covers all returned references only; it does not establish retrieval coverage or completion."
+  ]
+}

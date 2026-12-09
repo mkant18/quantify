@@ -1,0 +1,13 @@
+{
+  "candidate_runtime": "local only",
+  "scope": "Local deployment identity files only; no deployment, inference or remote writes",
+  "hosted_qualification": "not performed",
+  "identities": [
+    {
+      "projectName": "quantify-demo",
+      "source": "M:\\Coding_Projects\\quantify-live\\.vercel\\project.json",
+      "projectId": "prj_VnMGJXSHflQR2cbOzakhNA7AsEnM",
+      "orgId": "team_duhEqozjGL3GmlVAP04TTvsS"
+    }
+  ]
+}

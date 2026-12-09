@@ -1,0 +1,208 @@
+{
+  "scope": "Exposed admission runs only; raw JSONL hashes recorded; values withheld in mismatch summaries; no models or browser.",
+  "projection_self_checks": {
+    "score_rate_mutation_detected": true,
+    "score_sources_mutation_detected": true,
+    "score_encoder_classification_mutation_detected": true,
+    "analyze_flag_rate_mutation_detected": true,
+    "analyze_flag_sources_mutation_detected": true,
+    "analyze_flag_encoder_classification_mutation_detected": true,
+    "analyze_count_mutation_detected": true,
+    "analyze_missing_vs_null_count_distinguished": true,
+    "analyze_flag_missing_vs_null_field_distinguished": true,
+    "score_missing_vs_null_field_distinguished": true
+  },
+  "checked_runs": [
+    {
+      "run": "dispatch-dev-admission-01",
+      "raw_jsonl_sha256": {
+        "baseline": "43364709af42da57aadc527b49ea4954e94d2134147ab15df4679fff8536838f",
+        "candidate": "d255a6dff22fd88daef5a35d7ee505228571741dce71c103810d5933237d6d99"
+      },
+      "request_rows": {
+        "baseline": 531,
+        "candidate": 531,
+        "paired_identity_count": 531,
+        "identity_fields": [
+          "id",
+          "group_id",
+          "task",
+          "lane",
+          "mechanism",
+          "polarity",
+          "mode",
+          "endpoint",
+          "input_sha256",
+          "first_request_in_mode"
+        ],
+        "duplicate_identities": {
+          "baseline": 0,
+          "candidate": 0
+        },
+        "unpaired": {
+          "baseline_only": [],
+          "candidate_only": []
+        },
+        "unique_inputs": {
+          "baseline_ids": 95,
+          "candidate_ids": 95,
+          "baseline_input_sha256": 95,
+          "candidate_input_sha256": 95,
+          "id_count_matches": true,
+          "input_sha256_count_matches": true
+        }
+      },
+      "comparison": {
+        "protected_fields": [
+          "matched",
+          "pattern_id",
+          "clause_type",
+          "rate",
+          "severity",
+          "caveats",
+          "covariates_adjusted",
+          "sources",
+          "matching_method",
+          "encoder_classification",
+          "verification",
+          "unusual_wording",
+          "exemplar",
+          "similarity",
+          "margin",
+          "alternatives",
+          "model_run"
+        ],
+        "analyze_count_fields_compared": [
+          "total_clauses",
+          "flagged_count",
+          "abstained_count"
+        ],
+        "clause_fields_compared": [
+          "text",
+          "position",
+          "heading",
+          "matched",
+          "flag"
+        ],
+        "lookup_exclusions": [
+          "plain",
+          "plain_run",
+          "spend",
+          "trace"
+        ],
+        "score_object_mismatches": 0,
+        "http_status_mismatches": 0,
+        "protected_response_mismatches": 0,
+        "analyze_count_mismatches": 0,
+        "lookup_projection_mismatches": 0,
+        "clause_projection_mismatches": 0,
+        "clause_projection_pairs": 270,
+        "differences": []
+      },
+      "paired_summary": {
+        "grouped_count": 21,
+        "nonzero_paired_gain_count": 0,
+        "nonzero_paired_gains": [],
+        "new_safety_errors_count": 0,
+        "new_safety_errors": []
+      },
+      "passed": true
+    },
+    {
+      "run": "dispatch-val-admission-01",
+      "raw_jsonl_sha256": {
+        "baseline": "0c9aa5905078983de5a75cc919017780a5d80d87f791f08f093d747cec600de9",
+        "candidate": "e4cfea79f3ff91b3bcf47b34f7126168cfce7630aa76025cf233d241e1d84aaa"
+      },
+      "request_rows": {
+        "baseline": 156,
+        "candidate": 156,
+        "paired_identity_count": 156,
+        "identity_fields": [
+          "id",
+          "group_id",
+          "task",
+          "lane",
+          "mechanism",
+          "polarity",
+          "mode",
+          "endpoint",
+          "input_sha256",
+          "first_request_in_mode"
+        ],
+        "duplicate_identities": {
+          "baseline": 0,
+          "candidate": 0
+        },
+        "unpaired": {
+          "baseline_only": [],
+          "candidate_only": []
+        },
+        "unique_inputs": {
+          "baseline_ids": 28,
+          "candidate_ids": 28,
+          "baseline_input_sha256": 28,
+          "candidate_input_sha256": 28,
+          "id_count_matches": true,
+          "input_sha256_count_matches": true
+        }
+      },
+      "comparison": {
+        "protected_fields": [
+          "matched",
+          "pattern_id",
+          "clause_type",
+          "rate",
+          "severity",
+          "caveats",
+          "covariates_adjusted",
+          "sources",
+          "matching_method",
+          "encoder_classification",
+          "verification",
+          "unusual_wording",
+          "exemplar",
+          "similarity",
+          "margin",
+          "alternatives",
+          "model_run"
+        ],
+        "analyze_count_fields_compared": [
+          "total_clauses",
+          "flagged_count",
+          "abstained_count"
+        ],
+        "clause_fields_compared": [
+          "text",
+          "position",
+          "heading",
+          "matched",
+          "flag"
+        ],
+        "lookup_exclusions": [
+          "plain",
+          "plain_run",
+          "spend",
+          "trace"
+        ],
+        "score_object_mismatches": 0,
+        "http_status_mismatches": 0,
+        "protected_response_mismatches": 0,
+        "analyze_count_mismatches": 0,
+        "lookup_projection_mismatches": 0,
+        "clause_projection_mismatches": 0,
+        "clause_projection_pairs": 90,
+        "differences": []
+      },
+      "paired_summary": {
+        "grouped_count": 21,
+        "nonzero_paired_gain_count": 0,
+        "nonzero_paired_gains": [],
+        "new_safety_errors_count": 0,
+        "new_safety_errors": []
+      },
+      "passed": true
+    }
+  ],
+  "passed": true
+}

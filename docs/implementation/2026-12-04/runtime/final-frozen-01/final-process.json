@@ -1,0 +1,15 @@
+{
+  "process": {
+    "ProcessId": 71044,
+    "ParentProcessId": 69824,
+    "CommandLine": "\"C:\\Users\\micha\\AppData\\Roaming\\uv\\python\\cpython-3.13-windows-x86_64-none\\python.exe\"  -B -m eval.implementation_server --manifest \"M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runs\\runtime-frozen-final-01\\manifest.json\" --port 8877 --receipt \"M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runtime\\final-frozen-01\\receipt.json\""
+  },
+  "receipt": "final-frozen-01/receipt.json",
+  "listener": {
+    "LocalAddress": "127.0.0.1",
+    "LocalPort": 8877,
+    "OwningProcess": 71044
+  },
+  "viewer": "http://127.0.0.1:5176",
+  "note": "viewer kept open; no browser automation; loopback only"
+}

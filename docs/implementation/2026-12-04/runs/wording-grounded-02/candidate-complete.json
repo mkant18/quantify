@@ -1,0 +1,134 @@
+{
+  "grounded_raw_sha256": "fba37e2fbfb046ea9fc516d93148149613668b03d73c34eb2f705e6dbc1d647f",
+  "modules": {
+    "api": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\api\\__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "api.index": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\api\\index.py",
+      "sha256": "3f240588f508ce74fddaf7aed2494a0892456d6d4c50881a5e0f880dedc06f2c"
+    },
+    "api.litigation": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\api\\litigation.py",
+      "sha256": "37e96b00c348725019ebf3cd415e38cadc8d1163b230579e9c4f102d9c06b6a5"
+    },
+    "api.main": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\api\\main.py",
+      "sha256": "05ed6e36113c52a7c191d68c7b5249bc3a1525c9036430abc30256ca8a59dbb1"
+    },
+    "api.plain": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\api\\plain.py",
+      "sha256": "bced16735fc42492524697832e91a01a5c42625075a139d2d31023677b05dd9c"
+    },
+    "api.reference_index": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\api\\reference_index.py",
+      "sha256": "15521945d6b8dc6aa7e680ae56ef95b7eda2e661345dfb79ad4f8846ab6bad95"
+    },
+    "api.repo": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\api\\repo.py",
+      "sha256": "b62466db3f7e94b027f0e2493d7beb95e610b4f70ac6e3e13bcccdb67efedbab"
+    },
+    "eval.api_eval": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\eval\\api_eval.py",
+      "sha256": "16447b7707307b9214029dd20e917a92626f94c6bdd2afb198dc1d588835a63a"
+    },
+    "eval.preflight": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\eval\\preflight.py",
+      "sha256": "7791b9eb4e24c210768fd25b26ffdc1cd54e07f1b8a7014b1eda62d3559d8e48"
+    },
+    "eval.prepare_cohort": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\eval\\prepare_cohort.py",
+      "sha256": "1eb64fcc58eca0af4bc300cc2dc5cfeb40e05ce163bb3ef68f6117734d7d8d52"
+    },
+    "eval.scoring": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\eval\\scoring.py",
+      "sha256": "7077b3888df2971ca78db4231e53fe7a305b02e737d91a509ae240506e3be86e"
+    },
+    "eval.wording_eval": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\eval\\wording_eval.py",
+      "sha256": "a7590d7f29946d3aee6cc18991676e3d91a1310d723ce4b5f3ab1ce04f6f111c"
+    },
+    "pipeline": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\pipeline\\__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pipeline.config": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\pipeline\\config.py",
+      "sha256": "50591a6467daeed2da599acae917f1464ef291ce4fb797881396343c7ed6d6dd"
+    },
+    "pipeline.extract": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\pipeline\\extract\\__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pipeline.extract.parse": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\pipeline\\extract\\parse.py",
+      "sha256": "0d779f50b83ab71f38b1cd2a4592ea7d9c8911c3c68d680fd8e348e39e7622d5"
+    },
+    "pipeline.link": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\pipeline\\link\\__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pipeline.link.patterns": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\pipeline\\link\\patterns.py",
+      "sha256": "6e0ac424cdf60bb6eddf47c98f3922cce2c9a5df5832b850a01327329e956240"
+    },
+    "pipeline.models": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\pipeline\\models\\__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pipeline.models.embed": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\pipeline\\models\\embed.py",
+      "sha256": "ac349d657ed7b05d1ab1fd7311d392468d9b6e94ac39e468d9e045cc2f8d3d48"
+    },
+    "pipeline.models.encoder_cls": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\pipeline\\models\\encoder_cls.py",
+      "sha256": "cefaa6f30cb1e72298e383528249090d9417be91cf3462754ee2bbd323c876ff"
+    },
+    "pipeline.models.explain": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\pipeline\\models\\explain.py",
+      "sha256": "43a210b1673b4324698201edf85168fe4b9c5eebe7be608f38c94ffbfce68df4"
+    },
+    "pipeline.models.grounded_reference": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\pipeline\\models\\grounded_reference.py",
+      "sha256": "7ff1fe01ff36b0f5ff3ac84f0ab03667a52ce2a9871caab0782091657062ca9b"
+    },
+    "pipeline.models.grounded_reference_config": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\pipeline\\models\\grounded_reference_config.py",
+      "sha256": "8c16a5893e7db6bff00c4cfd5087eec2c10f22359b1c1f7b5b947720ffe0f772"
+    },
+    "pipeline.models.interfaces": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\pipeline\\models\\interfaces.py",
+      "sha256": "13157ce4dc558e14892fb61c316a2c9b4977109791a1eb2862d5a25957f35f3a"
+    },
+    "pipeline.models.qwen_reranker_config": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\pipeline\\models\\qwen_reranker_config.py",
+      "sha256": "6bdb8a78be3ada6f4219e47af3d0de9f25dc6c6731f9ae3231336bfca4c85f04"
+    },
+    "pipeline.models.systemone": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\pipeline\\models\\systemone.py",
+      "sha256": "e47daa4cd9fd25bea23f97be209ef6e3893b9555dfa1d52ab289e92af0e32504"
+    },
+    "pipeline.spend": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\pipeline\\spend.py",
+      "sha256": "5b90d12d9831a1b46bfbd84021914eaa4119c22e3abbc47211e0b90d4df20a0a"
+    },
+    "pipeline.stats": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\pipeline\\stats\\__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pipeline.stats.estimates": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\pipeline\\stats\\estimates.py",
+      "sha256": "3d7112ac48278c6fef9d68427d0d3ee2ecd907cd90b245580620cfc46e388ee3"
+    },
+    "pipeline.trace": {
+      "path": "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\pipeline\\trace.py",
+      "sha256": "1334b060a1cab06023f8dd4b491f73d10fd3d6178594703cbc2a74bb890f70d8"
+    }
+  },
+  "raw_sha256": "7a10344fba56d094d2fb5cc352add641287cdfe5ff7f62e9378dbf7f8f8898b2",
+  "requests": {
+    "embedding": 14
+  },
+  "seconds": 704.070874099998
+}

@@ -52,9 +52,9 @@ def test_analyze_pg_embedding_trace_and_plain(pgc):
     assert a["plain_run"] is None
     assert len(t["clauses"]) == a["total_clauses"] >= 2
     for it in a["clauses"]:
-        assert set(it["plain"]) == {"headline", "confidence", "text", "notice"}
-        if it["matched"]:
-            assert it["flag"]["plain"] == it["plain"]
+        assert set(it["plain"]) == {"headline", "confidence", "text", "notice", "retrieval_status"}
+        assert it["flag"]["plain"] == it["plain"]
+        assert it["plain"]["retrieval_status"] == it["flag"]["retrieval_status"] == it["retrieval_status"]
     assert any(it["matched"] for it in a["clauses"])
 
 
@@ -62,7 +62,8 @@ def test_score_matched_and_unmatched(pgc):
     c, _ = pgc
     for text, flagged in ((CAPTXT, True), (LUNCH, False)):
         r = c.post("/score", json={"text": text}).json()
-        assert set(r["plain"]) == {"headline", "confidence", "text", "notice"}
+        assert set(r["plain"]) == {"headline", "confidence", "text", "notice", "retrieval_status"}
+        assert r["plain"]["retrieval_status"] == r["retrieval_status"]
         (cl,) = r["trace"]["clauses"]
         assert cl["sha256"] and cl["chars"] == len(text) and cl["outcome"]["flagged"] is flagged
         assert bool(cl["outcome"]["abstain_reason"]) is (not flagged)
@@ -210,10 +211,16 @@ def test_failing_trace_write_never_fails_the_request(pgc, monkeypatch):
 def test_memory_repo_trace_and_plain(client):
     a = client.post("/analyze", json={"text": "1. Efforts. Supplier shall use best efforts to deliver.\n2. Law. Governing law is Ontario."}).json()
     assert a["trace"]["path"] == "memory_keyword" and a["plain_run"]["headline"] == "Running on key words only"
-    assert len(a["clauses"]) == 2 and all(set(i["plain"]) == {"headline", "confidence", "text", "notice"} for i in a["clauses"])
+    assert len(a["clauses"]) == 2
+    for clause in a["clauses"]:
+        assert set(clause["plain"]) == {"headline", "confidence", "text", "notice", "retrieval_status"}
+        assert clause["plain"]["retrieval_status"] == clause["retrieval_status"] == {
+            "result": "none", "coverage": "unavailable", "reasons": ["reference_store_unavailable"],
+        }
     assert a["clauses"][0]["flag"]["plain"] == a["clauses"][0]["plain"]
-    s = client.post("/score", json={"text": "Supplier shall use best efforts."}).json()
+    s = client.post("/score", json={"text": a["clauses"][0]["text"]}).json()
     assert s["trace"]["path"] == "memory_keyword" and s["plain_run"]["headline"] == "Running on key words only" and s["plain"]["headline"]
+    assert s["plain"]["retrieval_status"] == s["retrieval_status"] == a["clauses"][0]["retrieval_status"]
     # The built-in sample flag has no model_run; its figures are invented, so the made-up notice must still show.
     assert s["matched"] and s["trace"]["clauses"][0]["outcome"]["synthetic_outcomes"] is True and s["plain"]["notice"] == plain.NOTICE
 

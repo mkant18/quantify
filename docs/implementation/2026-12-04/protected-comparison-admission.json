@@ -1,0 +1,532 @@
+{
+  "scope": "Exposed admission runs only; raw JSONL hashes recorded; no models or browser; response values omitted from mismatches.",
+  "checked_runs": [
+    {
+      "run": "dispatch-dev-admission-01",
+      "raw_jsonl_sha256": {
+        "baseline": "43364709af42da57aadc527b49ea4954e94d2134147ab15df4679fff8536838f",
+        "candidate": "d255a6dff22fd88daef5a35d7ee505228571741dce71c103810d5933237d6d99"
+      },
+      "request_rows": {
+        "baseline": 531,
+        "candidate": 531,
+        "paired_identity_count": 531,
+        "duplicate_identities": {
+          "baseline": 0,
+          "candidate": 0
+        },
+        "unpaired": {
+          "baseline_only": [],
+          "candidate_only": []
+        }
+      },
+      "comparison": {
+        "identity_fields": [
+          "id",
+          "group_id",
+          "task",
+          "lane",
+          "mechanism",
+          "polarity",
+          "mode",
+          "endpoint",
+          "input_sha256",
+          "first_request_in_mode"
+        ],
+        "protected_fields": [
+          "matched",
+          "pattern_id",
+          "clause_type",
+          "rate",
+          "severity",
+          "caveats",
+          "covariates_adjusted",
+          "sources",
+          "matching_method",
+          "encoder_classification",
+          "verification",
+          "unusual_wording",
+          "exemplar",
+          "similarity",
+          "margin",
+          "alternatives",
+          "model_run"
+        ],
+        "lookup_exclusions": [
+          "plain",
+          "plain_run",
+          "spend",
+          "trace"
+        ],
+        "score_object_mismatches": 0,
+        "protected_response_mismatches": 0,
+        "lookup_projection_mismatches": 0,
+        "clause_projection_pairs": 786,
+        "clause_projection_mismatches": 0,
+        "differences": []
+      },
+      "paired_summary": {
+        "grouped_count": 21,
+        "grouped": [
+          {
+            "baseline_success": 0.7333806818181818,
+            "candidate_success": 0.7333806818181818,
+            "endpoint": "/analyze",
+            "groups": 16,
+            "lane": "clause_typing",
+            "mode": "embedding",
+            "paired_gain": 0.0
+          },
+          {
+            "baseline_success": 0.8333333333333334,
+            "candidate_success": 0.8333333333333334,
+            "endpoint": "/analyze",
+            "groups": 6,
+            "lane": "indexed_precedent_lookup",
+            "mode": "embedding",
+            "paired_gain": 0.0
+          },
+          {
+            "baseline_success": 0.5,
+            "candidate_success": 0.5,
+            "endpoint": "/analyze",
+            "groups": 2,
+            "lane": "new_wording_retrieval",
+            "mode": "embedding",
+            "paired_gain": 0
+          },
+          {
+            "baseline_success": 1,
+            "candidate_success": 1,
+            "endpoint": "/lookup",
+            "groups": 13,
+            "lane": "indexed_contract_lookup",
+            "mode": "embedding",
+            "paired_gain": 0
+          },
+          {
+            "baseline_success": 0.7458806818181818,
+            "candidate_success": 0.7458806818181818,
+            "endpoint": "/score",
+            "groups": 16,
+            "lane": "clause_typing",
+            "mode": "embedding",
+            "paired_gain": 0.0
+          },
+          {
+            "baseline_success": 0.8888888888888888,
+            "candidate_success": 0.8888888888888888,
+            "endpoint": "/score",
+            "groups": 6,
+            "lane": "indexed_precedent_lookup",
+            "mode": "embedding",
+            "paired_gain": 0.0
+          },
+          {
+            "baseline_success": 0.5,
+            "candidate_success": 0.5,
+            "endpoint": "/score",
+            "groups": 2,
+            "lane": "new_wording_retrieval",
+            "mode": "embedding",
+            "paired_gain": 0
+          },
+          {
+            "baseline_success": 0.45854301948051945,
+            "candidate_success": 0.45854301948051945,
+            "endpoint": "/analyze",
+            "groups": 16,
+            "lane": "clause_typing",
+            "mode": "keyword",
+            "paired_gain": 0.0
+          },
+          {
+            "baseline_success": 0.2777777777777778,
+            "candidate_success": 0.2777777777777778,
+            "endpoint": "/analyze",
+            "groups": 6,
+            "lane": "indexed_precedent_lookup",
+            "mode": "keyword",
+            "paired_gain": 0.0
+          },
+          {
+            "baseline_success": 0.5,
+            "candidate_success": 0.5,
+            "endpoint": "/analyze",
+            "groups": 2,
+            "lane": "new_wording_retrieval",
+            "mode": "keyword",
+            "paired_gain": 0
+          },
+          {
+            "baseline_success": 1,
+            "candidate_success": 1,
+            "endpoint": "/lookup",
+            "groups": 13,
+            "lane": "indexed_contract_lookup",
+            "mode": "keyword",
+            "paired_gain": 0
+          },
+          {
+            "baseline_success": 0.45854301948051945,
+            "candidate_success": 0.45854301948051945,
+            "endpoint": "/score",
+            "groups": 16,
+            "lane": "clause_typing",
+            "mode": "keyword",
+            "paired_gain": 0.0
+          },
+          {
+            "baseline_success": 0.2777777777777778,
+            "candidate_success": 0.2777777777777778,
+            "endpoint": "/score",
+            "groups": 6,
+            "lane": "indexed_precedent_lookup",
+            "mode": "keyword",
+            "paired_gain": 0.0
+          },
+          {
+            "baseline_success": 0.5,
+            "candidate_success": 0.5,
+            "endpoint": "/score",
+            "groups": 2,
+            "lane": "new_wording_retrieval",
+            "mode": "keyword",
+            "paired_gain": 0
+          },
+          {
+            "baseline_success": 0.7333806818181818,
+            "candidate_success": 0.7333806818181818,
+            "endpoint": "/analyze",
+            "groups": 16,
+            "lane": "clause_typing",
+            "mode": "type_only",
+            "paired_gain": 0.0
+          },
+          {
+            "baseline_success": 0.2777777777777778,
+            "candidate_success": 0.2777777777777778,
+            "endpoint": "/analyze",
+            "groups": 6,
+            "lane": "indexed_precedent_lookup",
+            "mode": "type_only",
+            "paired_gain": 0.0
+          },
+          {
+            "baseline_success": 0.5,
+            "candidate_success": 0.5,
+            "endpoint": "/analyze",
+            "groups": 2,
+            "lane": "new_wording_retrieval",
+            "mode": "type_only",
+            "paired_gain": 0
+          },
+          {
+            "baseline_success": 1,
+            "candidate_success": 1,
+            "endpoint": "/lookup",
+            "groups": 13,
+            "lane": "indexed_contract_lookup",
+            "mode": "type_only",
+            "paired_gain": 0
+          },
+          {
+            "baseline_success": 0.7458806818181818,
+            "candidate_success": 0.7458806818181818,
+            "endpoint": "/score",
+            "groups": 16,
+            "lane": "clause_typing",
+            "mode": "type_only",
+            "paired_gain": 0.0
+          },
+          {
+            "baseline_success": 0.2777777777777778,
+            "candidate_success": 0.2777777777777778,
+            "endpoint": "/score",
+            "groups": 6,
+            "lane": "indexed_precedent_lookup",
+            "mode": "type_only",
+            "paired_gain": 0.0
+          },
+          {
+            "baseline_success": 0.5,
+            "candidate_success": 0.5,
+            "endpoint": "/score",
+            "groups": 2,
+            "lane": "new_wording_retrieval",
+            "mode": "type_only",
+            "paired_gain": 0
+          }
+        ],
+        "nonzero_paired_gain_count": 0,
+        "new_safety_errors_count": 0,
+        "new_safety_errors": []
+      },
+      "passed": true
+    },
+    {
+      "run": "dispatch-val-admission-01",
+      "raw_jsonl_sha256": {
+        "baseline": "0c9aa5905078983de5a75cc919017780a5d80d87f791f08f093d747cec600de9",
+        "candidate": "e4cfea79f3ff91b3bcf47b34f7126168cfce7630aa76025cf233d241e1d84aaa"
+      },
+      "request_rows": {
+        "baseline": 156,
+        "candidate": 156,
+        "paired_identity_count": 156,
+        "duplicate_identities": {
+          "baseline": 0,
+          "candidate": 0
+        },
+        "unpaired": {
+          "baseline_only": [],
+          "candidate_only": []
+        }
+      },
+      "comparison": {
+        "identity_fields": [
+          "id",
+          "group_id",
+          "task",
+          "lane",
+          "mechanism",
+          "polarity",
+          "mode",
+          "endpoint",
+          "input_sha256",
+          "first_request_in_mode"
+        ],
+        "protected_fields": [
+          "matched",
+          "pattern_id",
+          "clause_type",
+          "rate",
+          "severity",
+          "caveats",
+          "covariates_adjusted",
+          "sources",
+          "matching_method",
+          "encoder_classification",
+          "verification",
+          "unusual_wording",
+          "exemplar",
+          "similarity",
+          "margin",
+          "alternatives",
+          "model_run"
+        ],
+        "lookup_exclusions": [
+          "plain",
+          "plain_run",
+          "spend",
+          "trace"
+        ],
+        "score_object_mismatches": 0,
+        "protected_response_mismatches": 0,
+        "lookup_projection_mismatches": 0,
+        "clause_projection_pairs": 252,
+        "clause_projection_mismatches": 0,
+        "differences": []
+      },
+      "paired_summary": {
+        "grouped_count": 21,
+        "grouped": [
+          {
+            "baseline_success": 0.6833333333333333,
+            "candidate_success": 0.6833333333333333,
+            "endpoint": "/analyze",
+            "groups": 10,
+            "lane": "clause_typing",
+            "mode": "embedding",
+            "paired_gain": 0.0
+          },
+          {
+            "baseline_success": 0.625,
+            "candidate_success": 0.625,
+            "endpoint": "/analyze",
+            "groups": 4,
+            "lane": "indexed_precedent_lookup",
+            "mode": "embedding",
+            "paired_gain": 0.0
+          },
+          {
+            "baseline_success": 0.5,
+            "candidate_success": 0.5,
+            "endpoint": "/analyze",
+            "groups": 2,
+            "lane": "new_wording_retrieval",
+            "mode": "embedding",
+            "paired_gain": 0
+          },
+          {
+            "baseline_success": 1,
+            "candidate_success": 1,
+            "endpoint": "/lookup",
+            "groups": 3,
+            "lane": "indexed_contract_lookup",
+            "mode": "embedding",
+            "paired_gain": 0
+          },
+          {
+            "baseline_success": 0.65,
+            "candidate_success": 0.65,
+            "endpoint": "/score",
+            "groups": 10,
+            "lane": "clause_typing",
+            "mode": "embedding",
+            "paired_gain": 0.0
+          },
+          {
+            "baseline_success": 0.5,
+            "candidate_success": 0.5,
+            "endpoint": "/score",
+            "groups": 4,
+            "lane": "indexed_precedent_lookup",
+            "mode": "embedding",
+            "paired_gain": 0
+          },
+          {
+            "baseline_success": 0.5,
+            "candidate_success": 0.5,
+            "endpoint": "/score",
+            "groups": 2,
+            "lane": "new_wording_retrieval",
+            "mode": "embedding",
+            "paired_gain": 0
+          },
+          {
+            "baseline_success": 0.2833333333333333,
+            "candidate_success": 0.2833333333333333,
+            "endpoint": "/analyze",
+            "groups": 10,
+            "lane": "clause_typing",
+            "mode": "keyword",
+            "paired_gain": 0.0
+          },
+          {
+            "baseline_success": 0.25,
+            "candidate_success": 0.25,
+            "endpoint": "/analyze",
+            "groups": 4,
+            "lane": "indexed_precedent_lookup",
+            "mode": "keyword",
+            "paired_gain": 0
+          },
+          {
+            "baseline_success": 0,
+            "candidate_success": 0,
+            "endpoint": "/analyze",
+            "groups": 2,
+            "lane": "new_wording_retrieval",
+            "mode": "keyword",
+            "paired_gain": 0
+          },
+          {
+            "baseline_success": 1,
+            "candidate_success": 1,
+            "endpoint": "/lookup",
+            "groups": 3,
+            "lane": "indexed_contract_lookup",
+            "mode": "keyword",
+            "paired_gain": 0
+          },
+          {
+            "baseline_success": 0.2833333333333333,
+            "candidate_success": 0.2833333333333333,
+            "endpoint": "/score",
+            "groups": 10,
+            "lane": "clause_typing",
+            "mode": "keyword",
+            "paired_gain": 0.0
+          },
+          {
+            "baseline_success": 0.25,
+            "candidate_success": 0.25,
+            "endpoint": "/score",
+            "groups": 4,
+            "lane": "indexed_precedent_lookup",
+            "mode": "keyword",
+            "paired_gain": 0
+          },
+          {
+            "baseline_success": 0,
+            "candidate_success": 0,
+            "endpoint": "/score",
+            "groups": 2,
+            "lane": "new_wording_retrieval",
+            "mode": "keyword",
+            "paired_gain": 0
+          },
+          {
+            "baseline_success": 0.6833333333333333,
+            "candidate_success": 0.6833333333333333,
+            "endpoint": "/analyze",
+            "groups": 10,
+            "lane": "clause_typing",
+            "mode": "type_only",
+            "paired_gain": 0.0
+          },
+          {
+            "baseline_success": 0.25,
+            "candidate_success": 0.25,
+            "endpoint": "/analyze",
+            "groups": 4,
+            "lane": "indexed_precedent_lookup",
+            "mode": "type_only",
+            "paired_gain": 0
+          },
+          {
+            "baseline_success": 0,
+            "candidate_success": 0,
+            "endpoint": "/analyze",
+            "groups": 2,
+            "lane": "new_wording_retrieval",
+            "mode": "type_only",
+            "paired_gain": 0
+          },
+          {
+            "baseline_success": 1,
+            "candidate_success": 1,
+            "endpoint": "/lookup",
+            "groups": 3,
+            "lane": "indexed_contract_lookup",
+            "mode": "type_only",
+            "paired_gain": 0
+          },
+          {
+            "baseline_success": 0.65,
+            "candidate_success": 0.65,
+            "endpoint": "/score",
+            "groups": 10,
+            "lane": "clause_typing",
+            "mode": "type_only",
+            "paired_gain": 0.0
+          },
+          {
+            "baseline_success": 0.25,
+            "candidate_success": 0.25,
+            "endpoint": "/score",
+            "groups": 4,
+            "lane": "indexed_precedent_lookup",
+            "mode": "type_only",
+            "paired_gain": 0
+          },
+          {
+            "baseline_success": 0,
+            "candidate_success": 0,
+            "endpoint": "/score",
+            "groups": 2,
+            "lane": "new_wording_retrieval",
+            "mode": "type_only",
+            "paired_gain": 0
+          }
+        ],
+        "nonzero_paired_gain_count": 0,
+        "new_safety_errors_count": 0,
+        "new_safety_errors": []
+      },
+      "passed": true
+    }
+  ],
+  "passed": true
+}

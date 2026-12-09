@@ -1,0 +1,15 @@
+{
+  "candidate": "00a7740",
+  "reviewer_role": "Astra consequential integration",
+  "verdict": "pass for sealed exposed development run",
+  "checks": [
+    "exact registered instruction and source-scoped document template used by model and bound in digest",
+    "source eligibility and original eligible returns preserved",
+    "strict positive finite unrounded margin; no fabricated gap",
+    "both endpoints use same bounded retrieval policy",
+    "old pair identity and behavior unchanged"
+  ],
+  "runtime_difference": "Joint discards all supplemental hits on elapsed deadline, including final-batch overrun; pair may retain completed earlier comparisons. Treat reference_reranker_time_limit rows as availability failures; exclude them from semantic rank reversal or acceptance-only attribution.",
+  "fresh_reserved_access": false,
+  "inference_performed_by_reviewer": false
+}

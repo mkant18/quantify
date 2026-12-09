@@ -1,0 +1,5 @@
+{
+  "ProcessId": 78688,
+  "ParentProcessId": 50076,
+  "CommandLine": "\"C:\\Users\\micha\\AppData\\Roaming\\uv\\python\\cpython-3.13-windows-x86_64-none\\python.exe\"  -B \"M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runtime\\final-helpers-01\\fault_server.py\" --manifest \"M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runs\\runtime-qwen-joint-final-01\\manifest.json\" --port 8877 --receipt \"M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runtime\\final-fault-index-01\\receipt.json\" --fault missing_index"
+}

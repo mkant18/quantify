@@ -1,0 +1,35 @@
+{
+  "scope": "headless browser real UI, no mocks; ni_031 natural runtime-only semantics unknown",
+  "helper_sha256": "42bbad38a21768b9ecb78386d11faa2f7956f948f490151d2fd2765808f7b848",
+  "manifest_path": "docs/implementation/2026-12-04/runs/runtime-frozen-ui-accounting-01/manifest.json",
+  "manifest_sha256": "cbc735c499704d23ba4b643f68a78b5c5d65f46e6b0999e76f35b4fa869fdecc",
+  "receipt_path": "docs/implementation/2026-12-04/runtime/api-ui-accounting-01/receipt.json",
+  "natural_path": "docs/implementation/2026-12-04/runtime/source-agreement-v1.txt",
+  "natural_sha256": "c9c939c124076c8aeec0cbdf6f0cd6f3328a1c3ce5f1afe90d11449172122a4c",
+  "provenance_path": "docs/implementation/2026-12-04/runtime/source-agreement-v1.provenance.json",
+  "provenance_sha256": "e55975128e1df757902a89aa86da19be2653831ccd6c932b155bf2fbe6242150",
+  "charge": "ni_031",
+  "group": "4a51b57264aa2d9cce46",
+  "corpus_sha256": "b97d5e00903aca2157ad93db7f943b4166f40f607cd7dd286c01f23560c5e772",
+  "ex101_sha256": "a1a1ad73c16fe4bcc00fab0e99b639e16afeb08d43b53a3e96c758cf200109a3",
+  "dense_sha256": "35ec5b9a23e7c044523a84948ddf8670b806687a49a494f4fb86163b880635c3",
+  "dense_chars": 2268,
+  "dense_sections": 33,
+  "heading": "1.",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "width": 375,
+      "height": 812
+    }
+  ],
+  "api_pid": 90920,
+  "frontend_pid": 50756,
+  "source_link_navigation": "real optional popup access check",
+  "app_source_commit": "162c048f3f6f65d2341956caa7d8e2b65b0ce3ae",
+  "console_capture": true,
+  "prior_failed_evidence": "browser-final-df7-01"
+}

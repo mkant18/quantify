@@ -1,0 +1,241 @@
+........................................F...F.FF....................FF.F [ 55%]
+FFF......................................................                [100%]
+================================== FAILURES ===================================
+_____________ test_corroborate_timeout_leaves_slow_specialist_out _____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000012A060D9080>
+
+    def test_corroborate_timeout_leaves_slow_specialist_out(monkeypatch):
+        import concurrent.futures as cf
+        release = threading.Event()
+    
+        def slow(text):
+            release.wait(5)
+            return {"label": "Change Of Control"}
+    
+        _stub_clients(monkeypatch, {"jev": slow})
+        real_wait = cf.wait
+        monkeypatch.setattr(cf, "wait", lambda fs, timeout=None: real_wait(fs, timeout=0.3))  # shrink the 12 s budget
+        try:
+            v = _repo_with_encoder()._corroborate("x", "Change Of Control")
+        finally:
+            release.set()
+>       assert v["status"] == "single_model" and v["votes"] == {} and "incomplete" in v["summary"]
+E       AssertionError: assert ('verified' == 'single_model'
+E         
+E         - single_model
+E         + verified)
+
+api\tests\test_features.py:448: AssertionError
+_________________ test_analyze_skips_segments_under_six_words _________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000012A060DA430>
+
+    def test_analyze_skips_segments_under_six_words(monkeypatch):
+        r, embedded = _analysis_repo(monkeypatch)
+        monkeypatch.setattr(r, "_corroborate", lambda text, label: {"status": "verified", "agree": 2, "summary": "ok"})
+        text = "1. Fees\n2. Cap. Liability shall not exceed the fees paid in the prior year.\n3. Law\n"
+>       a = r.analyze(text)
+            ^^^^^^^^^^^^^^^
+
+api\tests\test_features.py:527: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+api\repo.py:1214: in analyze
+    return self._analyze(text, clauses, pool)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api\repo.py:1312: in _analyze
+    search = self.search_precedents(c["text"], vec=vec_by_idx[i], clause_type=reference_types[i])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api\repo.py:640: in search_precedents
+    items = self._published_analogies()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api\repo.py:603: in _published_analogies
+    self._analogies = load_published_analogies(self.conn)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+conn = None
+
+    def load_published_analogies(conn) -> list[dict]:
+        """Load published analogous clause comparisons with their clause text and stored embedding."""
+>       if conn.execute("SELECT to_regclass('analogous_litigation_evidence')").fetchone()[0] is None:
+           ^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'execute'
+
+api\litigation.py:97: AttributeError
+____________ test_analyze_crosschecks_only_the_first_forty_flagged ____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000012A08BAD9B0>
+
+    def test_analyze_crosschecks_only_the_first_forty_flagged(monkeypatch):
+        r, _ = _analysis_repo(monkeypatch)
+        checked = []
+        monkeypatch.setattr(r, "_corroborate", lambda text, label: checked.append(text) or {"status": "verified", "agree": 2, "summary": "ok"})
+        n = R._MAX_CROSSCHECKS + 5
+        text = "\n".join(f"{i}. Clause number {i} says liability shall not exceed the fees paid." for i in range(1, n + 1))
+>       a = r.analyze(text)
+            ^^^^^^^^^^^^^^^
+
+api\tests\test_features.py:544: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+api\repo.py:1214: in analyze
+    return self._analyze(text, clauses, pool)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api\repo.py:1312: in _analyze
+    search = self.search_precedents(c["text"], vec=vec_by_idx[i], clause_type=reference_types[i])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api\repo.py:640: in search_precedents
+    items = self._published_analogies()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api\repo.py:603: in _published_analogies
+    self._analogies = load_published_analogies(self.conn)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+conn = None
+
+    def load_published_analogies(conn) -> list[dict]:
+        """Load published analogous clause comparisons with their clause text and stored embedding."""
+>       if conn.execute("SELECT to_regclass('analogous_litigation_evidence')").fetchone()[0] is None:
+           ^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'execute'
+
+api\litigation.py:97: AttributeError
+_________ test_analyze_drops_clauses_jev_rejects_when_wording_is_weak _________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000012A0E7325F0>
+
+    def test_analyze_drops_clauses_jev_rejects_when_wording_is_weak(monkeypatch):
+        r, _ = _analysis_repo(monkeypatch)
+        monkeypatch.setattr(r, "_corroborate", lambda text, label: {"status": "divergent", "agree": 0, "summary": "both differ"})
+        monkeypatch.setattr(r, "_match_vec", lambda text, v, corroborate=True: {**_flag(), "encoder_classification": {"label": "x", "score": 0.9, "backend": "s"},
+                                                                              "matching_method": "embedding", "unusual_wording": True, "verification": None})
+>       a = r.analyze("1. Clause one says liability shall not exceed the fees paid.")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+api\tests\test_features.py:556: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+api\repo.py:1214: in analyze
+    return self._analyze(text, clauses, pool)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api\repo.py:1312: in _analyze
+    search = self.search_precedents(c["text"], vec=vec_by_idx[i], clause_type=reference_types[i])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api\repo.py:640: in search_precedents
+    items = self._published_analogies()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api\repo.py:603: in _published_analogies
+    self._analogies = load_published_analogies(self.conn)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+conn = None
+
+    def load_published_analogies(conn) -> list[dict]:
+        """Load published analogous clause comparisons with their clause text and stored embedding."""
+>       if conn.execute("SELECT to_regclass('analogous_litigation_evidence')").fetchone()[0] is None:
+           ^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'execute'
+
+api\litigation.py:97: AttributeError
+_______________________ test_a_embedding_match_verified _______________________
+
+pg = <api.repo.PgRepo object at 0x0000012A33C9F980>
+
+    def test_a_embedding_match_verified(pg):
+        a, rec = analyze(pg, CAPTXT)
+        assert a["flagged_count"] == 1
+>       assert names(rec) == ["segment", "prefilter_floor", "type_model", "family_match", "gate_force_majeure", "gate_typical",
+                              "precedents", "precedent_retrieval", "crosscheck", "gate_weak_and_rejected"]
+E       AssertionError: assert ['segment', '...typical', ...] == ['segment', '...typical', ...]
+E         
+E         At index 6 diff: 'crosscheck' != 'precedents'
+E         Left contains one more item: 'precedent_retrieval'
+E         Use -v to get more diff
+
+api\tests\test_trace_paths.py:91: AssertionError
+__________________ test_a_score_path_records_the_same_steps ___________________
+
+pg = <api.repo.PgRepo object at 0x0000012A33C9DB80>
+
+    def test_a_score_path_records_the_same_steps(pg):
+        m, rec = match(pg, CAP[0])
+>       assert m and names(rec)[0] == "type_model" and names(rec)[-2:] == ["crosscheck", "gate_weak_and_rejected"]
+E       AssertionError: assert ({'pattern_id': 1, 'caveats': ['SYNTHETIC outcomes.'], 'sources': {'disputes': 6, 'contracts': 40}, 'n_disputes': 6, ...} and 'type_model' == 'type_model'
+E         
+E           type_model and ['retrieval_s...nt_retrieval'] == ['crosscheck'...and_rejected']
+E         
+E         At index 0 diff: 'retrieval_status' != 'crosscheck'
+E         Use -v to get more diff)
+
+api\tests\test_trace_paths.py:103: AssertionError
+______________________ test_c_type_only_without_embedder ______________________
+
+pg = <api.repo.PgRepo object at 0x0000012A33C9D9A0>
+
+    def test_c_type_only_without_embedder(pg):
+        pg._embedder = False
+        a, rec = analyze(pg, TYPED)
+        assert a["clauses"][0]["flag"]["matching_method"] == "type_only"
+        assert rec["path"] == "type_only" and rec["fallback_reason"] == "no_embedder"
+>       assert names(rec) == ["segment", "type_model", "family_pick", "crosscheck", "gate_weak_and_rejected"]
+E       AssertionError: assert ['segment', '...ieval_status'] == ['segment', '...and_rejected']
+E         
+E         Left contains one more item: 'retrieval_status'
+E         Use -v to get more diff
+
+api\tests\test_trace_paths.py:120: AssertionError
+_________________________ test_d_keyword_last_resort __________________________
+
+pg = <api.repo.PgRepo object at 0x0000012A33D474D0>
+
+    def test_d_keyword_last_resort(pg):
+        pg._embedder, pg._encoder = False, False
+        a, rec = analyze(pg, CAP[0])
+        assert rec["path"] == "keyword" and rec["fallback_reason"] == "no_embedder"
+>       assert names(rec) == ["segment", "keyword_match"] and step(rec, "keyword_match")["result"] == "pass"
+E       AssertionError: assert (['segment', '...ieval_status'] == ['segment', 'keyword_match']
+E         
+E         Left contains one more item: 'retrieval_status'
+E         Use -v to get more diff)
+
+api\tests\test_trace_paths.py:131: AssertionError
+______________________________ test_e_too_short _______________________________
+
+pg = <api.repo.PgRepo object at 0x0000012A33D47200>
+
+    def test_e_too_short(pg):
+        a, rec = analyze(pg, "1. Fees\n" + CAPTXT)
+>       assert names(rec, 0) == ["segment"] and step(rec, "segment", 0) == {"step": "segment", "result": "abstain", "why": "too_short"}
+E       AssertionError: assert (['segment', '...ieval_status'] == ['segment']
+E         
+E         Left contains one more item: 'retrieval_status'
+E         Use -v to get more diff)
+
+api\tests\test_trace_paths.py:139: AssertionError
+_________________________ test_e_below_floor_any_type _________________________
+
+pg = <api.repo.PgRepo object at 0x0000012A33C9FA70>
+
+    def test_e_below_floor_any_type(pg):
+        a, rec = analyze(pg, LUNCH)
+>       assert names(rec) == ["segment", "prefilter_floor", "precedents", "precedent_retrieval"]
+E       AssertionError: assert ['segment', '...nt_retrieval'] == ['segment', '...nt_retrieval']
+E         
+E         At index 3 diff: 'retrieval_status' != 'precedent_retrieval'
+E         Left contains one more item: 'precedent_retrieval'
+E         Use -v to get more diff
+
+api\tests\test_trace_paths.py:145: AssertionError
+=========================== short test summary info ===========================
+FAILED api/tests/test_features.py::test_corroborate_timeout_leaves_slow_specialist_out
+FAILED api/tests/test_features.py::test_analyze_skips_segments_under_six_words
+FAILED api/tests/test_features.py::test_analyze_crosschecks_only_the_first_forty_flagged
+FAILED api/tests/test_features.py::test_analyze_drops_clauses_jev_rejects_when_wording_is_weak
+FAILED api/tests/test_trace_paths.py::test_a_embedding_match_verified - Asser...
+FAILED api/tests/test_trace_paths.py::test_a_score_path_records_the_same_steps
+FAILED api/tests/test_trace_paths.py::test_c_type_only_without_embedder - Ass...
+FAILED api/tests/test_trace_paths.py::test_d_keyword_last_resort - AssertionE...
+FAILED api/tests/test_trace_paths.py::test_e_too_short - AssertionError: asse...
+FAILED api/tests/test_trace_paths.py::test_e_below_floor_any_type - Assertion...
+10 failed, 119 passed in 27.81s

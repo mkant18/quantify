@@ -1,0 +1,67 @@
+{
+  "verdict": "PASS",
+  "scope": "Independent static frontend review and focused executable self-check. Browser rendering and console capture belong to the separate current-manifest headless verification.",
+  "commit": "162c048f3f6f65d2341956caa7d8e2b65b0ce3ae",
+  "parent": "3c6e4093915d4a3f05b208ee9b6c351c0bf9a21c",
+  "git_diff_options": [
+    "--binary",
+    "--full-index",
+    "--no-color",
+    "--no-ext-diff"
+  ],
+  "git_diff_sha256": "7e77ce80098edc38bbf8a211d72babb9289cc96e3e520315660946099256d66d",
+  "files": {
+    "web/scripts/check-analyze-admission.ts": {
+      "status": "M",
+      "mode_before": "100644",
+      "mode_after": "100644",
+      "git_blob_before": "8fad4af94265b7fea95ac7c2ee43c3d4fb2f9c50",
+      "git_blob_after": "3bbbab23cfa2a8d62e4ac2a7959980b3fa90e5c8"
+    },
+    "web/scripts/check-plain.ts": {
+      "status": "M",
+      "mode_before": "100644",
+      "mode_after": "100644",
+      "git_blob_before": "a026085f9699e1118b55d8140205059bd660c72e",
+      "git_blob_after": "c26fc424ff999e22fe1cbb41a3ac3dce4bdd5959"
+    },
+    "web/src/App.tsx": {
+      "status": "M",
+      "mode_before": "100644",
+      "mode_after": "100644",
+      "git_blob_before": "3cedb203a8ee6d6469e16f8bed95a441afcc5057",
+      "git_blob_after": "76638133488a82ef671b004b92a4a36b7294b135"
+    },
+    "web/src/chunk.ts": {
+      "status": "M",
+      "mode_before": "100644",
+      "mode_after": "100644",
+      "git_blob_before": "a7fb2d6a861538cd9f62877af620cb68c851088d",
+      "git_blob_after": "94ed5fc1af80dd3549634758635de7b972b11973"
+    },
+    "web/src/clientPlain.ts": {
+      "status": "M",
+      "mode_before": "100644",
+      "mode_after": "100644",
+      "git_blob_before": "850ec4e43d4f313e8db33e9c3b323def59c4a324",
+      "git_blob_after": "85fef1f72c3a489432c32d766ae01e049ae8403e"
+    }
+  },
+  "findings": [
+    "A direct error or a failed one-part analysis uses the returned spend snapshot. A complete zero receipt renders $0.00. A missing receipt remains unavailable.",
+    "A failed multipart request preserves any known positive amount as a lower bound. The failed part alone cannot establish a complete contract total.",
+    "The aggregation path retains the failed part's spend and run identifier for an error in an HTTP-success response.",
+    "Successful aggregation, backend policy and request scheduling are unchanged by the reviewed diff."
+  ],
+  "test_scope": {
+    "independently_executed": [
+      {
+        "command": "node web/scripts/check-plain.ts",
+        "exit_code": 0,
+        "stdout": "plain self-check ok"
+      }
+    ],
+    "other_reviewed_checks": "Inspected focused assertions in both changed check scripts. This receipt makes no independent claim for the integrated build or browser journeys."
+  },
+  "open_material_review_findings": []
+}

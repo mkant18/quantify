@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "overlay_id": "retrospective-source-overlay-v1",
+  "status": "separate_retro_overlay_after_two_independent_locks_and_adjudication",
+  "created_date": "2026-12-04",
+  "bindings": {
+    "manifest_sha256":"b97d5e00903aca2157ad93db7f943b4166f40f607cd7dd286c01f23560c5e772",
+    "wording_dev_sha256":"564f9c88038aa0db1854e067756c6cad622cf184bbc410c8e4cf03b8f43eff73",
+    "wording_label_overlay_sha256":"cf2622bf062b5d5fa1c3a4863727423ff6589406eedf78b25a8fbee2b6655155",
+    "inventory_identity_sha256":"5e66ca66425b1aee66016ef8321d07ac1b8487a252a578b723c916033f7f34f2",
+    "inventory_raw_sha256":"d38709266b24198d45f8c6156a50e68ad9d1fca37c15215572bb973bd37396a5"
+  },
+  "review_records": ["review-records/reviewer-one-retrospective.json","review-records/reviewer-two-retrospective.json","review-records/adjudicator-retro-astra-01.json"],
+  "scope": ["ex_112","wd_006","wd_008"],
+  "entries": [
+    {"id":"ex_112","input_sha256":"270cdcf7b993e773e68f27d65bca4b0a9a4968adad2c3fd563b7b1e09c43ac00","original_label_modified":false,"overlay_status":"supported_additional_analogy","required_pairs":["2522896:60379"],"permissible_additional_pairs":["2522897:60014"],"confidence":"medium","limits":"MetLife is a source-supported analogy with a distinct contract, exception wording, and fact pattern. No outcome or governing-law inference. Cornell/Harvard reporter text corroborates primary opinion authorship; neither is an official court-hosted corrected edition."},
+    {"id":"wd_006","input_sha256":"3f4e595e2a2f567a2197543c31a7f80f640e18b203f3967a2dc8cc244cb47c74","original_label_modified":false,"overlay_status":"supported_limited_comparator","required_pairs":["2522888:60047"],"confidence":"medium","limits":"Commitment/termination structure is comparable; outstanding-principal base differs from JMD maximum-commitment base. No enforceability, payment, or case-outcome inference."},
+    {"id":"wd_008","input_sha256":"b9a0da94453bfed116a7e39e15cd96145f0560596eed6dcadcf8f8abf0748738","original_label_modified":false,"overlay_status":"unknown_quarantined","required_pairs":[],"permissible_scoring_pairs":[],"contrast_only":["2522888:60047"],"confidence":"low","limits":"Payment direction and termination-risk allocation differ. Neither positive nor irrelevant gold."}
+  ],
+  "unchanged_out_of_scope": {
+    "wd_010_wd_012":"remain quarantined; only one reviewer source lock; no second-review adjudication",
+    "other_original_labels_and_overlays":"unchanged"
+  },
+  "nonclaims": ["No new inputs or source texts authored.","No app outputs, ranks, consumed challenges, or other examples used.","This is a retrospective source overlay, not fresh reserved evidence and not an authorization to tune."]
+}

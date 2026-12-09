@@ -1,0 +1,969 @@
+{
+  "phase": "wording",
+  "plan_sha256": "8fe7ecaf9cd22f6afa2c6c0a156718a415215afb44861b3c798a61808a996e8e",
+  "identity": {
+    "receipt": {
+      "candidate": "92b61abe5dd07bf30a5c426e4e723a5853986dca",
+      "manifest_sha256": "f7776f91b6bf7de4784e99221ac1ae82bfe8e427d1e62d9b3a808bb9f1bc9234",
+      "policy": "grounded",
+      "port": 8877
+    },
+    "command": [
+      "C:\\Users\\micha\\AppData\\Roaming\\uv\\python\\cpython-3.13-windows-x86_64-none\\python.exe",
+      "-B",
+      "-m",
+      "eval.implementation_server",
+      "--manifest",
+      "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runs\\runtime-wording-grounded-ui-01\\manifest.json",
+      "--port",
+      "8877",
+      "--receipt",
+      "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runtime\\grounded-ui-01\\wording-api-receipt.json"
+    ]
+  },
+  "journeys": [
+    {
+      "id": "wd_001",
+      "responses": [
+        {
+          "path": "/score",
+          "status": 200,
+          "request": {
+            "part": null,
+            "parts": null,
+            "contract_id": null,
+            "text_sha256": "4abbceb06393a1d59ad56023055aef4f295320a8ded4b196cc63e179e4f97395"
+          },
+          "body": {
+            "matched": false,
+            "message": "No known clause pattern matched this text closely enough.",
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_grounded_invalid",
+                "reference_grounded_time_limit"
+              ]
+            },
+            "spend": {
+              "run_id": "0f6d23f1-e0c6-4086-be47-9c01d6390c89",
+              "cost_usd": 0,
+              "calls": 0,
+              "by_model": [],
+              "cost_complete": true,
+              "accounting_status": "complete",
+              "attempts": 0,
+              "pending_stages": [],
+              "pending_attempts": 0,
+              "unknown_stages": [],
+              "unknown_attempts": 0
+            },
+            "trace": {
+              "schema": 1,
+              "run_id": "0f6d23f1-e0c6-4086-be47-9c01d6390c89",
+              "route": "/score",
+              "outcome": "ok",
+              "error": null,
+              "contract": {
+                "id": null,
+                "part": null,
+                "parts": null
+              },
+              "input": {
+                "chars": 247,
+                "sha256": "4abbceb06393a1d59ad56023055aef4f295320a8ded4b196cc63e179e4f97395"
+              },
+              "models": {
+                "type": "encoder:legal-bert-base-cuad",
+                "embed": "Qwen/Qwen3-Embedding-0.6B",
+                "crosscheck": "jev-1.14.0",
+                "pattern_version": 1,
+                "estimates_run": "SYNTHETIC-outcomes:2026-12-03",
+                "deployment": "local"
+              },
+              "thresholds": {
+                "floor_sim": 0.4,
+                "typical_sim": 0.6,
+                "min_words": 6,
+                "max_crosschecks": 40,
+                "crosscheck_wait_s": 12
+              },
+              "path": "embedding",
+              "fallback_reason": null,
+              "ms_total": 65007,
+              "cost_complete": true,
+              "pending_stages": [],
+              "spend": {
+                "run_id": "0f6d23f1-e0c6-4086-be47-9c01d6390c89",
+                "cost_usd": 0,
+                "calls": 0,
+                "by_model": [],
+                "cost_complete": true,
+                "accounting_status": "complete",
+                "attempts": 0,
+                "pending_stages": [],
+                "pending_attempts": 0,
+                "unknown_stages": [],
+                "unknown_attempts": 0
+              },
+              "run_steps": [
+                {
+                  "step": "embed_batch",
+                  "n": 1,
+                  "ms": 271
+                },
+                {
+                  "step": "embed_cache",
+                  "status": "hit",
+                  "texts": 1
+                },
+                {
+                  "step": "embed_batch",
+                  "n": 1,
+                  "ms": 606
+                },
+                {
+                  "step": "embed_cache",
+                  "status": "hit",
+                  "texts": 1
+                }
+              ],
+              "clauses": [
+                {
+                  "position": 0,
+                  "start": 0,
+                  "end": 247,
+                  "chars": 247,
+                  "words": 37,
+                  "sha256": "4abbceb06393a1d59ad56023055aef4f295320a8ded4b196cc63e179e4f97395",
+                  "steps": [
+                    {
+                      "step": "type_model",
+                      "label": "Revenue/Profit Sharing",
+                      "score": 0.913,
+                      "backend": "encoder:legal-bert-base-cuad",
+                      "ms": 59
+                    },
+                    {
+                      "step": "family_match",
+                      "result": "abstain",
+                      "why": "no_family_of_type_at_floor",
+                      "ms": 51
+                    },
+                    {
+                      "step": "type_model",
+                      "label": "Revenue/Profit Sharing",
+                      "score": 0.913,
+                      "backend": "encoder:legal-bert-base-cuad",
+                      "ms": 59
+                    },
+                    {
+                      "step": "precedents",
+                      "result": "empty",
+                      "why": "no_compatible_reference_above_threshold"
+                    },
+                    {
+                      "step": "reviewed_mechanism_retrieval",
+                      "result": "skipped",
+                      "why": "outside_qualified_license_transfer_types"
+                    },
+                    {
+                      "step": "reference_grounded",
+                      "model": "Qwen/Qwen3-1.7B",
+                      "device": "cpu",
+                      "dtype": "float32",
+                      "context_tokens": 2048,
+                      "output_tokens": 192,
+                      "batch": 1,
+                      "partial_reasons": [
+                        "reference_grounded_invalid",
+                        "reference_grounded_time_limit"
+                      ],
+                      "ms": 55811
+                    },
+                    {
+                      "step": "reviewed_reference_candidates",
+                      "policy": "grounded",
+                      "index_inventory": "5e66ca66425b1aee66016ef8321d07ac1b8487a252a578b723c916033f7f34f2",
+                      "depth_per_lane": 6,
+                      "candidate_count": 6,
+                      "reported_depth_per_lane": 12,
+                      "rows": [
+                        {
+                          "case_key": "wood-v-duff-gordon-1917",
+                          "clause_id": 57480,
+                          "rank": 1,
+                          "type_agrees": false,
+                          "composite": 0.477618,
+                          "issue": 0.52714,
+                          "basis": 0.507106,
+                          "quote": 0.43879,
+                          "differences": 0.481881,
+                          "support": 0.43879,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null,
+                          "grounded": {
+                            "order": 1,
+                            "prompt_tokens": 691,
+                            "problem": "reference_grounded_invalid",
+                            "ms": 31645.927
+                          }
+                        },
+                        {
+                          "case_key": "bloor-v-falstaff-1979",
+                          "clause_id": 59660,
+                          "rank": 2,
+                          "type_agrees": true,
+                          "composite": 0.462946,
+                          "issue": 0.412101,
+                          "basis": 0.530714,
+                          "quote": 0.416822,
+                          "differences": 0.458281,
+                          "support": 0.412101,
+                          "accepted": false,
+                          "typed_rank": 1,
+                          "typed_similarity": 0.416822,
+                          "grounded": {
+                            "order": 2,
+                            "problem": "reference_grounded_not_assessed"
+                          }
+                        },
+                        {
+                          "case_key": "wood-v-duff-gordon-1917",
+                          "clause_id": 57478,
+                          "rank": 3,
+                          "type_agrees": false,
+                          "composite": 0.455517,
+                          "issue": 0.52714,
+                          "basis": 0.530395,
+                          "quote": 0.475886,
+                          "differences": 0.553248,
+                          "support": 0.475886,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null,
+                          "grounded": {
+                            "order": 3,
+                            "problem": "reference_grounded_not_assessed"
+                          }
+                        },
+                        {
+                          "case_key": "bloor-v-falstaff-1979",
+                          "clause_id": 59657,
+                          "rank": 4,
+                          "type_agrees": false,
+                          "composite": 0.434453,
+                          "issue": 0.412101,
+                          "basis": 0.497288,
+                          "quote": 0.445812,
+                          "differences": 0.487118,
+                          "support": 0.412101,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null,
+                          "grounded": {
+                            "order": 4,
+                            "problem": "reference_grounded_not_assessed"
+                          }
+                        },
+                        {
+                          "case_key": "kamco-supply-v-on-the-right-track-2017",
+                          "clause_id": 60350,
+                          "rank": 5,
+                          "type_agrees": false,
+                          "composite": 0.342083,
+                          "issue": 0.399218,
+                          "basis": 0.372663,
+                          "quote": 0.32893,
+                          "differences": 0.399324,
+                          "support": 0.32893,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null,
+                          "grounded": {
+                            "order": 5,
+                            "problem": "reference_grounded_not_assessed"
+                          }
+                        },
+                        {
+                          "case_key": "meso-scale-roche-reverse-triangular-merger",
+                          "clause_id": 60053,
+                          "rank": 6,
+                          "type_agrees": false,
+                          "composite": 0.317231,
+                          "issue": 0.360011,
+                          "basis": 0.295232,
+                          "quote": 0.304244,
+                          "differences": 0.316833,
+                          "support": 0.295232,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null,
+                          "grounded": {
+                            "order": 6,
+                            "problem": "reference_grounded_not_assessed"
+                          }
+                        },
+                        {
+                          "case_key": "american-broadcasting-v-wolf-1981",
+                          "clause_id": 61158,
+                          "rank": 7,
+                          "type_agrees": false,
+                          "composite": 0.304901,
+                          "issue": 0.363643,
+                          "basis": 0.354046,
+                          "quote": 0.285711,
+                          "differences": 0.302492,
+                          "support": 0.285711,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null
+                        },
+                        {
+                          "case_key": "rolland-rang-v-valleau-1999",
+                          "clause_id": 62861,
+                          "rank": 8,
+                          "type_agrees": false,
+                          "composite": 0.290898,
+                          "issue": 0.291351,
+                          "basis": 0.334783,
+                          "quote": 0.383007,
+                          "differences": 0.418482,
+                          "support": 0.291351,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null
+                        },
+                        {
+                          "case_key": "brown-v-cara-2005",
+                          "clause_id": 62450,
+                          "rank": 9,
+                          "type_agrees": false,
+                          "composite": 0.276839,
+                          "issue": 0.341129,
+                          "basis": 0.397723,
+                          "quote": 0.333078,
+                          "differences": 0.297487,
+                          "support": 0.333078,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null
+                        },
+                        {
+                          "case_key": "siga-v-pharmathene-2015",
+                          "clause_id": 64061,
+                          "rank": 10,
+                          "type_agrees": false,
+                          "composite": 0.275269,
+                          "issue": 0.28932,
+                          "basis": 0.393544,
+                          "quote": 0.398357,
+                          "differences": 0.363575,
+                          "support": 0.28932,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null
+                        },
+                        {
+                          "case_key": "lafarge-pozament-renewal-negotiations-2010",
+                          "clause_id": 61158,
+                          "rank": 11,
+                          "type_agrees": false,
+                          "composite": 0.255705,
+                          "issue": 0.304278,
+                          "basis": 0.316112,
+                          "quote": 0.285711,
+                          "differences": 0.329693,
+                          "support": 0.285711,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null
+                        },
+                        {
+                          "case_key": "jmd-holding-v-congress-financial-2005",
+                          "clause_id": 60047,
+                          "rank": 12,
+                          "type_agrees": false,
+                          "composite": 0.251033,
+                          "issue": 0.281445,
+                          "basis": 0.334898,
+                          "quote": 0.28255,
+                          "differences": 0.338525,
+                          "support": 0.281445,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null
+                        }
+                      ]
+                    },
+                    {
+                      "step": "retrieval_status",
+                      "result": "none",
+                      "coverage": "partial",
+                      "reasons": [
+                        "reference_grounded_invalid",
+                        "reference_grounded_time_limit"
+                      ]
+                    },
+                    {
+                      "step": "precedent_retrieval",
+                      "policy": "grounded",
+                      "result": "empty",
+                      "ms": 56490
+                    }
+                  ],
+                  "outcome": {
+                    "flagged": false,
+                    "method": null,
+                    "clause_type": null,
+                    "pattern_id": null,
+                    "unusual_wording": false,
+                    "synthetic_outcomes": false,
+                    "abstain_reason": "no_family_of_type_at_floor"
+                  }
+                }
+              ]
+            },
+            "plain_run": null,
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "The clause appears to be a revenue/profit sharing clause (terms that require a party to share its revenue or profit with the other). The wording check did not select a family for a flag.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_grounded_invalid",
+                  "reference_grounded_time_limit"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "debug",
+          "text": "[vite] connecting..."
+        },
+        {
+          "type": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+        },
+        {
+          "type": "debug",
+          "text": "[vite] connected."
+        },
+        {
+          "type": "log",
+          "text": "%c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit"
+        },
+        {
+          "type": "log",
+          "text": "%c[Vercel Web Analytics]%c [view] http://127.0.0.1:5176/ color: rgb(120, 120, 120) color: inherit {o: http://127.0.0.1:5176/, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view"
+        }
+      ],
+      "page_errors": [],
+      "request_failures": [],
+      "captures": [
+        {
+          "viewport": {
+            "name": "desktop",
+            "width": 1440,
+            "height": 1000
+          },
+          "fit": true,
+          "screenshot": "wd_001-desktop.png"
+        },
+        {
+          "viewport": {
+            "name": "mobile",
+            "width": 375,
+            "height": 812
+          },
+          "fit": true,
+          "screenshot": "wd_001-mobile.png"
+        }
+      ],
+      "wall_ms": 66311,
+      "text": "Skip to content\nQuantify demo\nEmpirical Contract Risk & Wording Intelligence\nDraft Analyzer\nWording Explorer\nGraph\nReview queue\nFirm Beta & Graph\nHow to use this\nDraft Analyzer\n\nCheck a single clause or scan an entire US commercial contract draft against real CUAD wording families. Unrelated clauses abstain honestly instead of forcing a flag.\n\nWhat happens when you click Check vs. Run Live Specialist Panel?\nSingle clause\nFull contract draft\nLoad .txt / .md draft:\nPresets:\nCap on Liability\nUncapped Liability\nTermination for Convenience\nNon-Compete\nUnrelated Clause (Abstains)\nClause text\nCheck\nRun Live Specialist Panel\nClear\n\nKnown provider cost at response time was $0.00.\n\nNo wording-family match\n\nThe clause appears to be a revenue/profit sharing clause (terms that require a party to share its revenue or profit with the other). The wording check did not select a family for a flag.\n\nOnly part of the configured reference search ran.\n\nShow the detail and how we got here\n\nNo known clause pattern matched this text closely enough.\n\nHOW WE GOT HERE\nClause type model: Revenue/Profit Sharing (score 0.91, 59 ms)\nStopped: no wording family of this type was close enough (51 ms)\nClause type model: Revenue/Profit Sharing (score 0.91, 59 ms)\nStopped: no_compatible_reference_above_threshold\nStopped: outside_qualified_license_transfer_types\nreference_grounded (55811 ms)\nreviewed_reference_candidates\nOnly part of the configured reference search ran.\nprecedent_retrieval (56490 ms)\n\nRun reference: 0f6d23f1-e0c6-4086-be47-9c01d6390c89. Clause fingerprint: 4abbceb06393\n\nModel Guide: What each specialist model does (including Legal-BERT CUAD & RoBERTa-Large CUAD)",
+      "reference_text": [],
+      "alerts": []
+    },
+    {
+      "id": "wd_002",
+      "responses": [
+        {
+          "path": "/score",
+          "status": 200,
+          "request": {
+            "part": null,
+            "parts": null,
+            "contract_id": null,
+            "text_sha256": "176e45f52584bf2accaf596ed88f6af46ffba6e296380f79b6f71a690c50369f"
+          },
+          "body": {
+            "matched": false,
+            "message": "No known clause pattern matched this text closely enough.",
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_grounded_invalid",
+                "reference_grounded_time_limit"
+              ]
+            },
+            "spend": {
+              "run_id": "54507f2f-bdf2-410b-bd9d-c8f52ac5d989",
+              "cost_usd": 0,
+              "calls": 0,
+              "by_model": [],
+              "cost_complete": true,
+              "accounting_status": "complete",
+              "attempts": 0,
+              "pending_stages": [],
+              "pending_attempts": 0,
+              "unknown_stages": [],
+              "unknown_attempts": 0
+            },
+            "trace": {
+              "schema": 1,
+              "run_id": "54507f2f-bdf2-410b-bd9d-c8f52ac5d989",
+              "route": "/score",
+              "outcome": "ok",
+              "error": null,
+              "contract": {
+                "id": null,
+                "part": null,
+                "parts": null
+              },
+              "input": {
+                "chars": 277,
+                "sha256": "176e45f52584bf2accaf596ed88f6af46ffba6e296380f79b6f71a690c50369f"
+              },
+              "models": {
+                "type": "encoder:legal-bert-base-cuad",
+                "embed": "Qwen/Qwen3-Embedding-0.6B",
+                "crosscheck": "jev-1.14.0",
+                "pattern_version": 1,
+                "estimates_run": "SYNTHETIC-outcomes:2026-12-03",
+                "deployment": "local"
+              },
+              "thresholds": {
+                "floor_sim": 0.4,
+                "typical_sim": 0.6,
+                "min_words": 6,
+                "max_crosschecks": 40,
+                "crosscheck_wait_s": 12
+              },
+              "path": "embedding",
+              "fallback_reason": null,
+              "ms_total": 65006,
+              "cost_complete": true,
+              "pending_stages": [],
+              "spend": {
+                "run_id": "54507f2f-bdf2-410b-bd9d-c8f52ac5d989",
+                "cost_usd": 0,
+                "calls": 0,
+                "by_model": [],
+                "cost_complete": true,
+                "accounting_status": "complete",
+                "attempts": 0,
+                "pending_stages": [],
+                "pending_attempts": 0,
+                "unknown_stages": [],
+                "unknown_attempts": 0
+              },
+              "run_steps": [
+                {
+                  "step": "embed_batch",
+                  "n": 1,
+                  "ms": 299
+                },
+                {
+                  "step": "embed_cache",
+                  "status": "hit",
+                  "texts": 1
+                },
+                {
+                  "step": "embed_batch",
+                  "n": 1,
+                  "ms": 597
+                },
+                {
+                  "step": "embed_cache",
+                  "status": "hit",
+                  "texts": 1
+                }
+              ],
+              "clauses": [
+                {
+                  "position": 0,
+                  "start": 0,
+                  "end": 277,
+                  "chars": 277,
+                  "words": 43,
+                  "sha256": "176e45f52584bf2accaf596ed88f6af46ffba6e296380f79b6f71a690c50369f",
+                  "steps": [
+                    {
+                      "step": "type_model",
+                      "label": "Revenue/Profit Sharing",
+                      "score": 0.889,
+                      "backend": "encoder:legal-bert-base-cuad",
+                      "ms": 57
+                    },
+                    {
+                      "step": "family_match",
+                      "result": "abstain",
+                      "why": "no_family_of_type_at_floor",
+                      "ms": 46
+                    },
+                    {
+                      "step": "type_model",
+                      "label": "Revenue/Profit Sharing",
+                      "score": 0.889,
+                      "backend": "encoder:legal-bert-base-cuad",
+                      "ms": 62
+                    },
+                    {
+                      "step": "precedents",
+                      "result": "empty",
+                      "why": "no_compatible_reference_above_threshold"
+                    },
+                    {
+                      "step": "reviewed_mechanism_retrieval",
+                      "result": "skipped",
+                      "why": "outside_qualified_license_transfer_types"
+                    },
+                    {
+                      "step": "reference_grounded",
+                      "model": "Qwen/Qwen3-1.7B",
+                      "device": "cpu",
+                      "dtype": "float32",
+                      "context_tokens": 2048,
+                      "output_tokens": 192,
+                      "batch": 1,
+                      "partial_reasons": [
+                        "reference_grounded_invalid",
+                        "reference_grounded_time_limit"
+                      ],
+                      "ms": 63901
+                    },
+                    {
+                      "step": "reviewed_reference_candidates",
+                      "policy": "grounded",
+                      "index_inventory": "5e66ca66425b1aee66016ef8321d07ac1b8487a252a578b723c916033f7f34f2",
+                      "depth_per_lane": 6,
+                      "candidate_count": 6,
+                      "reported_depth_per_lane": 12,
+                      "rows": [
+                        {
+                          "case_key": "wood-v-duff-gordon-1917",
+                          "clause_id": 57480,
+                          "rank": 1,
+                          "type_agrees": false,
+                          "composite": 0.55962,
+                          "issue": 0.573609,
+                          "basis": 0.50025,
+                          "quote": 0.539306,
+                          "differences": 0.41276,
+                          "support": 0.50025,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null,
+                          "grounded": {
+                            "order": 1,
+                            "prompt_tokens": 694,
+                            "problem": "reference_grounded_invalid",
+                            "ms": 28769.162
+                          }
+                        },
+                        {
+                          "case_key": "wood-v-duff-gordon-1917",
+                          "clause_id": 57478,
+                          "rank": 2,
+                          "type_agrees": false,
+                          "composite": 0.520663,
+                          "issue": 0.573609,
+                          "basis": 0.478569,
+                          "quote": 0.45981,
+                          "differences": 0.476158,
+                          "support": 0.45981,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null,
+                          "grounded": {
+                            "order": 2,
+                            "problem": "reference_grounded_not_assessed"
+                          }
+                        },
+                        {
+                          "case_key": "bloor-v-falstaff-1979",
+                          "clause_id": 59660,
+                          "rank": 3,
+                          "type_agrees": true,
+                          "composite": 0.380317,
+                          "issue": 0.359972,
+                          "basis": 0.44846,
+                          "quote": 0.341694,
+                          "differences": 0.326131,
+                          "support": 0.341694,
+                          "accepted": false,
+                          "typed_rank": 1,
+                          "typed_similarity": 0.341694,
+                          "grounded": {
+                            "order": 3,
+                            "problem": "reference_grounded_not_assessed"
+                          }
+                        },
+                        {
+                          "case_key": "bloor-v-falstaff-1979",
+                          "clause_id": 59657,
+                          "rank": 4,
+                          "type_agrees": false,
+                          "composite": 0.376187,
+                          "issue": 0.359972,
+                          "basis": 0.452659,
+                          "quote": 0.387384,
+                          "differences": 0.39993,
+                          "support": 0.359972,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null,
+                          "grounded": {
+                            "order": 4,
+                            "problem": "reference_grounded_not_assessed"
+                          }
+                        },
+                        {
+                          "case_key": "siga-v-pharmathene-2015",
+                          "clause_id": 64061,
+                          "rank": 5,
+                          "type_agrees": false,
+                          "composite": 0.293645,
+                          "issue": 0.283004,
+                          "basis": 0.422033,
+                          "quote": 0.389039,
+                          "differences": 0.317093,
+                          "support": 0.283004,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null,
+                          "grounded": {
+                            "order": 5,
+                            "problem": "reference_grounded_not_assessed"
+                          }
+                        },
+                        {
+                          "case_key": "brown-v-cara-2005",
+                          "clause_id": 62450,
+                          "rank": 6,
+                          "type_agrees": false,
+                          "composite": 0.273547,
+                          "issue": 0.341735,
+                          "basis": 0.38345,
+                          "quote": 0.323489,
+                          "differences": 0.287273,
+                          "support": 0.323489,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null,
+                          "grounded": {
+                            "order": 6,
+                            "problem": "reference_grounded_not_assessed"
+                          }
+                        },
+                        {
+                          "case_key": "meso-scale-roche-reverse-triangular-merger",
+                          "clause_id": 60053,
+                          "rank": 7,
+                          "type_agrees": false,
+                          "composite": 0.266613,
+                          "issue": 0.308745,
+                          "basis": 0.26499,
+                          "quote": 0.291621,
+                          "differences": 0.293434,
+                          "support": 0.26499,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null
+                        },
+                        {
+                          "case_key": "rolland-rang-v-valleau-1999",
+                          "clause_id": 62861,
+                          "rank": 8,
+                          "type_agrees": false,
+                          "composite": 0.265282,
+                          "issue": 0.28423,
+                          "basis": 0.342313,
+                          "quote": 0.283416,
+                          "differences": 0.282309,
+                          "support": 0.283416,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null
+                        },
+                        {
+                          "case_key": "vernor-autodesk-software-copy-ownership",
+                          "clause_id": 60460,
+                          "rank": 9,
+                          "type_agrees": false,
+                          "composite": 0.260629,
+                          "issue": 0.303632,
+                          "basis": 0.327158,
+                          "quote": 0.281872,
+                          "differences": 0.287734,
+                          "support": 0.281872,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null
+                        },
+                        {
+                          "case_key": "american-broadcasting-v-wolf-1981",
+                          "clause_id": 61158,
+                          "rank": 10,
+                          "type_agrees": false,
+                          "composite": 0.248356,
+                          "issue": 0.275192,
+                          "basis": 0.344292,
+                          "quote": 0.231494,
+                          "differences": 0.304574,
+                          "support": 0.231494,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null
+                        },
+                        {
+                          "case_key": "cincom-novelis-software-license-merger",
+                          "clause_id": 60461,
+                          "rank": 11,
+                          "type_agrees": false,
+                          "composite": 0.240821,
+                          "issue": 0.305399,
+                          "basis": 0.32223,
+                          "quote": 0.281872,
+                          "differences": 0.345254,
+                          "support": 0.281872,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null
+                        },
+                        {
+                          "case_key": "kamco-supply-v-on-the-right-track-2017",
+                          "clause_id": 60350,
+                          "rank": 12,
+                          "type_agrees": false,
+                          "composite": 0.234488,
+                          "issue": 0.298123,
+                          "basis": 0.295136,
+                          "quote": 0.284044,
+                          "differences": 0.31183,
+                          "support": 0.284044,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null
+                        }
+                      ]
+                    },
+                    {
+                      "step": "retrieval_status",
+                      "result": "none",
+                      "coverage": "partial",
+                      "reasons": [
+                        "reference_grounded_invalid",
+                        "reference_grounded_time_limit"
+                      ]
+                    },
+                    {
+                      "step": "precedent_retrieval",
+                      "policy": "grounded",
+                      "result": "empty",
+                      "ms": 64568
+                    }
+                  ],
+                  "outcome": {
+                    "flagged": false,
+                    "method": null,
+                    "clause_type": null,
+                    "pattern_id": null,
+                    "unusual_wording": false,
+                    "synthetic_outcomes": false,
+                    "abstain_reason": "no_family_of_type_at_floor"
+                  }
+                }
+              ]
+            },
+            "plain_run": null,
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "The clause appears to be a revenue/profit sharing clause (terms that require a party to share its revenue or profit with the other). The wording check did not select a family for a flag.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_grounded_invalid",
+                  "reference_grounded_time_limit"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "debug",
+          "text": "[vite] connecting..."
+        },
+        {
+          "type": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+        },
+        {
+          "type": "debug",
+          "text": "[vite] connected."
+        },
+        {
+          "type": "log",
+          "text": "%c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit"
+        },
+        {
+          "type": "log",
+          "text": "%c[Vercel Web Analytics]%c [view] http://127.0.0.1:5176/ color: rgb(120, 120, 120) color: inherit {o: http://127.0.0.1:5176/, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view"
+        }
+      ],
+      "page_errors": [],
+      "request_failures": [],
+      "captures": [
+        {
+          "viewport": {
+            "name": "desktop",
+            "width": 1440,
+            "height": 1000
+          },
+          "fit": true,
+          "screenshot": "wd_002-desktop.png"
+        },
+        {
+          "viewport": {
+            "name": "mobile",
+            "width": 375,
+            "height": 812
+          },
+          "fit": true,
+          "screenshot": "wd_002-mobile.png"
+        }
+      ],
+      "wall_ms": 65430,
+      "text": "Skip to content\nQuantify demo\nEmpirical Contract Risk & Wording Intelligence\nDraft Analyzer\nWording Explorer\nGraph\nReview queue\nFirm Beta & Graph\nHow to use this\nDraft Analyzer\n\nCheck a single clause or scan an entire US commercial contract draft against real CUAD wording families. Unrelated clauses abstain honestly instead of forcing a flag.\n\nWhat happens when you click Check vs. Run Live Specialist Panel?\nSingle clause\nFull contract draft\nLoad .txt / .md draft:\nPresets:\nCap on Liability\nUncapped Liability\nTermination for Convenience\nNon-Compete\nUnrelated Clause (Abstains)\nClause text\nCheck\nRun Live Specialist Panel\nClear\n\nKnown provider cost at response time was $0.00.\n\nNo wording-family match\n\nThe clause appears to be a revenue/profit sharing clause (terms that require a party to share its revenue or profit with the other). The wording check did not select a family for a flag.\n\nOnly part of the configured reference search ran.\n\nShow the detail and how we got here\n\nNo known clause pattern matched this text closely enough.\n\nHOW WE GOT HERE\nClause type model: Revenue/Profit Sharing (score 0.89, 57 ms)\nStopped: no wording family of this type was close enough (46 ms)\nClause type model: Revenue/Profit Sharing (score 0.89, 62 ms)\nStopped: no_compatible_reference_above_threshold\nStopped: outside_qualified_license_transfer_types\nreference_grounded (63901 ms)\nreviewed_reference_candidates\nOnly part of the configured reference search ran.\nprecedent_retrieval (64568 ms)\n\nRun reference: 54507f2f-bdf2-410b-bd9d-c8f52ac5d989. Clause fingerprint: 176e45f52584\n\nModel Guide: What each specialist model does (including Legal-BERT CUAD & RoBERTa-Large CUAD)",
+      "reference_text": [],
+      "alerts": []
+    }
+  ],
+  "viewport_note": "One real request per scenario; same response rendered at desktop and mobile widths."
+}

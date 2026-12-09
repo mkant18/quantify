@@ -1,0 +1,40 @@
+{
+  "kind": "engineering and packaging verification; no new legal accuracy inputs",
+  "existing_exposed_inputs": [
+    "ex_101",
+    "ex_112",
+    "ex_113",
+    "wd_009"
+  ],
+  "structural_inputs": {
+    "short_heading": "1.",
+    "at_limit": "structural token text sized to exactly 100000 characters",
+    "over_limit": "structural token text sized to exactly 100001 characters",
+    "chunk": "structural neutral token sequence of 12000 characters"
+  },
+  "endpoints": [
+    "/score",
+    "/analyze"
+  ],
+  "targets": {
+    "warm_score_ms": 3000,
+    "warm_chunk_ms": 15000,
+    "concurrency": 4,
+    "completion_or_controlled_rejection_ms": 80000
+  },
+  "faults": [
+    "missing or invalid prepared index while eligible control path remains",
+    "missing classifier dependency produces sanitized unavailable response",
+    "zero cap blocks transport before network"
+  ],
+  "rollback": "Start explicit opt-in joint process, observe selected policy in response trace, stop only that verified owned process, restart frozen policy at same port and re-run same existing input; preserve accounting records and source artifacts. Final viewer uses frozen.",
+  "constraints": [
+    "No browser/UI automation after user Escape",
+    "No non-loopback provider calls; real spend cap zero",
+    "No invented or concatenated legal semantic inputs",
+    "No source DB writes; temporary logging tables only",
+    "No process kills except verified owned stateless implementation_server",
+    "No overlap of large local model processes",
+    "Runtime results do not qualify hosted deployment or independent semantic efficacy"
+  ]
+}

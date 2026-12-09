@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "M:\Coding_Projects\quantify\.worktrees\substantial-improvement\eval\implementation_regression.py", line 299, in <module>
+    execute(args.manifest)
+    ~~~~~~~^^^^^^^^^^^^^^^
+  File "M:\Coding_Projects\quantify\.worktrees\substantial-improvement\eval\implementation_regression.py", line 272, in execute
+    manifest = pf.verify(path)
+  File "M:\Coding_Projects\quantify\.worktrees\substantial-improvement\eval\preflight.py", line 349, in verify
+    raise ValueError("preflight mismatch: " + ", ".join(sorted(changed)))
+ValueError: preflight mismatch: reranker

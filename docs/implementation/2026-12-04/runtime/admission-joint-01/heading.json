@@ -1,0 +1,223 @@
+{
+  "manifest_sha256": "4199d19b1e40ce26fc7702970057267e497e80652035424ce70c3f595749e979",
+  "probe_sha256": "3bb35fe410ee00de957f799fd7dcf7a4be4abcd27b0d6554c175d76150e6e18f",
+  "policy": "qwen_joint",
+  "endpoint": "/analyze",
+  "case": "heading",
+  "server_pid": 93212,
+  "server_command": [
+    "C:\\Users\\micha\\AppData\\Roaming\\uv\\python\\cpython-3.13-windows-x86_64-none\\python.exe",
+    "-B",
+    "-m",
+    "eval.implementation_server",
+    "--manifest",
+    "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runs\\runtime-qwen-joint-admission-01\\manifest.json",
+    "--port",
+    "8877",
+    "--receipt",
+    "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runtime\\admission-joint-01\\receipt.json"
+  ],
+  "receipt": {
+    "candidate": "df7fd00e66e747027f5a657656754d2905daafd6",
+    "manifest_sha256": "4199d19b1e40ce26fc7702970057267e497e80652035424ce70c3f595749e979",
+    "policy": "qwen_joint",
+    "port": 8877
+  },
+  "memory_before": {
+    "server_rss_bytes": 73580544,
+    "system_available_bytes": 22644961280
+  },
+  "memory_after": {
+    "server_rss_bytes": 3337256960,
+    "system_available_bytes": 19586572288
+  },
+  "concurrency_scope": null,
+  "id": null,
+  "input_chars": 2,
+  "input_sha256": "c977dbe785221d34114d345fdf8ff4e18bb4af66750751dbea29407f9738735f",
+  "wall_ms": 7726.46,
+  "results": [
+    {
+      "elapsed_ms": 7724.183,
+      "status": 200,
+      "body": {
+        "total_clauses": 1,
+        "flagged_count": 0,
+        "abstained_count": 1,
+        "clauses": [
+          {
+            "position": 0,
+            "heading": null,
+            "text": "1.",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "not_checked",
+              "reasons": [
+                "too_short"
+              ]
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "not_checked",
+                "reasons": [
+                  "too_short"
+                ]
+              },
+              "plain": {
+                "headline": "Not checked",
+                "confidence": null,
+                "text": "This is a heading or a fragment too short to assess.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "not_checked",
+                  "reasons": [
+                    "too_short"
+                  ]
+                }
+              }
+            },
+            "plain": {
+              "headline": "Not checked",
+              "confidence": null,
+              "text": "This is a heading or a fragment too short to assess.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "not_checked",
+                "reasons": [
+                  "too_short"
+                ]
+              }
+            }
+          }
+        ],
+        "key_terms": {
+          "ok": false,
+          "backend": "scaledown-extract",
+          "parties": [],
+          "dates": [],
+          "amounts": []
+        },
+        "spend": {
+          "run_id": "c8f3557a-9fb3-4e99-84be-9e2c703a406b",
+          "cost_usd": 0.0,
+          "calls": 0,
+          "by_model": [],
+          "cost_complete": true,
+          "accounting_status": "complete",
+          "attempts": 0,
+          "pending_stages": [],
+          "pending_attempts": 0,
+          "unknown_stages": [],
+          "unknown_attempts": 0
+        },
+        "trace": {
+          "schema": 1,
+          "run_id": "c8f3557a-9fb3-4e99-84be-9e2c703a406b",
+          "route": "/analyze",
+          "outcome": "ok",
+          "error": null,
+          "contract": {
+            "id": null,
+            "part": null,
+            "parts": null
+          },
+          "input": {
+            "chars": 2,
+            "sha256": "c977dbe785221d34114d345fdf8ff4e18bb4af66750751dbea29407f9738735f"
+          },
+          "models": {
+            "type": null,
+            "embed": "Qwen/Qwen3-Embedding-0.6B",
+            "crosscheck": "jev-1.14.0",
+            "pattern_version": 1,
+            "estimates_run": "SYNTHETIC-outcomes:2026-12-03",
+            "deployment": "local"
+          },
+          "thresholds": {
+            "floor_sim": 0.4,
+            "typical_sim": 0.6,
+            "min_words": 6,
+            "max_crosschecks": 40,
+            "crosscheck_wait_s": 12
+          },
+          "path": "embedding",
+          "fallback_reason": null,
+          "ms_total": 7659,
+          "cost_complete": true,
+          "pending_stages": [],
+          "spend": {
+            "run_id": "c8f3557a-9fb3-4e99-84be-9e2c703a406b",
+            "cost_usd": 0.0,
+            "calls": 0,
+            "by_model": [],
+            "cost_complete": true,
+            "accounting_status": "complete",
+            "attempts": 0,
+            "pending_stages": [],
+            "pending_attempts": 0,
+            "unknown_stages": [],
+            "unknown_attempts": 0
+          },
+          "run_steps": [
+            {
+              "step": "segment",
+              "clauses": 1,
+              "ms": 0
+            },
+            {
+              "step": "key_terms",
+              "ok": false,
+              "parties": 0,
+              "dates": 0,
+              "amounts": 0,
+              "reason": "spend_cap"
+            }
+          ],
+          "clauses": [
+            {
+              "position": 0,
+              "start": 0,
+              "end": 2,
+              "chars": 2,
+              "words": 1,
+              "sha256": "c977dbe785221d34114d345fdf8ff4e18bb4af66750751dbea29407f9738735f",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "abstain",
+                  "why": "too_short"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "not_checked",
+                  "reasons": [
+                    "too_short"
+                  ]
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "too_short"
+              }
+            }
+          ]
+        },
+        "plain_run": null
+      }
+    }
+  ]
+}

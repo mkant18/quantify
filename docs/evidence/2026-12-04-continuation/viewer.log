@@ -1,0 +1,9 @@
+
+> web@0.0.0 dev
+> vite --host 127.0.0.1 --port 5174 --strictPort
+
+12:42:12 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+
+  VITE v8.4.1  ready in 227 ms
+
+  ➜  Local:   http://127.0.0.1:5174/

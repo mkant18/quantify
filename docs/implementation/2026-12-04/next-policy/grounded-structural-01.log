@@ -1,0 +1,106 @@
+.....................FF                                                  [100%]
+================================== FAILURES ===================================
+_ test_joint_prompt_mutation_invalidates_frozen_preflight_and_runtime[JOINT_DOCUMENT] _
+
+self = WindowsPath('M:/Coding_Projects/quantify/.worktrees/substantial-improvement/docs/implementation/2026-12-04/next-policy...joint_prompt_mutation_inv0/cache/models--Qwen--Qwen3-Reranker-0.6B/snapshots/e61197ed45024b0ed8a2d74b80b4d909f1255473')
+mode = 511, parents = True, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\next-policy\\.pytest-temp-grounded-structural-01\\test_joint_prompt_mutation_inv0\\cache\\models--Qwen--Qwen3-Reranker-0.6B\\snapshots\\e61197ed45024b0ed8a2d74b80b4d909f1255473'
+
+C:\Users\micha\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\pathlib\_local.py:722: FileNotFoundError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = WindowsPath('M:/Coding_Projects/quantify/.worktrees/substantial-improvement/docs/implementation/2026-12-04/next-policy/.pytest-temp-grounded-structural-01/test_joint_prompt_mutation_inv0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000193A1D981A0>
+prompt_field = 'JOINT_DOCUMENT'
+
+    @pytest.mark.parametrize("prompt_field", ["JOINT_DOCUMENT", "JOINT_INSTRUCTION"])
+    def test_joint_prompt_mutation_invalidates_frozen_preflight_and_runtime(tmp_path, monkeypatch, prompt_field):
+        config_source = pf.ROOT / "pipeline/models/qwen_reranker_config.py"
+        config = tmp_path / "pipeline/models/qwen_reranker_config.py"
+        config.parent.mkdir(parents=True)
+        config.write_text(config_source.read_text(encoding="utf-8") + "\nWEIGHT_BYTES = 6\n", encoding="utf-8")
+    
+        cache = tmp_path / "cache"
+        snapshot = cache / "models--Qwen--Qwen3-Reranker-0.6B" / "snapshots" / qc.REVISION
+>       snapshot.mkdir(parents=True)
+
+eval\test_preflight.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\micha\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\pathlib\_local.py:727: in mkdir
+    self.mkdir(mode, parents=False, exist_ok=exist_ok)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('M:/Coding_Projects/quantify/.worktrees/substantial-improvement/docs/implementation/2026-12-04/next-policy...joint_prompt_mutation_inv0/cache/models--Qwen--Qwen3-Reranker-0.6B/snapshots/e61197ed45024b0ed8a2d74b80b4d909f1255473')
+mode = 511, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\next-policy\\.pytest-temp-grounded-structural-01\\test_joint_prompt_mutation_inv0\\cache\\models--Qwen--Qwen3-Reranker-0.6B\\snapshots\\e61197ed45024b0ed8a2d74b80b4d909f1255473'
+
+C:\Users\micha\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\pathlib\_local.py:722: FileNotFoundError
+_ test_joint_prompt_mutation_invalidates_frozen_preflight_and_runtime[JOINT_INSTRUCTION] _
+
+self = WindowsPath('M:/Coding_Projects/quantify/.worktrees/substantial-improvement/docs/implementation/2026-12-04/next-policy...joint_prompt_mutation_inv1/cache/models--Qwen--Qwen3-Reranker-0.6B/snapshots/e61197ed45024b0ed8a2d74b80b4d909f1255473')
+mode = 511, parents = True, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\next-policy\\.pytest-temp-grounded-structural-01\\test_joint_prompt_mutation_inv1\\cache\\models--Qwen--Qwen3-Reranker-0.6B\\snapshots\\e61197ed45024b0ed8a2d74b80b4d909f1255473'
+
+C:\Users\micha\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\pathlib\_local.py:722: FileNotFoundError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = WindowsPath('M:/Coding_Projects/quantify/.worktrees/substantial-improvement/docs/implementation/2026-12-04/next-policy/.pytest-temp-grounded-structural-01/test_joint_prompt_mutation_inv1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000193A1D98BB0>
+prompt_field = 'JOINT_INSTRUCTION'
+
+    @pytest.mark.parametrize("prompt_field", ["JOINT_DOCUMENT", "JOINT_INSTRUCTION"])
+    def test_joint_prompt_mutation_invalidates_frozen_preflight_and_runtime(tmp_path, monkeypatch, prompt_field):
+        config_source = pf.ROOT / "pipeline/models/qwen_reranker_config.py"
+        config = tmp_path / "pipeline/models/qwen_reranker_config.py"
+        config.parent.mkdir(parents=True)
+        config.write_text(config_source.read_text(encoding="utf-8") + "\nWEIGHT_BYTES = 6\n", encoding="utf-8")
+    
+        cache = tmp_path / "cache"
+        snapshot = cache / "models--Qwen--Qwen3-Reranker-0.6B" / "snapshots" / qc.REVISION
+>       snapshot.mkdir(parents=True)
+
+eval\test_preflight.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\micha\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\pathlib\_local.py:727: in mkdir
+    self.mkdir(mode, parents=False, exist_ok=exist_ok)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('M:/Coding_Projects/quantify/.worktrees/substantial-improvement/docs/implementation/2026-12-04/next-policy...joint_prompt_mutation_inv1/cache/models--Qwen--Qwen3-Reranker-0.6B/snapshots/e61197ed45024b0ed8a2d74b80b4d909f1255473')
+mode = 511, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\next-policy\\.pytest-temp-grounded-structural-01\\test_joint_prompt_mutation_inv1\\cache\\models--Qwen--Qwen3-Reranker-0.6B\\snapshots\\e61197ed45024b0ed8a2d74b80b4d909f1255473'
+
+C:\Users\micha\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\pathlib\_local.py:722: FileNotFoundError
+=========================== short test summary info ===========================
+FAILED eval/test_preflight.py::test_joint_prompt_mutation_invalidates_frozen_preflight_and_runtime[JOINT_DOCUMENT]
+FAILED eval/test_preflight.py::test_joint_prompt_mutation_invalidates_frozen_preflight_and_runtime[JOINT_INSTRUCTION]
+2 failed, 21 passed in 1.16s

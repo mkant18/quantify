@@ -1,0 +1,89 @@
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'Qwen/Qwen3-Embedding-0.6B'.
+
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]
+Loading weights:  24%|##4       | 75/310 [00:00<00:00, 691.25it/s]
+Loading weights:  47%|####6     | 145/310 [00:00<00:00, 689.97it/s]
+Loading weights:  69%|######9   | 214/310 [00:00<00:00, 659.16it/s]
+Loading weights:  91%|######### | 281/310 [00:00<00:00, 641.02it/s]
+Loading weights: 100%|##########| 310/310 [00:00<00:00, 670.35it/s]
+{
+  "model": "qwen3-0.6b",
+  "device": "cuda:0",
+  "max_sequence_length": 1024,
+  "rows": [
+    {
+      "clause_id": 57478,
+      "dimensions": 1024,
+      "finite": true,
+      "stored_norm": 1.0,
+      "cosine_with_regenerated": 0.9999967813491821,
+      "max_absolute_delta": 0.0002730581909418106
+    },
+    {
+      "clause_id": 57480,
+      "dimensions": 1024,
+      "finite": true,
+      "stored_norm": 1.0,
+      "cosine_with_regenerated": 0.9999971389770508,
+      "max_absolute_delta": 0.0002994164824485779
+    },
+    {
+      "clause_id": 59657,
+      "dimensions": 1024,
+      "finite": true,
+      "stored_norm": 1.0,
+      "cosine_with_regenerated": 0.9999977946281433,
+      "max_absolute_delta": 0.0003141779452562332
+    },
+    {
+      "clause_id": 59914,
+      "dimensions": 1024,
+      "finite": true,
+      "stored_norm": 1.0,
+      "cosine_with_regenerated": 0.9999967813491821,
+      "max_absolute_delta": 0.00030400604009628296
+    },
+    {
+      "clause_id": 60014,
+      "dimensions": 1024,
+      "finite": true,
+      "stored_norm": 1.0,
+      "cosine_with_regenerated": 0.9999946355819702,
+      "max_absolute_delta": 0.00036841630935668945
+    },
+    {
+      "clause_id": 60047,
+      "dimensions": 1024,
+      "finite": true,
+      "stored_norm": 1.0,
+      "cosine_with_regenerated": 0.9999966621398926,
+      "max_absolute_delta": 0.00029478222131729126
+    },
+    {
+      "clause_id": 60053,
+      "dimensions": 1024,
+      "finite": true,
+      "stored_norm": 1.0,
+      "cosine_with_regenerated": 0.9999971389770508,
+      "max_absolute_delta": 0.0002647116780281067
+    },
+    {
+      "clause_id": 60215,
+      "dimensions": 1024,
+      "finite": true,
+      "stored_norm": 1.0,
+      "cosine_with_regenerated": 0.9999974966049194,
+      "max_absolute_delta": 0.0003272422472946346
+    },
+    {
+      "clause_id": 60379,
+      "dimensions": 1024,
+      "finite": true,
+      "stored_norm": 1.0000001192092896,
+      "cosine_with_regenerated": 1.0000001192092896,
+      "max_absolute_delta": 0.0
+    }
+  ],
+  "purpose": "Numerical index compatibility, not semantic accuracy. All are existing indexed references.",
+  "truncated_reference_count": 0
+}

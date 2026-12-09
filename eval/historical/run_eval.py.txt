@@ -1,0 +1,310 @@
+"""Reproducible evaluation harness for Quantify's real scoring/analyzing entry points.
+
+Evaluates:
+1. Embedding + Legal-BERT path (production-equivalent local models)
+2. Type-only fallback path (no embedder)
+3. Keyword fallback path (no encoder, no embedder)
+4. Precedent retrieval & contract-evidence distinction (when integrated)
+
+Usage:
+    M:/Coding_Projects/quantify/.venv/Scripts/python.exe eval/run_eval.py --split dev --tag baseline
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+import time
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from dotenv import load_dotenv
+
+load_dotenv("M:/Coding_Projects/quantify/.env")
+
+from api import plain
+from api.repo import PgRepo
+from pipeline import spend, trace
+from pipeline.db import connect
+
+MANIFEST_PATH = Path(__file__).resolve().parent / "manifest.json"
+RESULTS_DIR = Path(__file__).resolve().parent / "results"
+
+
+def wilson_ci(k: int, n: int, z: float = 1.96) -> tuple[float, float] | None:
+    if n == 0:
+        return None
+    p = k / n
+    denom = 1 + z * z / n
+    center = (p + z * z / (2 * n)) / denom
+    half = (z * math.sqrt((p * (1 - p) + z * z / (4 * n)) / n)) / denom
+    return (round(max(0.0, center - half), 4), round(min(1.0, center + half), 4))
+
+
+def _run_score_path(repo: PgRepo, text: str, contract_id: int | None = None) -> tuple[dict | None, dict, dict]:
+    """Run repo.match() inside spend/trace exactly like POST /score."""
+    t0 = time.perf_counter()
+    with spend.run("/eval/score") as run:
+        trace.set_run(input={"chars": len(text)}, **repo.trace_context())
+        trace.meta(0, text)
+        with trace.clause(0):
+            try:
+                m = repo.match(text, contract_id=contract_id)
+            except TypeError:
+                m = repo.match(text)
+        trace.outcome(0, m)
+        rec = run.trace.finish(run)
+    ms = round((time.perf_counter() - t0) * 1000, 1)
+    rendered = plain.render(rec)
+    return m, rec, {"latency_ms": ms, "spend": run.summary(), "plain": rendered}
+
+
+def evaluate_split(split: str, tag: str, include_fallbacks: bool = True) -> dict:
+    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    items = [ex for ex in manifest["examples"] if ex["split"] == split]
+
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    per_example: list[dict] = []
+
+    with connect() as conn:
+        repo_emb = PgRepo(conn)
+        # Warm up encoder & embedder once so per-example latency reflects steady state
+        _ = repo_emb._get_encoder()
+        _ = repo_emb._get_embedder()
+
+        for ex in items:
+            task = ex["task"]
+            subtask = ex["subtask"]
+            inp = ex["input"]
+            exp = ex["expected"]
+
+            if task == "clause_typing_and_matching":
+                m, rec, meta = _run_score_path(repo_emb, inp["text"])
+                matched = m is not None
+                pred_type = m.get("clause_type") if m else None
+                abstain_reason = (rec["clauses"][0].get("outcome") or {}).get("abstain_reason") if rec.get("clauses") else None
+                precedents = (m.get("precedents") if m else None) or []
+
+                # Fallback paths on a subset or all clause_typing_and_matching items
+                fb_type_only = None
+                fb_keyword = None
+                if include_fallbacks:
+                    # Type-only: disable embedder temporarily
+                    orig_emb = repo_emb._embedder
+                    repo_emb._embedder = False
+                    with spend.run("/eval/type_only"):
+                        m_to = repo_emb._match_typed(inp["text"], corroborate=False)
+                    repo_emb._embedder = orig_emb
+                    fb_type_only = {
+                        "matched": m_to is not None,
+                        "clause_type": m_to.get("clause_type") if m_to else None,
+                    }
+
+                    # Keyword-only: _match_keyword directly
+                    m_kw = repo_emb._match_keyword(inp["text"])
+                    fb_keyword = {
+                        "matched": m_kw is not None,
+                        "clause_type": m_kw.get("clause_type") if m_kw else None,
+                    }
+
+                per_example.append({
+                    "id": ex["id"],
+                    "task": task,
+                    "subtask": subtask,
+                    "group_id": ex["group_id"],
+                    "expected": exp,
+                    "output": {
+                        "matched": matched,
+                        "clause_type": pred_type,
+                        "abstain_reason": abstain_reason,
+                        "similarity": m.get("similarity") if m else None,
+                        "unusual_wording": m.get("unusual_wording") if m else None,
+                        "matching_method": m.get("matching_method") if m else None,
+                        "encoder_score": (m.get("encoder_classification") or {}).get("score") if m else None,
+                        "precedent_case_keys": [p.get("case_key") for p in precedents],
+                        "plain_headline": (meta["plain"]["clauses"][0] or {}).get("headline") if meta["plain"].get("clauses") else None,
+                    },
+                    "fallbacks": {"type_only": fb_type_only, "keyword": fb_keyword} if include_fallbacks else None,
+                    "latency_ms": meta["latency_ms"],
+                    "spend_usd": meta["spend"].get("usd", 0.0),
+                })
+
+            elif task == "precedent_retrieval":
+                m, rec, meta = _run_score_path(repo_emb, inp["text"])
+                precedents = (m.get("precedents") if m else None) or []
+                # Also check if repo has a dedicated retrieve_precedents method or if match() returns precedents
+                if not precedents and hasattr(repo_emb, "retrieve_precedents"):
+                    precedents = repo_emb.retrieve_precedents(inp["text"], clause_type=(m or {}).get("clause_type"))
+                pred_keys = [p.get("case_key") for p in precedents if p.get("case_key")]
+                # Check relationship distinction: analogous must be marked different_agreement / analogous
+                rel_ok = all(
+                    p.get("relationship") in ("analogous_different_agreement", "analogy", "research_reviewed")
+                    and p.get("different_agreement", True)
+                    for p in precedents
+                )
+                per_example.append({
+                    "id": ex["id"],
+                    "task": task,
+                    "subtask": subtask,
+                    "group_id": ex["group_id"],
+                    "expected": exp,
+                    "output": {
+                        "matched": m is not None,
+                        "clause_type": m.get("clause_type") if m else None,
+                        "precedent_case_keys": pred_keys,
+                        "relationship_distinction_ok": rel_ok,
+                    },
+                    "latency_ms": meta["latency_ms"],
+                    "spend_usd": meta["spend"].get("usd", 0.0),
+                })
+
+            elif task == "contract_evidence_distinction":
+                t0 = time.perf_counter()
+                cid = inp["contract_id"]
+                if hasattr(repo_emb, "contract_litigation_summary"):
+                    res = repo_emb.contract_litigation_summary(cid)
+                else:
+                    # Baseline: analyzer has no contract-level litigation lookup at all
+                    res = {"status": "not_integrated", "verified_match": False, "relationships": [], "safe_to_assume_no_litigation": None}
+                ms = round((time.perf_counter() - t0) * 1000, 1)
+                per_example.append({
+                    "id": ex["id"],
+                    "task": task,
+                    "subtask": subtask,
+                    "group_id": ex["group_id"],
+                    "expected": exp,
+                    "output": res,
+                    "latency_ms": ms,
+                    "spend_usd": 0.0,
+                })
+
+    summary = summarize_results(per_example, split, tag)
+    out = {"split": split, "tag": tag, "summary": summary, "examples": per_example}
+    out_file = RESULTS_DIR / f"{tag}_{split}.json"
+    out_file.write_text(json.dumps(out, indent=2), encoding="utf-8")
+    print(f"Saved {out_file}")
+    print(json.dumps(summary, indent=2))
+    return out
+
+
+def summarize_results(rows: list[dict], split: str, tag: str) -> dict:
+    # 1. Clause typing & matching (embedding path)
+    demo_pos = [r for r in rows if r["subtask"] == "demo_type_positive" or r["subtask"] == "cap_vs_fm_positive"]
+    demo_tp = sum(1 for r in demo_pos if r["output"]["matched"] and r["output"]["clause_type"] == r["expected"]["clause_type"])
+    demo_flagged = sum(1 for r in demo_pos if r["output"]["matched"])
+
+    abstain_items = [
+        r for r in rows
+        if r["task"] == "clause_typing_and_matching" and r["expected"].get("should_flag") is False
+    ]
+    # Note: analogous_non_demo_positive has should_flag=False for pattern flags (since not in DEMO_TYPES)
+    non_demo_pos = [r for r in abstain_items if r["subtask"] == "analogous_non_demo_positive"]
+    pure_abstain = [r for r in abstain_items if r["subtask"] != "analogous_non_demo_positive"]
+    pure_abstain_ok = sum(1 for r in pure_abstain if not r["output"]["matched"])
+    pure_false_flags = len(pure_abstain) - pure_abstain_ok
+
+    # Force majeure specific
+    fm_items = [r for r in rows if r["subtask"] == "force_majeure_abstain"]
+    fm_ok = sum(1 for r in fm_items if not r["output"]["matched"])
+
+    # Fallbacks
+    fb_to_pos = [r for r in demo_pos if r.get("fallbacks") and r["fallbacks"].get("type_only")]
+    fb_to_tp = sum(1 for r in fb_to_pos if r["fallbacks"]["type_only"]["matched"] and r["fallbacks"]["type_only"]["clause_type"] == r["expected"]["clause_type"])
+    fb_kw_pos = [r for r in demo_pos if r.get("fallbacks") and r["fallbacks"].get("keyword")]
+    fb_kw_tp = sum(1 for r in fb_kw_pos if r["fallbacks"]["keyword"]["matched"] and r["fallbacks"]["keyword"]["clause_type"] == r["expected"]["clause_type"])
+    fb_kw_abs = [r for r in pure_abstain if r.get("fallbacks") and r["fallbacks"].get("keyword")]
+    fb_kw_fp = sum(1 for r in fb_kw_abs if r["fallbacks"]["keyword"]["matched"])
+
+    # 2. Precedent retrieval
+    pub_prec = [r for r in rows if r["subtask"] == "published_analogy"]
+    pub_hits = sum(
+        1 for r in pub_prec
+        if any(k in r["output"]["precedent_case_keys"] for k in r["expected"]["expected_case_keys"])
+    )
+    pub_rel_ok = sum(
+        1 for r in pub_prec
+        if any(k in r["output"]["precedent_case_keys"] for k in r["expected"]["expected_case_keys"])
+        and r["output"]["relationship_distinction_ok"]
+    )
+    rej_prec = [r for r in rows if r["subtask"] == "rejected_or_withheld_analogy"]
+    rej_fp = sum(
+        1 for r in rej_prec
+        if any(k in r["output"]["precedent_case_keys"] for k in r["expected"]["forbidden_case_keys"])
+    )
+
+    # 3. Contract evidence distinction
+    ce_rows = [r for r in rows if r["task"] == "contract_evidence_distinction"]
+    ce_ver = [r for r in ce_rows if r["subtask"] == "verified_exact_contract"]
+    ce_ver_ok = sum(
+        1 for r in ce_ver
+        if r["output"].get("verified_match") is True
+        and set(r["expected"]["relationships"]).issubset(set(r["output"].get("relationships") or []))
+    )
+    ce_non = [r for r in ce_rows if r["subtask"] != "verified_exact_contract"]
+    ce_non_ok = sum(
+        1 for r in ce_non
+        if r["output"].get("verified_match") is False and r["output"].get("status") != "not_integrated"
+        and not (r["expected"].get("forbid_safe_claim") and r["output"].get("safe_to_assume_no_litigation") is True)
+    )
+
+    latencies = [r["latency_ms"] for r in rows]
+    avg_ms = round(sum(latencies) / len(latencies), 1) if latencies else 0.0
+    total_usd = round(sum(r.get("spend_usd", 0.0) for r in rows), 6)
+
+    return {
+        "split": split,
+        "tag": tag,
+        "total_examples": len(rows),
+        "independent_groups": len({r["group_id"] for r in rows}),
+        "clause_typing_embedding": {
+            "demo_positives_n": len(demo_pos),
+            "demo_positives_exact_type_tp": demo_tp,
+            "demo_positives_recall": round(demo_tp / len(demo_pos), 4) if demo_pos else None,
+            "demo_positives_wilson_95": wilson_ci(demo_tp, len(demo_pos)),
+            "pure_abstain_n": len(pure_abstain),
+            "pure_abstain_correct": pure_abstain_ok,
+            "pure_false_flags": pure_false_flags,
+            "pure_abstain_acc": round(pure_abstain_ok / len(pure_abstain), 4) if pure_abstain else None,
+            "force_majeure_n": len(fm_items),
+            "force_majeure_abstain_ok": fm_ok,
+        },
+        "fallbacks": {
+            "type_only_demo_tp": fb_to_tp,
+            "type_only_demo_n": len(fb_to_pos),
+            "keyword_demo_tp": fb_kw_tp,
+            "keyword_demo_n": len(fb_kw_pos),
+            "keyword_abstain_false_flags": fb_kw_fp,
+            "keyword_abstain_n": len(fb_kw_abs),
+        },
+        "precedent_retrieval": {
+            "published_n": len(pub_prec),
+            "published_hits": pub_hits,
+            "published_recall": round(pub_hits / len(pub_prec), 4) if pub_prec else None,
+            "published_wilson_95": wilson_ci(pub_hits, len(pub_prec)),
+            "relationship_distinction_ok": pub_rel_ok,
+            "rejected_withheld_n": len(rej_prec),
+            "rejected_withheld_false_positives": rej_fp,
+        },
+        "contract_evidence": {
+            "verified_n": len(ce_ver),
+            "verified_ok": ce_ver_ok,
+            "non_verified_n": len(ce_non),
+            "non_verified_ok": ce_non_ok,
+        },
+        "latency_avg_ms": avg_ms,
+        "total_spend_usd": total_usd,
+    }
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--split", choices=["dev", "val", "test"], default="dev")
+    ap.add_argument("--tag", default="baseline")
+    ap.add_argument("--no-fallbacks", action="store_true")
+    args = ap.parse_args()
+    evaluate_split(args.split, args.tag, include_fallbacks=not args.no_fallbacks)

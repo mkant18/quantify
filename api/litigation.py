@@ -90,3 +90,158 @@ def enrich_graph(conn, graph):
              ORDER BY contract_id,imported_at DESC) latest GROUP BY status""").fetchall())
     enrich_analogies(conn, graph, nodes)
     return graph
+
+
+def load_published_analogies(conn) -> list[dict]:
+    """Load published analogous clause comparisons with their clause text and stored embedding."""
+    if conn.execute("SELECT to_regclass('analogous_litigation_evidence')").fetchone()[0] is None:
+        return []
+    rows = conn.execute(
+        """SELECT e.dispute_id, e.clause_id, e.record, ci.text, ci.embedding::real[],
+                  CASE WHEN e.verification->>'source_url' = e.record->>'source_url'
+                            AND e.verification->>'checked_at' <> ''
+                            AND e.verification->>'source_observation' <> ''
+                       THEN e.verification->>'source_url' END,
+                  e.verification->>'record_sha256'
+           FROM analogous_litigation_evidence e
+           JOIN clause_instance ci ON ci.id = e.clause_id
+           WHERE e.verification->>'disposition' = 'publish'
+           ORDER BY e.dispute_id, e.clause_id"""
+    ).fetchall()
+    out = []
+    for did, cid, rec, text, emb, reviewed_url, reviewed_hash in rows:
+        out.append({
+            "dispute_id": did,
+            "clause_id": cid,
+            "case_key": rec.get("case_key"),
+            "case_name": rec.get("case_name"),
+            "court": rec.get("court"),
+            "docket": rec.get("docket"),
+            "decision_date": rec.get("decision_date"),
+            "clause_type": rec.get("clause_type"),
+            "issue": rec.get("issue"),
+            "similarity_basis": rec.get("similarity_basis"),
+            "clause_quote": rec.get("clause_quote"),
+            "material_differences": rec.get("material_differences"),
+            "holding": rec.get("holding"),
+            "amounts": rec.get("amounts") or [],
+            "sources": rec.get("sources") or [],
+            "limitations": rec.get("limitations"),
+            "text": text,
+            "embedding": emb,
+            "reference_clause": {"clause_id": cid, "text": text},
+            "reviewed_source_url": reviewed_url,
+            "reviewed_record_sha256": reviewed_hash,
+        })
+    return out
+
+
+def _reviewed_exact_case(record, verification, contract_id):
+    from pipeline.ingest.litigation_research import PRIMARY_KINDS, public_url
+
+    if not isinstance(record, dict) or not isinstance(verification, dict):
+        return False
+    checked_contract_id = verification.get("contract_id")
+    if (verification.get("disposition", "publish") != "publish"
+            or type(checked_contract_id) is not int or checked_contract_id != contract_id):
+        return False
+    if record.get("match_status") != "verified":
+        return False
+    if record.get("agreement_scope") not in (None, "exact_agreement", "amended_agreement_lineage",
+                                                "agreement_named_in_complaint"):
+        return False
+    relationship = record.get("relationship")
+    if relationship is not None and (not isinstance(relationship, str) or not relationship.strip()):
+        return False
+    evidence = (
+        verification.get("checked_at"), verification.get("identity_evidence"),
+        record.get("case_name"), record.get("court"), record.get("contract_match_evidence"),
+    )
+    if not all(isinstance(value, str) and value.strip() for value in evidence):
+        return False
+    for field in ("case_name", "relationship", "agreement_scope"):
+        if field in verification and verification[field] != record.get(field):
+            return False
+    source_url = verification.get("source_url")
+    sources = record.get("sources")
+    if not isinstance(sources, list):
+        return False
+    try:
+        return public_url(source_url) and any(
+            isinstance(source, dict) and isinstance(source.get("kind"), str)
+            and source["kind"] in PRIMARY_KINDS and source.get("url") == source_url
+            for source in sources
+        )
+    except ValueError:
+        return False
+
+
+def contract_litigation_summary(conn, contract_id: int) -> dict:
+    """Return exact-contract litigation status, preserving verified vs candidate/withheld vs unknown."""
+    if conn.execute("SELECT to_regclass('contract_litigation_evidence')").fetchone()[0] is None:
+        return {
+            "contract_id": contract_id,
+            "status": "unknown",
+            "verified_match": False,
+            "relationships": [],
+            "cases": [],
+            "safe_to_assume_no_litigation": False,
+            "note": "No verified public match found; status is unknown, not 'no litigation' or 'safe'.",
+        }
+    rows = conn.execute(
+        """SELECT e.dispute_id, e.record, e.verification
+           FROM contract_litigation_evidence e
+           WHERE e.contract_id = %s
+           ORDER BY e.dispute_id""",
+        (contract_id,),
+    ).fetchall()
+    cases = [
+        {**record, "dispute_id": did, "checked_at": verification["checked_at"]}
+        for did, record, verification in rows if _reviewed_exact_case(record, verification, contract_id)
+    ]
+    if cases:
+        rels = sorted({c.get("relationship") for c in cases if c.get("relationship")})
+        return {
+            "contract_id": contract_id,
+            "status": "verified_exact_contract",
+            "verified_match": True,
+            "relationships": rels,
+            "cases": cases,
+            "safe_to_assume_no_litigation": False,
+        }
+    res_row = conn.execute(
+        """SELECT status, record FROM contract_litigation_research
+           WHERE contract_id = %s ORDER BY imported_at DESC LIMIT 1""",
+        (contract_id,),
+    ).fetchone()
+    if res_row:
+        r_status, rec = res_row
+        if r_status == "verified_match":
+            return {
+                "contract_id": contract_id,
+                "status": "withheld_or_unverified",
+                "verified_match": False,
+                "relationships": [],
+                "cases": [],
+                "safe_to_assume_no_litigation": False,
+                "note": "A potential match was withheld or lacks a publication review and remains unverified.",
+            }
+        if r_status == "candidate_match":
+            return {
+                "contract_id": contract_id,
+                "status": "candidate_unverified",
+                "verified_match": False,
+                "relationships": [],
+                "cases": [],
+                "safe_to_assume_no_litigation": False,
+                "note": "Unverified candidate lead only; contract identity not confirmed.",
+            }
+    return {
+        "contract_id": contract_id,
+        "status": "unknown",
+        "verified_match": False,
+        "relationships": [],
+        "cases": [],
+        "safe_to_assume_no_litigation": False,
+        "note": "No verified public match found; status is unknown, not 'no litigation' or 'safe'.",
+    }

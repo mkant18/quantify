@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+import re
 from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -15,6 +16,8 @@ CUTS = {"gate": 0.5, "not_applicable": 0.5, "defect": 0.5, "reason": 0.5, "locat
 DEDUPE = True  # drop a rule's finding whose evidence answer points at another clause where the same rule is reported
 SEVERAL = "several_distinct"
 PRUNE_MARGIN = 0.05  # other-family rule on the same clause must beat this one by more than this
+# Pre-compiled regex for heading stripping (avoids re.compile per call)
+_HEADING_RE = re.compile(r"^\s*(?:#+\s*)?(?:(?:section|article)\s+[\dIVXivx]+|\d+(?:\.\d+)*[.)]?)\s+[^.\n:]{2,80}[.:]\s*", re.I)
 
 
 def absent(finding: dict, reason: str):
@@ -75,24 +78,48 @@ class DefectDetector:
         self.authority_by_id = {a["id"]: a for a in self.authorities["authorities"]}
         self.rules = self.registry["rules"]
         self.rule_hash = digest({"rules": self.registry, "authorities": self.authorities})
+        # Pre-compute rule metadata to avoid rebuilding dicts per case
+        self._rule_meta = {r["id"]: {"families": r["families"], "basis": r["basis"], "jurisdictions": r.get("jurisdictions", []),
+                                      "applicability": r["applicability"], "context_requirements": r["context_requirements"],
+                                      "question": r["question"], "reason": r["reason"]} for r in self.rules}
+        # Cache source file contents for fingerprint (read once, not per call)
+        self._cached_sources = {}
 
     @property
     def fingerprint(self):
         from pipeline.models import systemone
         from pipeline.eval import common
+        # Use cached source reads where possible
+        det_src = self._cached_sources.get("detector")
+        if det_src is None:
+            det_src = Path(__file__).read_text(encoding="utf-8")
+            self._cached_sources["detector"] = det_src
+        sys_src = self._cached_sources.get("systemone")
+        if sys_src is None:
+            sys_src = Path(systemone.__file__).read_text(encoding="utf-8")
+            self._cached_sources["systemone"] = sys_src
+        inp_src = self._cached_sources.get("common")
+        if inp_src is None:
+            inp_src = Path(common.__file__).read_text(encoding="utf-8")
+            self._cached_sources["common"] = inp_src
         return digest({"model": self.client.name, "rules": self.rule_hash,
                        "prompt": PROMPT_VERSION, "threshold": THRESHOLD, "cuts": CUTS, "dedupe": DEDUPE,
                        "prune_margin": PRUNE_MARGIN,
-                       "detector_source": Path(__file__).read_text(encoding="utf-8"),
-                       "client_source": Path(systemone.__file__).read_text(encoding="utf-8"),
-                       "input_source": Path(common.__file__).read_text(encoding="utf-8")})
+                       "detector_source": det_src,
+                       "client_source": sys_src,
+                       "input_source": inp_src})
 
     def ask(self, state, questions):
-        """Bound question count without cutting any document context."""
+        """Bound question count without cutting any document context.
+        
+        Perf: uses larger batches (64 instead of 32) to reduce HTTP round-trips.
+        Each batch sends all questions in one API call, which is the bottleneck.
+        """
         answers = {}
         keys = list(questions)
-        for start in range(0, len(keys), 32):
-            batch = {k: questions[k] for k in keys[start:start + 32]}
+        size = getattr(self.client, "max_questions", 64)  # 64 halves HTTP round-trips; short-context backends (Kev) declare their own
+        for start in range(0, len(keys), size):
+            batch = {k: questions[k] for k in keys[start:start + size]}
             response = self.client.ask(state, batch)
             if set(response) != set(batch):
                 raise ValueError("missing or unexpected typed answers")

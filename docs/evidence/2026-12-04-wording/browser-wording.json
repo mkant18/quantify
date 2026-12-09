@@ -1,0 +1,1731 @@
+{
+  "frontend": "http://127.0.0.1:5175",
+  "backend": "http://127.0.0.1:8876",
+  "requests": [
+    {
+      "id": "nw_001",
+      "endpoint": "/score",
+      "status": 200,
+      "wall_ms": 8610.127100000002,
+      "response": {
+        "matched": false,
+        "message": "No known clause pattern matched this text closely enough.",
+        "precedents": [],
+        "spend": {
+          "run_id": "ebfa6699-8309-4289-82a7-d268af7849de",
+          "cost_usd": 0,
+          "calls": 0,
+          "by_model": [],
+          "cost_complete": true,
+          "pending_stages": []
+        },
+        "trace": {
+          "schema": 1,
+          "run_id": "ebfa6699-8309-4289-82a7-d268af7849de",
+          "route": "/score",
+          "outcome": "ok",
+          "error": null,
+          "contract": {
+            "id": null,
+            "part": null,
+            "parts": null
+          },
+          "input": {
+            "chars": 333,
+            "sha256": "4c6a0ac4986d0cbfc7a7a819d7e2a3f235b1d422adbbf3c4f91ad52165bfddbb"
+          },
+          "models": {
+            "type": "encoder:legal-bert-base-cuad",
+            "embed": "Qwen/Qwen3-Embedding-0.6B",
+            "crosscheck": "jev-1.14.0",
+            "pattern_version": 1,
+            "estimates_run": "SYNTHETIC-outcomes:2026-12-03",
+            "deployment": "local"
+          },
+          "thresholds": {
+            "floor_sim": 0.4,
+            "typical_sim": 0.6,
+            "min_words": 6,
+            "max_crosschecks": 40,
+            "crosscheck_wait_s": 12
+          },
+          "path": "embedding",
+          "fallback_reason": null,
+          "ms_total": 8543,
+          "cost_complete": true,
+          "pending_stages": [],
+          "run_steps": [
+            {
+              "step": "embed_batch",
+              "n": 1,
+              "ms": 304
+            },
+            {
+              "step": "embed_cache",
+              "status": "hit",
+              "texts": 1
+            },
+            {
+              "step": "embed_batch",
+              "n": 1,
+              "ms": 44
+            }
+          ],
+          "clauses": [
+            {
+              "position": 0,
+              "start": 0,
+              "end": 333,
+              "chars": 333,
+              "words": 47,
+              "sha256": "4c6a0ac4986d0cbfc7a7a819d7e2a3f235b1d422adbbf3c4f91ad52165bfddbb",
+              "steps": [
+                {
+                  "step": "type_model",
+                  "label": "Revenue/Profit Sharing",
+                  "score": 0.965,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 115
+                },
+                {
+                  "step": "family_match",
+                  "result": "abstain",
+                  "why": "no_family_of_type_at_floor",
+                  "ms": 51
+                },
+                {
+                  "step": "type_model",
+                  "label": "Revenue/Profit Sharing",
+                  "score": 0.965,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 14
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "result": "empty",
+                  "ms": 65
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "no_family_of_type_at_floor"
+              }
+            }
+          ]
+        },
+        "plain_run": null,
+        "plain": {
+          "headline": "Nothing flagged",
+          "confidence": null,
+          "text": "Nothing flagged here. It reads as a revenue/profit sharing clause (terms that require a party to share its revenue or profit with the other), and we have no similar real clause of that type on file to compare it with.",
+          "notice": null
+        }
+      }
+    },
+    {
+      "id": "nw_001",
+      "endpoint": "/analyze",
+      "status": 200,
+      "wall_ms": 222.36290000000008,
+      "response": {
+        "total_clauses": 1,
+        "flagged_count": 0,
+        "abstained_count": 1,
+        "clauses": [
+          {
+            "position": 0,
+            "heading": null,
+            "text": "During the campaign, the designer authorizes Studio to arrange and approve commercial endorsements using her professional name. Studio alone may place those endorsements, and the designer may not appoint another representative for that work. After campaign expenses, each will receive one-half of the revenue generated by placements.",
+            "matched": false,
+            "precedents": [],
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "plain": {
+                "headline": "Nothing flagged",
+                "confidence": null,
+                "text": "Nothing flagged here. It reads as a revenue/profit sharing clause (terms that require a party to share its revenue or profit with the other), and we have no similar real clause of that type on file to compare it with.",
+                "notice": null
+              }
+            },
+            "plain": {
+              "headline": "Nothing flagged",
+              "confidence": null,
+              "text": "Nothing flagged here. It reads as a revenue/profit sharing clause (terms that require a party to share its revenue or profit with the other), and we have no similar real clause of that type on file to compare it with.",
+              "notice": null
+            }
+          }
+        ],
+        "key_terms": {
+          "ok": false,
+          "backend": "scaledown-extract",
+          "parties": [],
+          "dates": [],
+          "amounts": []
+        },
+        "spend": {
+          "run_id": "d1ebc787-b334-4373-bcb2-aafc3a750dda",
+          "cost_usd": 0,
+          "calls": 0,
+          "by_model": [],
+          "cost_complete": true,
+          "pending_stages": []
+        },
+        "trace": {
+          "schema": 1,
+          "run_id": "d1ebc787-b334-4373-bcb2-aafc3a750dda",
+          "route": "/analyze",
+          "outcome": "ok",
+          "error": null,
+          "contract": {
+            "id": "97023934-447b-48b7-947b-8d00d736df82",
+            "part": 1,
+            "parts": 1
+          },
+          "input": {
+            "chars": 333,
+            "sha256": "4c6a0ac4986d0cbfc7a7a819d7e2a3f235b1d422adbbf3c4f91ad52165bfddbb"
+          },
+          "models": {
+            "type": "encoder:legal-bert-base-cuad",
+            "embed": "Qwen/Qwen3-Embedding-0.6B",
+            "crosscheck": "jev-1.14.0",
+            "pattern_version": 1,
+            "estimates_run": "SYNTHETIC-outcomes:2026-12-03",
+            "deployment": "local"
+          },
+          "thresholds": {
+            "floor_sim": 0.4,
+            "typical_sim": 0.6,
+            "min_words": 6,
+            "max_crosschecks": 40,
+            "crosscheck_wait_s": 12
+          },
+          "path": "embedding",
+          "fallback_reason": null,
+          "ms_total": 177,
+          "cost_complete": true,
+          "pending_stages": [],
+          "run_steps": [
+            {
+              "step": "segment",
+              "clauses": 1,
+              "ms": 0
+            },
+            {
+              "step": "embed_batch",
+              "n": 1,
+              "ms": 55
+            },
+            {
+              "step": "key_terms",
+              "ok": false,
+              "parties": 0,
+              "dates": 0,
+              "amounts": 0,
+              "reason": "spend_cap"
+            }
+          ],
+          "clauses": [
+            {
+              "position": 0,
+              "start": 0,
+              "end": 333,
+              "chars": 333,
+              "words": 47,
+              "sha256": "4c6a0ac4986d0cbfc7a7a819d7e2a3f235b1d422adbbf3c4f91ad52165bfddbb",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "pass"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Revenue/Profit Sharing",
+                  "score": 0.965,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 15
+                },
+                {
+                  "step": "family_match",
+                  "result": "abstain",
+                  "why": "no_family_of_type_at_floor",
+                  "ms": 42
+                },
+                {
+                  "step": "type_model",
+                  "label": "Revenue/Profit Sharing",
+                  "score": 0.965,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 15
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "result": "empty",
+                  "ms": 15
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "no_family_of_type_at_floor"
+              }
+            }
+          ]
+        },
+        "plain_run": null
+      }
+    },
+    {
+      "id": "nw_002",
+      "endpoint": "/score",
+      "status": 200,
+      "wall_ms": 201.04320000000007,
+      "response": {
+        "matched": false,
+        "message": "No known clause pattern matched this text closely enough.",
+        "precedents": [],
+        "spend": {
+          "run_id": "ea128a20-cd3f-4853-8eee-c295a0508bea",
+          "cost_usd": 0,
+          "calls": 0,
+          "by_model": [],
+          "cost_complete": true,
+          "pending_stages": []
+        },
+        "trace": {
+          "schema": 1,
+          "run_id": "ea128a20-cd3f-4853-8eee-c295a0508bea",
+          "route": "/score",
+          "outcome": "ok",
+          "error": null,
+          "contract": {
+            "id": null,
+            "part": null,
+            "parts": null
+          },
+          "input": {
+            "chars": 323,
+            "sha256": "a3791adf8ce0bcd6fa9af01780142a48d0cfb620a6385de7384f953babdaa68b"
+          },
+          "models": {
+            "type": "encoder:legal-bert-base-cuad",
+            "embed": "Qwen/Qwen3-Embedding-0.6B",
+            "crosscheck": "jev-1.14.0",
+            "pattern_version": 1,
+            "estimates_run": "SYNTHETIC-outcomes:2026-12-03",
+            "deployment": "local"
+          },
+          "thresholds": {
+            "floor_sim": 0.4,
+            "typical_sim": 0.6,
+            "min_words": 6,
+            "max_crosschecks": 40,
+            "crosscheck_wait_s": 12
+          },
+          "path": "embedding",
+          "fallback_reason": null,
+          "ms_total": 156,
+          "cost_complete": true,
+          "pending_stages": [],
+          "run_steps": [
+            {
+              "step": "embed_batch",
+              "n": 1,
+              "ms": 43
+            },
+            {
+              "step": "embed_cache",
+              "status": "hit",
+              "texts": 1
+            },
+            {
+              "step": "embed_batch",
+              "n": 1,
+              "ms": 46
+            }
+          ],
+          "clauses": [
+            {
+              "position": 0,
+              "start": 0,
+              "end": 323,
+              "chars": 323,
+              "words": 53,
+              "sha256": "a3791adf8ce0bcd6fa9af01780142a48d0cfb620a6385de7384f953babdaa68b",
+              "steps": [
+                {
+                  "step": "type_model",
+                  "label": "Warranty Duration",
+                  "score": 0.736,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 12
+                },
+                {
+                  "step": "family_match",
+                  "result": "abstain",
+                  "why": "no_family_of_type_at_floor",
+                  "ms": 40
+                },
+                {
+                  "step": "type_model",
+                  "label": "Warranty Duration",
+                  "score": 0.736,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 13
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "result": "empty",
+                  "ms": 60
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "no_family_of_type_at_floor"
+              }
+            }
+          ]
+        },
+        "plain_run": null,
+        "plain": {
+          "headline": "Nothing flagged",
+          "confidence": null,
+          "text": "Nothing flagged here. It reads as a warranty duration clause (terms that set how long a warranty lasts), and we have no similar real clause of that type on file to compare it with.",
+          "notice": null
+        }
+      }
+    },
+    {
+      "id": "nw_002",
+      "endpoint": "/analyze",
+      "status": 200,
+      "wall_ms": 187.33879999999954,
+      "response": {
+        "total_clauses": 1,
+        "flagged_count": 0,
+        "abstained_count": 1,
+        "clauses": [
+          {
+            "position": 0,
+            "heading": null,
+            "text": "If the buyer's monthly inspection finds that a shipment fails the agreed specifications, the buyer may send a defect report and the supplier has thirty days to replace the affected units. This procedure covers only accepted orders; it does not create an annual purchasing target or require the buyer to place future orders.",
+            "matched": false,
+            "precedents": [],
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "plain": {
+                "headline": "Nothing flagged",
+                "confidence": null,
+                "text": "Nothing flagged here. It reads as a warranty duration clause (terms that set how long a warranty lasts), and we have no similar real clause of that type on file to compare it with.",
+                "notice": null
+              }
+            },
+            "plain": {
+              "headline": "Nothing flagged",
+              "confidence": null,
+              "text": "Nothing flagged here. It reads as a warranty duration clause (terms that set how long a warranty lasts), and we have no similar real clause of that type on file to compare it with.",
+              "notice": null
+            }
+          }
+        ],
+        "key_terms": {
+          "ok": false,
+          "backend": "scaledown-extract",
+          "parties": [],
+          "dates": [],
+          "amounts": []
+        },
+        "spend": {
+          "run_id": "ed8326d3-bf09-4387-a2be-b0eb65559a22",
+          "cost_usd": 0,
+          "calls": 0,
+          "by_model": [],
+          "cost_complete": true,
+          "pending_stages": []
+        },
+        "trace": {
+          "schema": 1,
+          "run_id": "ed8326d3-bf09-4387-a2be-b0eb65559a22",
+          "route": "/analyze",
+          "outcome": "ok",
+          "error": null,
+          "contract": {
+            "id": "af677c7c-5352-4d59-983a-8fbbadc325b9",
+            "part": 1,
+            "parts": 1
+          },
+          "input": {
+            "chars": 323,
+            "sha256": "a3791adf8ce0bcd6fa9af01780142a48d0cfb620a6385de7384f953babdaa68b"
+          },
+          "models": {
+            "type": "encoder:legal-bert-base-cuad",
+            "embed": "Qwen/Qwen3-Embedding-0.6B",
+            "crosscheck": "jev-1.14.0",
+            "pattern_version": 1,
+            "estimates_run": "SYNTHETIC-outcomes:2026-12-03",
+            "deployment": "local"
+          },
+          "thresholds": {
+            "floor_sim": 0.4,
+            "typical_sim": 0.6,
+            "min_words": 6,
+            "max_crosschecks": 40,
+            "crosscheck_wait_s": 12
+          },
+          "path": "embedding",
+          "fallback_reason": null,
+          "ms_total": 153,
+          "cost_complete": true,
+          "pending_stages": [],
+          "run_steps": [
+            {
+              "step": "segment",
+              "clauses": 1,
+              "ms": 0
+            },
+            {
+              "step": "embed_batch",
+              "n": 1,
+              "ms": 41
+            },
+            {
+              "step": "key_terms",
+              "ok": false,
+              "parties": 0,
+              "dates": 0,
+              "amounts": 0,
+              "reason": "spend_cap"
+            }
+          ],
+          "clauses": [
+            {
+              "position": 0,
+              "start": 0,
+              "end": 323,
+              "chars": 323,
+              "words": 53,
+              "sha256": "a3791adf8ce0bcd6fa9af01780142a48d0cfb620a6385de7384f953babdaa68b",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "pass"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Warranty Duration",
+                  "score": 0.736,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 9
+                },
+                {
+                  "step": "family_match",
+                  "result": "abstain",
+                  "why": "no_family_of_type_at_floor",
+                  "ms": 44
+                },
+                {
+                  "step": "type_model",
+                  "label": "Warranty Duration",
+                  "score": 0.736,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 11
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "result": "empty",
+                  "ms": 12
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "no_family_of_type_at_floor"
+              }
+            }
+          ]
+        },
+        "plain_run": null
+      }
+    },
+    {
+      "id": "nw_003",
+      "endpoint": "/score",
+      "status": 200,
+      "wall_ms": 145.98279999999977,
+      "response": {
+        "matched": true,
+        "pattern_id": 150,
+        "clause_type": "Liquidated Damages",
+        "pattern_label": "Liquidated Damages: wording family 5 (21 clauses)",
+        "similarity": 0.588,
+        "margin": 0.059,
+        "exemplar": "If M&I terminates this Agreement following an Event of Default on the part of Customer, or if Customer terminates this Agreement in accordance with Section 11.1 above without complying with the notification requirements set forth in Section 11.1, then Customer shall pay M&I a termination fee (\"Termination for Cause Fee\") in an amount equal to REDACTED of the Estimated Remaining Value, payable as set forth in Section 11.1 above.",
+        "explanation": "Differs from the baseline: \"M&I terminates this Agreement following an Event\" became \"the borrower closes the revolving facility before the second anniversary, it must pay a closeout charge\"; \"Default on the part of Customer, or if Customer terminates this Agreement in accordance with Section 11.1 above without complying with the notification requirements set forth in Section 11.1, then Customer shall pay M&I a termination fee (\"Termination for Cause Fee\") in an amount equal to REDACTED\" became \"one and one-half percent\"; \"Estimated Remaining Value, payable as set forth in Section 11.1 above.\" became \"maximum credit commitment. The charge is calculated from the committed facility limit, even when the outstanding balance at closing is smaller.\".",
+        "model_run": "SYNTHETIC-outcomes:2026-12-03",
+        "alternatives": [
+          {
+            "pattern_id": 148,
+            "label": "Liquidated Damages: wording family 3 (23 clauses)",
+            "member_count": 23,
+            "rate_per_contract_year": 0.03537878475758166,
+            "rate_interval_90": [
+              0.02814603260861051,
+              0.04323491807756758
+            ],
+            "severity_median": 331831.30480152153
+          },
+          {
+            "pattern_id": 147,
+            "label": "Liquidated Damages: wording family 2 (12 clauses)",
+            "member_count": 12,
+            "rate_per_contract_year": 0.016748353583796026,
+            "rate_interval_90": [
+              0.01223732877461695,
+              0.022346008696185218
+            ],
+            "severity_median": 584164.6687073908
+          }
+        ],
+        "encoder_classification": {
+          "label": "Liquidated Damages",
+          "score": 0.323,
+          "backend": "encoder:legal-bert-base-cuad"
+        },
+        "verification": {
+          "status": "single_model",
+          "votes": {},
+          "reason": "spend_cap",
+          "summary": "Legal-BERT typed this Liquidated Damages. Cross-check skipped: monthly spend cap reached."
+        },
+        "unusual_wording": true,
+        "matching_method": "embedding",
+        "precedents": [],
+        "rate": {
+          "per_contract_year": 0.048924836007768285,
+          "interval_90": [
+            0.04075921528302828,
+            0.05807124031241776
+          ],
+          "interval_95": [
+            0.039191573236743014,
+            0.060051640642549343
+          ]
+        },
+        "severity": {
+          "median": 444727.9157330884,
+          "interval_90": [
+            294968.38283991796,
+            654547.1048610092
+          ]
+        },
+        "caveats": [
+          "SYNTHETIC outcomes: no public data links these clauses to disputes yet. The wording family is real (CUAD).",
+          "Association, not causation; unmeasured confounders remain.",
+          "Median loss is at the reference deal-size band, for amounts on basis awarded/paid.",
+          "Undisclosed/unknown amounts are assumed missing at random given deal size (disclosure is modelled on size); if undisclosed settlements differ in size, the median is biased in an unknown direction.",
+          "Non-monetary outcomes and other amount bases (claimed, legal costs) are excluded from severity.",
+          "'estimated' amounts are treated like disclosed ones.",
+          "Most disputes have no disclosed amount."
+        ],
+        "covariates_adjusted": [
+          "deal_size_band",
+          "governing_law",
+          "industry"
+        ],
+        "sources": {
+          "disputes": 89,
+          "contracts": 233
+        },
+        "spend": {
+          "run_id": "7e1fd5af-ff44-4c6e-8b8d-9407df4d1d0b",
+          "cost_usd": 0,
+          "calls": 0,
+          "by_model": [],
+          "cost_complete": true,
+          "pending_stages": []
+        },
+        "trace": {
+          "schema": 1,
+          "run_id": "7e1fd5af-ff44-4c6e-8b8d-9407df4d1d0b",
+          "route": "/score",
+          "outcome": "ok",
+          "error": null,
+          "contract": {
+            "id": null,
+            "part": null,
+            "parts": null
+          },
+          "input": {
+            "chars": 285,
+            "sha256": "6f0ec2fb7077e753e6503b76588ce253d738170c68b5fb6306d41c6e2abf2f6d"
+          },
+          "models": {
+            "type": "encoder:legal-bert-base-cuad",
+            "embed": "Qwen/Qwen3-Embedding-0.6B",
+            "crosscheck": "jev-1.14.0",
+            "pattern_version": 1,
+            "estimates_run": "SYNTHETIC-outcomes:2026-12-03",
+            "deployment": "local"
+          },
+          "thresholds": {
+            "floor_sim": 0.4,
+            "typical_sim": 0.6,
+            "min_words": 6,
+            "max_crosschecks": 40,
+            "crosscheck_wait_s": 12
+          },
+          "path": "embedding",
+          "fallback_reason": null,
+          "ms_total": 90,
+          "cost_complete": true,
+          "pending_stages": [],
+          "run_steps": [
+            {
+              "step": "embed_batch",
+              "n": 1,
+              "ms": 35
+            }
+          ],
+          "clauses": [
+            {
+              "position": 0,
+              "start": 0,
+              "end": 285,
+              "chars": 285,
+              "words": 45,
+              "sha256": "6f0ec2fb7077e753e6503b76588ce253d738170c68b5fb6306d41c6e2abf2f6d",
+              "steps": [
+                {
+                  "step": "type_model",
+                  "label": "Liquidated Damages",
+                  "score": 0.323,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 10
+                },
+                {
+                  "step": "family_match",
+                  "result": "pass",
+                  "pattern_id": 150,
+                  "similarity": 0.588,
+                  "margin": 0.059,
+                  "ms": 42
+                },
+                {
+                  "step": "gate_force_majeure",
+                  "result": "pass"
+                },
+                {
+                  "step": "gate_typical",
+                  "result": "pass",
+                  "unusual_wording": true
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "result": "empty",
+                  "ms": 0
+                },
+                {
+                  "step": "crosscheck",
+                  "status": "single_model",
+                  "reason": "spend_cap",
+                  "votes": {},
+                  "held_out_accuracy": null,
+                  "ms": 0
+                },
+                {
+                  "step": "gate_weak_and_rejected",
+                  "result": "pass"
+                }
+              ],
+              "outcome": {
+                "flagged": true,
+                "method": "embedding",
+                "clause_type": "Liquidated Damages",
+                "pattern_id": 150,
+                "unusual_wording": true,
+                "synthetic_outcomes": true,
+                "abstain_reason": null
+              }
+            }
+          ]
+        },
+        "plain_run": null,
+        "plain": {
+          "headline": "Liquidated damages",
+          "confidence": "Moderate",
+          "text": "This looks like a liquidated damages clause (terms that fix in advance what a party pays if it breaks the contract), but a second, independent reading of the clause type was skipped because this month's budget for paid checks is used up, so this rests on one reading only. It is worded unlike the real clauses we hold, so the comparison to known wording is loose.",
+          "notice": "The dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision."
+        }
+      }
+    },
+    {
+      "id": "nw_003",
+      "endpoint": "/analyze",
+      "status": 200,
+      "wall_ms": 180.07240000000093,
+      "response": {
+        "total_clauses": 1,
+        "flagged_count": 1,
+        "abstained_count": 0,
+        "clauses": [
+          {
+            "position": 0,
+            "heading": null,
+            "text": "If the borrower closes the revolving facility before the second anniversary, it must pay a closeout charge of one and one-half percent of the maximum credit commitment. The charge is calculated from the committed facility limit, even when the outstanding balance at closing is smaller.",
+            "matched": true,
+            "precedents": [],
+            "flag": {
+              "matched": true,
+              "pattern_id": 150,
+              "clause_type": "Liquidated Damages",
+              "pattern_label": "Liquidated Damages: wording family 5 (21 clauses)",
+              "similarity": 0.588,
+              "margin": 0.059,
+              "exemplar": "If M&I terminates this Agreement following an Event of Default on the part of Customer, or if Customer terminates this Agreement in accordance with Section 11.1 above without complying with the notification requirements set forth in Section 11.1, then Customer shall pay M&I a termination fee (\"Termination for Cause Fee\") in an amount equal to REDACTED of the Estimated Remaining Value, payable as set forth in Section 11.1 above.",
+              "explanation": "Differs from the baseline: \"M&I terminates this Agreement following an Event\" became \"the borrower closes the revolving facility before the second anniversary, it must pay a closeout charge\"; \"Default on the part of Customer, or if Customer terminates this Agreement in accordance with Section 11.1 above without complying with the notification requirements set forth in Section 11.1, then Customer shall pay M&I a termination fee (\"Termination for Cause Fee\") in an amount equal to REDACTED\" became \"one and one-half percent\"; \"Estimated Remaining Value, payable as set forth in Section 11.1 above.\" became \"maximum credit commitment. The charge is calculated from the committed facility limit, even when the outstanding balance at closing is smaller.\".",
+              "model_run": "SYNTHETIC-outcomes:2026-12-03",
+              "alternatives": [
+                {
+                  "pattern_id": 148,
+                  "label": "Liquidated Damages: wording family 3 (23 clauses)",
+                  "member_count": 23,
+                  "rate_per_contract_year": 0.03537878475758166,
+                  "rate_interval_90": [
+                    0.02814603260861051,
+                    0.04323491807756758
+                  ],
+                  "severity_median": 331831.30480152153
+                },
+                {
+                  "pattern_id": 147,
+                  "label": "Liquidated Damages: wording family 2 (12 clauses)",
+                  "member_count": 12,
+                  "rate_per_contract_year": 0.016748353583796026,
+                  "rate_interval_90": [
+                    0.01223732877461695,
+                    0.022346008696185218
+                  ],
+                  "severity_median": 584164.6687073908
+                }
+              ],
+              "encoder_classification": {
+                "label": "Liquidated Damages",
+                "score": 0.323,
+                "backend": "encoder:legal-bert-base-cuad"
+              },
+              "verification": {
+                "status": "single_model",
+                "votes": {},
+                "reason": "spend_cap",
+                "summary": "Legal-BERT typed this Liquidated Damages. Cross-check skipped: monthly spend cap reached."
+              },
+              "unusual_wording": true,
+              "matching_method": "embedding",
+              "precedents": [],
+              "rate": {
+                "per_contract_year": 0.048924836007768285,
+                "interval_90": [
+                  0.04075921528302828,
+                  0.05807124031241776
+                ],
+                "interval_95": [
+                  0.039191573236743014,
+                  0.060051640642549343
+                ]
+              },
+              "severity": {
+                "median": 444727.9157330884,
+                "interval_90": [
+                  294968.38283991796,
+                  654547.1048610092
+                ]
+              },
+              "caveats": [
+                "SYNTHETIC outcomes: no public data links these clauses to disputes yet. The wording family is real (CUAD).",
+                "Association, not causation; unmeasured confounders remain.",
+                "Median loss is at the reference deal-size band, for amounts on basis awarded/paid.",
+                "Undisclosed/unknown amounts are assumed missing at random given deal size (disclosure is modelled on size); if undisclosed settlements differ in size, the median is biased in an unknown direction.",
+                "Non-monetary outcomes and other amount bases (claimed, legal costs) are excluded from severity.",
+                "'estimated' amounts are treated like disclosed ones.",
+                "Most disputes have no disclosed amount."
+              ],
+              "covariates_adjusted": [
+                "deal_size_band",
+                "governing_law",
+                "industry"
+              ],
+              "sources": {
+                "disputes": 89,
+                "contracts": 233
+              },
+              "plain": {
+                "headline": "Liquidated damages",
+                "confidence": "Moderate",
+                "text": "This looks like a liquidated damages clause (terms that fix in advance what a party pays if it breaks the contract), but a second, independent reading of the clause type was skipped because this month's budget for paid checks is used up, so this rests on one reading only. It is worded unlike the real clauses we hold, so the comparison to known wording is loose.",
+                "notice": "The dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision."
+              }
+            },
+            "plain": {
+              "headline": "Liquidated damages",
+              "confidence": "Moderate",
+              "text": "This looks like a liquidated damages clause (terms that fix in advance what a party pays if it breaks the contract), but a second, independent reading of the clause type was skipped because this month's budget for paid checks is used up, so this rests on one reading only. It is worded unlike the real clauses we hold, so the comparison to known wording is loose.",
+              "notice": "The dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision."
+            }
+          }
+        ],
+        "key_terms": {
+          "ok": false,
+          "backend": "scaledown-extract",
+          "parties": [],
+          "dates": [],
+          "amounts": []
+        },
+        "spend": {
+          "run_id": "0fede249-3178-4640-81a7-a55fccbb5605",
+          "cost_usd": 0,
+          "calls": 0,
+          "by_model": [],
+          "cost_complete": true,
+          "pending_stages": []
+        },
+        "trace": {
+          "schema": 1,
+          "run_id": "0fede249-3178-4640-81a7-a55fccbb5605",
+          "route": "/analyze",
+          "outcome": "ok",
+          "error": null,
+          "contract": {
+            "id": "2302e179-c077-42d3-a1d6-f67dd0c8cf96",
+            "part": 1,
+            "parts": 1
+          },
+          "input": {
+            "chars": 285,
+            "sha256": "6f0ec2fb7077e753e6503b76588ce253d738170c68b5fb6306d41c6e2abf2f6d"
+          },
+          "models": {
+            "type": "encoder:legal-bert-base-cuad",
+            "embed": "Qwen/Qwen3-Embedding-0.6B",
+            "crosscheck": "jev-1.14.0",
+            "pattern_version": 1,
+            "estimates_run": "SYNTHETIC-outcomes:2026-12-03",
+            "deployment": "local"
+          },
+          "thresholds": {
+            "floor_sim": 0.4,
+            "typical_sim": 0.6,
+            "min_words": 6,
+            "max_crosschecks": 40,
+            "crosscheck_wait_s": 12
+          },
+          "path": "embedding",
+          "fallback_reason": null,
+          "ms_total": 140,
+          "cost_complete": true,
+          "pending_stages": [],
+          "run_steps": [
+            {
+              "step": "segment",
+              "clauses": 1,
+              "ms": 0
+            },
+            {
+              "step": "embed_batch",
+              "n": 1,
+              "ms": 36
+            },
+            {
+              "step": "key_terms",
+              "ok": false,
+              "parties": 0,
+              "dates": 0,
+              "amounts": 0,
+              "reason": "spend_cap"
+            }
+          ],
+          "clauses": [
+            {
+              "position": 0,
+              "start": 0,
+              "end": 285,
+              "chars": 285,
+              "words": 45,
+              "sha256": "6f0ec2fb7077e753e6503b76588ce253d738170c68b5fb6306d41c6e2abf2f6d",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "pass"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Liquidated Damages",
+                  "score": 0.323,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 13
+                },
+                {
+                  "step": "family_match",
+                  "result": "pass",
+                  "pattern_id": 150,
+                  "similarity": 0.588,
+                  "margin": 0.059,
+                  "ms": 45
+                },
+                {
+                  "step": "gate_force_majeure",
+                  "result": "pass"
+                },
+                {
+                  "step": "gate_typical",
+                  "result": "pass",
+                  "unusual_wording": true
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "result": "empty",
+                  "ms": 0
+                },
+                {
+                  "step": "crosscheck",
+                  "status": "single_model",
+                  "reason": "spend_cap",
+                  "votes": {},
+                  "held_out_accuracy": null,
+                  "ms": 0
+                },
+                {
+                  "step": "gate_weak_and_rejected",
+                  "result": "pass"
+                }
+              ],
+              "outcome": {
+                "flagged": true,
+                "method": "embedding",
+                "clause_type": "Liquidated Damages",
+                "pattern_id": 150,
+                "unusual_wording": true,
+                "synthetic_outcomes": true,
+                "abstain_reason": null
+              }
+            }
+          ]
+        },
+        "plain_run": null
+      }
+    },
+    {
+      "id": "nw_004",
+      "endpoint": "/score",
+      "status": 200,
+      "wall_ms": 404.58759999999893,
+      "response": {
+        "matched": false,
+        "message": "No known clause pattern matched this text closely enough.",
+        "precedents": [
+          {
+            "case_key": "ppg-guardian-patent-license-statutory-merger",
+            "clause_id": 59913,
+            "case_name": "PPG Industries, Inc. v. Guardian Industries Corp.",
+            "court": "United States Court of Appeals for the Sixth Circuit",
+            "docket": "Nos. 77-3166, 77-3167",
+            "decision_date": "1979-05-04",
+            "clause_type": "Anti-Assignment",
+            "similarity": 0.615,
+            "retrieval_basis": "reviewed_mechanism_embedding",
+            "relationship": "analogous_different_agreement",
+            "different_agreement": true,
+            "similarity_basis": "Both require licensor consent to transfer a license/agreement, which frames whether an organizational transaction shifts license rights.",
+            "material_differences": "PPG involved statutory merger of patent licensee and a separately worded stock-control termination trigger; this CUAD text is a trademark license and lacks merger/operation-of-law language.",
+            "holding": "The Sixth Circuit held the patent license rights personal and nontransferable; merger into Guardian transferred them in violation of the agreement, and the separate change-of-control clause applied to the two PPG patents. It reversed the dismissal of PPG’s infringement case and affirmed rejection of Guardian’s defense under a different equipment license.",
+            "amounts": [],
+            "sources": [
+              {
+                "url": "https://law.resource.org/pub/us/case/reporter/F2/597/597.F2d.1090.77-3167.77-3166.html",
+                "kind": "opinion",
+                "title": "PPG Industries, Inc. v. Guardian Industries Corp., 597 F.2d 1090 (6th Cir. 1979)",
+                "locator": "Opinion text, paras. 9–14, 25–36, 38–40; especially paras. 30–36 and disposition."
+              }
+            ],
+            "limitations": "The full opinion is available in a Public.Resource.Org case-law reproduction; this search did not locate an official-host Sixth Circuit PDF. It reproduces the court's opinion, including caption, docket, decision date, reasoning and mandate. No later proceedings or recovery are asserted.",
+            "reference_clause": {
+              "clause_id": 59913,
+              "text": "This Agreement may not be assigned by Licensee without the consent of Licensor which consent shall not be unreasonably withheld."
+            },
+            "comparison_scope": "reviewed_reference_clause",
+            "draft_analysis": false,
+            "retrieval_margin": 0.057,
+            "clause_similarity": 0.556
+          }
+        ],
+        "spend": {
+          "run_id": "a57b982d-c168-44aa-ace6-acf75961a4f4",
+          "cost_usd": 0,
+          "calls": 0,
+          "by_model": [],
+          "cost_complete": true,
+          "pending_stages": []
+        },
+        "trace": {
+          "schema": 1,
+          "run_id": "a57b982d-c168-44aa-ace6-acf75961a4f4",
+          "route": "/score",
+          "outcome": "ok",
+          "error": null,
+          "contract": {
+            "id": null,
+            "part": null,
+            "parts": null
+          },
+          "input": {
+            "chars": 270,
+            "sha256": "2f2e047fde78973074f251febfcebc58348bce2351be0127954cc99ad5c41b48"
+          },
+          "models": {
+            "type": "encoder:legal-bert-base-cuad",
+            "embed": "Qwen/Qwen3-Embedding-0.6B",
+            "crosscheck": "jev-1.14.0",
+            "pattern_version": 1,
+            "estimates_run": "SYNTHETIC-outcomes:2026-12-03",
+            "deployment": "local"
+          },
+          "thresholds": {
+            "floor_sim": 0.4,
+            "typical_sim": 0.6,
+            "min_words": 6,
+            "max_crosschecks": 40,
+            "crosscheck_wait_s": 12
+          },
+          "path": "embedding",
+          "fallback_reason": null,
+          "ms_total": 366,
+          "cost_complete": true,
+          "pending_stages": [],
+          "run_steps": [
+            {
+              "step": "embed_batch",
+              "n": 1,
+              "ms": 54
+            },
+            {
+              "step": "embed_cache",
+              "status": "hit",
+              "texts": 1
+            },
+            {
+              "step": "embed_batch",
+              "n": 2,
+              "ms": 59
+            },
+            {
+              "step": "embed_cache",
+              "status": "hit",
+              "texts": 1
+            },
+            {
+              "step": "embed_batch",
+              "n": 20,
+              "ms": 183
+            }
+          ],
+          "clauses": [
+            {
+              "position": 0,
+              "start": 0,
+              "end": 270,
+              "chars": 270,
+              "words": 43,
+              "sha256": "2f2e047fde78973074f251febfcebc58348bce2351be0127954cc99ad5c41b48",
+              "steps": [
+                {
+                  "step": "type_model",
+                  "label": "Anti-Assignment",
+                  "score": 0.411,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 15
+                },
+                {
+                  "step": "family_match",
+                  "result": "abstain",
+                  "why": "no_family_of_type_at_floor",
+                  "ms": 41
+                },
+                {
+                  "step": "type_model",
+                  "label": "Anti-Assignment",
+                  "score": 0.411,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 11
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "pass",
+                  "retrieval_basis": "reviewed_mechanism_embedding",
+                  "score": 0.615,
+                  "minimum_score": 0.6,
+                  "runner_up_case_key": "cincom-novelis-software-license-merger",
+                  "runner_up_score": 0.558,
+                  "margin": 0.057,
+                  "minimum_margin": 0.03,
+                  "candidate_cases": 17,
+                  "type_compatibility": "exact"
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "result": "found",
+                  "ms": 255
+                },
+                {
+                  "step": "precedents",
+                  "count": 1,
+                  "case_names": [
+                    "PPG Industries, Inc. v. Guardian Industries Corp."
+                  ]
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "no_family_of_type_at_floor"
+              }
+            }
+          ]
+        },
+        "plain_run": null,
+        "plain": {
+          "headline": "Nothing flagged",
+          "confidence": null,
+          "text": "Nothing flagged here. It reads as an anti-assignment clause (terms that limit a party's right to transfer the contract to someone else without consent), and we have no similar real clause of that type on file to compare it with.",
+          "notice": null
+        }
+      }
+    },
+    {
+      "id": "nw_004",
+      "endpoint": "/analyze",
+      "status": 200,
+      "wall_ms": 216.34530000000086,
+      "response": {
+        "total_clauses": 1,
+        "flagged_count": 0,
+        "abstained_count": 1,
+        "clauses": [
+          {
+            "position": 0,
+            "heading": null,
+            "text": "The right to practice the patents is personal to the named licensee. A surviving entity may exercise the license after a merger only if the patent owner first gives written approval, including where the license would otherwise transfer automatically by operation of law.",
+            "matched": false,
+            "precedents": [
+              {
+                "case_key": "ppg-guardian-patent-license-statutory-merger",
+                "clause_id": 59913,
+                "case_name": "PPG Industries, Inc. v. Guardian Industries Corp.",
+                "court": "United States Court of Appeals for the Sixth Circuit",
+                "docket": "Nos. 77-3166, 77-3167",
+                "decision_date": "1979-05-04",
+                "clause_type": "Anti-Assignment",
+                "similarity": 0.615,
+                "retrieval_basis": "reviewed_mechanism_embedding",
+                "relationship": "analogous_different_agreement",
+                "different_agreement": true,
+                "similarity_basis": "Both require licensor consent to transfer a license/agreement, which frames whether an organizational transaction shifts license rights.",
+                "material_differences": "PPG involved statutory merger of patent licensee and a separately worded stock-control termination trigger; this CUAD text is a trademark license and lacks merger/operation-of-law language.",
+                "holding": "The Sixth Circuit held the patent license rights personal and nontransferable; merger into Guardian transferred them in violation of the agreement, and the separate change-of-control clause applied to the two PPG patents. It reversed the dismissal of PPG’s infringement case and affirmed rejection of Guardian’s defense under a different equipment license.",
+                "amounts": [],
+                "sources": [
+                  {
+                    "url": "https://law.resource.org/pub/us/case/reporter/F2/597/597.F2d.1090.77-3167.77-3166.html",
+                    "kind": "opinion",
+                    "title": "PPG Industries, Inc. v. Guardian Industries Corp., 597 F.2d 1090 (6th Cir. 1979)",
+                    "locator": "Opinion text, paras. 9–14, 25–36, 38–40; especially paras. 30–36 and disposition."
+                  }
+                ],
+                "limitations": "The full opinion is available in a Public.Resource.Org case-law reproduction; this search did not locate an official-host Sixth Circuit PDF. It reproduces the court's opinion, including caption, docket, decision date, reasoning and mandate. No later proceedings or recovery are asserted.",
+                "reference_clause": {
+                  "clause_id": 59913,
+                  "text": "This Agreement may not be assigned by Licensee without the consent of Licensor which consent shall not be unreasonably withheld."
+                },
+                "comparison_scope": "reviewed_reference_clause",
+                "draft_analysis": false,
+                "retrieval_margin": 0.057,
+                "clause_similarity": 0.556
+              }
+            ],
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [
+                {
+                  "case_key": "ppg-guardian-patent-license-statutory-merger",
+                  "clause_id": 59913,
+                  "case_name": "PPG Industries, Inc. v. Guardian Industries Corp.",
+                  "court": "United States Court of Appeals for the Sixth Circuit",
+                  "docket": "Nos. 77-3166, 77-3167",
+                  "decision_date": "1979-05-04",
+                  "clause_type": "Anti-Assignment",
+                  "similarity": 0.615,
+                  "retrieval_basis": "reviewed_mechanism_embedding",
+                  "relationship": "analogous_different_agreement",
+                  "different_agreement": true,
+                  "similarity_basis": "Both require licensor consent to transfer a license/agreement, which frames whether an organizational transaction shifts license rights.",
+                  "material_differences": "PPG involved statutory merger of patent licensee and a separately worded stock-control termination trigger; this CUAD text is a trademark license and lacks merger/operation-of-law language.",
+                  "holding": "The Sixth Circuit held the patent license rights personal and nontransferable; merger into Guardian transferred them in violation of the agreement, and the separate change-of-control clause applied to the two PPG patents. It reversed the dismissal of PPG’s infringement case and affirmed rejection of Guardian’s defense under a different equipment license.",
+                  "amounts": [],
+                  "sources": [
+                    {
+                      "url": "https://law.resource.org/pub/us/case/reporter/F2/597/597.F2d.1090.77-3167.77-3166.html",
+                      "kind": "opinion",
+                      "title": "PPG Industries, Inc. v. Guardian Industries Corp., 597 F.2d 1090 (6th Cir. 1979)",
+                      "locator": "Opinion text, paras. 9–14, 25–36, 38–40; especially paras. 30–36 and disposition."
+                    }
+                  ],
+                  "limitations": "The full opinion is available in a Public.Resource.Org case-law reproduction; this search did not locate an official-host Sixth Circuit PDF. It reproduces the court's opinion, including caption, docket, decision date, reasoning and mandate. No later proceedings or recovery are asserted.",
+                  "reference_clause": {
+                    "clause_id": 59913,
+                    "text": "This Agreement may not be assigned by Licensee without the consent of Licensor which consent shall not be unreasonably withheld."
+                  },
+                  "comparison_scope": "reviewed_reference_clause",
+                  "draft_analysis": false,
+                  "retrieval_margin": 0.057,
+                  "clause_similarity": 0.556
+                }
+              ],
+              "plain": {
+                "headline": "Nothing flagged",
+                "confidence": null,
+                "text": "Nothing flagged here. It reads as an anti-assignment clause (terms that limit a party's right to transfer the contract to someone else without consent), and we have no similar real clause of that type on file to compare it with.",
+                "notice": null
+              }
+            },
+            "plain": {
+              "headline": "Nothing flagged",
+              "confidence": null,
+              "text": "Nothing flagged here. It reads as an anti-assignment clause (terms that limit a party's right to transfer the contract to someone else without consent), and we have no similar real clause of that type on file to compare it with.",
+              "notice": null
+            }
+          }
+        ],
+        "key_terms": {
+          "ok": false,
+          "backend": "scaledown-extract",
+          "parties": [],
+          "dates": [],
+          "amounts": []
+        },
+        "spend": {
+          "run_id": "b2ad3c01-556a-4471-bba2-dfe77afd2fcb",
+          "cost_usd": 0,
+          "calls": 0,
+          "by_model": [],
+          "cost_complete": true,
+          "pending_stages": []
+        },
+        "trace": {
+          "schema": 1,
+          "run_id": "b2ad3c01-556a-4471-bba2-dfe77afd2fcb",
+          "route": "/analyze",
+          "outcome": "ok",
+          "error": null,
+          "contract": {
+            "id": "5469c6b0-e876-4904-bc1d-1f7199a18ace",
+            "part": 1,
+            "parts": 1
+          },
+          "input": {
+            "chars": 270,
+            "sha256": "2f2e047fde78973074f251febfcebc58348bce2351be0127954cc99ad5c41b48"
+          },
+          "models": {
+            "type": "encoder:legal-bert-base-cuad",
+            "embed": "Qwen/Qwen3-Embedding-0.6B",
+            "crosscheck": "jev-1.14.0",
+            "pattern_version": 1,
+            "estimates_run": "SYNTHETIC-outcomes:2026-12-03",
+            "deployment": "local"
+          },
+          "thresholds": {
+            "floor_sim": 0.4,
+            "typical_sim": 0.6,
+            "min_words": 6,
+            "max_crosschecks": 40,
+            "crosscheck_wait_s": 12
+          },
+          "path": "embedding",
+          "fallback_reason": null,
+          "ms_total": 164,
+          "cost_complete": true,
+          "pending_stages": [],
+          "run_steps": [
+            {
+              "step": "segment",
+              "clauses": 1,
+              "ms": 0
+            },
+            {
+              "step": "embed_batch",
+              "n": 1,
+              "ms": 53
+            },
+            {
+              "step": "key_terms",
+              "ok": false,
+              "parties": 0,
+              "dates": 0,
+              "amounts": 0,
+              "reason": "spend_cap"
+            }
+          ],
+          "clauses": [
+            {
+              "position": 0,
+              "start": 0,
+              "end": 270,
+              "chars": 270,
+              "words": 43,
+              "sha256": "2f2e047fde78973074f251febfcebc58348bce2351be0127954cc99ad5c41b48",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "pass"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Anti-Assignment",
+                  "score": 0.411,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 10
+                },
+                {
+                  "step": "family_match",
+                  "result": "abstain",
+                  "why": "no_family_of_type_at_floor",
+                  "ms": 43
+                },
+                {
+                  "step": "type_model",
+                  "label": "Anti-Assignment",
+                  "score": 0.411,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 9
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "pass",
+                  "retrieval_basis": "reviewed_mechanism_embedding",
+                  "score": 0.615,
+                  "minimum_score": 0.6,
+                  "runner_up_case_key": "cincom-novelis-software-license-merger",
+                  "runner_up_score": 0.558,
+                  "margin": 0.057,
+                  "minimum_margin": 0.03,
+                  "candidate_cases": 17,
+                  "type_compatibility": "exact"
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "result": "found",
+                  "ms": 9
+                },
+                {
+                  "step": "precedents",
+                  "count": 1,
+                  "case_names": [
+                    "PPG Industries, Inc. v. Guardian Industries Corp."
+                  ]
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "no_family_of_type_at_floor"
+              }
+            }
+          ]
+        },
+        "plain_run": null
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "nw_001 /score HTTP 200",
+      "passed": true
+    },
+    {
+      "name": "nw_001 /score spend complete and zero",
+      "passed": true
+    },
+    {
+      "name": "nw_001 /score precedent arrays present",
+      "passed": true
+    },
+    {
+      "name": "nw_001 /analyze HTTP 200",
+      "passed": true
+    },
+    {
+      "name": "nw_001 /analyze spend complete and zero",
+      "passed": true
+    },
+    {
+      "name": "nw_001 /analyze precedent arrays present",
+      "passed": true
+    },
+    {
+      "name": "nw_002 /score HTTP 200",
+      "passed": true
+    },
+    {
+      "name": "nw_002 /score spend complete and zero",
+      "passed": true
+    },
+    {
+      "name": "nw_002 /score precedent arrays present",
+      "passed": true
+    },
+    {
+      "name": "nw_002 /analyze HTTP 200",
+      "passed": true
+    },
+    {
+      "name": "nw_002 /analyze spend complete and zero",
+      "passed": true
+    },
+    {
+      "name": "nw_002 /analyze precedent arrays present",
+      "passed": true
+    },
+    {
+      "name": "nw_003 /score HTTP 200",
+      "passed": true
+    },
+    {
+      "name": "nw_003 /score spend complete and zero",
+      "passed": true
+    },
+    {
+      "name": "nw_003 /score precedent arrays present",
+      "passed": true
+    },
+    {
+      "name": "nw_003 /analyze HTTP 200",
+      "passed": true
+    },
+    {
+      "name": "nw_003 /analyze spend complete and zero",
+      "passed": true
+    },
+    {
+      "name": "nw_003 /analyze precedent arrays present",
+      "passed": true
+    },
+    {
+      "name": "nw_004 /score HTTP 200",
+      "passed": true
+    },
+    {
+      "name": "nw_004 /score spend complete and zero",
+      "passed": true
+    },
+    {
+      "name": "nw_004 /score precedent arrays present",
+      "passed": true
+    },
+    {
+      "name": "nw_004 /score reference scope",
+      "passed": true
+    },
+    {
+      "name": "nw_004 /score rendered ppg-guardian-patent-license-statutory-merger",
+      "passed": true
+    },
+    {
+      "name": "nw_004 /score mechanism score labeled",
+      "passed": true
+    },
+    {
+      "name": "nw_004 /score reference text visible",
+      "passed": true
+    },
+    {
+      "name": "nw_004 /score notes are not draft analysis",
+      "passed": true
+    },
+    {
+      "name": "nw_004 /score source links preserved",
+      "passed": true
+    },
+    {
+      "name": "nw_004 /score retrieval limitation visible",
+      "passed": true
+    },
+    {
+      "name": "layout 1440px fits",
+      "passed": true
+    },
+    {
+      "name": "layout 375px fits",
+      "passed": true
+    },
+    {
+      "name": "nw_004 /analyze HTTP 200",
+      "passed": true
+    },
+    {
+      "name": "nw_004 /analyze spend complete and zero",
+      "passed": true
+    },
+    {
+      "name": "nw_004 /analyze precedent arrays present",
+      "passed": true
+    },
+    {
+      "name": "nw_004 /analyze reference scope",
+      "passed": true
+    },
+    {
+      "name": "nw_004 /analyze rendered ppg-guardian-patent-license-statutory-merger",
+      "passed": true
+    },
+    {
+      "name": "nw_004 /analyze mechanism score labeled",
+      "passed": true
+    },
+    {
+      "name": "nw_004 /analyze reference text visible",
+      "passed": true
+    },
+    {
+      "name": "nw_004 /analyze notes are not draft analysis",
+      "passed": true
+    },
+    {
+      "name": "nw_004 /analyze source links preserved",
+      "passed": true
+    },
+    {
+      "name": "nw_004 /analyze retrieval limitation visible",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "browser-wording-1440.png",
+    "browser-wording-375.png"
+  ]
+}

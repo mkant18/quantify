@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "status": "proposed_metadata_only",
+  "source_frame": {
+    "name": "local CUAD v1 agreements",
+    "records": 510,
+    "mechanism_strata_candidates": {
+      "Wood/Exclusivity": 180,
+      "Wood/Revenue-Profit-Sharing_cross-type_context": 166,
+      "JMD/Liquidated-Damages": 61,
+      "PPG/Anti-Assignment_or_Non-Transferable-License_union": 382
+    },
+    "counts_are_existing_annotation_presence_not_source_judgments": true,
+    "grouping_ceiling_only": 510,
+    "group_linkage_rule": "merge same/linked agreements, amendments, near duplicates, and common templates; uncertain linkages grouped conservatively"
+  },
+  "allocation_slots": {
+    "development": 60,
+    "reserved": 120,
+    "quarantine_replacement_buffer": 20,
+    "ceiling": 200
+  },
+  "target_group_counts_if_reviewer_screen_supports_them": {
+    "development_positive_groups_per_mechanism": 15,
+    "development_negative_groups": 15,
+    "reserved_positive_groups_per_mechanism": 30,
+    "reserved_negative_groups": 30,
+    "reserved_representative_negative_groups": 20,
+    "reserved_hard_negative_stress_groups": 10,
+    "semantic_inputs_per_independent_group_max": 1
+  },
+  "sampling_and_blinding": {
+    "eligibility_roster": "created by two independent source reviewers before randomized draw; exact references, required cases, permissible source locators and material differences included",
+    "reviewers_blind_to_system_outputs": true,
+    "draw": "fixed seed/script frozen before custodian samples eligible agreement groups within mechanism strata",
+    "group_exclusivity_across_splits": true,
+    "reserve_visibility": "custodian and source reviewers only until candidate/evaluator/configuration freeze",
+    "unknown_or_disputed": "quarantined; charged; no silent replacement",
+    "replacement_slots": "up to 20 separate charged slots; stop on exhaustion"
+  },
+  "primary_endpoint": {
+    "unit": "independent agreement group",
+    "success": "all required cases and exact reference IDs returned with no missing required reference",
+    "comparison": "paired candidate minus frozen baseline",
+    "target_absolute_gain": 0.2,
+    "interval": "paired bootstrap over groups, resample within mechanism strata, equal mechanism weighting, 10000 replicates, 95% percentile interval overall and per mechanism",
+    "promotion_gate": "overall point gain at least 0.20; overall lower interval bound greater than zero; gains in at least two mechanisms; observed paired change nonnegative in every mechanism; safety gate passes"
+  },
+  "negative_endpoints": {
+    "representative_and_stress_reported_separately": true,
+    "no_population_precision_claim_from_enriched_hard_negatives": true,
+    "zero_new_forbidden_irrelevant_unresolved_extra_wrong_reference_wrong_source_status_or_critical_errors": true,
+    "zero_observed_errors_not_interpreted_as_zero_population_risk": true
+  },
+  "feasibility_gate_before_first_semantic_slot": "custodian reports exact independent positive agreement groups per mechanism and defensible independent negative groups; if targets fail, do not author under this frame until smallest additional source/scope adjustment is approved"
+}

@@ -1,0 +1,41 @@
+{
+  "owned_processes": [
+    {
+      "pid": 86876,
+      "parent": 40532,
+      "candidate_worker": false,
+      "working_set_gib": 0.01,
+      "private_gib": 0.0,
+      "cpu_seconds": 0.0
+    },
+    {
+      "pid": 84548,
+      "parent": 86876,
+      "candidate_worker": false,
+      "working_set_gib": 0.05,
+      "private_gib": 0.04,
+      "cpu_seconds": 3.28125
+    },
+    {
+      "pid": 94044,
+      "parent": 84548,
+      "candidate_worker": true,
+      "working_set_gib": 0.01,
+      "private_gib": 0.0,
+      "cpu_seconds": 0.03125
+    },
+    {
+      "pid": 66188,
+      "parent": 94044,
+      "candidate_worker": true,
+      "working_set_gib": 6.03,
+      "private_gib": 6.75,
+      "cpu_seconds": 549.0625
+    }
+  ],
+  "free_ram_gib": 7.2,
+  "free_virtual_gib": 1.71,
+  "first_response_bytes": 238347,
+  "scope": "Only this BGE arm process metadata; no other apps affected",
+  "elapsed_candidate_seconds": 163.7
+}

@@ -1,0 +1,90 @@
+{
+  "design": "Twelve newly authored, constructed wording-retrieval checks across three source-reviewed mechanisms. They are source-informed dependent checks, not independent unseen-agreement gold or legal conclusions.",
+  "judgment_policy": "Positive rows retrieve only the listed reviewed reference clause IDs. Hard negatives have no expected reference clauses and require rejecting the named source case; labels express conservative retrieval relevance only, not legal findings. Unlisted cases remain unjudged.",
+  "queries": [
+    {
+      "id": "wd_001", "anchor_id": "ex_101", "clause_type": "Exclusivity", "mechanism": "wood-exclusive-marketing-shared-returns", "polarity": "positive", "group_id": "wood-exclusive-marketing-shared-returns", "split": "development", "judgment": "relevant",
+      "text": "For the next two seasons, Rowan appoints Northline as the sole agent authorized to solicit and place Rowan's product endorsements. Northline will account quarterly, and Rowan's only compensation is 45 percent of the proceeds from those placements.",
+      "expected_reference_clause_ids": {"wood-v-duff-gordon-1917": [57478, 57480]}, "forbidden_case_keys": [], "irrelevant_case_keys": [],
+      "source_url": "https://www.nycourts.gov/reporter/archives/wood_lucy.htm", "source_basis": "docs/research/litigation-2026-12-03/analogous/parent-review.json#wood-v-duff-gordon-1917; verified-sources/wood-v-duff-gordon-1917.txt",
+      "basis": "Exclusive authority to place endorsements paired with a share of resulting proceeds tracks the reviewed Wood clause mechanism. The source review describes an implied reasonable-efforts promise at pleading stage; this wording makes no claim about breach, enforceability, or damages."
+    },
+    {
+      "id": "wd_002", "anchor_id": "ex_101", "clause_type": "Exclusivity", "mechanism": "wood-exclusive-marketing-shared-returns", "polarity": "hard_negative", "group_id": "wood-exclusive-marketing-shared-returns", "split": "development", "judgment": "irrelevant",
+      "text": "The consultant may introduce the designer to retailers, but the appointment is expressly non-exclusive and the designer may market directly or use other agents. The consultant receives half of the fees on accounts it independently introduces; it has no duty to seek placements.",
+      "expected_reference_clause_ids": {}, "forbidden_case_keys": ["wood-v-duff-gordon-1917"], "irrelevant_case_keys": ["wood-v-duff-gordon-1917"],
+      "source_url": "https://www.nycourts.gov/reporter/archives/wood_lucy.htm", "source_basis": "docs/research/litigation-2026-12-03/analogous/parent-review.json#wood-v-duff-gordon-1917; verified-sources/wood-v-duff-gordon-1917.txt",
+      "basis": "A revenue share and marketing vocabulary remain, but the text negates exclusivity, limits the share to self-introduced accounts, and disclaims a placement duty. The reviewed Wood clauses pair the exclusive agency and shared returns; reject this case as a conservative wording-retrieval match without making a legal finding."
+    },
+    {
+      "id": "wd_003", "anchor_id": "ex_101", "clause_type": "Exclusivity", "mechanism": "wood-exclusive-marketing-shared-returns", "polarity": "hard_negative", "group_id": "wood-exclusive-marketing-shared-returns", "split": "development", "judgment": "irrelevant",
+      "text": "The parties divide receipts equally only for orders already booked by the creator before this agreement. The representative is not authorized to endorse, advertise, or sell the creator's work, and may not contact prospective buyers on the creator's behalf.",
+      "expected_reference_clause_ids": {}, "forbidden_case_keys": ["wood-v-duff-gordon-1917"], "irrelevant_case_keys": ["wood-v-duff-gordon-1917"],
+      "source_url": "https://www.nycourts.gov/reporter/archives/wood_lucy.htm", "source_basis": "docs/research/litigation-2026-12-03/analogous/parent-review.json#wood-v-duff-gordon-1917; verified-sources/wood-v-duff-gordon-1917.txt",
+      "basis": "The shared amount concerns pre-existing orders, while the representative has no endorsement or marketing authority. Those subjects omit the exclusive placement grant tied to resulting shared returns in the reviewed Wood clauses; reject as a retrieval match, without deciding contract meaning."
+    },
+    {
+      "id": "wd_004", "anchor_id": "ex_101", "clause_type": "Exclusivity", "mechanism": "wood-exclusive-marketing-shared-returns", "polarity": "hard_negative", "group_id": "wood-exclusive-marketing-shared-returns", "split": "development", "judgment": "irrelevant",
+      "text": "The manager alone may issue invoices and collect payments for the designer's work; that administrative appointment gives no authority to arrange endorsements or solicit sales. The designer keeps all marketing income, and the manager is owed a fixed monthly fee rather than a portion of resulting proceeds.",
+      "expected_reference_clause_ids": {}, "forbidden_case_keys": ["wood-v-duff-gordon-1917"], "irrelevant_case_keys": ["wood-v-duff-gordon-1917"],
+      "source_url": "https://www.nycourts.gov/reporter/archives/wood_lucy.htm", "source_basis": "docs/research/litigation-2026-12-03/analogous/parent-review.json#wood-v-duff-gordon-1917; verified-sources/wood-v-duff-gordon-1917.txt",
+      "basis": "The sole appointment concerns invoicing and collection, not placing endorsements, and there is no shared marketing return. The reviewed Wood mechanism concerns exclusive commercial placement and shared returns; reject this administrative-role resemblance as a conservative retrieval match."
+    },
+    {
+      "id": "wd_005", "anchor_id": "ex_108", "clause_type": "Liquidated Damages", "mechanism": "jmd-revolving-facility-early-termination-maximum-commitment", "polarity": "positive", "group_id": "jmd-revolving-facility-early-termination-maximum-commitment", "split": "development", "judgment": "relevant",
+      "text": "If the borrower elects to close the revolving line before its current term ends, the lender may charge an exit amount equal to 1.4 percent of the facility's maximum commitment, whether or not advances then outstanding are lower.",
+      "expected_reference_clause_ids": {"jmd-holding-v-congress-financial-2005": [60047]}, "forbidden_case_keys": [], "irrelevant_case_keys": [],
+      "source_url": "https://www.nycourts.gov/reporter/files/bv/04NY3d.pdf#page=437", "source_basis": "docs/research/litigation-2026-12-03/analogous/parent-review.json#jmd-holding-v-congress-financial-2005; verified-sources/jmd-holding-v-congress-financial-2005.txt",
+      "basis": "This wording ties an early-close charge on a revolving facility to the maximum commitment, matching the reviewed JMD clause's fee category and calculation base. The source review does not establish a final net payment or a legal outcome for this draft."
+    },
+    {
+      "id": "wd_006", "anchor_id": "ex_108", "clause_type": "Liquidated Damages", "mechanism": "jmd-revolving-facility-early-termination-maximum-commitment", "polarity": "hard_negative", "group_id": "jmd-revolving-facility-early-termination-maximum-commitment", "split": "development", "judgment": "irrelevant",
+      "text": "The revolving facility's early-termination charge, if any, is computed solely as a percentage of principal actually outstanding on the termination date. The unused portion of the stated commitment is excluded from that calculation.",
+      "expected_reference_clause_ids": {}, "forbidden_case_keys": ["jmd-holding-v-congress-financial-2005"], "irrelevant_case_keys": ["jmd-holding-v-congress-financial-2005"],
+      "source_url": "https://www.nycourts.gov/reporter/files/bv/04NY3d.pdf#page=437", "source_basis": "docs/research/litigation-2026-12-03/analogous/parent-review.json#jmd-holding-v-congress-financial-2005; verified-sources/jmd-holding-v-congress-financial-2005.txt",
+      "basis": "Although facility and early-termination terms appear, this text expressly excludes the commitment base and uses only drawn principal. The reviewed JMD clause is identified as a percentage of maximum credit; reject the contrast as a conservative reference-clause match, without a penalty or enforceability judgment."
+    },
+    {
+      "id": "wd_007", "anchor_id": "ex_108", "clause_type": "Liquidated Damages", "mechanism": "jmd-revolving-facility-early-termination-maximum-commitment", "polarity": "hard_negative", "group_id": "jmd-revolving-facility-early-termination-maximum-commitment", "split": "development", "judgment": "irrelevant",
+      "text": "No termination premium is payable by the borrower if it ends the revolving line before maturity. A percentage charge applies only to each advance that remains unpaid after its scheduled due date, measured against that overdue advance.",
+      "expected_reference_clause_ids": {}, "forbidden_case_keys": ["jmd-holding-v-congress-financial-2005"], "irrelevant_case_keys": ["jmd-holding-v-congress-financial-2005"],
+      "source_url": "https://www.nycourts.gov/reporter/files/bv/04NY3d.pdf#page=437", "source_basis": "docs/research/litigation-2026-12-03/analogous/parent-review.json#jmd-holding-v-congress-financial-2005; verified-sources/jmd-holding-v-congress-financial-2005.txt",
+      "basis": "The text negates a borrower termination premium and places the percentage charge on overdue advances instead. The reviewed JMD clause is an early-termination fee based on the commitment; reject a match while making no assertion about the charge's legal character."
+    },
+    {
+      "id": "wd_008", "anchor_id": "ex_108", "clause_type": "Liquidated Damages", "mechanism": "jmd-revolving-facility-early-termination-maximum-commitment", "polarity": "hard_negative", "group_id": "jmd-revolving-facility-early-termination-maximum-commitment", "split": "development", "judgment": "irrelevant",
+      "text": "If the lender, rather than the borrower, elects to discontinue the revolving arrangement, the lender must credit the borrower 1.5 percent of the committed ceiling. No amount is charged to the borrower when the borrower chooses to end the facility.",
+      "expected_reference_clause_ids": {}, "forbidden_case_keys": ["jmd-holding-v-congress-financial-2005"], "irrelevant_case_keys": ["jmd-holding-v-congress-financial-2005"],
+      "source_url": "https://www.nycourts.gov/reporter/files/bv/04NY3d.pdf#page=437", "source_basis": "docs/research/litigation-2026-12-03/analogous/parent-review.json#jmd-holding-v-congress-financial-2005; verified-sources/jmd-holding-v-congress-financial-2005.txt",
+      "basis": "The percentage and commitment language remain, but the lender is the actor and the amount is a credit to the borrower; borrower-initiated termination carries no payment. The reviewed JMD clause is described as a charge for early termination; reject this role-and-trigger reversal as a conservative retrieval match."
+    },
+    {
+      "id": "wd_009", "anchor_id": "ex_105", "clause_type": "Anti-Assignment", "mechanism": "ppg-patent-license-statutory-merger", "polarity": "positive", "group_id": "ppg-patent-license-statutory-merger", "split": "development", "judgment": "relevant",
+      "text": "The license is granted to Meridian solely for use of the listed patents and may not pass to a successor without the owner's written consent. This restriction applies if Meridian combines with another corporation and the license would otherwise vest in the surviving entity by operation of law.",
+      "expected_reference_clause_ids": {"ppg-guardian-patent-license-statutory-merger": [59913]}, "forbidden_case_keys": [], "irrelevant_case_keys": [],
+      "source_url": "https://law.resource.org/pub/us/case/reporter/F2/597/597.F2d.1090.77-3167.77-3166.html", "source_basis": "docs/research/litigation-2026-12-03/analogous/parent-review.json#ppg-guardian-patent-license-statutory-merger; verified-sources/ppg-guardian-patent-license-statutory-merger.txt",
+      "basis": "A patent license, successor transfer restriction, merger, and operation-of-law trigger are all stated. These are the reviewed PPG mechanism's subject and transfer circumstances; no outcome or enforceability claim is made about this draft."
+    },
+    {
+      "id": "wd_010", "anchor_id": "ex_105", "clause_type": "Anti-Assignment", "mechanism": "ppg-patent-license-statutory-merger", "polarity": "hard_negative", "group_id": "ppg-patent-license-statutory-merger", "split": "development", "judgment": "irrelevant",
+      "text": "The trademark licensee may not transfer its brand-use permission to a surviving company after a merger unless the brand owner consents. This condition applies only to the trademark permission; no patent rights are licensed under this section.",
+      "expected_reference_clause_ids": {}, "forbidden_case_keys": ["ppg-guardian-patent-license-statutory-merger"], "irrelevant_case_keys": ["ppg-guardian-patent-license-statutory-merger"],
+      "source_url": "https://law.resource.org/pub/us/case/reporter/F2/597/597.F2d.1090.77-3167.77-3166.html", "source_basis": "docs/research/litigation-2026-12-03/analogous/parent-review.json#ppg-guardian-patent-license-statutory-merger; verified-sources/ppg-guardian-patent-license-statutory-merger.txt",
+      "basis": "Merger and consent vocabulary appear, but the text expressly concerns trademark permission and excludes patent rights. The reviewed PPG source is a patent-license comparison; reject on the recorded subject-matter mismatch as conservative retrieval, not as a legal conclusion."
+    },
+    {
+      "id": "wd_011", "anchor_id": "ex_105", "clause_type": "Anti-Assignment", "mechanism": "ppg-patent-license-statutory-merger", "polarity": "hard_negative", "group_id": "ppg-patent-license-statutory-merger", "split": "development", "judgment": "irrelevant",
+      "text": "Patent rights remain licensed to the named corporation. The surviving corporation will receive a separate license directly from the patent owner before any merger closes; it does not receive the named company's permission through the merger or by operation of law.",
+      "expected_reference_clause_ids": {}, "forbidden_case_keys": ["ppg-guardian-patent-license-statutory-merger"], "irrelevant_case_keys": ["ppg-guardian-patent-license-statutory-merger"],
+      "source_url": "https://law.resource.org/pub/us/case/reporter/F2/597/597.F2d.1090.77-3167.77-3166.html", "source_basis": "docs/research/litigation-2026-12-03/analogous/parent-review.json#ppg-guardian-patent-license-statutory-merger; verified-sources/ppg-guardian-patent-license-statutory-merger.txt",
+      "basis": "The successor receives a separate direct grant and the clause expressly excludes transfer through merger or operation of law. The reviewed PPG comparison concerns whether an existing license passes in the merger; reject the different grant path as a conservative reference match without a legal finding."
+    },
+    {
+      "id": "wd_012", "anchor_id": "ex_105", "clause_type": "Anti-Assignment", "mechanism": "ppg-patent-license-statutory-merger", "polarity": "hard_negative", "group_id": "ppg-patent-license-statutory-merger", "split": "development", "judgment": "irrelevant",
+      "text": "If the patent owner is absorbed into another company, the owner-side successor must continue honoring the license issued to the same, unchanged licensee. The clause says nothing about assignment of the licensee's rights or a transfer to a new licensee.",
+      "expected_reference_clause_ids": {}, "forbidden_case_keys": ["ppg-guardian-patent-license-statutory-merger"], "irrelevant_case_keys": ["ppg-guardian-patent-license-statutory-merger"],
+      "source_url": "https://law.resource.org/pub/us/case/reporter/F2/597/597.F2d.1090.77-3167.77-3166.html", "source_basis": "docs/research/litigation-2026-12-03/analogous/parent-review.json#ppg-guardian-patent-license-statutory-merger; verified-sources/ppg-guardian-patent-license-statutory-merger.txt",
+      "basis": "The merger changes the patent owner's identity while the licensee remains the same, and the text excludes a licensee-side transfer. The reviewed PPG comparison concerns license rights held by a merging licensee; reject the reversed party role as conservative retrieval relevance only."
+    }
+  ]
+}

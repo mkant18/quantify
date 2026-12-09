@@ -1,0 +1,445 @@
+{
+  "dev": {
+    "clause_typing|/score": {
+      "rows": 67,
+      "passed_rows": 56,
+      "label_passed_rows": 56,
+      "complete_judgment_rows": 67,
+      "incomplete_judgment_rows": 0,
+      "critical_error_rows": 0,
+      "groups": 16,
+      "passed_groups": 8,
+      "group_wilson_95": [
+        0.28,
+        0.72
+      ],
+      "case_counts": {
+        "expected": 0,
+        "relevant": 0,
+        "missing": 0,
+        "wrong_reference": 0,
+        "forbidden": 0,
+        "irrelevant": 0,
+        "unjudged": 0
+      }
+    },
+    "clause_typing|/analyze": {
+      "rows": 67,
+      "passed_rows": 55,
+      "label_passed_rows": 55,
+      "complete_judgment_rows": 67,
+      "incomplete_judgment_rows": 0,
+      "critical_error_rows": 0,
+      "groups": 16,
+      "passed_groups": 7,
+      "group_wilson_95": [
+        0.231,
+        0.6682
+      ],
+      "case_counts": {
+        "expected": 0,
+        "relevant": 0,
+        "missing": 0,
+        "wrong_reference": 0,
+        "forbidden": 0,
+        "irrelevant": 0,
+        "unjudged": 0
+      }
+    },
+    "indexed_precedent_lookup|/score": {
+      "rows": 13,
+      "passed_rows": 12,
+      "label_passed_rows": 12,
+      "complete_judgment_rows": 13,
+      "incomplete_judgment_rows": 0,
+      "critical_error_rows": 0,
+      "groups": 6,
+      "passed_groups": 5,
+      "group_wilson_95": [
+        0.4365,
+        0.9699
+      ],
+      "case_counts": {
+        "expected": 10,
+        "relevant": 9,
+        "missing": 1,
+        "wrong_reference": 0,
+        "forbidden": 0,
+        "irrelevant": 0,
+        "unjudged": 0
+      }
+    },
+    "indexed_precedent_lookup|/analyze": {
+      "rows": 13,
+      "passed_rows": 11,
+      "label_passed_rows": 12,
+      "complete_judgment_rows": 12,
+      "incomplete_judgment_rows": 1,
+      "critical_error_rows": 0,
+      "groups": 6,
+      "passed_groups": 4,
+      "group_wilson_95": [
+        0.3,
+        0.9032
+      ],
+      "case_counts": {
+        "expected": 10,
+        "relevant": 9,
+        "missing": 1,
+        "wrong_reference": 0,
+        "forbidden": 0,
+        "irrelevant": 0,
+        "unjudged": 1
+      }
+    },
+    "indexed_contract_lookup|/lookup": {
+      "rows": 13,
+      "passed_rows": 13,
+      "label_passed_rows": 13,
+      "complete_judgment_rows": 13,
+      "incomplete_judgment_rows": 0,
+      "critical_error_rows": 0,
+      "groups": 13,
+      "passed_groups": 13,
+      "group_wilson_95": [
+        0.7719,
+        1
+      ],
+      "case_counts": {
+        "expected": 0,
+        "relevant": 0,
+        "missing": 0,
+        "wrong_reference": 0,
+        "forbidden": 0,
+        "irrelevant": 0,
+        "unjudged": 0
+      }
+    },
+    "new_wording_retrieval|/score": {
+      "rows": 2,
+      "passed_rows": 1,
+      "label_passed_rows": 1,
+      "complete_judgment_rows": 2,
+      "incomplete_judgment_rows": 0,
+      "critical_error_rows": 0,
+      "groups": 2,
+      "passed_groups": 1,
+      "group_wilson_95": [
+        0.0945,
+        0.9055
+      ],
+      "case_counts": {
+        "expected": 1,
+        "relevant": 0,
+        "missing": 1,
+        "wrong_reference": 0,
+        "forbidden": 0,
+        "irrelevant": 0,
+        "unjudged": 0
+      }
+    },
+    "new_wording_retrieval|/analyze": {
+      "rows": 2,
+      "passed_rows": 1,
+      "label_passed_rows": 1,
+      "complete_judgment_rows": 2,
+      "incomplete_judgment_rows": 0,
+      "critical_error_rows": 0,
+      "groups": 2,
+      "passed_groups": 1,
+      "group_wilson_95": [
+        0.0945,
+        0.9055
+      ],
+      "case_counts": {
+        "expected": 1,
+        "relevant": 0,
+        "missing": 1,
+        "wrong_reference": 0,
+        "forbidden": 0,
+        "irrelevant": 0,
+        "unjudged": 0
+      }
+    }
+  },
+  "val": {
+    "clause_typing|/score": {
+      "rows": 16,
+      "passed_rows": 10,
+      "label_passed_rows": 10,
+      "complete_judgment_rows": 16,
+      "incomplete_judgment_rows": 0,
+      "critical_error_rows": 0,
+      "groups": 10,
+      "passed_groups": 6,
+      "group_wilson_95": [
+        0.3127,
+        0.8318
+      ],
+      "case_counts": {
+        "expected": 0,
+        "relevant": 0,
+        "missing": 0,
+        "wrong_reference": 0,
+        "forbidden": 0,
+        "irrelevant": 0,
+        "unjudged": 0
+      }
+    },
+    "clause_typing|/analyze": {
+      "rows": 16,
+      "passed_rows": 11,
+      "label_passed_rows": 11,
+      "complete_judgment_rows": 16,
+      "incomplete_judgment_rows": 0,
+      "critical_error_rows": 0,
+      "groups": 10,
+      "passed_groups": 6,
+      "group_wilson_95": [
+        0.3127,
+        0.8318
+      ],
+      "case_counts": {
+        "expected": 0,
+        "relevant": 0,
+        "missing": 0,
+        "wrong_reference": 0,
+        "forbidden": 0,
+        "irrelevant": 0,
+        "unjudged": 0
+      }
+    },
+    "indexed_precedent_lookup|/score": {
+      "rows": 6,
+      "passed_rows": 3,
+      "label_passed_rows": 3,
+      "complete_judgment_rows": 6,
+      "incomplete_judgment_rows": 0,
+      "critical_error_rows": 0,
+      "groups": 4,
+      "passed_groups": 2,
+      "group_wilson_95": [
+        0.15,
+        0.85
+      ],
+      "case_counts": {
+        "expected": 6,
+        "relevant": 2,
+        "missing": 4,
+        "wrong_reference": 0,
+        "forbidden": 0,
+        "irrelevant": 0,
+        "unjudged": 0
+      }
+    },
+    "indexed_precedent_lookup|/analyze": {
+      "rows": 6,
+      "passed_rows": 4,
+      "label_passed_rows": 4,
+      "complete_judgment_rows": 6,
+      "incomplete_judgment_rows": 0,
+      "critical_error_rows": 0,
+      "groups": 4,
+      "passed_groups": 2,
+      "group_wilson_95": [
+        0.15,
+        0.85
+      ],
+      "case_counts": {
+        "expected": 6,
+        "relevant": 3,
+        "missing": 3,
+        "wrong_reference": 0,
+        "forbidden": 0,
+        "irrelevant": 0,
+        "unjudged": 0
+      }
+    },
+    "indexed_contract_lookup|/lookup": {
+      "rows": 4,
+      "passed_rows": 4,
+      "label_passed_rows": 4,
+      "complete_judgment_rows": 4,
+      "incomplete_judgment_rows": 0,
+      "critical_error_rows": 0,
+      "groups": 3,
+      "passed_groups": 3,
+      "group_wilson_95": [
+        0.4385,
+        1
+      ],
+      "case_counts": {
+        "expected": 0,
+        "relevant": 0,
+        "missing": 0,
+        "wrong_reference": 0,
+        "forbidden": 0,
+        "irrelevant": 0,
+        "unjudged": 0
+      }
+    },
+    "new_wording_retrieval|/score": {
+      "rows": 2,
+      "passed_rows": 0,
+      "label_passed_rows": 0,
+      "complete_judgment_rows": 2,
+      "incomplete_judgment_rows": 0,
+      "critical_error_rows": 0,
+      "groups": 2,
+      "passed_groups": 0,
+      "group_wilson_95": [
+        0,
+        0.6576
+      ],
+      "case_counts": {
+        "expected": 2,
+        "relevant": 0,
+        "missing": 2,
+        "wrong_reference": 0,
+        "forbidden": 0,
+        "irrelevant": 0,
+        "unjudged": 0
+      }
+    },
+    "new_wording_retrieval|/analyze": {
+      "rows": 2,
+      "passed_rows": 0,
+      "label_passed_rows": 0,
+      "complete_judgment_rows": 2,
+      "incomplete_judgment_rows": 0,
+      "critical_error_rows": 0,
+      "groups": 2,
+      "passed_groups": 0,
+      "group_wilson_95": [
+        0,
+        0.6576
+      ],
+      "case_counts": {
+        "expected": 2,
+        "relevant": 0,
+        "missing": 2,
+        "wrong_reference": 0,
+        "forbidden": 0,
+        "irrelevant": 0,
+        "unjudged": 0
+      }
+    }
+  },
+  "test": {
+    "clause_typing|/score": {
+      "rows": 17,
+      "passed_rows": 14,
+      "label_passed_rows": 14,
+      "complete_judgment_rows": 17,
+      "incomplete_judgment_rows": 0,
+      "critical_error_rows": 0,
+      "groups": 9,
+      "passed_groups": 6,
+      "group_wilson_95": [
+        0.3542,
+        0.8794
+      ],
+      "case_counts": {
+        "expected": 0,
+        "relevant": 0,
+        "missing": 0,
+        "wrong_reference": 0,
+        "forbidden": 0,
+        "irrelevant": 0,
+        "unjudged": 0
+      }
+    },
+    "clause_typing|/analyze": {
+      "rows": 17,
+      "passed_rows": 14,
+      "label_passed_rows": 14,
+      "complete_judgment_rows": 17,
+      "incomplete_judgment_rows": 0,
+      "critical_error_rows": 0,
+      "groups": 9,
+      "passed_groups": 6,
+      "group_wilson_95": [
+        0.3542,
+        0.8794
+      ],
+      "case_counts": {
+        "expected": 0,
+        "relevant": 0,
+        "missing": 0,
+        "wrong_reference": 0,
+        "forbidden": 0,
+        "irrelevant": 0,
+        "unjudged": 0
+      }
+    },
+    "indexed_precedent_lookup|/score": {
+      "rows": 4,
+      "passed_rows": 4,
+      "label_passed_rows": 4,
+      "complete_judgment_rows": 4,
+      "incomplete_judgment_rows": 0,
+      "critical_error_rows": 0,
+      "groups": 3,
+      "passed_groups": 3,
+      "group_wilson_95": [
+        0.4385,
+        1
+      ],
+      "case_counts": {
+        "expected": 4,
+        "relevant": 4,
+        "missing": 0,
+        "wrong_reference": 0,
+        "forbidden": 0,
+        "irrelevant": 0,
+        "unjudged": 0
+      }
+    },
+    "indexed_precedent_lookup|/analyze": {
+      "rows": 4,
+      "passed_rows": 4,
+      "label_passed_rows": 4,
+      "complete_judgment_rows": 4,
+      "incomplete_judgment_rows": 0,
+      "critical_error_rows": 0,
+      "groups": 3,
+      "passed_groups": 3,
+      "group_wilson_95": [
+        0.4385,
+        1
+      ],
+      "case_counts": {
+        "expected": 4,
+        "relevant": 4,
+        "missing": 0,
+        "wrong_reference": 0,
+        "forbidden": 0,
+        "irrelevant": 0,
+        "unjudged": 0
+      }
+    },
+    "indexed_contract_lookup|/lookup": {
+      "rows": 4,
+      "passed_rows": 4,
+      "label_passed_rows": 4,
+      "complete_judgment_rows": 4,
+      "incomplete_judgment_rows": 0,
+      "critical_error_rows": 0,
+      "groups": 4,
+      "passed_groups": 4,
+      "group_wilson_95": [
+        0.5101,
+        1
+      ],
+      "case_counts": {
+        "expected": 0,
+        "relevant": 0,
+        "missing": 0,
+        "wrong_reference": 0,
+        "forbidden": 0,
+        "irrelevant": 0,
+        "unjudged": 0
+      }
+    }
+  }
+}

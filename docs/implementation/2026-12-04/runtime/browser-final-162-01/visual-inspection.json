@@ -1,0 +1,34 @@
+{
+  "scope": "static screenshot inspection plus captured real UI network and console; no computer use",
+  "browser_report_sha256": "15d87bb76fa308bd4c31f0f8b195cdb672ab132367874b85b3878a73554322ad",
+  "plan_sha256": "955a4adad2b1db0c836c6a94bba742c7d8b847a1fbc0a29336ea2c4c90f71ca3",
+  "observations": [
+    "Desktop and mobile Check show readable known $0.00 cost, source link, synthetic warning and not-separately-reviewed disclosure.",
+    "Desktop and mobile dense refusal show 33/32, no checked clauses, split guidance and known $0.00; source response supplies complete zero-cost accounting.",
+    "Mobile file-upload label wraps narrowly; no horizontal clipping observed in checked captures.",
+    "Natural full-page screenshots contain expanded long details; the downscaled full-page overview is not a substitute for viewport-level reading."
+  ],
+  "dom_scrollwidth_fits": {
+    "desktop-check": true,
+    "desktop-heading": true,
+    "desktop-dense": true,
+    "desktop-natural": true,
+    "mobile-check": true,
+    "mobile-heading": true,
+    "mobile-dense": true,
+    "mobile-natural": true
+  },
+  "screenshots": {
+    "desktop-check.png": "d915deccd2ddefa1fc0651c92088bbd2990838125974fafdf25f0a7725818a90",
+    "desktop-dense.png": "8422d269c5f188cabf2d73462ef923e19aeb1f462bb4ae5bc08e3b85e3dda282",
+    "desktop-heading.png": "6b091afa2daeb73343292ce5d5f1ecdddfa0f4d9025e9442a92f071938e3f76a",
+    "desktop-natural.png": "0a8b6d332fafab1873b6a93eb923aecaf429aa610b9c963f1343a2d95a871a40",
+    "mobile-check.png": "1d033a5961eaca1700340cc923159804da90f7f054d99eb9f0fabfbb36208ede",
+    "mobile-dense.png": "b1abf36f5d60e80f59ebb3aba4893c5d528ff2a5b3d30906a2f02800222ab419",
+    "mobile-heading.png": "ab695e29400c63b07bfbd7e6d06d413446c95930f58d80122fcbbf3e26b4874c",
+    "mobile-natural.png": "2cde51cea120fa8044c35629e3d528942cd762b4b52e43d3524408790b712a5a"
+  },
+  "console": "No page errors or requestfailed events; only console errors were expected 413 resource statuses in dense scenarios. Popup console not captured.",
+  "source_navigation": "Wood opinion returned HTTP 403 Cloudflare challenge desktop and mobile; access not established",
+  "partial_ui": "not verified; auxiliary server start rejected by automatic approval review"
+}

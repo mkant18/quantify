@@ -1,0 +1,32 @@
+........F....                                                            [100%]
+================================== FAILURES ===================================
+_ test_reviewed_mechanism_fallback_returns_one_scoped_case_with_global_margin _
+
+db = <psycopg.Connection [INTRANS] (host=localhost database=quantify) at 0x26fa271b650>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000026FA273F020>
+
+    def test_reviewed_mechanism_fallback_returns_one_scoped_case_with_global_margin(db, monkeypatch):
+        query, (clause_id, clause_text) = _published_license_fixture(db)
+        _published_clause(
+            db, case_key="runner-case", issue="runner issue", clause_type="Uncapped Liability"
+        )
+        repo, embedder = _local_mechanism_repo(db, monkeypatch, {"surviving corporation": 0.65, "runner issue": 0.60})
+        repo._encoder = _Encoder('Anti-Assignment')
+        repo._estimates = lambda: {1: {}}
+        repo.spend_cap_reached = lambda: False
+        from pipeline.link import patterns
+        embedder.query_texts.add(patterns.normalise(query))
+        monkeypatch.setattr(patterns, "match", lambda *args, **kwargs: None)
+        monkeypatch.setattr(main, "_repo", repo)
+    
+        response = TestClient(main.app).post("/score", json={"text": query})
+    
+>       assert response.status_code == 200, response.text
+E       AssertionError: {"detail":"A clause-type model is unavailable, so no type was guessed. Please try again later.","run_id":"8b18c5ef-915c-4432-9f6b-478933ae37af","plain":{"headline":"We could not check this text","text":"A service we rely on to read the text is not available right now, so nothing was guessed.","next":"Please try again in a few minutes."}}
+E       assert 503 == 200
+E        +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+api\tests\test_precedent_api.py:299: AssertionError
+=========================== short test summary info ===========================
+FAILED api/tests/test_precedent_api.py::test_reviewed_mechanism_fallback_returns_one_scoped_case_with_global_margin
+1 failed, 12 passed in 2.75s

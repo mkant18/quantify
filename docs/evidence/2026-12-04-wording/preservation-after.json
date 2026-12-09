@@ -1,0 +1,17 @@
+{
+  "baseline_root": "M:\\Coding_Projects\\quantify\\.worktrees\\audit-antigravity-tuning",
+  "baseline_head": "62ec8f9ea22e8cb3372dca76ea9252714443bceb",
+  "baseline_status": "",
+  "baseline_source_sha256": "6ff1ad87eb23cb7edf065be4cf180ed382fe73a2b91513cecd51852b70aa7ac0",
+  "candidate_head": "e355a47e1e3d955f1c6fba1df1efa2765581ead7",
+  "candidate_branch": "codex/improve-wording-retrieval",
+  "candidate_source_sha256": "db7fb366e30654240e6bc9585b12c59182503818f20c6b55ac123f56e2f40304",
+  "baseline_final_lock_sha256": "299e918aaad5ec1c615a6f2bf1c1856f2071f802cb07bff67c3deb2e39f3ef59",
+  "baseline_before_after_matching": {
+    "baseline_root": true,
+    "baseline_head": true,
+    "baseline_status": true,
+    "baseline_source_sha256": true,
+    "baseline_final_lock_sha256": true
+  }
+}

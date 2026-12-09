@@ -1,0 +1,1263 @@
+{
+  "cold": {
+    "attention": "sdpa",
+    "device": "cuda:0",
+    "dtype": "bfloat16",
+    "memory": [
+      {
+        "cuda_free_bytes": 15792603136,
+        "effective_free_bytes": 8221884416,
+        "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+        "nvsmi_free_bytes": 8221884416,
+        "peak_allocated_bytes": 0,
+        "peak_reserved_bytes": 0,
+        "phase": "before_load",
+        "required_free_bytes": 7516192768,
+        "reserved_bytes": 0,
+        "safe": true,
+        "total_bytes": 17170956288
+      },
+      {
+        "cuda_free_bytes": 11350835200,
+        "effective_free_bytes": 3825205248,
+        "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+        "nvsmi_free_bytes": 3825205248,
+        "peak_allocated_bytes": 4374663680,
+        "peak_reserved_bytes": 4397727744,
+        "phase": "after_load",
+        "required_free_bytes": 2147483648,
+        "reserved_bytes": 4397727744,
+        "safe": true,
+        "total_bytes": 17170956288
+      }
+    ],
+    "torch_cuda": "12.6",
+    "torch_interop_threads": 8,
+    "torch_threads": 4,
+    "wall_s": 3.9430243999813683
+  },
+  "decode_steps": 0,
+  "manifest_sha256": "2cf18b0354df917edd79636b5b48b02984be868e5a41b19867614054ac6432bc",
+  "metadata_sha256": "7c90e570ec3df57b16bed1220a065aee3afda3d8aa071f6f397cc83a043b2e3f",
+  "state": "passed_prefill_only",
+  "timed": {
+    "12": [
+      {
+        "completed": 12,
+        "mask_lengths": [
+          [
+            941,
+            699
+          ],
+          [
+            701,
+            704
+          ],
+          [
+            685,
+            682
+          ],
+          [
+            922,
+            821
+          ],
+          [
+            771,
+            732
+          ],
+          [
+            724,
+            680
+          ]
+        ],
+        "memory": [
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3795845120,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3795845120,
+            "peak_allocated_bytes": 3449684992,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "before_forward",
+            "required_free_bytes": 3114270720,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3795845120,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3795845120,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3795845120,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3795845120,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "before_forward",
+            "required_free_bytes": 3114270720,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3795845120,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3795845120,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3795845120,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3795845120,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "before_forward",
+            "required_free_bytes": 3114270720,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3795845120,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3795845120,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3795845120,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3795845120,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "before_forward",
+            "required_free_bytes": 3114270720,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3795845120,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3795845120,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3795845120,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3795845120,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "before_forward",
+            "required_free_bytes": 3114270720,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3795845120,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3795845120,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3795845120,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3795845120,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "before_forward",
+            "required_free_bytes": 3114270720,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3795845120,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3795845120,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          }
+        ],
+        "model_forward_s": [
+          0.08852080002543516,
+          0.06554459998733364,
+          0.06693279999308288,
+          0.09551260000444017,
+          0.08317719999467954,
+          0.07004069999675266
+        ],
+        "peak_working_set_bytes": 2694889472,
+        "rss_bytes": 1411969024,
+        "wall_s": 1.1952616999915335
+      },
+      {
+        "completed": 12,
+        "mask_lengths": [
+          [
+            941,
+            699
+          ],
+          [
+            701,
+            704
+          ],
+          [
+            685,
+            682
+          ],
+          [
+            922,
+            821
+          ],
+          [
+            771,
+            732
+          ],
+          [
+            724,
+            680
+          ]
+        ],
+        "memory": [
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3795845120,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3795845120,
+            "peak_allocated_bytes": 3449684992,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "before_forward",
+            "required_free_bytes": 3114270720,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3795845120,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3795845120,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3795845120,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3795845120,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "before_forward",
+            "required_free_bytes": 3114270720,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3795845120,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3795845120,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3795845120,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3795845120,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "before_forward",
+            "required_free_bytes": 3114270720,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3795845120,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3795845120,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3795845120,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3795845120,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "before_forward",
+            "required_free_bytes": 3114270720,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3795845120,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3795845120,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3797942272,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3797942272,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "before_forward",
+            "required_free_bytes": 3114270720,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3797942272,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3797942272,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3797942272,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3797942272,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "before_forward",
+            "required_free_bytes": 3114270720,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3797942272,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3797942272,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          }
+        ],
+        "model_forward_s": [
+          0.0890308000089135,
+          0.06622320000315085,
+          0.06612910001422279,
+          0.09095140002318658,
+          0.07551949998014607,
+          0.0742090999847278
+        ],
+        "peak_working_set_bytes": 2694889472,
+        "rss_bytes": 1411973120,
+        "wall_s": 1.204536899982486
+      },
+      {
+        "completed": 12,
+        "mask_lengths": [
+          [
+            941,
+            699
+          ],
+          [
+            701,
+            704
+          ],
+          [
+            685,
+            682
+          ],
+          [
+            922,
+            821
+          ],
+          [
+            771,
+            732
+          ],
+          [
+            724,
+            680
+          ]
+        ],
+        "memory": [
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3796893696,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3796893696,
+            "peak_allocated_bytes": 3449684992,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "before_forward",
+            "required_free_bytes": 3114270720,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3796893696,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3796893696,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3796893696,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3796893696,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "before_forward",
+            "required_free_bytes": 3114270720,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3835691008,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3835691008,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3856662528,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3856662528,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "before_forward",
+            "required_free_bytes": 3114270720,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3856662528,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3856662528,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3866099712,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3866099712,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "before_forward",
+            "required_free_bytes": 3114270720,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3866099712,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3866099712,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3867148288,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3867148288,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "before_forward",
+            "required_free_bytes": 3114270720,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3876585472,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3876585472,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3880779776,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3880779776,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "before_forward",
+            "required_free_bytes": 3114270720,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3880779776,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3880779776,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          }
+        ],
+        "model_forward_s": [
+          0.09416659999988042,
+          0.07057500001974404,
+          0.06872999999905005,
+          0.09016890000202693,
+          0.08050359998014756,
+          0.07438520001596771
+        ],
+        "peak_working_set_bytes": 2694889472,
+        "rss_bytes": 1411973120,
+        "wall_s": 1.1778083999815863
+      }
+    ],
+    "6": [
+      {
+        "completed": 6,
+        "mask_lengths": [
+          [
+            941,
+            699
+          ],
+          [
+            701,
+            704
+          ],
+          [
+            685,
+            682
+          ]
+        ],
+        "memory": [
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3840933888,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3840933888,
+            "peak_allocated_bytes": 3449684992,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "before_forward",
+            "required_free_bytes": 3114270720,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3846176768,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3846176768,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3846176768,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3846176768,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "before_forward",
+            "required_free_bytes": 3114270720,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3854565376,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3854565376,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3854565376,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3854565376,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "before_forward",
+            "required_free_bytes": 3114270720,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3868196864,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3868196864,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          }
+        ],
+        "model_forward_s": [
+          0.08491700000013225,
+          0.06632149999495596,
+          0.06190900001092814
+        ],
+        "peak_working_set_bytes": 2694889472,
+        "rss_bytes": 1411878912,
+        "wall_s": 0.5601305000018328
+      },
+      {
+        "completed": 6,
+        "mask_lengths": [
+          [
+            941,
+            699
+          ],
+          [
+            701,
+            704
+          ],
+          [
+            685,
+            682
+          ]
+        ],
+        "memory": [
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3786407936,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3786407936,
+            "peak_allocated_bytes": 3449684992,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "before_forward",
+            "required_free_bytes": 3114270720,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3807379456,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3807379456,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3807379456,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3807379456,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "before_forward",
+            "required_free_bytes": 3114270720,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3803185152,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3803185152,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3803185152,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3803185152,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "before_forward",
+            "required_free_bytes": 3114270720,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3794796544,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3794796544,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          }
+        ],
+        "model_forward_s": [
+          0.09500080000725575,
+          0.06946900000912137,
+          0.06715640000766143
+        ],
+        "peak_working_set_bytes": 2694889472,
+        "rss_bytes": 1411891200,
+        "wall_s": 0.6215317000169307
+      },
+      {
+        "completed": 6,
+        "mask_lengths": [
+          [
+            941,
+            699
+          ],
+          [
+            701,
+            704
+          ],
+          [
+            685,
+            682
+          ]
+        ],
+        "memory": [
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3794796544,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3794796544,
+            "peak_allocated_bytes": 3449684992,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "before_forward",
+            "required_free_bytes": 3114270720,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3794796544,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3794796544,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3794796544,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3794796544,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "before_forward",
+            "required_free_bytes": 3114270720,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3794796544,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3794796544,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3794796544,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3794796544,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "before_forward",
+            "required_free_bytes": 3114270720,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          },
+          {
+            "cuda_free_bytes": 11329863680,
+            "effective_free_bytes": 3794796544,
+            "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+            "nvsmi_free_bytes": 3794796544,
+            "peak_allocated_bytes": 3768521216,
+            "peak_reserved_bytes": 4401922048,
+            "phase": "after_forward",
+            "required_free_bytes": 2147483648,
+            "reserved_bytes": 4401922048,
+            "safe": true,
+            "total_bytes": 17170956288
+          }
+        ],
+        "model_forward_s": [
+          0.0910781999991741,
+          0.06527099999948405,
+          0.06590849999338388
+        ],
+        "peak_working_set_bytes": 2694889472,
+        "rss_bytes": 1411895296,
+        "wall_s": 0.5905656999966595
+      }
+    ]
+  },
+  "warmup": {
+    "12": {
+      "completed": 12,
+      "mask_lengths": [
+        [
+          941,
+          699
+        ],
+        [
+          701,
+          704
+        ],
+        [
+          685,
+          682
+        ],
+        [
+          922,
+          821
+        ],
+        [
+          771,
+          732
+        ],
+        [
+          724,
+          680
+        ]
+      ],
+      "memory": [
+        {
+          "cuda_free_bytes": 11329863680,
+          "effective_free_bytes": 3794796544,
+          "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 3794796544,
+          "peak_allocated_bytes": 3449684992,
+          "peak_reserved_bytes": 4401922048,
+          "phase": "before_forward",
+          "required_free_bytes": 3114270720,
+          "reserved_bytes": 4401922048,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 11329863680,
+          "effective_free_bytes": 3794796544,
+          "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 3794796544,
+          "peak_allocated_bytes": 3768521216,
+          "peak_reserved_bytes": 4401922048,
+          "phase": "after_forward",
+          "required_free_bytes": 2147483648,
+          "reserved_bytes": 4401922048,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 11329863680,
+          "effective_free_bytes": 3794796544,
+          "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 3794796544,
+          "peak_allocated_bytes": 3768521216,
+          "peak_reserved_bytes": 4401922048,
+          "phase": "before_forward",
+          "required_free_bytes": 3114270720,
+          "reserved_bytes": 4401922048,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 11329863680,
+          "effective_free_bytes": 3794796544,
+          "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 3794796544,
+          "peak_allocated_bytes": 3768521216,
+          "peak_reserved_bytes": 4401922048,
+          "phase": "after_forward",
+          "required_free_bytes": 2147483648,
+          "reserved_bytes": 4401922048,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 11329863680,
+          "effective_free_bytes": 3794796544,
+          "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 3794796544,
+          "peak_allocated_bytes": 3768521216,
+          "peak_reserved_bytes": 4401922048,
+          "phase": "before_forward",
+          "required_free_bytes": 3114270720,
+          "reserved_bytes": 4401922048,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 11329863680,
+          "effective_free_bytes": 3794796544,
+          "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 3794796544,
+          "peak_allocated_bytes": 3768521216,
+          "peak_reserved_bytes": 4401922048,
+          "phase": "after_forward",
+          "required_free_bytes": 2147483648,
+          "reserved_bytes": 4401922048,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 11329863680,
+          "effective_free_bytes": 3794796544,
+          "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 3794796544,
+          "peak_allocated_bytes": 3768521216,
+          "peak_reserved_bytes": 4401922048,
+          "phase": "before_forward",
+          "required_free_bytes": 3114270720,
+          "reserved_bytes": 4401922048,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 11329863680,
+          "effective_free_bytes": 3794796544,
+          "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 3794796544,
+          "peak_allocated_bytes": 3768521216,
+          "peak_reserved_bytes": 4401922048,
+          "phase": "after_forward",
+          "required_free_bytes": 2147483648,
+          "reserved_bytes": 4401922048,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 11329863680,
+          "effective_free_bytes": 3794796544,
+          "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 3794796544,
+          "peak_allocated_bytes": 3768521216,
+          "peak_reserved_bytes": 4401922048,
+          "phase": "before_forward",
+          "required_free_bytes": 3114270720,
+          "reserved_bytes": 4401922048,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 11329863680,
+          "effective_free_bytes": 3795845120,
+          "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 3795845120,
+          "peak_allocated_bytes": 3768521216,
+          "peak_reserved_bytes": 4401922048,
+          "phase": "after_forward",
+          "required_free_bytes": 2147483648,
+          "reserved_bytes": 4401922048,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 11329863680,
+          "effective_free_bytes": 3795845120,
+          "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 3795845120,
+          "peak_allocated_bytes": 3768521216,
+          "peak_reserved_bytes": 4401922048,
+          "phase": "before_forward",
+          "required_free_bytes": 3114270720,
+          "reserved_bytes": 4401922048,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 11329863680,
+          "effective_free_bytes": 3795845120,
+          "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 3795845120,
+          "peak_allocated_bytes": 3768521216,
+          "peak_reserved_bytes": 4401922048,
+          "phase": "after_forward",
+          "required_free_bytes": 2147483648,
+          "reserved_bytes": 4401922048,
+          "safe": true,
+          "total_bytes": 17170956288
+        }
+      ],
+      "model_forward_s": [
+        0.08756399998674169,
+        0.06601760000921786,
+        0.06550660001812503,
+        0.08647270000074059,
+        0.0755219999991823,
+        0.07079369999701157
+      ],
+      "peak_working_set_bytes": 2694889472,
+      "rss_bytes": 1411952640,
+      "wall_s": 1.1545047999825329
+    },
+    "6": {
+      "completed": 6,
+      "mask_lengths": [
+        [
+          941,
+          699
+        ],
+        [
+          701,
+          704
+        ],
+        [
+          685,
+          682
+        ]
+      ],
+      "memory": [
+        {
+          "cuda_free_bytes": 11350835200,
+          "effective_free_bytes": 3825205248,
+          "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 3825205248,
+          "peak_allocated_bytes": 3441165312,
+          "peak_reserved_bytes": 4397727744,
+          "phase": "before_forward",
+          "required_free_bytes": 3118465024,
+          "reserved_bytes": 4397727744,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 11329863680,
+          "effective_free_bytes": 3819962368,
+          "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 3819962368,
+          "peak_allocated_bytes": 3768521216,
+          "peak_reserved_bytes": 4401922048,
+          "phase": "after_forward",
+          "required_free_bytes": 2147483648,
+          "reserved_bytes": 4401922048,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 11329863680,
+          "effective_free_bytes": 3834642432,
+          "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 3834642432,
+          "peak_allocated_bytes": 3768521216,
+          "peak_reserved_bytes": 4401922048,
+          "phase": "before_forward",
+          "required_free_bytes": 3114270720,
+          "reserved_bytes": 4401922048,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 11329863680,
+          "effective_free_bytes": 3834642432,
+          "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 3834642432,
+          "peak_allocated_bytes": 3768521216,
+          "peak_reserved_bytes": 4401922048,
+          "phase": "after_forward",
+          "required_free_bytes": 2147483648,
+          "reserved_bytes": 4401922048,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 11329863680,
+          "effective_free_bytes": 3837788160,
+          "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 3837788160,
+          "peak_allocated_bytes": 3768521216,
+          "peak_reserved_bytes": 4401922048,
+          "phase": "before_forward",
+          "required_free_bytes": 3114270720,
+          "reserved_bytes": 4401922048,
+          "safe": true,
+          "total_bytes": 17170956288
+        },
+        {
+          "cuda_free_bytes": 11329863680,
+          "effective_free_bytes": 3840933888,
+          "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 3840933888,
+          "peak_allocated_bytes": 3768521216,
+          "peak_reserved_bytes": 4401922048,
+          "phase": "after_forward",
+          "required_free_bytes": 2147483648,
+          "reserved_bytes": 4401922048,
+          "safe": true,
+          "total_bytes": 17170956288
+        }
+      ],
+      "model_forward_s": [
+        1.1944768000103068,
+        0.06922299999860115,
+        0.06575619999784976
+      ],
+      "peak_working_set_bytes": 2694889472,
+      "rss_bytes": 1411846144,
+      "wall_s": 1.7322605000226758
+    }
+  }
+}

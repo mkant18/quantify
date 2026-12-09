@@ -1,0 +1,3090 @@
+{
+  "split": "dev",
+  "tag": "baseline",
+  "summary": {
+    "split": "dev",
+    "tag": "baseline",
+    "total_examples": 100,
+    "independent_groups": 39,
+    "clause_typing_embedding": {
+      "demo_positives_n": 28,
+      "demo_positives_exact_type_tp": 21,
+      "demo_positives_recall": 0.75,
+      "demo_positives_wilson_95": [
+        0.5664,
+        0.8732
+      ],
+      "pure_abstain_n": 26,
+      "pure_abstain_correct": 23,
+      "pure_false_flags": 3,
+      "pure_abstain_acc": 0.8846,
+      "force_majeure_n": 3,
+      "force_majeure_abstain_ok": 3
+    },
+    "fallbacks": {
+      "type_only_demo_tp": 21,
+      "type_only_demo_n": 28,
+      "keyword_demo_tp": 11,
+      "keyword_demo_n": 28,
+      "keyword_abstain_false_flags": 2,
+      "keyword_abstain_n": 26
+    },
+    "precedent_retrieval": {
+      "published_n": 10,
+      "published_hits": 0,
+      "published_recall": 0.0,
+      "published_wilson_95": [
+        0.0,
+        0.2775
+      ],
+      "relationship_distinction_ok": 0,
+      "rejected_withheld_n": 5,
+      "rejected_withheld_false_positives": 0
+    },
+    "contract_evidence": {
+      "verified_n": 5,
+      "verified_ok": 0,
+      "non_verified_n": 8,
+      "non_verified_ok": 0
+    },
+    "latency_avg_ms": 87.4,
+    "total_spend_usd": 0.0
+  },
+  "examples": [
+    {
+      "id": "ex_001",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:35",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Cap On Liability",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Cap On Liability",
+        "abstain_reason": null,
+        "similarity": 0.837,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.942,
+        "precedent_case_keys": [],
+        "plain_headline": "Cap on liability"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Cap On Liability"
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 708.1,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_002",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:39",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Cap On Liability",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Cap On Liability",
+        "abstain_reason": null,
+        "similarity": 0.782,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.648,
+        "precedent_case_keys": [],
+        "plain_headline": "Cap on liability"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Cap On Liability"
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 190.6,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_004",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:85",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Cap On Liability",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Cap On Liability",
+        "abstain_reason": null,
+        "similarity": 0.857,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.924,
+        "precedent_case_keys": [],
+        "plain_headline": "Cap on liability"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Cap On Liability"
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 106.4,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_005",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:88",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Cap On Liability",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Uncapped Liability",
+        "abstain_reason": null,
+        "similarity": 0.825,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.527,
+        "precedent_case_keys": [],
+        "plain_headline": "Uncapped liability"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Uncapped Liability"
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 144.1,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_007",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:97",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Cap On Liability",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Uncapped Liability",
+        "abstain_reason": null,
+        "similarity": 0.85,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.581,
+        "precedent_case_keys": [],
+        "plain_headline": "Uncapped liability"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Uncapped Liability"
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 134.1,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_017",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:17",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Termination For Convenience",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Termination For Convenience",
+        "abstain_reason": null,
+        "similarity": 0.823,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.959,
+        "precedent_case_keys": [],
+        "plain_headline": "Termination for convenience"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Termination For Convenience"
+        },
+        "keyword": {
+          "matched": true,
+          "clause_type": "Termination For Convenience"
+        }
+      },
+      "latency_ms": 97.2,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_018",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:35",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Termination For Convenience",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Termination For Convenience",
+        "abstain_reason": null,
+        "similarity": 0.813,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.958,
+        "precedent_case_keys": [],
+        "plain_headline": "Termination for convenience"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Termination For Convenience"
+        },
+        "keyword": {
+          "matched": true,
+          "clause_type": "Termination For Convenience"
+        }
+      },
+      "latency_ms": 94.4,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_019",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:39",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Termination For Convenience",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Liquidated Damages",
+        "abstain_reason": null,
+        "similarity": 0.791,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.806,
+        "precedent_case_keys": [],
+        "plain_headline": "Liquidated damages"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Liquidated Damages"
+        },
+        "keyword": {
+          "matched": true,
+          "clause_type": "Termination For Convenience"
+        }
+      },
+      "latency_ms": 87.4,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_022",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:85",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Termination For Convenience",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Termination For Convenience",
+        "abstain_reason": null,
+        "similarity": 0.83,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.957,
+        "precedent_case_keys": [],
+        "plain_headline": "Termination for convenience"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Termination For Convenience"
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 88.8,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_023",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:88",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Termination For Convenience",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Termination For Convenience",
+        "abstain_reason": null,
+        "similarity": 0.907,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.959,
+        "precedent_case_keys": [],
+        "plain_headline": "Termination for convenience"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Termination For Convenience"
+        },
+        "keyword": {
+          "matched": true,
+          "clause_type": "Termination For Convenience"
+        }
+      },
+      "latency_ms": 98.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_025",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "analogous_comp_12",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Non-Compete",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Non-Compete",
+        "abstain_reason": null,
+        "similarity": 0.879,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.72,
+        "precedent_case_keys": [],
+        "plain_headline": "Non-compete"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Non-Compete"
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 99.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_026",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:35",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Non-Compete",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Non-Compete",
+        "abstain_reason": null,
+        "similarity": 0.635,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.486,
+        "precedent_case_keys": [],
+        "plain_headline": "Non-compete"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Non-Compete"
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 102.7,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_027",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:39",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Non-Compete",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Non-Compete",
+        "abstain_reason": null,
+        "similarity": 0.67,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.879,
+        "precedent_case_keys": [],
+        "plain_headline": "Non-compete"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Non-Compete"
+        },
+        "keyword": {
+          "matched": true,
+          "clause_type": "Termination For Convenience"
+        }
+      },
+      "latency_ms": 86.3,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_032",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:170",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Non-Compete",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 125.1,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_033",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:5",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Exclusivity",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Exclusivity",
+        "abstain_reason": null,
+        "similarity": 0.886,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.889,
+        "precedent_case_keys": [],
+        "plain_headline": "Exclusivity"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Exclusivity"
+        },
+        "keyword": {
+          "matched": true,
+          "clause_type": "Exclusivity"
+        }
+      },
+      "latency_ms": 90.9,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_034",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "analogous_comp_12",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Exclusivity",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Exclusivity",
+        "abstain_reason": null,
+        "similarity": 0.774,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.65,
+        "precedent_case_keys": [],
+        "plain_headline": "Exclusivity"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Exclusivity"
+        },
+        "keyword": {
+          "matched": true,
+          "clause_type": "Exclusivity"
+        }
+      },
+      "latency_ms": 107.1,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_035",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:23",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Exclusivity",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Exclusivity",
+        "abstain_reason": null,
+        "similarity": 0.795,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.646,
+        "precedent_case_keys": [],
+        "plain_headline": "Exclusivity"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Exclusivity"
+        },
+        "keyword": {
+          "matched": true,
+          "clause_type": "Exclusivity"
+        }
+      },
+      "latency_ms": 148.1,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_036",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:88",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Exclusivity",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 103.7,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_038",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:97",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Exclusivity",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Exclusivity",
+        "abstain_reason": null,
+        "similarity": 0.913,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.903,
+        "precedent_case_keys": [],
+        "plain_headline": "Exclusivity"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Exclusivity"
+        },
+        "keyword": {
+          "matched": true,
+          "clause_type": "Exclusivity"
+        }
+      },
+      "latency_ms": 85.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_041",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:35",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Liquidated Damages",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Liquidated Damages",
+        "abstain_reason": null,
+        "similarity": 0.697,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.817,
+        "precedent_case_keys": [],
+        "plain_headline": "Liquidated damages"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Liquidated Damages"
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 88.4,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_042",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:39",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Liquidated Damages",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Liquidated Damages",
+        "abstain_reason": null,
+        "similarity": 0.74,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.829,
+        "precedent_case_keys": [],
+        "plain_headline": "Liquidated damages"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Liquidated Damages"
+        },
+        "keyword": {
+          "matched": true,
+          "clause_type": "Liquidated Damages"
+        }
+      },
+      "latency_ms": 95.4,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_045",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:170",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Liquidated Damages",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Liquidated Damages",
+        "abstain_reason": null,
+        "similarity": 0.682,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.314,
+        "precedent_case_keys": [],
+        "plain_headline": "Liquidated damages"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Liquidated Damages"
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 49.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_048",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:193",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Liquidated Damages",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Change Of Control",
+        "abstain_reason": null,
+        "similarity": 0.561,
+        "unusual_wording": true,
+        "matching_method": "embedding",
+        "encoder_score": 0.376,
+        "precedent_case_keys": [],
+        "plain_headline": "Change of control"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Change Of Control"
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 84.6,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_049",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:35",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Change Of Control",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 95.4,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_051",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:88",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Change Of Control",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Change Of Control",
+        "abstain_reason": null,
+        "similarity": 0.946,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.92,
+        "precedent_case_keys": [],
+        "plain_headline": "Change of control"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Change Of Control"
+        },
+        "keyword": {
+          "matched": true,
+          "clause_type": "Termination For Convenience"
+        }
+      },
+      "latency_ms": 84.3,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_053",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:95",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Change Of Control",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Change Of Control",
+        "abstain_reason": null,
+        "similarity": 0.614,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.331,
+        "precedent_case_keys": [],
+        "plain_headline": "Change of control"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Change Of Control"
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 83.2,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_057",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:5",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Anti-Assignment",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Change Of Control",
+        "abstain_reason": null,
+        "similarity": 0.662,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.639,
+        "precedent_case_keys": [],
+        "plain_headline": "Change of control"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Change Of Control"
+        },
+        "keyword": {
+          "matched": true,
+          "clause_type": "Termination For Convenience"
+        }
+      },
+      "latency_ms": 100.7,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_058",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "analogous_comp_12",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Anti-Assignment",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 80.8,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_060",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:5",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Minimum Commitment",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": true,
+          "clause_type": "Exclusivity"
+        }
+      },
+      "latency_ms": 84.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_061",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "analogous_comp_12",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Minimum Commitment",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": true,
+          "clause_type": "Exclusivity"
+        }
+      },
+      "latency_ms": 94.4,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_062",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:35",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Minimum Commitment",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 88.1,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_063",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:5",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Warranty Duration",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 103.3,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_064",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:7",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Warranty Duration",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 80.3,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_066",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:35",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Non-Transferable License",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 95.7,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_068",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:88",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Non-Transferable License",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": true,
+          "clause_type": "Exclusivity"
+        }
+      },
+      "latency_ms": 91.8,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_069",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:5",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Rofr/Rofo/Rofn",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Exclusivity",
+        "abstain_reason": null,
+        "similarity": 0.771,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.568,
+        "precedent_case_keys": [],
+        "plain_headline": "Exclusivity"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Exclusivity"
+        },
+        "keyword": {
+          "matched": true,
+          "clause_type": "Exclusivity"
+        }
+      },
+      "latency_ms": 94.7,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_070",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:35",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Rofr/Rofo/Rofn",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": true,
+          "clause_type": "Termination For Convenience"
+        }
+      },
+      "latency_ms": 81.4,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_072",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:17",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Revenue/Profit Sharing",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 80.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_074",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:23",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Revenue/Profit Sharing",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 84.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_075",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:5",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Renewal Term",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Termination For Convenience",
+        "abstain_reason": null,
+        "similarity": 0.629,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.688,
+        "precedent_case_keys": [],
+        "plain_headline": "Termination for convenience"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Termination For Convenience"
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 92.4,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_077",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:35",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Renewal Term",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 80.3,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_078",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:5",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Post-Termination Services",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 91.9,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_079",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:35",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Post-Termination Services",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": true,
+          "clause_type": "Termination For Convenience"
+        }
+      },
+      "latency_ms": 83.4,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_080",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:39",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Post-Termination Services",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 99.4,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_081",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "severability",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 95.5,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_082",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "severability",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 98.8,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_083",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "severability",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 119.5,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_084",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "entire_agreement",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 83.4,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_085",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "entire_agreement",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 94.6,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_086",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "entire_agreement",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 99.1,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_087",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "notices",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": true,
+          "clause_type": "Termination For Convenience"
+        }
+      },
+      "latency_ms": 87.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_088",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "notices",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 83.6,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_089",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "notices",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": true,
+          "clause_type": "Termination For Convenience"
+        }
+      },
+      "latency_ms": 95.1,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_090",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "waiver",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Cap On Liability",
+        "abstain_reason": null,
+        "similarity": 0.564,
+        "unusual_wording": true,
+        "matching_method": "embedding",
+        "encoder_score": 0.442,
+        "precedent_case_keys": [],
+        "plain_headline": "Cap on liability"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Cap On Liability"
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 85.5,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_091",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "waiver",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Cap On Liability",
+        "abstain_reason": null,
+        "similarity": 0.662,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.678,
+        "precedent_case_keys": [],
+        "plain_headline": "Cap on liability"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Cap On Liability"
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 84.9,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_092",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "waiver",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 89.7,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_093",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "headings",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 82.8,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_094",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "headings",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 103.5,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_095",
+      "task": "clause_typing_and_matching",
+      "subtask": "out_of_scope_cuad_abstain",
+      "group_id": "cuad_contract:5",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Governing Law",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 83.3,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_096",
+      "task": "clause_typing_and_matching",
+      "subtask": "out_of_scope_cuad_abstain",
+      "group_id": "cuad_contract:7",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Governing Law",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 87.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_097",
+      "task": "clause_typing_and_matching",
+      "subtask": "out_of_scope_cuad_abstain",
+      "group_id": "analogous_comp_12",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Governing Law",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 83.4,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_098",
+      "task": "clause_typing_and_matching",
+      "subtask": "out_of_scope_cuad_abstain",
+      "group_id": "cuad_contract:7",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Parties",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 95.7,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_099",
+      "task": "clause_typing_and_matching",
+      "subtask": "out_of_scope_cuad_abstain",
+      "group_id": "cuad_contract:23",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Parties",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Cap On Liability",
+        "abstain_reason": null,
+        "similarity": 0.435,
+        "unusual_wording": true,
+        "matching_method": "embedding",
+        "encoder_score": 0.095,
+        "precedent_case_keys": [],
+        "plain_headline": "Cap on liability"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Cap On Liability"
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 94.4,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_100",
+      "task": "clause_typing_and_matching",
+      "subtask": "out_of_scope_cuad_abstain",
+      "group_id": "cuad_contract:35",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Parties",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 93.7,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_101",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_12",
+      "expected": {
+        "clause_type": "Exclusivity",
+        "expected_case_keys": [
+          "wood-v-duff-gordon-1917"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Exclusivity",
+        "precedent_case_keys": [],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 83.7,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_102",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_12",
+      "expected": {
+        "clause_type": "Exclusivity",
+        "expected_case_keys": [
+          "wood-v-duff-gordon-1917"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Exclusivity",
+        "precedent_case_keys": [],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 84.2,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_107",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_7",
+      "expected": {
+        "clause_type": "Cap On Liability",
+        "expected_case_keys": [
+          "metropolitan-life-v-noble-lowndes-1994"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Cap On Liability",
+        "precedent_case_keys": [],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 84.2,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_111",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_5",
+      "expected": {
+        "clause_type": "Minimum Commitment",
+        "expected_case_keys": [
+          "kamco-supply-v-on-the-right-track-2017"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "precedent_case_keys": [],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 81.8,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_112",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_5",
+      "expected": {
+        "clause_type": "Uncapped Liability",
+        "expected_case_keys": [
+          "sommer-v-federal-signal-1992"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Uncapped Liability",
+        "precedent_case_keys": [],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 89.7,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_113",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_3",
+      "expected": {
+        "clause_type": "Anti-Assignment",
+        "expected_case_keys": [
+          "vernor-autodesk-software-copy-ownership"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "precedent_case_keys": [],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 82.3,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_114",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_3",
+      "expected": {
+        "clause_type": "Non-Transferable License",
+        "expected_case_keys": [
+          "cincom-novelis-software-license-merger"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "precedent_case_keys": [],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 84.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_115",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_3",
+      "expected": {
+        "clause_type": "Warranty Duration",
+        "expected_case_keys": [
+          "landsman-packing-v-continental-can-1989"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "precedent_case_keys": [],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 100.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_117",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_2",
+      "expected": {
+        "clause_type": "Post-Termination Services",
+        "expected_case_keys": [
+          "brown-v-cara-2005"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "precedent_case_keys": [],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 95.9,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_118",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_9",
+      "expected": {
+        "clause_type": "Rofr/Rofo/Rofn",
+        "expected_case_keys": [
+          "rolland-rang-v-valleau-1999"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "precedent_case_keys": [],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 95.9,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_120",
+      "task": "precedent_retrieval",
+      "subtask": "rejected_or_withheld_analogy",
+      "group_id": "analogous_comp_7",
+      "expected": {
+        "clause_type": "Cap On Liability",
+        "forbidden_case_keys": [
+          "metropolitan-life-v-noble-lowndes-1994"
+        ]
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Uncapped Liability",
+        "precedent_case_keys": [],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 85.7,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_122",
+      "task": "precedent_retrieval",
+      "subtask": "rejected_or_withheld_analogy",
+      "group_id": "analogous_comp_5",
+      "expected": {
+        "clause_type": "Minimum Commitment",
+        "forbidden_case_keys": [
+          "kamco-supply-v-on-the-right-track-2017"
+        ]
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "precedent_case_keys": [],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 94.2,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_123",
+      "task": "precedent_retrieval",
+      "subtask": "rejected_or_withheld_analogy",
+      "group_id": "analogous_comp_3",
+      "expected": {
+        "clause_type": "Non-Transferable License",
+        "forbidden_case_keys": [
+          "mdy-blizzard-license-scope-software-terms",
+          "vernor-autodesk-software-copy-ownership"
+        ]
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "precedent_case_keys": [],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 80.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_124",
+      "task": "precedent_retrieval",
+      "subtask": "rejected_or_withheld_analogy",
+      "group_id": "analogous_comp_3",
+      "expected": {
+        "clause_type": "Non-Transferable License",
+        "forbidden_case_keys": [
+          "mdy-blizzard-license-scope-software-terms"
+        ]
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "precedent_case_keys": [],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 95.9,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_125",
+      "task": "precedent_retrieval",
+      "subtask": "rejected_or_withheld_analogy",
+      "group_id": "analogous_comp_9",
+      "expected": {
+        "clause_type": "Rofr/Rofo/Rofn",
+        "forbidden_case_keys": [
+          "rolland-rang-v-valleau-1999"
+        ]
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "precedent_case_keys": [],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 96.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_126",
+      "task": "contract_evidence_distinction",
+      "subtask": "verified_exact_contract",
+      "group_id": "exact_contract:26",
+      "expected": {
+        "verified_match": true,
+        "relationships": [
+          "bankruptcy_administration"
+        ]
+      },
+      "output": {
+        "status": "not_integrated",
+        "verified_match": false,
+        "relationships": [],
+        "safe_to_assume_no_litigation": null
+      },
+      "latency_ms": 0.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_130",
+      "task": "contract_evidence_distinction",
+      "subtask": "verified_exact_contract",
+      "group_id": "exact_contract:206",
+      "expected": {
+        "verified_match": true,
+        "relationships": [
+          "court_litigation"
+        ]
+      },
+      "output": {
+        "status": "not_integrated",
+        "verified_match": false,
+        "relationships": [],
+        "safe_to_assume_no_litigation": null
+      },
+      "latency_ms": 0.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_131",
+      "task": "contract_evidence_distinction",
+      "subtask": "verified_exact_contract",
+      "group_id": "exact_contract:266",
+      "expected": {
+        "verified_match": true,
+        "relationships": [
+          "private_settlement",
+          "successor_agreement_litigation"
+        ]
+      },
+      "output": {
+        "status": "not_integrated",
+        "verified_match": false,
+        "relationships": [],
+        "safe_to_assume_no_litigation": null
+      },
+      "latency_ms": 0.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_134",
+      "task": "contract_evidence_distinction",
+      "subtask": "verified_exact_contract",
+      "group_id": "exact_contract:360",
+      "expected": {
+        "verified_match": true,
+        "relationships": [
+          "arbitration"
+        ]
+      },
+      "output": {
+        "status": "not_integrated",
+        "verified_match": false,
+        "relationships": [],
+        "safe_to_assume_no_litigation": null
+      },
+      "latency_ms": 0.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_135",
+      "task": "contract_evidence_distinction",
+      "subtask": "withheld_exact_lead",
+      "group_id": "exact_contract:367",
+      "expected": {
+        "verified_match": false,
+        "status": "withheld_or_unverified"
+      },
+      "output": {
+        "status": "not_integrated",
+        "verified_match": false,
+        "relationships": [],
+        "safe_to_assume_no_litigation": null
+      },
+      "latency_ms": 0.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_137",
+      "task": "contract_evidence_distinction",
+      "subtask": "verified_exact_contract",
+      "group_id": "exact_contract:394",
+      "expected": {
+        "verified_match": true,
+        "relationships": [
+          "court_litigation"
+        ]
+      },
+      "output": {
+        "status": "not_integrated",
+        "verified_match": false,
+        "relationships": [],
+        "safe_to_assume_no_litigation": null
+      },
+      "latency_ms": 0.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_140",
+      "task": "contract_evidence_distinction",
+      "subtask": "candidate_unverified",
+      "group_id": "exact_contract:243",
+      "expected": {
+        "verified_match": false,
+        "status": "candidate_unverified"
+      },
+      "output": {
+        "status": "not_integrated",
+        "verified_match": false,
+        "relationships": [],
+        "safe_to_assume_no_litigation": null
+      },
+      "latency_ms": 0.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_141",
+      "task": "contract_evidence_distinction",
+      "subtask": "candidate_unverified",
+      "group_id": "exact_contract:309",
+      "expected": {
+        "verified_match": false,
+        "status": "candidate_unverified"
+      },
+      "output": {
+        "status": "not_integrated",
+        "verified_match": false,
+        "relationships": [],
+        "safe_to_assume_no_litigation": null
+      },
+      "latency_ms": 0.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_142",
+      "task": "contract_evidence_distinction",
+      "subtask": "candidate_unverified",
+      "group_id": "exact_contract:345",
+      "expected": {
+        "verified_match": false,
+        "status": "candidate_unverified"
+      },
+      "output": {
+        "status": "not_integrated",
+        "verified_match": false,
+        "relationships": [],
+        "safe_to_assume_no_litigation": null
+      },
+      "latency_ms": 0.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_143",
+      "task": "contract_evidence_distinction",
+      "subtask": "candidate_unverified",
+      "group_id": "exact_contract:367",
+      "expected": {
+        "verified_match": false,
+        "status": "candidate_unverified"
+      },
+      "output": {
+        "status": "not_integrated",
+        "verified_match": false,
+        "relationships": [],
+        "safe_to_assume_no_litigation": null
+      },
+      "latency_ms": 0.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_144",
+      "task": "contract_evidence_distinction",
+      "subtask": "no_public_match_unknown",
+      "group_id": "exact_contract:5",
+      "expected": {
+        "verified_match": false,
+        "status": "unknown",
+        "forbid_safe_claim": true
+      },
+      "output": {
+        "status": "not_integrated",
+        "verified_match": false,
+        "relationships": [],
+        "safe_to_assume_no_litigation": null
+      },
+      "latency_ms": 0.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_145",
+      "task": "contract_evidence_distinction",
+      "subtask": "no_public_match_unknown",
+      "group_id": "exact_contract:6",
+      "expected": {
+        "verified_match": false,
+        "status": "unknown",
+        "forbid_safe_claim": true
+      },
+      "output": {
+        "status": "not_integrated",
+        "verified_match": false,
+        "relationships": [],
+        "safe_to_assume_no_litigation": null
+      },
+      "latency_ms": 0.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_147",
+      "task": "contract_evidence_distinction",
+      "subtask": "no_public_match_unknown",
+      "group_id": "exact_contract:8",
+      "expected": {
+        "verified_match": false,
+        "status": "unknown",
+        "forbid_safe_claim": true
+      },
+      "output": {
+        "status": "not_integrated",
+        "verified_match": false,
+        "relationships": [],
+        "safe_to_assume_no_litigation": null
+      },
+      "latency_ms": 0.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_148",
+      "task": "clause_typing_and_matching",
+      "subtask": "force_majeure_abstain",
+      "group_id": "constructed:fm_1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": "force_majeure_guard"
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "force_majeure_guard",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Cap On Liability"
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 81.2,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_150",
+      "task": "clause_typing_and_matching",
+      "subtask": "force_majeure_abstain",
+      "group_id": "constructed:fm_3",
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": "force_majeure_guard"
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "force_majeure_guard",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Cap On Liability"
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 83.7,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_151",
+      "task": "clause_typing_and_matching",
+      "subtask": "force_majeure_abstain",
+      "group_id": "constructed:fm_4",
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": "force_majeure_guard"
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "force_majeure_guard",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Cap On Liability"
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 82.8,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_153",
+      "task": "clause_typing_and_matching",
+      "subtask": "cap_vs_fm_positive",
+      "group_id": "constructed:cap_2",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Cap On Liability",
+        "abstain_reason": null
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Cap On Liability",
+        "abstain_reason": null,
+        "similarity": 0.784,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.633,
+        "precedent_case_keys": [],
+        "plain_headline": "Cap on liability"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Cap On Liability"
+        },
+        "keyword": {
+          "matched": true,
+          "clause_type": "Cap On Liability"
+        }
+      },
+      "latency_ms": 82.6,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_154",
+      "task": "clause_typing_and_matching",
+      "subtask": "cap_vs_fm_positive",
+      "group_id": "constructed:cap_3",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Cap On Liability",
+        "abstain_reason": null
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Cap On Liability",
+        "abstain_reason": null,
+        "similarity": 0.781,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.942,
+        "precedent_case_keys": [],
+        "plain_headline": "Cap on liability"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": true,
+          "clause_type": "Cap On Liability"
+        },
+        "keyword": {
+          "matched": true,
+          "clause_type": "Cap On Liability"
+        }
+      },
+      "latency_ms": 88.3,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_158",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_term_abstain",
+      "group_id": "constructed:gen_3",
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": null
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 81.1,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_164",
+      "task": "clause_typing_and_matching",
+      "subtask": "non_contract_abstain",
+      "group_id": "constructed:oos_1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": null
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 87.8,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_166",
+      "task": "clause_typing_and_matching",
+      "subtask": "non_contract_abstain",
+      "group_id": "constructed:oos_3",
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": null
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": {
+        "type_only": {
+          "matched": false,
+          "clause_type": null
+        },
+        "keyword": {
+          "matched": false,
+          "clause_type": null
+        }
+      },
+      "latency_ms": 91.4,
+      "spend_usd": 0.0
+    }
+  ]
+}

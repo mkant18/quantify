@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "scope": "metadata-only handoff for independent provenance checks of the already-charged preregistered runtime-only development input",
+  "new_selection_or_charge": false,
+  "input_semantics": "unknown/quarantined; no relevance label requested or released",
+  "cuad_source": {
+    "archive_path": "M:/Coding_Projects/quantify/data/raw/cuad/data.zip",
+    "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+    "archive_member": "CUADv1.json",
+    "record_contract_id": 324,
+    "record_title": "GAINSCOINC_01_21_2010-EX-10.41-SPONSORSHIP AGREEMENT",
+    "whole_context_span_characters": 15696,
+    "whole_context_offsets": {"char_start":0,"char_end":15696},
+    "pre_loss_observed_input_sha256": "c9c939c124076c8aeec0cbdf6f0cd6f3328a1c3ce5f1afe90d11449172122a4c"
+  },
+  "official_primary_source": {
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/786344/000119312510009727/d8k.htm",
+    "exhibit_url": "https://www.sec.gov/Archives/edgar/data/786344/000119312510009727/dex1041.htm",
+    "filing": "GAINSCO, Inc. Form 8-K, filed 2010-01-21",
+    "exhibit_number": "10.41",
+    "exhibit_title": "Sponsorship Agreement effective January 1, 2010, by and between Stallings Capital Group Consultants, Ltd. and GAINSCO, INC.",
+    "official_file_locator": "SEC EDGAR exhibit dex1041.htm"
+  },
+  "review_request": [
+    "Independently confirm the CUAD record and full input hash/length from this single record only.",
+    "Confirm that the official SEC exhibit is the same whole agreement and report exact official locator plus any redactions or text normalization that prevents raw hash equality.",
+    "Return hashes, source version, official locator and method only to the custodian; do not return candidate excerpts or semantic judgments.",
+    "Do not inspect any other packet entry, app output, rank, or historical query."
+  ],
+  "custody_limit": "Original AES key is unavailable; this record carries only metadata observed in the prior custodian view. It is not a per-entry cryptographic proof from the sealed packet."
+}

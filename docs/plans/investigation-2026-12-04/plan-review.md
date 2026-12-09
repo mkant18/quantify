@@ -1,0 +1,26 @@
+# Independent implementation-plan review — 4 December 2026
+
+## Blocking findings
+
+None found. The plan is implementation-ready for a separately authorized, isolated implementation phase. It keeps the current branch frozen and distinguishes implementation permission, new-example allocation, paid/provider qualification, and deployment/merge permission.
+
+## Material review note
+
+**T6 must remain an engineering comparison, not a semantic promotion gate on the exposed cohort.** Its current acceptance row allows an expected-reference recovery with no new forbidden, irrelevant, unknown or critical returns, and permits a matched exposed comparison under the exhausted ceiling (`quantify-implementation-plan.md:145`). These observations can establish a bounded regression result; they cannot establish that a newly selected returned-result policy is safe beyond the already exposed cases. The plan mostly preserves this distinction (`:104, :147, :194, :203-205`), but the T6 row could still be read as sufficient to enable a policy. Exact fix: say that any T6 policy remains default-off after the exposed comparison; promotion requires separate owner authorization and a preregistered decision on independently grouped reserved evidence. If the proposed +36 allocation is not authorized or feasible, report T6 as an engineering result and leave the current retrieval policy in force.
+
+This is a clarification, not a blocker to implementing T0–T5 or T7. No threshold relaxation, provider change, training, or new allocation is implied.
+
+## Checks completed
+
+- The plan covers the requested evidence, retrieval, judgment, product-state, accounting, reproducibility and runtime topics. Task dependencies and target files/functions are concrete; each task has acceptance artifacts and rollback guidance (`quantify-implementation-plan.md:131-183, 207-217`). The implementation order correctly puts the output-safe preflight harness before UI reruns, and T4 adjudication before T5/T6 (`:137-148`).
+- The accounting work covers physical sends, pre-dispatch durable reservation, late/unknown outcomes, idempotent settlement, all three API routes, compatible historical rollups, one response/trace snapshot, chunk failures, truthful UI aggregation and fail-closed admission. Rollback retains ledger data and disables paid dispatch where old readers cannot see it (`:106-129, 144, 182`).
+- The five-topic list in the follow-up handoff is represented in the plan. It preserves original labels/queries, the all-required multi-case scoring rule, the distinction between similarity and relevance, source commentary versus draft analysis, synthetic notices, consumed locks/markers, and the frozen application/evaluator (`2026-12-04-follow-up-prompt.md:30-47`; plan `:13-29, 64-104, 186-217`).
+- The +36 arithmetic is internally consistent: 12 agreement groups × 3 slots each = 36; six groups/18 slots per split; four groups per mechanism and two per mechanism in each split. It is expressly conditional, depends on a metadata-only feasibility inventory, and must stop rather than manufacture examples if enough independent groups or defensible contrasts are unavailable (`:199-205`). It tests new wording within known mechanisms, not held-out cases or population validity. The two reserved PPG agreement groups are correctly called too few for a safety claim. The stated 59 independent-negative bound matches the one-sided binomial calculation, subject to its stated independence assumption.
+- Same-case eligibility is treated as a hypothesis. The saved active PPG composite ranking has eligible reference 59913 at `.615287` above same-case 59914 at `.593297`; the alternative prompted-clause ranking is a different mode. The plan records this distinction and calls for explicit same-case/ineligible-winner diagnostics (`:40, :85, :89, :146`; `saved-retrieval-matrix.md:13, 19-21`). No current-route same-case failure was found in the inspected evidence.
+- Fresh-final claims are explicitly prohibited; historical challenge results remain retrospective and saved-output-only (`:23-29, :104, :151, :176, :192-205`). New semantic examples, paid tests, hosting, training, merge and deployment each have separate authorization boundaries (`:186-197, :215`).
+
+## Evidence inspected and limits
+
+Read `C:/Users/micha/.codex/harness-tools.md`, `task-state.md`, the full implementation plan and follow-up prompt, `baseline-verification.json`, `retrieval-and-judgments.md`, `saved-retrieval-matrix.md`, `product-and-runtime.md`, and `accounting.md`. Checked the applicable workspace for `AGENTS.md` files; none were found. Inspected targeted current code in `api/repo.py` retrieval and ranking, `api/plain.py` trace selection, `pipeline/spend.py`, and `pipeline/models/systemone.py`, plus current plan references for `/score`, `/analyze`, `/specialists`, tests and UI types.
+
+This was a bounded static critique. I ran no tests, inference, provider/API calls, browser actions, database writes, deployment operations, or application/evaluator/lock changes. The baseline JSON and saved outputs were treated as recorded evidence, not rerun verification. I did not independently inspect every task's implementation details or validate future hosted/provider behavior.

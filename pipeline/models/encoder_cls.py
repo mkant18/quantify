@@ -224,10 +224,12 @@ def evaluate(model_dir, dataset, split="test", max_len=None, limit=None):
 
 
 class EncoderClassifier:
-    def __init__(self, model_dir, max_len=None):
+    def __init__(self, model_dir, max_len=None, *, device=None):
         from pathlib import Path
         model_dir = Path(model_dir)
-        self.tok, self.model = _load(model_dir, _device())
+        self.tok, self.model = _load(model_dir, device or _device())
+        if device == "cpu":
+            self.model.float()
         self.max_len = max_len or json.loads((model_dir / "train_meta.json").read_text("utf-8"))["max_len"]
         self.name = model_dir.name
 

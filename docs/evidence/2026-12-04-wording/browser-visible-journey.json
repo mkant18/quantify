@@ -1,0 +1,24 @@
+{
+  "method": "root observation using cua_repl accessibility state",
+  "url": "http://127.0.0.1:5175/",
+  "input_id": "nw_004",
+  "input_reused_from": "eval/new_queries.json",
+  "endpoint": "/score",
+  "displayed_case": "PPG Industries, Inc. v. Guardian Industries Corp.",
+  "displayed_reference_clause_id": 59913,
+  "displayed_similarity_label": "reviewed-mechanism similarity 0.61",
+  "displayed_run_id": "c478c18f-764b-486a-ab94-e89c7b2d29a8",
+  "displayed_notes_scope": "The submitted draft was not separately reviewed; these notes describe the displayed reference clause.",
+  "actions": [
+    "Opened candidate viewer",
+    "Entered exact charged nw_004 text",
+    "Clicked Check",
+    "Opened detail",
+    "Opened reviewed reference clause",
+    "Marked live viewer as deliverable"
+  ],
+  "external_source_page_opened": false,
+  "full_http_response_saved": false,
+  "request_count_separate_from_browser_wording_json": 1,
+  "limitation": "Visible UI evidence only; not included in eight-request machine-captured browser report."
+}

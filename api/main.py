@@ -17,7 +17,7 @@ from pipeline import spend, trace
 from pipeline.defects import DefectDetector, DefectInput
 
 from . import plain
-from .repo import ModelUnavailable, _format_flag, get_repo
+from .repo import AnalyzeAdmissionError, ModelUnavailable, _format_flag, _reference_result, get_repo, meaningful_segment
 
 _extra_origins = [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()]
 app = FastAPI(title="Quantify demo API")
@@ -55,7 +55,9 @@ class _QuietServerErrors:
             logging.getLogger(__name__).error(
                 "Unhandled %s\n%s", type(exc).__name__, "".join(traceback.format_tb(exc.__traceback__)))
             if not started:
-                await PlainTextResponse("Internal Server Error", status_code=500)(scope, receive, send)
+                run_id = getattr(exc, "quantify_run_id", None)
+                headers = {"X-Run-Id": run_id} if run_id else None
+                await PlainTextResponse("Internal Server Error", status_code=500, headers=headers)(scope, receive, send)
 
 
 app.add_middleware(_QuietServerErrors)
@@ -64,7 +66,7 @@ app.add_middleware(_QuietServerErrors)
 @app.exception_handler(ModelUnavailable)
 def _model_unavailable(request: Request, exc: ModelUnavailable):
     content = {"detail": "A clause-type model is unavailable, so no type was guessed. Please try again later."}
-    content.update({k: getattr(exc, k) for k in ("run_id", "plain") if hasattr(exc, k)})
+    content.update({k: getattr(exc, k) for k in ("run_id", "plain", "spend", "retrieval_status") if hasattr(exc, k)})
     return JSONResponse(status_code=503, content=content)
 _repo = None
 _defect_detector = None
@@ -195,7 +197,11 @@ def _metered(route: str, fn, body: ScoreIn):
     """Run fn inside a spend run, log its paid calls and its trace (even when fn fails) and attach cost, trace and plain text."""
     r = repo()
     record = None
-    with spend.run(route) as run:
+    summary = None
+    model_unavailable = None
+    rejection = None
+    outcome = "ok"
+    with spend.run(route, ledger=getattr(r, "spend_ledger", None)) as run:
         try:
             try:
                 ctx = r.trace_context()
@@ -208,24 +214,54 @@ def _metered(route: str, fn, body: ScoreIn):
                 trace.set_run(**r.trace_context())  # include models and estimates loaded by this cold run
             except Exception:
                 pass
+        except AnalyzeAdmissionError as exc:
+            outcome = "error"
+            rejection = {"reason": exc.reason, "meaningful_clauses": exc.count, "limit": exc.limit, "clauses_checked": 0}
+            trace.run_step("analyze_admission", **rejection)
+            status = {"result": "none", "coverage": "not_checked", "reasons": [exc.reason]}
+            trace.run_step("retrieval_status", **status)
+            rejection["retrieval_status"] = status
         except ModelUnavailable as exc:
             if run.trace.error is None:
                 trace.fail("unknown", exc)  # class names only, never the message
-            record = run.trace.finish(run)
-            exc.run_id, exc.plain = record["run_id"], _render(record)["run"]
+            model_unavailable = exc
             raise
-        except BaseException:
-            record = run.trace.finish(run, "error")
+        except BaseException as exc:
+            exc.quantify_run_id = run.id
+            outcome = "error"
             raise
         finally:
-            r.log_spend(run)
-            record = record or run.trace.finish(run)
+            summary = run.close()
+            record = run.trace.finish(run, outcome, summary)
+            if model_unavailable:
+                model_unavailable.run_id, model_unavailable.plain = record["run_id"], _render(record)["run"]
+                model_unavailable.spend = summary
+                if route in ("/score", "/analyze"):
+                    model_unavailable.retrieval_status = {
+                        "result": "none", "coverage": "unavailable", "reasons": ["model_unavailable"],
+                    }
             try:
                 r.log_trace(record)
             except Exception:  # a repo double without log_trace, or a failed write: the answer still goes out
                 pass
+    if rejection is not None:
+        return JSONResponse(status_code=413, content={
+            "detail": "This request has too many clauses to check.",
+            **rejection,
+            "run_id": record["run_id"],
+            "plain": _render(record)["run"],
+            "spend": summary,
+            "trace": record,
+        })
     if isinstance(out, dict):
-        out["spend"] = run.summary()
+        if route == "/score":
+            out.setdefault("precedents", [])
+        elif route == "/analyze":
+            for item in out.get("clauses") or []:
+                item.setdefault("precedents", (item.get("flag") or {}).get("precedents", []))
+                if isinstance(item.get("flag"), dict):
+                    item["flag"].setdefault("precedents", [])
+        out["spend"] = summary
         rendered = _render(record)
         out["trace"], out["plain_run"] = record, rendered["run"]
         by_pos = {c["position"]: p for c, p in zip(record["clauses"], rendered["clauses"])}
@@ -246,11 +282,25 @@ def score(body: ScoreIn, user=Depends(current_user)):
 
 def _score(text: str):
     trace.meta(0, text)
-    f = repo().match(text)
-    trace.outcome(0, f)
-    if f is None:
-        return {"matched": False, "message": "No known clause pattern matched this text closely enough."}
-    return _format_flag(f)
+    with trace.clause(0):
+        if not meaningful_segment(text):
+            trace.step("segment", result="abstain", why="too_short")
+            trace.outcome(0, None, abstain_reason="too_short")
+            return {"matched": False, "message": "This segment is too short to check.",
+                    **_reference_result([], "not_checked", ["too_short"])}
+        r = repo()
+        f = r.match(text)
+        trace.outcome(0, f)
+        flag = _format_flag(f) if f else {
+            "matched": False, "message": "No known clause pattern matched this text closely enough."}
+        if "retrieval_status" not in flag:
+            flag.update(r.search_precedents(text, clause_type=((f or {}).get("encoder_classification") or {}).get("label")))
+        return flag
+
+
+@app.get("/contracts/{contract_id}/litigation")
+def contract_litigation(contract_id: int, user=Depends(current_user)):
+    return repo().contract_litigation_summary(contract_id)
 
 
 @app.post("/analyze")

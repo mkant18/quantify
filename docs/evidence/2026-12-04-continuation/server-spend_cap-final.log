@@ -1,0 +1,17 @@
+INFO:     Started server process [88848]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8875 (Press CTRL+C to quit)
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights:  30%|###       | 61/201 [00:00<00:00, 603.00it/s]
+Loading weights: 100%|##########| 201/201 [00:00<00:00, 1739.35it/s]
+INFO:     127.0.0.1:50668 - "POST /score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50668 - "POST /score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50668 - "POST /score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50668 - "POST /analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50668 - "POST /analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50699 - "OPTIONS /score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50699 - "POST /score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50699 - "OPTIONS /analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50700 - "POST /analyze HTTP/1.1" 200 OK

@@ -1,0 +1,3 @@
+# Active local viewer logs; fixed experiment logs remain versioned.
+/server-review-viewer.log
+/viewer-8875.log

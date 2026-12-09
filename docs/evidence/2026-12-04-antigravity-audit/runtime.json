@@ -1,0 +1,13 @@
+{
+  "source": "M:\\Coding_Projects\\quantify\\.worktrees\\audit-antigravity-tuning",
+  "provider_inference": false,
+  "database_writes": false,
+  "published_comparisons": 20,
+  "raw_embedding_types": {
+    "str": 9,
+    "NoneType": 11
+  },
+  "unregistered_vector_retrieval": "ValueError",
+  "registered_vector_retrieval": "completed",
+  "read_only_transaction": "on"
+}

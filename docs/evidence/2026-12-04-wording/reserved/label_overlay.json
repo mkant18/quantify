@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "quarantined": {
+    "wc_007": "JMD's reviewed comparison is a percentage-based early-termination fee in commercial lending; the source record identifies payor and trigger differences as material. A reversed actor/payment direction remains a close analogy, so the reviewed metadata does not support an irrelevant label.",
+    "wc_011": "The PPG source review itself contrasts the restrictive 1964 license with a later license that expressly included an entire-business successor exception. This query states that exception pattern; PPG is potentially relevant and cannot be scored as an irrelevant case.",
+    "wc_012": "A direct successor grant differs from transfer of the original license, but the PPG source review discusses merger transfer and separate successor-license paths. The reviewed metadata is insufficient to call PPG irrelevant; leave unjudged."
+  }
+}

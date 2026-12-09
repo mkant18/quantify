@@ -1,0 +1,259 @@
+{
+  "scope": "Read-only files, package metadata, live Git remote and local index SELECTs; zero inference/API requests. Original summary main() was not executed because it overwrites frozen results.",
+  "checks": {
+    "candidate_source": true,
+    "baseline_source": true,
+    "baseline_head": true,
+    "baseline_clean": true,
+    "evaluator": true,
+    "models": true,
+    "original_lock": true,
+    "original_parent_marker": true,
+    "resume_history": true,
+    "challenge-resumed.started": true,
+    "challenge-baseline.started": true,
+    "challenge-candidate.started": true,
+    "original_attempts_empty": true,
+    "challenge_query_bytes": true,
+    "challenge_label_bytes": true,
+    "final-baseline.started": true,
+    "final-candidate.started": true,
+    "budget_exhausted": true,
+    "remote_matches_local": true,
+    "index_connection_read_only": true,
+    "local_index": true,
+    "baseline_saved_metrics": true,
+    "candidate_saved_metrics": true
+  },
+  "details": {
+    "candidate": {
+      "head": "b14f84df01f4e76a14a02f46668fac80ae9013dc",
+      "source_sha256": "db7fb366e30654240e6bc9585b12c59182503818f20c6b55ac123f56e2f40304",
+      "file_count": 101,
+      "changed_files": []
+    },
+    "baseline": {
+      "head": "62ec8f9ea22e8cb3372dca76ea9252714443bceb",
+      "source_sha256": "6ff1ad87eb23cb7edf065be4cf180ed382fe73a2b91513cecd51852b70aa7ac0",
+      "file_count": 102,
+      "changed_files": []
+    },
+    "evaluator": {
+      "sha256": "bb85c43d9053e7de32b64a0d6776a1b1123db64eb39638418ef89624bce258c0",
+      "file_count": 162
+    },
+    "models": {
+      "sha256": "ad8bcccfe1e70021c711023e06a3f91ac373d19bd1bf6c4926e8090a60dcebe7",
+      "file_count": 18,
+      "encoder_backend": "full_precision",
+      "embedder_model": "Qwen/Qwen3-Embedding-0.6B"
+    },
+    "custody_hashes": {
+      "docs\\evidence\\2026-12-04-wording\\budget.json": "4c0292523124ee5fc7dd8ab1c5cd83b1dde355e3b3c4784e3908fdf30dc884ca",
+      "docs\\evidence\\2026-12-04-wording\\challenge-lock.json": "51b414bbcb31e4f131036484859e2a8636cff1d4c289a73ef1bdec80693b1820",
+      "docs\\evidence\\2026-12-04-wording\\challenge-lock-repaired.json": "6458b8d9fc7d08379bf81c8112ffaffaab9f9e0a64925ab01f17219961a3e1a5",
+      "docs\\evidence\\2026-12-04-wording\\challenge-resume-history.json": "90d57714bc0f3ca2c5a356a5b5419c69d3e5f08f734532598bd56ae636bbb9a6",
+      "docs\\evidence\\2026-12-04-wording\\challenge.started": "7a5029463f6670d27ec435e3b7f939f25cab1390a048621d7f16285497a04e5e",
+      "docs\\evidence\\2026-12-04-wording\\challenge-resumed.started": "5f4446743baa4313309ec873e3f7c0d8a8ea51a54a29ba806be7adaba135fd3f",
+      "docs\\evidence\\2026-12-04-wording\\challenge-baseline.started": "5fecc785bbf7439483a2d7c8bff29bd159f002b4e8753fb9315d16a459b64c8c",
+      "docs\\evidence\\2026-12-04-wording\\challenge-candidate.started": "5fecc785bbf7439483a2d7c8bff29bd159f002b4e8753fb9315d16a459b64c8c",
+      "eval\\results\\final-baseline.started": "374b1fc840894ae00ef7a62a5596a299a0057f171abe34d83d6b0555a986bf14",
+      "eval\\results\\final-candidate.started": "3452c874475bf97b20a4064e9dc09abbc06ceb22280dec0fbdb19182b491849c",
+      "docs\\evidence\\2026-12-04-continuation\\final-lock.json": "299e918aaad5ec1c615a6f2bf1c1856f2071f802cb07bff67c3deb2e39f3ef59"
+    },
+    "budget": {
+      "ceiling": 200,
+      "total_charged": 200,
+      "remaining": 0,
+      "new_excluded_but_charged": 8
+    },
+    "remote_head": "b14f84df01f4e76a14a02f46668fac80ae9013dc",
+    "branch": "codex/improve-wording-retrieval",
+    "python": {
+      "executable": "M:\\Coding_Projects\\quantify\\.venv\\Scripts\\python.exe",
+      "version": "3.13.14"
+    },
+    "packages": {
+      "fastapi": "0.165.0",
+      "pydantic": "2.14.4",
+      "psycopg": "3.3.9",
+      "pgvector": "0.5.1",
+      "numpy": "2.5.5",
+      "torch": "2.14.1+cu126",
+      "transformers": "5.25.0",
+      "sentence-transformers": "6.3.0",
+      "onnxruntime": "1.32.0",
+      "tokenizers": "0.23.3",
+      "pytest": "9.2.0",
+      "httpx": "0.29.0"
+    },
+    "index": {
+      "clause_pattern": {
+        "rows": 166,
+        "sha256": "72d2ce617d0d70c8f93e26f57deaea23019b41c0a53c3a56a1de4524e8616c8d"
+      },
+      "clause_pattern_member": {
+        "rows": 1534,
+        "sha256": "7a026cefea8daf990f1f5c1bc4ec95363787ebb08c8d13bda4c7cdacfd73f9ca"
+      },
+      "estimate": {
+        "rows": 957,
+        "sha256": "8d7e81a280a555e55690075c00da3846464451fd9370e6ae7556d441c03d020a"
+      },
+      "analogous_litigation_evidence": {
+        "rows": 21,
+        "sha256": "44253ddfa7397fa9e98647eb962c44d815e31a0ad05f6da26486a1fc54df3364"
+      },
+      "contract_litigation_evidence": {
+        "rows": 15,
+        "sha256": "e022541372ad85f89d895e0fbdf391367cc0542c3b44e12ba15d0a09b111fa7a"
+      },
+      "contract_litigation_research": {
+        "rows": 510,
+        "sha256": "93e40ab28cd8c0144b8d5ccb1663330e363406b454cb1808b14ccad45559ef9b"
+      },
+      "indexed_reference_clauses": {
+        "rows": 1549,
+        "sha256": "5a7bc09d030e6d2ed012daf7f01f60cb8934887ec75513b250aa15450bee0b30"
+      }
+    },
+    "recomputed_selected_metrics": {
+      "baseline": {
+        "requests": 801,
+        "http_status_counts": {
+          "200": 801
+        },
+        "trace_status_counts": {
+          "captured": 750,
+          "not_applicable": 51
+        },
+        "trace_rows_written": 750,
+        "spend_status_counts": {
+          "captured": 750,
+          "not_applicable": 51
+        },
+        "spend_complete_rows": 750,
+        "trace_and_spend_complete_rows": 750,
+        "instrumentation_not_applicable_rows": 51,
+        "lookup_requests": 51,
+        "cost_complete_rows": 750,
+        "paid_calls": 0,
+        "paid_usd": 0.0,
+        "applicable_retrieval_judgments": 252,
+        "complete_retrieval_judgments": 251,
+        "incomplete_retrieval_judgments": 1,
+        "judgment_not_applicable": 549,
+        "request_ms": {
+          "n": 801,
+          "sum_ms": 82253.841,
+          "min_ms": 2.278,
+          "median_ms": 15.096,
+          "max_ms": 11274.128
+        },
+        "retrieval_ms": {
+          "n": 750,
+          "sum_ms": 2993.0,
+          "min_ms": 0.0,
+          "median_ms": 0.0,
+          "max_ms": 77.0
+        },
+        "cold_request_ms": {
+          "n": 15,
+          "sum_ms": 43100.273,
+          "min_ms": 32.936,
+          "median_ms": 55.014,
+          "max_ms": 11274.128
+        },
+        "warm_request_ms": {
+          "n": 786,
+          "sum_ms": 39153.568,
+          "min_ms": 2.278,
+          "median_ms": 14.941,
+          "max_ms": 882.851
+        },
+        "cold_retrieval_ms": {
+          "n": 15,
+          "sum_ms": 275.0,
+          "min_ms": 0.0,
+          "median_ms": 5.0,
+          "max_ms": 77.0
+        },
+        "warm_retrieval_ms": {
+          "n": 735,
+          "sum_ms": 2718.0,
+          "min_ms": 0.0,
+          "median_ms": 0.0,
+          "max_ms": 55.0
+        }
+      },
+      "candidate": {
+        "requests": 801,
+        "http_status_counts": {
+          "200": 801
+        },
+        "trace_status_counts": {
+          "captured": 750,
+          "not_applicable": 51
+        },
+        "trace_rows_written": 750,
+        "spend_status_counts": {
+          "captured": 750,
+          "not_applicable": 51
+        },
+        "spend_complete_rows": 750,
+        "trace_and_spend_complete_rows": 750,
+        "instrumentation_not_applicable_rows": 51,
+        "lookup_requests": 51,
+        "cost_complete_rows": 750,
+        "paid_calls": 0,
+        "paid_usd": 0.0,
+        "applicable_retrieval_judgments": 252,
+        "complete_retrieval_judgments": 251,
+        "incomplete_retrieval_judgments": 1,
+        "judgment_not_applicable": 549,
+        "request_ms": {
+          "n": 801,
+          "sum_ms": 77275.197,
+          "min_ms": 2.278,
+          "median_ms": 13.869,
+          "max_ms": 8410.137
+        },
+        "retrieval_ms": {
+          "n": 750,
+          "sum_ms": 3588.0,
+          "min_ms": 0.0,
+          "median_ms": 0.0,
+          "max_ms": 300.0
+        },
+        "cold_request_ms": {
+          "n": 15,
+          "sum_ms": 40027.937,
+          "min_ms": 30.92,
+          "median_ms": 53.881,
+          "max_ms": 8410.137
+        },
+        "warm_request_ms": {
+          "n": 786,
+          "sum_ms": 37247.26,
+          "min_ms": 2.278,
+          "median_ms": 13.622,
+          "max_ms": 485.188
+        },
+        "cold_retrieval_ms": {
+          "n": 15,
+          "sum_ms": 421.0,
+          "min_ms": 0.0,
+          "median_ms": 4.0,
+          "max_ms": 230.0
+        },
+        "warm_retrieval_ms": {
+          "n": 735,
+          "sum_ms": 3167.0,
+          "min_ms": 0.0,
+          "median_ms": 0.0,
+          "max_ms": 300.0
+        }
+      }
+    }
+  }
+}

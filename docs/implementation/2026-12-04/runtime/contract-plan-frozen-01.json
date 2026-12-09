@@ -1,0 +1,24 @@
+{
+  "schema": "runtime-composition-plan-v1",
+  "purpose": "exposed structural product journey; not independent accuracy",
+  "commit": "b619d050ab4e64d273453055ad15be127b0204d1",
+  "preflight_manifest_sha256": "68729da05a1a0f2492f7521cb4705ae5b5430d9cb792e12908d50930d3664508",
+  "historical_manifest_sha256": "b97d5e00903aca2157ad93db7f943b4166f40f607cd7dd286c01f23560c5e772",
+  "composition_file_sha256": "3a300eb15eb009af21eefb06bfcc0c5030fe91e16ee220c782c0e2f8bc3b9852",
+  "input_id": "fc_001",
+  "sections": [
+    "ex_101",
+    "ex_153",
+    "ex_148"
+  ],
+  "section_sha256": {
+    "ex_101": "a1a1ad73c16fe4bcc00fab0e99b639e16afeb08d43b53a3e96c758cf200109a3",
+    "ex_148": "a3bfebcbb4e105827f17b577c50da98eaa542d10fc18e2d15b5e2fab18109ea8",
+    "ex_153": "e3a88e64efc69240bf2599b15bd1826fe2de5e1e877ac49fa15cbe14aecbc2f5"
+  },
+  "input_sha256": "fc383d09e0ff1d18b8468838dfeaf4c67ee164f5c302b0cbbc8b4113e4e007c5",
+  "endpoints": [
+    "/analyze"
+  ],
+  "policy": "frozen"
+}

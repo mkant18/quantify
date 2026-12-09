@@ -1,0 +1,82 @@
+{
+  "base_url": "http://127.0.0.1:8875",
+  "mode": "failure",
+  "permanent_data_read_only": true,
+  "requests": [
+    {
+      "id": "ex_101",
+      "route": "/score",
+      "status": 503,
+      "request_ms": 122.57,
+      "response": {
+        "detail": "A clause-type model is unavailable, so no type was guessed. Please try again later.",
+        "run_id": "05c32571-1a88-4c43-91b4-cc1b40301a5b",
+        "plain": {
+          "headline": "We could not check this text",
+          "text": "A service we rely on to read the text is not available right now, so nothing was guessed.",
+          "next": "Please try again in a few minutes."
+        }
+      }
+    },
+    {
+      "id": "ex_153",
+      "route": "/score",
+      "status": 503,
+      "request_ms": 2.05,
+      "response": {
+        "detail": "A clause-type model is unavailable, so no type was guessed. Please try again later.",
+        "run_id": "deda0f54-b2a8-4793-9d9d-602b70ac1e20",
+        "plain": {
+          "headline": "We could not check this text",
+          "text": "A service we rely on to read the text is not available right now, so nothing was guessed.",
+          "next": "Please try again in a few minutes."
+        }
+      }
+    },
+    {
+      "id": "ex_148",
+      "route": "/score",
+      "status": 503,
+      "request_ms": 1.82,
+      "response": {
+        "detail": "A clause-type model is unavailable, so no type was guessed. Please try again later.",
+        "run_id": "22ee32e9-a053-4ce0-9e5d-b7b968cc9a62",
+        "plain": {
+          "headline": "We could not check this text",
+          "text": "A service we rely on to read the text is not available right now, so nothing was guessed.",
+          "next": "Please try again in a few minutes."
+        }
+      }
+    },
+    {
+      "id": "fc_001",
+      "route": "/analyze",
+      "status": 503,
+      "request_ms": 2.85,
+      "response": {
+        "detail": "A clause-type model is unavailable, so no type was guessed. Please try again later.",
+        "run_id": "7d965eb1-75d5-47e8-b5df-c33b388b6f1d",
+        "plain": {
+          "headline": "We could not check this text",
+          "text": "A service we rely on to read the text is not available right now, so nothing was guessed.",
+          "next": "Please try again in a few minutes."
+        }
+      }
+    },
+    {
+      "id": "fc_002",
+      "route": "/analyze",
+      "status": 503,
+      "request_ms": 1.77,
+      "response": {
+        "detail": "A clause-type model is unavailable, so no type was guessed. Please try again later.",
+        "run_id": "539aba26-2b27-454e-a4d5-621edb266fb8",
+        "plain": {
+          "headline": "We could not check this text",
+          "text": "A service we rely on to read the text is not available right now, so nothing was guessed.",
+          "next": "Please try again in a few minutes."
+        }
+      }
+    }
+  ]
+}

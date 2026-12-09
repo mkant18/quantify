@@ -1,0 +1,135 @@
+.......................F..FFFF......                                     [100%]
+================================== FAILURES ===================================
+_ test_cold_score_abstention_retrieves_raw_pgvector_before_pattern_registration _
+
+db = <psycopg.Connection [INTRANS] (host=localhost database=quantify) at 0x14ec5af5400>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000014EC41EC980>
+
+    def test_cold_score_abstention_retrieves_raw_pgvector_before_pattern_registration(db, monkeypatch):
+        clause_id, clause_text = _published_clause(db)
+        from api.litigation import load_published_analogies
+        assert isinstance(load_published_analogies(db)[0]["embedding"], list)
+        repo = _cold_repo(db)
+        monkeypatch.setattr(main, "_repo", repo)
+    
+        response = TestClient(main.app).post("/score", json={"text": "serialization probe"})
+    
+        assert response.status_code == 200, response.text
+        result = response.json()
+        assert not result["matched"]
+>       (precedent,) = result["precedents"]
+        ^^^^^^^^^^^^
+E       ValueError: not enough values to unpack (expected 1, got 0)
+
+api\tests\test_precedent_api.py:116: ValueError
+___________ test_score_keeps_empty_list_and_explains_skipped_lookup ___________
+
+db = <psycopg.Connection [INTRANS] (host=localhost database=quantify) at 0x14ec5987950>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000014EC599E5F0>
+
+    def test_score_keeps_empty_list_and_explains_skipped_lookup(db, monkeypatch):
+        repo = _cold_repo(db)
+        repo._published_analogies = lambda: []
+        monkeypatch.setattr(main, "_repo", repo)
+    
+        response = TestClient(main.app).post("/score", json={"text": "serialization probe"})
+    
+        assert response.status_code == 200
+        result = response.json()
+        assert result["precedents"] == []
+        steps = result["trace"]["clauses"][0]["steps"]
+>       assert {s["why"] for s in steps if s["step"] == "precedents"} == {"no_published_references"}
+E       AssertionError: assert set() == {'no_published_references'}
+E         
+E         Extra items in the right set:
+E         'no_published_references'
+E         Use -v to get more diff
+
+api\tests\test_precedent_api.py:180: AssertionError
+__________ test_precedent_model_failure_keeps_existing_503_behavior ___________
+
+db = <psycopg.Connection [INTRANS] (host=localhost database=quantify) at 0x14ec59869e0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000014EC7C1AAC0>
+
+    def test_precedent_model_failure_keeps_existing_503_behavior(db, monkeypatch):
+        _published_clause(db)
+    
+        class _BrokenEmbedder:
+            def embed(self, texts, kind="doc"):
+                raise RuntimeError("private provider detail")
+    
+        repo = _cold_repo(db)
+        repo._embedder = _BrokenEmbedder()
+        monkeypatch.setattr(main, "_repo", repo)
+    
+        response = TestClient(main.app).post("/score", json={"text": "serialization probe"})
+    
+>       assert response.status_code == 503
+E       assert 200 == 503
+E        +  where 200 = <Response [200 OK]>.status_code
+
+api\tests\test_precedent_api.py:197: AssertionError
+_________ test_score_reuses_query_embedding_after_pattern_abstention __________
+
+db = <psycopg.Connection [INTRANS] (host=localhost database=quantify) at 0x14ec59ebbf0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000014EC5A9EDD0>
+
+    def test_score_reuses_query_embedding_after_pattern_abstention(db, monkeypatch):
+        _published_clause(db)
+        repo = _cold_repo(db)
+        repo._estimates = lambda: {1: {}}
+        repo.spend_cap_reached = lambda: False
+        from pipeline.link import patterns
+        monkeypatch.setattr(patterns, "match", lambda *args, **kwargs: None)
+        monkeypatch.setattr(main, "_repo", repo)
+    
+        response = TestClient(main.app).post("/score", json={"text": "serialization probe"})
+    
+        assert response.status_code == 200, response.text
+>       assert len(repo._embedder.calls) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+E        +    where [] = <test_precedent_api._Embedder object at 0x0000014EC596ACF0>.calls
+E        +      where <test_precedent_api._Embedder object at 0x0000014EC596ACF0> = <api.repo.PgRepo object at 0x0000014EC596B020>._embedder
+
+api\tests\test_precedent_api.py:214: AssertionError
+_____________ test_score_does_not_retry_query_embedding_after_402 _____________
+
+db = <psycopg.Connection [INTRANS] (host=localhost database=quantify) at 0x14ec596b240>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000014EC7C1AA50>
+
+    def test_score_does_not_retry_query_embedding_after_402(db, monkeypatch):
+        _published_clause(db)
+    
+        class _CreditOutEmbedder:
+            def __init__(self):
+                self.calls = 0
+    
+            def embed(self, texts, kind="doc"):
+                self.calls += 1
+                import httpx
+                request = httpx.Request("POST", "https://gateway.invalid/embeddings")
+                raise httpx.HTTPStatusError("402", request=request, response=httpx.Response(402, request=request))
+    
+        repo = _cold_repo(db)
+        embedder = _CreditOutEmbedder()
+        repo._embedder = embedder
+        repo._estimates = lambda: {1: {}}
+        repo.spend_cap_reached = lambda: False
+        monkeypatch.setattr(main, "_repo", repo)
+    
+        response = TestClient(main.app).post("/score", json={"text": "serialization probe"})
+    
+        assert response.status_code == 200, response.text
+>       assert embedder.calls == 1
+E       assert 0 == 1
+E        +  where 0 = <test_precedent_api.test_score_does_not_retry_query_embedding_after_402.<locals>._CreditOutEmbedder object at 0x0000014EC5A33E00>.calls
+
+api\tests\test_precedent_api.py:243: AssertionError
+=========================== short test summary info ===========================
+FAILED api/tests/test_precedent_api.py::test_cold_score_abstention_retrieves_raw_pgvector_before_pattern_registration
+FAILED api/tests/test_precedent_api.py::test_score_keeps_empty_list_and_explains_skipped_lookup
+FAILED api/tests/test_precedent_api.py::test_precedent_model_failure_keeps_existing_503_behavior
+FAILED api/tests/test_precedent_api.py::test_score_reuses_query_embedding_after_pattern_abstention
+FAILED api/tests/test_precedent_api.py::test_score_does_not_retry_query_embedding_after_402
+5 failed, 31 passed, 1 deselected in 14.87s

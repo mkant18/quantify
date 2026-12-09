@@ -1,0 +1,16 @@
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'Qwen/Qwen3-Embedding-0.6B'.
+
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]
+Loading weights:  23%|##2       | 71/310 [00:00<00:00, 693.82it/s]
+Loading weights:  46%|####6     | 143/310 [00:00<00:00, 687.26it/s]
+Loading weights:  68%|######8   | 212/310 [00:00<00:00, 685.82it/s]
+Loading weights:  91%|######### | 281/310 [00:00<00:00, 671.47it/s]
+Loading weights: 100%|##########| 310/310 [00:00<00:00, 686.77it/s]
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights:  34%|###3      | 68/201 [00:00<00:00, 666.27it/s]
+Loading weights: 100%|##########| 201/201 [00:00<00:00, 1597.96it/s]
+candidate val embedding: 52 requests
+candidate val type_only: 104 requests
+candidate val keyword: 156 requests
+Saved docs\evidence\2026-12-04-wording\exposed-candidate-val.json; permanent index unchanged=True

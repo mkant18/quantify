@@ -1,0 +1,57 @@
+# Metadata-only source feasibility
+
+Date: 2026-12-04. Scope: identify available source frames and grouping metadata before selecting or authoring any new semantic evaluation text. No excerpt, query, new label, or reserved historical query/label file was opened or selected. No inference or database query was run. Historical 200-input allocation and both consumed campaigns remain immutable. The separate new ceiling is at most 200 slots.
+
+## Finding
+
+**Conditionally feasible as a source-screening frame; not yet established as a qualifying evaluation set.** The local CUAD corpus supplies 510 agreement records, with existing annotation-category metadata that yields sizeable candidate pools for each of the three prior reference families. Metadata therefore does not show an immediate shortage, and it would be wrong to declare global infeasibility. It also cannot establish that enough records survive source review as independently grouped, exact-reference positives or defensible no-supported-reference negatives. The independent positive-group floors and negative floor remain unverified until a separate source-only reviewer pass.
+
+| Candidate family (metadata proxy only) | CUAD agreement records with existing category annotation | What this establishes |
+|---|---:|---|
+| Wood-related: Exclusivity | 180 | Candidate source documents only; source judgment described a cross-type analogy and does not make the category a relevance label. |
+| Wood-related stress/context: Revenue/Profit Sharing | 166 | Possible contrast stratum; not a negative or positive label. |
+| JMD-related: Liquidated Damages | 61 | Candidate source documents only. |
+| PPG-related transfer: Anti-Assignment | 374 | Candidate source documents only. |
+| PPG-related transfer: Non-Transferable License | 138 | Candidate source documents only. |
+| PPG transfer categories, union | 382 | Deduplicated agreement count across the two categories; 130 agreements have both. |
+
+These counts are CUAD v1's existing annotation-presence metadata, not judgments about a new draft, precedent relevance, source eligibility, or independent agreement groups. Category counts overlap across agreements. The JMD proxy is the narrowest candidate pool at 61 agreements. Repeated templates, amendments, related filings, low-quality text, and unsupportable case analogies could reduce every pool. Do not treat source counts as proof that 10 groups per mechanism are available.
+
+## Grouping and coverage limits
+
+The research inventory lists 510 distinct CUAD contract IDs. Its metadata has 510 distinct normalized title+date signatures, but date is absent on 40 records and party metadata is absent on one. Normalized parties+date produces 507 nonempty signatures and two duplicate rows beyond the first. These are coarse linkage diagnostics, not an independence proof: titles may encode filing-specific IDs, while shared templates and amendment/version links require document-level review. Treat 510 as the maximum candidate count, not 510 independent groups. The second-stage reviewer must collapse known related documents and near-duplicate/common-template agreements into one agreement group; ambiguous linkage is grouped conservatively.
+
+The local raw data directory also has large clause corpora (including ALEA, LEDGAR, and other public contract datasets), but category volume there does not establish independent natural agreement groups with a reviewed link to these exact reference IDs. EDGAR exhibit-10 source data is currently empty. The litigation research package contains judicial opinions and curated analogies, not a countable pool of fresh agreement groups. Absence from this local frame is not evidence of global infeasibility.
+
+Negative coverage is less established than positive candidate coverage. CUAD category absence cannot establish that a query has no supported reference, and absence of a litigation link cannot establish irrelevance. The local metadata does not certify even one defensible independent negative, let alone 30. Two independent source reviewers must positively document why each representative or hard negative has no permissible supported reference under the frozen rubric; otherwise it remains unknown/quarantined.
+
+## Proposed allocation and preregistration metadata
+
+Hold the full new ceiling as **60 development slots + 120 reserved slots + 20 attrition/quarantine slots = 200**. This is an allocation proposal, not permission to begin text selection beyond the user's present metadata-only scope.
+
+- Development target: 15 positive agreement groups per mechanism (45 total) and 15 negative groups; one input per independent group. Development groups cannot appear in reserve.
+- Reserved target: 30 positive agreement groups per mechanism (90 total), plus 30 negative groups. For negatives, target 20 representative and 10 enriched hard-negative stress groups; report strata separately and do not use the enriched stratum as a population precision estimate. One input per independent group.
+- Twenty slots cover authored items later found ambiguous/unusable and any replacement attempts. Every such item consumes a slot. Stop when this buffer is exhausted or a source stratum cannot support its target; never replace by paraphrase or by splitting a linked/template group.
+- Build a custodian-only eligible roster from the 510 CUAD metadata frame. Use existing category presence only to find candidate source strata. Two independent reviewers then inspect full source documents and independently record exact source locations, allowed reference IDs, required cases, material similarities/differences, eligibility, and agreement/template links while blinded to model outputs and ranks. An adjudicator resolves disagreements; unresolved rows remain charged and quarantined. The implementer sees only development data. Reserved text and labels stay sealed until candidate/evaluator/configuration freeze.
+- Freeze a deterministic random seed and selection script before the custodian draws from the reviewer-qualified roster. Group related agreements first, then randomize groups within the three mechanism strata. No group or template family may cross splits. Preserve case/mechanism dependence separately from agreement grouping. Report the actual group roster digest without exposing reserved IDs or text to implementers.
+
+Primary metric: paired candidate-minus-frozen-baseline exact-reference success requiring every reference/case for each supported positive. One independent agreement group contributes one binary result. Preregister a 10,000-replicate paired bootstrap that resamples agreement groups within mechanism strata, uses equal mechanism weights, and reports the 95% percentile interval overall and per mechanism. Require the plan's overall +20 percentage-point target, lower interval bound above zero, positive gains in at least two mechanisms, no negative observed paired change in any mechanism, and the existing safety gate. If fewer qualifying independent groups remain, revise claims or seek an explicit scope/budget change before any input authoring.
+
+The 90-positive reserved target can support an overall interval under plausible paired-discordance rates, but per-mechanism precision remains weak at 30 groups each. The parent team's exact paired-binary sensitivity record reports, at n=30 and true 20-point effect, only 57% probability of observing at least 20 points and exact significance when there are 20 candidate-only wins and zero baseline-only wins; it falls to 40% with 25/5 and 31% with 30/10. Those are illustrative paired-count scenarios, not observed data or a power guarantee. Floors are coverage floors. Report the actual paired discordant counts and intervals; do not call a non-significant mechanism estimate noninferior. Thirty negative groups with zero observed failures still leave substantial uncertainty (one-sided exact 95% upper bound about 9.5% under independence); template dependence widens the practical limitation.
+
+## Custody on the shared Windows host
+
+Use a separate, non-administrator Windows account controlled by the source custodian. Store reserve source extracts, labels, mapping, and key material outside the worktree in a dedicated encrypted volume; disable inherited ACLs and grant access only to the custodian account and SYSTEM. The implementer account must be denied directory listing and file reads, verified with an access-denied probe before authoring. The custodian runs a fixed, reviewed scoring runner only after a signed candidate/evaluator/configuration freeze. The runner emits aggregate, preregistered metrics and group-bootstrap results only; no row-level reserved outputs, excerpts, identifiers, traces, or rank diagnostics return to the implementer. Log hashes, freeze ID, access, run time, and output digest. Reviewers can access sources during adjudication but cannot change the locked roster after freeze.
+
+This is meaningful process separation only if the implementer cannot administer the host or impersonate the custodian. A user with local administrator rights can take ownership or recover local data; ACLs, hidden paths, and an encrypted disk mounted under the same login are not a seal. If the same person remains the only host administrator, report the store as procedurally controlled rather than access-secure. Stronger separation requires the custodian to hold the key and execute the final run on a separate machine/VM not administrable by the implementer. The present inventory did not inspect or configure accounts, ACLs, volumes, or credentials.
+
+## Evidence and next source work
+
+- `docs/research/litigation-2026-12-03/README.md`: source package scope and 510-contract description; raw 510 full exports are outside the worktree.
+- `data/MANIFEST.md`: stored CUAD/ALEA/LEDGAR inventories, licensing caveats, and pending/empty EDGAR exhibit-10 capture.
+- `docs/research/litigation-2026-12-03/coverage.csv`: 510 distinct contract IDs; only title/date/party fields used for coarse grouping counts. Query/search columns were not reported or used for selection.
+- `M:/Coding_Projects/quantify/data/raw/cuad/data.zip`: archive SHA256 `F8161D18BEA4E9C05E78FA6DDA61C19C846FB8087EA969C172753BC2F45B999A`; 18,309,308 bytes. Parsed only agreement count and existing annotation-category presence counts; no passage or answer text was emitted or used to select an evaluation input.
+- `docs/research/litigation-2026-12-03/coverage.csv` SHA256 `2F77D37B79303CB3E2D443B6909FB57564E2F89763433988DEEF1BCD279BEB31`; `data/MANIFEST.md` SHA256 `B2685699917D19585C7E7A5FD59B39568692E59599134027A4314E67853B1A48`.
+- `docs/plans/investigation-2026-12-04/retrieval-and-judgments.md`: prior source distinctions, unresolved examples, and requirement for exact-reference independent adjudication. `docs/evidence/2026-12-04-wording/REPORT.md` and `PROTOCOL.md`: historical 200/200 exhaustion, consumed reserve, and dependence limits.
+
+Smallest next source work: a custodian and two source reviewers perform a metadata-keyed, source-only screen over the 510 agreement frame, collapse linked/template groups, and report the number of exact-reference-supported positives and defensible negatives per mechanism before composing any new query. If counts fall short, identify the specific mechanism/negative stratum and obtain the smallest additional source frame or revise the claim before the first semantic slot is used. No global infeasibility claim is supported by this local inventory.

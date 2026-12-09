@@ -1,0 +1,421 @@
+{
+  "identity": {
+    "pid": 102156,
+    "command": [
+      "C:\\Users\\micha\\AppData\\Roaming\\uv\\python\\cpython-3.13-windows-x86_64-none\\python.exe",
+      "-B",
+      "-m",
+      "eval.implementation_server",
+      "--manifest",
+      "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runs\\runtime-frozen-fast-rollback-01\\manifest.json",
+      "--port",
+      "8877",
+      "--receipt",
+      "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runtime\\span-relation-ui-01\\frozen-api-receipt.json"
+    ],
+    "receipt": {
+      "candidate": "26812511150a8d4471492025ff6cb928177507b3",
+      "manifest_sha256": "e7b41f4b590743648c226ef31141071d507a04f631558b9378ce7bf9ce205686",
+      "policy": "frozen",
+      "port": 8877
+    }
+  },
+  "input_sha256": "73c2936d7b5f04253dee7dae6dfb223eca41cceb2540d4989530ce2ef27d76bc",
+  "status": 200,
+  "wall_ms": 10647,
+  "body": {
+    "total_clauses": 2,
+    "flagged_count": 0,
+    "abstained_count": 2,
+    "clauses": [
+      {
+        "position": 0,
+        "heading": null,
+        "text": "Except as otherwise expressly provided under this Agreement, Customer shall have no right, and Customer specifically agrees not to:",
+        "matched": false,
+        "precedents": [],
+        "retrieval_status": {
+          "result": "none",
+          "coverage": "complete",
+          "reasons": []
+        },
+        "flag": {
+          "matched": false,
+          "message": "No known clause pattern matched this text closely enough.",
+          "precedents": [],
+          "retrieval_status": {
+            "result": "none",
+            "coverage": "complete",
+            "reasons": []
+          },
+          "plain": {
+            "headline": "No wording-family match",
+            "confidence": null,
+            "text": "The clause appears to be a covenant not to sue clause (a promise not to bring certain legal claims against the other party). The wording check did not select a family for a flag.",
+            "notice": null,
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "complete",
+              "reasons": []
+            }
+          }
+        },
+        "plain": {
+          "headline": "No wording-family match",
+          "confidence": null,
+          "text": "The clause appears to be a covenant not to sue clause (a promise not to bring certain legal claims against the other party). The wording check did not select a family for a flag.",
+          "notice": null,
+          "retrieval_status": {
+            "result": "none",
+            "coverage": "complete",
+            "reasons": []
+          }
+        }
+      },
+      {
+        "position": 1,
+        "heading": null,
+        "text": "(i) transfer, assign or sublicense its license rights to any other person or entity, or use the Software on unauthorized or secondhand Cisco equipment, and Customer acknowledges that any attempted transfer, assignment, sublicense or use shall be void;",
+        "matched": false,
+        "precedents": [
+          {
+            "case_key": "vernor-autodesk-software-copy-ownership",
+            "clause_id": 60460,
+            "case_name": "Vernor v. Autodesk, Inc.",
+            "court": "United States Court of Appeals for the Ninth Circuit",
+            "docket": "No. 09-35969; D.C. No. 2:07-cv-01189-RAJ",
+            "decision_date": "2010-09-10",
+            "clause_type": "Anti-Assignment",
+            "similarity": 0.945,
+            "retrieval_basis": "clause_embedding",
+            "relationship": "analogous_different_agreement",
+            "different_agreement": true,
+            "similarity_basis": "Both contain express restrictions on transferring software-related rights and using the software in a secondhand context.",
+            "material_differences": "Vernor's suit involved resale of lawfully acquired physical copies; clause 60460 bars transfer of license rights and use on unauthorized or secondhand Cisco equipment. Distinct facts and no ruling on the CUAD clause.",
+            "holding": "The Ninth Circuit held Autodesk's direct customers were licensees rather than owners because Autodesk retained title and imposed significant use and transfer restrictions; it vacated the summary judgment for Vernor and remanded.",
+            "amounts": [],
+            "sources": [
+              {
+                "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2010/09/10/09-35969.pdf",
+                "kind": "opinion",
+                "title": "Vernor v. Autodesk, Inc.",
+                "locator": "Pages 1\u20133, 12\u201316; opening summary and licensee/ownership test."
+              }
+            ],
+            "limitations": "Official Ninth Circuit PDF reviewed. The opinion vacates and remands; it supplies no final dollar outcome.",
+            "reference_clause": {
+              "clause_id": 60460,
+              "text": "Except as otherwise expressly provided under this Agreement, Customer shall have no right, and Customer specifically agrees not to:\n\n(i) transfer, assign or sublicense its license rights to any other person or entity, or use the Software on unauthorized or secondhand Cisco equipment, and Customer acknowledges that any attempted transfer, assignment, sublicense or use shall be void;"
+            },
+            "comparison_scope": "reviewed_reference_clause",
+            "draft_analysis": false
+          }
+        ],
+        "retrieval_status": {
+          "result": "found",
+          "coverage": "complete",
+          "reasons": []
+        },
+        "flag": {
+          "matched": false,
+          "message": "No known clause pattern matched this text closely enough.",
+          "precedents": [
+            {
+              "case_key": "vernor-autodesk-software-copy-ownership",
+              "clause_id": 60460,
+              "case_name": "Vernor v. Autodesk, Inc.",
+              "court": "United States Court of Appeals for the Ninth Circuit",
+              "docket": "No. 09-35969; D.C. No. 2:07-cv-01189-RAJ",
+              "decision_date": "2010-09-10",
+              "clause_type": "Anti-Assignment",
+              "similarity": 0.945,
+              "retrieval_basis": "clause_embedding",
+              "relationship": "analogous_different_agreement",
+              "different_agreement": true,
+              "similarity_basis": "Both contain express restrictions on transferring software-related rights and using the software in a secondhand context.",
+              "material_differences": "Vernor's suit involved resale of lawfully acquired physical copies; clause 60460 bars transfer of license rights and use on unauthorized or secondhand Cisco equipment. Distinct facts and no ruling on the CUAD clause.",
+              "holding": "The Ninth Circuit held Autodesk's direct customers were licensees rather than owners because Autodesk retained title and imposed significant use and transfer restrictions; it vacated the summary judgment for Vernor and remanded.",
+              "amounts": [],
+              "sources": [
+                {
+                  "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2010/09/10/09-35969.pdf",
+                  "kind": "opinion",
+                  "title": "Vernor v. Autodesk, Inc.",
+                  "locator": "Pages 1\u20133, 12\u201316; opening summary and licensee/ownership test."
+                }
+              ],
+              "limitations": "Official Ninth Circuit PDF reviewed. The opinion vacates and remands; it supplies no final dollar outcome.",
+              "reference_clause": {
+                "clause_id": 60460,
+                "text": "Except as otherwise expressly provided under this Agreement, Customer shall have no right, and Customer specifically agrees not to:\n\n(i) transfer, assign or sublicense its license rights to any other person or entity, or use the Software on unauthorized or secondhand Cisco equipment, and Customer acknowledges that any attempted transfer, assignment, sublicense or use shall be void;"
+              },
+              "comparison_scope": "reviewed_reference_clause",
+              "draft_analysis": false
+            }
+          ],
+          "retrieval_status": {
+            "result": "found",
+            "coverage": "complete",
+            "reasons": []
+          },
+          "plain": {
+            "headline": "No wording-family match",
+            "confidence": null,
+            "text": "The clause appears to be an anti-assignment clause (terms that limit a party's right to transfer the contract to someone else without consent). The wording check did not select a family for a flag.",
+            "notice": null,
+            "precedent_note": "This is retrieval only: a reviewed reference clause was found. It does not add a flag or establish litigation risk for this draft.",
+            "retrieval_status": {
+              "result": "found",
+              "coverage": "complete",
+              "reasons": []
+            }
+          }
+        },
+        "plain": {
+          "headline": "No wording-family match",
+          "confidence": null,
+          "text": "The clause appears to be an anti-assignment clause (terms that limit a party's right to transfer the contract to someone else without consent). The wording check did not select a family for a flag.",
+          "notice": null,
+          "precedent_note": "This is retrieval only: a reviewed reference clause was found. It does not add a flag or establish litigation risk for this draft.",
+          "retrieval_status": {
+            "result": "found",
+            "coverage": "complete",
+            "reasons": []
+          }
+        }
+      }
+    ],
+    "key_terms": {
+      "ok": false,
+      "backend": "scaledown-extract",
+      "parties": [],
+      "dates": [],
+      "amounts": []
+    },
+    "spend": {
+      "run_id": "e4696421-25af-4249-8731-716b10a5da3f",
+      "cost_usd": 0.0,
+      "calls": 0,
+      "by_model": [],
+      "cost_complete": true,
+      "accounting_status": "complete",
+      "attempts": 0,
+      "pending_stages": [],
+      "pending_attempts": 0,
+      "unknown_stages": [],
+      "unknown_attempts": 0
+    },
+    "trace": {
+      "schema": 1,
+      "run_id": "e4696421-25af-4249-8731-716b10a5da3f",
+      "route": "/analyze",
+      "outcome": "ok",
+      "error": null,
+      "contract": {
+        "id": null,
+        "part": null,
+        "parts": null
+      },
+      "input": {
+        "chars": 384,
+        "sha256": "73c2936d7b5f04253dee7dae6dfb223eca41cceb2540d4989530ce2ef27d76bc"
+      },
+      "models": {
+        "type": "encoder:legal-bert-base-cuad",
+        "embed": "Qwen/Qwen3-Embedding-0.6B",
+        "crosscheck": "jev-1.14.0",
+        "pattern_version": 1,
+        "estimates_run": "SYNTHETIC-outcomes:2026-12-03",
+        "deployment": "local"
+      },
+      "thresholds": {
+        "floor_sim": 0.4,
+        "typical_sim": 0.6,
+        "min_words": 6,
+        "max_crosschecks": 40,
+        "crosscheck_wait_s": 12
+      },
+      "path": "embedding",
+      "fallback_reason": null,
+      "ms_total": 9500,
+      "cost_complete": true,
+      "pending_stages": [],
+      "spend": {
+        "run_id": "e4696421-25af-4249-8731-716b10a5da3f",
+        "cost_usd": 0.0,
+        "calls": 0,
+        "by_model": [],
+        "cost_complete": true,
+        "accounting_status": "complete",
+        "attempts": 0,
+        "pending_stages": [],
+        "pending_attempts": 0,
+        "unknown_stages": [],
+        "unknown_attempts": 0
+      },
+      "run_steps": [
+        {
+          "step": "segment",
+          "clauses": 2,
+          "ms": 0
+        },
+        {
+          "step": "embed_batch",
+          "n": 2,
+          "ms": 497
+        },
+        {
+          "step": "key_terms",
+          "ok": false,
+          "parties": 0,
+          "dates": 0,
+          "amounts": 0,
+          "reason": "spend_cap"
+        },
+        {
+          "step": "embed_batch",
+          "n": 2,
+          "ms": 617
+        }
+      ],
+      "clauses": [
+        {
+          "position": 0,
+          "start": 0,
+          "end": 131,
+          "chars": 131,
+          "words": 19,
+          "sha256": "54f524d4a78b0d6a1c7a3a1edb5588255f02bc0511e7c31786dea57badae3bd9",
+          "steps": [
+            {
+              "step": "segment",
+              "result": "pass"
+            },
+            {
+              "step": "prefilter_floor",
+              "result": "pass"
+            },
+            {
+              "step": "type_model",
+              "label": "Covenant Not To Sue",
+              "score": 0.505,
+              "backend": "encoder:legal-bert-base-cuad",
+              "ms": 39
+            },
+            {
+              "step": "family_match",
+              "result": "abstain",
+              "why": "no_family_of_type_at_floor",
+              "ms": 43
+            },
+            {
+              "step": "type_model",
+              "label": "Covenant Not To Sue",
+              "score": 0.505,
+              "backend": "encoder:legal-bert-base-cuad",
+              "ms": 38
+            },
+            {
+              "step": "precedents",
+              "result": "skipped",
+              "why": "no_compatible_reference_type"
+            },
+            {
+              "step": "reviewed_mechanism_retrieval",
+              "result": "skipped",
+              "why": "outside_qualified_license_transfer_types"
+            },
+            {
+              "step": "retrieval_status",
+              "result": "none",
+              "coverage": "complete",
+              "reasons": []
+            },
+            {
+              "step": "precedent_retrieval",
+              "policy": "frozen",
+              "result": "empty",
+              "ms": 44
+            }
+          ],
+          "outcome": {
+            "flagged": false,
+            "method": null,
+            "clause_type": null,
+            "pattern_id": null,
+            "unusual_wording": false,
+            "synthetic_outcomes": false,
+            "abstain_reason": "no_family_of_type_at_floor"
+          }
+        },
+        {
+          "position": 1,
+          "start": 133,
+          "end": 384,
+          "chars": 251,
+          "words": 38,
+          "sha256": "dd6504779242d4da72e5fcdbc3d4cc0581f2229b7c2caf6efaa7f8a620209ec4",
+          "steps": [
+            {
+              "step": "segment",
+              "result": "pass"
+            },
+            {
+              "step": "prefilter_floor",
+              "result": "pass"
+            },
+            {
+              "step": "type_model",
+              "label": "Anti-Assignment",
+              "score": 0.486,
+              "backend": "encoder:legal-bert-base-cuad",
+              "ms": 70
+            },
+            {
+              "step": "family_match",
+              "result": "abstain",
+              "why": "no_family_of_type_at_floor",
+              "ms": 44
+            },
+            {
+              "step": "type_model",
+              "label": "Anti-Assignment",
+              "score": 0.486,
+              "backend": "encoder:legal-bert-base-cuad",
+              "ms": 56
+            },
+            {
+              "step": "retrieval_status",
+              "result": "found",
+              "coverage": "complete",
+              "reasons": []
+            },
+            {
+              "step": "precedents",
+              "count": 1,
+              "case_names": [
+                "Vernor v. Autodesk, Inc."
+              ]
+            },
+            {
+              "step": "precedent_retrieval",
+              "policy": "frozen",
+              "result": "found",
+              "ms": 673
+            }
+          ],
+          "outcome": {
+            "flagged": false,
+            "method": null,
+            "clause_type": null,
+            "pattern_id": null,
+            "unusual_wording": false,
+            "synthetic_outcomes": false,
+            "abstain_reason": "no_family_of_type_at_floor"
+          }
+        }
+      ]
+    },
+    "plain_run": null
+  }
+}

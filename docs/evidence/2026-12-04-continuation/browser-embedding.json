@@ -1,0 +1,1967 @@
+{
+  "mode": "embedding",
+  "frontend": "http://127.0.0.1:5174",
+  "backend": "http://127.0.0.1:8875",
+  "real_services_only": true,
+  "inputs_used": [
+    "ex_101",
+    "ex_153",
+    "ex_148",
+    "fc_001",
+    "fc_002"
+  ],
+  "assertions": [
+    {
+      "name": "frontend_loaded",
+      "passed": true,
+      "details": "http://127.0.0.1:5174/"
+    },
+    {
+      "name": "ex_101_retrieved_expected_case",
+      "passed": true,
+      "details": [
+        "wood-v-duff-gordon-1917"
+      ]
+    },
+    {
+      "name": "ex_101_shows_reference_and_review_scope",
+      "passed": true
+    },
+    {
+      "name": "ex_101_shows_source_links",
+      "passed": true
+    },
+    {
+      "name": "mobile_375_has_no_horizontal_overflow",
+      "passed": true,
+      "details": {
+        "viewport": 375,
+        "document": 375,
+        "body": 375,
+        "precedent": {
+          "left": 49.390625,
+          "right": 327.609375,
+          "width": 278.21875,
+          "clientWidth": 278,
+          "scrollWidth": 278
+        },
+        "source": {
+          "left": 106.390625,
+          "right": 279.953125,
+          "width": 173.5625
+        }
+      }
+    },
+    {
+      "name": "source_authority_link_is_visible",
+      "passed": true,
+      "details": "https://www.nycourts.gov/reporter/archives/wood_lucy.htm"
+    },
+    {
+      "name": "source_navigation_result_recorded",
+      "passed": true,
+      "details": {
+        "href": "https://www.nycourts.gov/reporter/archives/wood_lucy.htm",
+        "opened": true,
+        "url": "https://www.nycourts.gov/reporter/archives/wood_lucy.htm?__cf_chl_rt_tk=vfhEGsutMNh6j2TSVWpBOjrm8iyWG8SXGvQxBPYkKfo-1796363168-1.0.1.1-nTjypozeuVEDUMz8G0O_eLZTahy9mt.f1epJZfvjn3w",
+        "status": 403,
+        "title": "Just a moment...",
+        "access_blocked": true,
+        "loaded_primary_source": false
+      }
+    },
+    {
+      "name": "ex_153_supported_flag",
+      "passed": true,
+      "details": {
+        "status": 200,
+        "matched": true,
+        "type": "Cap On Liability",
+        "method": "embedding"
+      }
+    },
+    {
+      "name": "ex_153_embedding_badge_visible",
+      "passed": true
+    },
+    {
+      "name": "ex_148_abstains",
+      "passed": true,
+      "details": {
+        "status": 200,
+        "matched": false,
+        "reason": "force_majeure_guard"
+      }
+    },
+    {
+      "name": "ex_148_abstention_wording_visible",
+      "passed": true
+    },
+    {
+      "name": "fc_001_full_contract_ui_completed",
+      "passed": true,
+      "details": {
+        "status": 200,
+        "total_clauses": 3
+      }
+    },
+    {
+      "name": "fc_001_contains_reference",
+      "passed": true
+    },
+    {
+      "name": "fc_001_contains_supported_flag",
+      "passed": true
+    },
+    {
+      "name": "fc_001_contains_abstention",
+      "passed": true
+    },
+    {
+      "name": "fc_001_reference_notes_visible_in_contract_ui",
+      "passed": true
+    },
+    {
+      "name": "fc_001_source_link_visible_in_contract_ui",
+      "passed": true
+    },
+    {
+      "name": "fc_002_full_contract_ui_completed",
+      "passed": true,
+      "details": {
+        "status": 200,
+        "total_clauses": 3
+      }
+    },
+    {
+      "name": "fc_002_contains_reference",
+      "passed": true
+    },
+    {
+      "name": "fc_002_contains_supported_flag",
+      "passed": true
+    },
+    {
+      "name": "fc_002_contains_abstention",
+      "passed": true
+    },
+    {
+      "name": "fc_002_reference_notes_visible_in_contract_ui",
+      "passed": true
+    },
+    {
+      "name": "fc_002_source_link_visible_in_contract_ui",
+      "passed": true
+    }
+  ],
+  "requests": [
+    {
+      "id": "ex_101",
+      "route": "/score",
+      "status": 200,
+      "response": {
+        "matched": true,
+        "pattern_id": 96,
+        "clause_type": "Exclusivity",
+        "pattern_label": "Exclusivity: wording family 3 (14 clauses)",
+        "similarity": 0.774,
+        "margin": 0.093,
+        "exemplar": "As described in Section 1(b) above, the Professional          has granted the company an exclusive worldwide right and license          to use his name, autograph, likeness, photographs, electronic media          depiction, signature and any other words, symbols or depiction's          (hereinafter the \"Professional's Image\") which will identify the          Professional to the public in connection with the advertising,           promotion, publicizing, sale and distribution of Haley apparel.",
+        "explanation": "Differs from the baseline: \"As described in Section 1(b) above,\" became \"CONSULTANT hereby gives and grants to ADAMS GOLF\"; \"Professional has granted the company an\" was removed; \"worldwide\" was removed; \"his name, autograph, likeness, photographs, electronic media depiction, signature and any other words, symbols or depiction's (hereinafter the \"Professional's Image\") which will identify the Professional to the public\" became \"CONSULTANT'S ENDORSEMENT\"; \"advertising, promotion, publicizing, sale\" became \"manufacture, sale, distribution, advertising\" (+2 more changes).",
+        "model_run": "SYNTHETIC-outcomes:2026-12-03",
+        "alternatives": [
+          {
+            "pattern_id": 94,
+            "label": "Exclusivity: wording family 1 (39 clauses)",
+            "member_count": 39,
+            "rate_per_contract_year": 0.022938133562123052,
+            "rate_interval_90": [
+              0.01778691081555768,
+              0.028551579899383443
+            ],
+            "severity_median": 525763.53672933
+          },
+          {
+            "pattern_id": 127,
+            "label": "Exclusivity: wording family 34 (11 clauses)",
+            "member_count": 11,
+            "rate_per_contract_year": 0.024125923197830457,
+            "rate_interval_90": [
+              0.018601322629493117,
+              0.03031472482403758
+            ],
+            "severity_median": 339604.64240506286
+          }
+        ],
+        "encoder_classification": {
+          "label": "Exclusivity",
+          "score": 0.65,
+          "backend": "encoder:legal-bert-base-cuad"
+        },
+        "verification": {
+          "status": "single_model",
+          "votes": {},
+          "reason": "spend_cap",
+          "summary": "Legal-BERT typed this Exclusivity. Cross-check skipped: monthly spend cap reached."
+        },
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "precedents": [
+          {
+            "case_key": "wood-v-duff-gordon-1917",
+            "clause_id": 57478,
+            "case_name": "Wood v. Lucy, Lady Duff-Gordon",
+            "court": "New York Court of Appeals",
+            "docket": null,
+            "decision_date": "1917-12-04",
+            "clause_type": "Exclusivity",
+            "similarity": 1,
+            "relationship": "analogous_different_agreement",
+            "different_agreement": true,
+            "similarity_basis": "Both instruments make endorsement rights exclusive and tie the commercial arrangement to marketing the endorser's identity or endorsement.",
+            "material_differences": "Wood gave the agent exclusive rights subject to the designer's approval and shared one-half of profits/revenues; this CUAD clause grants a golfer's endorsement license directly to Adams Golf. Wood implied reasonable marketing efforts from the overall writing; the clause alone does not show this CUAD agreement's effort obligations or breach.",
+            "holding": "The court implied a reasonable-efforts promise from the exclusive agency and the designer's right to half of the profits and revenues; the pleading survived demurrer.",
+            "amounts": [],
+            "sources": [
+              {
+                "url": "https://www.nycourts.gov/reporter/archives/wood_lucy.htm",
+                "kind": "opinion",
+                "title": "Wood v. Duff-Gordon, 222 N.Y. 88",
+                "locator": "Opinion of the Court, 222 N.Y. at 90-91"
+              }
+            ],
+            "limitations": "Analogy concerns exclusivity and implied efforts in an endorsement arrangement, not the enforceability or performance of CUAD contract 10. Wood resolved only pleading sufficiency; it supplies no final money outcome.",
+            "reference_clause": {
+              "clause_id": 57478,
+              "text": "CONSULTANT hereby gives and grants to ADAMS GOLF the exclusive right and license to use CONSULTANT'S ENDORSEMENT in connection with the manufacture, sale, distribution, advertising and promotion of PRODUCT in the CONTRACT TERRITORY."
+            },
+            "comparison_scope": "reviewed_reference_clause",
+            "draft_analysis": false
+          }
+        ],
+        "rate": {
+          "per_contract_year": 0.0635432387067697,
+          "interval_90": [
+            0.05361085253695834,
+            0.07443581373032493
+          ],
+          "interval_95": [
+            0.05233836620113578,
+            0.07659618687967493
+          ]
+        },
+        "severity": {
+          "median": 248321.9368627253,
+          "interval_90": [
+            179904.93750267697,
+            332367.84713960683
+          ]
+        },
+        "caveats": [
+          "SYNTHETIC outcomes: no public data links these clauses to disputes yet. The wording family is real (CUAD).",
+          "Association, not causation; unmeasured confounders remain.",
+          "Median loss is at the reference deal-size band, for amounts on basis awarded/paid.",
+          "Undisclosed/unknown amounts are assumed missing at random given deal size (disclosure is modelled on size); if undisclosed settlements differ in size, the median is biased in an unknown direction.",
+          "Non-monetary outcomes and other amount bases (claimed, legal costs) are excluded from severity.",
+          "'estimated' amounts are treated like disclosed ones.",
+          "Most disputes have no disclosed amount."
+        ],
+        "covariates_adjusted": [
+          "deal_size_band",
+          "governing_law",
+          "industry"
+        ],
+        "sources": {
+          "disputes": 114,
+          "contracts": 253
+        },
+        "spend": {
+          "run_id": "501097a6-422d-4477-ba48-e49a7b8c4ebb",
+          "cost_usd": 0,
+          "calls": 0,
+          "by_model": [],
+          "cost_complete": true,
+          "pending_stages": []
+        },
+        "trace": {
+          "schema": 1,
+          "run_id": "501097a6-422d-4477-ba48-e49a7b8c4ebb",
+          "route": "/score",
+          "outcome": "ok",
+          "error": null,
+          "contract": {
+            "id": null,
+            "part": null,
+            "parts": null
+          },
+          "input": {
+            "chars": 232,
+            "sha256": "a1a1ad73c16fe4bcc00fab0e99b639e16afeb08d43b53a3e96c758cf200109a3"
+          },
+          "models": {
+            "type": "encoder:legal-bert-base-cuad",
+            "embed": "Qwen/Qwen3-Embedding-0.6B",
+            "crosscheck": "jev-1.14.0",
+            "pattern_version": 1,
+            "estimates_run": "SYNTHETIC-outcomes:2026-12-03",
+            "deployment": "local"
+          },
+          "thresholds": {
+            "floor_sim": 0.4,
+            "typical_sim": 0.6,
+            "min_words": 6,
+            "max_crosschecks": 40,
+            "crosscheck_wait_s": 12
+          },
+          "path": "embedding",
+          "fallback_reason": null,
+          "ms_total": 251,
+          "cost_complete": true,
+          "pending_stages": [],
+          "run_steps": [
+            {
+              "step": "embed_batch",
+              "n": 1,
+              "ms": 144
+            }
+          ],
+          "clauses": [
+            {
+              "position": 0,
+              "start": 0,
+              "end": 232,
+              "chars": 232,
+              "words": 33,
+              "sha256": "a1a1ad73c16fe4bcc00fab0e99b639e16afeb08d43b53a3e96c758cf200109a3",
+              "steps": [
+                {
+                  "step": "type_model",
+                  "label": "Exclusivity",
+                  "score": 0.65,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 59
+                },
+                {
+                  "step": "family_match",
+                  "result": "pass",
+                  "pattern_id": 96,
+                  "similarity": 0.774,
+                  "margin": 0.093,
+                  "ms": 46
+                },
+                {
+                  "step": "gate_force_majeure",
+                  "result": "pass"
+                },
+                {
+                  "step": "gate_typical",
+                  "result": "pass",
+                  "unusual_wording": false
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "result": "found",
+                  "ms": 0
+                },
+                {
+                  "step": "crosscheck",
+                  "status": "single_model",
+                  "reason": "spend_cap",
+                  "votes": {},
+                  "held_out_accuracy": null,
+                  "ms": 0
+                },
+                {
+                  "step": "gate_weak_and_rejected",
+                  "result": "pass"
+                },
+                {
+                  "step": "precedents",
+                  "count": 1,
+                  "case_names": [
+                    "Wood v. Lucy, Lady Duff-Gordon"
+                  ]
+                }
+              ],
+              "outcome": {
+                "flagged": true,
+                "method": "embedding",
+                "clause_type": "Exclusivity",
+                "pattern_id": 96,
+                "unusual_wording": false,
+                "synthetic_outcomes": true,
+                "abstain_reason": null
+              }
+            }
+          ]
+        },
+        "plain_run": null,
+        "plain": {
+          "headline": "Exclusivity",
+          "confidence": "Moderate",
+          "text": "This looks like an exclusivity clause (terms that require a party to deal only with the other party, or bar it from dealing with others), but a second, independent reading of the clause type was skipped because this month's budget for paid checks is used up, so this rests on one reading only. Its wording is close to a known group of real clauses.",
+          "notice": "The dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision.",
+          "precedent_note": "This is retrieval only: a reviewed reference clause was found. It does not add or strengthen the clause flag."
+        }
+      }
+    },
+    {
+      "id": "ex_153",
+      "route": "/score",
+      "status": 200,
+      "response": {
+        "matched": true,
+        "pattern_id": 2,
+        "clause_type": "Cap On Liability",
+        "pattern_label": "Cap On Liability: wording family 2 (262 clauses)",
+        "similarity": 0.784,
+        "margin": 0.021,
+        "exemplar": "Neither Party shall be liable to the other for special, incidental, or          consequential damages, even if such Party has been advised of the          possibility of such damages.",
+        "explanation": "Differs from the baseline: \"Neither Party\" became \"Except for breaches of confidentiality, neither party's maximum liability for damages of any kind\"; \"be liable to\" became \"exceed $500,000 in\"; \"other for special, incidental, or consequential damages, even if such Party has been advised of the possibility of such damages.\" became \"aggregate.\".",
+        "model_run": "SYNTHETIC-outcomes:2026-12-03",
+        "alternatives": [
+          {
+            "pattern_id": 12,
+            "label": "Cap On Liability: wording family 12 (31 clauses)",
+            "member_count": 31,
+            "rate_per_contract_year": 0.03911074797807384,
+            "rate_interval_90": [
+              0.03232079902290589,
+              0.04652957278658412
+            ],
+            "severity_median": 329339.3855111792
+          },
+          {
+            "pattern_id": 8,
+            "label": "Cap On Liability: wording family 8 (20 clauses)",
+            "member_count": 20,
+            "rate_per_contract_year": 0.06131490777774201,
+            "rate_interval_90": [
+              0.05178544610280472,
+              0.0712148961229278
+            ],
+            "severity_median": 454044.318000823
+          }
+        ],
+        "encoder_classification": {
+          "label": "Cap On Liability",
+          "score": 0.633,
+          "backend": "encoder:legal-bert-base-cuad"
+        },
+        "verification": {
+          "status": "single_model",
+          "votes": {},
+          "reason": "spend_cap",
+          "summary": "Legal-BERT typed this Cap On Liability. Cross-check skipped: monthly spend cap reached."
+        },
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "precedents": [],
+        "rate": {
+          "per_contract_year": 0.0371741880905994,
+          "interval_90": [
+            0.030054118457492947,
+            0.045135787268519266
+          ],
+          "interval_95": [
+            0.029079344228278906,
+            0.04616854172350778
+          ]
+        },
+        "severity": {
+          "median": 163764.51707302622,
+          "interval_90": [
+            112230.14209404739,
+            233917.46413427906
+          ]
+        },
+        "caveats": [
+          "SYNTHETIC outcomes: no public data links these clauses to disputes yet. The wording family is real (CUAD).",
+          "Association, not causation; unmeasured confounders remain.",
+          "Median loss is at the reference deal-size band, for amounts on basis awarded/paid.",
+          "Undisclosed/unknown amounts are assumed missing at random given deal size (disclosure is modelled on size); if undisclosed settlements differ in size, the median is biased in an unknown direction.",
+          "Non-monetary outcomes and other amount bases (claimed, legal costs) are excluded from severity.",
+          "'estimated' amounts are treated like disclosed ones.",
+          "Most disputes have no disclosed amount."
+        ],
+        "covariates_adjusted": [
+          "deal_size_band",
+          "governing_law",
+          "industry"
+        ],
+        "sources": {
+          "disputes": 63,
+          "contracts": 240
+        },
+        "spend": {
+          "run_id": "3ffd6ab4-493b-4a0f-bd3e-9a46086cfbd7",
+          "cost_usd": 0,
+          "calls": 0,
+          "by_model": [],
+          "cost_complete": true,
+          "pending_stages": []
+        },
+        "trace": {
+          "schema": 1,
+          "run_id": "3ffd6ab4-493b-4a0f-bd3e-9a46086cfbd7",
+          "route": "/score",
+          "outcome": "ok",
+          "error": null,
+          "contract": {
+            "id": null,
+            "part": null,
+            "parts": null
+          },
+          "input": {
+            "chars": 137,
+            "sha256": "e3a88e64efc69240bf2599b15bd1826fe2de5e1e877ac49fa15cbe14aecbc2f5"
+          },
+          "models": {
+            "type": "encoder:legal-bert-base-cuad",
+            "embed": "Qwen/Qwen3-Embedding-0.6B",
+            "crosscheck": "jev-1.14.0",
+            "pattern_version": 1,
+            "estimates_run": "SYNTHETIC-outcomes:2026-12-03",
+            "deployment": "local"
+          },
+          "thresholds": {
+            "floor_sim": 0.4,
+            "typical_sim": 0.6,
+            "min_words": 6,
+            "max_crosschecks": 40,
+            "crosscheck_wait_s": 12
+          },
+          "path": "embedding",
+          "fallback_reason": null,
+          "ms_total": 203,
+          "cost_complete": true,
+          "pending_stages": [],
+          "run_steps": [
+            {
+              "step": "embed_batch",
+              "n": 1,
+              "ms": 96
+            }
+          ],
+          "clauses": [
+            {
+              "position": 0,
+              "start": 0,
+              "end": 137,
+              "chars": 137,
+              "words": 20,
+              "sha256": "e3a88e64efc69240bf2599b15bd1826fe2de5e1e877ac49fa15cbe14aecbc2f5",
+              "steps": [
+                {
+                  "step": "type_model",
+                  "label": "Cap On Liability",
+                  "score": 0.633,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 60
+                },
+                {
+                  "step": "family_match",
+                  "result": "pass",
+                  "pattern_id": 2,
+                  "similarity": 0.784,
+                  "margin": 0.021,
+                  "ms": 45
+                },
+                {
+                  "step": "gate_force_majeure",
+                  "result": "pass"
+                },
+                {
+                  "step": "gate_typical",
+                  "result": "pass",
+                  "unusual_wording": false
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "result": "empty",
+                  "ms": 0
+                },
+                {
+                  "step": "crosscheck",
+                  "status": "single_model",
+                  "reason": "spend_cap",
+                  "votes": {},
+                  "held_out_accuracy": null,
+                  "ms": 0
+                },
+                {
+                  "step": "gate_weak_and_rejected",
+                  "result": "pass"
+                }
+              ],
+              "outcome": {
+                "flagged": true,
+                "method": "embedding",
+                "clause_type": "Cap On Liability",
+                "pattern_id": 2,
+                "unusual_wording": false,
+                "synthetic_outcomes": true,
+                "abstain_reason": null
+              }
+            }
+          ]
+        },
+        "plain_run": null,
+        "plain": {
+          "headline": "Cap on liability",
+          "confidence": "Moderate",
+          "text": "This looks like a cap on liability clause (terms that limit how much a party can be made to pay if something goes wrong), but a second, independent reading of the clause type was skipped because this month's budget for paid checks is used up, so this rests on one reading only. Its wording is close to a known group of real clauses.",
+          "notice": "The dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision."
+        }
+      }
+    },
+    {
+      "id": "ex_148",
+      "route": "/score",
+      "status": 200,
+      "response": {
+        "matched": false,
+        "message": "No known clause pattern matched this text closely enough.",
+        "precedents": [],
+        "spend": {
+          "run_id": "27377e18-a26e-4343-adab-12fb701e8803",
+          "cost_usd": 0,
+          "calls": 0,
+          "by_model": [],
+          "cost_complete": true,
+          "pending_stages": []
+        },
+        "trace": {
+          "schema": 1,
+          "run_id": "27377e18-a26e-4343-adab-12fb701e8803",
+          "route": "/score",
+          "outcome": "ok",
+          "error": null,
+          "contract": {
+            "id": null,
+            "part": null,
+            "parts": null
+          },
+          "input": {
+            "chars": 176,
+            "sha256": "a3bfebcbb4e105827f17b577c50da98eaa542d10fc18e2d15b5e2fab18109ea8"
+          },
+          "models": {
+            "type": "encoder:legal-bert-base-cuad",
+            "embed": "Qwen/Qwen3-Embedding-0.6B",
+            "crosscheck": "jev-1.14.0",
+            "pattern_version": 1,
+            "estimates_run": "SYNTHETIC-outcomes:2026-12-03",
+            "deployment": "local"
+          },
+          "thresholds": {
+            "floor_sim": 0.4,
+            "typical_sim": 0.6,
+            "min_words": 6,
+            "max_crosschecks": 40,
+            "crosscheck_wait_s": 12
+          },
+          "path": "embedding",
+          "fallback_reason": null,
+          "ms_total": 99,
+          "cost_complete": true,
+          "pending_stages": [],
+          "run_steps": [
+            {
+              "step": "embed_batch",
+              "n": 1,
+              "ms": 33
+            },
+            {
+              "step": "embed_cache",
+              "status": "hit",
+              "texts": 1
+            }
+          ],
+          "clauses": [
+            {
+              "position": 0,
+              "start": 0,
+              "end": 176,
+              "chars": 176,
+              "words": 29,
+              "sha256": "a3bfebcbb4e105827f17b577c50da98eaa542d10fc18e2d15b5e2fab18109ea8",
+              "steps": [
+                {
+                  "step": "type_model",
+                  "label": "Cap On Liability",
+                  "score": 0.891,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 9
+                },
+                {
+                  "step": "family_match",
+                  "result": "pass",
+                  "pattern_id": 2,
+                  "similarity": 0.609,
+                  "margin": 0.066,
+                  "ms": 46
+                },
+                {
+                  "step": "gate_force_majeure",
+                  "result": "abstain",
+                  "why": "force_majeure_guard"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Cap On Liability",
+                  "score": 0.891,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 9
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "result": "empty",
+                  "ms": 9
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "force_majeure_guard"
+              }
+            }
+          ]
+        },
+        "plain_run": null,
+        "plain": {
+          "headline": "Nothing flagged",
+          "confidence": null,
+          "text": "Nothing flagged here. This reads as a clause about events outside the parties' control, not a limit on liability.",
+          "notice": null
+        }
+      }
+    },
+    {
+      "id": "fc_001",
+      "route": "/analyze",
+      "status": 200,
+      "response": {
+        "total_clauses": 3,
+        "flagged_count": 2,
+        "abstained_count": 1,
+        "clauses": [
+          {
+            "position": 0,
+            "heading": "1. Reference provision",
+            "text": "1. Reference provision\nCONSULTANT hereby gives and grants to ADAMS GOLF the exclusive right and license to use CONSULTANT'S ENDORSEMENT in connection with the manufacture, sale, distribution, advertising and promotion of PRODUCT in the CONTRACT TERRITORY.",
+            "matched": true,
+            "precedents": [
+              {
+                "case_key": "wood-v-duff-gordon-1917",
+                "clause_id": 57478,
+                "case_name": "Wood v. Lucy, Lady Duff-Gordon",
+                "court": "New York Court of Appeals",
+                "docket": null,
+                "decision_date": "1917-12-04",
+                "clause_type": "Exclusivity",
+                "similarity": 0.95,
+                "relationship": "analogous_different_agreement",
+                "different_agreement": true,
+                "similarity_basis": "Both instruments make endorsement rights exclusive and tie the commercial arrangement to marketing the endorser's identity or endorsement.",
+                "material_differences": "Wood gave the agent exclusive rights subject to the designer's approval and shared one-half of profits/revenues; this CUAD clause grants a golfer's endorsement license directly to Adams Golf. Wood implied reasonable marketing efforts from the overall writing; the clause alone does not show this CUAD agreement's effort obligations or breach.",
+                "holding": "The court implied a reasonable-efforts promise from the exclusive agency and the designer's right to half of the profits and revenues; the pleading survived demurrer.",
+                "amounts": [],
+                "sources": [
+                  {
+                    "url": "https://www.nycourts.gov/reporter/archives/wood_lucy.htm",
+                    "kind": "opinion",
+                    "title": "Wood v. Duff-Gordon, 222 N.Y. 88",
+                    "locator": "Opinion of the Court, 222 N.Y. at 90-91"
+                  }
+                ],
+                "limitations": "Analogy concerns exclusivity and implied efforts in an endorsement arrangement, not the enforceability or performance of CUAD contract 10. Wood resolved only pleading sufficiency; it supplies no final money outcome.",
+                "reference_clause": {
+                  "clause_id": 57478,
+                  "text": "CONSULTANT hereby gives and grants to ADAMS GOLF the exclusive right and license to use CONSULTANT'S ENDORSEMENT in connection with the manufacture, sale, distribution, advertising and promotion of PRODUCT in the CONTRACT TERRITORY."
+                },
+                "comparison_scope": "reviewed_reference_clause",
+                "draft_analysis": false
+              }
+            ],
+            "flag": {
+              "matched": true,
+              "pattern_id": 96,
+              "clause_type": "Exclusivity",
+              "pattern_label": "Exclusivity: wording family 3 (14 clauses)",
+              "similarity": 0.724,
+              "margin": 0.071,
+              "exemplar": "As described in Section 1(b) above, the Professional          has granted the company an exclusive worldwide right and license          to use his name, autograph, likeness, photographs, electronic media          depiction, signature and any other words, symbols or depiction's          (hereinafter the \"Professional's Image\") which will identify the          Professional to the public in connection with the advertising,           promotion, publicizing, sale and distribution of Haley apparel.",
+              "explanation": "Differs from the baseline: \"As described in Section 1(b) above,\" became \"1. Reference provision CONSULTANT hereby gives and grants to ADAMS GOLF\"; \"Professional has granted the company an\" was removed; \"worldwide\" was removed; \"his name, autograph, likeness, photographs, electronic media depiction, signature and any other words, symbols or depiction's (hereinafter the \"Professional's Image\") which will identify the Professional to the public\" became \"CONSULTANT'S ENDORSEMENT\"; \"advertising, promotion, publicizing, sale\" became \"manufacture, sale, distribution, advertising\" (+2 more changes).",
+              "model_run": "SYNTHETIC-outcomes:2026-12-03",
+              "alternatives": [
+                {
+                  "pattern_id": 94,
+                  "label": "Exclusivity: wording family 1 (39 clauses)",
+                  "member_count": 39,
+                  "rate_per_contract_year": 0.022938133562123052,
+                  "rate_interval_90": [
+                    0.01778691081555768,
+                    0.028551579899383443
+                  ],
+                  "severity_median": 525763.53672933
+                },
+                {
+                  "pattern_id": 127,
+                  "label": "Exclusivity: wording family 34 (11 clauses)",
+                  "member_count": 11,
+                  "rate_per_contract_year": 0.024125923197830457,
+                  "rate_interval_90": [
+                    0.018601322629493117,
+                    0.03031472482403758
+                  ],
+                  "severity_median": 339604.64240506286
+                }
+              ],
+              "encoder_classification": {
+                "label": "Exclusivity",
+                "score": 0.733,
+                "backend": "encoder:legal-bert-base-cuad"
+              },
+              "verification": {
+                "status": "single_model",
+                "votes": {},
+                "reason": "spend_cap",
+                "summary": "Legal-BERT typed this Exclusivity. Cross-check skipped: monthly spend cap reached."
+              },
+              "unusual_wording": false,
+              "matching_method": "embedding",
+              "precedents": [
+                {
+                  "case_key": "wood-v-duff-gordon-1917",
+                  "clause_id": 57478,
+                  "case_name": "Wood v. Lucy, Lady Duff-Gordon",
+                  "court": "New York Court of Appeals",
+                  "docket": null,
+                  "decision_date": "1917-12-04",
+                  "clause_type": "Exclusivity",
+                  "similarity": 0.95,
+                  "relationship": "analogous_different_agreement",
+                  "different_agreement": true,
+                  "similarity_basis": "Both instruments make endorsement rights exclusive and tie the commercial arrangement to marketing the endorser's identity or endorsement.",
+                  "material_differences": "Wood gave the agent exclusive rights subject to the designer's approval and shared one-half of profits/revenues; this CUAD clause grants a golfer's endorsement license directly to Adams Golf. Wood implied reasonable marketing efforts from the overall writing; the clause alone does not show this CUAD agreement's effort obligations or breach.",
+                  "holding": "The court implied a reasonable-efforts promise from the exclusive agency and the designer's right to half of the profits and revenues; the pleading survived demurrer.",
+                  "amounts": [],
+                  "sources": [
+                    {
+                      "url": "https://www.nycourts.gov/reporter/archives/wood_lucy.htm",
+                      "kind": "opinion",
+                      "title": "Wood v. Duff-Gordon, 222 N.Y. 88",
+                      "locator": "Opinion of the Court, 222 N.Y. at 90-91"
+                    }
+                  ],
+                  "limitations": "Analogy concerns exclusivity and implied efforts in an endorsement arrangement, not the enforceability or performance of CUAD contract 10. Wood resolved only pleading sufficiency; it supplies no final money outcome.",
+                  "reference_clause": {
+                    "clause_id": 57478,
+                    "text": "CONSULTANT hereby gives and grants to ADAMS GOLF the exclusive right and license to use CONSULTANT'S ENDORSEMENT in connection with the manufacture, sale, distribution, advertising and promotion of PRODUCT in the CONTRACT TERRITORY."
+                  },
+                  "comparison_scope": "reviewed_reference_clause",
+                  "draft_analysis": false
+                }
+              ],
+              "rate": {
+                "per_contract_year": 0.0635432387067697,
+                "interval_90": [
+                  0.05361085253695834,
+                  0.07443581373032493
+                ],
+                "interval_95": [
+                  0.05233836620113578,
+                  0.07659618687967493
+                ]
+              },
+              "severity": {
+                "median": 248321.9368627253,
+                "interval_90": [
+                  179904.93750267697,
+                  332367.84713960683
+                ]
+              },
+              "caveats": [
+                "SYNTHETIC outcomes: no public data links these clauses to disputes yet. The wording family is real (CUAD).",
+                "Association, not causation; unmeasured confounders remain.",
+                "Median loss is at the reference deal-size band, for amounts on basis awarded/paid.",
+                "Undisclosed/unknown amounts are assumed missing at random given deal size (disclosure is modelled on size); if undisclosed settlements differ in size, the median is biased in an unknown direction.",
+                "Non-monetary outcomes and other amount bases (claimed, legal costs) are excluded from severity.",
+                "'estimated' amounts are treated like disclosed ones.",
+                "Most disputes have no disclosed amount."
+              ],
+              "covariates_adjusted": [
+                "deal_size_band",
+                "governing_law",
+                "industry"
+              ],
+              "sources": {
+                "disputes": 114,
+                "contracts": 253
+              },
+              "plain": {
+                "headline": "Exclusivity",
+                "confidence": "Moderate",
+                "text": "This looks like an exclusivity clause (terms that require a party to deal only with the other party, or bar it from dealing with others), but a second, independent reading of the clause type was skipped because this month's budget for paid checks is used up, so this rests on one reading only. Its wording is close to a known group of real clauses.",
+                "notice": "The dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision.",
+                "precedent_note": "This is retrieval only: a reviewed reference clause was found. It does not add or strengthen the clause flag."
+              }
+            },
+            "plain": {
+              "headline": "Exclusivity",
+              "confidence": "Moderate",
+              "text": "This looks like an exclusivity clause (terms that require a party to deal only with the other party, or bar it from dealing with others), but a second, independent reading of the clause type was skipped because this month's budget for paid checks is used up, so this rests on one reading only. Its wording is close to a known group of real clauses.",
+              "notice": "The dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision.",
+              "precedent_note": "This is retrieval only: a reviewed reference clause was found. It does not add or strengthen the clause flag."
+            }
+          },
+          {
+            "position": 1,
+            "heading": "2. Liability",
+            "text": "2. Liability\nExcept for breaches of confidentiality, neither party's maximum liability for damages of any kind shall exceed $500,000 in the aggregate.",
+            "matched": true,
+            "precedents": [],
+            "flag": {
+              "matched": true,
+              "pattern_id": 2,
+              "clause_type": "Cap On Liability",
+              "pattern_label": "Cap On Liability: wording family 2 (262 clauses)",
+              "similarity": 0.754,
+              "margin": 0.002,
+              "exemplar": "Neither Party shall be liable to the other for special, incidental, or          consequential damages, even if such Party has been advised of the          possibility of such damages.",
+              "explanation": "Differs from the baseline: \"Neither Party\" became \"2. Liability Except for breaches of confidentiality, neither party's maximum liability for damages of any kind\"; \"be liable to\" became \"exceed $500,000 in\"; \"other for special, incidental, or consequential damages, even if such Party has been advised of the possibility of such damages.\" became \"aggregate.\".",
+              "model_run": "SYNTHETIC-outcomes:2026-12-03",
+              "alternatives": [
+                {
+                  "pattern_id": 12,
+                  "label": "Cap On Liability: wording family 12 (31 clauses)",
+                  "member_count": 31,
+                  "rate_per_contract_year": 0.03911074797807384,
+                  "rate_interval_90": [
+                    0.03232079902290589,
+                    0.04652957278658412
+                  ],
+                  "severity_median": 329339.3855111792
+                },
+                {
+                  "pattern_id": 8,
+                  "label": "Cap On Liability: wording family 8 (20 clauses)",
+                  "member_count": 20,
+                  "rate_per_contract_year": 0.06131490777774201,
+                  "rate_interval_90": [
+                    0.05178544610280472,
+                    0.0712148961229278
+                  ],
+                  "severity_median": 454044.318000823
+                }
+              ],
+              "encoder_classification": {
+                "label": "Cap On Liability",
+                "score": 0.813,
+                "backend": "encoder:legal-bert-base-cuad"
+              },
+              "verification": {
+                "status": "single_model",
+                "votes": {},
+                "reason": "spend_cap",
+                "summary": "Legal-BERT typed this Cap On Liability. Cross-check skipped: monthly spend cap reached."
+              },
+              "unusual_wording": false,
+              "matching_method": "embedding",
+              "precedents": [],
+              "rate": {
+                "per_contract_year": 0.0371741880905994,
+                "interval_90": [
+                  0.030054118457492947,
+                  0.045135787268519266
+                ],
+                "interval_95": [
+                  0.029079344228278906,
+                  0.04616854172350778
+                ]
+              },
+              "severity": {
+                "median": 163764.51707302622,
+                "interval_90": [
+                  112230.14209404739,
+                  233917.46413427906
+                ]
+              },
+              "caveats": [
+                "SYNTHETIC outcomes: no public data links these clauses to disputes yet. The wording family is real (CUAD).",
+                "Association, not causation; unmeasured confounders remain.",
+                "Median loss is at the reference deal-size band, for amounts on basis awarded/paid.",
+                "Undisclosed/unknown amounts are assumed missing at random given deal size (disclosure is modelled on size); if undisclosed settlements differ in size, the median is biased in an unknown direction.",
+                "Non-monetary outcomes and other amount bases (claimed, legal costs) are excluded from severity.",
+                "'estimated' amounts are treated like disclosed ones.",
+                "Most disputes have no disclosed amount."
+              ],
+              "covariates_adjusted": [
+                "deal_size_band",
+                "governing_law",
+                "industry"
+              ],
+              "sources": {
+                "disputes": 63,
+                "contracts": 240
+              },
+              "plain": {
+                "headline": "Cap on liability",
+                "confidence": "Moderate",
+                "text": "This looks like a cap on liability clause (terms that limit how much a party can be made to pay if something goes wrong), but a second, independent reading of the clause type was skipped because this month's budget for paid checks is used up, so this rests on one reading only. Its wording is close to a known group of real clauses.",
+                "notice": "The dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision."
+              }
+            },
+            "plain": {
+              "headline": "Cap on liability",
+              "confidence": "Moderate",
+              "text": "This looks like a cap on liability clause (terms that limit how much a party can be made to pay if something goes wrong), but a second, independent reading of the clause type was skipped because this month's budget for paid checks is used up, so this rests on one reading only. Its wording is close to a known group of real clauses.",
+              "notice": "The dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision."
+            }
+          },
+          {
+            "position": 2,
+            "heading": "3. Excusable delay",
+            "text": "3. Excusable delay\nForce Majeure. Neither party shall be liable for any delay or failure in performance due to acts of God, war, terrorism, strikes, or other causes beyond its reasonable control.",
+            "matched": false,
+            "precedents": [],
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "plain": {
+                "headline": "Nothing flagged",
+                "confidence": null,
+                "text": "Nothing flagged here. This reads as a clause about events outside the parties' control, not a limit on liability.",
+                "notice": null
+              }
+            },
+            "plain": {
+              "headline": "Nothing flagged",
+              "confidence": null,
+              "text": "Nothing flagged here. This reads as a clause about events outside the parties' control, not a limit on liability.",
+              "notice": null
+            }
+          }
+        ],
+        "key_terms": {
+          "ok": false,
+          "backend": "scaledown-extract",
+          "parties": [],
+          "dates": [],
+          "amounts": []
+        },
+        "spend": {
+          "run_id": "ff103119-aaf2-4995-9444-e02afce9a844",
+          "cost_usd": 0,
+          "calls": 0,
+          "by_model": [],
+          "cost_complete": true,
+          "pending_stages": []
+        },
+        "trace": {
+          "schema": 1,
+          "run_id": "ff103119-aaf2-4995-9444-e02afce9a844",
+          "route": "/analyze",
+          "outcome": "ok",
+          "error": null,
+          "contract": {
+            "id": "916acca7-2ce4-4c69-969d-9a1cc31addf3",
+            "part": 1,
+            "parts": 1
+          },
+          "input": {
+            "chars": 604,
+            "sha256": "fc383d09e0ff1d18b8468838dfeaf4c67ee164f5c302b0cbbc8b4113e4e007c5"
+          },
+          "models": {
+            "type": "encoder:legal-bert-base-cuad",
+            "embed": "Qwen/Qwen3-Embedding-0.6B",
+            "crosscheck": "jev-1.14.0",
+            "pattern_version": 1,
+            "estimates_run": "SYNTHETIC-outcomes:2026-12-03",
+            "deployment": "local"
+          },
+          "thresholds": {
+            "floor_sim": 0.4,
+            "typical_sim": 0.6,
+            "min_words": 6,
+            "max_crosschecks": 40,
+            "crosscheck_wait_s": 12
+          },
+          "path": "embedding",
+          "fallback_reason": null,
+          "ms_total": 367,
+          "cost_complete": true,
+          "pending_stages": [],
+          "run_steps": [
+            {
+              "step": "segment",
+              "clauses": 3,
+              "ms": 0
+            },
+            {
+              "step": "embed_batch",
+              "n": 3,
+              "ms": 44
+            },
+            {
+              "step": "key_terms",
+              "ok": false,
+              "parties": 0,
+              "dates": 0,
+              "amounts": 0,
+              "reason": "spend_cap"
+            }
+          ],
+          "clauses": [
+            {
+              "position": 0,
+              "start": 0,
+              "end": 257,
+              "chars": 255,
+              "words": 36,
+              "sha256": "427afeded2db9b4104c78bc56f382198a7e0c83d070da6fa4e5cc9dd0b4d0e95",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "pass"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Exclusivity",
+                  "score": 0.733,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 16
+                },
+                {
+                  "step": "family_match",
+                  "result": "pass",
+                  "pattern_id": 96,
+                  "similarity": 0.724,
+                  "margin": 0.071,
+                  "ms": 42
+                },
+                {
+                  "step": "gate_force_majeure",
+                  "result": "pass"
+                },
+                {
+                  "step": "gate_typical",
+                  "result": "pass",
+                  "unusual_wording": false
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "result": "found",
+                  "ms": 0
+                },
+                {
+                  "step": "crosscheck",
+                  "status": "single_model",
+                  "reason": "spend_cap",
+                  "votes": {},
+                  "held_out_accuracy": null,
+                  "ms": 0
+                },
+                {
+                  "step": "gate_weak_and_rejected",
+                  "result": "pass"
+                },
+                {
+                  "step": "precedents",
+                  "count": 1,
+                  "case_names": [
+                    "Wood v. Lucy, Lady Duff-Gordon"
+                  ]
+                }
+              ],
+              "outcome": {
+                "flagged": true,
+                "method": "embedding",
+                "clause_type": "Exclusivity",
+                "pattern_id": 96,
+                "unusual_wording": false,
+                "synthetic_outcomes": true,
+                "abstain_reason": null
+              }
+            },
+            {
+              "position": 1,
+              "start": 257,
+              "end": 409,
+              "chars": 150,
+              "words": 22,
+              "sha256": "97e63d0980687e35b3764203f88766c714caf909c23016c06b84a9cdd8d6aa92",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "pass"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Cap On Liability",
+                  "score": 0.813,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 15
+                },
+                {
+                  "step": "family_match",
+                  "result": "pass",
+                  "pattern_id": 2,
+                  "similarity": 0.754,
+                  "margin": 0.002,
+                  "ms": 44
+                },
+                {
+                  "step": "gate_force_majeure",
+                  "result": "pass"
+                },
+                {
+                  "step": "gate_typical",
+                  "result": "pass",
+                  "unusual_wording": false
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "result": "empty",
+                  "ms": 0
+                },
+                {
+                  "step": "crosscheck",
+                  "status": "single_model",
+                  "reason": "spend_cap",
+                  "votes": {},
+                  "held_out_accuracy": null,
+                  "ms": 0
+                },
+                {
+                  "step": "gate_weak_and_rejected",
+                  "result": "pass"
+                }
+              ],
+              "outcome": {
+                "flagged": true,
+                "method": "embedding",
+                "clause_type": "Cap On Liability",
+                "pattern_id": 2,
+                "unusual_wording": false,
+                "synthetic_outcomes": true,
+                "abstain_reason": null
+              }
+            },
+            {
+              "position": 2,
+              "start": 409,
+              "end": 604,
+              "chars": 195,
+              "words": 32,
+              "sha256": "5afdceeaefaf281e847d550771b14d5ffa9a9f3f899d6fbdc3a6fd11273b249d",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "pass"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Cap On Liability",
+                  "score": 0.88,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 14
+                },
+                {
+                  "step": "family_match",
+                  "result": "pass",
+                  "pattern_id": 2,
+                  "similarity": 0.539,
+                  "margin": 0.046,
+                  "ms": 45
+                },
+                {
+                  "step": "gate_force_majeure",
+                  "result": "abstain",
+                  "why": "force_majeure_guard"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Cap On Liability",
+                  "score": 0.88,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 9
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "result": "empty",
+                  "ms": 9
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "force_majeure_guard"
+              }
+            }
+          ]
+        },
+        "plain_run": null
+      }
+    },
+    {
+      "id": "fc_002",
+      "route": "/analyze",
+      "status": 200,
+      "response": {
+        "total_clauses": 3,
+        "flagged_count": 2,
+        "abstained_count": 1,
+        "clauses": [
+          {
+            "position": 0,
+            "heading": "1. Excusable delay",
+            "text": "1. Excusable delay\nForce Majeure. Neither party shall be liable for any delay or failure in performance due to acts of God, war, terrorism, strikes, or other causes beyond its reasonable control.",
+            "matched": false,
+            "precedents": [],
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "plain": {
+                "headline": "Nothing flagged",
+                "confidence": null,
+                "text": "Nothing flagged here. This reads as a clause about events outside the parties' control, not a limit on liability.",
+                "notice": null
+              }
+            },
+            "plain": {
+              "headline": "Nothing flagged",
+              "confidence": null,
+              "text": "Nothing flagged here. This reads as a clause about events outside the parties' control, not a limit on liability.",
+              "notice": null
+            }
+          },
+          {
+            "position": 1,
+            "heading": "2. Liability",
+            "text": "2. Liability\nExcept for breaches of confidentiality, neither party's maximum liability for damages of any kind shall exceed $500,000 in the aggregate.",
+            "matched": true,
+            "precedents": [],
+            "flag": {
+              "matched": true,
+              "pattern_id": 2,
+              "clause_type": "Cap On Liability",
+              "pattern_label": "Cap On Liability: wording family 2 (262 clauses)",
+              "similarity": 0.754,
+              "margin": 0.002,
+              "exemplar": "Neither Party shall be liable to the other for special, incidental, or          consequential damages, even if such Party has been advised of the          possibility of such damages.",
+              "explanation": "Differs from the baseline: \"Neither Party\" became \"2. Liability Except for breaches of confidentiality, neither party's maximum liability for damages of any kind\"; \"be liable to\" became \"exceed $500,000 in\"; \"other for special, incidental, or consequential damages, even if such Party has been advised of the possibility of such damages.\" became \"aggregate.\".",
+              "model_run": "SYNTHETIC-outcomes:2026-12-03",
+              "alternatives": [
+                {
+                  "pattern_id": 12,
+                  "label": "Cap On Liability: wording family 12 (31 clauses)",
+                  "member_count": 31,
+                  "rate_per_contract_year": 0.03911074797807384,
+                  "rate_interval_90": [
+                    0.03232079902290589,
+                    0.04652957278658412
+                  ],
+                  "severity_median": 329339.3855111792
+                },
+                {
+                  "pattern_id": 8,
+                  "label": "Cap On Liability: wording family 8 (20 clauses)",
+                  "member_count": 20,
+                  "rate_per_contract_year": 0.06131490777774201,
+                  "rate_interval_90": [
+                    0.05178544610280472,
+                    0.0712148961229278
+                  ],
+                  "severity_median": 454044.318000823
+                }
+              ],
+              "encoder_classification": {
+                "label": "Cap On Liability",
+                "score": 0.813,
+                "backend": "encoder:legal-bert-base-cuad"
+              },
+              "verification": {
+                "status": "single_model",
+                "votes": {},
+                "reason": "spend_cap",
+                "summary": "Legal-BERT typed this Cap On Liability. Cross-check skipped: monthly spend cap reached."
+              },
+              "unusual_wording": false,
+              "matching_method": "embedding",
+              "precedents": [],
+              "rate": {
+                "per_contract_year": 0.0371741880905994,
+                "interval_90": [
+                  0.030054118457492947,
+                  0.045135787268519266
+                ],
+                "interval_95": [
+                  0.029079344228278906,
+                  0.04616854172350778
+                ]
+              },
+              "severity": {
+                "median": 163764.51707302622,
+                "interval_90": [
+                  112230.14209404739,
+                  233917.46413427906
+                ]
+              },
+              "caveats": [
+                "SYNTHETIC outcomes: no public data links these clauses to disputes yet. The wording family is real (CUAD).",
+                "Association, not causation; unmeasured confounders remain.",
+                "Median loss is at the reference deal-size band, for amounts on basis awarded/paid.",
+                "Undisclosed/unknown amounts are assumed missing at random given deal size (disclosure is modelled on size); if undisclosed settlements differ in size, the median is biased in an unknown direction.",
+                "Non-monetary outcomes and other amount bases (claimed, legal costs) are excluded from severity.",
+                "'estimated' amounts are treated like disclosed ones.",
+                "Most disputes have no disclosed amount."
+              ],
+              "covariates_adjusted": [
+                "deal_size_band",
+                "governing_law",
+                "industry"
+              ],
+              "sources": {
+                "disputes": 63,
+                "contracts": 240
+              },
+              "plain": {
+                "headline": "Cap on liability",
+                "confidence": "Moderate",
+                "text": "This looks like a cap on liability clause (terms that limit how much a party can be made to pay if something goes wrong), but a second, independent reading of the clause type was skipped because this month's budget for paid checks is used up, so this rests on one reading only. Its wording is close to a known group of real clauses.",
+                "notice": "The dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision."
+              }
+            },
+            "plain": {
+              "headline": "Cap on liability",
+              "confidence": "Moderate",
+              "text": "This looks like a cap on liability clause (terms that limit how much a party can be made to pay if something goes wrong), but a second, independent reading of the clause type was skipped because this month's budget for paid checks is used up, so this rests on one reading only. Its wording is close to a known group of real clauses.",
+              "notice": "The dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision."
+            }
+          },
+          {
+            "position": 2,
+            "heading": "3. Reference provision",
+            "text": "3. Reference provision\nCONSULTANT hereby gives and grants to ADAMS GOLF the exclusive right and license to use CONSULTANT'S ENDORSEMENT in connection with the manufacture, sale, distribution, advertising and promotion of PRODUCT in the CONTRACT TERRITORY.",
+            "matched": true,
+            "precedents": [
+              {
+                "case_key": "wood-v-duff-gordon-1917",
+                "clause_id": 57478,
+                "case_name": "Wood v. Lucy, Lady Duff-Gordon",
+                "court": "New York Court of Appeals",
+                "docket": null,
+                "decision_date": "1917-12-04",
+                "clause_type": "Exclusivity",
+                "similarity": 0.954,
+                "relationship": "analogous_different_agreement",
+                "different_agreement": true,
+                "similarity_basis": "Both instruments make endorsement rights exclusive and tie the commercial arrangement to marketing the endorser's identity or endorsement.",
+                "material_differences": "Wood gave the agent exclusive rights subject to the designer's approval and shared one-half of profits/revenues; this CUAD clause grants a golfer's endorsement license directly to Adams Golf. Wood implied reasonable marketing efforts from the overall writing; the clause alone does not show this CUAD agreement's effort obligations or breach.",
+                "holding": "The court implied a reasonable-efforts promise from the exclusive agency and the designer's right to half of the profits and revenues; the pleading survived demurrer.",
+                "amounts": [],
+                "sources": [
+                  {
+                    "url": "https://www.nycourts.gov/reporter/archives/wood_lucy.htm",
+                    "kind": "opinion",
+                    "title": "Wood v. Duff-Gordon, 222 N.Y. 88",
+                    "locator": "Opinion of the Court, 222 N.Y. at 90-91"
+                  }
+                ],
+                "limitations": "Analogy concerns exclusivity and implied efforts in an endorsement arrangement, not the enforceability or performance of CUAD contract 10. Wood resolved only pleading sufficiency; it supplies no final money outcome.",
+                "reference_clause": {
+                  "clause_id": 57478,
+                  "text": "CONSULTANT hereby gives and grants to ADAMS GOLF the exclusive right and license to use CONSULTANT'S ENDORSEMENT in connection with the manufacture, sale, distribution, advertising and promotion of PRODUCT in the CONTRACT TERRITORY."
+                },
+                "comparison_scope": "reviewed_reference_clause",
+                "draft_analysis": false
+              }
+            ],
+            "flag": {
+              "matched": true,
+              "pattern_id": 96,
+              "clause_type": "Exclusivity",
+              "pattern_label": "Exclusivity: wording family 3 (14 clauses)",
+              "similarity": 0.727,
+              "margin": 0.076,
+              "exemplar": "As described in Section 1(b) above, the Professional          has granted the company an exclusive worldwide right and license          to use his name, autograph, likeness, photographs, electronic media          depiction, signature and any other words, symbols or depiction's          (hereinafter the \"Professional's Image\") which will identify the          Professional to the public in connection with the advertising,           promotion, publicizing, sale and distribution of Haley apparel.",
+              "explanation": "Differs from the baseline: \"As described in Section 1(b) above,\" became \"3. Reference provision CONSULTANT hereby gives and grants to ADAMS GOLF\"; \"Professional has granted the company an\" was removed; \"worldwide\" was removed; \"his name, autograph, likeness, photographs, electronic media depiction, signature and any other words, symbols or depiction's (hereinafter the \"Professional's Image\") which will identify the Professional to the public\" became \"CONSULTANT'S ENDORSEMENT\"; \"advertising, promotion, publicizing, sale\" became \"manufacture, sale, distribution, advertising\" (+2 more changes).",
+              "model_run": "SYNTHETIC-outcomes:2026-12-03",
+              "alternatives": [
+                {
+                  "pattern_id": 94,
+                  "label": "Exclusivity: wording family 1 (39 clauses)",
+                  "member_count": 39,
+                  "rate_per_contract_year": 0.022938133562123052,
+                  "rate_interval_90": [
+                    0.01778691081555768,
+                    0.028551579899383443
+                  ],
+                  "severity_median": 525763.53672933
+                },
+                {
+                  "pattern_id": 127,
+                  "label": "Exclusivity: wording family 34 (11 clauses)",
+                  "member_count": 11,
+                  "rate_per_contract_year": 0.024125923197830457,
+                  "rate_interval_90": [
+                    0.018601322629493117,
+                    0.03031472482403758
+                  ],
+                  "severity_median": 339604.64240506286
+                }
+              ],
+              "encoder_classification": {
+                "label": "Exclusivity",
+                "score": 0.733,
+                "backend": "encoder:legal-bert-base-cuad"
+              },
+              "verification": {
+                "status": "single_model",
+                "votes": {},
+                "reason": "spend_cap",
+                "summary": "Legal-BERT typed this Exclusivity. Cross-check skipped: monthly spend cap reached."
+              },
+              "unusual_wording": false,
+              "matching_method": "embedding",
+              "precedents": [
+                {
+                  "case_key": "wood-v-duff-gordon-1917",
+                  "clause_id": 57478,
+                  "case_name": "Wood v. Lucy, Lady Duff-Gordon",
+                  "court": "New York Court of Appeals",
+                  "docket": null,
+                  "decision_date": "1917-12-04",
+                  "clause_type": "Exclusivity",
+                  "similarity": 0.954,
+                  "relationship": "analogous_different_agreement",
+                  "different_agreement": true,
+                  "similarity_basis": "Both instruments make endorsement rights exclusive and tie the commercial arrangement to marketing the endorser's identity or endorsement.",
+                  "material_differences": "Wood gave the agent exclusive rights subject to the designer's approval and shared one-half of profits/revenues; this CUAD clause grants a golfer's endorsement license directly to Adams Golf. Wood implied reasonable marketing efforts from the overall writing; the clause alone does not show this CUAD agreement's effort obligations or breach.",
+                  "holding": "The court implied a reasonable-efforts promise from the exclusive agency and the designer's right to half of the profits and revenues; the pleading survived demurrer.",
+                  "amounts": [],
+                  "sources": [
+                    {
+                      "url": "https://www.nycourts.gov/reporter/archives/wood_lucy.htm",
+                      "kind": "opinion",
+                      "title": "Wood v. Duff-Gordon, 222 N.Y. 88",
+                      "locator": "Opinion of the Court, 222 N.Y. at 90-91"
+                    }
+                  ],
+                  "limitations": "Analogy concerns exclusivity and implied efforts in an endorsement arrangement, not the enforceability or performance of CUAD contract 10. Wood resolved only pleading sufficiency; it supplies no final money outcome.",
+                  "reference_clause": {
+                    "clause_id": 57478,
+                    "text": "CONSULTANT hereby gives and grants to ADAMS GOLF the exclusive right and license to use CONSULTANT'S ENDORSEMENT in connection with the manufacture, sale, distribution, advertising and promotion of PRODUCT in the CONTRACT TERRITORY."
+                  },
+                  "comparison_scope": "reviewed_reference_clause",
+                  "draft_analysis": false
+                }
+              ],
+              "rate": {
+                "per_contract_year": 0.0635432387067697,
+                "interval_90": [
+                  0.05361085253695834,
+                  0.07443581373032493
+                ],
+                "interval_95": [
+                  0.05233836620113578,
+                  0.07659618687967493
+                ]
+              },
+              "severity": {
+                "median": 248321.9368627253,
+                "interval_90": [
+                  179904.93750267697,
+                  332367.84713960683
+                ]
+              },
+              "caveats": [
+                "SYNTHETIC outcomes: no public data links these clauses to disputes yet. The wording family is real (CUAD).",
+                "Association, not causation; unmeasured confounders remain.",
+                "Median loss is at the reference deal-size band, for amounts on basis awarded/paid.",
+                "Undisclosed/unknown amounts are assumed missing at random given deal size (disclosure is modelled on size); if undisclosed settlements differ in size, the median is biased in an unknown direction.",
+                "Non-monetary outcomes and other amount bases (claimed, legal costs) are excluded from severity.",
+                "'estimated' amounts are treated like disclosed ones.",
+                "Most disputes have no disclosed amount."
+              ],
+              "covariates_adjusted": [
+                "deal_size_band",
+                "governing_law",
+                "industry"
+              ],
+              "sources": {
+                "disputes": 114,
+                "contracts": 253
+              },
+              "plain": {
+                "headline": "Exclusivity",
+                "confidence": "Moderate",
+                "text": "This looks like an exclusivity clause (terms that require a party to deal only with the other party, or bar it from dealing with others), but a second, independent reading of the clause type was skipped because this month's budget for paid checks is used up, so this rests on one reading only. Its wording is close to a known group of real clauses.",
+                "notice": "The dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision.",
+                "precedent_note": "This is retrieval only: a reviewed reference clause was found. It does not add or strengthen the clause flag."
+              }
+            },
+            "plain": {
+              "headline": "Exclusivity",
+              "confidence": "Moderate",
+              "text": "This looks like an exclusivity clause (terms that require a party to deal only with the other party, or bar it from dealing with others), but a second, independent reading of the clause type was skipped because this month's budget for paid checks is used up, so this rests on one reading only. Its wording is close to a known group of real clauses.",
+              "notice": "The dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision.",
+              "precedent_note": "This is retrieval only: a reviewed reference clause was found. It does not add or strengthen the clause flag."
+            }
+          }
+        ],
+        "key_terms": {
+          "ok": false,
+          "backend": "scaledown-extract",
+          "parties": [],
+          "dates": [],
+          "amounts": []
+        },
+        "spend": {
+          "run_id": "49173f63-8c1d-4a8e-953d-77c23c600d27",
+          "cost_usd": 0,
+          "calls": 0,
+          "by_model": [],
+          "cost_complete": true,
+          "pending_stages": []
+        },
+        "trace": {
+          "schema": 1,
+          "run_id": "49173f63-8c1d-4a8e-953d-77c23c600d27",
+          "route": "/analyze",
+          "outcome": "ok",
+          "error": null,
+          "contract": {
+            "id": "b35de4f0-77bc-4e5b-af1f-fd6762730f5e",
+            "part": 1,
+            "parts": 1
+          },
+          "input": {
+            "chars": 604,
+            "sha256": "e0bba012355cead33a74d61636d95a77d9a9d9c7cdfa4f55bca480ac2b0c003d"
+          },
+          "models": {
+            "type": "encoder:legal-bert-base-cuad",
+            "embed": "Qwen/Qwen3-Embedding-0.6B",
+            "crosscheck": "jev-1.14.0",
+            "pattern_version": 1,
+            "estimates_run": "SYNTHETIC-outcomes:2026-12-03",
+            "deployment": "local"
+          },
+          "thresholds": {
+            "floor_sim": 0.4,
+            "typical_sim": 0.6,
+            "min_words": 6,
+            "max_crosschecks": 40,
+            "crosscheck_wait_s": 12
+          },
+          "path": "embedding",
+          "fallback_reason": null,
+          "ms_total": 335,
+          "cost_complete": true,
+          "pending_stages": [],
+          "run_steps": [
+            {
+              "step": "segment",
+              "clauses": 3,
+              "ms": 0
+            },
+            {
+              "step": "embed_batch",
+              "n": 3,
+              "ms": 37
+            },
+            {
+              "step": "key_terms",
+              "ok": false,
+              "parties": 0,
+              "dates": 0,
+              "amounts": 0,
+              "reason": "spend_cap"
+            }
+          ],
+          "clauses": [
+            {
+              "position": 0,
+              "start": 0,
+              "end": 197,
+              "chars": 195,
+              "words": 32,
+              "sha256": "7d099a7b41a58d54f7fc736d357c4e0a8d3e73bbd43b1a7b3156766c6f995821",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "pass"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Cap On Liability",
+                  "score": 0.869,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 8
+                },
+                {
+                  "step": "family_match",
+                  "result": "pass",
+                  "pattern_id": 2,
+                  "similarity": 0.529,
+                  "margin": 0.034,
+                  "ms": 43
+                },
+                {
+                  "step": "gate_force_majeure",
+                  "result": "abstain",
+                  "why": "force_majeure_guard"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Cap On Liability",
+                  "score": 0.869,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 8
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "result": "empty",
+                  "ms": 8
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "force_majeure_guard"
+              }
+            },
+            {
+              "position": 1,
+              "start": 197,
+              "end": 349,
+              "chars": 150,
+              "words": 22,
+              "sha256": "97e63d0980687e35b3764203f88766c714caf909c23016c06b84a9cdd8d6aa92",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "pass"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Cap On Liability",
+                  "score": 0.813,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 8
+                },
+                {
+                  "step": "family_match",
+                  "result": "pass",
+                  "pattern_id": 2,
+                  "similarity": 0.754,
+                  "margin": 0.002,
+                  "ms": 43
+                },
+                {
+                  "step": "gate_force_majeure",
+                  "result": "pass"
+                },
+                {
+                  "step": "gate_typical",
+                  "result": "pass",
+                  "unusual_wording": false
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "result": "empty",
+                  "ms": 0
+                },
+                {
+                  "step": "crosscheck",
+                  "status": "single_model",
+                  "reason": "spend_cap",
+                  "votes": {},
+                  "held_out_accuracy": null,
+                  "ms": 0
+                },
+                {
+                  "step": "gate_weak_and_rejected",
+                  "result": "pass"
+                }
+              ],
+              "outcome": {
+                "flagged": true,
+                "method": "embedding",
+                "clause_type": "Cap On Liability",
+                "pattern_id": 2,
+                "unusual_wording": false,
+                "synthetic_outcomes": true,
+                "abstain_reason": null
+              }
+            },
+            {
+              "position": 2,
+              "start": 349,
+              "end": 604,
+              "chars": 255,
+              "words": 36,
+              "sha256": "4fd1d4aef0b8f7b69e6ee7476ad99908b3a657dfe00cdd479c509e8225867884",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "pass"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Exclusivity",
+                  "score": 0.733,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 8
+                },
+                {
+                  "step": "family_match",
+                  "result": "pass",
+                  "pattern_id": 96,
+                  "similarity": 0.727,
+                  "margin": 0.076,
+                  "ms": 43
+                },
+                {
+                  "step": "gate_force_majeure",
+                  "result": "pass"
+                },
+                {
+                  "step": "gate_typical",
+                  "result": "pass",
+                  "unusual_wording": false
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "result": "found",
+                  "ms": 0
+                },
+                {
+                  "step": "crosscheck",
+                  "status": "single_model",
+                  "reason": "spend_cap",
+                  "votes": {},
+                  "held_out_accuracy": null,
+                  "ms": 0
+                },
+                {
+                  "step": "gate_weak_and_rejected",
+                  "result": "pass"
+                },
+                {
+                  "step": "precedents",
+                  "count": 1,
+                  "case_names": [
+                    "Wood v. Lucy, Lady Duff-Gordon"
+                  ]
+                }
+              ],
+              "outcome": {
+                "flagged": true,
+                "method": "embedding",
+                "clause_type": "Exclusivity",
+                "pattern_id": 96,
+                "unusual_wording": false,
+                "synthetic_outcomes": true,
+                "abstain_reason": null
+              }
+            }
+          ]
+        },
+        "plain_run": null
+      }
+    }
+  ],
+  "screenshots": [
+    "browser-embedding-ex_101-desktop.png",
+    "browser-embedding-ex_101-mobile-375.png",
+    "browser-embedding-ex_153.png",
+    "browser-embedding-ex_148.png",
+    "browser-embedding-fc_001.png",
+    "browser-embedding-fc_002.png"
+  ],
+  "source_navigation": {
+    "href": "https://www.nycourts.gov/reporter/archives/wood_lucy.htm",
+    "opened": true,
+    "url": "https://www.nycourts.gov/reporter/archives/wood_lucy.htm?__cf_chl_rt_tk=vfhEGsutMNh6j2TSVWpBOjrm8iyWG8SXGvQxBPYkKfo-1796363168-1.0.1.1-nTjypozeuVEDUMz8G0O_eLZTahy9mt.f1epJZfvjn3w",
+    "status": 403,
+    "title": "Just a moment...",
+    "access_blocked": true,
+    "loaded_primary_source": false
+  },
+  "started_at": "2026-12-04T05:46:08.064Z",
+  "finished_at": "2026-12-04T05:46:11.535Z",
+  "complete": true
+}

@@ -117,10 +117,9 @@ class DefectDetector:
         """
         answers = {}
         keys = list(questions)
-        # Increased from 32 to 64: halves the number of HTTP round-trips for large question sets
-        batch_size = 64
-        for start in range(0, len(keys), batch_size):
-            batch = {k: questions[k] for k in keys[start:start + batch_size]}
+        size = getattr(self.client, "max_questions", 64)  # 64 halves HTTP round-trips; short-context backends (Kev) declare their own
+        for start in range(0, len(keys), size):
+            batch = {k: questions[k] for k in keys[start:start + size]}
             response = self.client.ask(state, batch)
             if set(response) != set(batch):
                 raise ValueError("missing or unexpected typed answers")

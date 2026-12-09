@@ -60,6 +60,9 @@ def main(argv=None):
     ap.add_argument("--cache", type=Path, default=Path(".cache/contract-eval"))
     ap.add_argument("--budget-usd", type=float, default=0)
     ap.add_argument("--max-calls", type=int, default=60)
+    ap.add_argument("--backend", default="jev", choices=["jev", "kev", "kev-local"],
+                    help="System One backend for the defect detector: jev (TypeSafe), kev (kev-4b on OpenRouter), "
+                         "kev-local (self-hosted Kev server at KEV_LOCAL_URL)")
     ap.add_argument("--partial", action="store_true", help="validate draft records without final count gates")
     args = ap.parse_args(argv)
     if args.limit is not None and args.limit < 1:
@@ -85,7 +88,7 @@ def main(argv=None):
             report = score(cases, gold, read_jsonl(args.predictions), rule_version=registry["version"],
                            rule_hash=digest({"rules": registry, "authorities": authorities}))
         else:
-            client = make_client(args.budget_usd, args.cache / "budget.sqlite", args.max_calls)
+            client = make_client(args.budget_usd, args.cache / "budget.sqlite", args.max_calls, args.backend)
             detector = DefectDetector(client, args.root)
             try:
                 code = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=Path(__file__).resolve().parents[2], text=True).strip()

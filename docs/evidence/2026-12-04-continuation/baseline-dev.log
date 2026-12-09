@@ -1,0 +1,16 @@
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'Qwen/Qwen3-Embedding-0.6B'.
+
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]
+Loading weights:  22%|##2       | 69/310 [00:00<00:00, 676.43it/s]
+Loading weights:  44%|####4     | 137/310 [00:00<00:00, 629.38it/s]
+Loading weights:  66%|######5   | 204/310 [00:00<00:00, 643.53it/s]
+Loading weights:  87%|########6 | 269/310 [00:00<00:00, 629.01it/s]
+Loading weights: 100%|##########| 310/310 [00:00<00:00, 648.44it/s]
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights:  14%|#3        | 28/201 [00:00<00:00, 276.03it/s]
+Loading weights: 100%|##########| 201/201 [00:00<00:00, 1150.02it/s]
+baseline dev embedding: 177 requests
+baseline dev type_only: 354 requests
+baseline dev keyword: 531 requests
+Saved docs\evidence\2026-12-04-continuation\baseline-dev.json; permanent index unchanged=True

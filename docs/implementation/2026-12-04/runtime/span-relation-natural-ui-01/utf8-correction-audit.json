@@ -1,0 +1,115 @@
+{
+  "finding": "Prior mojibake finding was false: Windows default text decoding misread the UTF-8 Node JSON receipt as cp1252. Explicit UTF-8 restores the original five U+2014 em dashes in clause 8; zero U+00E2 U+20AC U+201D sequences. No app change or repeat request.",
+  "natural_browser_sha256": "19ff43b467bd75f5e6b7b63e97426de08315957a03ef7c75150441c662b68378",
+  "source_sha256": "c9c939c124076c8aeec0cbdf6f0cd6f3328a1c3ce5f1afe90d11449172122a4c",
+  "request_parts": [
+    {
+      "part": 1,
+      "text_sha256": "d3f924e42334dfc712d4c1646626d9be2573ff43a34bcc39775ca11aaec4b347"
+    },
+    {
+      "part": 2,
+      "text_sha256": "06f20f2ba2495af072a0b0bbe3b617f056ee45050d28997745921359923c3096"
+    }
+  ],
+  "clause_8": {
+    "emdash_count": 5,
+    "mojibake_count": 0,
+    "utf8_sha256": "82af097ae8f7d18c727e0110f7e23639e583d4f13dac8ac1bfd1966ac9dbe8a6"
+  },
+  "source_order": [
+    {
+      "heading": "1. Term",
+      "exact_source_offset": 1032,
+      "source_text_sha256": "4023d293b4055663b6ce67383456642b2fd528bec5ef5ea53bb44071ea9c3699",
+      "exact_substring": true
+    },
+    {
+      "heading": "2. Advertising and Other Benefits",
+      "exact_source_offset": 1227,
+      "source_text_sha256": "9e4a03cd602ad08152239517eb611aceca60e74e664ea23b323f1f803cbe88da",
+      "exact_substring": true
+    },
+    {
+      "heading": "3. Sponsorship Fee",
+      "exact_source_offset": 4301,
+      "source_text_sha256": "df3c57cf75f9c9ed2cd20b1e8c6886f2c2196e2103f5d711d4d6acb49740b79a",
+      "exact_substring": true
+    },
+    {
+      "heading": "4. Compliance with Applicable Rules and Regulations",
+      "exact_source_offset": 4869,
+      "source_text_sha256": "809e0bf63ae77c82f8e2e2f2942cbe2d2466256a37c431a61f46e6c75341e669",
+      "exact_substring": true
+    },
+    {
+      "heading": "5. Sponsor's Maximum Obligation; Indemnification",
+      "exact_source_offset": 5586,
+      "source_text_sha256": "28025a09c79847da9eeb3678b2bfa1a12caf0abaa054f5dcb9ce9fbf8ab83618",
+      "exact_substring": true
+    },
+    {
+      "heading": "6. Retention of Rights",
+      "exact_source_offset": 6452,
+      "source_text_sha256": "fadae3aa4cd86d66292672933a615b742e7f621a3f780a6cc93053afb2e8f75e",
+      "exact_substring": true
+    },
+    {
+      "heading": "7. Relationship to Other Sponsors",
+      "exact_source_offset": 7398,
+      "source_text_sha256": "255a2cb08194dc9db3c5b3e5580731e3e180f6a7e0783949a525ff8a83aa3158",
+      "exact_substring": true
+    },
+    {
+      "heading": "8. Insurance",
+      "exact_source_offset": 8069,
+      "source_text_sha256": "82af097ae8f7d18c727e0110f7e23639e583d4f13dac8ac1bfd1966ac9dbe8a6",
+      "exact_substring": true
+    },
+    {
+      "heading": "9. Conduct",
+      "exact_source_offset": 11229,
+      "source_text_sha256": "1b1c66e1868799f60918a127496e5fcacb1f22ded0b48708a114f1ced8c9732d",
+      "exact_substring": true
+    },
+    {
+      "heading": "10. Remedies",
+      "exact_source_offset": 12514,
+      "source_text_sha256": "41031ec060252fb195d65f5fe411bf4e83e0d94b098c227b295a91d4d941ea93",
+      "exact_substring": true
+    },
+    {
+      "heading": "11. Assignment",
+      "exact_source_offset": 12742,
+      "source_text_sha256": "83113e00fdf42ac738c17ffbbe8b7cd953df359c570cd0eb35807b10cdb2e258",
+      "exact_substring": true
+    },
+    {
+      "heading": "12. Entire Agreement; Amendment and Waiver; Confidentiality",
+      "exact_source_offset": 12883,
+      "source_text_sha256": "6cac8b4358ad05a04b620b91b4f591eba7297808813f579b942a704b9b82d5a7",
+      "exact_substring": true
+    },
+    {
+      "heading": "13. Notices",
+      "exact_source_offset": 13557,
+      "source_text_sha256": "4e35a25b82e8590c2d2d76eb5e0208a4ab5386f97aef8850f801b03c9e1c3e06",
+      "exact_substring": true
+    },
+    {
+      "heading": "14. Termination by the Sponsor",
+      "exact_source_offset": 14330,
+      "source_text_sha256": "314ed18a2782b3fcb3310cd48cc93377b641c3a4e7156a577aa02dfa87da33a1",
+      "exact_substring": true
+    },
+    {
+      "heading": "15. Miscellaneous",
+      "exact_source_offset": 14909,
+      "source_text_sha256": "adaec3caeb6448a7062a2b3a793bc9434a98f0839771ac03da976c045fff3ef6",
+      "exact_substring": true
+    }
+  ],
+  "screenshots": "Previously inspected full-page captures; natural screenshots were heavily downscaled and do not prove readability of all expanded detail.",
+  "prior_verification": "../span-relation-ui-01/verification.json",
+  "capture_limit": "Request body text and HTTP Content-Type were not retained; captured request text hashes and complete response bodies are retained."
+}

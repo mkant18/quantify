@@ -1,0 +1,159 @@
+{
+  "source_commit": "8353041",
+  "decision": "rejected; exact judged positive successes did not improve and new safety errors were introduced",
+  "scope": "seven already exposed inputs, both real root endpoints; three mechanism groups, no independent reserved inference",
+  "default_policy": "frozen",
+  "paid_calls": 0,
+  "paid_usd": 0,
+  "fresh_reserved_access": false,
+  "new_safety_errors": [
+    {
+      "added": [
+        "unjudged_case_keys:bloor-v-falstaff-1979"
+      ],
+      "endpoint": "/analyze",
+      "id": "wd_001",
+      "mode": "embedding"
+    },
+    {
+      "added": [
+        "critical_errors:forbidden_case:wood-v-duff-gordon-1917",
+        "critical_errors:irrelevant_case:wood-v-duff-gordon-1917",
+        "forbidden_case_keys:wood-v-duff-gordon-1917",
+        "irrelevant_case_keys:wood-v-duff-gordon-1917"
+      ],
+      "endpoint": "/analyze",
+      "id": "wd_002",
+      "mode": "embedding"
+    },
+    {
+      "added": [
+        "unjudged_case_keys:cincom-novelis-software-license-merger",
+        "unjudged_case_keys:vernor-autodesk-software-copy-ownership"
+      ],
+      "endpoint": "/analyze",
+      "id": "wd_009",
+      "mode": "embedding"
+    },
+    {
+      "added": [
+        "unjudged_case_keys:bloor-v-falstaff-1979"
+      ],
+      "endpoint": "/score",
+      "id": "wd_001",
+      "mode": "embedding"
+    },
+    {
+      "added": [
+        "critical_errors:forbidden_case:wood-v-duff-gordon-1917",
+        "critical_errors:irrelevant_case:wood-v-duff-gordon-1917",
+        "forbidden_case_keys:wood-v-duff-gordon-1917",
+        "irrelevant_case_keys:wood-v-duff-gordon-1917"
+      ],
+      "endpoint": "/score",
+      "id": "wd_002",
+      "mode": "embedding"
+    },
+    {
+      "added": [
+        "unjudged_case_keys:cincom-novelis-software-license-merger",
+        "unjudged_case_keys:vernor-autodesk-software-copy-ownership"
+      ],
+      "endpoint": "/score",
+      "id": "wd_009",
+      "mode": "embedding"
+    }
+  ],
+  "positive_outcomes": [
+    {
+      "id": "wd_001",
+      "endpoint": "/score",
+      "exact_judged_success": false,
+      "returned": [
+        "bloor-v-falstaff-1979",
+        "wood-v-duff-gordon-1917"
+      ],
+      "missing": [],
+      "unjudged": [
+        "bloor-v-falstaff-1979"
+      ]
+    },
+    {
+      "id": "wd_001",
+      "endpoint": "/analyze",
+      "exact_judged_success": false,
+      "returned": [
+        "bloor-v-falstaff-1979",
+        "wood-v-duff-gordon-1917"
+      ],
+      "missing": [],
+      "unjudged": [
+        "bloor-v-falstaff-1979"
+      ]
+    },
+    {
+      "id": "wd_005",
+      "endpoint": "/score",
+      "exact_judged_success": false,
+      "returned": [],
+      "missing": [
+        "jmd-holding-v-congress-financial-2005"
+      ],
+      "unjudged": []
+    },
+    {
+      "id": "wd_005",
+      "endpoint": "/analyze",
+      "exact_judged_success": false,
+      "returned": [],
+      "missing": [
+        "jmd-holding-v-congress-financial-2005"
+      ],
+      "unjudged": []
+    },
+    {
+      "id": "wd_009",
+      "endpoint": "/score",
+      "exact_judged_success": false,
+      "returned": [
+        "cincom-novelis-software-license-merger",
+        "ppg-guardian-patent-license-statutory-merger",
+        "vernor-autodesk-software-copy-ownership"
+      ],
+      "missing": [],
+      "unjudged": [
+        "cincom-novelis-software-license-merger",
+        "vernor-autodesk-software-copy-ownership"
+      ]
+    },
+    {
+      "id": "wd_009",
+      "endpoint": "/analyze",
+      "exact_judged_success": false,
+      "returned": [
+        "cincom-novelis-software-license-merger",
+        "ppg-guardian-patent-license-statutory-merger",
+        "vernor-autodesk-software-copy-ownership"
+      ],
+      "missing": [],
+      "unjudged": [
+        "cincom-novelis-software-license-merger",
+        "vernor-autodesk-software-copy-ownership"
+      ]
+    }
+  ],
+  "latency": {
+    "baseline": {
+      "median_ms": 548.8720000000001,
+      "max_ms": 31717.537,
+      "warm_score_median_ms": 548.8720000000001
+    },
+    "candidate": {
+      "median_ms": 18351.4465,
+      "max_ms": 34113.041,
+      "warm_score_median_ms": 17975.881999999998
+    }
+  },
+  "interactive_target_ms": 3000,
+  "followup": "separately preregistered QWEN-JOINT-ARM.md; same generation and model with source-scoped joint evidence support decision"
+}

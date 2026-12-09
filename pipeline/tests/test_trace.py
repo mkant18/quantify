@@ -10,7 +10,7 @@ from pipeline import spend, trace
 from pipeline.tests.test_core import db  # noqa: F401  (scratch schema with migrations; skips without Postgres)
 
 TOP = {"schema", "run_id", "route", "outcome", "error", "contract", "input", "models", "thresholds", "path", "fallback_reason",
-       "ms_total", "run_steps", "clauses"}
+       "ms_total", "cost_complete", "pending_stages", "spend", "run_steps", "clauses"}
 CLAUSE = {"position", "start", "end", "chars", "words", "sha256", "steps", "outcome"}
 TEXT = "The vendor shall indemnify the buyer against every claim."
 
@@ -175,7 +175,7 @@ def test_finish_shape_is_exact_and_json_safe():
 
 def test_run_has_a_trace():
     with spend.run("/score") as r:
-        assert isinstance(r.trace, trace.Trace) and r.rows() == []
+        assert isinstance(r.trace, trace.Trace) and r.summary()["by_model"] == []
 
 
 def _record(r, n=2):

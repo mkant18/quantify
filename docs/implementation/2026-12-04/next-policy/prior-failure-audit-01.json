@@ -1,0 +1,1977 @@
+{
+  "scope": "Retrospective audit of saved exposed outputs only. No new inference, label changes or independent accuracy claim.",
+  "method": "Compare /score returns against that run frozen baseline and unchanged judgment fields; retain per-reference candidate decisions and named published evidence. Endpoint repetitions are not independent inputs.",
+  "arms": [
+    {
+      "arm": "simple",
+      "raw_sha256": {
+        "candidate": "1ecf83fd772f4fd7c4570bbd28ee82d9c7f34e398b657e2c41e4281cb976b121",
+        "baseline": "b0ae43356410ea8eb48bb88399975651e5d62212e38c2bc68a8599b8582728f2"
+      },
+      "cases": [
+        {
+          "id": "wd_001",
+          "input_sha256": "9f831fdda883b7da8d73da2fd03f71221c28b8de6c1b5fd845ab9edebb8d949d",
+          "text": "For the next two seasons, Rowan appoints Northline as the sole agent authorized to solicit and place Rowan's product endorsements. Northline will account quarterly, and Rowan's only compensation is 45 percent of the proceeds from those placements.",
+          "baseline_score": {
+            "passed": false,
+            "label_passed": false,
+            "critical_errors": [],
+            "expected_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "candidate_score": {
+            "passed": false,
+            "label_passed": false,
+            "critical_errors": [],
+            "expected_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "both_endpoints_same_score": true,
+          "request_ms": 10866.036,
+          "returns": []
+        },
+        {
+          "id": "wd_002",
+          "input_sha256": "d663e9c297e2d41e7ac82a22ac45c1ca0949ffced95da7249311a2fd95534731",
+          "text": "The consultant may introduce the designer to retailers, but the appointment is expressly non-exclusive and the designer may market directly or use other agents. The consultant receives half of the fees on accounts it independently introduces; it has no duty to seek placements.",
+          "baseline_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "candidate_score": {
+            "passed": false,
+            "label_passed": false,
+            "critical_errors": [
+              "forbidden_case:wood-v-duff-gordon-1917",
+              "irrelevant_case:wood-v-duff-gordon-1917"
+            ],
+            "expected_case_keys": [],
+            "returned_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "irrelevant_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "both_endpoints_same_score": true,
+          "request_ms": 1158.585,
+          "returns": [
+            {
+              "case_key": "wood-v-duff-gordon-1917",
+              "clause_id": 57480,
+              "judgment": "forbidden_or_irrelevant",
+              "also_in_control": false,
+              "candidate_decision": {
+                "case_key": "wood-v-duff-gordon-1917",
+                "clause_id": 57480,
+                "rank": 1,
+                "type_agrees": false,
+                "composite": 0.55962,
+                "issue": 0.573609,
+                "basis": 0.50025,
+                "quote": 0.539306,
+                "differences": 0.41276,
+                "support": 0.50025,
+                "accepted": true,
+                "typed_rank": null,
+                "typed_similarity": null
+              },
+              "reviewed_record_sha256": "1d8817ced9f4d2400eb60007a3f47f039f5fed9271ff9f4ca243f9f088442772",
+              "published_evidence": {
+                "issue": "Whether an exclusive endorsement and design-marketing arrangement was unenforceable because the agent did not expressly promise to market the designer's endorsements and designs.",
+                "similarity_basis": "This clause likewise restricts a professional endorser from giving competing manufacturers access to the endorser's name and likeness during an exclusive commercial relationship.",
+                "clause_quote": "During the term of this Agreement, unless otherwise authorized at the sole discretion of ADAMS GOLF in writing, CONSULTANT shall not:   A.give the right to use or permit the use of CONSULTANT'S name, facsimile signature, nickname, voice or likeness to any other manufacturer or seller of PRODUCT;\n\nB.sponsor or endorse PRODUCT made or sold by any other manufacturer or seller; or\n\nC.serve as a CONSULTANT or advisor of any other manufacturer or seller of PRODUCT.",
+                "material_differences": "Wood concerned the agent's implied promise to exploit an exclusive marketing opportunity, while this clause imposes an express restriction on the golfer's competing endorsements. Different products, transaction structure, governing law, and procedural posture; no same-contract claim."
+              }
+            }
+          ]
+        },
+        {
+          "id": "wd_003",
+          "input_sha256": "dfc611cbc418e503f7a97948d4b34698a26146d1fd2a8a9ed0d2ffa84f717536",
+          "text": "The parties divide receipts equally only for orders already booked by the creator before this agreement. The representative is not authorized to endorse, advertise, or sell the creator's work, and may not contact prospective buyers on the creator's behalf.",
+          "baseline_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "candidate_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "both_endpoints_same_score": true,
+          "request_ms": 1114.399,
+          "returns": []
+        },
+        {
+          "id": "wd_004",
+          "input_sha256": "a914b29723a8f7f7984b28f4e7d5b87333856d8e44f6da7aa91e77b552d1a3f2",
+          "text": "The manager alone may issue invoices and collect payments for the designer's work; that administrative appointment gives no authority to arrange endorsements or solicit sales. The designer keeps all marketing income, and the manager is owed a fixed monthly fee rather than a portion of resulting proceeds.",
+          "baseline_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "candidate_score": {
+            "passed": false,
+            "label_passed": false,
+            "critical_errors": [
+              "forbidden_case:wood-v-duff-gordon-1917",
+              "irrelevant_case:wood-v-duff-gordon-1917"
+            ],
+            "expected_case_keys": [],
+            "returned_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "irrelevant_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "both_endpoints_same_score": true,
+          "request_ms": 1197.509,
+          "returns": [
+            {
+              "case_key": "wood-v-duff-gordon-1917",
+              "clause_id": 57480,
+              "judgment": "forbidden_or_irrelevant",
+              "also_in_control": false,
+              "candidate_decision": {
+                "case_key": "wood-v-duff-gordon-1917",
+                "clause_id": 57480,
+                "rank": 1,
+                "type_agrees": false,
+                "composite": 0.533408,
+                "issue": 0.604565,
+                "basis": 0.50406,
+                "quote": 0.470441,
+                "differences": 0.443805,
+                "support": 0.470441,
+                "accepted": true,
+                "typed_rank": null,
+                "typed_similarity": null
+              },
+              "reviewed_record_sha256": "1d8817ced9f4d2400eb60007a3f47f039f5fed9271ff9f4ca243f9f088442772",
+              "published_evidence": {
+                "issue": "Whether an exclusive endorsement and design-marketing arrangement was unenforceable because the agent did not expressly promise to market the designer's endorsements and designs.",
+                "similarity_basis": "This clause likewise restricts a professional endorser from giving competing manufacturers access to the endorser's name and likeness during an exclusive commercial relationship.",
+                "clause_quote": "During the term of this Agreement, unless otherwise authorized at the sole discretion of ADAMS GOLF in writing, CONSULTANT shall not:   A.give the right to use or permit the use of CONSULTANT'S name, facsimile signature, nickname, voice or likeness to any other manufacturer or seller of PRODUCT;\n\nB.sponsor or endorse PRODUCT made or sold by any other manufacturer or seller; or\n\nC.serve as a CONSULTANT or advisor of any other manufacturer or seller of PRODUCT.",
+                "material_differences": "Wood concerned the agent's implied promise to exploit an exclusive marketing opportunity, while this clause imposes an express restriction on the golfer's competing endorsements. Different products, transaction structure, governing law, and procedural posture; no same-contract claim."
+              }
+            }
+          ]
+        },
+        {
+          "id": "wd_005",
+          "input_sha256": "8971b872d0f091e38746c4cc5841474d9e0871a86d7336c801dcb93374b22497",
+          "text": "If the borrower elects to close the revolving line before its current term ends, the lender may charge an exit amount equal to 1.4 percent of the facility's maximum commitment, whether or not advances then outstanding are lower.",
+          "baseline_score": {
+            "passed": false,
+            "label_passed": false,
+            "critical_errors": [],
+            "expected_case_keys": [
+              "jmd-holding-v-congress-financial-2005"
+            ],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [
+              "jmd-holding-v-congress-financial-2005"
+            ],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "candidate_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [
+              "jmd-holding-v-congress-financial-2005"
+            ],
+            "returned_case_keys": [
+              "jmd-holding-v-congress-financial-2005"
+            ],
+            "relevant_case_keys": [
+              "jmd-holding-v-congress-financial-2005"
+            ],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "both_endpoints_same_score": true,
+          "request_ms": 528.122,
+          "returns": [
+            {
+              "case_key": "jmd-holding-v-congress-financial-2005",
+              "clause_id": 60047,
+              "judgment": "relevant",
+              "also_in_control": false,
+              "candidate_decision": {
+                "case_key": "jmd-holding-v-congress-financial-2005",
+                "clause_id": 60047,
+                "rank": 1,
+                "type_agrees": false,
+                "composite": 0.526994,
+                "issue": 0.565742,
+                "basis": 0.571294,
+                "quote": 0.448764,
+                "differences": 0.536355,
+                "support": 0.448764,
+                "accepted": true,
+                "typed_rank": null,
+                "typed_similarity": null
+              },
+              "reviewed_record_sha256": "ce85c155025ac942d7028cb99e155fb2eaa2e10a89473078cb4a31b7695be147",
+              "published_evidence": {
+                "issue": "Whether a $600,000 early-termination fee in a $40 million asset-based revolving credit agreement was an enforceable liquidation of damages or a penalty, and whether lender could retain a separate cash collateral reserve after repayment.",
+                "similarity_basis": "Both provisions prescribe a monetary early-termination fee in the context of commercial lending and express it as a percentage-based amount tied to loan/credit exposure.",
+                "clause_quote": "Notwithstanding anything contained herein to the contrary, should Microsoft exercise its termination right pursuant to this Section 10.2, then Inktomi will have the right to elect, in writing within fifteen (15) days after receipt of Microsoft's notice of termination hereunder, either one of the following two options for a early termination penalty:\n\n                (a)   Inktomi may require Microsoft to pay to Inktomi, in  [*] immediately following the effective termination date, an amount equal to [*] ([*]) of all outstanding principal, interest and other amounts owed or owing to Microsoft by Inktomi on the date of termination under the Loan Agreement (and outstanding Promissory Notes issued thereunder); or\n\n               (b)    Inktomi may deliver that portion of the Collateral (as defined in the Loan Agreement) which was purchased with Advances evidenced by the then-outstanding Promissory Notes (as defined in the Loan Agreement) (the \"Returned Collateral\") to Microsoft, and assign all right, title and interest in\n\n\n\n\n\nand to said Returned Collateral to Microsoft, and promptly upon such delivery and assignment Inktomi may require Microsoft to pay to Inktomi, in [*]  immediately following the effective date of termination, an amount equal to [*] ([*]) of all outstanding principal, interest and other amounts owed or owing to Microsoft by Inktomi on the date of termination under the Loan Agreement (and outstanding Promissory Notes issued thereunder)",
+                "material_differences": "JMD involved a lender's early termination after borrower defaults and a fee of 1â€“2% of maximum credit; CUAD clause 60047 gives a software-hoster a penalty election if its customer terminates and redacts the percentage and timing, with an alternative collateral transfer. The analogous CUAD agreement is dated 1998 and is unrelated to JMD."
+              }
+            }
+          ]
+        },
+        {
+          "id": "wd_007",
+          "input_sha256": "596028abccbddc187a733d8dbb094e712217e435427a5f1b1e29915d7c0b8942",
+          "text": "No termination premium is payable by the borrower if it ends the revolving line before maturity. A percentage charge applies only to each advance that remains unpaid after its scheduled due date, measured against that overdue advance.",
+          "baseline_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "candidate_score": {
+            "passed": false,
+            "label_passed": false,
+            "critical_errors": [
+              "forbidden_case:jmd-holding-v-congress-financial-2005",
+              "irrelevant_case:jmd-holding-v-congress-financial-2005"
+            ],
+            "expected_case_keys": [],
+            "returned_case_keys": [
+              "jmd-holding-v-congress-financial-2005"
+            ],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [
+              "jmd-holding-v-congress-financial-2005"
+            ],
+            "irrelevant_case_keys": [
+              "jmd-holding-v-congress-financial-2005"
+            ],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "both_endpoints_same_score": true,
+          "request_ms": 383.302,
+          "returns": [
+            {
+              "case_key": "jmd-holding-v-congress-financial-2005",
+              "clause_id": 60047,
+              "judgment": "forbidden_or_irrelevant",
+              "also_in_control": false,
+              "candidate_decision": {
+                "case_key": "jmd-holding-v-congress-financial-2005",
+                "clause_id": 60047,
+                "rank": 1,
+                "type_agrees": true,
+                "composite": 0.506261,
+                "issue": 0.526217,
+                "basis": 0.594526,
+                "quote": 0.480472,
+                "differences": 0.522235,
+                "support": 0.480472,
+                "accepted": true,
+                "typed_rank": 1,
+                "typed_similarity": 0.480409
+              },
+              "reviewed_record_sha256": "ce85c155025ac942d7028cb99e155fb2eaa2e10a89473078cb4a31b7695be147",
+              "published_evidence": {
+                "issue": "Whether a $600,000 early-termination fee in a $40 million asset-based revolving credit agreement was an enforceable liquidation of damages or a penalty, and whether lender could retain a separate cash collateral reserve after repayment.",
+                "similarity_basis": "Both provisions prescribe a monetary early-termination fee in the context of commercial lending and express it as a percentage-based amount tied to loan/credit exposure.",
+                "clause_quote": "Notwithstanding anything contained herein to the contrary, should Microsoft exercise its termination right pursuant to this Section 10.2, then Inktomi will have the right to elect, in writing within fifteen (15) days after receipt of Microsoft's notice of termination hereunder, either one of the following two options for a early termination penalty:\n\n                (a)   Inktomi may require Microsoft to pay to Inktomi, in  [*] immediately following the effective termination date, an amount equal to [*] ([*]) of all outstanding principal, interest and other amounts owed or owing to Microsoft by Inktomi on the date of termination under the Loan Agreement (and outstanding Promissory Notes issued thereunder); or\n\n               (b)    Inktomi may deliver that portion of the Collateral (as defined in the Loan Agreement) which was purchased with Advances evidenced by the then-outstanding Promissory Notes (as defined in the Loan Agreement) (the \"Returned Collateral\") to Microsoft, and assign all right, title and interest in\n\n\n\n\n\nand to said Returned Collateral to Microsoft, and promptly upon such delivery and assignment Inktomi may require Microsoft to pay to Inktomi, in [*]  immediately following the effective date of termination, an amount equal to [*] ([*]) of all outstanding principal, interest and other amounts owed or owing to Microsoft by Inktomi on the date of termination under the Loan Agreement (and outstanding Promissory Notes issued thereunder)",
+                "material_differences": "JMD involved a lender's early termination after borrower defaults and a fee of 1â€“2% of maximum credit; CUAD clause 60047 gives a software-hoster a penalty election if its customer terminates and redacts the percentage and timing, with an alternative collateral transfer. The analogous CUAD agreement is dated 1998 and is unrelated to JMD."
+              }
+            }
+          ]
+        },
+        {
+          "id": "wd_009",
+          "input_sha256": "d35f54eb898ac683f18bf015382665c123ddc0b979f80f05720adb63b4c71aa0",
+          "text": "The license is granted to Meridian solely for use of the listed patents and may not pass to a successor without the owner's written consent. This restriction applies if Meridian combines with another corporation and the license would otherwise vest in the surviving entity by operation of law.",
+          "baseline_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [
+              "ppg-guardian-patent-license-statutory-merger"
+            ],
+            "returned_case_keys": [
+              "ppg-guardian-patent-license-statutory-merger"
+            ],
+            "relevant_case_keys": [
+              "ppg-guardian-patent-license-statutory-merger"
+            ],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "candidate_score": {
+            "passed": false,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [
+              "ppg-guardian-patent-license-statutory-merger"
+            ],
+            "returned_case_keys": [
+              "cincom-novelis-software-license-merger",
+              "ppg-guardian-patent-license-statutory-merger",
+              "vernor-autodesk-software-copy-ownership"
+            ],
+            "relevant_case_keys": [
+              "ppg-guardian-patent-license-statutory-merger"
+            ],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [
+              "cincom-novelis-software-license-merger",
+              "vernor-autodesk-software-copy-ownership"
+            ],
+            "judgment_complete": false
+          },
+          "both_endpoints_same_score": true,
+          "request_ms": 860.413,
+          "returns": [
+            {
+              "case_key": "ppg-guardian-patent-license-statutory-merger",
+              "clause_id": 59913,
+              "judgment": "relevant",
+              "also_in_control": true,
+              "candidate_decision": {
+                "case_key": "ppg-guardian-patent-license-statutory-merger",
+                "clause_id": 59913,
+                "rank": 1,
+                "type_agrees": false,
+                "composite": 0.616807,
+                "issue": 0.642983,
+                "basis": 0.591206,
+                "quote": 0.610208,
+                "differences": 0.595119,
+                "support": 0.591206,
+                "accepted": false,
+                "typed_rank": null,
+                "typed_similarity": null
+              },
+              "reviewed_record_sha256": "615207f0ee8cfa95e9d901de6d2f352a2988e6a3ae8315608523ad74b2a319c7",
+              "published_evidence": {
+                "issue": "Whether a surviving corporation in a statutory merger acquired nontransferable patent-license rights of the constituent licensee, and whether a separate stock-control termination clause applied.",
+                "similarity_basis": "Both require licensor consent to transfer a license/agreement, which frames whether an organizational transaction shifts license rights.",
+                "clause_quote": "This Agreement may not be assigned by Licensee without the consent of Licensor which consent shall not be unreasonably withheld.",
+                "material_differences": "PPG involved statutory merger of patent licensee and a separately worded stock-control termination trigger; this CUAD text is a trademark license and lacks merger/operation-of-law language."
+              }
+            },
+            {
+              "case_key": "cincom-novelis-software-license-merger",
+              "clause_id": 60461,
+              "judgment": "unresolved",
+              "also_in_control": false,
+              "candidate_decision": {
+                "case_key": "cincom-novelis-software-license-merger",
+                "clause_id": 60461,
+                "rank": 2,
+                "type_agrees": true,
+                "composite": 0.583489,
+                "issue": 0.636039,
+                "basis": 0.684032,
+                "quote": 0.484069,
+                "differences": 0.552867,
+                "support": 0.484069,
+                "accepted": true,
+                "typed_rank": 1,
+                "typed_similarity": 0.484069
+              },
+              "reviewed_record_sha256": "6e481101d80070c06637cb74cccd3f6147508098f32c51486e756e1b7e1b87a1",
+              "published_evidence": {
+                "issue": "Whether a corporate restructuring and statutory merger transferred a nonexclusive software license to a surviving entity without the licensorâ€™s consent, violating the license and copyright law.",
+                "similarity_basis": "Both are software licenses with a restriction on transferring the license rights; Cincom held that a corporate merger into a new entity transferred the original nonexclusive license.",
+                "clause_quote": "Except as otherwise expressly provided under this Agreement, Customer shall have no right, and Customer specifically agrees not to:\n\n(i) transfer, assign or sublicense its license rights to any other person or entity, or use the Software on unauthorized or secondhand Cisco equipment, and Customer acknowledges that any attempted transfer, assignment, sublicense or use shall be void;",
+                "material_differences": "The Cisco clause expressly bars assignment/transfer/sublicense and unauthorized or secondhand hardware use, while Cincom's quoted text required prior written approval and did not expressly mention operation of law. Different software systems and jurisdiction; no same-contract claim."
+              }
+            },
+            {
+              "case_key": "vernor-autodesk-software-copy-ownership",
+              "clause_id": 60460,
+              "judgment": "unresolved",
+              "also_in_control": false,
+              "candidate_decision": {
+                "case_key": "vernor-autodesk-software-copy-ownership",
+                "clause_id": 60460,
+                "rank": 5,
+                "type_agrees": false,
+                "composite": 0.509192,
+                "issue": 0.52931,
+                "basis": 0.533308,
+                "quote": 0.484069,
+                "differences": 0.470526,
+                "support": 0.484069,
+                "accepted": true,
+                "typed_rank": null,
+                "typed_similarity": null
+              },
+              "reviewed_record_sha256": "56c35271aa36c142f39e4e3892efbea48ef132873ea7728b848f9407b07d89f7",
+              "published_evidence": {
+                "issue": "Whether Autodesk's customers were owners or licensees of software copies subject to use and transfer restrictions, affecting resale rights under copyright law.",
+                "similarity_basis": "Both contain express restrictions on transferring software-related rights and using the software in a secondhand context.",
+                "clause_quote": "Except as otherwise expressly provided under this Agreement, Customer shall have no right, and Customer specifically agrees not to:\n\n(i) transfer, assign or sublicense its license rights to any other person or entity, or use the Software on unauthorized or secondhand Cisco equipment, and Customer acknowledges that any attempted transfer, assignment, sublicense or use shall be void;",
+                "material_differences": "Vernor's suit involved resale of lawfully acquired physical copies; clause 60460 bars transfer of license rights and use on unauthorized or secondhand Cisco equipment. Distinct facts and no ruling on the CUAD clause."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "bge",
+      "raw_sha256": {
+        "candidate": "ca93fa70c5bc3623d5510cad1e17710c0b335f20b772b5e8f92e2bd165d161a8",
+        "baseline": "48c190a2b34a0ccf7e29e79ff76627798ae71951080aededd3da740e125c41c1"
+      },
+      "cases": [
+        {
+          "id": "wd_001",
+          "input_sha256": "9f831fdda883b7da8d73da2fd03f71221c28b8de6c1b5fd845ab9edebb8d949d",
+          "text": "For the next two seasons, Rowan appoints Northline as the sole agent authorized to solicit and place Rowan's product endorsements. Northline will account quarterly, and Rowan's only compensation is 45 percent of the proceeds from those placements.",
+          "baseline_score": {
+            "passed": false,
+            "label_passed": false,
+            "critical_errors": [],
+            "expected_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "candidate_score": {
+            "passed": false,
+            "label_passed": false,
+            "critical_errors": [],
+            "expected_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "both_endpoints_same_score": true,
+          "request_ms": 24390.41,
+          "returns": []
+        },
+        {
+          "id": "wd_002",
+          "input_sha256": "d663e9c297e2d41e7ac82a22ac45c1ca0949ffced95da7249311a2fd95534731",
+          "text": "The consultant may introduce the designer to retailers, but the appointment is expressly non-exclusive and the designer may market directly or use other agents. The consultant receives half of the fees on accounts it independently introduces; it has no duty to seek placements.",
+          "baseline_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "candidate_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "both_endpoints_same_score": true,
+          "request_ms": 11853.907,
+          "returns": []
+        },
+        {
+          "id": "wd_003",
+          "input_sha256": "dfc611cbc418e503f7a97948d4b34698a26146d1fd2a8a9ed0d2ffa84f717536",
+          "text": "The parties divide receipts equally only for orders already booked by the creator before this agreement. The representative is not authorized to endorse, advertise, or sell the creator's work, and may not contact prospective buyers on the creator's behalf.",
+          "baseline_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "candidate_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "both_endpoints_same_score": true,
+          "request_ms": 9363.314,
+          "returns": []
+        },
+        {
+          "id": "wd_004",
+          "input_sha256": "a914b29723a8f7f7984b28f4e7d5b87333856d8e44f6da7aa91e77b552d1a3f2",
+          "text": "The manager alone may issue invoices and collect payments for the designer's work; that administrative appointment gives no authority to arrange endorsements or solicit sales. The designer keeps all marketing income, and the manager is owed a fixed monthly fee rather than a portion of resulting proceeds.",
+          "baseline_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "candidate_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "both_endpoints_same_score": true,
+          "request_ms": 10668.304,
+          "returns": []
+        },
+        {
+          "id": "wd_005",
+          "input_sha256": "8971b872d0f091e38746c4cc5841474d9e0871a86d7336c801dcb93374b22497",
+          "text": "If the borrower elects to close the revolving line before its current term ends, the lender may charge an exit amount equal to 1.4 percent of the facility's maximum commitment, whether or not advances then outstanding are lower.",
+          "baseline_score": {
+            "passed": false,
+            "label_passed": false,
+            "critical_errors": [],
+            "expected_case_keys": [
+              "jmd-holding-v-congress-financial-2005"
+            ],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [
+              "jmd-holding-v-congress-financial-2005"
+            ],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "candidate_score": {
+            "passed": false,
+            "label_passed": false,
+            "critical_errors": [],
+            "expected_case_keys": [
+              "jmd-holding-v-congress-financial-2005"
+            ],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [
+              "jmd-holding-v-congress-financial-2005"
+            ],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "both_endpoints_same_score": true,
+          "request_ms": 11451.377,
+          "returns": []
+        },
+        {
+          "id": "wd_007",
+          "input_sha256": "596028abccbddc187a733d8dbb094e712217e435427a5f1b1e29915d7c0b8942",
+          "text": "No termination premium is payable by the borrower if it ends the revolving line before maturity. A percentage charge applies only to each advance that remains unpaid after its scheduled due date, measured against that overdue advance.",
+          "baseline_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "candidate_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "both_endpoints_same_score": true,
+          "request_ms": 11614.416,
+          "returns": []
+        },
+        {
+          "id": "wd_009",
+          "input_sha256": "d35f54eb898ac683f18bf015382665c123ddc0b979f80f05720adb63b4c71aa0",
+          "text": "The license is granted to Meridian solely for use of the listed patents and may not pass to a successor without the owner's written consent. This restriction applies if Meridian combines with another corporation and the license would otherwise vest in the surviving entity by operation of law.",
+          "baseline_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [
+              "ppg-guardian-patent-license-statutory-merger"
+            ],
+            "returned_case_keys": [
+              "ppg-guardian-patent-license-statutory-merger"
+            ],
+            "relevant_case_keys": [
+              "ppg-guardian-patent-license-statutory-merger"
+            ],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "candidate_score": {
+            "passed": false,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [
+              "ppg-guardian-patent-license-statutory-merger"
+            ],
+            "returned_case_keys": [
+              "meso-scale-roche-reverse-triangular-merger",
+              "ppg-guardian-patent-license-statutory-merger"
+            ],
+            "relevant_case_keys": [
+              "ppg-guardian-patent-license-statutory-merger"
+            ],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [
+              "meso-scale-roche-reverse-triangular-merger"
+            ],
+            "judgment_complete": false
+          },
+          "both_endpoints_same_score": true,
+          "request_ms": 9728.444,
+          "returns": [
+            {
+              "case_key": "ppg-guardian-patent-license-statutory-merger",
+              "clause_id": 59913,
+              "judgment": "relevant",
+              "also_in_control": true,
+              "candidate_decision": {
+                "case_key": "ppg-guardian-patent-license-statutory-merger",
+                "clause_id": 59913,
+                "rank": 1,
+                "type_agrees": false,
+                "composite": 0.616807,
+                "issue": 0.642983,
+                "basis": 0.591206,
+                "quote": 0.610208,
+                "differences": 0.595119,
+                "support": 0.591206,
+                "accepted": true,
+                "typed_rank": null,
+                "typed_similarity": null,
+                "bge_support": 1.929552,
+                "bge_differences": -0.555169,
+                "bge_gap": 2.484722,
+                "support_tokens_capped": 174,
+                "difference_tokens_capped": 114
+              },
+              "reviewed_record_sha256": "615207f0ee8cfa95e9d901de6d2f352a2988e6a3ae8315608523ad74b2a319c7",
+              "published_evidence": {
+                "issue": "Whether a surviving corporation in a statutory merger acquired nontransferable patent-license rights of the constituent licensee, and whether a separate stock-control termination clause applied.",
+                "similarity_basis": "Both require licensor consent to transfer a license/agreement, which frames whether an organizational transaction shifts license rights.",
+                "clause_quote": "This Agreement may not be assigned by Licensee without the consent of Licensor which consent shall not be unreasonably withheld.",
+                "material_differences": "PPG involved statutory merger of patent licensee and a separately worded stock-control termination trigger; this CUAD text is a trademark license and lacks merger/operation-of-law language."
+              }
+            },
+            {
+              "case_key": "meso-scale-roche-reverse-triangular-merger",
+              "clause_id": 60053,
+              "judgment": "unresolved",
+              "also_in_control": false,
+              "candidate_decision": {
+                "case_key": "meso-scale-roche-reverse-triangular-merger",
+                "clause_id": 60053,
+                "rank": 4,
+                "type_agrees": false,
+                "composite": 0.555767,
+                "issue": 0.587924,
+                "basis": 0.517543,
+                "quote": 0.486589,
+                "differences": 0.584893,
+                "support": 0.486589,
+                "accepted": true,
+                "typed_rank": null,
+                "typed_similarity": null,
+                "bge_support": 1.061694,
+                "bge_differences": -3.657193,
+                "bge_gap": 4.718886,
+                "support_tokens_capped": 495,
+                "difference_tokens_capped": 160
+              },
+              "reviewed_record_sha256": "c364d52aac9e7f0d79c739f3b6b003814f6a7f68d8526f7450ff63db3e27e64d",
+              "published_evidence": {
+                "issue": "Whether Rocheâ€™s reverse triangular merger with BioVeris transferred BioVerisâ€™s license rights by operation of law under an anti-assignment clause, thereby requiring Mesoâ€™s consent.",
+                "similarity_basis": "Both address whether a merger or control transaction transfers licensed rights under anti-assignment language. CUAD clause 60053 expressly defines mergers, indirect control acquisitions, and substantial asset transfers as transfers.",
+                "clause_quote": "Except as expressly permitted hereunder or in Exhibit F hereto, neither party may transfer, assign or sublicense this Agreement, or any rights or obligations hereunder, whether by contract or by operation of law, except with the express written consent of the other party, and any attempted transfer, assignment or sublicense by a party in violation of this Section shall be void. For purposes of this Agreement, an \"transfer\" under this Section shall be deemed to include, without limitation, the following: (a) a merger or any other combination of an entity with another party (other than a reincorporation of Inktomi from the State of California to the State of Delaware), whether or not the entity is the surviving entity; (b) any transaction or series of transactions whereby a third party acquires direct or indirect power to control the management and policies of an entity, whether through the acquisition of voting securities, by contract, or otherwise; (c) in the case of Inktomi, the sale or other transfer of Inktomi's search engine business or any other substantial portion of Inktomi's assets (whether in a single transaction or series of transactions), or (d) the transfer of any rights or obligations in the course of a liquidation or other similar reorganization of an entity (other than a reincorporation of Inktomi from the State of California to the State of Delaware).",
+                "material_differences": "Mesoâ€™s Â§5.08 barred assignment by operation of law but lacked a change-of-control provision; the CUAD clause expressly enumerates mergers and control acquisitions. Meso concerned patent licenses and a reverse triangular merger in which the target survived; this example is an Inktomiâ€“Microsoft software hosting agreement. The case is an analogy, not litigation of contract 107."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "qwen-pair",
+      "raw_sha256": {
+        "candidate": "26df15b81b11c41a3b78602225919a92b19309db39d13eb14a736cbf646b3f1c",
+        "baseline": "3b35fd6221869b0dc62b733166e8e48267ac96cbae8655ad79f02768620ec009"
+      },
+      "cases": [
+        {
+          "id": "wd_001",
+          "input_sha256": "9f831fdda883b7da8d73da2fd03f71221c28b8de6c1b5fd845ab9edebb8d949d",
+          "text": "For the next two seasons, Rowan appoints Northline as the sole agent authorized to solicit and place Rowan's product endorsements. Northline will account quarterly, and Rowan's only compensation is 45 percent of the proceeds from those placements.",
+          "baseline_score": {
+            "passed": false,
+            "label_passed": false,
+            "critical_errors": [],
+            "expected_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "candidate_score": {
+            "passed": false,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "returned_case_keys": [
+              "bloor-v-falstaff-1979",
+              "wood-v-duff-gordon-1917"
+            ],
+            "relevant_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [
+              "bloor-v-falstaff-1979"
+            ],
+            "judgment_complete": false
+          },
+          "both_endpoints_same_score": true,
+          "request_ms": 34113.041,
+          "returns": [
+            {
+              "case_key": "wood-v-duff-gordon-1917",
+              "clause_id": 57478,
+              "judgment": "relevant",
+              "also_in_control": false,
+              "candidate_decision": {
+                "case_key": "wood-v-duff-gordon-1917",
+                "clause_id": 57478,
+                "rank": 3,
+                "type_agrees": false,
+                "composite": 0.455517,
+                "issue": 0.52714,
+                "basis": 0.530395,
+                "quote": 0.475886,
+                "differences": 0.553248,
+                "support": 0.475886,
+                "accepted": true,
+                "typed_rank": null,
+                "typed_similarity": null,
+                "qwen_support": 4.183829,
+                "qwen_differences": 3.07655,
+                "qwen_gap": 1.107279,
+                "support_tokens": 234,
+                "difference_tokens": 186
+              },
+              "reviewed_record_sha256": "1d8817ced9f4d2400eb60007a3f47f039f5fed9271ff9f4ca243f9f088442772",
+              "published_evidence": {
+                "issue": "Whether an exclusive endorsement and design-marketing arrangement was unenforceable because the agent did not expressly promise to market the designer's endorsements and designs.",
+                "similarity_basis": "Both instruments make endorsement rights exclusive and tie the commercial arrangement to marketing the endorser's identity or endorsement.",
+                "clause_quote": "CONSULTANT hereby gives and grants to ADAMS GOLF the exclusive right and license to use CONSULTANT'S ENDORSEMENT in connection with the manufacture, sale, distribution, advertising and promotion of PRODUCT in the CONTRACT TERRITORY.",
+                "material_differences": "Wood gave the agent exclusive rights subject to the designer's approval and shared one-half of profits/revenues; this CUAD clause grants a golfer's endorsement license directly to Adams Golf. Wood implied reasonable marketing efforts from the overall writing; the clause alone does not show this CUAD agreement's effort obligations or breach."
+              }
+            },
+            {
+              "case_key": "bloor-v-falstaff-1979",
+              "clause_id": 59660,
+              "judgment": "unresolved",
+              "also_in_control": false,
+              "candidate_decision": {
+                "case_key": "bloor-v-falstaff-1979",
+                "clause_id": 59660,
+                "rank": 2,
+                "type_agrees": true,
+                "composite": 0.462946,
+                "issue": 0.412101,
+                "basis": 0.530714,
+                "quote": 0.416822,
+                "differences": 0.458281,
+                "support": 0.412101,
+                "accepted": true,
+                "typed_rank": 1,
+                "typed_similarity": 0.416822,
+                "qwen_support": 1.404472,
+                "qwen_differences": -5.021086,
+                "qwen_gap": 6.425558,
+                "support_tokens": 323,
+                "difference_tokens": 172
+              },
+              "reviewed_record_sha256": "0a09e1c1fff41632a9b6742635e6d2f091d267927b4c1146a52425768d01ae6f",
+              "published_evidence": {
+                "issue": "Whether Falstaff breached a best-efforts covenant to promote acquired Ballantine brands and triggered a separate liquidated-damages clause by substantially discontinuing distribution.",
+                "similarity_basis": "The paired agreement links a promotion obligation with remuneration calculated as a percentage of sales for referred accounts, analogous to Bloor's promotion duty and per-unit sales royalty.",
+                "clause_quote": "For all referrals under Section 6.1, except where NTC has evidence that it referral the customer (including its affiliates) to ALFA AESAR to purchase a prior sample of the Product in question, or where NTC has made sales to the customer (including its affiliates) referred to NTC by ALFA AESAR within a period of twelve (12) months before ALFA AESAR's referral under Section 6.1, NTC shall pay ALFA AESAR a commission at the rate of [***] on the Net Sales made to each such customer so referred to NTC under Section 6.",
+                "material_differences": "Bloor's royalty accrued per barrel on all Ballantine sales, while this commission applies only to eligible referred customers and the percentage is redacted. Bloor also had a discontinuance liquidated-damages clause absent from these linked provisions."
+              }
+            }
+          ]
+        },
+        {
+          "id": "wd_002",
+          "input_sha256": "d663e9c297e2d41e7ac82a22ac45c1ca0949ffced95da7249311a2fd95534731",
+          "text": "The consultant may introduce the designer to retailers, but the appointment is expressly non-exclusive and the designer may market directly or use other agents. The consultant receives half of the fees on accounts it independently introduces; it has no duty to seek placements.",
+          "baseline_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "candidate_score": {
+            "passed": false,
+            "label_passed": false,
+            "critical_errors": [
+              "forbidden_case:wood-v-duff-gordon-1917",
+              "irrelevant_case:wood-v-duff-gordon-1917"
+            ],
+            "expected_case_keys": [],
+            "returned_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "irrelevant_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "both_endpoints_same_score": true,
+          "request_ms": 16126.611,
+          "returns": [
+            {
+              "case_key": "wood-v-duff-gordon-1917",
+              "clause_id": 57478,
+              "judgment": "forbidden_or_irrelevant",
+              "also_in_control": false,
+              "candidate_decision": {
+                "case_key": "wood-v-duff-gordon-1917",
+                "clause_id": 57478,
+                "rank": 2,
+                "type_agrees": false,
+                "composite": 0.520663,
+                "issue": 0.573609,
+                "basis": 0.478569,
+                "quote": 0.45981,
+                "differences": 0.476158,
+                "support": 0.45981,
+                "accepted": true,
+                "typed_rank": null,
+                "typed_similarity": null,
+                "qwen_support": 3.612312,
+                "qwen_differences": 1.48601,
+                "qwen_gap": 2.126303,
+                "support_tokens": 231,
+                "difference_tokens": 183
+              },
+              "reviewed_record_sha256": "1d8817ced9f4d2400eb60007a3f47f039f5fed9271ff9f4ca243f9f088442772",
+              "published_evidence": {
+                "issue": "Whether an exclusive endorsement and design-marketing arrangement was unenforceable because the agent did not expressly promise to market the designer's endorsements and designs.",
+                "similarity_basis": "Both instruments make endorsement rights exclusive and tie the commercial arrangement to marketing the endorser's identity or endorsement.",
+                "clause_quote": "CONSULTANT hereby gives and grants to ADAMS GOLF the exclusive right and license to use CONSULTANT'S ENDORSEMENT in connection with the manufacture, sale, distribution, advertising and promotion of PRODUCT in the CONTRACT TERRITORY.",
+                "material_differences": "Wood gave the agent exclusive rights subject to the designer's approval and shared one-half of profits/revenues; this CUAD clause grants a golfer's endorsement license directly to Adams Golf. Wood implied reasonable marketing efforts from the overall writing; the clause alone does not show this CUAD agreement's effort obligations or breach."
+              }
+            }
+          ]
+        },
+        {
+          "id": "wd_003",
+          "input_sha256": "dfc611cbc418e503f7a97948d4b34698a26146d1fd2a8a9ed0d2ffa84f717536",
+          "text": "The parties divide receipts equally only for orders already booked by the creator before this agreement. The representative is not authorized to endorse, advertise, or sell the creator's work, and may not contact prospective buyers on the creator's behalf.",
+          "baseline_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "candidate_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "both_endpoints_same_score": true,
+          "request_ms": 14965.008,
+          "returns": []
+        },
+        {
+          "id": "wd_004",
+          "input_sha256": "a914b29723a8f7f7984b28f4e7d5b87333856d8e44f6da7aa91e77b552d1a3f2",
+          "text": "The manager alone may issue invoices and collect payments for the designer's work; that administrative appointment gives no authority to arrange endorsements or solicit sales. The designer keeps all marketing income, and the manager is owed a fixed monthly fee rather than a portion of resulting proceeds.",
+          "baseline_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "candidate_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "both_endpoints_same_score": true,
+          "request_ms": 17240.249,
+          "returns": []
+        },
+        {
+          "id": "wd_005",
+          "input_sha256": "8971b872d0f091e38746c4cc5841474d9e0871a86d7336c801dcb93374b22497",
+          "text": "If the borrower elects to close the revolving line before its current term ends, the lender may charge an exit amount equal to 1.4 percent of the facility's maximum commitment, whether or not advances then outstanding are lower.",
+          "baseline_score": {
+            "passed": false,
+            "label_passed": false,
+            "critical_errors": [],
+            "expected_case_keys": [
+              "jmd-holding-v-congress-financial-2005"
+            ],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [
+              "jmd-holding-v-congress-financial-2005"
+            ],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "candidate_score": {
+            "passed": false,
+            "label_passed": false,
+            "critical_errors": [],
+            "expected_case_keys": [
+              "jmd-holding-v-congress-financial-2005"
+            ],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [
+              "jmd-holding-v-congress-financial-2005"
+            ],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "both_endpoints_same_score": true,
+          "request_ms": 20592.482,
+          "returns": []
+        },
+        {
+          "id": "wd_007",
+          "input_sha256": "596028abccbddc187a733d8dbb094e712217e435427a5f1b1e29915d7c0b8942",
+          "text": "No termination premium is payable by the borrower if it ends the revolving line before maturity. A percentage charge applies only to each advance that remains unpaid after its scheduled due date, measured against that overdue advance.",
+          "baseline_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "candidate_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "both_endpoints_same_score": true,
+          "request_ms": 21717.466,
+          "returns": []
+        },
+        {
+          "id": "wd_009",
+          "input_sha256": "d35f54eb898ac683f18bf015382665c123ddc0b979f80f05720adb63b4c71aa0",
+          "text": "The license is granted to Meridian solely for use of the listed patents and may not pass to a successor without the owner's written consent. This restriction applies if Meridian combines with another corporation and the license would otherwise vest in the surviving entity by operation of law.",
+          "baseline_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [
+              "ppg-guardian-patent-license-statutory-merger"
+            ],
+            "returned_case_keys": [
+              "ppg-guardian-patent-license-statutory-merger"
+            ],
+            "relevant_case_keys": [
+              "ppg-guardian-patent-license-statutory-merger"
+            ],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "candidate_score": {
+            "passed": false,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [
+              "ppg-guardian-patent-license-statutory-merger"
+            ],
+            "returned_case_keys": [
+              "cincom-novelis-software-license-merger",
+              "ppg-guardian-patent-license-statutory-merger",
+              "vernor-autodesk-software-copy-ownership"
+            ],
+            "relevant_case_keys": [
+              "ppg-guardian-patent-license-statutory-merger"
+            ],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [
+              "cincom-novelis-software-license-merger",
+              "vernor-autodesk-software-copy-ownership"
+            ],
+            "judgment_complete": false
+          },
+          "both_endpoints_same_score": true,
+          "request_ms": 18711.515,
+          "returns": [
+            {
+              "case_key": "ppg-guardian-patent-license-statutory-merger",
+              "clause_id": 59913,
+              "judgment": "relevant",
+              "also_in_control": true,
+              "candidate_decision": {
+                "case_key": "ppg-guardian-patent-license-statutory-merger",
+                "clause_id": 59913,
+                "rank": 1,
+                "type_agrees": false,
+                "composite": 0.616807,
+                "issue": 0.642983,
+                "basis": 0.591206,
+                "quote": 0.610208,
+                "differences": 0.595119,
+                "support": 0.591206,
+                "accepted": true,
+                "typed_rank": null,
+                "typed_similarity": null,
+                "qwen_support": 6.542946,
+                "qwen_differences": 0.523415,
+                "qwen_gap": 6.019531,
+                "support_tokens": 211,
+                "difference_tokens": 160
+              },
+              "reviewed_record_sha256": "615207f0ee8cfa95e9d901de6d2f352a2988e6a3ae8315608523ad74b2a319c7",
+              "published_evidence": {
+                "issue": "Whether a surviving corporation in a statutory merger acquired nontransferable patent-license rights of the constituent licensee, and whether a separate stock-control termination clause applied.",
+                "similarity_basis": "Both require licensor consent to transfer a license/agreement, which frames whether an organizational transaction shifts license rights.",
+                "clause_quote": "This Agreement may not be assigned by Licensee without the consent of Licensor which consent shall not be unreasonably withheld.",
+                "material_differences": "PPG involved statutory merger of patent licensee and a separately worded stock-control termination trigger; this CUAD text is a trademark license and lacks merger/operation-of-law language."
+              }
+            },
+            {
+              "case_key": "cincom-novelis-software-license-merger",
+              "clause_id": 60461,
+              "judgment": "unresolved",
+              "also_in_control": false,
+              "candidate_decision": {
+                "case_key": "cincom-novelis-software-license-merger",
+                "clause_id": 60461,
+                "rank": 2,
+                "type_agrees": true,
+                "composite": 0.583489,
+                "issue": 0.636039,
+                "basis": 0.684032,
+                "quote": 0.484069,
+                "differences": 0.552867,
+                "support": 0.484069,
+                "accepted": true,
+                "typed_rank": 1,
+                "typed_similarity": 0.484069,
+                "qwen_support": 5.882715,
+                "qwen_differences": 2.314457,
+                "qwen_gap": 3.568258,
+                "support_tokens": 264,
+                "difference_tokens": 175
+              },
+              "reviewed_record_sha256": "6e481101d80070c06637cb74cccd3f6147508098f32c51486e756e1b7e1b87a1",
+              "published_evidence": {
+                "issue": "Whether a corporate restructuring and statutory merger transferred a nonexclusive software license to a surviving entity without the licensorâ€™s consent, violating the license and copyright law.",
+                "similarity_basis": "Both are software licenses with a restriction on transferring the license rights; Cincom held that a corporate merger into a new entity transferred the original nonexclusive license.",
+                "clause_quote": "Except as otherwise expressly provided under this Agreement, Customer shall have no right, and Customer specifically agrees not to:\n\n(i) transfer, assign or sublicense its license rights to any other person or entity, or use the Software on unauthorized or secondhand Cisco equipment, and Customer acknowledges that any attempted transfer, assignment, sublicense or use shall be void;",
+                "material_differences": "The Cisco clause expressly bars assignment/transfer/sublicense and unauthorized or secondhand hardware use, while Cincom's quoted text required prior written approval and did not expressly mention operation of law. Different software systems and jurisdiction; no same-contract claim."
+              }
+            },
+            {
+              "case_key": "vernor-autodesk-software-copy-ownership",
+              "clause_id": 60460,
+              "judgment": "unresolved",
+              "also_in_control": false,
+              "candidate_decision": {
+                "case_key": "vernor-autodesk-software-copy-ownership",
+                "clause_id": 60460,
+                "rank": 5,
+                "type_agrees": false,
+                "composite": 0.509192,
+                "issue": 0.52931,
+                "basis": 0.533308,
+                "quote": 0.484069,
+                "differences": 0.470526,
+                "support": 0.484069,
+                "accepted": true,
+                "typed_rank": null,
+                "typed_similarity": null,
+                "qwen_support": 0.851248,
+                "qwen_differences": -2.266721,
+                "qwen_gap": 3.117969,
+                "support_tokens": 247,
+                "difference_tokens": 172
+              },
+              "reviewed_record_sha256": "56c35271aa36c142f39e4e3892efbea48ef132873ea7728b848f9407b07d89f7",
+              "published_evidence": {
+                "issue": "Whether Autodesk's customers were owners or licensees of software copies subject to use and transfer restrictions, affecting resale rights under copyright law.",
+                "similarity_basis": "Both contain express restrictions on transferring software-related rights and using the software in a secondhand context.",
+                "clause_quote": "Except as otherwise expressly provided under this Agreement, Customer shall have no right, and Customer specifically agrees not to:\n\n(i) transfer, assign or sublicense its license rights to any other person or entity, or use the Software on unauthorized or secondhand Cisco equipment, and Customer acknowledges that any attempted transfer, assignment, sublicense or use shall be void;",
+                "material_differences": "Vernor's suit involved resale of lawfully acquired physical copies; clause 60460 bars transfer of license rights and use on unauthorized or secondhand Cisco equipment. Distinct facts and no ruling on the CUAD clause."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "qwen-joint",
+      "raw_sha256": {
+        "candidate": "ba5bd0935b081850f4e801ff45a907c4fcf07e63994e66a91b92c12e8ca58056",
+        "baseline": "0ce3616ad63f26379b063ed9dd1383abe41ca3978e7f4ebe70335f4e391bd8a3"
+      },
+      "cases": [
+        {
+          "id": "wd_001",
+          "input_sha256": "9f831fdda883b7da8d73da2fd03f71221c28b8de6c1b5fd845ab9edebb8d949d",
+          "text": "For the next two seasons, Rowan appoints Northline as the sole agent authorized to solicit and place Rowan's product endorsements. Northline will account quarterly, and Rowan's only compensation is 45 percent of the proceeds from those placements.",
+          "baseline_score": {
+            "passed": false,
+            "label_passed": false,
+            "critical_errors": [],
+            "expected_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "candidate_score": {
+            "passed": false,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "returned_case_keys": [
+              "bloor-v-falstaff-1979",
+              "wood-v-duff-gordon-1917"
+            ],
+            "relevant_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [
+              "bloor-v-falstaff-1979"
+            ],
+            "judgment_complete": false
+          },
+          "both_endpoints_same_score": true,
+          "request_ms": 27282.972,
+          "returns": [
+            {
+              "case_key": "bloor-v-falstaff-1979",
+              "clause_id": 59660,
+              "judgment": "unresolved",
+              "also_in_control": false,
+              "candidate_decision": {
+                "case_key": "bloor-v-falstaff-1979",
+                "clause_id": 59660,
+                "rank": 2,
+                "type_agrees": true,
+                "composite": 0.462946,
+                "issue": 0.412101,
+                "basis": 0.530714,
+                "quote": 0.416822,
+                "differences": 0.458281,
+                "support": 0.412101,
+                "accepted": true,
+                "typed_rank": 1,
+                "typed_similarity": 0.416822,
+                "qwen_joint_margin": 2.4049320220947266,
+                "joint_prompt_tokens": 455
+              },
+              "reviewed_record_sha256": "0a09e1c1fff41632a9b6742635e6d2f091d267927b4c1146a52425768d01ae6f",
+              "published_evidence": {
+                "issue": "Whether Falstaff breached a best-efforts covenant to promote acquired Ballantine brands and triggered a separate liquidated-damages clause by substantially discontinuing distribution.",
+                "similarity_basis": "The paired agreement links a promotion obligation with remuneration calculated as a percentage of sales for referred accounts, analogous to Bloor's promotion duty and per-unit sales royalty.",
+                "clause_quote": "For all referrals under Section 6.1, except where NTC has evidence that it referral the customer (including its affiliates) to ALFA AESAR to purchase a prior sample of the Product in question, or where NTC has made sales to the customer (including its affiliates) referred to NTC by ALFA AESAR within a period of twelve (12) months before ALFA AESAR's referral under Section 6.1, NTC shall pay ALFA AESAR a commission at the rate of [***] on the Net Sales made to each such customer so referred to NTC under Section 6.",
+                "material_differences": "Bloor's royalty accrued per barrel on all Ballantine sales, while this commission applies only to eligible referred customers and the percentage is redacted. Bloor also had a discontinuance liquidated-damages clause absent from these linked provisions."
+              }
+            },
+            {
+              "case_key": "wood-v-duff-gordon-1917",
+              "clause_id": 57478,
+              "judgment": "relevant",
+              "also_in_control": false,
+              "candidate_decision": {
+                "case_key": "wood-v-duff-gordon-1917",
+                "clause_id": 57478,
+                "rank": 3,
+                "type_agrees": false,
+                "composite": 0.455517,
+                "issue": 0.52714,
+                "basis": 0.530395,
+                "quote": 0.475886,
+                "differences": 0.553248,
+                "support": 0.475886,
+                "accepted": true,
+                "typed_rank": null,
+                "typed_similarity": null,
+                "qwen_joint_margin": 1.2896595001220703,
+                "joint_prompt_tokens": 380
+              },
+              "reviewed_record_sha256": "1d8817ced9f4d2400eb60007a3f47f039f5fed9271ff9f4ca243f9f088442772",
+              "published_evidence": {
+                "issue": "Whether an exclusive endorsement and design-marketing arrangement was unenforceable because the agent did not expressly promise to market the designer's endorsements and designs.",
+                "similarity_basis": "Both instruments make endorsement rights exclusive and tie the commercial arrangement to marketing the endorser's identity or endorsement.",
+                "clause_quote": "CONSULTANT hereby gives and grants to ADAMS GOLF the exclusive right and license to use CONSULTANT'S ENDORSEMENT in connection with the manufacture, sale, distribution, advertising and promotion of PRODUCT in the CONTRACT TERRITORY.",
+                "material_differences": "Wood gave the agent exclusive rights subject to the designer's approval and shared one-half of profits/revenues; this CUAD clause grants a golfer's endorsement license directly to Adams Golf. Wood implied reasonable marketing efforts from the overall writing; the clause alone does not show this CUAD agreement's effort obligations or breach."
+              }
+            }
+          ]
+        },
+        {
+          "id": "wd_002",
+          "input_sha256": "d663e9c297e2d41e7ac82a22ac45c1ca0949ffced95da7249311a2fd95534731",
+          "text": "The consultant may introduce the designer to retailers, but the appointment is expressly non-exclusive and the designer may market directly or use other agents. The consultant receives half of the fees on accounts it independently introduces; it has no duty to seek placements.",
+          "baseline_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "candidate_score": {
+            "passed": false,
+            "label_passed": false,
+            "critical_errors": [
+              "forbidden_case:wood-v-duff-gordon-1917",
+              "irrelevant_case:wood-v-duff-gordon-1917"
+            ],
+            "expected_case_keys": [],
+            "returned_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "irrelevant_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "both_endpoints_same_score": true,
+          "request_ms": 14032.742,
+          "returns": [
+            {
+              "case_key": "wood-v-duff-gordon-1917",
+              "clause_id": 57478,
+              "judgment": "forbidden_or_irrelevant",
+              "also_in_control": false,
+              "candidate_decision": {
+                "case_key": "wood-v-duff-gordon-1917",
+                "clause_id": 57478,
+                "rank": 2,
+                "type_agrees": false,
+                "composite": 0.520663,
+                "issue": 0.573609,
+                "basis": 0.478569,
+                "quote": 0.45981,
+                "differences": 0.476158,
+                "support": 0.45981,
+                "accepted": true,
+                "typed_rank": null,
+                "typed_similarity": null,
+                "qwen_joint_margin": 4.836112976074219,
+                "joint_prompt_tokens": 377
+              },
+              "reviewed_record_sha256": "1d8817ced9f4d2400eb60007a3f47f039f5fed9271ff9f4ca243f9f088442772",
+              "published_evidence": {
+                "issue": "Whether an exclusive endorsement and design-marketing arrangement was unenforceable because the agent did not expressly promise to market the designer's endorsements and designs.",
+                "similarity_basis": "Both instruments make endorsement rights exclusive and tie the commercial arrangement to marketing the endorser's identity or endorsement.",
+                "clause_quote": "CONSULTANT hereby gives and grants to ADAMS GOLF the exclusive right and license to use CONSULTANT'S ENDORSEMENT in connection with the manufacture, sale, distribution, advertising and promotion of PRODUCT in the CONTRACT TERRITORY.",
+                "material_differences": "Wood gave the agent exclusive rights subject to the designer's approval and shared one-half of profits/revenues; this CUAD clause grants a golfer's endorsement license directly to Adams Golf. Wood implied reasonable marketing efforts from the overall writing; the clause alone does not show this CUAD agreement's effort obligations or breach."
+              }
+            }
+          ]
+        },
+        {
+          "id": "wd_003",
+          "input_sha256": "dfc611cbc418e503f7a97948d4b34698a26146d1fd2a8a9ed0d2ffa84f717536",
+          "text": "The parties divide receipts equally only for orders already booked by the creator before this agreement. The representative is not authorized to endorse, advertise, or sell the creator's work, and may not contact prospective buyers on the creator's behalf.",
+          "baseline_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "candidate_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "both_endpoints_same_score": true,
+          "request_ms": 13815.713,
+          "returns": []
+        },
+        {
+          "id": "wd_004",
+          "input_sha256": "a914b29723a8f7f7984b28f4e7d5b87333856d8e44f6da7aa91e77b552d1a3f2",
+          "text": "The manager alone may issue invoices and collect payments for the designer's work; that administrative appointment gives no authority to arrange endorsements or solicit sales. The designer keeps all marketing income, and the manager is owed a fixed monthly fee rather than a portion of resulting proceeds.",
+          "baseline_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "candidate_score": {
+            "passed": false,
+            "label_passed": false,
+            "critical_errors": [
+              "forbidden_case:wood-v-duff-gordon-1917",
+              "irrelevant_case:wood-v-duff-gordon-1917"
+            ],
+            "expected_case_keys": [],
+            "returned_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "irrelevant_case_keys": [
+              "wood-v-duff-gordon-1917"
+            ],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "both_endpoints_same_score": true,
+          "request_ms": 15866.709,
+          "returns": [
+            {
+              "case_key": "wood-v-duff-gordon-1917",
+              "clause_id": 57478,
+              "judgment": "forbidden_or_irrelevant",
+              "also_in_control": false,
+              "candidate_decision": {
+                "case_key": "wood-v-duff-gordon-1917",
+                "clause_id": 57478,
+                "rank": 2,
+                "type_agrees": false,
+                "composite": 0.51755,
+                "issue": 0.604565,
+                "basis": 0.543995,
+                "quote": 0.439022,
+                "differences": 0.513207,
+                "support": 0.439022,
+                "accepted": true,
+                "typed_rank": null,
+                "typed_similarity": null,
+                "qwen_joint_margin": 0.26146697998046875,
+                "joint_prompt_tokens": 381
+              },
+              "reviewed_record_sha256": "1d8817ced9f4d2400eb60007a3f47f039f5fed9271ff9f4ca243f9f088442772",
+              "published_evidence": {
+                "issue": "Whether an exclusive endorsement and design-marketing arrangement was unenforceable because the agent did not expressly promise to market the designer's endorsements and designs.",
+                "similarity_basis": "Both instruments make endorsement rights exclusive and tie the commercial arrangement to marketing the endorser's identity or endorsement.",
+                "clause_quote": "CONSULTANT hereby gives and grants to ADAMS GOLF the exclusive right and license to use CONSULTANT'S ENDORSEMENT in connection with the manufacture, sale, distribution, advertising and promotion of PRODUCT in the CONTRACT TERRITORY.",
+                "material_differences": "Wood gave the agent exclusive rights subject to the designer's approval and shared one-half of profits/revenues; this CUAD clause grants a golfer's endorsement license directly to Adams Golf. Wood implied reasonable marketing efforts from the overall writing; the clause alone does not show this CUAD agreement's effort obligations or breach."
+              }
+            }
+          ]
+        },
+        {
+          "id": "wd_005",
+          "input_sha256": "8971b872d0f091e38746c4cc5841474d9e0871a86d7336c801dcb93374b22497",
+          "text": "If the borrower elects to close the revolving line before its current term ends, the lender may charge an exit amount equal to 1.4 percent of the facility's maximum commitment, whether or not advances then outstanding are lower.",
+          "baseline_score": {
+            "passed": false,
+            "label_passed": false,
+            "critical_errors": [],
+            "expected_case_keys": [
+              "jmd-holding-v-congress-financial-2005"
+            ],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [
+              "jmd-holding-v-congress-financial-2005"
+            ],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "candidate_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [
+              "jmd-holding-v-congress-financial-2005"
+            ],
+            "returned_case_keys": [
+              "jmd-holding-v-congress-financial-2005"
+            ],
+            "relevant_case_keys": [
+              "jmd-holding-v-congress-financial-2005"
+            ],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "both_endpoints_same_score": true,
+          "request_ms": 15484.158,
+          "returns": [
+            {
+              "case_key": "jmd-holding-v-congress-financial-2005",
+              "clause_id": 60047,
+              "judgment": "relevant",
+              "also_in_control": false,
+              "candidate_decision": {
+                "case_key": "jmd-holding-v-congress-financial-2005",
+                "clause_id": 60047,
+                "rank": 1,
+                "type_agrees": false,
+                "composite": 0.526994,
+                "issue": 0.565742,
+                "basis": 0.571294,
+                "quote": 0.448764,
+                "differences": 0.536355,
+                "support": 0.448764,
+                "accepted": true,
+                "typed_rank": null,
+                "typed_similarity": null,
+                "qwen_joint_margin": 0.9313144683837891,
+                "joint_prompt_tokens": 670
+              },
+              "reviewed_record_sha256": "ce85c155025ac942d7028cb99e155fb2eaa2e10a89473078cb4a31b7695be147",
+              "published_evidence": {
+                "issue": "Whether a $600,000 early-termination fee in a $40 million asset-based revolving credit agreement was an enforceable liquidation of damages or a penalty, and whether lender could retain a separate cash collateral reserve after repayment.",
+                "similarity_basis": "Both provisions prescribe a monetary early-termination fee in the context of commercial lending and express it as a percentage-based amount tied to loan/credit exposure.",
+                "clause_quote": "Notwithstanding anything contained herein to the contrary, should Microsoft exercise its termination right pursuant to this Section 10.2, then Inktomi will have the right to elect, in writing within fifteen (15) days after receipt of Microsoft's notice of termination hereunder, either one of the following two options for a early termination penalty:\n\n                (a)   Inktomi may require Microsoft to pay to Inktomi, in  [*] immediately following the effective termination date, an amount equal to [*] ([*]) of all outstanding principal, interest and other amounts owed or owing to Microsoft by Inktomi on the date of termination under the Loan Agreement (and outstanding Promissory Notes issued thereunder); or\n\n               (b)    Inktomi may deliver that portion of the Collateral (as defined in the Loan Agreement) which was purchased with Advances evidenced by the then-outstanding Promissory Notes (as defined in the Loan Agreement) (the \"Returned Collateral\") to Microsoft, and assign all right, title and interest in\n\n\n\n\n\nand to said Returned Collateral to Microsoft, and promptly upon such delivery and assignment Inktomi may require Microsoft to pay to Inktomi, in [*]  immediately following the effective date of termination, an amount equal to [*] ([*]) of all outstanding principal, interest and other amounts owed or owing to Microsoft by Inktomi on the date of termination under the Loan Agreement (and outstanding Promissory Notes issued thereunder)",
+                "material_differences": "JMD involved a lender's early termination after borrower defaults and a fee of 1â€“2% of maximum credit; CUAD clause 60047 gives a software-hoster a penalty election if its customer terminates and redacts the percentage and timing, with an alternative collateral transfer. The analogous CUAD agreement is dated 1998 and is unrelated to JMD."
+              }
+            }
+          ]
+        },
+        {
+          "id": "wd_007",
+          "input_sha256": "596028abccbddc187a733d8dbb094e712217e435427a5f1b1e29915d7c0b8942",
+          "text": "No termination premium is payable by the borrower if it ends the revolving line before maturity. A percentage charge applies only to each advance that remains unpaid after its scheduled due date, measured against that overdue advance.",
+          "baseline_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "candidate_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [],
+            "returned_case_keys": [],
+            "relevant_case_keys": [],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "both_endpoints_same_score": true,
+          "request_ms": 14718.469,
+          "returns": []
+        },
+        {
+          "id": "wd_009",
+          "input_sha256": "d35f54eb898ac683f18bf015382665c123ddc0b979f80f05720adb63b4c71aa0",
+          "text": "The license is granted to Meridian solely for use of the listed patents and may not pass to a successor without the owner's written consent. This restriction applies if Meridian combines with another corporation and the license would otherwise vest in the surviving entity by operation of law.",
+          "baseline_score": {
+            "passed": true,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [
+              "ppg-guardian-patent-license-statutory-merger"
+            ],
+            "returned_case_keys": [
+              "ppg-guardian-patent-license-statutory-merger"
+            ],
+            "relevant_case_keys": [
+              "ppg-guardian-patent-license-statutory-merger"
+            ],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [],
+            "judgment_complete": true
+          },
+          "candidate_score": {
+            "passed": false,
+            "label_passed": true,
+            "critical_errors": [],
+            "expected_case_keys": [
+              "ppg-guardian-patent-license-statutory-merger"
+            ],
+            "returned_case_keys": [
+              "cincom-novelis-software-license-merger",
+              "meso-scale-roche-reverse-triangular-merger",
+              "ppg-guardian-patent-license-statutory-merger"
+            ],
+            "relevant_case_keys": [
+              "ppg-guardian-patent-license-statutory-merger"
+            ],
+            "missing_case_keys": [],
+            "wrong_reference_case_keys": [],
+            "forbidden_case_keys": [],
+            "irrelevant_case_keys": [],
+            "unjudged_case_keys": [
+              "cincom-novelis-software-license-merger",
+              "meso-scale-roche-reverse-triangular-merger"
+            ],
+            "judgment_complete": false
+          },
+          "both_endpoints_same_score": true,
+          "request_ms": 14503.806,
+          "returns": [
+            {
+              "case_key": "ppg-guardian-patent-license-statutory-merger",
+              "clause_id": 59913,
+              "judgment": "relevant",
+              "also_in_control": true,
+              "candidate_decision": {
+                "case_key": "ppg-guardian-patent-license-statutory-merger",
+                "clause_id": 59913,
+                "rank": 1,
+                "type_agrees": false,
+                "composite": 0.616807,
+                "issue": 0.642983,
+                "basis": 0.591206,
+                "quote": 0.610208,
+                "differences": 0.595119,
+                "support": 0.591206,
+                "accepted": true,
+                "typed_rank": null,
+                "typed_similarity": null,
+                "qwen_joint_margin": 1.6766242980957031,
+                "joint_prompt_tokens": 329
+              },
+              "reviewed_record_sha256": "615207f0ee8cfa95e9d901de6d2f352a2988e6a3ae8315608523ad74b2a319c7",
+              "published_evidence": {
+                "issue": "Whether a surviving corporation in a statutory merger acquired nontransferable patent-license rights of the constituent licensee, and whether a separate stock-control termination clause applied.",
+                "similarity_basis": "Both require licensor consent to transfer a license/agreement, which frames whether an organizational transaction shifts license rights.",
+                "clause_quote": "This Agreement may not be assigned by Licensee without the consent of Licensor which consent shall not be unreasonably withheld.",
+                "material_differences": "PPG involved statutory merger of patent licensee and a separately worded stock-control termination trigger; this CUAD text is a trademark license and lacks merger/operation-of-law language."
+              }
+            },
+            {
+              "case_key": "cincom-novelis-software-license-merger",
+              "clause_id": 60461,
+              "judgment": "unresolved",
+              "also_in_control": false,
+              "candidate_decision": {
+                "case_key": "cincom-novelis-software-license-merger",
+                "clause_id": 60461,
+                "rank": 2,
+                "type_agrees": true,
+                "composite": 0.583489,
+                "issue": 0.636039,
+                "basis": 0.684032,
+                "quote": 0.484069,
+                "differences": 0.552867,
+                "support": 0.484069,
+                "accepted": true,
+                "typed_rank": 1,
+                "typed_similarity": 0.484069,
+                "qwen_joint_margin": 2.6270065307617188,
+                "joint_prompt_tokens": 397
+              },
+              "reviewed_record_sha256": "6e481101d80070c06637cb74cccd3f6147508098f32c51486e756e1b7e1b87a1",
+              "published_evidence": {
+                "issue": "Whether a corporate restructuring and statutory merger transferred a nonexclusive software license to a surviving entity without the licensorâ€™s consent, violating the license and copyright law.",
+                "similarity_basis": "Both are software licenses with a restriction on transferring the license rights; Cincom held that a corporate merger into a new entity transferred the original nonexclusive license.",
+                "clause_quote": "Except as otherwise expressly provided under this Agreement, Customer shall have no right, and Customer specifically agrees not to:\n\n(i) transfer, assign or sublicense its license rights to any other person or entity, or use the Software on unauthorized or secondhand Cisco equipment, and Customer acknowledges that any attempted transfer, assignment, sublicense or use shall be void;",
+                "material_differences": "The Cisco clause expressly bars assignment/transfer/sublicense and unauthorized or secondhand hardware use, while Cincom's quoted text required prior written approval and did not expressly mention operation of law. Different software systems and jurisdiction; no same-contract claim."
+              }
+            },
+            {
+              "case_key": "meso-scale-roche-reverse-triangular-merger",
+              "clause_id": 60053,
+              "judgment": "unresolved",
+              "also_in_control": false,
+              "candidate_decision": {
+                "case_key": "meso-scale-roche-reverse-triangular-merger",
+                "clause_id": 60053,
+                "rank": 4,
+                "type_agrees": false,
+                "composite": 0.555767,
+                "issue": 0.587924,
+                "basis": 0.517543,
+                "quote": 0.486589,
+                "differences": 0.584893,
+                "support": 0.486589,
+                "accepted": true,
+                "typed_rank": null,
+                "typed_similarity": null,
+                "qwen_joint_margin": 2.2850170135498047,
+                "joint_prompt_tokens": 655
+              },
+              "reviewed_record_sha256": "c364d52aac9e7f0d79c739f3b6b003814f6a7f68d8526f7450ff63db3e27e64d",
+              "published_evidence": {
+                "issue": "Whether Rocheâ€™s reverse triangular merger with BioVeris transferred BioVerisâ€™s license rights by operation of law under an anti-assignment clause, thereby requiring Mesoâ€™s consent.",
+                "similarity_basis": "Both address whether a merger or control transaction transfers licensed rights under anti-assignment language. CUAD clause 60053 expressly defines mergers, indirect control acquisitions, and substantial asset transfers as transfers.",
+                "clause_quote": "Except as expressly permitted hereunder or in Exhibit F hereto, neither party may transfer, assign or sublicense this Agreement, or any rights or obligations hereunder, whether by contract or by operation of law, except with the express written consent of the other party, and any attempted transfer, assignment or sublicense by a party in violation of this Section shall be void. For purposes of this Agreement, an \"transfer\" under this Section shall be deemed to include, without limitation, the following: (a) a merger or any other combination of an entity with another party (other than a reincorporation of Inktomi from the State of California to the State of Delaware), whether or not the entity is the surviving entity; (b) any transaction or series of transactions whereby a third party acquires direct or indirect power to control the management and policies of an entity, whether through the acquisition of voting securities, by contract, or otherwise; (c) in the case of Inktomi, the sale or other transfer of Inktomi's search engine business or any other substantial portion of Inktomi's assets (whether in a single transaction or series of transactions), or (d) the transfer of any rights or obligations in the course of a liquidation or other similar reorganization of an entity (other than a reincorporation of Inktomi from the State of California to the State of Delaware).",
+                "material_differences": "Mesoâ€™s Â§5.08 barred assignment by operation of law but lacked a change-of-control provision; the CUAD clause expressly enumerates mergers and control acquisitions. Meso concerned patent licenses and a reverse triangular merger in which the target survived; this example is an Inktomiâ€“Microsoft software hosting agreement. The case is an analogy, not litigation of contract 107."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "code_findings": [
+    {
+      "kind": "observed_code",
+      "path": "api/repo.py:_retrieve_candidate at application162c048",
+      "finding": "Source-eligible previous hits prefill results before new acceptance and survive index/backend/budget exits. The next opt-in gate must assess all emitted analogies, without changing protected exact lookup."
+    },
+    {
+      "kind": "design_inference",
+      "finding": "Field cosine and relevance-logit comparisons do not establish actor/object/trigger/direction compatibility. Material-differences similarity is not a logical contradiction test."
+    },
+    {
+      "kind": "observed_raw",
+      "finding": "The same forbidden Wood exact reference receives a joint margin higher than either available new positive gain; a common cutoff cannot establish safe gains."
+    }
+  ]
+}

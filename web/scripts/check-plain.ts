@@ -1,7 +1,8 @@
 // Self-check for web/src/clientPlain.ts and the trace/plain carry-through in chunk.ts. Run: node web/scripts/check-plain.ts
 import assert from 'node:assert/strict'
-import { failureText as rawFailureText, PartError, progressText, stepLabel } from '../src/clientPlain.ts'
-import { mergeAnalyses } from '../src/chunk.ts'
+import { accountingText, failureAccounting, failureText as rawFailureText, PartError, progressText, readAccounting, referenceSearchText, stepLabel } from '../src/clientPlain.ts'
+import { mergeAnalyses, summarizeChecks } from '../src/chunk.ts'
+import type { AnalyzedClause, AnalyzeResponse, RetrievalStatus, SpendSnapshot } from '../src/api.ts'
 
 const sentences = (s: string) => (s.match(/[.!?](?=\s|$)/g) ?? []).length
 // every failureText result in this file: text <= 2 sentences, next <= 2, no digit outside "k of n"
@@ -129,4 +130,79 @@ const old = mergeAnalyses([{ total_clauses: 1, flagged_count: 0, abstained_count
 assert.deepEqual(old.clauses[0], { ...cl(0, 'x') })
 assert.deepEqual(old.run_ids, [])
 assert.equal(old.plain_run, null)
+
+// Reference coverage and the wording flag are separate, including fallback short-text checks.
+const search = (coverage: RetrievalStatus['coverage'], result: RetrievalStatus['result'] = 'none', reasons: string[] = []): RetrievalStatus => ({ coverage, result, reasons })
+const noHit = search('complete')
+const partialHit = search('partial', 'found', ['reference_embeddings_missing'])
+const skipped = search('not_checked', 'none', ['too_short'])
+const unavailable = search('unavailable', 'none', ['reference_store_unavailable'])
+const checked = (position: number, status: RetrievalStatus, flagged = false, reason?: string): AnalyzedClause => ({
+  ...cl(position, 'fixture'), matched: flagged, retrieval_status: status,
+  flag: { matched: flagged, retrieval_status: status },
+  trace: { run_id: 'fixture', part: 1, steps: [], outcome: { flagged, abstain_reason: reason } },
+})
+const response = (clauses: AnalyzedClause[], spend?: SpendSnapshot): AnalyzeResponse => ({
+  clauses, spend, total_clauses: clauses.length, flagged_count: clauses.filter((c) => c.matched).length,
+  abstained_count: clauses.filter((c) => !c.matched).length,
+})
+const coverageFixture = mergeAnalyses([
+  response([checked(0, noHit), checked(1, partialHit, true), checked(2, skipped, false, 'too_short')]),
+  response([checked(0, unavailable), checked(1, skipped, false, 'no_keyword'), cl(2, 'legacy')]),
+])
+assert.deepEqual(summarizeChecks(coverageFixture.clauses), {
+  checked: 4, flagged: 1, notChecked: 1, unknown: 1, worst: 'unavailable',
+  references: { complete: 1, partial: 1, not_checked: 2, unavailable: 1, unknown: 1 },
+})
+assert.match(referenceSearchText(noHit), /No reviewed reference met/)
+assert.match(referenceSearchText(partialHit), /Reviewed references are available.*Only part/)
+assert.match(referenceSearchText(skipped), /did not run.*too short/)
+assert.match(referenceSearchText(unavailable), /was unavailable/)
+assert.match(referenceSearchText(undefined, true), /Reviewed references are available.*coverage is unknown/)
+assert.doesNotMatch(referenceSearchText(), /No reviewed reference met/)
+assert.match(stepLabel({ step: 'retrieval_status', ...partialHit }), /Only part/)
+
+// One receipt per run, conservative completeness and no result with a failed part.
+const receipt = (run_id: string, cost_usd: number, accounting_status: SpendSnapshot['accounting_status']): SpendSnapshot => ({
+  run_id, cost_usd, calls: 0, by_model: [], accounting_status, cost_complete: accounting_status === 'complete',
+})
+const complete = receipt('a', 0.01, 'complete')
+const pending = receipt('b', 0.02, 'pending')
+const zero = receipt('zero', 0, 'complete')
+const rejected = api(413, 'Payload Too Large', { spend: zero })
+assert.equal(accountingText(failureAccounting(rejected)), 'Known provider cost at response time was $0.00.')
+assert.deepEqual(failureAccounting(new PartError(1, 1, rejected)), { status: 'complete', knownCost: 0 })
+assert.deepEqual(failureAccounting(new PartError(1, 1, api(413, 'Payload Too Large'))),
+  { status: 'unavailable', knownCost: null })
+assert.deepEqual(failureAccounting(new PartError(1, 1, api(413, 'Payload Too Large', {
+  spend: receipt('unknown', 0, 'unknown'),
+}))), { status: 'unknown', knownCost: 0 })
+assert.equal(accountingText(failureAccounting(new PartError(1, 2, rejected))),
+  'Provider cost accounting was incomplete or unknown at response time.')
+assert.equal(accountingText(failureAccounting(new PartError(2, 2, api(503, 'Service Unavailable', { spend: complete })))),
+  'Known provider cost at response time was at least $0.01. Provider cost accounting was incomplete or unknown at response time.')
+const combined = mergeAnalyses([response([], complete), response([], pending), response([], complete)])
+assert.deepEqual(combined.spend_runs, [complete, pending])
+assert.deepEqual(combined.accounting, { status: 'pending', knownCost: 0.03 })
+assert.match(accountingText(readAccounting(pending)), /at least \$0\.02.*still pending/)
+assert.match(accountingText(readAccounting(receipt('zero', 0, 'complete'))), /response time was \$0\.00/)
+assert.doesNotMatch(accountingText(readAccounting(receipt('pending-zero', 0, 'pending'))), /\$0\.00/)
+assert.deepEqual(mergeAnalyses([response([], complete), response([])]).accounting, { status: 'unknown', knownCost: 0.01 })
+assert.deepEqual(readAccounting({ ...complete, accounting_status: undefined }), { status: 'unknown', knownCost: 0.01 })
+assert.deepEqual(readAccounting({ ...complete, cost_usd: NaN }), { status: 'unknown', knownCost: null })
+assert.deepEqual(mergeAnalyses([response([], complete), response([], receipt('a', 0.02, 'unknown'))]).accounting,
+  { status: 'unknown', knownCost: 0.02 })
+const modelUnavailable = {
+  ...response([], pending), trace: { run_id: 'b', outcome: 'model_unavailable', clauses: [] },
+}
+assert.throws(() => mergeAnalyses([modelUnavailable]), (error) => {
+  assert.ok(error instanceof PartError)
+  assert.deepEqual(failureAccounting(error), { status: 'pending', knownCost: 0.02 })
+  return true
+})
+assert.throws(() => mergeAnalyses([response([], complete), modelUnavailable]), (error) => {
+  assert.ok(error instanceof PartError)
+  assert.deepEqual(failureAccounting(error), { status: 'unknown', knownCost: 0.02 })
+  return true
+})
 console.log('plain self-check ok')

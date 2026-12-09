@@ -1,0 +1,193 @@
+{
+  "scope": "Read-only matched original development outputs. Existing protected projection AST loaded without executing fixed-output evaluator. No inference.",
+  "projection_source": "docs\\implementation\\2026-12-04\\verify-admission-preservation.py",
+  "projection_source_sha256": "560dac4ad007d55180467d767e37f43699007968b079b853a79caa7fd5bdd4f9",
+  "projection_fields": [
+    "matched",
+    "pattern_id",
+    "clause_type",
+    "rate",
+    "severity",
+    "caveats",
+    "covariates_adjusted",
+    "sources",
+    "matching_method",
+    "encoder_classification",
+    "verification",
+    "unusual_wording",
+    "exemplar",
+    "similarity",
+    "margin",
+    "alternatives",
+    "model_run"
+  ],
+  "runs": [
+    {
+      "run": "wording-span-relation-02",
+      "raw_hashes": {
+        "baseline": "d5627a04af7dd524d2d992f4e8d912d4c75196d7c25851f18d2e9d6976f157ea",
+        "candidate": "7d55ff1384c0a06dce9f19c592f7193e75ab62cc9a898096368bf22c864d19e3"
+      },
+      "paired_requests": 14,
+      "protected_projection_differences": [],
+      "protected_runtime": {
+        "embedder": {
+          "device": "cpu",
+          "dtype": "float32"
+        },
+        "encoder": {
+          "device": "cpu",
+          "dtype": "float32"
+        }
+      },
+      "endpoint_metrics": {
+        "/score": {
+          "observations": 7,
+          "request_s": [
+            {
+              "id": "wd_001",
+              "seconds": 14.558648,
+              "first_in_mode": true
+            },
+            {
+              "id": "wd_002",
+              "seconds": 1.661849,
+              "first_in_mode": false
+            },
+            {
+              "id": "wd_003",
+              "seconds": 1.61301,
+              "first_in_mode": false
+            },
+            {
+              "id": "wd_004",
+              "seconds": 1.780054,
+              "first_in_mode": false
+            },
+            {
+              "id": "wd_005",
+              "seconds": 1.116826,
+              "first_in_mode": false
+            },
+            {
+              "id": "wd_007",
+              "seconds": 0.912145,
+              "first_in_mode": false
+            },
+            {
+              "id": "wd_009",
+              "seconds": 1.4874159999999998,
+              "first_in_mode": false
+            }
+          ],
+          "warm_n": 6,
+          "warm_median_s": 1.5502129999999998,
+          "warm_max_s": 1.780054,
+          "status_count": 7,
+          "all_none_complete": true,
+          "all_zero_calls_cost_complete": true
+        },
+        "/analyze": {
+          "observations": 7,
+          "request_s": [
+            {
+              "id": "wd_001",
+              "seconds": 1.6506210000000001,
+              "first_in_mode": false
+            },
+            {
+              "id": "wd_002",
+              "seconds": 1.7048830000000001,
+              "first_in_mode": false
+            },
+            {
+              "id": "wd_003",
+              "seconds": 1.7528869999999999,
+              "first_in_mode": false
+            },
+            {
+              "id": "wd_004",
+              "seconds": 1.780359,
+              "first_in_mode": false
+            },
+            {
+              "id": "wd_005",
+              "seconds": 1.108632,
+              "first_in_mode": false
+            },
+            {
+              "id": "wd_007",
+              "seconds": 1.023312,
+              "first_in_mode": false
+            },
+            {
+              "id": "wd_009",
+              "seconds": 1.435443,
+              "first_in_mode": false
+            }
+          ],
+          "warm_n": 7,
+          "warm_median_s": 1.6506210000000001,
+          "warm_max_s": 1.780359,
+          "status_count": 7,
+          "all_none_complete": true,
+          "all_zero_calls_cost_complete": true
+        }
+      }
+    },
+    {
+      "run": "multicase-span-relation-02",
+      "raw_hashes": {
+        "baseline": "53dfc6014e3d76ab79a3760b947f543400d33aede611d46c0b8fc1e9cc5419ce",
+        "candidate": "8937858de6c30c2fcb4031cd8bd94791abe78836e001ae279281d114020b516c"
+      },
+      "paired_requests": 2,
+      "protected_projection_differences": [],
+      "protected_runtime": {
+        "embedder": {
+          "device": "cpu",
+          "dtype": "float32"
+        },
+        "encoder": {
+          "device": "cpu",
+          "dtype": "float32"
+        }
+      },
+      "endpoint_metrics": {
+        "/score": {
+          "observations": 1,
+          "request_s": [
+            {
+              "id": "ex_113",
+              "seconds": 14.031332,
+              "first_in_mode": true
+            }
+          ],
+          "warm_n": 0,
+          "warm_median_s": null,
+          "warm_max_s": null,
+          "status_count": 1,
+          "all_none_complete": true,
+          "all_zero_calls_cost_complete": true
+        },
+        "/analyze": {
+          "observations": 1,
+          "request_s": [
+            {
+              "id": "ex_113",
+              "seconds": 2.385266,
+              "first_in_mode": false
+            }
+          ],
+          "warm_n": 1,
+          "warm_median_s": 2.385266,
+          "warm_max_s": 2.385266,
+          "status_count": 2,
+          "all_none_complete": true,
+          "all_zero_calls_cost_complete": true
+        }
+      }
+    }
+  ],
+  "all_protected_equal": true
+}

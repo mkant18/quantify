@@ -1,0 +1,2019 @@
+{
+  "version": 2,
+  "historical_manifest_sha256": "b97d5e00903aca2157ad93db7f943b4166f40f607cd7dd286c01f23560c5e772",
+  "research_sha256": {
+    "contract-identities.json": "ad996e19152a69f52451df303af8685aacd02edb37a18abc4a433347d56010fa",
+    "canonical-results.json": "a1eecf9346b261a080952183f76f1e485f26dd9d0593b425069b141651afd3c5",
+    "verified-matches.json": "1cb58648e8f9fad1ae947348d8294fcc83520142ae3d8e63c3bdc508a7585bba",
+    "analogous/curated-cases.json": "add8b6f703be91f2174c382467f2d28504f89bdc6d85dfe9a418664e4377c350",
+    "analogous/verified-matches.json": "66c7fd60a715088adbaccc72fdedc83bb8066012fe115f88b3b12705991938aa",
+    "analogous/rejected-links.json": "9ea7ee39baf53e5dfae353ba73a03799b9bd13222f3a35dba87a3e9042b20967"
+  },
+  "semantic_examples_charged": 173,
+  "semantic_examples_limit": 200,
+  "original_semantic_examples": 167,
+  "new_semantic_examples": 6,
+  "new_query_sha256": "cd4b624179f29642cd14b4eac1d753a900acdf7e66c14fbe7cf895995dca95b2",
+  "full_contract_sha256": "3a300eb15eb009af21eefb06bfcc0c5030fe91e16ee220c782c0e2f8bc3b9852",
+  "new_query_counts": {
+    "dev": 2,
+    "val": 2
+  },
+  "full_contract_integration_only_ids": [
+    "fc_001",
+    "fc_002"
+  ],
+  "group_count": 66,
+  "original_split_counts": {
+    "dev": 100,
+    "test": 33,
+    "val": 34
+  },
+  "effective_split_counts_including_duplicates": {
+    "dev": 96,
+    "test": 25,
+    "val": 26,
+    "quarantine": 20
+  },
+  "active_historical_split_counts": {
+    "dev": 93,
+    "test": 25,
+    "val": 26
+  },
+  "active_split_counts": {
+    "dev": 95,
+    "test": 25,
+    "val": 28
+  },
+  "active_split_group_counts": {
+    "dev": 30,
+    "test": 16,
+    "val": 16
+  },
+  "moved_from_validation_to_dev": [
+    "ex_011",
+    "ex_037",
+    "ex_052",
+    "ex_146"
+  ],
+  "quarantined_ids": [
+    "ex_148",
+    "ex_149",
+    "ex_150",
+    "ex_151",
+    "ex_152",
+    "ex_153",
+    "ex_154",
+    "ex_155",
+    "ex_156",
+    "ex_157",
+    "ex_158",
+    "ex_159",
+    "ex_160",
+    "ex_161",
+    "ex_162",
+    "ex_163",
+    "ex_164",
+    "ex_165",
+    "ex_166",
+    "ex_167"
+  ],
+  "duplicate_ids": [
+    "ex_114",
+    "ex_124",
+    "ex_143"
+  ],
+  "group_union_operations": {
+    "filing_exhibit": 472,
+    "canonical_case_name": 24,
+    "canonical_docket": 12,
+    "curated_case_name": 19,
+    "curated_case_link": 22,
+    "curated_contract_link": 18,
+    "rejected_comparison": 3,
+    "historical_group": 167,
+    "contract_identity": 67,
+    "clause_identity": 97,
+    "identical_source_hash": 161,
+    "normalized_text": 140,
+    "constructed_family": 20
+  },
+  "entries": [
+    {
+      "id": "ex_001",
+      "group_id": "group:ex_001",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_001"
+    },
+    {
+      "id": "ex_002",
+      "group_id": "group:ex_002",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_002"
+    },
+    {
+      "id": "ex_003",
+      "group_id": "group:ex_003",
+      "original_split": "test",
+      "effective_split": "test",
+      "original_group_splits": [
+        "test"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_003"
+    },
+    {
+      "id": "ex_004",
+      "group_id": "group:ex_004",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_004"
+    },
+    {
+      "id": "ex_005",
+      "group_id": "group:ex_005",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_005"
+    },
+    {
+      "id": "ex_006",
+      "group_id": "group:ex_006",
+      "original_split": "val",
+      "effective_split": "val",
+      "original_group_splits": [
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_006"
+    },
+    {
+      "id": "ex_007",
+      "group_id": "group:ex_007",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_007"
+    },
+    {
+      "id": "ex_008",
+      "group_id": "group:ex_008",
+      "original_split": "test",
+      "effective_split": "test",
+      "original_group_splits": [
+        "test"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_008"
+    },
+    {
+      "id": "ex_009",
+      "group_id": "group:ex_009",
+      "original_split": "val",
+      "effective_split": "val",
+      "original_group_splits": [
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_009"
+    },
+    {
+      "id": "ex_010",
+      "group_id": "group:ex_010",
+      "original_split": "val",
+      "effective_split": "val",
+      "original_group_splits": [
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_010"
+    },
+    {
+      "id": "ex_011",
+      "group_id": "group:ex_011",
+      "original_split": "val",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev",
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_011"
+    },
+    {
+      "id": "ex_012",
+      "group_id": "group:ex_012",
+      "original_split": "test",
+      "effective_split": "test",
+      "original_group_splits": [
+        "test"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_012"
+    },
+    {
+      "id": "ex_013",
+      "group_id": "group:ex_013",
+      "original_split": "test",
+      "effective_split": "test",
+      "original_group_splits": [
+        "test"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_013"
+    },
+    {
+      "id": "ex_014",
+      "group_id": "group:ex_014",
+      "original_split": "val",
+      "effective_split": "val",
+      "original_group_splits": [
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_014"
+    },
+    {
+      "id": "ex_015",
+      "group_id": "group:ex_015",
+      "original_split": "val",
+      "effective_split": "val",
+      "original_group_splits": [
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_015"
+    },
+    {
+      "id": "ex_016",
+      "group_id": "group:ex_016",
+      "original_split": "test",
+      "effective_split": "test",
+      "original_group_splits": [
+        "test"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_016"
+    },
+    {
+      "id": "ex_017",
+      "group_id": "group:ex_017",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_017"
+    },
+    {
+      "id": "ex_018",
+      "group_id": "group:ex_001",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_018"
+    },
+    {
+      "id": "ex_019",
+      "group_id": "group:ex_002",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_019"
+    },
+    {
+      "id": "ex_020",
+      "group_id": "group:ex_020",
+      "original_split": "val",
+      "effective_split": "val",
+      "original_group_splits": [
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_020"
+    },
+    {
+      "id": "ex_021",
+      "group_id": "group:ex_021",
+      "original_split": "test",
+      "effective_split": "test",
+      "original_group_splits": [
+        "test"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_021"
+    },
+    {
+      "id": "ex_022",
+      "group_id": "group:ex_004",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_022"
+    },
+    {
+      "id": "ex_023",
+      "group_id": "group:ex_005",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_023"
+    },
+    {
+      "id": "ex_024",
+      "group_id": "group:ex_006",
+      "original_split": "val",
+      "effective_split": "val",
+      "original_group_splits": [
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_024"
+    },
+    {
+      "id": "ex_025",
+      "group_id": "group:ex_025",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_025"
+    },
+    {
+      "id": "ex_026",
+      "group_id": "group:ex_001",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_026"
+    },
+    {
+      "id": "ex_027",
+      "group_id": "group:ex_002",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_027"
+    },
+    {
+      "id": "ex_028",
+      "group_id": "group:ex_021",
+      "original_split": "test",
+      "effective_split": "test",
+      "original_group_splits": [
+        "test"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_028"
+    },
+    {
+      "id": "ex_029",
+      "group_id": "group:ex_029",
+      "original_split": "val",
+      "effective_split": "val",
+      "original_group_splits": [
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_029"
+    },
+    {
+      "id": "ex_030",
+      "group_id": "group:ex_030",
+      "original_split": "test",
+      "effective_split": "test",
+      "original_group_splits": [
+        "test"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_030"
+    },
+    {
+      "id": "ex_031",
+      "group_id": "group:ex_031",
+      "original_split": "val",
+      "effective_split": "val",
+      "original_group_splits": [
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_031"
+    },
+    {
+      "id": "ex_032",
+      "group_id": "group:ex_032",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_032"
+    },
+    {
+      "id": "ex_033",
+      "group_id": "group:ex_033",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_033"
+    },
+    {
+      "id": "ex_034",
+      "group_id": "group:ex_025",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_034"
+    },
+    {
+      "id": "ex_035",
+      "group_id": "group:ex_035",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_035"
+    },
+    {
+      "id": "ex_036",
+      "group_id": "group:ex_005",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_036"
+    },
+    {
+      "id": "ex_037",
+      "group_id": "group:ex_037",
+      "original_split": "val",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev",
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_037"
+    },
+    {
+      "id": "ex_038",
+      "group_id": "group:ex_007",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_038"
+    },
+    {
+      "id": "ex_039",
+      "group_id": "group:ex_030",
+      "original_split": "test",
+      "effective_split": "test",
+      "original_group_splits": [
+        "test"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_039"
+    },
+    {
+      "id": "ex_040",
+      "group_id": "group:ex_040",
+      "original_split": "val",
+      "effective_split": "val",
+      "original_group_splits": [
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_040"
+    },
+    {
+      "id": "ex_041",
+      "group_id": "group:ex_001",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_041"
+    },
+    {
+      "id": "ex_042",
+      "group_id": "group:ex_002",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_042"
+    },
+    {
+      "id": "ex_043",
+      "group_id": "group:ex_009",
+      "original_split": "val",
+      "effective_split": "val",
+      "original_group_splits": [
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_043"
+    },
+    {
+      "id": "ex_044",
+      "group_id": "group:ex_040",
+      "original_split": "val",
+      "effective_split": "val",
+      "original_group_splits": [
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_044"
+    },
+    {
+      "id": "ex_045",
+      "group_id": "group:ex_032",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_045"
+    },
+    {
+      "id": "ex_046",
+      "group_id": "group:ex_046",
+      "original_split": "test",
+      "effective_split": "test",
+      "original_group_splits": [
+        "test"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_046"
+    },
+    {
+      "id": "ex_047",
+      "group_id": "group:ex_047",
+      "original_split": "val",
+      "effective_split": "val",
+      "original_group_splits": [
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_047"
+    },
+    {
+      "id": "ex_048",
+      "group_id": "group:ex_048",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_048"
+    },
+    {
+      "id": "ex_049",
+      "group_id": "group:ex_001",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_049"
+    },
+    {
+      "id": "ex_050",
+      "group_id": "group:ex_003",
+      "original_split": "test",
+      "effective_split": "test",
+      "original_group_splits": [
+        "test"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_050"
+    },
+    {
+      "id": "ex_051",
+      "group_id": "group:ex_005",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_051"
+    },
+    {
+      "id": "ex_052",
+      "group_id": "group:ex_037",
+      "original_split": "val",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev",
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_052"
+    },
+    {
+      "id": "ex_053",
+      "group_id": "group:ex_053",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_053"
+    },
+    {
+      "id": "ex_054",
+      "group_id": "group:ex_009",
+      "original_split": "val",
+      "effective_split": "val",
+      "original_group_splits": [
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_054"
+    },
+    {
+      "id": "ex_055",
+      "group_id": "group:ex_031",
+      "original_split": "val",
+      "effective_split": "val",
+      "original_group_splits": [
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_055"
+    },
+    {
+      "id": "ex_056",
+      "group_id": "group:ex_046",
+      "original_split": "test",
+      "effective_split": "test",
+      "original_group_splits": [
+        "test"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_056"
+    },
+    {
+      "id": "ex_057",
+      "group_id": "group:ex_033",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_057"
+    },
+    {
+      "id": "ex_058",
+      "group_id": "group:ex_025",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_058"
+    },
+    {
+      "id": "ex_059",
+      "group_id": "group:ex_059",
+      "original_split": "test",
+      "effective_split": "test",
+      "original_group_splits": [
+        "test"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_059"
+    },
+    {
+      "id": "ex_060",
+      "group_id": "group:ex_033",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_060"
+    },
+    {
+      "id": "ex_061",
+      "group_id": "group:ex_025",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_061"
+    },
+    {
+      "id": "ex_062",
+      "group_id": "group:ex_001",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_062"
+    },
+    {
+      "id": "ex_063",
+      "group_id": "group:ex_033",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_063"
+    },
+    {
+      "id": "ex_064",
+      "group_id": "group:ex_064",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev",
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_064"
+    },
+    {
+      "id": "ex_065",
+      "group_id": "group:ex_006",
+      "original_split": "val",
+      "effective_split": "val",
+      "original_group_splits": [
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_065"
+    },
+    {
+      "id": "ex_066",
+      "group_id": "group:ex_001",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_066"
+    },
+    {
+      "id": "ex_067",
+      "group_id": "group:ex_003",
+      "original_split": "test",
+      "effective_split": "test",
+      "original_group_splits": [
+        "test"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_067"
+    },
+    {
+      "id": "ex_068",
+      "group_id": "group:ex_005",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_068"
+    },
+    {
+      "id": "ex_069",
+      "group_id": "group:ex_033",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_069"
+    },
+    {
+      "id": "ex_070",
+      "group_id": "group:ex_001",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_070"
+    },
+    {
+      "id": "ex_071",
+      "group_id": "group:ex_021",
+      "original_split": "test",
+      "effective_split": "test",
+      "original_group_splits": [
+        "test"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_071"
+    },
+    {
+      "id": "ex_072",
+      "group_id": "group:ex_017",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_072"
+    },
+    {
+      "id": "ex_073",
+      "group_id": "group:ex_059",
+      "original_split": "test",
+      "effective_split": "test",
+      "original_group_splits": [
+        "test"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_073"
+    },
+    {
+      "id": "ex_074",
+      "group_id": "group:ex_035",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_074"
+    },
+    {
+      "id": "ex_075",
+      "group_id": "group:ex_033",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_075"
+    },
+    {
+      "id": "ex_076",
+      "group_id": "group:ex_059",
+      "original_split": "test",
+      "effective_split": "test",
+      "original_group_splits": [
+        "test"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_076"
+    },
+    {
+      "id": "ex_077",
+      "group_id": "group:ex_001",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_077"
+    },
+    {
+      "id": "ex_078",
+      "group_id": "group:ex_033",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_078"
+    },
+    {
+      "id": "ex_079",
+      "group_id": "group:ex_001",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_079"
+    },
+    {
+      "id": "ex_080",
+      "group_id": "group:ex_002",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_080"
+    },
+    {
+      "id": "ex_081",
+      "group_id": "group:ex_081",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_081"
+    },
+    {
+      "id": "ex_082",
+      "group_id": "group:ex_081",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_082"
+    },
+    {
+      "id": "ex_083",
+      "group_id": "group:ex_081",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_083"
+    },
+    {
+      "id": "ex_084",
+      "group_id": "group:ex_081",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_084"
+    },
+    {
+      "id": "ex_085",
+      "group_id": "group:ex_081",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_085"
+    },
+    {
+      "id": "ex_086",
+      "group_id": "group:ex_081",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_086"
+    },
+    {
+      "id": "ex_087",
+      "group_id": "group:ex_081",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_087"
+    },
+    {
+      "id": "ex_088",
+      "group_id": "group:ex_081",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_088"
+    },
+    {
+      "id": "ex_089",
+      "group_id": "group:ex_081",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_089"
+    },
+    {
+      "id": "ex_090",
+      "group_id": "group:ex_081",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_090"
+    },
+    {
+      "id": "ex_091",
+      "group_id": "group:ex_081",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_091"
+    },
+    {
+      "id": "ex_092",
+      "group_id": "group:ex_081",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_092"
+    },
+    {
+      "id": "ex_093",
+      "group_id": "group:ex_081",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_093"
+    },
+    {
+      "id": "ex_094",
+      "group_id": "group:ex_081",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_094"
+    },
+    {
+      "id": "ex_095",
+      "group_id": "group:ex_033",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_095"
+    },
+    {
+      "id": "ex_096",
+      "group_id": "group:ex_064",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev",
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_096"
+    },
+    {
+      "id": "ex_097",
+      "group_id": "group:ex_025",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_097"
+    },
+    {
+      "id": "ex_098",
+      "group_id": "group:ex_064",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev",
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_098"
+    },
+    {
+      "id": "ex_099",
+      "group_id": "group:ex_035",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_099"
+    },
+    {
+      "id": "ex_100",
+      "group_id": "group:ex_001",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_100"
+    },
+    {
+      "id": "ex_101",
+      "group_id": "group:ex_025",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "indexed_precedent_lookup",
+      "canonical_id": "ex_101"
+    },
+    {
+      "id": "ex_102",
+      "group_id": "group:ex_025",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "indexed_precedent_lookup",
+      "canonical_id": "ex_102"
+    },
+    {
+      "id": "ex_103",
+      "group_id": "group:ex_103",
+      "original_split": "test",
+      "effective_split": "test",
+      "original_group_splits": [
+        "test"
+      ],
+      "evaluation_lane": "indexed_precedent_lookup",
+      "canonical_id": "ex_103"
+    },
+    {
+      "id": "ex_104",
+      "group_id": "group:ex_103",
+      "original_split": "test",
+      "effective_split": "test",
+      "original_group_splits": [
+        "test"
+      ],
+      "evaluation_lane": "indexed_precedent_lookup",
+      "canonical_id": "ex_104"
+    },
+    {
+      "id": "ex_105",
+      "group_id": "group:ex_105",
+      "original_split": "val",
+      "effective_split": "val",
+      "original_group_splits": [
+        "val"
+      ],
+      "evaluation_lane": "indexed_precedent_lookup",
+      "canonical_id": "ex_105"
+    },
+    {
+      "id": "ex_106",
+      "group_id": "group:ex_105",
+      "original_split": "val",
+      "effective_split": "val",
+      "original_group_splits": [
+        "val"
+      ],
+      "evaluation_lane": "indexed_precedent_lookup",
+      "canonical_id": "ex_106"
+    },
+    {
+      "id": "ex_107",
+      "group_id": "group:ex_107",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "indexed_precedent_lookup",
+      "canonical_id": "ex_107"
+    },
+    {
+      "id": "ex_108",
+      "group_id": "group:ex_009",
+      "original_split": "val",
+      "effective_split": "val",
+      "original_group_splits": [
+        "val"
+      ],
+      "evaluation_lane": "indexed_precedent_lookup",
+      "canonical_id": "ex_108"
+    },
+    {
+      "id": "ex_109",
+      "group_id": "group:ex_009",
+      "original_split": "val",
+      "effective_split": "val",
+      "original_group_splits": [
+        "val"
+      ],
+      "evaluation_lane": "indexed_precedent_lookup",
+      "canonical_id": "ex_109"
+    },
+    {
+      "id": "ex_110",
+      "group_id": "group:ex_110",
+      "original_split": "test",
+      "effective_split": "test",
+      "original_group_splits": [
+        "test"
+      ],
+      "evaluation_lane": "indexed_precedent_lookup",
+      "canonical_id": "ex_110"
+    },
+    {
+      "id": "ex_111",
+      "group_id": "group:ex_111",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "indexed_precedent_lookup",
+      "canonical_id": "ex_111"
+    },
+    {
+      "id": "ex_112",
+      "group_id": "group:ex_111",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "indexed_precedent_lookup",
+      "canonical_id": "ex_112"
+    },
+    {
+      "id": "ex_113",
+      "group_id": "group:ex_011",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev",
+        "val"
+      ],
+      "evaluation_lane": "indexed_precedent_lookup",
+      "canonical_id": "ex_113"
+    },
+    {
+      "id": "ex_114",
+      "group_id": "group:ex_011",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev",
+        "val"
+      ],
+      "evaluation_lane": "indexed_precedent_lookup",
+      "canonical_id": "ex_113"
+    },
+    {
+      "id": "ex_115",
+      "group_id": "group:ex_011",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev",
+        "val"
+      ],
+      "evaluation_lane": "indexed_precedent_lookup",
+      "canonical_id": "ex_115"
+    },
+    {
+      "id": "ex_116",
+      "group_id": "group:ex_116",
+      "original_split": "val",
+      "effective_split": "val",
+      "original_group_splits": [
+        "val"
+      ],
+      "evaluation_lane": "indexed_precedent_lookup",
+      "canonical_id": "ex_116"
+    },
+    {
+      "id": "ex_117",
+      "group_id": "group:ex_117",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "indexed_precedent_lookup",
+      "canonical_id": "ex_117"
+    },
+    {
+      "id": "ex_118",
+      "group_id": "group:ex_118",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "indexed_precedent_lookup",
+      "canonical_id": "ex_118"
+    },
+    {
+      "id": "ex_119",
+      "group_id": "group:ex_119",
+      "original_split": "test",
+      "effective_split": "test",
+      "original_group_splits": [
+        "test"
+      ],
+      "evaluation_lane": "indexed_precedent_lookup",
+      "canonical_id": "ex_119"
+    },
+    {
+      "id": "ex_120",
+      "group_id": "group:ex_107",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "indexed_precedent_lookup",
+      "canonical_id": "ex_120"
+    },
+    {
+      "id": "ex_121",
+      "group_id": "group:ex_121",
+      "original_split": "val",
+      "effective_split": "val",
+      "original_group_splits": [
+        "val"
+      ],
+      "evaluation_lane": "indexed_precedent_lookup",
+      "canonical_id": "ex_121"
+    },
+    {
+      "id": "ex_122",
+      "group_id": "group:ex_111",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "indexed_precedent_lookup",
+      "canonical_id": "ex_122"
+    },
+    {
+      "id": "ex_123",
+      "group_id": "group:ex_011",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev",
+        "val"
+      ],
+      "evaluation_lane": "indexed_precedent_lookup",
+      "canonical_id": "ex_123"
+    },
+    {
+      "id": "ex_124",
+      "group_id": "group:ex_011",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev",
+        "val"
+      ],
+      "evaluation_lane": "indexed_precedent_lookup",
+      "canonical_id": "ex_113"
+    },
+    {
+      "id": "ex_125",
+      "group_id": "group:ex_118",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "indexed_precedent_lookup",
+      "canonical_id": "ex_125"
+    },
+    {
+      "id": "ex_126",
+      "group_id": "group:ex_126",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "indexed_contract_lookup",
+      "canonical_id": "ex_126"
+    },
+    {
+      "id": "ex_127",
+      "group_id": "group:ex_127",
+      "original_split": "test",
+      "effective_split": "test",
+      "original_group_splits": [
+        "test"
+      ],
+      "evaluation_lane": "indexed_contract_lookup",
+      "canonical_id": "ex_127"
+    },
+    {
+      "id": "ex_128",
+      "group_id": "group:ex_128",
+      "original_split": "val",
+      "effective_split": "val",
+      "original_group_splits": [
+        "val"
+      ],
+      "evaluation_lane": "indexed_contract_lookup",
+      "canonical_id": "ex_128"
+    },
+    {
+      "id": "ex_129",
+      "group_id": "group:ex_129",
+      "original_split": "test",
+      "effective_split": "test",
+      "original_group_splits": [
+        "test"
+      ],
+      "evaluation_lane": "indexed_contract_lookup",
+      "canonical_id": "ex_129"
+    },
+    {
+      "id": "ex_130",
+      "group_id": "group:ex_130",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "indexed_contract_lookup",
+      "canonical_id": "ex_130"
+    },
+    {
+      "id": "ex_131",
+      "group_id": "group:ex_131",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "indexed_contract_lookup",
+      "canonical_id": "ex_131"
+    },
+    {
+      "id": "ex_132",
+      "group_id": "group:ex_132",
+      "original_split": "val",
+      "effective_split": "val",
+      "original_group_splits": [
+        "val"
+      ],
+      "evaluation_lane": "indexed_contract_lookup",
+      "canonical_id": "ex_132"
+    },
+    {
+      "id": "ex_133",
+      "group_id": "group:ex_133",
+      "original_split": "test",
+      "effective_split": "test",
+      "original_group_splits": [
+        "test"
+      ],
+      "evaluation_lane": "indexed_contract_lookup",
+      "canonical_id": "ex_133"
+    },
+    {
+      "id": "ex_134",
+      "group_id": "group:ex_134",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "indexed_contract_lookup",
+      "canonical_id": "ex_134"
+    },
+    {
+      "id": "ex_135",
+      "group_id": "group:ex_135",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "indexed_contract_lookup",
+      "canonical_id": "ex_135"
+    },
+    {
+      "id": "ex_136",
+      "group_id": "group:ex_136",
+      "original_split": "val",
+      "effective_split": "val",
+      "original_group_splits": [
+        "val"
+      ],
+      "evaluation_lane": "indexed_contract_lookup",
+      "canonical_id": "ex_136"
+    },
+    {
+      "id": "ex_137",
+      "group_id": "group:ex_137",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "indexed_contract_lookup",
+      "canonical_id": "ex_137"
+    },
+    {
+      "id": "ex_138",
+      "group_id": "group:ex_138",
+      "original_split": "test",
+      "effective_split": "test",
+      "original_group_splits": [
+        "test"
+      ],
+      "evaluation_lane": "indexed_contract_lookup",
+      "canonical_id": "ex_138"
+    },
+    {
+      "id": "ex_139",
+      "group_id": "group:ex_128",
+      "original_split": "val",
+      "effective_split": "val",
+      "original_group_splits": [
+        "val"
+      ],
+      "evaluation_lane": "indexed_contract_lookup",
+      "canonical_id": "ex_139"
+    },
+    {
+      "id": "ex_140",
+      "group_id": "group:ex_140",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "indexed_contract_lookup",
+      "canonical_id": "ex_140"
+    },
+    {
+      "id": "ex_141",
+      "group_id": "group:ex_141",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "indexed_contract_lookup",
+      "canonical_id": "ex_141"
+    },
+    {
+      "id": "ex_142",
+      "group_id": "group:ex_037",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev",
+        "val"
+      ],
+      "evaluation_lane": "indexed_contract_lookup",
+      "canonical_id": "ex_142"
+    },
+    {
+      "id": "ex_143",
+      "group_id": "group:ex_135",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "indexed_contract_lookup",
+      "canonical_id": "ex_135"
+    },
+    {
+      "id": "ex_144",
+      "group_id": "group:ex_033",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "indexed_contract_lookup",
+      "canonical_id": "ex_144"
+    },
+    {
+      "id": "ex_145",
+      "group_id": "group:ex_145",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "indexed_contract_lookup",
+      "canonical_id": "ex_145"
+    },
+    {
+      "id": "ex_146",
+      "group_id": "group:ex_064",
+      "original_split": "val",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev",
+        "val"
+      ],
+      "evaluation_lane": "indexed_contract_lookup",
+      "canonical_id": "ex_146"
+    },
+    {
+      "id": "ex_147",
+      "group_id": "group:ex_147",
+      "original_split": "dev",
+      "effective_split": "dev",
+      "original_group_splits": [
+        "dev"
+      ],
+      "evaluation_lane": "indexed_contract_lookup",
+      "canonical_id": "ex_147"
+    },
+    {
+      "id": "ex_148",
+      "group_id": "group:ex_148",
+      "original_split": "dev",
+      "effective_split": "quarantine",
+      "original_group_splits": [
+        "dev",
+        "test",
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_148"
+    },
+    {
+      "id": "ex_149",
+      "group_id": "group:ex_148",
+      "original_split": "test",
+      "effective_split": "quarantine",
+      "original_group_splits": [
+        "dev",
+        "test",
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_149"
+    },
+    {
+      "id": "ex_150",
+      "group_id": "group:ex_148",
+      "original_split": "dev",
+      "effective_split": "quarantine",
+      "original_group_splits": [
+        "dev",
+        "test",
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_150"
+    },
+    {
+      "id": "ex_151",
+      "group_id": "group:ex_148",
+      "original_split": "dev",
+      "effective_split": "quarantine",
+      "original_group_splits": [
+        "dev",
+        "test",
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_151"
+    },
+    {
+      "id": "ex_152",
+      "group_id": "group:ex_148",
+      "original_split": "val",
+      "effective_split": "quarantine",
+      "original_group_splits": [
+        "dev",
+        "test",
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_152"
+    },
+    {
+      "id": "ex_153",
+      "group_id": "group:ex_148",
+      "original_split": "dev",
+      "effective_split": "quarantine",
+      "original_group_splits": [
+        "dev",
+        "test",
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_153"
+    },
+    {
+      "id": "ex_154",
+      "group_id": "group:ex_148",
+      "original_split": "dev",
+      "effective_split": "quarantine",
+      "original_group_splits": [
+        "dev",
+        "test",
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_154"
+    },
+    {
+      "id": "ex_155",
+      "group_id": "group:ex_148",
+      "original_split": "test",
+      "effective_split": "quarantine",
+      "original_group_splits": [
+        "dev",
+        "test",
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_155"
+    },
+    {
+      "id": "ex_156",
+      "group_id": "group:ex_156",
+      "original_split": "val",
+      "effective_split": "quarantine",
+      "original_group_splits": [
+        "dev",
+        "test",
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_156"
+    },
+    {
+      "id": "ex_157",
+      "group_id": "group:ex_156",
+      "original_split": "test",
+      "effective_split": "quarantine",
+      "original_group_splits": [
+        "dev",
+        "test",
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_157"
+    },
+    {
+      "id": "ex_158",
+      "group_id": "group:ex_156",
+      "original_split": "dev",
+      "effective_split": "quarantine",
+      "original_group_splits": [
+        "dev",
+        "test",
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_158"
+    },
+    {
+      "id": "ex_159",
+      "group_id": "group:ex_156",
+      "original_split": "test",
+      "effective_split": "quarantine",
+      "original_group_splits": [
+        "dev",
+        "test",
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_159"
+    },
+    {
+      "id": "ex_160",
+      "group_id": "group:ex_160",
+      "original_split": "test",
+      "effective_split": "quarantine",
+      "original_group_splits": [
+        "test",
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_160"
+    },
+    {
+      "id": "ex_161",
+      "group_id": "group:ex_160",
+      "original_split": "val",
+      "effective_split": "quarantine",
+      "original_group_splits": [
+        "test",
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_161"
+    },
+    {
+      "id": "ex_162",
+      "group_id": "group:ex_160",
+      "original_split": "test",
+      "effective_split": "quarantine",
+      "original_group_splits": [
+        "test",
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_162"
+    },
+    {
+      "id": "ex_163",
+      "group_id": "group:ex_160",
+      "original_split": "test",
+      "effective_split": "quarantine",
+      "original_group_splits": [
+        "test",
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_163"
+    },
+    {
+      "id": "ex_164",
+      "group_id": "group:ex_164",
+      "original_split": "dev",
+      "effective_split": "quarantine",
+      "original_group_splits": [
+        "dev",
+        "test",
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_164"
+    },
+    {
+      "id": "ex_165",
+      "group_id": "group:ex_164",
+      "original_split": "val",
+      "effective_split": "quarantine",
+      "original_group_splits": [
+        "dev",
+        "test",
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_165"
+    },
+    {
+      "id": "ex_166",
+      "group_id": "group:ex_164",
+      "original_split": "dev",
+      "effective_split": "quarantine",
+      "original_group_splits": [
+        "dev",
+        "test",
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_166"
+    },
+    {
+      "id": "ex_167",
+      "group_id": "group:ex_164",
+      "original_split": "test",
+      "effective_split": "quarantine",
+      "original_group_splits": [
+        "dev",
+        "test",
+        "val"
+      ],
+      "evaluation_lane": "clause_typing",
+      "canonical_id": "ex_167"
+    }
+  ],
+  "new_query_entries": [
+    {
+      "id": "nw_001",
+      "group_id": "group:ex_025",
+      "split": "dev",
+      "evaluation_lane": "new_wording_retrieval",
+      "source_hash": "4c6a0ac4986d0cbfc7a7a819d7e2a3f235b1d422adbbf3c4f91ad52165bfddbb"
+    },
+    {
+      "id": "nw_002",
+      "group_id": "group:ex_111",
+      "split": "dev",
+      "evaluation_lane": "new_wording_retrieval",
+      "source_hash": "a3791adf8ce0bcd6fa9af01780142a48d0cfb620a6385de7384f953babdaa68b"
+    },
+    {
+      "id": "nw_003",
+      "group_id": "group:ex_009",
+      "split": "val",
+      "evaluation_lane": "new_wording_retrieval",
+      "source_hash": "6f0ec2fb7077e753e6503b76588ce253d738170c68b5fb6306d41c6e2abf2f6d"
+    },
+    {
+      "id": "nw_004",
+      "group_id": "group:ex_105",
+      "split": "val",
+      "evaluation_lane": "new_wording_retrieval",
+      "source_hash": "2f2e047fde78973074f251febfcebc58348bce2351be0127954cc99ad5c41b48"
+    }
+  ]
+}

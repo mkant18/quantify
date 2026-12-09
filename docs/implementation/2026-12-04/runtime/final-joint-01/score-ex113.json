@@ -1,0 +1,539 @@
+{
+  "manifest_sha256": "947e8d2dab2d07e1cd55d9798f89fc5b849c73c2501d4d552c6f47f0540c5ebd",
+  "probe_sha256": "b948a1fddacd99cbce235d53db7e0f6653da94ad832a81001e20cb7cc4572f61",
+  "policy": "qwen_joint",
+  "endpoint": "/score",
+  "case": "semantic",
+  "server_pid": 11036,
+  "server_command": [
+    "C:\\Users\\micha\\AppData\\Roaming\\uv\\python\\cpython-3.13-windows-x86_64-none\\python.exe",
+    "-B",
+    "-m",
+    "eval.implementation_server",
+    "--manifest",
+    "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runs\\runtime-qwen-joint-final-01\\manifest.json",
+    "--port",
+    "8877",
+    "--receipt",
+    "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runtime\\final-joint-01\\receipt.json"
+  ],
+  "receipt": {
+    "candidate": "278df938d00d044e023f49122a1caefd57db35a2",
+    "manifest_sha256": "947e8d2dab2d07e1cd55d9798f89fc5b849c73c2501d4d552c6f47f0540c5ebd",
+    "policy": "qwen_joint",
+    "port": 8877
+  },
+  "memory_before": {
+    "server_rss_bytes": 6302474240,
+    "system_available_bytes": 15788830720
+  },
+  "memory_after": {
+    "server_rss_bytes": 6305062912,
+    "system_available_bytes": 15812476928
+  },
+  "concurrency_scope": null,
+  "id": "ex_113",
+  "input_chars": 384,
+  "input_sha256": "73c2936d7b5f04253dee7dae6dfb223eca41cceb2540d4989530ce2ef27d76bc",
+  "wall_ms": 15092.378,
+  "results": [
+    {
+      "elapsed_ms": 15089.144,
+      "status": 200,
+      "body": {
+        "matched": false,
+        "message": "No known clause pattern matched this text closely enough.",
+        "precedents": [
+          {
+            "case_key": "vernor-autodesk-software-copy-ownership",
+            "clause_id": 60460,
+            "case_name": "Vernor v. Autodesk, Inc.",
+            "court": "United States Court of Appeals for the Ninth Circuit",
+            "docket": "No. 09-35969; D.C. No. 2:07-cv-01189-RAJ",
+            "decision_date": "2010-09-10",
+            "clause_type": "Anti-Assignment",
+            "similarity": 1.0,
+            "retrieval_basis": "clause_embedding",
+            "relationship": "analogous_different_agreement",
+            "different_agreement": true,
+            "similarity_basis": "Both contain express restrictions on transferring software-related rights and using the software in a secondhand context.",
+            "material_differences": "Vernor's suit involved resale of lawfully acquired physical copies; clause 60460 bars transfer of license rights and use on unauthorized or secondhand Cisco equipment. Distinct facts and no ruling on the CUAD clause.",
+            "holding": "The Ninth Circuit held Autodesk's direct customers were licensees rather than owners because Autodesk retained title and imposed significant use and transfer restrictions; it vacated the summary judgment for Vernor and remanded.",
+            "amounts": [],
+            "sources": [
+              {
+                "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2010/09/10/09-35969.pdf",
+                "kind": "opinion",
+                "title": "Vernor v. Autodesk, Inc.",
+                "locator": "Pages 1–3, 12–16; opening summary and licensee/ownership test."
+              }
+            ],
+            "limitations": "Official Ninth Circuit PDF reviewed. The opinion vacates and remands; it supplies no final dollar outcome.",
+            "reference_clause": {
+              "clause_id": 60460,
+              "text": "Except as otherwise expressly provided under this Agreement, Customer shall have no right, and Customer specifically agrees not to:\n\n(i) transfer, assign or sublicense its license rights to any other person or entity, or use the Software on unauthorized or secondhand Cisco equipment, and Customer acknowledges that any attempted transfer, assignment, sublicense or use shall be void;"
+            },
+            "comparison_scope": "reviewed_reference_clause",
+            "draft_analysis": false
+          },
+          {
+            "case_key": "cincom-novelis-software-license-merger",
+            "clause_id": 60461,
+            "case_name": "Cincom Systems, Inc. v. Novelis Corp.",
+            "court": "United States Court of Appeals for the Sixth Circuit",
+            "docket": "No. 07-4142",
+            "decision_date": "2009-09-25",
+            "clause_type": "Non-Transferable License",
+            "similarity": 0.703,
+            "retrieval_basis": "reviewed_reference_cross_encoder",
+            "relationship": "analogous_different_agreement",
+            "different_agreement": true,
+            "similarity_basis": "Both are software licenses with a restriction on transferring the license rights; Cincom held that a corporate merger into a new entity transferred the original nonexclusive license.",
+            "material_differences": "The Cisco clause expressly bars assignment/transfer/sublicense and unauthorized or secondhand hardware use, while Cincom's quoted text required prior written approval and did not expressly mention operation of law. Different software systems and jurisdiction; no same-contract claim.",
+            "holding": "The Sixth Circuit held the license was nontransferable without Cincom’s approval; after the licensed entity ceased to exist, Novelis’s possession of the software license constituted an unauthorized transfer and infringement. It affirmed summary judgment for Cincom.",
+            "amounts": [
+              {
+                "kind": "awarded",
+                "basis": "Court-approved stipulated damages equal the initial licensing fee, approved August2,2007 (opinionpp3-4), and final judgment affirmed on appeal. Actual payment and later review are not established.",
+                "value": 459530,
+                "status": "affirmed",
+                "currency": "USD",
+                "source_url": "https://www.opn.ca6.uscourts.gov/opinions.pdf/09a0346p-06.pdf"
+              }
+            ],
+            "sources": [
+              {
+                "url": "https://www.opn.ca6.uscourts.gov/opinions.pdf/09a0346p-06.pdf",
+                "kind": "opinion",
+                "title": "Cincom Systems, Inc. v. Novelis Corp.",
+                "locator": "Pages 1–11; particularly pp. 9–11."
+              }
+            ],
+            "limitations": "The opinion establishes a stipulated damages judgment and appellate affirmance; it does not establish actual payment or a complete subsequent-history audit.",
+            "reference_clause": {
+              "clause_id": 60461,
+              "text": "Except as otherwise expressly provided under this Agreement, Customer shall have no right, and Customer specifically agrees not to:\n\n(i) transfer, assign or sublicense its license rights to any other person or entity, or use the Software on unauthorized or secondhand Cisco equipment, and Customer acknowledges that any attempted transfer, assignment, sublicense or use shall be void;"
+            },
+            "comparison_scope": "reviewed_reference_clause",
+            "draft_analysis": false,
+            "reranker_margin": 2.457134246826172
+          },
+          {
+            "case_key": "meso-scale-roche-reverse-triangular-merger",
+            "clause_id": 60053,
+            "case_name": "Meso Scale Diagnostics, LLC v. Roche Diagnostics GmbH",
+            "court": "Court of Chancery of the State of Delaware",
+            "docket": "C.A. No. 5589-VCP",
+            "decision_date": "2013-02-22",
+            "clause_type": "Change Of Control",
+            "similarity": 0.505,
+            "retrieval_basis": "reviewed_reference_cross_encoder",
+            "relationship": "analogous_different_agreement",
+            "different_agreement": true,
+            "similarity_basis": "Both address whether a merger or control transaction transfers licensed rights under anti-assignment language. CUAD clause 60053 expressly defines mergers, indirect control acquisitions, and substantial asset transfers as transfers.",
+            "material_differences": "Meso’s §5.08 barred assignment by operation of law but lacked a change-of-control provision; the CUAD clause expressly enumerates mergers and control acquisitions. Meso concerned patent licenses and a reverse triangular merger in which the target survived; this example is an Inktomi–Microsoft software hosting agreement. The case is an analogy, not litigation of contract 107.",
+            "holding": "The court granted Roche summary judgment on Count I: the reverse triangular merger did not constitute an assignment by operation of law or otherwise under §5.08. The clause did not include a change-of-control trigger. Summary judgment on the separate field-of-use Count II was denied because the license was ambiguous and factual issues remained.",
+            "amounts": [],
+            "sources": [
+              {
+                "url": "https://courts.delaware.gov/opinions/download.aspx?ID=185600",
+                "kind": "opinion",
+                "title": "Meso Scale Diagnostics, LLC v. Roche Diagnostics GmbH, revised opinion",
+                "locator": "Pages 2 and 48–49 (summary judgment on Count I and interpretation of §5.08)."
+              }
+            ],
+            "limitations": "The 2013 opinion is a primary Delaware court source. Its ruling on Count I is distinct from the unresolved field-of-use claim; do not treat this as a universal merger rule.",
+            "reference_clause": {
+              "clause_id": 60053,
+              "text": "Except as expressly permitted hereunder or in Exhibit F hereto, neither party may transfer, assign or sublicense this Agreement, or any rights or obligations hereunder, whether by contract or by operation of law, except with the express written consent of the other party, and any attempted transfer, assignment or sublicense by a party in violation of this Section shall be void. For purposes of this Agreement, an \"transfer\" under this Section shall be deemed to include, without limitation, the following: (a) a merger or any other combination of an entity with another party (other than a reincorporation of Inktomi from the State of California to the State of Delaware), whether or not the entity is the surviving entity; (b) any transaction or series of transactions whereby a third party acquires direct or indirect power to control the management and policies of an entity, whether through the acquisition of voting securities, by contract, or otherwise; (c) in the case of Inktomi, the sale or other transfer of Inktomi's search engine business or any other substantial portion of Inktomi's assets (whether in a single transaction or series of transactions), or (d) the transfer of any rights or obligations in the course of a liquidation or other similar reorganization of an entity (other than a reincorporation of Inktomi from the State of California to the State of Delaware)."
+            },
+            "comparison_scope": "reviewed_reference_clause",
+            "draft_analysis": false,
+            "reranker_margin": 1.1227169036865234
+          }
+        ],
+        "retrieval_status": {
+          "result": "found",
+          "coverage": "complete",
+          "reasons": []
+        },
+        "spend": {
+          "run_id": "9ac7d861-2646-4189-88f0-0ef586121ece",
+          "cost_usd": 0.0,
+          "calls": 0,
+          "by_model": [],
+          "cost_complete": true,
+          "accounting_status": "complete",
+          "attempts": 0,
+          "pending_stages": [],
+          "pending_attempts": 0,
+          "unknown_stages": [],
+          "unknown_attempts": 0
+        },
+        "trace": {
+          "schema": 1,
+          "run_id": "9ac7d861-2646-4189-88f0-0ef586121ece",
+          "route": "/score",
+          "outcome": "ok",
+          "error": null,
+          "contract": {
+            "id": null,
+            "part": null,
+            "parts": null
+          },
+          "input": {
+            "chars": 384,
+            "sha256": "73c2936d7b5f04253dee7dae6dfb223eca41cceb2540d4989530ce2ef27d76bc"
+          },
+          "models": {
+            "type": "encoder:legal-bert-base-cuad",
+            "embed": "Qwen/Qwen3-Embedding-0.6B",
+            "crosscheck": "jev-1.14.0",
+            "pattern_version": 1,
+            "estimates_run": "SYNTHETIC-outcomes:2026-12-03",
+            "deployment": "local"
+          },
+          "thresholds": {
+            "floor_sim": 0.4,
+            "typical_sim": 0.6,
+            "min_words": 6,
+            "max_crosschecks": 40,
+            "crosscheck_wait_s": 12
+          },
+          "path": "embedding",
+          "fallback_reason": null,
+          "ms_total": 15050,
+          "cost_complete": true,
+          "pending_stages": [],
+          "spend": {
+            "run_id": "9ac7d861-2646-4189-88f0-0ef586121ece",
+            "cost_usd": 0.0,
+            "calls": 0,
+            "by_model": [],
+            "cost_complete": true,
+            "accounting_status": "complete",
+            "attempts": 0,
+            "pending_stages": [],
+            "pending_attempts": 0,
+            "unknown_stages": [],
+            "unknown_attempts": 0
+          },
+          "run_steps": [
+            {
+              "step": "embed_batch",
+              "n": 1,
+              "ms": 328
+            },
+            {
+              "step": "embed_cache",
+              "status": "hit",
+              "texts": 1
+            },
+            {
+              "step": "embed_batch",
+              "n": 2,
+              "ms": 558
+            },
+            {
+              "step": "embed_cache",
+              "status": "hit",
+              "texts": 1
+            }
+          ],
+          "clauses": [
+            {
+              "position": 0,
+              "start": 0,
+              "end": 384,
+              "chars": 384,
+              "words": 57,
+              "sha256": "73c2936d7b5f04253dee7dae6dfb223eca41cceb2540d4989530ce2ef27d76bc",
+              "steps": [
+                {
+                  "step": "type_model",
+                  "label": "Anti-Assignment",
+                  "score": 0.486,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 61
+                },
+                {
+                  "step": "family_match",
+                  "result": "abstain",
+                  "why": "no_family_of_type_at_floor",
+                  "ms": 43
+                },
+                {
+                  "step": "type_model",
+                  "label": "Anti-Assignment",
+                  "score": 0.486,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 93
+                },
+                {
+                  "step": "reference_reranker",
+                  "model": "qwen3-reranker-0.6b",
+                  "max_tokens": 1024,
+                  "device": "cpu",
+                  "dtype": "float32",
+                  "batch": 2,
+                  "activation": "yes_minus_no",
+                  "partial_reasons": [],
+                  "pairs": 6,
+                  "scored_pairs": 6,
+                  "oversize_pairs": 0,
+                  "longest_pair_tokens": 670,
+                  "ms": 13957
+                },
+                {
+                  "step": "reviewed_reference_candidates",
+                  "policy": "qwen_joint",
+                  "index_inventory": "5e66ca66425b1aee66016ef8321d07ac1b8487a252a578b723c916033f7f34f2",
+                  "depth_per_lane": 6,
+                  "candidate_count": 6,
+                  "reported_depth_per_lane": 12,
+                  "rows": [
+                    {
+                      "case_key": "vernor-autodesk-software-copy-ownership",
+                      "clause_id": 60460,
+                      "rank": 1,
+                      "type_agrees": true,
+                      "composite": 0.797857,
+                      "issue": 0.55851,
+                      "basis": 0.643125,
+                      "quote": 1.0,
+                      "differences": 0.660535,
+                      "support": 0.55851,
+                      "accepted": true,
+                      "typed_rank": 1,
+                      "typed_similarity": 1.0,
+                      "qwen_joint_margin": 3.3897666931152344,
+                      "joint_prompt_tokens": 392
+                    },
+                    {
+                      "case_key": "cincom-novelis-software-license-merger",
+                      "clause_id": 60461,
+                      "rank": 2,
+                      "type_agrees": false,
+                      "composite": 0.703006,
+                      "issue": 0.568513,
+                      "basis": 0.63937,
+                      "quote": 1.0,
+                      "differences": 0.749978,
+                      "support": 0.568513,
+                      "accepted": true,
+                      "typed_rank": null,
+                      "typed_similarity": null,
+                      "qwen_joint_margin": 2.457134246826172,
+                      "joint_prompt_tokens": 412
+                    },
+                    {
+                      "case_key": "meso-scale-roche-reverse-triangular-merger",
+                      "clause_id": 60053,
+                      "rank": 3,
+                      "type_agrees": false,
+                      "composite": 0.505437,
+                      "issue": 0.489344,
+                      "basis": 0.442256,
+                      "quote": 0.552353,
+                      "differences": 0.435284,
+                      "support": 0.442256,
+                      "accepted": true,
+                      "typed_rank": null,
+                      "typed_similarity": null,
+                      "qwen_joint_margin": 1.1227169036865234,
+                      "joint_prompt_tokens": 670
+                    },
+                    {
+                      "case_key": "ppg-guardian-patent-license-statutory-merger",
+                      "clause_id": 59913,
+                      "rank": 4,
+                      "type_agrees": true,
+                      "composite": 0.471483,
+                      "issue": 0.402258,
+                      "basis": 0.505928,
+                      "quote": 0.600063,
+                      "differences": 0.377147,
+                      "support": 0.402258,
+                      "accepted": false,
+                      "typed_rank": 2,
+                      "typed_similarity": 0.600063,
+                      "qwen_joint_margin": -3.254322052001953,
+                      "joint_prompt_tokens": 344
+                    },
+                    {
+                      "case_key": "landsman-packing-v-continental-can-1989",
+                      "clause_id": 60466,
+                      "rank": 5,
+                      "type_agrees": false,
+                      "composite": 0.405961,
+                      "issue": 0.291814,
+                      "basis": 0.26631,
+                      "quote": 0.635915,
+                      "differences": 0.432031,
+                      "support": 0.26631,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null,
+                      "qwen_joint_margin": -5.173603057861328,
+                      "joint_prompt_tokens": 509
+                    },
+                    {
+                      "case_key": "bloor-v-falstaff-1979",
+                      "clause_id": 59657,
+                      "rank": 6,
+                      "type_agrees": false,
+                      "composite": 0.388148,
+                      "issue": 0.360372,
+                      "basis": 0.442892,
+                      "quote": 0.408065,
+                      "differences": 0.328283,
+                      "support": 0.360372,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null,
+                      "qwen_joint_margin": -8.674470901489258,
+                      "joint_prompt_tokens": 444
+                    },
+                    {
+                      "case_key": "wood-v-duff-gordon-1917",
+                      "clause_id": 57480,
+                      "rank": 7,
+                      "type_agrees": false,
+                      "composite": 0.37167,
+                      "issue": 0.374396,
+                      "basis": 0.430704,
+                      "quote": 0.401498,
+                      "differences": 0.413529,
+                      "support": 0.374396,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null
+                    },
+                    {
+                      "case_key": "wood-v-duff-gordon-1917",
+                      "clause_id": 57478,
+                      "rank": 8,
+                      "type_agrees": false,
+                      "composite": 0.365616,
+                      "issue": 0.374396,
+                      "basis": 0.392876,
+                      "quote": 0.438619,
+                      "differences": 0.391851,
+                      "support": 0.374396,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null
+                    },
+                    {
+                      "case_key": "ppg-guardian-patent-license-statutory-merger",
+                      "clause_id": 59914,
+                      "rank": 9,
+                      "type_agrees": false,
+                      "composite": 0.361784,
+                      "issue": 0.402258,
+                      "basis": 0.342709,
+                      "quote": 0.445053,
+                      "differences": 0.284205,
+                      "support": 0.342709,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null
+                    },
+                    {
+                      "case_key": "siga-v-pharmathene-2015",
+                      "clause_id": 64061,
+                      "rank": 10,
+                      "type_agrees": false,
+                      "composite": 0.357293,
+                      "issue": 0.431747,
+                      "basis": 0.400484,
+                      "quote": 0.317023,
+                      "differences": 0.396643,
+                      "support": 0.317023,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null
+                    },
+                    {
+                      "case_key": "brown-v-cara-2005",
+                      "clause_id": 62450,
+                      "rank": 11,
+                      "type_agrees": false,
+                      "composite": 0.340873,
+                      "issue": 0.322936,
+                      "basis": 0.347601,
+                      "quote": 0.450708,
+                      "differences": 0.327848,
+                      "support": 0.322936,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null
+                    },
+                    {
+                      "case_key": "bloor-v-falstaff-1979",
+                      "clause_id": 59660,
+                      "rank": 12,
+                      "type_agrees": false,
+                      "composite": 0.327683,
+                      "issue": 0.360372,
+                      "basis": 0.295613,
+                      "quote": 0.290289,
+                      "differences": 0.307599,
+                      "support": 0.290289,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null
+                    }
+                  ]
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "found",
+                  "coverage": "complete",
+                  "reasons": []
+                },
+                {
+                  "step": "precedents",
+                  "count": 3,
+                  "case_names": [
+                    "Vernor v. Autodesk, Inc.",
+                    "Cincom Systems, Inc. v. Novelis Corp.",
+                    "Meso Scale Diagnostics, LLC v. Roche Diagnostics GmbH"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "found",
+                  "ms": 14617
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "no_family_of_type_at_floor"
+              }
+            }
+          ]
+        },
+        "plain_run": null,
+        "plain": {
+          "headline": "No wording-family match",
+          "confidence": null,
+          "text": "The clause appears to be an anti-assignment clause (terms that limit a party's right to transfer the contract to someone else without consent). The wording check did not select a family for a flag.",
+          "notice": null,
+          "precedent_note": "This is retrieval only: a reviewed reference clause was found. It does not add a flag or establish litigation risk for this draft.",
+          "retrieval_status": {
+            "result": "found",
+            "coverage": "complete",
+            "reasons": []
+          }
+        }
+      }
+    }
+  ]
+}

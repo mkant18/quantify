@@ -1,0 +1,24 @@
+{
+  "evaluation_lane": "full_contract_integration",
+  "split": "dev",
+  "purpose": "Two dependent compositions of historically exposed development rows for API and clause-local presentation checks. Exclude both from accuracy and independent group counts.",
+  "separator": "\n\n",
+  "compositions": [
+    {
+      "id": "fc_001",
+      "sections": [
+        {"id": "ex_101", "heading": "1. Reference provision\n"},
+        {"id": "ex_153", "heading": "2. Liability\n"},
+        {"id": "ex_148", "heading": "3. Excusable delay\n"}
+      ]
+    },
+    {
+      "id": "fc_002",
+      "sections": [
+        {"id": "ex_148", "heading": "1. Excusable delay\n"},
+        {"id": "ex_153", "heading": "2. Liability\n"},
+        {"id": "ex_101", "heading": "3. Reference provision\n"}
+      ]
+    }
+  ]
+}

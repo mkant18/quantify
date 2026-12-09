@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "scope": "Metadata/source inventory only. No install, network access, model weights, inference, or GPU calls.",
+  "project_python": "M:/Coding_Projects/quantify/.venv/Scripts/python.exe",
+  "installed_versions": {
+    "torch": "2.14.1+cu126",
+    "transformers": "5.25.0",
+    "tokenizers": "0.23.3",
+    "jsonschema": "4.26.0",
+    "pydantic": "2.14.4"
+  },
+  "constraint_helpers": {
+    "lm_format_enforcer": false,
+    "xgrammar": false,
+    "outlines": false,
+    "outlines_core": false,
+    "llguidance": false,
+    "guidance": false,
+    "jsonformer": false,
+    "instructor": false,
+    "note": "jsonschema and Pydantic are available for validation, not token-level generation constraints."
+  },
+  "transformers_native": {
+    "generate_has_prefix_allowed_tokens_fn": true,
+    "callback_signature": "(batch_id: int, input_ids: torch.Tensor) -> list[int]",
+    "batch_mapping": "Built-in PrefixConstrainedLogitsProcessor invokes callback per batch row; beam rows map by batch_id and beam count. With num_beams=1 this is directly per-input.",
+    "logits_processor_list": true,
+    "dynamic_constraints": "Custom callback can consult per-row exact source-ID enum and grammar state. No built-in JSON Schema grammar compiler is installed.",
+    "device_support": "Callback operates over the same generated token IDs on CPU or CUDA; application must keep row state aligned with generation batch."
+  },
+  "qwen_tokenizer": {
+    "source": "Local cached Qwen3-1.7B tokenizer, loaded with local_files_only=true and trust_remote_code=false",
+    "class": "Qwen2Tokenizer",
+    "vocab_size": 151669,
+    "chat_template_present": true,
+    "enable_thinking_false_accepted": true,
+    "weights_loaded": false
+  },
+  "existing_repo": {
+    "file": "pipeline/models/grounded_reference.py",
+    "generation": "Greedy Transformers generate, num_beams=1, use_cache=true, then decode and json.loads",
+    "constraint_status": "No token-level constraint callback; deterministic post-generation validator rejects malformed or unsupported structures.",
+    "proof": "Existing indexed_spans creates exact offsets and selector IDs; validator checks unique in-range selectors and source-side role."
+  },
+  "minimal_protocol": {
+    "shape": "A JSON list with exactly five rows in the frozen facet order; fixed row shape branches by status.",
+    "status": "S/C/U/N enum",
+    "selector_bounds": "S/C: 1-2 unique draft selector IDs and 1-2 unique reference selector IDs. U: status only. N: same selector arrays plus short scope text.",
+    "conditional_n": "N permitted only on configured facet positions 0 and 4; scope string length 1-200 characters.",
+    "proof": "Per-input dynamic source-ID enums; deterministic post-parse lookup to immutable source text, exact substring/offset checks, side/role checks, and rejection on missing, duplicate, out-of-range, or uncovered selectors.",
+    "batch": "Build each row grammar against its own allowed selector IDs; prefix callback indexes row state by batch_id. Keep num_beams=1 or explicitly map beam-expanded rows."
+  },
+  "evidence": [
+    "pipeline/models/grounded_reference.py",
+    "pipeline/models/grounded_reference_config.py",
+    "pyproject.toml",
+    "M:/Coding_Projects/quantify/.venv/Lib/site-packages/transformers/generation/utils.py",
+    "M:/Coding_Projects/quantify/.venv/Lib/site-packages/transformers/generation/logits_process.py",
+    "M:/Coding_Projects/quantify/data/hf_cache/hub/models--Qwen--Qwen3-1.7B/snapshots/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e/tokenizer_config.json"
+  ]
+}

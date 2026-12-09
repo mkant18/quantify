@@ -1,0 +1,9 @@
+Initial structural guard test run
+Command: python -m pytest -q -p no:cacheprovider --basetemp .pytest-resume-fix eval/test_wording_eval.py
+Result: 11 passed, 2 failed. No challenge requests were made.
+
+Failures corrected in the final run:
+- The parent-marker fixture supplied a noncanonical marker path, so the worker rejected the path before reaching the intended missing-marker assertion.
+- The ID-digest fixture omitted underscores from the authorized IDs (`wc_001` through `wc_012`), so its computed digest did not match the authoring ledger.
+
+This records only test-fixture errors. Challenge query text was not read for this test run.

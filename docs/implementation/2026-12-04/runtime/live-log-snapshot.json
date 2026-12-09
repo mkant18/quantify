@@ -1,0 +1,25 @@
+{
+  "scope": "Frozen copies of live viewer/API logs before evidence commit; original logs remain active and excluded from Git.",
+  "files": {
+    "admission-frozen-01/stdout.log": {
+      "snapshot": "admission-frozen-01/stdout.snapshot.log",
+      "sha256": "1873d29199a7a7397f94cf2b47d7daef80aac804907575c3343f9b97f3e41c11",
+      "bytes": 316
+    },
+    "admission-frozen-01/stderr.log": {
+      "snapshot": "admission-frozen-01/stderr.snapshot.log",
+      "sha256": "7b3fa258aeb66435bcbd32707db25bbf508679b5a45e2aad31cd2a1da067242b",
+      "bytes": 1051
+    },
+    "viewer-frozen-01/web-out.log": {
+      "snapshot": "viewer-frozen-01/web-out.snapshot.log",
+      "sha256": "50527d398c6536cd49f5e764eeb70caa993a5066ed463af589078cb69d3c98db",
+      "bytes": 337
+    },
+    "viewer-frozen-01/web-error.log": {
+      "snapshot": "viewer-frozen-01/web-error.snapshot.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  }
+}

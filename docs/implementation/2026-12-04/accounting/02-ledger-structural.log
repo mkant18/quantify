@@ -1,0 +1,14 @@
+................................................F.......                 [100%]
+================================== FAILURES ===================================
+____________________________ test_run_has_a_trace _____________________________
+
+    def test_run_has_a_trace():
+        with spend.run("/score") as r:
+>           assert isinstance(r.trace, trace.Trace) and r.rows() == []
+                                                        ^^^^^^
+E           AttributeError: 'Run' object has no attribute 'rows'
+
+pipeline\tests\test_trace.py:178: AttributeError
+=========================== short test summary info ===========================
+FAILED pipeline/tests/test_trace.py::test_run_has_a_trace - AttributeError: '...
+1 failed, 55 passed in 6.09s

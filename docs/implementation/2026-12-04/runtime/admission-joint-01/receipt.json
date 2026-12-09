@@ -1,0 +1,6 @@
+{
+  "candidate": "df7fd00e66e747027f5a657656754d2905daafd6",
+  "manifest_sha256": "4199d19b1e40ce26fc7702970057267e497e80652035424ce70c3f595749e979",
+  "policy": "qwen_joint",
+  "port": 8877
+}

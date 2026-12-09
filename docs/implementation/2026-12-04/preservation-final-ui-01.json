@@ -1,0 +1,12 @@
+{
+  "application_commit": "162c048f3f6f65d2341956caa7d8e2b65b0ce3ae",
+  "preserved_artifact_count": 241,
+  "changed_or_missing_artifacts": [],
+  "changed_or_missing_frozen_source": [],
+  "expected_prepared_source_head": "b14f84df01f4e76a14a02f46668fac80ae9013dc",
+  "observed_prepared_source_head": "b14f84df01f4e76a14a02f46668fac80ae9013dc",
+  "hash_only": true,
+  "reserved_contents_opened": false,
+  "consumed_campaigns_rerun": false,
+  "passed": true
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "created_date": "2026-12-04",
+  "scope": "Read-only host, interpreter and cache metadata. No weights loaded, inference, data/custody opened, installs or downloads.",
+  "hardware": {
+    "cpu": "AMD Ryzen 7 7800X3D",
+    "cores": 8,
+    "logical_processors": 16,
+    "ram_bytes": 68293480448,
+    "gpu": "NVIDIA GeForce RTX 4080 SUPER",
+    "vram_mib": 16376,
+    "gpu_runtime_probe": {
+      "current_global_python": "C:\\Python314\\python.exe",
+      "torch": "2.11.0+cu130",
+      "cuda_available": true,
+      "cuda_version": "13.0",
+      "device_count": 1,
+      "device_memory_bytes": 17170956288,
+      "allocated_bytes_at_probe": 0,
+      "onnxruntime": false,
+      "gliner2_package": false
+    },
+    "nvidia_smi_samples": {
+      "utilization_percent": [
+        95,
+        5,
+        13
+      ],
+      "memory_used_mib": [
+        7812,
+        7752,
+        7773
+      ],
+      "memory_free_mib": [
+        8234,
+        8294,
+        8273
+      ],
+      "interpretation": "GPU activity and free VRAM vary across samples; many desktop graphics processes are present, memory cannot be attributed per process from available query."
+    },
+    "project_venv_probe": {
+      "python": "M:/Coding_Projects/quantify/.venv/Scripts/python.exe",
+      "torch": "2.14.1+cu126",
+      "cuda_available": true,
+      "cuda_version": "12.6",
+      "device_count": 1,
+      "device": "NVIDIA GeForce RTX 4080 SUPER",
+      "compute_capability": "8.9",
+      "device_total_bytes": 17170956288,
+      "cuda_mem_get_info_free_bytes": 15792603136,
+      "cuda_mem_get_info_total_bytes": 17170956288,
+      "allocated_bytes_at_probe": 0,
+      "gliner2_version": "2.2.0",
+      "onnxruntime": false
+    },
+    "memory_comparison": "Project PyTorch reported 14.7 GiB free, while nvidia-smi sampled 8.1-8.3 GiB free in contemporaneous checks. Use nvidia-smi for conservative system headroom until discrepancy is resolved."
+  },
+  "environment_discrepancy": {
+    "prior_inventory": "docs/implementation/2026-12-04/next-policy/local-capability.json reports torch 2.14.1+cu126, transformers 5.25.0, gliner2 2.2.0",
+    "current_probe": "Global Python 3.14 sees torch 2.11.0+cu130; GLiNER2 and ONNX Runtime are absent. No worktree .venv/Scripts/python.exe was present at expected path.",
+    "consequence": "The named project venv matches the prior inventory and supports CUDA; the PATH global interpreter does not. Use the named project venv for any future benchmark.",
+    "project_runtime_confirmed": true
+  },
+  "cached_artifacts": {
+    "gliner2": {
+      "repo": "fastino/gliner2-base-v1",
+      "weight_blob_bytes": 833938108,
+      "config_evidence": "DeBERTa-v3-base encoder, max_position_embeddings=512, model max span width 8",
+      "availability": "Weight blob is present in the shared HF cache, but current Python lacks gliner2 package."
+    },
+    "qwen3_1_7b": {
+      "repo": "Qwen/Qwen3-1.7B",
+      "cached_file_total_bytes": 4079423234,
+      "note": "Prior inventory recorded complete required files. No load."
+    },
+    "nuextract_2b": {
+      "repo": "numind/NuExtract-2.0-2B",
+      "cached_file_total_bytes": 4433941869,
+      "note": "Prior inventory recorded complete required files. No load."
+    }
+  },
+  "decision_relevant_assessment": {
+    "fastest_discriminative_candidate": "Native GLiNER2 2.2.0 relation extraction on CUDA is a plausible fastest discriminative path: its installed API predicts named head/tail relations, can return spans, and batches multiple pairs. The cached 0.834 GB model is present. It is not benchmarked or evaluated for Quantify relation quality.",
+    "grounded_generation_fallback": "Qwen3-1.7B structured generation can express relational slots and evidence quotes but likely has more token-generation latency than span extraction; GPU mixed precision is hardware-feasible in principle, not yet benchmarked.",
+    "excluded": "Do not use existing reranker similarity/logits as compatibility labels: they have no source-span output and are not the requested discriminative evidence.",
+    "verdict": "Project runtime and CUDA qualify technically; GLiNER2 package and weights are available. GPU headroom is inconsistent between PyTorch and nvidia-smi, so no reliable capacity/latency claim. The 512 config value is not a hard context cutoff; full-context behavior above 512 still requires a successful probe, within the preregistered engineering ceiling."
+  },
+  "evidence": [
+    "docs/implementation/2026-12-04/next-policy/local-capability.json",
+    "pipeline/models/extract_local.py",
+    "pipeline/models/encoder_onnx.py",
+    "pyproject.toml",
+    "docs/implementation/2026-12-04/fast-policy/span-relation-prereg-01.md"
+  ],
+  "native_gliner2_interface": {
+    "extract_relations": "text + named relation_types; include_spans, max_len, overlap_policy controls",
+    "batch_extract_relations": "texts + relation_types; batch_size default 8; same span/context controls",
+    "schema_shape": "Each relation type maps to head and tail fields; include_spans can expose evidence offsets.",
+    "package_location": "M:/Coding_Projects/quantify/.venv/Lib/site-packages/gliner2",
+    "source_files": [
+      "gliner2/inference/engine.py",
+      "gliner2/inference/schema.py",
+      "gliner2/processor.py"
+    ],
+    "behavior_caveat": "Native API surface is confirmed from installed source, not model quality or task-specific training."
+  },
+  "tokenizer_coverage": {
+    "method": "Transformers AutoTokenizer loaded only the cached tokenizer; GLiNER2 SchemaTransformer built synthetic inference input IDs. No model object/weights.",
+    "synthetic_schema": "6 entity labels with descriptions and 5 relation labels with descriptions",
+    "encoder_max_position_embeddings": 512,
+    "combined_input_id_lengths_by_synthetic_word_count": {
+      "80": 249,
+      "160": 341,
+      "240": 421,
+      "320": 517,
+      "400": 613
+    },
+    "max_len_semantics": "max_len limits word-split source text before schema encoding; combined input ID lengths include schema and special tokens. It can exceed 512 without source truncation, but behavior/quality above 512 is unqualified.",
+    "policy": "Count complete tokenized input per pair. Astra preregisters a 2048-token engineering ceiling; actual permitted length is at most the largest successful full-context probe. Above 512, report quality uncertainty separately. A generic long-text chunker may miss relations whose endpoints lie in separate chunks.",
+    "position_interpretation": "Astra inspected the installed DeBERTa attention: position_biased_input=false, relative position indices clamp; 512 is not an absolute-position hard cutoff and does not itself truncate source. Lengths above 512 remain quality-uncertain until a successful full-context probe."
+  }
+}

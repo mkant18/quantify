@@ -1,0 +1,49 @@
+{
+  "scope": "paired exposed development/validation; not fresh independent evidence",
+  "protected_fields": [
+    "matched",
+    "pattern_id",
+    "clause_type",
+    "rate",
+    "severity",
+    "caveats",
+    "covariates_adjusted",
+    "sources",
+    "matching_method",
+    "encoder_classification",
+    "verification",
+    "unusual_wording",
+    "exemplar",
+    "similarity",
+    "margin",
+    "alternatives",
+    "model_run"
+  ],
+  "lookup_projection": "entire response excluding trace/spend/plain rendering",
+  "checked_runs": [
+    {
+      "run": "dispatch-dev-01",
+      "paired_requests": 531,
+      "unique_inputs": 95,
+      "raw_sha256": {
+        "baseline": "9e1b1e6e5ddefe901f9609649812d443209dd7b06b4b4625c012e3c8675d4fd1",
+        "candidate": "9332c328a12d9495463f3e60e5e9271bb59c941a19479f50a8dcee912ad945ea"
+      },
+      "nonzero_lane_gains": []
+    },
+    {
+      "run": "dispatch-val-01",
+      "paired_requests": 156,
+      "unique_inputs": 28,
+      "raw_sha256": {
+        "baseline": "99e74e1e5e6e8c5154a3589ec856950a53cfbdba6d083db467a58a0d3a161d55",
+        "candidate": "3ce83994a895a38a8b5706cb5e68206b183930521b5c06452f656e344c46344f"
+      },
+      "nonzero_lane_gains": []
+    }
+  ],
+  "differences": [],
+  "new_safety_errors": [],
+  "score_changes": [],
+  "passed": true
+}

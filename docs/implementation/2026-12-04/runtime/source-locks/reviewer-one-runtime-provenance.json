@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "lock_id": "runtime-provenance-review-one-v1",
+  "reviewer": "source_reviewer_one",
+  "scope": "metadata-only provenance for the already-charged runtime-only whole agreement; no semantic review",
+  "archive_path": "M:/Coding_Projects/quantify/data/raw/cuad/data.zip",
+  "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+  "archive_member": "CUADv1.json",
+  "record_title": "GAINSCOINC_01_21_2010-EX-10.41-SPONSORSHIP AGREEMENT",
+  "record_paragraph_count": 1,
+  "record_context_characters": 15696,
+  "record_context_utf8_sha256": "c9c939c124076c8aeec0cbdf6f0cd6f3328a1c3ce5f1afe90d11449172122a4c",
+  "record_context_offsets": {"char_start":0,"char_end":15696},
+  "official_sec_exhibit_url": "https://www.sec.gov/Archives/edgar/data/786344/000119312510009727/dex1041.htm",
+  "official_sec_filing_url": "https://www.sec.gov/Archives/edgar/data/786344/000119312510009727/d8k.htm",
+  "source_identity": "Exhibit 10.41 Sponsorship Agreement effective Jan. 1, 2010 between Stallings Capital Group Consultants, Ltd. dba Bob Stallings Racing and GAINSCO, Inc.; Form 8-K filed Jan. 21, 2010 indexes the attached exhibit.",
+  "hash_method": "SHA-256 over parsed CUAD context string UTF-8 bytes; no normalization or separators",
+  "result": "record title, agreement date, parties, context length and hash match the pre-loss custodian metadata handoff and official SEC exhibit identity",
+  "semantics": "unknown/quarantined; no relevance or legal judgment"
+}

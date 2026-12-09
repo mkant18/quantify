@@ -1,0 +1,25 @@
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'Qwen/Qwen3-Embedding-0.6B'.
+
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]
+Loading weights:  19%|#9        | 60/310 [00:00<00:00, 593.65it/s]
+Loading weights:  39%|###8      | 120/310 [00:00<00:00, 573.37it/s]
+Loading weights:  60%|#####9    | 185/310 [00:00<00:00, 603.16it/s]
+Loading weights:  81%|########  | 251/310 [00:00<00:00, 609.98it/s]
+Loading weights: 100%|##########| 310/310 [00:00<00:00, 620.40it/s]
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights:  35%|###4      | 70/201 [00:00<00:00, 680.90it/s]
+Loading weights: 100%|##########| 201/201 [00:00<00:00, 1219.46it/s]
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'Qwen/Qwen3-Embedding-0.6B'.
+
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]
+Loading weights:  24%|##4       | 75/310 [00:00<00:00, 707.49it/s]
+Loading weights:  48%|####7     | 148/310 [00:00<00:00, 704.01it/s]
+Loading weights:  71%|#######   | 219/310 [00:00<00:00, 697.49it/s]
+Loading weights:  93%|#########3| 289/310 [00:00<00:00, 669.04it/s]
+Loading weights: 100%|##########| 310/310 [00:00<00:00, 689.84it/s]
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights:  29%|##8       | 58/201 [00:00<00:00, 566.49it/s]
+Loading weights: 100%|##########| 201/201 [00:00<00:00, 1634.45it/s]
+Saved paired wording evaluation to M:\Coding_Projects\quantify\.worktrees\wording-retrieval\docs\evidence\2026-12-04-wording\paired-extra-v2.json; rows=3

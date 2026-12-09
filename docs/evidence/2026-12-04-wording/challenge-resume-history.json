@@ -1,0 +1,26 @@
+{
+  "challenge_requests_previously_sent": 0,
+  "changed_evaluator_files": [
+    "eval/test_wording_eval.py",
+    "eval/wording_eval.py"
+  ],
+  "dataset_sha256": "5709e0e5e9370f7897a900c44e49272cfe9fc9e50a3ee87aaa9f8b79dce33d20",
+  "event": "verifier-only resume after pre-request ID-digest failure",
+  "overlay_sha256": "bf9e0f6f15acdda11105b0ee31d5916f9b15620cbb6571bb75fc553f7f5d678b",
+  "preserved_candidate_head": "e355a47e1e3d955f1c6fba1df1efa2765581ead7",
+  "preserved_candidate_source_sha256": "db7fb366e30654240e6bc9585b12c59182503818f20c6b55ac123f56e2f40304",
+  "previous_arm_markers_absent": true,
+  "previous_attempts_empty": true,
+  "previous_attempts_path": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\docs\\evidence\\2026-12-04-wording\\paired-challenge-attempts",
+  "previous_evaluator_sha256": "5741bb340b30f44de1b7c430a6021f2d0252c5e09e2ce18141bb966bd96277ac",
+  "previous_lock_path": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\docs\\evidence\\2026-12-04-wording\\challenge-lock.json",
+  "previous_lock_sha256": "51b414bbcb31e4f131036484859e2a8636cff1d4c289a73ef1bdec80693b1820",
+  "previous_marker": {
+    "lock_sha256": "78a483ea0156640520912e3108c1d7f51db8a1e135322c57b05dec85cd1e812e",
+    "queries_sha256": "5709e0e5e9370f7897a900c44e49272cfe9fc9e50a3ee87aaa9f8b79dce33d20"
+  },
+  "previous_marker_path": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval\\docs\\evidence\\2026-12-04-wording\\challenge.started",
+  "previous_marker_sha256": "7a5029463f6670d27ec435e3b7f939f25cab1390a048621d7f16285497a04e5e",
+  "repaired_evaluator_sha256": "bb85c43d9053e7de32b64a0d6776a1b1123db64eb39638418ef89624bce258c0",
+  "schema_version": 1
+}

@@ -1,0 +1,5 @@
+{
+  "ProcessId": 38472,
+  "ParentProcessId": 94512,
+  "CommandLine": "\"C:\\Users\\micha\\AppData\\Roaming\\uv\\python\\cpython-3.13-windows-x86_64-none\\python.exe\"  -B -m eval.implementation_server --manifest \"M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runs\\runtime-frozen-admission-01\\manifest.json\" --port 8877 --receipt \"M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runtime\\admission-frozen-01\\receipt.json\""
+}

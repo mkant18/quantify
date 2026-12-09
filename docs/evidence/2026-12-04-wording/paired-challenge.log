@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "M:\Coding_Projects\quantify\.worktrees\wording-retrieval\eval\wording_eval.py", line 758, in <module>
+    main()
+    ~~~~^^
+  File "M:\Coding_Projects\quantify\.worktrees\wording-retrieval\eval\wording_eval.py", line 754, in main
+    run(args)
+    ~~~^^^^^^
+  File "M:\Coding_Projects\quantify\.worktrees\wording-retrieval\eval\wording_eval.py", line 639, in run
+    query_sha, overlay_sha, examples, exclusions = _read_queries(
+                                                   ~~~~~~~~~~~~~^
+        Path(args.queries), overlay_path, split)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "M:\Coding_Projects\quantify\.worktrees\wording-retrieval\eval\wording_eval.py", line 212, in _read_queries
+    raise ValueError("Challenge query IDs differ from the authorized reserved set")
+ValueError: Challenge query IDs differ from the authorized reserved set

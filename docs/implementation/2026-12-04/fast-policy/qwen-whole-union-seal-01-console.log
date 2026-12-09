@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "M:\Coding_Projects\quantify\.worktrees\substantial-improvement\eval\implementation_qwen_decoder.py", line 378, in <module>
+    main()
+    ~~~~^^
+  File "M:\Coding_Projects\quantify\.worktrees\substantial-improvement\eval\implementation_qwen_decoder.py", line 372, in main
+    seal(folder)
+    ~~~~^^^^^^^^
+  File "M:\Coding_Projects\quantify\.worktrees\substantial-improvement\eval\implementation_qwen_decoder.py", line 138, in seal
+    folder.mkdir(exist_ok=False)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\micha\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [WinError 183] Cannot create a file when that file already exists: 'M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runs\\qwen-whole-union-seal-01'

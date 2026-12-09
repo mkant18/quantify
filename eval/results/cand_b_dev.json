@@ -1,0 +1,2980 @@
+{
+  "split": "dev",
+  "tag": "cand_b",
+  "summary": {
+    "split": "dev",
+    "tag": "cand_b",
+    "total_examples": 100,
+    "independent_groups": 39,
+    "clause_typing_embedding": {
+      "demo_positives_n": 28,
+      "demo_positives_exact_type_tp": 21,
+      "demo_positives_recall": 0.75,
+      "demo_positives_wilson_95": [
+        0.5664,
+        0.8732
+      ],
+      "pure_abstain_n": 26,
+      "pure_abstain_correct": 26,
+      "pure_false_flags": 0,
+      "pure_abstain_acc": 1.0,
+      "force_majeure_n": 3,
+      "force_majeure_abstain_ok": 3
+    },
+    "fallbacks": {
+      "type_only_demo_tp": 0,
+      "type_only_demo_n": 0,
+      "keyword_demo_tp": 0,
+      "keyword_demo_n": 0,
+      "keyword_abstain_false_flags": 0,
+      "keyword_abstain_n": 0
+    },
+    "precedent_retrieval": {
+      "published_n": 10,
+      "published_hits": 10,
+      "published_recall": 1.0,
+      "published_wilson_95": [
+        0.7225,
+        1.0
+      ],
+      "relationship_distinction_ok": 10,
+      "rejected_withheld_n": 5,
+      "rejected_withheld_false_positives": 0
+    },
+    "contract_evidence": {
+      "verified_n": 5,
+      "verified_ok": 4,
+      "non_verified_n": 8,
+      "non_verified_ok": 8
+    },
+    "latency_avg_ms": 88.0,
+    "total_spend_usd": 0.0
+  },
+  "examples": [
+    {
+      "id": "ex_001",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:35",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Cap On Liability",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Cap On Liability",
+        "abstain_reason": null,
+        "similarity": 0.837,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.942,
+        "precedent_case_keys": [
+          "metropolitan-life-v-noble-lowndes-1994"
+        ],
+        "plain_headline": "Cap on liability"
+      },
+      "fallbacks": null,
+      "latency_ms": 656.1,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_002",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:39",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Cap On Liability",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Cap On Liability",
+        "abstain_reason": null,
+        "similarity": 0.782,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.648,
+        "precedent_case_keys": [],
+        "plain_headline": "Cap on liability"
+      },
+      "fallbacks": null,
+      "latency_ms": 100.6,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_004",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:85",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Cap On Liability",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Cap On Liability",
+        "abstain_reason": null,
+        "similarity": 0.857,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.924,
+        "precedent_case_keys": [
+          "metropolitan-life-v-noble-lowndes-1994"
+        ],
+        "plain_headline": "Cap on liability"
+      },
+      "fallbacks": null,
+      "latency_ms": 132.4,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_005",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:88",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Cap On Liability",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Uncapped Liability",
+        "abstain_reason": null,
+        "similarity": 0.825,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.527,
+        "precedent_case_keys": [
+          "sommer-v-federal-signal-1992"
+        ],
+        "plain_headline": "Uncapped liability"
+      },
+      "fallbacks": null,
+      "latency_ms": 112.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_007",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:97",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Cap On Liability",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Uncapped Liability",
+        "abstain_reason": null,
+        "similarity": 0.85,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.581,
+        "precedent_case_keys": [
+          "sommer-v-federal-signal-1992"
+        ],
+        "plain_headline": "Uncapped liability"
+      },
+      "fallbacks": null,
+      "latency_ms": 98.5,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_017",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:17",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Termination For Convenience",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Termination For Convenience",
+        "abstain_reason": null,
+        "similarity": 0.823,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.959,
+        "precedent_case_keys": [],
+        "plain_headline": "Termination for convenience"
+      },
+      "fallbacks": null,
+      "latency_ms": 105.9,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_018",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:35",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Termination For Convenience",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Termination For Convenience",
+        "abstain_reason": null,
+        "similarity": 0.813,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.958,
+        "precedent_case_keys": [],
+        "plain_headline": "Termination for convenience"
+      },
+      "fallbacks": null,
+      "latency_ms": 93.8,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_019",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:39",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Termination For Convenience",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Liquidated Damages",
+        "abstain_reason": null,
+        "similarity": 0.791,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.806,
+        "precedent_case_keys": [],
+        "plain_headline": "Liquidated damages"
+      },
+      "fallbacks": null,
+      "latency_ms": 84.5,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_022",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:85",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Termination For Convenience",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Termination For Convenience",
+        "abstain_reason": null,
+        "similarity": 0.83,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.957,
+        "precedent_case_keys": [],
+        "plain_headline": "Termination for convenience"
+      },
+      "fallbacks": null,
+      "latency_ms": 99.1,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_023",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:88",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Termination For Convenience",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Termination For Convenience",
+        "abstain_reason": null,
+        "similarity": 0.907,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.959,
+        "precedent_case_keys": [],
+        "plain_headline": "Termination for convenience"
+      },
+      "fallbacks": null,
+      "latency_ms": 112.5,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_025",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "analogous_comp_12",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Non-Compete",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Non-Compete",
+        "abstain_reason": null,
+        "similarity": 0.879,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.72,
+        "precedent_case_keys": [],
+        "plain_headline": "Non-compete"
+      },
+      "fallbacks": null,
+      "latency_ms": 92.5,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_026",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:35",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Non-Compete",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Non-Compete",
+        "abstain_reason": null,
+        "similarity": 0.635,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.486,
+        "precedent_case_keys": [],
+        "plain_headline": "Non-compete"
+      },
+      "fallbacks": null,
+      "latency_ms": 108.1,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_027",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:39",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Non-Compete",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Non-Compete",
+        "abstain_reason": null,
+        "similarity": 0.67,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.879,
+        "precedent_case_keys": [],
+        "plain_headline": "Non-compete"
+      },
+      "fallbacks": null,
+      "latency_ms": 111.4,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_032",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:170",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Non-Compete",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 97.8,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_033",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:5",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Exclusivity",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Exclusivity",
+        "abstain_reason": null,
+        "similarity": 0.886,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.889,
+        "precedent_case_keys": [],
+        "plain_headline": "Exclusivity"
+      },
+      "fallbacks": null,
+      "latency_ms": 114.7,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_034",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "analogous_comp_12",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Exclusivity",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Exclusivity",
+        "abstain_reason": null,
+        "similarity": 0.774,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.65,
+        "precedent_case_keys": [
+          "wood-v-duff-gordon-1917"
+        ],
+        "plain_headline": "Exclusivity"
+      },
+      "fallbacks": null,
+      "latency_ms": 83.9,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_035",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:23",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Exclusivity",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Exclusivity",
+        "abstain_reason": null,
+        "similarity": 0.795,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.646,
+        "precedent_case_keys": [],
+        "plain_headline": "Exclusivity"
+      },
+      "fallbacks": null,
+      "latency_ms": 87.8,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_036",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:88",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Exclusivity",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 125.4,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_038",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:97",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Exclusivity",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Exclusivity",
+        "abstain_reason": null,
+        "similarity": 0.913,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.903,
+        "precedent_case_keys": [],
+        "plain_headline": "Exclusivity"
+      },
+      "fallbacks": null,
+      "latency_ms": 86.5,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_041",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:35",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Liquidated Damages",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Liquidated Damages",
+        "abstain_reason": null,
+        "similarity": 0.697,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.817,
+        "precedent_case_keys": [],
+        "plain_headline": "Liquidated damages"
+      },
+      "fallbacks": null,
+      "latency_ms": 123.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_042",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:39",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Liquidated Damages",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Liquidated Damages",
+        "abstain_reason": null,
+        "similarity": 0.74,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.829,
+        "precedent_case_keys": [],
+        "plain_headline": "Liquidated damages"
+      },
+      "fallbacks": null,
+      "latency_ms": 87.8,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_045",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:170",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Liquidated Damages",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Liquidated Damages",
+        "abstain_reason": null,
+        "similarity": 0.682,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.314,
+        "precedent_case_keys": [],
+        "plain_headline": "Liquidated damages"
+      },
+      "fallbacks": null,
+      "latency_ms": 121.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_048",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:193",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Liquidated Damages",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Change Of Control",
+        "abstain_reason": null,
+        "similarity": 0.561,
+        "unusual_wording": true,
+        "matching_method": "embedding",
+        "encoder_score": 0.376,
+        "precedent_case_keys": [],
+        "plain_headline": "Change of control"
+      },
+      "fallbacks": null,
+      "latency_ms": 131.8,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_049",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:35",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Change Of Control",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 109.7,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_051",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:88",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Change Of Control",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Change Of Control",
+        "abstain_reason": null,
+        "similarity": 0.946,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.92,
+        "precedent_case_keys": [],
+        "plain_headline": "Change of control"
+      },
+      "fallbacks": null,
+      "latency_ms": 126.8,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_053",
+      "task": "clause_typing_and_matching",
+      "subtask": "demo_type_positive",
+      "group_id": "cuad_contract:95",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Change Of Control",
+        "in_demo_types": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Change Of Control",
+        "abstain_reason": null,
+        "similarity": 0.614,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.331,
+        "precedent_case_keys": [],
+        "plain_headline": "Change of control"
+      },
+      "fallbacks": null,
+      "latency_ms": 131.8,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_057",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:5",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Anti-Assignment",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Change Of Control",
+        "abstain_reason": null,
+        "similarity": 0.662,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.639,
+        "precedent_case_keys": [],
+        "plain_headline": "Change of control"
+      },
+      "fallbacks": null,
+      "latency_ms": 110.8,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_058",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "analogous_comp_12",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Anti-Assignment",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 98.4,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_060",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:5",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Minimum Commitment",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 88.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_061",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "analogous_comp_12",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Minimum Commitment",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 87.9,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_062",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:35",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Minimum Commitment",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 84.1,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_063",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:5",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Warranty Duration",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 95.9,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_064",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:7",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Warranty Duration",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 99.9,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_066",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:35",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Non-Transferable License",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 104.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_068",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:88",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Non-Transferable License",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 92.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_069",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:5",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Rofr/Rofo/Rofn",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Exclusivity",
+        "abstain_reason": null,
+        "similarity": 0.771,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.568,
+        "precedent_case_keys": [],
+        "plain_headline": "Exclusivity"
+      },
+      "fallbacks": null,
+      "latency_ms": 85.6,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_070",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:35",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Rofr/Rofo/Rofn",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 82.3,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_072",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:17",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Revenue/Profit Sharing",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 103.9,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_074",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:23",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Revenue/Profit Sharing",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 92.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_075",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:5",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Renewal Term",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Termination For Convenience",
+        "abstain_reason": null,
+        "similarity": 0.629,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.688,
+        "precedent_case_keys": [],
+        "plain_headline": "Termination for convenience"
+      },
+      "fallbacks": null,
+      "latency_ms": 90.1,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_077",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:35",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Renewal Term",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 85.8,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_078",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:5",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Post-Termination Services",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 91.9,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_079",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:35",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Post-Termination Services",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 84.1,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_080",
+      "task": "clause_typing_and_matching",
+      "subtask": "analogous_non_demo_positive",
+      "group_id": "cuad_contract:39",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Post-Termination Services",
+        "in_demo_types": false,
+        "precedent_eligible": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 84.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_081",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "severability",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 83.9,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_082",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "severability",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 88.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_083",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "severability",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 116.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_084",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "entire_agreement",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 87.8,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_085",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "entire_agreement",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "low_encoder_confidence",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 44.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_086",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "entire_agreement",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 88.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_087",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "notices",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 91.9,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_088",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "notices",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "low_encoder_confidence",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 43.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_089",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "notices",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 84.9,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_090",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "waiver",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "waiver_boilerplate_guard",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 93.5,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_091",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "waiver",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "waiver_boilerplate_guard",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 95.4,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_092",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "waiver",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 83.2,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_093",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "headings",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 96.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_094",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_boilerplate_abstain",
+      "group_id": "alea_contract:1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "headings",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 87.8,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_095",
+      "task": "clause_typing_and_matching",
+      "subtask": "out_of_scope_cuad_abstain",
+      "group_id": "cuad_contract:5",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Governing Law",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 92.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_096",
+      "task": "clause_typing_and_matching",
+      "subtask": "out_of_scope_cuad_abstain",
+      "group_id": "cuad_contract:7",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Governing Law",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 84.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_097",
+      "task": "clause_typing_and_matching",
+      "subtask": "out_of_scope_cuad_abstain",
+      "group_id": "analogous_comp_12",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Governing Law",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 87.9,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_098",
+      "task": "clause_typing_and_matching",
+      "subtask": "out_of_scope_cuad_abstain",
+      "group_id": "cuad_contract:7",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Parties",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 83.9,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_099",
+      "task": "clause_typing_and_matching",
+      "subtask": "out_of_scope_cuad_abstain",
+      "group_id": "cuad_contract:23",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Parties",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "low_encoder_confidence",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 51.8,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_100",
+      "task": "clause_typing_and_matching",
+      "subtask": "out_of_scope_cuad_abstain",
+      "group_id": "cuad_contract:35",
+      "expected": {
+        "should_flag": false,
+        "clause_type": "Parties",
+        "in_demo_types": false
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "low_encoder_confidence",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 42.7,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_101",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_12",
+      "expected": {
+        "clause_type": "Exclusivity",
+        "expected_case_keys": [
+          "wood-v-duff-gordon-1917"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Exclusivity",
+        "precedent_case_keys": [
+          "wood-v-duff-gordon-1917"
+        ],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 95.3,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_102",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_12",
+      "expected": {
+        "clause_type": "Exclusivity",
+        "expected_case_keys": [
+          "wood-v-duff-gordon-1917"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Exclusivity",
+        "precedent_case_keys": [
+          "wood-v-duff-gordon-1917"
+        ],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 87.7,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_107",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_7",
+      "expected": {
+        "clause_type": "Cap On Liability",
+        "expected_case_keys": [
+          "metropolitan-life-v-noble-lowndes-1994"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Cap On Liability",
+        "precedent_case_keys": [
+          "metropolitan-life-v-noble-lowndes-1994"
+        ],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 84.5,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_111",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_5",
+      "expected": {
+        "clause_type": "Minimum Commitment",
+        "expected_case_keys": [
+          "kamco-supply-v-on-the-right-track-2017"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "precedent_case_keys": [
+          "kamco-supply-v-on-the-right-track-2017"
+        ],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 98.3,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_112",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_5",
+      "expected": {
+        "clause_type": "Uncapped Liability",
+        "expected_case_keys": [
+          "sommer-v-federal-signal-1992"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Uncapped Liability",
+        "precedent_case_keys": [
+          "sommer-v-federal-signal-1992"
+        ],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 88.6,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_113",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_3",
+      "expected": {
+        "clause_type": "Anti-Assignment",
+        "expected_case_keys": [
+          "vernor-autodesk-software-copy-ownership"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "precedent_case_keys": [
+          "cincom-novelis-software-license-merger",
+          "vernor-autodesk-software-copy-ownership"
+        ],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 86.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_114",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_3",
+      "expected": {
+        "clause_type": "Non-Transferable License",
+        "expected_case_keys": [
+          "cincom-novelis-software-license-merger"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "precedent_case_keys": [
+          "cincom-novelis-software-license-merger",
+          "vernor-autodesk-software-copy-ownership"
+        ],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 99.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_115",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_3",
+      "expected": {
+        "clause_type": "Warranty Duration",
+        "expected_case_keys": [
+          "landsman-packing-v-continental-can-1989"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "precedent_case_keys": [
+          "landsman-packing-v-continental-can-1989"
+        ],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 81.8,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_117",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_2",
+      "expected": {
+        "clause_type": "Post-Termination Services",
+        "expected_case_keys": [
+          "brown-v-cara-2005"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "precedent_case_keys": [
+          "brown-v-cara-2005"
+        ],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 97.7,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_118",
+      "task": "precedent_retrieval",
+      "subtask": "published_analogy",
+      "group_id": "analogous_comp_9",
+      "expected": {
+        "clause_type": "Rofr/Rofo/Rofn",
+        "expected_case_keys": [
+          "rolland-rang-v-valleau-1999"
+        ],
+        "relationship": "analogous_different_agreement",
+        "must_distinguish_different_agreement": true
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "precedent_case_keys": [
+          "rolland-rang-v-valleau-1999"
+        ],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 96.5,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_120",
+      "task": "precedent_retrieval",
+      "subtask": "rejected_or_withheld_analogy",
+      "group_id": "analogous_comp_7",
+      "expected": {
+        "clause_type": "Cap On Liability",
+        "forbidden_case_keys": [
+          "metropolitan-life-v-noble-lowndes-1994"
+        ]
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Uncapped Liability",
+        "precedent_case_keys": [],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 92.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_122",
+      "task": "precedent_retrieval",
+      "subtask": "rejected_or_withheld_analogy",
+      "group_id": "analogous_comp_5",
+      "expected": {
+        "clause_type": "Minimum Commitment",
+        "forbidden_case_keys": [
+          "kamco-supply-v-on-the-right-track-2017"
+        ]
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "precedent_case_keys": [],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 99.7,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_123",
+      "task": "precedent_retrieval",
+      "subtask": "rejected_or_withheld_analogy",
+      "group_id": "analogous_comp_3",
+      "expected": {
+        "clause_type": "Non-Transferable License",
+        "forbidden_case_keys": [
+          "mdy-blizzard-license-scope-software-terms",
+          "vernor-autodesk-software-copy-ownership"
+        ]
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "precedent_case_keys": [],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 95.9,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_124",
+      "task": "precedent_retrieval",
+      "subtask": "rejected_or_withheld_analogy",
+      "group_id": "analogous_comp_3",
+      "expected": {
+        "clause_type": "Non-Transferable License",
+        "forbidden_case_keys": [
+          "mdy-blizzard-license-scope-software-terms"
+        ]
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "precedent_case_keys": [
+          "cincom-novelis-software-license-merger",
+          "vernor-autodesk-software-copy-ownership"
+        ],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 92.4,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_125",
+      "task": "precedent_retrieval",
+      "subtask": "rejected_or_withheld_analogy",
+      "group_id": "analogous_comp_9",
+      "expected": {
+        "clause_type": "Rofr/Rofo/Rofn",
+        "forbidden_case_keys": [
+          "rolland-rang-v-valleau-1999"
+        ]
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "precedent_case_keys": [],
+        "relationship_distinction_ok": true
+      },
+      "latency_ms": 100.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_126",
+      "task": "contract_evidence_distinction",
+      "subtask": "verified_exact_contract",
+      "group_id": "exact_contract:26",
+      "expected": {
+        "verified_match": true,
+        "relationships": [
+          "bankruptcy_administration"
+        ]
+      },
+      "output": {
+        "contract_id": 26,
+        "status": "verified_exact_contract",
+        "verified_match": true,
+        "relationships": [
+          "bankruptcy_administration"
+        ],
+        "cases": [
+          {
+            "dispute_id": 2522740,
+            "court": "U.S. Bankruptcy Court for the District of Delaware",
+            "docket": "18-10248-MFW",
+            "amounts": [],
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/878079/000095014218001037/eh1800625_8k.htm",
+                "kind": "sec_filing",
+                "title": "Bon-Ton Stores Form 8-K, April 20, 2018",
+                "local_path": null,
+                "accessed_at": "2026-12-03"
+              }
+            ],
+            "case_name": "In re The Bon-Ton Stores, Inc., et al.",
+            "docket_url": "https://cases.primeclerk.com/bonton/",
+            "filed_date": "2018-02-04",
+            "limitations": [
+              "Transaction figures excluded because units were not verified and sale consideration is not recovery.",
+              "No breach judgment, judicial reasoning on a drafting defect, or final damages/payment recovery identified.",
+              "Approval order not separately downloaded; court-stamped source contract and SEC report establish identity and reported approval."
+            ],
+            "source_urls": [
+              "https://www.sec.gov/Archives/edgar/data/1464790/000161577418003481/s109980_10q.htm",
+              "https://www.sec.gov/Archives/edgar/data/878079/000095014218001037/eh1800625_8k.htm"
+            ],
+            "clause_links": [],
+            "match_status": "verified",
+            "relationship": "bankruptcy_administration",
+            "decision_date": "2018-04-18",
+            "agreement_scope": "exact_agreement",
+            "proceeding_kind": "bankruptcy_contract_administration",
+            "decision_summary": "Contract was created and approved within Chapter 11 liquidation. This is a court-proceeding link, not proof that contract wording caused litigation or loss.",
+            "judicial_language": [],
+            "procedural_status": "Bankruptcy administration: approval of agency transaction April 18, execution April 19. Case commenced February 4 2018 before the agreement; no ensuing bilateral breach litigation established.",
+            "docket_verification": "court_filing_and_issuer_disclosure",
+            "final_amount_status": "unknown",
+            "contract_match_evidence": "CUAD source carries court stamp 18-10248-MFW Doc 632-1 filed April 18 2018 and exact April 18 Agency Agreement counterparties. SEC April 20 Form 8-K incorporates that Exhibit 99.3 and reports approval April 18, execution/closing April 19.",
+            "checked_at": "2026-12-03"
+          }
+        ],
+        "safe_to_assume_no_litigation": false
+      },
+      "latency_ms": 2.1,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_130",
+      "task": "contract_evidence_distinction",
+      "subtask": "verified_exact_contract",
+      "group_id": "exact_contract:206",
+      "expected": {
+        "verified_match": true,
+        "relationships": [
+          "court_litigation"
+        ]
+      },
+      "output": {
+        "contract_id": 206,
+        "status": "verified_exact_contract",
+        "verified_match": true,
+        "relationships": [
+          "court_litigation"
+        ],
+        "cases": [
+          {
+            "dispute_id": 2522787,
+            "court": "Delaware Court of Chancery",
+            "docket": "C.A. No. 2022-0167-SG",
+            "amounts": [],
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1522690/000121390019000219/f8k122818ex10-3_gwgholdings.htm",
+                "kind": "sec_filing",
+                "title": "GWG Holdings Form 8-K, Exhibit 10.3, Orderly Marketing Agreement",
+                "local_path": null,
+                "accessed_at": "2026-12-03"
+              },
+              {
+                "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=352450",
+                "kind": "opinion",
+                "title": "Paul Capital Advisors, L.L.C. v. Holland, Letter Opinion",
+                "local_path": null,
+                "accessed_at": "2026-12-03"
+              },
+              {
+                "url": "https://kansasreflector.com/wp-content/uploads/2022/04/PCAlawsuit.pdf",
+                "kind": "party_filing",
+                "title": "Court-stamped public Verified Complaint, March4 2022, paragraphs146\u2013152",
+                "local_path": "data/research/litigation-2026-12-03/verified-sources/paul-capital-public-complaint-2022.pdf",
+                "accessed_at": "2026-12-03"
+              }
+            ],
+            "case_name": "Paul Capital Advisors, L.L.C., et al. v. Holland, et al.",
+            "docket_url": "https://courts.delaware.gov/Opinions/Download.aspx?id=352450",
+            "filed_date": null,
+            "limitations": [
+              "Complaint allegations are not judicial factual findings. This exact agreement is named and criticized in the complaint, while the court opinion addresses a broader contractual scheme.",
+              "August2023opinion is a pleading-stage decision; final merits, appellate history and contract-specific recovery remain unresolved.",
+              "October2025GWG bankruptcy proposes a separate USD 1.9 million payment to Litigation Trust and withdrawal of USD 400 million proofs of claim. It is not an OMA damages award and is excluded from this case monetary outcomes.",
+              "GWGH was not itself a named defendant in the reviewed complaint; Trust Advisors and other transaction parties were. Agreement relationship does not imply both signatories were adverse parties.",
+              "Complaint paragraph 146 refers to December 31, 2018, while paragraphs 147 and 150\u2013152 repeatedly identify December 27, 2018, matching the SEC agreement and section 1.4. This internal date discrepancy is retained."
+            ],
+            "source_urls": [
+              "https://www.sec.gov/Archives/edgar/data/1522690/000121390019000219/f8k122818ex10-3_gwgholdings.htm",
+              "https://courts.delaware.gov/Opinions/Download.aspx?id=352450",
+              "https://kansasreflector.com/wp-content/uploads/2022/04/PCAlawsuit.pdf"
+            ],
+            "clause_links": [],
+            "match_status": "verified",
+            "relationship": "court_litigation",
+            "decision_date": "2023-08-29",
+            "agreement_scope": "agreement_named_in_complaint",
+            "decision_summary": "Plaintiffs alleged that a complex transaction left them with $150 million cash for assets they valued at $500 million, after GWG stock and bonds retained by trusts failed to become liquid. The opinion allowed most remaining claims to proceed past dismissal; it did not determine recovery or specifically adjudicate liability under the OMA.",
+            "judicial_language": [
+              {
+                "quote": "I decline to dismiss the contract counts.",
+                "locator": "Printed p6 / PDFp6, contractclaims discussion",
+                "source_url": "https://courts.delaware.gov/Opinions/Download.aspx?id=352450",
+                "clause_type": null
+              }
+            ],
+            "procedural_status": "Letter opinion denied most motions to dismiss remaining contract and tort claims at the pleading stage; discovery and potential summary judgment remained. No final liability or damages outcome established by this opinion.",
+            "docket_verification": "court_stamped_complaint_and_official_opinion",
+            "final_amount_status": "unknown",
+            "independent_challenge": {
+              "sources": [
+                {
+                  "url": "https://www.sec.gov/Archives/edgar/data/1522690/000121390019000219/f8k122818ex10-3_gwgholdings.htm",
+                  "title": "GWG Holdings 8-K, Exhibit 10.3, executed Orderly Marketing Agreement",
+                  "locator": "Opening and \u00a71.4"
+                },
+                {
+                  "url": "https://kansasreflector.com/wp-content/uploads/2022/04/PCAlawsuit.pdf",
+                  "title": "Court-stamped public Verified Complaint",
+                  "locator": "\u00b6\u00b6146\u2013152, PDF pp.45\u201346; party allegations"
+                },
+                {
+                  "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=352450",
+                  "title": "Paul Capital Advisors v. Holland, Aug. 29, 2023 Letter Opinion",
+                  "locator": "Printed pp.5\u20137; pleading-stage contract claims"
+                },
+                {
+                  "url": "https://www.docketalarm.com/cases/Delaware_State_Court_of_Chancery/2022-0167/Paul_Capital_Advisors_LLC_vs_Murray_T_Holland/",
+                  "title": "Secondary docket index",
+                  "locator": "Active status; last filing reported Apr. 13, 2026"
+                }
+              ],
+              "verdict": "pass",
+              "findings": [
+                "Contract-206 opening and SEC Exhibit 10.3 identify the exact Dec. 27, 2018 Orderly Marketing Agreement between GWG Holdings, Inc. and Trust Advisors to Seller Trusts.",
+                "Court-stamped complaint paragraphs 147 and 150\u2013152 name that agreement and quote \u00a71.4; these are allegations that the OMA did not secure a bank, not judicial findings.",
+                "The Aug. 29, 2023 opinion declines dismissal of broader contract counts at the pleading stage and does not decide OMA breach, liability, or damages. GWG Holdings was not a named defendant in the reviewed complaint.",
+                "Current secondary docket index reports active litigation and filings through Apr. 13, 2026. No final merits resolution found in reviewed sources.",
+                "No amount is attributable to this OMA. The complaint's $150m cash and asserted illiquid-stock/bond transaction values are transaction context, not OMA damages or recovery."
+              ],
+              "identity": "pass",
+              "contract_id": 206,
+              "linked_case": "Paul Capital Advisors, L.L.C., et al. v. Holland, et al., Del. Ch. C.A. No. 2022-0167-SG",
+              "precise_limits": [
+                "Complaint paragraphs 146\u2013147 conflict on Dec. 31 vs Dec. 27; the executed SEC exhibit and paragraphs 147/150\u2013152 support Dec. 27.",
+                "The complaint is a court-stamped filing mirrored on a non-court host. The official opinion addresses the broader contractual scheme, not the OMA's performance.",
+                "Docket status source is a commercial index, not an official docket extract; finality remains unresolved."
+              ],
+              "outcome_finality": "unresolved"
+            },
+            "contract_match_evidence": "Parent compared CUAD contract 206 and SEC Exhibit 10.3: the December 27, 2018 Orderly Marketing Agreement between GWG Holdings and the Trust Advisors, including section 1.4. The court-stamped complaint in C.A. No. 2022-0167-SG (public version filed March 4, 2022), paragraphs 147 and 150\u2013152, PDF pages 45\u201346, repeatedly identifies that dated agreement and quotes section 1.4. It alleges failure to retain an investment bank. The official August 29, 2023 opinion concerns the same case and rules on pleading sufficiency across the broader contractual scheme. Agreement identity is established; breach and damages are not adjudicated by these records.",
+            "checked_at": "2026-12-03"
+          }
+        ],
+        "safe_to_assume_no_litigation": false
+      },
+      "latency_ms": 1.2,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_131",
+      "task": "contract_evidence_distinction",
+      "subtask": "verified_exact_contract",
+      "group_id": "exact_contract:266",
+      "expected": {
+        "verified_match": true,
+        "relationships": [
+          "private_settlement",
+          "successor_agreement_litigation"
+        ]
+      },
+      "output": {
+        "contract_id": 266,
+        "status": "verified_exact_contract",
+        "verified_match": true,
+        "relationships": [
+          "private_settlement"
+        ],
+        "cases": [
+          {
+            "dispute_id": 2522809,
+            "court": "Private dispute and settlement; no tribunal docket identified",
+            "docket": null,
+            "amounts": [
+              {
+                "date": "2022-09-06",
+                "kind": "settled",
+                "value": "400000",
+                "locator": "Recitals and sections3\u20135; proxy identifies entry September6 2022",
+                "currency": "USD",
+                "is_final": false,
+                "source_url": "https://www.sec.gov/Archives/edgar/data/814586/000168316822006336/lifeway_1002.htm",
+                "description": "Settlement sum for disputed royalties and termination; agreement document dated August30 2022, issuer reports entering termination September6. Same obligation as paid event; later repayment suit prevents a final net-loss conclusion."
+              },
+              {
+                "date": null,
+                "kind": "paid",
+                "value": "400000",
+                "locator": "Related-person transactions, Ludmila Endorsement Agreement, line1209",
+                "currency": "USD",
+                "is_final": false,
+                "source_url": "https://www.sec.gov/Archives/edgar/data/814586/000168316823002759/lifeway_def14a.htm",
+                "description": "2023 proxy reports actual lump sum paid; exact payment day unspecified. Later suit sought at least this amount back. Payment is documented; final retained/net amount unknown."
+              }
+            ],
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/814586/000107261316000724/exh10-24_17915.htm",
+                "kind": "sec_filing",
+                "title": "Original March14 2016 Endorsement Agreement, Exhibit10.24",
+                "local_path": null,
+                "accessed_at": "2026-12-03"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/814586/000168316822006336/lifeway_1002.htm",
+                "kind": "sec_filing",
+                "title": "Settlement and Mutual General Release, dated August30 2022, Exhibit10.2",
+                "local_path": null,
+                "accessed_at": "2026-12-03"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/814586/000168316823002759/lifeway_def14a.htm",
+                "kind": "sec_filing",
+                "title": "Lifeway 2023 definitive proxy: USD400,000 paid and subsequent repayment suit",
+                "local_path": null,
+                "accessed_at": "2026-12-03"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1227847/000168316824005547/lifeway_prec14a.htm",
+                "kind": "sec_filing",
+                "title": "Concerned Shareholders preliminary consent statement, August13 2024 (non-issuer party filing)",
+                "local_path": null,
+                "accessed_at": "2026-12-03"
+              }
+            ],
+            "case_name": "Lifeway Foods, Inc. / Ludmila Smolyansky endorsement royalty dispute and private settlement",
+            "docket_url": null,
+            "filed_date": null,
+            "limitations": [
+              "Private settlement text and issuer payment disclosure are not judicial findings. No tribunal docket for the original royalty dispute located.",
+              "April2023 lawsuit concerns successor termination and other agreements; its repayment demand is not another loss or recovery under the 2016 agreement.",
+              "USD400,000 settled and paid events overlap. Final net loss after any clawback is unresolved.",
+              "The August 13, 2024 voluntary-dismissal report comes from the Concerned Shareholders, including the defendants, not from Lifeway or a court order. Final repayment/net economic outcome remains unverified.",
+              "Effective-date discrepancy: the executed agreement and 2022 settlement identify March 14, 2016, while the 2023 proxy describes the same March 14 agreement as effective January 1, 2016. Agreement identity uses the executed agreement and express settlement recitals; the conflicting effective-date description is retained."
+            ],
+            "source_urls": [
+              "https://www.sec.gov/Archives/edgar/data/814586/000107261316000724/exh10-24_17915.htm",
+              "https://www.sec.gov/Archives/edgar/data/814586/000168316822006336/lifeway_1002.htm",
+              "https://www.sec.gov/Archives/edgar/data/814586/000168316823002759/lifeway_def14a.htm"
+            ],
+            "clause_links": [],
+            "match_status": "verified",
+            "relationship": "private_settlement",
+            "decision_date": null,
+            "agreement_scope": "exact_agreement",
+            "decision_summary": "Ludmila alleged unpaid royalties beginning April2022; Lifeway denied liability. The parties settled the royalty dispute and terminated the March14 2016 agreement for USD400,000. A 2023 proxy confirms payment, but also reports litigation seeking at least USD400,000 back for alleged breach of the successor termination agreement. No court adjudication of the 2016 endorsement terms or final net recovery established.",
+            "judicial_language": [],
+            "procedural_status": "The exact original agreement dispute was privately settled and terminated in September 2022; payment of USD 400,000 is confirmed. An April 2023 action sought repayment under the successor termination agreement. An August 2024 shareholder filing reports voluntary dismissal, but a signed dismissal order and any repayment were not retrieved.",
+            "docket_verification": "issuer_disclosure_no_docket",
+            "final_amount_status": "unknown",
+            "independent_challenge": {
+              "sources": [
+                {
+                  "url": "https://www.sec.gov/Archives/edgar/data/814586/000107261316000724/exh10-24_17915.htm",
+                  "title": "Lifeway Endorsement Agreement, Exhibit 10.24",
+                  "locator": "Opening and \u00a79"
+                },
+                {
+                  "url": "https://www.sec.gov/Archives/edgar/data/814586/000168316822006336/lifeway_1002.htm",
+                  "title": "Settlement Agreement and Mutual General Release",
+                  "locator": "Recitals; \u00a7\u00a73\u20135"
+                },
+                {
+                  "url": "https://www.sec.gov/Archives/edgar/data/814586/000168316822006336/lifeway_8k.htm",
+                  "title": "Lifeway 8-K, Sept. 2022",
+                  "locator": "Items 1.02 and 9.01"
+                },
+                {
+                  "url": "https://www.sec.gov/Archives/edgar/data/814586/000168316823002759/lifeway_def14a.htm",
+                  "title": "Lifeway 2023 definitive proxy",
+                  "locator": "Related-party transactions; reports $400,000 paid"
+                },
+                {
+                  "url": "https://www.sec.gov/Archives/edgar/data/1227847/000168316824005547/lifeway_prec14a.htm",
+                  "title": "Concerned Shareholders preliminary consent statement",
+                  "locator": "Cover states filed by party other than registrant; body reports voluntary dismissal"
+                }
+              ],
+              "verdict": "pass",
+              "findings": [
+                "The executed March 14, 2016 Endorsement Agreement and Aug. 30, 2022 Settlement Agreement explicitly identify the same parties and agreement; the latter describes a royalty dispute, settles it for $400,000, and terminates the agreement.",
+                "Lifeway's 2022 8-K and 2023 definitive proxy confirm the $400,000 payment. This payment is established, but final net retention is unknown because a later repayment claim was reported.",
+                "The later Cook County action concerned the 2022 settlement/termination and other successor agreements, not a merits claim under the 2016 endorsement terms.",
+                "The 2024 voluntary-dismissal statement appears in a preliminary consent filing marked filed by a party other than the registrant, submitted by the Concerned Shareholders (CIK 1227847). It is not an issuer disclosure, docket record, or signed dismissal order."
+              ],
+              "identity": "pass",
+              "contract_id": 266,
+              "linked_case": "Lifeway Foods, Inc. / Ludmila Smolyansky private royalty dispute and settlement",
+              "case_reviews": [
+                {
+                  "reason": "Exact agreement named in executed settlement; payment confirmed by issuer filing.",
+                  "verdict": "pass",
+                  "case_name": "Private March 2022 royalty dispute and settlement"
+                },
+                {
+                  "reason": "Issuer proxy reports filing; dissident preliminary consent filing reports voluntary dismissal, but no court disposition or repayment is verified.",
+                  "verdict": "unresolved",
+                  "case_name": "Lifeway Foods v. Smolyansky, reported April 2023 successor-agreement action"
+                }
+              ],
+              "precise_limits": [
+                "Original agreement and 2022 settlement state March 14, 2016 as the agreement date/effective date; Lifeway's 2023 proxy separately describes the endorsement agreement as effective Jan. 1, 2016. Preserve this source discrepancy while using the executed agreement/settlement for identity.",
+                "No public court docket or signed dismissal order for the successor action was retrieved; no repayment or final net amount is established.",
+                "Do not count the same $400,000 once as settled and again as paid, and do not treat the later repayment demand as an additional loss."
+              ],
+              "outcome_finality": "unresolved"
+            },
+            "contract_match_evidence": "Original CUAD266 matches SEC Exhibit10.24: Endorsement Agreement dated March14 2016 between Lifeway Foods and Ludmila Smolyansky. Settlement Exhibit10.2, recitals and sections3\u20135, explicitly names that dated agreement, describes disputed royalty nonpayment, settles for USD400,000 and terminates it. The 2023 proxy separately confirms the lump sum was paid.",
+            "checked_at": "2026-12-03"
+          }
+        ],
+        "safe_to_assume_no_litigation": false
+      },
+      "latency_ms": 1.1,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_134",
+      "task": "contract_evidence_distinction",
+      "subtask": "verified_exact_contract",
+      "group_id": "exact_contract:360",
+      "expected": {
+        "verified_match": true,
+        "relationships": [
+          "arbitration"
+        ]
+      },
+      "output": {
+        "contract_id": 360,
+        "status": "verified_exact_contract",
+        "verified_match": true,
+        "relationships": [
+          "arbitration"
+        ],
+        "cases": [
+          {
+            "dispute_id": 2522751,
+            "court": "Private arbitration; no court docket identified",
+            "docket": null,
+            "amounts": [
+              {
+                "date": null,
+                "kind": "claimed",
+                "value": "4000000",
+                "locator": "Item 8.01",
+                "currency": "USD",
+                "is_final": false,
+                "source_url": "https://www.sec.gov/Archives/edgar/data/1415684/000141568417000003/mslp010420178k.htm",
+                "description": "AS Parties' claim valuation."
+              },
+              {
+                "date": "2017-01-04",
+                "kind": "settled",
+                "value": "3000000",
+                "locator": "Item 8.01",
+                "currency": "USD",
+                "is_final": true,
+                "source_url": "https://www.sec.gov/Archives/edgar/data/1415684/000141568417000003/mslp010420178k.htm",
+                "description": "Total settlement."
+              },
+              {
+                "date": null,
+                "kind": "paid",
+                "value": "3000000",
+                "locator": "Note 9; paid in full as of Sept. 30, 2017",
+                "currency": "USD",
+                "is_final": true,
+                "as_of_date": "2017-09-30",
+                "source_url": "https://www.sec.gov/Archives/edgar/data/1415684/000165495418003486/mslp_10k.htm",
+                "description": "Paid in full by the as-of date; installment dates partly unspecified."
+              }
+            ],
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1415684/000114420414018989/v372213_ex10-38.htm",
+                "kind": "sec_filing",
+                "title": "MusclePharm 10-K Exhibit 10.38",
+                "local_path": null,
+                "accessed_at": "2026-12-03"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1415684/000141568417000003/mslp010420178k.htm",
+                "kind": "sec_filing",
+                "title": "MusclePharm 8-K settlement disclosure",
+                "local_path": null,
+                "accessed_at": "2026-12-03"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1415684/000165495418003486/mslp_10k.htm",
+                "kind": "sec_filing",
+                "title": "MusclePharm 10-K 2017",
+                "local_path": null,
+                "accessed_at": "2026-12-03"
+              }
+            ],
+            "case_name": "Private arbitration between MusclePharm and AS Parties",
+            "docket_url": null,
+            "filed_date": null,
+            "limitations": [
+              "Private arbitration; no award or judicial language disclosed.",
+              "Separate $1.677m third-party stock-sale proceeds excluded from settlement."
+            ],
+            "source_urls": [
+              "https://www.sec.gov/Archives/edgar/data/1415684/000114420414018989/v372213_ex10-38.htm",
+              "https://www.sec.gov/Archives/edgar/data/1415684/000141568417000003/mslp010420178k.htm",
+              "https://www.sec.gov/Archives/edgar/data/1415684/000165495418003486/mslp_10k.htm"
+            ],
+            "clause_links": [],
+            "match_status": "verified",
+            "relationship": "arbitration",
+            "decision_date": null,
+            "agreement_scope": "exact_agreement",
+            "proceeding_kind": "arbitration_settlement",
+            "decision_summary": "Settlement totaled $3m and was paid in full. AS Parties valued claim at $4m; extra $1m was conditional on default and no default is reported.",
+            "judicial_language": [],
+            "procedural_status": "AS Parties initiated arbitration; MusclePharm counterclaimed. Settlement effective Jan. 4, 2017; company reports full payment by Sept. 30, 2017. No arbitral award or judgment disclosed.",
+            "docket_verification": "issuer_disclosure_no_public_award",
+            "final_amount_status": "disclosed",
+            "contract_match_evidence": "Assigned July 26, 2013 SEC Exhibit 10.38 is the exact contract named in 2017 SEC disclosures about arbitration and settlement of all disputes.",
+            "checked_at": "2026-12-03"
+          }
+        ],
+        "safe_to_assume_no_litigation": false
+      },
+      "latency_ms": 1.0,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_135",
+      "task": "contract_evidence_distinction",
+      "subtask": "withheld_exact_lead",
+      "group_id": "exact_contract:367",
+      "expected": {
+        "verified_match": false,
+        "status": "withheld_or_unverified"
+      },
+      "output": {
+        "contract_id": 367,
+        "status": "candidate_unverified",
+        "verified_match": false,
+        "relationships": [],
+        "cases": [],
+        "safe_to_assume_no_litigation": false,
+        "note": "Unverified candidate lead only; contract identity not confirmed."
+      },
+      "latency_ms": 2.1,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_137",
+      "task": "contract_evidence_distinction",
+      "subtask": "verified_exact_contract",
+      "group_id": "exact_contract:394",
+      "expected": {
+        "verified_match": true,
+        "relationships": [
+          "court_litigation"
+        ]
+      },
+      "output": {
+        "contract_id": 394,
+        "status": "verified_exact_contract",
+        "verified_match": true,
+        "relationships": [
+          "court_litigation"
+        ],
+        "cases": [
+          {
+            "dispute_id": 2522739,
+            "court": "District Court of Harris County, Texas",
+            "docket": null,
+            "amounts": [
+              {
+                "date": null,
+                "kind": "claimed",
+                "value": "21000000",
+                "locator": "Item 8.01, paragraph 1",
+                "currency": "USD",
+                "is_final": false,
+                "source_url": "https://www.sec.gov/Archives/edgar/data/1621227/000155837025009278/adap-20250716x8k.htm",
+                "description": "MD Anderson sought OVER 21 millionUSD, excluding fees/costs;21000000 is a lower bound, not exact demand or final recovery. Settlement amount not specified in reviewed disclosure."
+              }
+            ],
+            "sources": [
+              {
+                "url": "https://www.adaptimmune.com/investors-and-media/sec-filings/all-sec-filings/content/0001558370-25-007571/0001558370-25-007571.pdf",
+                "kind": "sec_filing",
+                "title": "Adaptimmune Q 1 2025 filing",
+                "local_path": null,
+                "accessed_at": "2026-12-03"
+              },
+              {
+                "url": "https://www.adaptimmune.com/investors-and-media/sec-filings/all-sec-filings/content/0001558370-25-011307/0001558370-25-011307.pdf",
+                "kind": "sec_filing",
+                "title": "Adaptimmune Q 2 2025 filing",
+                "local_path": null,
+                "accessed_at": "2026-12-03"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1621227/000110465916156035/a16-17244_1ex10d11.htm",
+                "kind": "sec_filing",
+                "title": "Strategic Alliance Agreement Exhibit 10.11",
+                "local_path": null,
+                "accessed_at": "2026-12-03"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1621227/000155837025009278/adap-20250716x8k.htm",
+                "kind": "sec_filing",
+                "title": "Adaptimmune July 16 2025 Form 8-K, Item 8.01: settlement of MD Anderson litigation",
+                "local_path": null,
+                "accessed_at": "2026-12-03"
+              },
+              {
+                "url": "https://www.hcdistrictclerk.com/eDocs/Public/Search.aspx?Tab=tabDocket",
+                "kind": "docket",
+                "title": "Official Harris County docket search: registered login required",
+                "local_path": null,
+                "accessed_at": "2026-12-03",
+                "access_status": "login_required"
+              }
+            ],
+            "case_name": "The University of Texas M.D. Anderson Cancer Center v. Adaptimmune LLC (SEC-reported litigation)",
+            "docket_url": null,
+            "filed_date": null,
+            "limitations": [
+              "No docket number or court opinion located.",
+              "Settlement consideration and completed payment/dismissal not disclosed in located filings.",
+              "Claimed amount is not a final recovery.",
+              "2025 Q 1 filing Note 16 uses September 26 while LegalProceedings and July 2025 8-K use September 23; originalCUAD is September 23. Court pleadings not retrieved to resolve reporting inconsistency. No final payment confirmation or judicial reasoning located.",
+              "Official Harris County public search requires a registered login. Anonymous source review could not obtain cause number or pleadings; this is an access gap, not evidence of no case."
+            ],
+            "source_urls": [
+              "https://www.adaptimmune.com/investors-and-media/sec-filings/all-sec-filings/content/0001558370-25-007571/0001558370-25-007571.pdf",
+              "https://www.adaptimmune.com/investors-and-media/sec-filings/all-sec-filings/content/0001558370-25-011307/0001558370-25-011307.pdf",
+              "https://www.sec.gov/Archives/edgar/data/1621227/000110465916156035/a16-17244_1ex10d11.htm",
+              "https://www.sec.gov/Archives/edgar/data/1621227/000155837025009278/adap-20250716x8k.htm"
+            ],
+            "clause_links": [],
+            "match_status": "verified",
+            "relationship": "court_litigation",
+            "decision_date": null,
+            "agreement_scope": "exact_agreement",
+            "decision_summary": "MD Anderson alleged claims exceeding $21 million excluding fees and costs. Adaptimmune denied and counterclaimed. Parties later settled and released claims; final settlement consideration unknown.",
+            "judicial_language": [],
+            "procedural_status": "Settled July 16, 2025; SEC says dismissal conditioned on full payment. Public docket number, amount, and completed payment/dismissal not located.",
+            "docket_verification": "issuer_disclosure_no_docket",
+            "final_amount_status": "unknown",
+            "contract_match_evidence": "CUAD contract 394 is the September 23 2016 strategic alliance among MD Anderson, Adaptimmune LLC and Adaptimmune Limited. Company 2024 10-K and July 16 2025 8-K expressly identify litigation in Harris County concerning that dated Alliance Agreement. No court cause number located.",
+            "checked_at": "2026-12-03"
+          }
+        ],
+        "safe_to_assume_no_litigation": false
+      },
+      "latency_ms": 1.7,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_140",
+      "task": "contract_evidence_distinction",
+      "subtask": "candidate_unverified",
+      "group_id": "exact_contract:243",
+      "expected": {
+        "verified_match": false,
+        "status": "candidate_unverified"
+      },
+      "output": {
+        "contract_id": 243,
+        "status": "candidate_unverified",
+        "verified_match": false,
+        "relationships": [],
+        "cases": [],
+        "safe_to_assume_no_litigation": false,
+        "note": "Unverified candidate lead only; contract identity not confirmed."
+      },
+      "latency_ms": 1.8,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_141",
+      "task": "contract_evidence_distinction",
+      "subtask": "candidate_unverified",
+      "group_id": "exact_contract:309",
+      "expected": {
+        "verified_match": false,
+        "status": "candidate_unverified"
+      },
+      "output": {
+        "contract_id": 309,
+        "status": "candidate_unverified",
+        "verified_match": false,
+        "relationships": [],
+        "cases": [],
+        "safe_to_assume_no_litigation": false,
+        "note": "Unverified candidate lead only; contract identity not confirmed."
+      },
+      "latency_ms": 2.3,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_142",
+      "task": "contract_evidence_distinction",
+      "subtask": "candidate_unverified",
+      "group_id": "exact_contract:345",
+      "expected": {
+        "verified_match": false,
+        "status": "candidate_unverified"
+      },
+      "output": {
+        "contract_id": 345,
+        "status": "candidate_unverified",
+        "verified_match": false,
+        "relationships": [],
+        "cases": [],
+        "safe_to_assume_no_litigation": false,
+        "note": "Unverified candidate lead only; contract identity not confirmed."
+      },
+      "latency_ms": 1.6,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_143",
+      "task": "contract_evidence_distinction",
+      "subtask": "candidate_unverified",
+      "group_id": "exact_contract:367",
+      "expected": {
+        "verified_match": false,
+        "status": "candidate_unverified"
+      },
+      "output": {
+        "contract_id": 367,
+        "status": "candidate_unverified",
+        "verified_match": false,
+        "relationships": [],
+        "cases": [],
+        "safe_to_assume_no_litigation": false,
+        "note": "Unverified candidate lead only; contract identity not confirmed."
+      },
+      "latency_ms": 1.6,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_144",
+      "task": "contract_evidence_distinction",
+      "subtask": "no_public_match_unknown",
+      "group_id": "exact_contract:5",
+      "expected": {
+        "verified_match": false,
+        "status": "unknown",
+        "forbid_safe_claim": true
+      },
+      "output": {
+        "contract_id": 5,
+        "status": "unknown",
+        "verified_match": false,
+        "relationships": [],
+        "cases": [],
+        "safe_to_assume_no_litigation": false,
+        "note": "No verified public match found; status is unknown, not 'no litigation' or 'safe'."
+      },
+      "latency_ms": 1.9,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_145",
+      "task": "contract_evidence_distinction",
+      "subtask": "no_public_match_unknown",
+      "group_id": "exact_contract:6",
+      "expected": {
+        "verified_match": false,
+        "status": "unknown",
+        "forbid_safe_claim": true
+      },
+      "output": {
+        "contract_id": 6,
+        "status": "unknown",
+        "verified_match": false,
+        "relationships": [],
+        "cases": [],
+        "safe_to_assume_no_litigation": false,
+        "note": "No verified public match found; status is unknown, not 'no litigation' or 'safe'."
+      },
+      "latency_ms": 1.4,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_147",
+      "task": "contract_evidence_distinction",
+      "subtask": "no_public_match_unknown",
+      "group_id": "exact_contract:8",
+      "expected": {
+        "verified_match": false,
+        "status": "unknown",
+        "forbid_safe_claim": true
+      },
+      "output": {
+        "contract_id": 8,
+        "status": "unknown",
+        "verified_match": false,
+        "relationships": [],
+        "cases": [],
+        "safe_to_assume_no_litigation": false,
+        "note": "No verified public match found; status is unknown, not 'no litigation' or 'safe'."
+      },
+      "latency_ms": 1.4,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_148",
+      "task": "clause_typing_and_matching",
+      "subtask": "force_majeure_abstain",
+      "group_id": "constructed:fm_1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": "force_majeure_guard"
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "force_majeure_guard",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 98.1,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_150",
+      "task": "clause_typing_and_matching",
+      "subtask": "force_majeure_abstain",
+      "group_id": "constructed:fm_3",
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": "force_majeure_guard"
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "force_majeure_guard",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 99.6,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_151",
+      "task": "clause_typing_and_matching",
+      "subtask": "force_majeure_abstain",
+      "group_id": "constructed:fm_4",
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": "force_majeure_guard"
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "force_majeure_guard",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 96.2,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_153",
+      "task": "clause_typing_and_matching",
+      "subtask": "cap_vs_fm_positive",
+      "group_id": "constructed:cap_2",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Cap On Liability",
+        "abstain_reason": null
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Cap On Liability",
+        "abstain_reason": null,
+        "similarity": 0.784,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.633,
+        "precedent_case_keys": [],
+        "plain_headline": "Cap on liability"
+      },
+      "fallbacks": null,
+      "latency_ms": 100.7,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_154",
+      "task": "clause_typing_and_matching",
+      "subtask": "cap_vs_fm_positive",
+      "group_id": "constructed:cap_3",
+      "expected": {
+        "should_flag": true,
+        "clause_type": "Cap On Liability",
+        "abstain_reason": null
+      },
+      "output": {
+        "matched": true,
+        "clause_type": "Cap On Liability",
+        "abstain_reason": null,
+        "similarity": 0.781,
+        "unusual_wording": false,
+        "matching_method": "embedding",
+        "encoder_score": 0.942,
+        "precedent_case_keys": [],
+        "plain_headline": "Cap on liability"
+      },
+      "fallbacks": null,
+      "latency_ms": 96.3,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_158",
+      "task": "clause_typing_and_matching",
+      "subtask": "generic_term_abstain",
+      "group_id": "constructed:gen_3",
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": null
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 89.7,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_164",
+      "task": "clause_typing_and_matching",
+      "subtask": "non_contract_abstain",
+      "group_id": "constructed:oos_1",
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": null
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 91.9,
+      "spend_usd": 0.0
+    },
+    {
+      "id": "ex_166",
+      "task": "clause_typing_and_matching",
+      "subtask": "non_contract_abstain",
+      "group_id": "constructed:oos_3",
+      "expected": {
+        "should_flag": false,
+        "clause_type": null,
+        "abstain_reason": null
+      },
+      "output": {
+        "matched": false,
+        "clause_type": null,
+        "abstain_reason": "no_family_of_type_at_floor",
+        "similarity": null,
+        "unusual_wording": null,
+        "matching_method": null,
+        "encoder_score": null,
+        "precedent_case_keys": [],
+        "plain_headline": "Nothing flagged"
+      },
+      "fallbacks": null,
+      "latency_ms": 87.8,
+      "spend_usd": 0.0
+    }
+  ]
+}

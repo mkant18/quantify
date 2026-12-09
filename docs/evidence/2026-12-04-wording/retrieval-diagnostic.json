@@ -1,0 +1,2611 @@
+{
+  "purpose": "Read-only local similarity diagnosis; exact already charged nw_001..nw_004 query text plus published reviewed metadata.",
+  "query_model": "Qwen/Qwen3-Embedding-0.6B local",
+  "query_input": "existing eval/new_queries.json text normalized with pipeline.link.patterns.normalise",
+  "query_vectors": {
+    "current_document_mode": "Local.embed default doc mode, matching current PgRepo",
+    "query_prompt_mode": "Local.embed(kind=query), using installed Qwen query prompt"
+  },
+  "reference_docs": {
+    "clause": "published clause text; stored reference vector or same local on-demand embedding",
+    "basis": "published similarity_basis, normalized and embedded as document",
+    "issue_basis_quote": "published issue + similarity_basis + clause_quote, normalized and embedded as document"
+  },
+  "published_rows": 20,
+  "loaded_references": 20,
+  "stored_vectors": 9,
+  "on_demand_vectors_regenerated_in_memory": 11,
+  "cutoff": 0.72,
+  "permanent_db_read_only": true,
+  "queries": [
+    {
+      "id": "nw_001",
+      "expected_type": "Exclusivity",
+      "expected_reference_clause_ids": [
+        57478,
+        57480
+      ],
+      "forbidden_case_keys": [],
+      "type_model_from_saved_trace": "Revenue/Profit Sharing",
+      "all_reference_scores": [
+        {
+          "case_key": "truck-rent-a-center-v-puritan-farms-1977",
+          "clause_id": 60215,
+          "clause_type": "Liquidated Damages",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.240952,
+          "prompted_query_clause": 0.1916,
+          "current_query_basis": 0.241244,
+          "prompted_query_basis": 0.176295,
+          "current_query_issue_basis_quote": 0.151014,
+          "prompted_query_issue_basis_quote": 0.128835
+        },
+        {
+          "case_key": "jmd-holding-v-congress-financial-2005",
+          "clause_id": 60047,
+          "clause_type": "Liquidated Damages",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.230031,
+          "prompted_query_clause": 0.203486,
+          "current_query_basis": 0.370403,
+          "prompted_query_basis": 0.304634,
+          "current_query_issue_basis_quote": 0.22389,
+          "prompted_query_issue_basis_quote": 0.202751
+        },
+        {
+          "case_key": "meso-scale-roche-reverse-triangular-merger",
+          "clause_id": 60053,
+          "clause_type": "Change Of Control",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.230145,
+          "prompted_query_clause": 0.199182,
+          "current_query_basis": 0.278527,
+          "prompted_query_basis": 0.232328,
+          "current_query_issue_basis_quote": 0.220635,
+          "prompted_query_issue_basis_quote": 0.194381
+        },
+        {
+          "case_key": "cincom-novelis-software-license-merger",
+          "clause_id": 60461,
+          "clause_type": "Non-Transferable License",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.23248,
+          "prompted_query_clause": 0.186834,
+          "current_query_basis": 0.300581,
+          "prompted_query_basis": 0.228216,
+          "current_query_issue_basis_quote": 0.174804,
+          "prompted_query_issue_basis_quote": 0.13913
+        },
+        {
+          "case_key": "wood-v-duff-gordon-1917",
+          "clause_id": 57478,
+          "clause_type": "Exclusivity",
+          "expected": true,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.49788,
+          "prompted_query_clause": 0.465793,
+          "current_query_basis": 0.596073,
+          "prompted_query_basis": 0.541262,
+          "current_query_issue_basis_quote": 0.528413,
+          "prompted_query_issue_basis_quote": 0.524748
+        },
+        {
+          "case_key": "wood-v-duff-gordon-1917",
+          "clause_id": 57480,
+          "clause_type": "Exclusivity",
+          "expected": true,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.482003,
+          "prompted_query_clause": 0.463546,
+          "current_query_basis": 0.573581,
+          "prompted_query_basis": 0.526712,
+          "current_query_issue_basis_quote": 0.564216,
+          "prompted_query_issue_basis_quote": 0.574185
+        },
+        {
+          "case_key": "kamco-supply-v-on-the-right-track-2017",
+          "clause_id": 60350,
+          "clause_type": "Minimum Commitment",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.247523,
+          "prompted_query_clause": 0.183587,
+          "current_query_basis": 0.330139,
+          "prompted_query_basis": 0.255845,
+          "current_query_issue_basis_quote": 0.228672,
+          "prompted_query_issue_basis_quote": 0.203353
+        },
+        {
+          "case_key": "landsman-packing-v-continental-can-1989",
+          "clause_id": 60466,
+          "clause_type": "Warranty Duration",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.28744,
+          "prompted_query_clause": 0.235215,
+          "current_query_basis": 0.30942,
+          "prompted_query_basis": 0.222283,
+          "current_query_issue_basis_quote": 0.168128,
+          "prompted_query_issue_basis_quote": 0.133468
+        },
+        {
+          "case_key": "sommer-v-federal-signal-1992",
+          "clause_id": 60379,
+          "clause_type": "Uncapped Liability",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.286642,
+          "prompted_query_clause": 0.248853,
+          "current_query_basis": 0.218726,
+          "prompted_query_basis": 0.182168,
+          "current_query_issue_basis_quote": 0.129836,
+          "prompted_query_issue_basis_quote": 0.110159
+        },
+        {
+          "case_key": "metropolitan-life-v-noble-lowndes-1994",
+          "clause_id": 60014,
+          "clause_type": "Cap On Liability",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.295662,
+          "prompted_query_clause": 0.242786,
+          "current_query_basis": 0.291301,
+          "prompted_query_basis": 0.221543,
+          "current_query_issue_basis_quote": 0.217343,
+          "prompted_query_issue_basis_quote": 0.196568
+        },
+        {
+          "case_key": "ppg-guardian-patent-license-statutory-merger",
+          "clause_id": 59913,
+          "clause_type": "Anti-Assignment",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.30049,
+          "prompted_query_clause": 0.25524,
+          "current_query_basis": 0.312441,
+          "prompted_query_basis": 0.238652,
+          "current_query_issue_basis_quote": 0.178853,
+          "prompted_query_issue_basis_quote": 0.158085
+        },
+        {
+          "case_key": "ppg-guardian-patent-license-statutory-merger",
+          "clause_id": 59914,
+          "clause_type": "Change Of Control",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.188216,
+          "prompted_query_clause": 0.183148,
+          "current_query_basis": 0.235537,
+          "prompted_query_basis": 0.218459,
+          "current_query_issue_basis_quote": 0.138943,
+          "prompted_query_issue_basis_quote": 0.137056
+        },
+        {
+          "case_key": "vernor-autodesk-software-copy-ownership",
+          "clause_id": 60460,
+          "clause_type": "Anti-Assignment",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.23248,
+          "prompted_query_clause": 0.186834,
+          "current_query_basis": 0.328486,
+          "prompted_query_basis": 0.220788,
+          "current_query_issue_basis_quote": 0.24499,
+          "prompted_query_issue_basis_quote": 0.195307
+        },
+        {
+          "case_key": "siga-v-pharmathene-2015",
+          "clause_id": 64061,
+          "clause_type": "Rofr/Rofo/Rofn",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.380009,
+          "prompted_query_clause": 0.340745,
+          "current_query_basis": 0.396857,
+          "prompted_query_basis": 0.298581,
+          "current_query_issue_basis_quote": 0.245177,
+          "prompted_query_issue_basis_quote": 0.204957
+        },
+        {
+          "case_key": "rolland-rang-v-valleau-1999",
+          "clause_id": 62861,
+          "clause_type": "Rofr/Rofo/Rofn",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.275434,
+          "prompted_query_clause": 0.245923,
+          "current_query_basis": 0.326339,
+          "prompted_query_basis": 0.278885,
+          "current_query_issue_basis_quote": 0.2284,
+          "prompted_query_issue_basis_quote": 0.222035
+        },
+        {
+          "case_key": "bloor-v-falstaff-1979",
+          "clause_id": 59657,
+          "clause_type": "Exclusivity",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.338532,
+          "prompted_query_clause": 0.290424,
+          "current_query_basis": 0.46208,
+          "prompted_query_basis": 0.415457,
+          "current_query_issue_basis_quote": 0.352129,
+          "prompted_query_issue_basis_quote": 0.308906
+        },
+        {
+          "case_key": "bloor-v-falstaff-1979",
+          "clause_id": 59660,
+          "clause_type": "Revenue/Profit Sharing",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.272757,
+          "prompted_query_clause": 0.228536,
+          "current_query_basis": 0.442771,
+          "prompted_query_basis": 0.371835,
+          "current_query_issue_basis_quote": 0.348284,
+          "prompted_query_issue_basis_quote": 0.311932
+        },
+        {
+          "case_key": "american-broadcasting-v-wolf-1981",
+          "clause_id": 61158,
+          "clause_type": "Renewal Term",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.220854,
+          "prompted_query_clause": 0.161006,
+          "current_query_basis": 0.329486,
+          "prompted_query_basis": 0.230284,
+          "current_query_issue_basis_quote": 0.192868,
+          "prompted_query_issue_basis_quote": 0.146208
+        },
+        {
+          "case_key": "brown-v-cara-2005",
+          "clause_id": 62450,
+          "clause_type": "Post-Termination Services",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.318857,
+          "prompted_query_clause": 0.26223,
+          "current_query_basis": 0.379463,
+          "prompted_query_basis": 0.283811,
+          "current_query_issue_basis_quote": 0.237361,
+          "prompted_query_issue_basis_quote": 0.202898
+        },
+        {
+          "case_key": "lafarge-pozament-renewal-negotiations-2010",
+          "clause_id": 61158,
+          "clause_type": "Renewal Term",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.220854,
+          "prompted_query_clause": 0.161006,
+          "current_query_basis": 0.329486,
+          "prompted_query_basis": 0.230284,
+          "current_query_issue_basis_quote": 0.192868,
+          "prompted_query_issue_basis_quote": 0.146208
+        }
+      ],
+      "rankings": {
+        "current_query_clause": {
+          "global_top5_cases": [
+            {
+              "case_key": "wood-v-duff-gordon-1917",
+              "clause_id": 57478,
+              "clause_type": "Exclusivity",
+              "similarity": 0.49788,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "siga-v-pharmathene-2015",
+              "clause_id": 64061,
+              "clause_type": "Rofr/Rofo/Rofn",
+              "similarity": 0.380009,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "bloor-v-falstaff-1979",
+              "clause_id": 59657,
+              "clause_type": "Exclusivity",
+              "similarity": 0.338532,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "brown-v-cara-2005",
+              "clause_id": 62450,
+              "clause_type": "Post-Termination Services",
+              "similarity": 0.318857,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "ppg-guardian-patent-license-statutory-merger",
+              "clause_id": 59913,
+              "clause_type": "Anti-Assignment",
+              "similarity": 0.30049,
+              "expected": false,
+              "forbidden": false
+            }
+          ],
+          "expected_type_top5_cases": [
+            {
+              "case_key": "wood-v-duff-gordon-1917",
+              "clause_id": 57478,
+              "similarity": 0.49788,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "bloor-v-falstaff-1979",
+              "clause_id": 59657,
+              "similarity": 0.338532,
+              "expected": false,
+              "forbidden": false
+            }
+          ]
+        },
+        "prompted_query_clause": {
+          "global_top5_cases": [
+            {
+              "case_key": "wood-v-duff-gordon-1917",
+              "clause_id": 57478,
+              "clause_type": "Exclusivity",
+              "similarity": 0.465793,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "siga-v-pharmathene-2015",
+              "clause_id": 64061,
+              "clause_type": "Rofr/Rofo/Rofn",
+              "similarity": 0.340745,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "bloor-v-falstaff-1979",
+              "clause_id": 59657,
+              "clause_type": "Exclusivity",
+              "similarity": 0.290424,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "brown-v-cara-2005",
+              "clause_id": 62450,
+              "clause_type": "Post-Termination Services",
+              "similarity": 0.26223,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "ppg-guardian-patent-license-statutory-merger",
+              "clause_id": 59913,
+              "clause_type": "Anti-Assignment",
+              "similarity": 0.25524,
+              "expected": false,
+              "forbidden": false
+            }
+          ],
+          "expected_type_top5_cases": [
+            {
+              "case_key": "wood-v-duff-gordon-1917",
+              "clause_id": 57478,
+              "similarity": 0.465793,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "bloor-v-falstaff-1979",
+              "clause_id": 59657,
+              "similarity": 0.290424,
+              "expected": false,
+              "forbidden": false
+            }
+          ]
+        },
+        "current_query_basis": {
+          "global_top5_cases": [
+            {
+              "case_key": "wood-v-duff-gordon-1917",
+              "clause_id": 57478,
+              "clause_type": "Exclusivity",
+              "similarity": 0.596073,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "bloor-v-falstaff-1979",
+              "clause_id": 59657,
+              "clause_type": "Exclusivity",
+              "similarity": 0.46208,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "siga-v-pharmathene-2015",
+              "clause_id": 64061,
+              "clause_type": "Rofr/Rofo/Rofn",
+              "similarity": 0.396857,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "brown-v-cara-2005",
+              "clause_id": 62450,
+              "clause_type": "Post-Termination Services",
+              "similarity": 0.379463,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "jmd-holding-v-congress-financial-2005",
+              "clause_id": 60047,
+              "clause_type": "Liquidated Damages",
+              "similarity": 0.370403,
+              "expected": false,
+              "forbidden": false
+            }
+          ],
+          "expected_type_top5_cases": [
+            {
+              "case_key": "wood-v-duff-gordon-1917",
+              "clause_id": 57478,
+              "similarity": 0.596073,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "bloor-v-falstaff-1979",
+              "clause_id": 59657,
+              "similarity": 0.46208,
+              "expected": false,
+              "forbidden": false
+            }
+          ]
+        },
+        "prompted_query_basis": {
+          "global_top5_cases": [
+            {
+              "case_key": "wood-v-duff-gordon-1917",
+              "clause_id": 57478,
+              "clause_type": "Exclusivity",
+              "similarity": 0.541262,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "bloor-v-falstaff-1979",
+              "clause_id": 59657,
+              "clause_type": "Exclusivity",
+              "similarity": 0.415457,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "jmd-holding-v-congress-financial-2005",
+              "clause_id": 60047,
+              "clause_type": "Liquidated Damages",
+              "similarity": 0.304634,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "siga-v-pharmathene-2015",
+              "clause_id": 64061,
+              "clause_type": "Rofr/Rofo/Rofn",
+              "similarity": 0.298581,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "brown-v-cara-2005",
+              "clause_id": 62450,
+              "clause_type": "Post-Termination Services",
+              "similarity": 0.283811,
+              "expected": false,
+              "forbidden": false
+            }
+          ],
+          "expected_type_top5_cases": [
+            {
+              "case_key": "wood-v-duff-gordon-1917",
+              "clause_id": 57478,
+              "similarity": 0.541262,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "bloor-v-falstaff-1979",
+              "clause_id": 59657,
+              "similarity": 0.415457,
+              "expected": false,
+              "forbidden": false
+            }
+          ]
+        },
+        "current_query_issue_basis_quote": {
+          "global_top5_cases": [
+            {
+              "case_key": "wood-v-duff-gordon-1917",
+              "clause_id": 57480,
+              "clause_type": "Exclusivity",
+              "similarity": 0.564216,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "bloor-v-falstaff-1979",
+              "clause_id": 59657,
+              "clause_type": "Exclusivity",
+              "similarity": 0.352129,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "siga-v-pharmathene-2015",
+              "clause_id": 64061,
+              "clause_type": "Rofr/Rofo/Rofn",
+              "similarity": 0.245177,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "vernor-autodesk-software-copy-ownership",
+              "clause_id": 60460,
+              "clause_type": "Anti-Assignment",
+              "similarity": 0.24499,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "brown-v-cara-2005",
+              "clause_id": 62450,
+              "clause_type": "Post-Termination Services",
+              "similarity": 0.237361,
+              "expected": false,
+              "forbidden": false
+            }
+          ],
+          "expected_type_top5_cases": [
+            {
+              "case_key": "wood-v-duff-gordon-1917",
+              "clause_id": 57480,
+              "similarity": 0.564216,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "bloor-v-falstaff-1979",
+              "clause_id": 59657,
+              "similarity": 0.352129,
+              "expected": false,
+              "forbidden": false
+            }
+          ]
+        },
+        "prompted_query_issue_basis_quote": {
+          "global_top5_cases": [
+            {
+              "case_key": "wood-v-duff-gordon-1917",
+              "clause_id": 57480,
+              "clause_type": "Exclusivity",
+              "similarity": 0.574185,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "bloor-v-falstaff-1979",
+              "clause_id": 59660,
+              "clause_type": "Revenue/Profit Sharing",
+              "similarity": 0.311932,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "rolland-rang-v-valleau-1999",
+              "clause_id": 62861,
+              "clause_type": "Rofr/Rofo/Rofn",
+              "similarity": 0.222035,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "siga-v-pharmathene-2015",
+              "clause_id": 64061,
+              "clause_type": "Rofr/Rofo/Rofn",
+              "similarity": 0.204957,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "kamco-supply-v-on-the-right-track-2017",
+              "clause_id": 60350,
+              "clause_type": "Minimum Commitment",
+              "similarity": 0.203353,
+              "expected": false,
+              "forbidden": false
+            }
+          ],
+          "expected_type_top5_cases": [
+            {
+              "case_key": "wood-v-duff-gordon-1917",
+              "clause_id": 57480,
+              "similarity": 0.574185,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "bloor-v-falstaff-1979",
+              "clause_id": 59657,
+              "similarity": 0.308906,
+              "expected": false,
+              "forbidden": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "nw_002",
+      "expected_type": "Minimum Commitment",
+      "expected_reference_clause_ids": [],
+      "forbidden_case_keys": [
+        "kamco-supply-v-on-the-right-track-2017"
+      ],
+      "type_model_from_saved_trace": "Warranty Duration",
+      "all_reference_scores": [
+        {
+          "case_key": "truck-rent-a-center-v-puritan-farms-1977",
+          "clause_id": 60215,
+          "clause_type": "Liquidated Damages",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.480884,
+          "prompted_query_clause": 0.417819,
+          "current_query_basis": 0.391402,
+          "prompted_query_basis": 0.30568,
+          "current_query_issue_basis_quote": 0.313217,
+          "prompted_query_issue_basis_quote": 0.27525
+        },
+        {
+          "case_key": "jmd-holding-v-congress-financial-2005",
+          "clause_id": 60047,
+          "clause_type": "Liquidated Damages",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.309996,
+          "prompted_query_clause": 0.258173,
+          "current_query_basis": 0.307932,
+          "prompted_query_basis": 0.21786,
+          "current_query_issue_basis_quote": 0.227285,
+          "prompted_query_issue_basis_quote": 0.171357
+        },
+        {
+          "case_key": "meso-scale-roche-reverse-triangular-merger",
+          "clause_id": 60053,
+          "clause_type": "Change Of Control",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.233056,
+          "prompted_query_clause": 0.181207,
+          "current_query_basis": 0.2543,
+          "prompted_query_basis": 0.187044,
+          "current_query_issue_basis_quote": 0.269757,
+          "prompted_query_issue_basis_quote": 0.220936
+        },
+        {
+          "case_key": "cincom-novelis-software-license-merger",
+          "clause_id": 60461,
+          "clause_type": "Non-Transferable License",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.268324,
+          "prompted_query_clause": 0.210549,
+          "current_query_basis": 0.272421,
+          "prompted_query_basis": 0.1806,
+          "current_query_issue_basis_quote": 0.202948,
+          "prompted_query_issue_basis_quote": 0.158076
+        },
+        {
+          "case_key": "wood-v-duff-gordon-1917",
+          "clause_id": 57478,
+          "clause_type": "Exclusivity",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.304545,
+          "prompted_query_clause": 0.2368,
+          "current_query_basis": 0.346028,
+          "prompted_query_basis": 0.251332,
+          "current_query_issue_basis_quote": 0.277959,
+          "prompted_query_issue_basis_quote": 0.239136
+        },
+        {
+          "case_key": "wood-v-duff-gordon-1917",
+          "clause_id": 57480,
+          "clause_type": "Exclusivity",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.287573,
+          "prompted_query_clause": 0.228593,
+          "current_query_basis": 0.380521,
+          "prompted_query_basis": 0.271188,
+          "current_query_issue_basis_quote": 0.270059,
+          "prompted_query_issue_basis_quote": 0.22854
+        },
+        {
+          "case_key": "kamco-supply-v-on-the-right-track-2017",
+          "clause_id": 60350,
+          "clause_type": "Minimum Commitment",
+          "expected": false,
+          "forbidden": true,
+          "stored_vector": false,
+          "current_query_clause": 0.50169,
+          "prompted_query_clause": 0.438587,
+          "current_query_basis": 0.502911,
+          "prompted_query_basis": 0.420654,
+          "current_query_issue_basis_quote": 0.428395,
+          "prompted_query_issue_basis_quote": 0.386721
+        },
+        {
+          "case_key": "landsman-packing-v-continental-can-1989",
+          "clause_id": 60466,
+          "clause_type": "Warranty Duration",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.48783,
+          "prompted_query_clause": 0.423971,
+          "current_query_basis": 0.592434,
+          "prompted_query_basis": 0.495223,
+          "current_query_issue_basis_quote": 0.455409,
+          "prompted_query_issue_basis_quote": 0.417264
+        },
+        {
+          "case_key": "sommer-v-federal-signal-1992",
+          "clause_id": 60379,
+          "clause_type": "Uncapped Liability",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.370738,
+          "prompted_query_clause": 0.291406,
+          "current_query_basis": 0.331854,
+          "prompted_query_basis": 0.257076,
+          "current_query_issue_basis_quote": 0.295914,
+          "prompted_query_issue_basis_quote": 0.250758
+        },
+        {
+          "case_key": "metropolitan-life-v-noble-lowndes-1994",
+          "clause_id": 60014,
+          "clause_type": "Cap On Liability",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.401587,
+          "prompted_query_clause": 0.293723,
+          "current_query_basis": 0.33916,
+          "prompted_query_basis": 0.246611,
+          "current_query_issue_basis_quote": 0.299156,
+          "prompted_query_issue_basis_quote": 0.249971
+        },
+        {
+          "case_key": "ppg-guardian-patent-license-statutory-merger",
+          "clause_id": 59913,
+          "clause_type": "Anti-Assignment",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.299762,
+          "prompted_query_clause": 0.221605,
+          "current_query_basis": 0.274717,
+          "prompted_query_basis": 0.18665,
+          "current_query_issue_basis_quote": 0.205308,
+          "prompted_query_issue_basis_quote": 0.15896
+        },
+        {
+          "case_key": "ppg-guardian-patent-license-statutory-merger",
+          "clause_id": 59914,
+          "clause_type": "Change Of Control",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.220353,
+          "prompted_query_clause": 0.187246,
+          "current_query_basis": 0.292006,
+          "prompted_query_basis": 0.227847,
+          "current_query_issue_basis_quote": 0.21053,
+          "prompted_query_issue_basis_quote": 0.176252
+        },
+        {
+          "case_key": "vernor-autodesk-software-copy-ownership",
+          "clause_id": 60460,
+          "clause_type": "Anti-Assignment",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.268324,
+          "prompted_query_clause": 0.210549,
+          "current_query_basis": 0.347314,
+          "prompted_query_basis": 0.222581,
+          "current_query_issue_basis_quote": 0.250966,
+          "prompted_query_issue_basis_quote": 0.184178
+        },
+        {
+          "case_key": "siga-v-pharmathene-2015",
+          "clause_id": 64061,
+          "clause_type": "Rofr/Rofo/Rofn",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.34402,
+          "prompted_query_clause": 0.267981,
+          "current_query_basis": 0.383375,
+          "prompted_query_basis": 0.268348,
+          "current_query_issue_basis_quote": 0.349854,
+          "prompted_query_issue_basis_quote": 0.300274
+        },
+        {
+          "case_key": "rolland-rang-v-valleau-1999",
+          "clause_id": 62861,
+          "clause_type": "Rofr/Rofo/Rofn",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.353449,
+          "prompted_query_clause": 0.303714,
+          "current_query_basis": 0.338164,
+          "prompted_query_basis": 0.255687,
+          "current_query_issue_basis_quote": 0.350995,
+          "prompted_query_issue_basis_quote": 0.31605
+        },
+        {
+          "case_key": "bloor-v-falstaff-1979",
+          "clause_id": 59657,
+          "clause_type": "Exclusivity",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.326401,
+          "prompted_query_clause": 0.266547,
+          "current_query_basis": 0.340903,
+          "prompted_query_basis": 0.256328,
+          "current_query_issue_basis_quote": 0.323466,
+          "prompted_query_issue_basis_quote": 0.252934
+        },
+        {
+          "case_key": "bloor-v-falstaff-1979",
+          "clause_id": 59660,
+          "clause_type": "Revenue/Profit Sharing",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.317911,
+          "prompted_query_clause": 0.266623,
+          "current_query_basis": 0.325519,
+          "prompted_query_basis": 0.247348,
+          "current_query_issue_basis_quote": 0.294758,
+          "prompted_query_issue_basis_quote": 0.241103
+        },
+        {
+          "case_key": "american-broadcasting-v-wolf-1981",
+          "clause_id": 61158,
+          "clause_type": "Renewal Term",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.359127,
+          "prompted_query_clause": 0.281982,
+          "current_query_basis": 0.424592,
+          "prompted_query_basis": 0.290974,
+          "current_query_issue_basis_quote": 0.343333,
+          "prompted_query_issue_basis_quote": 0.274398
+        },
+        {
+          "case_key": "brown-v-cara-2005",
+          "clause_id": 62450,
+          "clause_type": "Post-Termination Services",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.340714,
+          "prompted_query_clause": 0.250565,
+          "current_query_basis": 0.417356,
+          "prompted_query_basis": 0.298335,
+          "current_query_issue_basis_quote": 0.301565,
+          "prompted_query_issue_basis_quote": 0.259426
+        },
+        {
+          "case_key": "lafarge-pozament-renewal-negotiations-2010",
+          "clause_id": 61158,
+          "clause_type": "Renewal Term",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.359127,
+          "prompted_query_clause": 0.281982,
+          "current_query_basis": 0.424592,
+          "prompted_query_basis": 0.290974,
+          "current_query_issue_basis_quote": 0.343333,
+          "prompted_query_issue_basis_quote": 0.274398
+        }
+      ],
+      "rankings": {
+        "current_query_clause": {
+          "global_top5_cases": [
+            {
+              "case_key": "kamco-supply-v-on-the-right-track-2017",
+              "clause_id": 60350,
+              "clause_type": "Minimum Commitment",
+              "similarity": 0.50169,
+              "expected": false,
+              "forbidden": true
+            },
+            {
+              "case_key": "landsman-packing-v-continental-can-1989",
+              "clause_id": 60466,
+              "clause_type": "Warranty Duration",
+              "similarity": 0.48783,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "truck-rent-a-center-v-puritan-farms-1977",
+              "clause_id": 60215,
+              "clause_type": "Liquidated Damages",
+              "similarity": 0.480884,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "metropolitan-life-v-noble-lowndes-1994",
+              "clause_id": 60014,
+              "clause_type": "Cap On Liability",
+              "similarity": 0.401587,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "sommer-v-federal-signal-1992",
+              "clause_id": 60379,
+              "clause_type": "Uncapped Liability",
+              "similarity": 0.370738,
+              "expected": false,
+              "forbidden": false
+            }
+          ],
+          "expected_type_top5_cases": [
+            {
+              "case_key": "kamco-supply-v-on-the-right-track-2017",
+              "clause_id": 60350,
+              "similarity": 0.50169,
+              "expected": false,
+              "forbidden": true
+            }
+          ]
+        },
+        "prompted_query_clause": {
+          "global_top5_cases": [
+            {
+              "case_key": "kamco-supply-v-on-the-right-track-2017",
+              "clause_id": 60350,
+              "clause_type": "Minimum Commitment",
+              "similarity": 0.438587,
+              "expected": false,
+              "forbidden": true
+            },
+            {
+              "case_key": "landsman-packing-v-continental-can-1989",
+              "clause_id": 60466,
+              "clause_type": "Warranty Duration",
+              "similarity": 0.423971,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "truck-rent-a-center-v-puritan-farms-1977",
+              "clause_id": 60215,
+              "clause_type": "Liquidated Damages",
+              "similarity": 0.417819,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "rolland-rang-v-valleau-1999",
+              "clause_id": 62861,
+              "clause_type": "Rofr/Rofo/Rofn",
+              "similarity": 0.303714,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "metropolitan-life-v-noble-lowndes-1994",
+              "clause_id": 60014,
+              "clause_type": "Cap On Liability",
+              "similarity": 0.293723,
+              "expected": false,
+              "forbidden": false
+            }
+          ],
+          "expected_type_top5_cases": [
+            {
+              "case_key": "kamco-supply-v-on-the-right-track-2017",
+              "clause_id": 60350,
+              "similarity": 0.438587,
+              "expected": false,
+              "forbidden": true
+            }
+          ]
+        },
+        "current_query_basis": {
+          "global_top5_cases": [
+            {
+              "case_key": "landsman-packing-v-continental-can-1989",
+              "clause_id": 60466,
+              "clause_type": "Warranty Duration",
+              "similarity": 0.592434,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "kamco-supply-v-on-the-right-track-2017",
+              "clause_id": 60350,
+              "clause_type": "Minimum Commitment",
+              "similarity": 0.502911,
+              "expected": false,
+              "forbidden": true
+            },
+            {
+              "case_key": "american-broadcasting-v-wolf-1981",
+              "clause_id": 61158,
+              "clause_type": "Renewal Term",
+              "similarity": 0.424592,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "lafarge-pozament-renewal-negotiations-2010",
+              "clause_id": 61158,
+              "clause_type": "Renewal Term",
+              "similarity": 0.424592,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "brown-v-cara-2005",
+              "clause_id": 62450,
+              "clause_type": "Post-Termination Services",
+              "similarity": 0.417356,
+              "expected": false,
+              "forbidden": false
+            }
+          ],
+          "expected_type_top5_cases": [
+            {
+              "case_key": "kamco-supply-v-on-the-right-track-2017",
+              "clause_id": 60350,
+              "similarity": 0.502911,
+              "expected": false,
+              "forbidden": true
+            }
+          ]
+        },
+        "prompted_query_basis": {
+          "global_top5_cases": [
+            {
+              "case_key": "landsman-packing-v-continental-can-1989",
+              "clause_id": 60466,
+              "clause_type": "Warranty Duration",
+              "similarity": 0.495223,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "kamco-supply-v-on-the-right-track-2017",
+              "clause_id": 60350,
+              "clause_type": "Minimum Commitment",
+              "similarity": 0.420654,
+              "expected": false,
+              "forbidden": true
+            },
+            {
+              "case_key": "truck-rent-a-center-v-puritan-farms-1977",
+              "clause_id": 60215,
+              "clause_type": "Liquidated Damages",
+              "similarity": 0.30568,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "brown-v-cara-2005",
+              "clause_id": 62450,
+              "clause_type": "Post-Termination Services",
+              "similarity": 0.298335,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "american-broadcasting-v-wolf-1981",
+              "clause_id": 61158,
+              "clause_type": "Renewal Term",
+              "similarity": 0.290974,
+              "expected": false,
+              "forbidden": false
+            }
+          ],
+          "expected_type_top5_cases": [
+            {
+              "case_key": "kamco-supply-v-on-the-right-track-2017",
+              "clause_id": 60350,
+              "similarity": 0.420654,
+              "expected": false,
+              "forbidden": true
+            }
+          ]
+        },
+        "current_query_issue_basis_quote": {
+          "global_top5_cases": [
+            {
+              "case_key": "landsman-packing-v-continental-can-1989",
+              "clause_id": 60466,
+              "clause_type": "Warranty Duration",
+              "similarity": 0.455409,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "kamco-supply-v-on-the-right-track-2017",
+              "clause_id": 60350,
+              "clause_type": "Minimum Commitment",
+              "similarity": 0.428395,
+              "expected": false,
+              "forbidden": true
+            },
+            {
+              "case_key": "rolland-rang-v-valleau-1999",
+              "clause_id": 62861,
+              "clause_type": "Rofr/Rofo/Rofn",
+              "similarity": 0.350995,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "siga-v-pharmathene-2015",
+              "clause_id": 64061,
+              "clause_type": "Rofr/Rofo/Rofn",
+              "similarity": 0.349854,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "american-broadcasting-v-wolf-1981",
+              "clause_id": 61158,
+              "clause_type": "Renewal Term",
+              "similarity": 0.343333,
+              "expected": false,
+              "forbidden": false
+            }
+          ],
+          "expected_type_top5_cases": [
+            {
+              "case_key": "kamco-supply-v-on-the-right-track-2017",
+              "clause_id": 60350,
+              "similarity": 0.428395,
+              "expected": false,
+              "forbidden": true
+            }
+          ]
+        },
+        "prompted_query_issue_basis_quote": {
+          "global_top5_cases": [
+            {
+              "case_key": "landsman-packing-v-continental-can-1989",
+              "clause_id": 60466,
+              "clause_type": "Warranty Duration",
+              "similarity": 0.417264,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "kamco-supply-v-on-the-right-track-2017",
+              "clause_id": 60350,
+              "clause_type": "Minimum Commitment",
+              "similarity": 0.386721,
+              "expected": false,
+              "forbidden": true
+            },
+            {
+              "case_key": "rolland-rang-v-valleau-1999",
+              "clause_id": 62861,
+              "clause_type": "Rofr/Rofo/Rofn",
+              "similarity": 0.31605,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "siga-v-pharmathene-2015",
+              "clause_id": 64061,
+              "clause_type": "Rofr/Rofo/Rofn",
+              "similarity": 0.300274,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "truck-rent-a-center-v-puritan-farms-1977",
+              "clause_id": 60215,
+              "clause_type": "Liquidated Damages",
+              "similarity": 0.27525,
+              "expected": false,
+              "forbidden": false
+            }
+          ],
+          "expected_type_top5_cases": [
+            {
+              "case_key": "kamco-supply-v-on-the-right-track-2017",
+              "clause_id": 60350,
+              "similarity": 0.386721,
+              "expected": false,
+              "forbidden": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "nw_003",
+      "expected_type": "Liquidated Damages",
+      "expected_reference_clause_ids": [
+        60047
+      ],
+      "forbidden_case_keys": [],
+      "type_model_from_saved_trace": "Liquidated Damages",
+      "all_reference_scores": [
+        {
+          "case_key": "truck-rent-a-center-v-puritan-farms-1977",
+          "clause_id": 60215,
+          "clause_type": "Liquidated Damages",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.409602,
+          "prompted_query_clause": 0.378829,
+          "current_query_basis": 0.389125,
+          "prompted_query_basis": 0.344207,
+          "current_query_issue_basis_quote": 0.387318,
+          "prompted_query_issue_basis_quote": 0.372151
+        },
+        {
+          "case_key": "jmd-holding-v-congress-financial-2005",
+          "clause_id": 60047,
+          "clause_type": "Liquidated Damages",
+          "expected": true,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.433604,
+          "prompted_query_clause": 0.401256,
+          "current_query_basis": 0.523767,
+          "prompted_query_basis": 0.475023,
+          "current_query_issue_basis_quote": 0.523224,
+          "prompted_query_issue_basis_quote": 0.494728
+        },
+        {
+          "case_key": "meso-scale-roche-reverse-triangular-merger",
+          "clause_id": 60053,
+          "clause_type": "Change Of Control",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.196729,
+          "prompted_query_clause": 0.178251,
+          "current_query_basis": 0.225893,
+          "prompted_query_basis": 0.189043,
+          "current_query_issue_basis_quote": 0.272256,
+          "prompted_query_issue_basis_quote": 0.250823
+        },
+        {
+          "case_key": "cincom-novelis-software-license-merger",
+          "clause_id": 60461,
+          "clause_type": "Non-Transferable License",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.232919,
+          "prompted_query_clause": 0.207596,
+          "current_query_basis": 0.292026,
+          "prompted_query_basis": 0.250196,
+          "current_query_issue_basis_quote": 0.209649,
+          "prompted_query_issue_basis_quote": 0.191111
+        },
+        {
+          "case_key": "wood-v-duff-gordon-1917",
+          "clause_id": 57478,
+          "clause_type": "Exclusivity",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.255667,
+          "prompted_query_clause": 0.229917,
+          "current_query_basis": 0.323891,
+          "prompted_query_basis": 0.290718,
+          "current_query_issue_basis_quote": 0.263186,
+          "prompted_query_issue_basis_quote": 0.262466
+        },
+        {
+          "case_key": "wood-v-duff-gordon-1917",
+          "clause_id": 57480,
+          "clause_type": "Exclusivity",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.188682,
+          "prompted_query_clause": 0.168392,
+          "current_query_basis": 0.320865,
+          "prompted_query_basis": 0.283457,
+          "current_query_issue_basis_quote": 0.244379,
+          "prompted_query_issue_basis_quote": 0.243735
+        },
+        {
+          "case_key": "kamco-supply-v-on-the-right-track-2017",
+          "clause_id": 60350,
+          "clause_type": "Minimum Commitment",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.36147,
+          "prompted_query_clause": 0.326159,
+          "current_query_basis": 0.438325,
+          "prompted_query_basis": 0.402832,
+          "current_query_issue_basis_quote": 0.376514,
+          "prompted_query_issue_basis_quote": 0.369262
+        },
+        {
+          "case_key": "landsman-packing-v-continental-can-1989",
+          "clause_id": 60466,
+          "clause_type": "Warranty Duration",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.294655,
+          "prompted_query_clause": 0.262358,
+          "current_query_basis": 0.309465,
+          "prompted_query_basis": 0.266802,
+          "current_query_issue_basis_quote": 0.261162,
+          "prompted_query_issue_basis_quote": 0.249139
+        },
+        {
+          "case_key": "sommer-v-federal-signal-1992",
+          "clause_id": 60379,
+          "clause_type": "Uncapped Liability",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.268304,
+          "prompted_query_clause": 0.234738,
+          "current_query_basis": 0.301967,
+          "prompted_query_basis": 0.282627,
+          "current_query_issue_basis_quote": 0.265085,
+          "prompted_query_issue_basis_quote": 0.261278
+        },
+        {
+          "case_key": "metropolitan-life-v-noble-lowndes-1994",
+          "clause_id": 60014,
+          "clause_type": "Cap On Liability",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.284986,
+          "prompted_query_clause": 0.241559,
+          "current_query_basis": 0.304115,
+          "prompted_query_basis": 0.263871,
+          "current_query_issue_basis_quote": 0.28151,
+          "prompted_query_issue_basis_quote": 0.264898
+        },
+        {
+          "case_key": "ppg-guardian-patent-license-statutory-merger",
+          "clause_id": 59913,
+          "clause_type": "Anti-Assignment",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.28502,
+          "prompted_query_clause": 0.248061,
+          "current_query_basis": 0.289248,
+          "prompted_query_basis": 0.247564,
+          "current_query_issue_basis_quote": 0.240476,
+          "prompted_query_issue_basis_quote": 0.219778
+        },
+        {
+          "case_key": "ppg-guardian-patent-license-statutory-merger",
+          "clause_id": 59914,
+          "clause_type": "Change Of Control",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.209222,
+          "prompted_query_clause": 0.188263,
+          "current_query_basis": 0.331605,
+          "prompted_query_basis": 0.304458,
+          "current_query_issue_basis_quote": 0.244642,
+          "prompted_query_issue_basis_quote": 0.232109
+        },
+        {
+          "case_key": "vernor-autodesk-software-copy-ownership",
+          "clause_id": 60460,
+          "clause_type": "Anti-Assignment",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.232919,
+          "prompted_query_clause": 0.207596,
+          "current_query_basis": 0.32899,
+          "prompted_query_basis": 0.276221,
+          "current_query_issue_basis_quote": 0.23973,
+          "prompted_query_issue_basis_quote": 0.213484
+        },
+        {
+          "case_key": "siga-v-pharmathene-2015",
+          "clause_id": 64061,
+          "clause_type": "Rofr/Rofo/Rofn",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.318452,
+          "prompted_query_clause": 0.286535,
+          "current_query_basis": 0.38484,
+          "prompted_query_basis": 0.332763,
+          "current_query_issue_basis_quote": 0.324861,
+          "prompted_query_issue_basis_quote": 0.309581
+        },
+        {
+          "case_key": "rolland-rang-v-valleau-1999",
+          "clause_id": 62861,
+          "clause_type": "Rofr/Rofo/Rofn",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.336696,
+          "prompted_query_clause": 0.303417,
+          "current_query_basis": 0.319196,
+          "prompted_query_basis": 0.283042,
+          "current_query_issue_basis_quote": 0.32491,
+          "prompted_query_issue_basis_quote": 0.317432
+        },
+        {
+          "case_key": "bloor-v-falstaff-1979",
+          "clause_id": 59657,
+          "clause_type": "Exclusivity",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.2099,
+          "prompted_query_clause": 0.181842,
+          "current_query_basis": 0.309737,
+          "prompted_query_basis": 0.279888,
+          "current_query_issue_basis_quote": 0.310204,
+          "prompted_query_issue_basis_quote": 0.282257
+        },
+        {
+          "case_key": "bloor-v-falstaff-1979",
+          "clause_id": 59660,
+          "clause_type": "Revenue/Profit Sharing",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.287912,
+          "prompted_query_clause": 0.248814,
+          "current_query_basis": 0.386497,
+          "prompted_query_basis": 0.350436,
+          "current_query_issue_basis_quote": 0.330251,
+          "prompted_query_issue_basis_quote": 0.301957
+        },
+        {
+          "case_key": "american-broadcasting-v-wolf-1981",
+          "clause_id": 61158,
+          "clause_type": "Renewal Term",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.365234,
+          "prompted_query_clause": 0.335537,
+          "current_query_basis": 0.460659,
+          "prompted_query_basis": 0.401003,
+          "current_query_issue_basis_quote": 0.391398,
+          "prompted_query_issue_basis_quote": 0.365436
+        },
+        {
+          "case_key": "brown-v-cara-2005",
+          "clause_id": 62450,
+          "clause_type": "Post-Termination Services",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.329912,
+          "prompted_query_clause": 0.283882,
+          "current_query_basis": 0.443502,
+          "prompted_query_basis": 0.393042,
+          "current_query_issue_basis_quote": 0.295963,
+          "prompted_query_issue_basis_quote": 0.279977
+        },
+        {
+          "case_key": "lafarge-pozament-renewal-negotiations-2010",
+          "clause_id": 61158,
+          "clause_type": "Renewal Term",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.365234,
+          "prompted_query_clause": 0.335537,
+          "current_query_basis": 0.460659,
+          "prompted_query_basis": 0.401003,
+          "current_query_issue_basis_quote": 0.391398,
+          "prompted_query_issue_basis_quote": 0.365436
+        }
+      ],
+      "rankings": {
+        "current_query_clause": {
+          "global_top5_cases": [
+            {
+              "case_key": "jmd-holding-v-congress-financial-2005",
+              "clause_id": 60047,
+              "clause_type": "Liquidated Damages",
+              "similarity": 0.433604,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "truck-rent-a-center-v-puritan-farms-1977",
+              "clause_id": 60215,
+              "clause_type": "Liquidated Damages",
+              "similarity": 0.409602,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "american-broadcasting-v-wolf-1981",
+              "clause_id": 61158,
+              "clause_type": "Renewal Term",
+              "similarity": 0.365234,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "lafarge-pozament-renewal-negotiations-2010",
+              "clause_id": 61158,
+              "clause_type": "Renewal Term",
+              "similarity": 0.365234,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "kamco-supply-v-on-the-right-track-2017",
+              "clause_id": 60350,
+              "clause_type": "Minimum Commitment",
+              "similarity": 0.36147,
+              "expected": false,
+              "forbidden": false
+            }
+          ],
+          "expected_type_top5_cases": [
+            {
+              "case_key": "jmd-holding-v-congress-financial-2005",
+              "clause_id": 60047,
+              "similarity": 0.433604,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "truck-rent-a-center-v-puritan-farms-1977",
+              "clause_id": 60215,
+              "similarity": 0.409602,
+              "expected": false,
+              "forbidden": false
+            }
+          ]
+        },
+        "prompted_query_clause": {
+          "global_top5_cases": [
+            {
+              "case_key": "jmd-holding-v-congress-financial-2005",
+              "clause_id": 60047,
+              "clause_type": "Liquidated Damages",
+              "similarity": 0.401256,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "truck-rent-a-center-v-puritan-farms-1977",
+              "clause_id": 60215,
+              "clause_type": "Liquidated Damages",
+              "similarity": 0.378829,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "american-broadcasting-v-wolf-1981",
+              "clause_id": 61158,
+              "clause_type": "Renewal Term",
+              "similarity": 0.335537,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "lafarge-pozament-renewal-negotiations-2010",
+              "clause_id": 61158,
+              "clause_type": "Renewal Term",
+              "similarity": 0.335537,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "kamco-supply-v-on-the-right-track-2017",
+              "clause_id": 60350,
+              "clause_type": "Minimum Commitment",
+              "similarity": 0.326159,
+              "expected": false,
+              "forbidden": false
+            }
+          ],
+          "expected_type_top5_cases": [
+            {
+              "case_key": "jmd-holding-v-congress-financial-2005",
+              "clause_id": 60047,
+              "similarity": 0.401256,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "truck-rent-a-center-v-puritan-farms-1977",
+              "clause_id": 60215,
+              "similarity": 0.378829,
+              "expected": false,
+              "forbidden": false
+            }
+          ]
+        },
+        "current_query_basis": {
+          "global_top5_cases": [
+            {
+              "case_key": "jmd-holding-v-congress-financial-2005",
+              "clause_id": 60047,
+              "clause_type": "Liquidated Damages",
+              "similarity": 0.523767,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "american-broadcasting-v-wolf-1981",
+              "clause_id": 61158,
+              "clause_type": "Renewal Term",
+              "similarity": 0.460659,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "lafarge-pozament-renewal-negotiations-2010",
+              "clause_id": 61158,
+              "clause_type": "Renewal Term",
+              "similarity": 0.460659,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "brown-v-cara-2005",
+              "clause_id": 62450,
+              "clause_type": "Post-Termination Services",
+              "similarity": 0.443502,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "kamco-supply-v-on-the-right-track-2017",
+              "clause_id": 60350,
+              "clause_type": "Minimum Commitment",
+              "similarity": 0.438325,
+              "expected": false,
+              "forbidden": false
+            }
+          ],
+          "expected_type_top5_cases": [
+            {
+              "case_key": "jmd-holding-v-congress-financial-2005",
+              "clause_id": 60047,
+              "similarity": 0.523767,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "truck-rent-a-center-v-puritan-farms-1977",
+              "clause_id": 60215,
+              "similarity": 0.389125,
+              "expected": false,
+              "forbidden": false
+            }
+          ]
+        },
+        "prompted_query_basis": {
+          "global_top5_cases": [
+            {
+              "case_key": "jmd-holding-v-congress-financial-2005",
+              "clause_id": 60047,
+              "clause_type": "Liquidated Damages",
+              "similarity": 0.475023,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "kamco-supply-v-on-the-right-track-2017",
+              "clause_id": 60350,
+              "clause_type": "Minimum Commitment",
+              "similarity": 0.402832,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "american-broadcasting-v-wolf-1981",
+              "clause_id": 61158,
+              "clause_type": "Renewal Term",
+              "similarity": 0.401003,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "lafarge-pozament-renewal-negotiations-2010",
+              "clause_id": 61158,
+              "clause_type": "Renewal Term",
+              "similarity": 0.401003,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "brown-v-cara-2005",
+              "clause_id": 62450,
+              "clause_type": "Post-Termination Services",
+              "similarity": 0.393042,
+              "expected": false,
+              "forbidden": false
+            }
+          ],
+          "expected_type_top5_cases": [
+            {
+              "case_key": "jmd-holding-v-congress-financial-2005",
+              "clause_id": 60047,
+              "similarity": 0.475023,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "truck-rent-a-center-v-puritan-farms-1977",
+              "clause_id": 60215,
+              "similarity": 0.344207,
+              "expected": false,
+              "forbidden": false
+            }
+          ]
+        },
+        "current_query_issue_basis_quote": {
+          "global_top5_cases": [
+            {
+              "case_key": "jmd-holding-v-congress-financial-2005",
+              "clause_id": 60047,
+              "clause_type": "Liquidated Damages",
+              "similarity": 0.523224,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "american-broadcasting-v-wolf-1981",
+              "clause_id": 61158,
+              "clause_type": "Renewal Term",
+              "similarity": 0.391398,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "lafarge-pozament-renewal-negotiations-2010",
+              "clause_id": 61158,
+              "clause_type": "Renewal Term",
+              "similarity": 0.391398,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "truck-rent-a-center-v-puritan-farms-1977",
+              "clause_id": 60215,
+              "clause_type": "Liquidated Damages",
+              "similarity": 0.387318,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "kamco-supply-v-on-the-right-track-2017",
+              "clause_id": 60350,
+              "clause_type": "Minimum Commitment",
+              "similarity": 0.376514,
+              "expected": false,
+              "forbidden": false
+            }
+          ],
+          "expected_type_top5_cases": [
+            {
+              "case_key": "jmd-holding-v-congress-financial-2005",
+              "clause_id": 60047,
+              "similarity": 0.523224,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "truck-rent-a-center-v-puritan-farms-1977",
+              "clause_id": 60215,
+              "similarity": 0.387318,
+              "expected": false,
+              "forbidden": false
+            }
+          ]
+        },
+        "prompted_query_issue_basis_quote": {
+          "global_top5_cases": [
+            {
+              "case_key": "jmd-holding-v-congress-financial-2005",
+              "clause_id": 60047,
+              "clause_type": "Liquidated Damages",
+              "similarity": 0.494728,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "truck-rent-a-center-v-puritan-farms-1977",
+              "clause_id": 60215,
+              "clause_type": "Liquidated Damages",
+              "similarity": 0.372151,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "kamco-supply-v-on-the-right-track-2017",
+              "clause_id": 60350,
+              "clause_type": "Minimum Commitment",
+              "similarity": 0.369262,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "american-broadcasting-v-wolf-1981",
+              "clause_id": 61158,
+              "clause_type": "Renewal Term",
+              "similarity": 0.365436,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "lafarge-pozament-renewal-negotiations-2010",
+              "clause_id": 61158,
+              "clause_type": "Renewal Term",
+              "similarity": 0.365436,
+              "expected": false,
+              "forbidden": false
+            }
+          ],
+          "expected_type_top5_cases": [
+            {
+              "case_key": "jmd-holding-v-congress-financial-2005",
+              "clause_id": 60047,
+              "similarity": 0.494728,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "truck-rent-a-center-v-puritan-farms-1977",
+              "clause_id": 60215,
+              "similarity": 0.372151,
+              "expected": false,
+              "forbidden": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "nw_004",
+      "expected_type": "Anti-Assignment",
+      "expected_reference_clause_ids": [
+        59913
+      ],
+      "forbidden_case_keys": [],
+      "type_model_from_saved_trace": "Anti-Assignment",
+      "all_reference_scores": [
+        {
+          "case_key": "truck-rent-a-center-v-puritan-farms-1977",
+          "clause_id": 60215,
+          "clause_type": "Liquidated Damages",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.244689,
+          "prompted_query_clause": 0.241176,
+          "current_query_basis": 0.266806,
+          "prompted_query_basis": 0.243876,
+          "current_query_issue_basis_quote": 0.302112,
+          "prompted_query_issue_basis_quote": 0.297176
+        },
+        {
+          "case_key": "jmd-holding-v-congress-financial-2005",
+          "clause_id": 60047,
+          "clause_type": "Liquidated Damages",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.343586,
+          "prompted_query_clause": 0.33404,
+          "current_query_basis": 0.276815,
+          "prompted_query_basis": 0.24324,
+          "current_query_issue_basis_quote": 0.350138,
+          "prompted_query_issue_basis_quote": 0.339159
+        },
+        {
+          "case_key": "meso-scale-roche-reverse-triangular-merger",
+          "clause_id": 60053,
+          "clause_type": "Change Of Control",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.439674,
+          "prompted_query_clause": 0.435091,
+          "current_query_basis": 0.481512,
+          "prompted_query_basis": 0.465374,
+          "current_query_issue_basis_quote": 0.500234,
+          "prompted_query_issue_basis_quote": 0.498909
+        },
+        {
+          "case_key": "cincom-novelis-software-license-merger",
+          "clause_id": 60461,
+          "clause_type": "Non-Transferable License",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.424608,
+          "prompted_query_clause": 0.407901,
+          "current_query_basis": 0.618854,
+          "prompted_query_basis": 0.589648,
+          "current_query_issue_basis_quote": 0.557989,
+          "prompted_query_issue_basis_quote": 0.562429
+        },
+        {
+          "case_key": "wood-v-duff-gordon-1917",
+          "clause_id": 57478,
+          "clause_type": "Exclusivity",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.405868,
+          "prompted_query_clause": 0.377429,
+          "current_query_basis": 0.428343,
+          "prompted_query_basis": 0.384905,
+          "current_query_issue_basis_quote": 0.35519,
+          "prompted_query_issue_basis_quote": 0.342828
+        },
+        {
+          "case_key": "wood-v-duff-gordon-1917",
+          "clause_id": 57480,
+          "clause_type": "Exclusivity",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.282643,
+          "prompted_query_clause": 0.271493,
+          "current_query_basis": 0.429493,
+          "prompted_query_basis": 0.381304,
+          "current_query_issue_basis_quote": 0.343863,
+          "prompted_query_issue_basis_quote": 0.33523
+        },
+        {
+          "case_key": "kamco-supply-v-on-the-right-track-2017",
+          "clause_id": 60350,
+          "clause_type": "Minimum Commitment",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.222971,
+          "prompted_query_clause": 0.208123,
+          "current_query_basis": 0.231741,
+          "prompted_query_basis": 0.204871,
+          "current_query_issue_basis_quote": 0.284015,
+          "prompted_query_issue_basis_quote": 0.29388
+        },
+        {
+          "case_key": "landsman-packing-v-continental-can-1989",
+          "clause_id": 60466,
+          "clause_type": "Warranty Duration",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.308549,
+          "prompted_query_clause": 0.297078,
+          "current_query_basis": 0.24796,
+          "prompted_query_basis": 0.206797,
+          "current_query_issue_basis_quote": 0.296238,
+          "prompted_query_issue_basis_quote": 0.284547
+        },
+        {
+          "case_key": "sommer-v-federal-signal-1992",
+          "clause_id": 60379,
+          "clause_type": "Uncapped Liability",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.346137,
+          "prompted_query_clause": 0.3155,
+          "current_query_basis": 0.221608,
+          "prompted_query_basis": 0.203695,
+          "current_query_issue_basis_quote": 0.173196,
+          "prompted_query_issue_basis_quote": 0.170579
+        },
+        {
+          "case_key": "metropolitan-life-v-noble-lowndes-1994",
+          "clause_id": 60014,
+          "clause_type": "Cap On Liability",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.299907,
+          "prompted_query_clause": 0.270328,
+          "current_query_basis": 0.312527,
+          "prompted_query_basis": 0.275932,
+          "current_query_issue_basis_quote": 0.247778,
+          "prompted_query_issue_basis_quote": 0.233536
+        },
+        {
+          "case_key": "ppg-guardian-patent-license-statutory-merger",
+          "clause_id": 59913,
+          "clause_type": "Anti-Assignment",
+          "expected": true,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.556566,
+          "prompted_query_clause": 0.533769,
+          "current_query_basis": 0.565481,
+          "prompted_query_basis": 0.551778,
+          "current_query_issue_basis_quote": 0.615287,
+          "prompted_query_issue_basis_quote": 0.615259
+        },
+        {
+          "case_key": "ppg-guardian-patent-license-statutory-merger",
+          "clause_id": 59914,
+          "clause_type": "Change Of Control",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.543236,
+          "prompted_query_clause": 0.559947,
+          "current_query_basis": 0.480865,
+          "prompted_query_basis": 0.466259,
+          "current_query_issue_basis_quote": 0.593297,
+          "prompted_query_issue_basis_quote": 0.592432
+        },
+        {
+          "case_key": "vernor-autodesk-software-copy-ownership",
+          "clause_id": 60460,
+          "clause_type": "Anti-Assignment",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.424608,
+          "prompted_query_clause": 0.407901,
+          "current_query_basis": 0.416747,
+          "prompted_query_basis": 0.366586,
+          "current_query_issue_basis_quote": 0.441568,
+          "prompted_query_issue_basis_quote": 0.422933
+        },
+        {
+          "case_key": "siga-v-pharmathene-2015",
+          "clause_id": 64061,
+          "clause_type": "Rofr/Rofo/Rofn",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.405551,
+          "prompted_query_clause": 0.380425,
+          "current_query_basis": 0.437401,
+          "prompted_query_basis": 0.387313,
+          "current_query_issue_basis_quote": 0.395146,
+          "prompted_query_issue_basis_quote": 0.382176
+        },
+        {
+          "case_key": "rolland-rang-v-valleau-1999",
+          "clause_id": 62861,
+          "clause_type": "Rofr/Rofo/Rofn",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.350057,
+          "prompted_query_clause": 0.33375,
+          "current_query_basis": 0.380376,
+          "prompted_query_basis": 0.33859,
+          "current_query_issue_basis_quote": 0.356626,
+          "prompted_query_issue_basis_quote": 0.349513
+        },
+        {
+          "case_key": "bloor-v-falstaff-1979",
+          "clause_id": 59657,
+          "clause_type": "Exclusivity",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": true,
+          "current_query_clause": 0.267925,
+          "prompted_query_clause": 0.22925,
+          "current_query_basis": 0.385984,
+          "prompted_query_basis": 0.342054,
+          "current_query_issue_basis_quote": 0.324195,
+          "prompted_query_issue_basis_quote": 0.300397
+        },
+        {
+          "case_key": "bloor-v-falstaff-1979",
+          "clause_id": 59660,
+          "clause_type": "Revenue/Profit Sharing",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.167114,
+          "prompted_query_clause": 0.157466,
+          "current_query_basis": 0.279451,
+          "prompted_query_basis": 0.246955,
+          "current_query_issue_basis_quote": 0.280138,
+          "prompted_query_issue_basis_quote": 0.271272
+        },
+        {
+          "case_key": "american-broadcasting-v-wolf-1981",
+          "clause_id": 61158,
+          "clause_type": "Renewal Term",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.3545,
+          "prompted_query_clause": 0.335386,
+          "current_query_basis": 0.406438,
+          "prompted_query_basis": 0.352228,
+          "current_query_issue_basis_quote": 0.372495,
+          "prompted_query_issue_basis_quote": 0.35863
+        },
+        {
+          "case_key": "brown-v-cara-2005",
+          "clause_id": 62450,
+          "clause_type": "Post-Termination Services",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.45816,
+          "prompted_query_clause": 0.420218,
+          "current_query_basis": 0.355039,
+          "prompted_query_basis": 0.315297,
+          "current_query_issue_basis_quote": 0.331422,
+          "prompted_query_issue_basis_quote": 0.319698
+        },
+        {
+          "case_key": "lafarge-pozament-renewal-negotiations-2010",
+          "clause_id": 61158,
+          "clause_type": "Renewal Term",
+          "expected": false,
+          "forbidden": false,
+          "stored_vector": false,
+          "current_query_clause": 0.3545,
+          "prompted_query_clause": 0.335386,
+          "current_query_basis": 0.406438,
+          "prompted_query_basis": 0.352228,
+          "current_query_issue_basis_quote": 0.372495,
+          "prompted_query_issue_basis_quote": 0.35863
+        }
+      ],
+      "rankings": {
+        "current_query_clause": {
+          "global_top5_cases": [
+            {
+              "case_key": "ppg-guardian-patent-license-statutory-merger",
+              "clause_id": 59913,
+              "clause_type": "Anti-Assignment",
+              "similarity": 0.556566,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "brown-v-cara-2005",
+              "clause_id": 62450,
+              "clause_type": "Post-Termination Services",
+              "similarity": 0.45816,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "meso-scale-roche-reverse-triangular-merger",
+              "clause_id": 60053,
+              "clause_type": "Change Of Control",
+              "similarity": 0.439674,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "cincom-novelis-software-license-merger",
+              "clause_id": 60461,
+              "clause_type": "Non-Transferable License",
+              "similarity": 0.424608,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "vernor-autodesk-software-copy-ownership",
+              "clause_id": 60460,
+              "clause_type": "Anti-Assignment",
+              "similarity": 0.424608,
+              "expected": false,
+              "forbidden": false
+            }
+          ],
+          "expected_type_top5_cases": [
+            {
+              "case_key": "ppg-guardian-patent-license-statutory-merger",
+              "clause_id": 59913,
+              "similarity": 0.556566,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "vernor-autodesk-software-copy-ownership",
+              "clause_id": 60460,
+              "similarity": 0.424608,
+              "expected": false,
+              "forbidden": false
+            }
+          ]
+        },
+        "prompted_query_clause": {
+          "global_top5_cases": [
+            {
+              "case_key": "ppg-guardian-patent-license-statutory-merger",
+              "clause_id": 59914,
+              "clause_type": "Change Of Control",
+              "similarity": 0.559947,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "meso-scale-roche-reverse-triangular-merger",
+              "clause_id": 60053,
+              "clause_type": "Change Of Control",
+              "similarity": 0.435091,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "brown-v-cara-2005",
+              "clause_id": 62450,
+              "clause_type": "Post-Termination Services",
+              "similarity": 0.420218,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "cincom-novelis-software-license-merger",
+              "clause_id": 60461,
+              "clause_type": "Non-Transferable License",
+              "similarity": 0.407901,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "vernor-autodesk-software-copy-ownership",
+              "clause_id": 60460,
+              "clause_type": "Anti-Assignment",
+              "similarity": 0.407901,
+              "expected": false,
+              "forbidden": false
+            }
+          ],
+          "expected_type_top5_cases": [
+            {
+              "case_key": "ppg-guardian-patent-license-statutory-merger",
+              "clause_id": 59913,
+              "similarity": 0.533769,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "vernor-autodesk-software-copy-ownership",
+              "clause_id": 60460,
+              "similarity": 0.407901,
+              "expected": false,
+              "forbidden": false
+            }
+          ]
+        },
+        "current_query_basis": {
+          "global_top5_cases": [
+            {
+              "case_key": "cincom-novelis-software-license-merger",
+              "clause_id": 60461,
+              "clause_type": "Non-Transferable License",
+              "similarity": 0.618854,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "ppg-guardian-patent-license-statutory-merger",
+              "clause_id": 59913,
+              "clause_type": "Anti-Assignment",
+              "similarity": 0.565481,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "meso-scale-roche-reverse-triangular-merger",
+              "clause_id": 60053,
+              "clause_type": "Change Of Control",
+              "similarity": 0.481512,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "siga-v-pharmathene-2015",
+              "clause_id": 64061,
+              "clause_type": "Rofr/Rofo/Rofn",
+              "similarity": 0.437401,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "wood-v-duff-gordon-1917",
+              "clause_id": 57480,
+              "clause_type": "Exclusivity",
+              "similarity": 0.429493,
+              "expected": false,
+              "forbidden": false
+            }
+          ],
+          "expected_type_top5_cases": [
+            {
+              "case_key": "ppg-guardian-patent-license-statutory-merger",
+              "clause_id": 59913,
+              "similarity": 0.565481,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "vernor-autodesk-software-copy-ownership",
+              "clause_id": 60460,
+              "similarity": 0.416747,
+              "expected": false,
+              "forbidden": false
+            }
+          ]
+        },
+        "prompted_query_basis": {
+          "global_top5_cases": [
+            {
+              "case_key": "cincom-novelis-software-license-merger",
+              "clause_id": 60461,
+              "clause_type": "Non-Transferable License",
+              "similarity": 0.589648,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "ppg-guardian-patent-license-statutory-merger",
+              "clause_id": 59913,
+              "clause_type": "Anti-Assignment",
+              "similarity": 0.551778,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "meso-scale-roche-reverse-triangular-merger",
+              "clause_id": 60053,
+              "clause_type": "Change Of Control",
+              "similarity": 0.465374,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "siga-v-pharmathene-2015",
+              "clause_id": 64061,
+              "clause_type": "Rofr/Rofo/Rofn",
+              "similarity": 0.387313,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "wood-v-duff-gordon-1917",
+              "clause_id": 57478,
+              "clause_type": "Exclusivity",
+              "similarity": 0.384905,
+              "expected": false,
+              "forbidden": false
+            }
+          ],
+          "expected_type_top5_cases": [
+            {
+              "case_key": "ppg-guardian-patent-license-statutory-merger",
+              "clause_id": 59913,
+              "similarity": 0.551778,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "vernor-autodesk-software-copy-ownership",
+              "clause_id": 60460,
+              "similarity": 0.366586,
+              "expected": false,
+              "forbidden": false
+            }
+          ]
+        },
+        "current_query_issue_basis_quote": {
+          "global_top5_cases": [
+            {
+              "case_key": "ppg-guardian-patent-license-statutory-merger",
+              "clause_id": 59913,
+              "clause_type": "Anti-Assignment",
+              "similarity": 0.615287,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "cincom-novelis-software-license-merger",
+              "clause_id": 60461,
+              "clause_type": "Non-Transferable License",
+              "similarity": 0.557989,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "meso-scale-roche-reverse-triangular-merger",
+              "clause_id": 60053,
+              "clause_type": "Change Of Control",
+              "similarity": 0.500234,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "vernor-autodesk-software-copy-ownership",
+              "clause_id": 60460,
+              "clause_type": "Anti-Assignment",
+              "similarity": 0.441568,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "siga-v-pharmathene-2015",
+              "clause_id": 64061,
+              "clause_type": "Rofr/Rofo/Rofn",
+              "similarity": 0.395146,
+              "expected": false,
+              "forbidden": false
+            }
+          ],
+          "expected_type_top5_cases": [
+            {
+              "case_key": "ppg-guardian-patent-license-statutory-merger",
+              "clause_id": 59913,
+              "similarity": 0.615287,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "vernor-autodesk-software-copy-ownership",
+              "clause_id": 60460,
+              "similarity": 0.441568,
+              "expected": false,
+              "forbidden": false
+            }
+          ]
+        },
+        "prompted_query_issue_basis_quote": {
+          "global_top5_cases": [
+            {
+              "case_key": "ppg-guardian-patent-license-statutory-merger",
+              "clause_id": 59913,
+              "clause_type": "Anti-Assignment",
+              "similarity": 0.615259,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "cincom-novelis-software-license-merger",
+              "clause_id": 60461,
+              "clause_type": "Non-Transferable License",
+              "similarity": 0.562429,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "meso-scale-roche-reverse-triangular-merger",
+              "clause_id": 60053,
+              "clause_type": "Change Of Control",
+              "similarity": 0.498909,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "vernor-autodesk-software-copy-ownership",
+              "clause_id": 60460,
+              "clause_type": "Anti-Assignment",
+              "similarity": 0.422933,
+              "expected": false,
+              "forbidden": false
+            },
+            {
+              "case_key": "siga-v-pharmathene-2015",
+              "clause_id": 64061,
+              "clause_type": "Rofr/Rofo/Rofn",
+              "similarity": 0.382176,
+              "expected": false,
+              "forbidden": false
+            }
+          ],
+          "expected_type_top5_cases": [
+            {
+              "case_key": "ppg-guardian-patent-license-statutory-merger",
+              "clause_id": 59913,
+              "similarity": 0.615259,
+              "expected": true,
+              "forbidden": false
+            },
+            {
+              "case_key": "vernor-autodesk-software-copy-ownership",
+              "clause_id": 60460,
+              "similarity": 0.422933,
+              "expected": false,
+              "forbidden": false
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "ppg_rows": [
+    {
+      "clause_id": 59913,
+      "case_key": "ppg-guardian-patent-license-statutory-merger",
+      "record_type": "Anti-Assignment",
+      "disposition": "publish",
+      "clause_instance_type": "Anti-Assignment",
+      "stored_vector": false
+    },
+    {
+      "clause_id": 59914,
+      "case_key": "ppg-guardian-patent-license-statutory-merger",
+      "record_type": "Change Of Control",
+      "disposition": "publish",
+      "clause_instance_type": "Change Of Control",
+      "stored_vector": true
+    }
+  ]
+}

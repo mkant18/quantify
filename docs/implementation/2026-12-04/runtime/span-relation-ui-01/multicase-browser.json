@@ -1,0 +1,1304 @@
+{
+  "phase": "multicase",
+  "plan_sha256": "563d16d9b51a673c893b878f882cf631f62a07e3a6320956f0508e4b464f332e",
+  "identity": {
+    "receipt": {
+      "candidate": "26812511150a8d4471492025ff6cb928177507b3",
+      "manifest_sha256": "e5aeb600939f5845a60856c3cd46e1ad7be83b625b080df83c9b3bac5a2ece17",
+      "policy": "span_relation",
+      "port": 8877
+    },
+    "command": [
+      "C:\\Users\\micha\\AppData\\Roaming\\uv\\python\\cpython-3.13-windows-x86_64-none\\python.exe",
+      "-B",
+      "-m",
+      "eval.implementation_server",
+      "--manifest",
+      "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runs\\runtime-multicase-fast-ui-01\\manifest.json",
+      "--port",
+      "8877",
+      "--receipt",
+      "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runtime\\span-relation-ui-01\\multicase-api-receipt.json"
+    ]
+  },
+  "journeys": [
+    {
+      "id": "ex_113",
+      "responses": [
+        {
+          "path": "/analyze",
+          "status": 200,
+          "request": {
+            "part": 1,
+            "parts": 1,
+            "contract_id": "7103718a-a654-47a2-b8e3-632451e245b9",
+            "text_sha256": "73c2936d7b5f04253dee7dae6dfb223eca41cceb2540d4989530ce2ef27d76bc"
+          },
+          "body": {
+            "total_clauses": 2,
+            "flagged_count": 0,
+            "abstained_count": 2,
+            "clauses": [
+              {
+                "position": 0,
+                "heading": null,
+                "text": "Except as otherwise expressly provided under this Agreement, Customer shall have no right, and Customer specifically agrees not to:",
+                "matched": false,
+                "precedents": [],
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "complete",
+                  "reasons": []
+                },
+                "flag": {
+                  "matched": false,
+                  "message": "No known clause pattern matched this text closely enough.",
+                  "precedents": [],
+                  "retrieval_status": {
+                    "result": "none",
+                    "coverage": "complete",
+                    "reasons": []
+                  },
+                  "plain": {
+                    "headline": "No wording-family match",
+                    "confidence": null,
+                    "text": "The clause appears to be a covenant not to sue clause (a promise not to bring certain legal claims against the other party). The wording check did not select a family for a flag.",
+                    "notice": null,
+                    "retrieval_status": {
+                      "result": "none",
+                      "coverage": "complete",
+                      "reasons": []
+                    }
+                  }
+                },
+                "plain": {
+                  "headline": "No wording-family match",
+                  "confidence": null,
+                  "text": "The clause appears to be a covenant not to sue clause (a promise not to bring certain legal claims against the other party). The wording check did not select a family for a flag.",
+                  "notice": null,
+                  "retrieval_status": {
+                    "result": "none",
+                    "coverage": "complete",
+                    "reasons": []
+                  }
+                }
+              },
+              {
+                "position": 1,
+                "heading": null,
+                "text": "(i) transfer, assign or sublicense its license rights to any other person or entity, or use the Software on unauthorized or secondhand Cisco equipment, and Customer acknowledges that any attempted transfer, assignment, sublicense or use shall be void;",
+                "matched": false,
+                "precedents": [],
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "complete",
+                  "reasons": []
+                },
+                "flag": {
+                  "matched": false,
+                  "message": "No known clause pattern matched this text closely enough.",
+                  "precedents": [],
+                  "retrieval_status": {
+                    "result": "none",
+                    "coverage": "complete",
+                    "reasons": []
+                  },
+                  "plain": {
+                    "headline": "No wording-family match",
+                    "confidence": null,
+                    "text": "The clause appears to be an anti-assignment clause (terms that limit a party's right to transfer the contract to someone else without consent). The wording check did not select a family for a flag.",
+                    "notice": null,
+                    "retrieval_status": {
+                      "result": "none",
+                      "coverage": "complete",
+                      "reasons": []
+                    }
+                  }
+                },
+                "plain": {
+                  "headline": "No wording-family match",
+                  "confidence": null,
+                  "text": "The clause appears to be an anti-assignment clause (terms that limit a party's right to transfer the contract to someone else without consent). The wording check did not select a family for a flag.",
+                  "notice": null,
+                  "retrieval_status": {
+                    "result": "none",
+                    "coverage": "complete",
+                    "reasons": []
+                  }
+                }
+              }
+            ],
+            "key_terms": {
+              "ok": false,
+              "backend": "scaledown-extract",
+              "parties": [],
+              "dates": [],
+              "amounts": []
+            },
+            "spend": {
+              "run_id": "fb5c6f42-ac6e-4a49-ba67-49c212d7f5d8",
+              "cost_usd": 0,
+              "calls": 0,
+              "by_model": [],
+              "cost_complete": true,
+              "accounting_status": "complete",
+              "attempts": 0,
+              "pending_stages": [],
+              "pending_attempts": 0,
+              "unknown_stages": [],
+              "unknown_attempts": 0
+            },
+            "trace": {
+              "schema": 1,
+              "run_id": "fb5c6f42-ac6e-4a49-ba67-49c212d7f5d8",
+              "route": "/analyze",
+              "outcome": "ok",
+              "error": null,
+              "contract": {
+                "id": "7103718a-a654-47a2-b8e3-632451e245b9",
+                "part": 1,
+                "parts": 1
+              },
+              "input": {
+                "chars": 384,
+                "sha256": "73c2936d7b5f04253dee7dae6dfb223eca41cceb2540d4989530ce2ef27d76bc"
+              },
+              "models": {
+                "type": "encoder:legal-bert-base-cuad",
+                "embed": "Qwen/Qwen3-Embedding-0.6B",
+                "crosscheck": "jev-1.14.0",
+                "pattern_version": 1,
+                "estimates_run": "SYNTHETIC-outcomes:2026-12-03",
+                "deployment": "local"
+              },
+              "thresholds": {
+                "floor_sim": 0.4,
+                "typical_sim": 0.6,
+                "min_words": 6,
+                "max_crosschecks": 40,
+                "crosscheck_wait_s": 12
+              },
+              "path": "embedding",
+              "fallback_reason": null,
+              "ms_total": 14752,
+              "cost_complete": true,
+              "pending_stages": [],
+              "spend": {
+                "run_id": "fb5c6f42-ac6e-4a49-ba67-49c212d7f5d8",
+                "cost_usd": 0,
+                "calls": 0,
+                "by_model": [],
+                "cost_complete": true,
+                "accounting_status": "complete",
+                "attempts": 0,
+                "pending_stages": [],
+                "pending_attempts": 0,
+                "unknown_stages": [],
+                "unknown_attempts": 0
+              },
+              "run_steps": [
+                {
+                  "step": "segment",
+                  "clauses": 2,
+                  "ms": 0
+                },
+                {
+                  "step": "embed_batch",
+                  "n": 2,
+                  "ms": 519
+                },
+                {
+                  "step": "key_terms",
+                  "ok": false,
+                  "parties": 0,
+                  "dates": 0,
+                  "amounts": 0,
+                  "reason": "spend_cap"
+                },
+                {
+                  "step": "embed_batch",
+                  "n": 2,
+                  "ms": 650
+                }
+              ],
+              "clauses": [
+                {
+                  "position": 0,
+                  "start": 0,
+                  "end": 131,
+                  "chars": 131,
+                  "words": 19,
+                  "sha256": "54f524d4a78b0d6a1c7a3a1edb5588255f02bc0511e7c31786dea57badae3bd9",
+                  "steps": [
+                    {
+                      "step": "segment",
+                      "result": "pass"
+                    },
+                    {
+                      "step": "prefilter_floor",
+                      "result": "pass"
+                    },
+                    {
+                      "step": "type_model",
+                      "label": "Covenant Not To Sue",
+                      "score": 0.505,
+                      "backend": "encoder:legal-bert-base-cuad",
+                      "ms": 38
+                    },
+                    {
+                      "step": "family_match",
+                      "result": "abstain",
+                      "why": "no_family_of_type_at_floor",
+                      "ms": 43
+                    },
+                    {
+                      "step": "type_model",
+                      "label": "Covenant Not To Sue",
+                      "score": 0.505,
+                      "backend": "encoder:legal-bert-base-cuad",
+                      "ms": 35
+                    },
+                    {
+                      "step": "precedents",
+                      "result": "skipped",
+                      "why": "no_compatible_reference_type"
+                    },
+                    {
+                      "step": "reviewed_mechanism_retrieval",
+                      "result": "skipped",
+                      "why": "outside_qualified_license_transfer_types"
+                    },
+                    {
+                      "step": "reference_span_relation",
+                      "model": "fastino/gliner2-base-v1",
+                      "device": "cuda:0",
+                      "dtype": "float32",
+                      "context_tokens": 2048,
+                      "batch": 2,
+                      "max_width": 8,
+                      "partial_reasons": [],
+                      "ms": 4439
+                    },
+                    {
+                      "step": "reviewed_reference_candidates",
+                      "policy": "span_relation",
+                      "index_inventory": "5e66ca66425b1aee66016ef8321d07ac1b8487a252a578b723c916033f7f34f2",
+                      "depth_per_lane": 6,
+                      "candidate_count": 6,
+                      "reported_depth_per_lane": 12,
+                      "rows": [
+                        {
+                          "case_key": "vernor-autodesk-software-copy-ownership",
+                          "clause_id": 60460,
+                          "rank": 1,
+                          "type_agrees": false,
+                          "composite": 0.4817,
+                          "issue": 0.394945,
+                          "basis": 0.436586,
+                          "quote": 0.635429,
+                          "differences": 0.375141,
+                          "support": 0.394945,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null,
+                          "span_relation": {
+                            "order": 1,
+                            "batch_ms": 4439.24,
+                            "prompt_tokens": 527,
+                            "word_tokens": 207,
+                            "problem": null,
+                            "facets": [
+                              {
+                                "facet": "actor",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "object",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "trigger",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "effect",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "qualification",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              }
+                            ],
+                            "ignored_links": 0,
+                            "decision": "unknown"
+                          }
+                        },
+                        {
+                          "case_key": "wood-v-duff-gordon-1917",
+                          "clause_id": 57480,
+                          "rank": 2,
+                          "type_agrees": false,
+                          "composite": 0.405988,
+                          "issue": 0.43261,
+                          "basis": 0.469121,
+                          "quote": 0.464356,
+                          "differences": 0.475375,
+                          "support": 0.43261,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null,
+                          "span_relation": {
+                            "order": 2,
+                            "batch_ms": 4439.24,
+                            "prompt_tokens": 569,
+                            "word_tokens": 249,
+                            "problem": null,
+                            "facets": [
+                              {
+                                "facet": "actor",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "object",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "trigger",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "effect",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "qualification",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              }
+                            ],
+                            "ignored_links": 0,
+                            "decision": "unknown"
+                          }
+                        },
+                        {
+                          "case_key": "wood-v-duff-gordon-1917",
+                          "clause_id": 57478,
+                          "rank": 3,
+                          "type_agrees": false,
+                          "composite": 0.401069,
+                          "issue": 0.43261,
+                          "basis": 0.421438,
+                          "quote": 0.469666,
+                          "differences": 0.397414,
+                          "support": 0.421438,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null,
+                          "span_relation": {
+                            "order": 3,
+                            "batch_ms": 4439.24,
+                            "prompt_tokens": 530,
+                            "word_tokens": 206,
+                            "problem": null,
+                            "facets": [
+                              {
+                                "facet": "actor",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "object",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "trigger",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "effect",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "qualification",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              }
+                            ],
+                            "ignored_links": 0,
+                            "decision": "unknown"
+                          }
+                        },
+                        {
+                          "case_key": "kamco-supply-v-on-the-right-track-2017",
+                          "clause_id": 60350,
+                          "rank": 4,
+                          "type_agrees": false,
+                          "composite": 0.381814,
+                          "issue": 0.440976,
+                          "basis": 0.322479,
+                          "quote": 0.314973,
+                          "differences": 0.392714,
+                          "support": 0.314973,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null,
+                          "span_relation": {
+                            "order": 4,
+                            "batch_ms": 4439.24,
+                            "prompt_tokens": 631,
+                            "word_tokens": 287,
+                            "problem": null,
+                            "facets": [
+                              {
+                                "facet": "actor",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "object",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "trigger",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "effect",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "qualification",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              }
+                            ],
+                            "ignored_links": 0,
+                            "decision": "unknown"
+                          }
+                        },
+                        {
+                          "case_key": "bloor-v-falstaff-1979",
+                          "clause_id": 59657,
+                          "rank": 5,
+                          "type_agrees": false,
+                          "composite": 0.369238,
+                          "issue": 0.352534,
+                          "basis": 0.473815,
+                          "quote": 0.446157,
+                          "differences": 0.384447,
+                          "support": 0.352534,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null,
+                          "span_relation": {
+                            "order": 5,
+                            "batch_ms": 4439.24,
+                            "prompt_tokens": 580,
+                            "word_tokens": 241,
+                            "problem": null,
+                            "facets": [
+                              {
+                                "facet": "actor",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "object",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "trigger",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "effect",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "qualification",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              }
+                            ],
+                            "ignored_links": 0,
+                            "decision": "unknown"
+                          }
+                        },
+                        {
+                          "case_key": "cincom-novelis-software-license-merger",
+                          "clause_id": 60461,
+                          "rank": 6,
+                          "type_agrees": false,
+                          "composite": 0.361802,
+                          "issue": 0.380347,
+                          "basis": 0.381838,
+                          "quote": 0.635429,
+                          "differences": 0.487266,
+                          "support": 0.380347,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null,
+                          "span_relation": {
+                            "order": 6,
+                            "batch_ms": 4439.24,
+                            "prompt_tokens": 552,
+                            "word_tokens": 231,
+                            "problem": null,
+                            "facets": [
+                              {
+                                "facet": "actor",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "object",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "trigger",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "effect",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "qualification",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              }
+                            ],
+                            "ignored_links": 0,
+                            "decision": "unknown"
+                          }
+                        },
+                        {
+                          "case_key": "siga-v-pharmathene-2015",
+                          "clause_id": 64061,
+                          "rank": 7,
+                          "type_agrees": false,
+                          "composite": 0.355336,
+                          "issue": 0.403439,
+                          "basis": 0.419401,
+                          "quote": 0.430071,
+                          "differences": 0.368066,
+                          "support": 0.403439,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null
+                        },
+                        {
+                          "case_key": "meso-scale-roche-reverse-triangular-merger",
+                          "clause_id": 60053,
+                          "rank": 8,
+                          "type_agrees": false,
+                          "composite": 0.353436,
+                          "issue": 0.37939,
+                          "basis": 0.339116,
+                          "quote": 0.417519,
+                          "differences": 0.339641,
+                          "support": 0.339116,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null
+                        },
+                        {
+                          "case_key": "brown-v-cara-2005",
+                          "clause_id": 62450,
+                          "rank": 9,
+                          "type_agrees": false,
+                          "composite": 0.340968,
+                          "issue": 0.35777,
+                          "basis": 0.411063,
+                          "quote": 0.466592,
+                          "differences": 0.337026,
+                          "support": 0.35777,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null
+                        },
+                        {
+                          "case_key": "rolland-rang-v-valleau-1999",
+                          "clause_id": 62861,
+                          "rank": 10,
+                          "type_agrees": false,
+                          "composite": 0.337235,
+                          "issue": 0.365536,
+                          "basis": 0.388395,
+                          "quote": 0.359981,
+                          "differences": 0.398162,
+                          "support": 0.359981,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null
+                        },
+                        {
+                          "case_key": "metropolitan-life-v-noble-lowndes-1994",
+                          "clause_id": 60014,
+                          "rank": 11,
+                          "type_agrees": false,
+                          "composite": 0.320455,
+                          "issue": 0.365389,
+                          "basis": 0.370965,
+                          "quote": 0.480149,
+                          "differences": 0.397744,
+                          "support": 0.365389,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null
+                        },
+                        {
+                          "case_key": "ppg-guardian-patent-license-statutory-merger",
+                          "clause_id": 59913,
+                          "rank": 12,
+                          "type_agrees": false,
+                          "composite": 0.312779,
+                          "issue": 0.315949,
+                          "basis": 0.352759,
+                          "quote": 0.517509,
+                          "differences": 0.345966,
+                          "support": 0.315949,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null
+                        }
+                      ]
+                    },
+                    {
+                      "step": "retrieval_status",
+                      "result": "none",
+                      "coverage": "complete",
+                      "reasons": []
+                    },
+                    {
+                      "step": "precedent_retrieval",
+                      "policy": "span_relation",
+                      "result": "empty",
+                      "ms": 4487
+                    }
+                  ],
+                  "outcome": {
+                    "flagged": false,
+                    "method": null,
+                    "clause_type": null,
+                    "pattern_id": null,
+                    "unusual_wording": false,
+                    "synthetic_outcomes": false,
+                    "abstain_reason": "no_family_of_type_at_floor"
+                  }
+                },
+                {
+                  "position": 1,
+                  "start": 133,
+                  "end": 384,
+                  "chars": 251,
+                  "words": 38,
+                  "sha256": "dd6504779242d4da72e5fcdbc3d4cc0581f2229b7c2caf6efaa7f8a620209ec4",
+                  "steps": [
+                    {
+                      "step": "segment",
+                      "result": "pass"
+                    },
+                    {
+                      "step": "prefilter_floor",
+                      "result": "pass"
+                    },
+                    {
+                      "step": "type_model",
+                      "label": "Anti-Assignment",
+                      "score": 0.486,
+                      "backend": "encoder:legal-bert-base-cuad",
+                      "ms": 71
+                    },
+                    {
+                      "step": "family_match",
+                      "result": "abstain",
+                      "why": "no_family_of_type_at_floor",
+                      "ms": 43
+                    },
+                    {
+                      "step": "type_model",
+                      "label": "Anti-Assignment",
+                      "score": 0.486,
+                      "backend": "encoder:legal-bert-base-cuad",
+                      "ms": 58
+                    },
+                    {
+                      "step": "reference_span_relation",
+                      "model": "fastino/gliner2-base-v1",
+                      "device": "cuda:0",
+                      "dtype": "float32",
+                      "context_tokens": 2048,
+                      "batch": 2,
+                      "max_width": 8,
+                      "partial_reasons": [],
+                      "ms": 522
+                    },
+                    {
+                      "step": "reviewed_reference_candidates",
+                      "policy": "span_relation",
+                      "index_inventory": "5e66ca66425b1aee66016ef8321d07ac1b8487a252a578b723c916033f7f34f2",
+                      "depth_per_lane": 6,
+                      "candidate_count": 6,
+                      "reported_depth_per_lane": 12,
+                      "rows": [
+                        {
+                          "case_key": "vernor-autodesk-software-copy-ownership",
+                          "clause_id": 60460,
+                          "rank": 1,
+                          "type_agrees": true,
+                          "composite": 0.773626,
+                          "issue": 0.573408,
+                          "basis": 0.682527,
+                          "quote": 0.945436,
+                          "differences": 0.705918,
+                          "support": 0.573408,
+                          "accepted": false,
+                          "typed_rank": 1,
+                          "typed_similarity": 0.945436,
+                          "span_relation": {
+                            "order": 1,
+                            "batch_ms": 522.116,
+                            "prompt_tokens": 551,
+                            "word_tokens": 231,
+                            "problem": null,
+                            "facets": [
+                              {
+                                "facet": "actor",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "object",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "trigger",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "effect",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "qualification",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              }
+                            ],
+                            "ignored_links": 0,
+                            "decision": "unknown"
+                          }
+                        },
+                        {
+                          "case_key": "cincom-novelis-software-license-merger",
+                          "clause_id": 60461,
+                          "rank": 2,
+                          "type_agrees": false,
+                          "composite": 0.684635,
+                          "issue": 0.612026,
+                          "basis": 0.646909,
+                          "quote": 0.945436,
+                          "differences": 0.77559,
+                          "support": 0.612026,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null,
+                          "span_relation": {
+                            "order": 2,
+                            "batch_ms": 522.116,
+                            "prompt_tokens": 576,
+                            "word_tokens": 255,
+                            "problem": null,
+                            "facets": [
+                              {
+                                "facet": "actor",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "object",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "trigger",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "effect",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "qualification",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              }
+                            ],
+                            "ignored_links": 0,
+                            "decision": "unknown"
+                          }
+                        },
+                        {
+                          "case_key": "meso-scale-roche-reverse-triangular-merger",
+                          "clause_id": 60053,
+                          "rank": 3,
+                          "type_agrees": false,
+                          "composite": 0.494974,
+                          "issue": 0.500426,
+                          "basis": 0.447981,
+                          "quote": 0.512576,
+                          "differences": 0.459314,
+                          "support": 0.447981,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null,
+                          "span_relation": {
+                            "order": 3,
+                            "batch_ms": 522.116,
+                            "prompt_tokens": 823,
+                            "word_tokens": 479,
+                            "problem": null,
+                            "facets": [
+                              {
+                                "facet": "actor",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "object",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "trigger",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "effect",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "qualification",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              }
+                            ],
+                            "ignored_links": 0,
+                            "decision": "unknown"
+                          }
+                        },
+                        {
+                          "case_key": "ppg-guardian-patent-license-statutory-merger",
+                          "clause_id": 59913,
+                          "rank": 4,
+                          "type_agrees": true,
+                          "composite": 0.459432,
+                          "issue": 0.428252,
+                          "basis": 0.533101,
+                          "quote": 0.573134,
+                          "differences": 0.414554,
+                          "support": 0.428252,
+                          "accepted": false,
+                          "typed_rank": 2,
+                          "typed_similarity": 0.573134,
+                          "span_relation": {
+                            "order": 4,
+                            "batch_ms": 522.116,
+                            "prompt_tokens": 505,
+                            "word_tokens": 179,
+                            "problem": null,
+                            "facets": [
+                              {
+                                "facet": "actor",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "object",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "trigger",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "effect",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "qualification",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              }
+                            ],
+                            "ignored_links": 0,
+                            "decision": "unknown"
+                          }
+                        },
+                        {
+                          "case_key": "landsman-packing-v-continental-can-1989",
+                          "clause_id": 60466,
+                          "rank": 5,
+                          "type_agrees": false,
+                          "composite": 0.417226,
+                          "issue": 0.322291,
+                          "basis": 0.312978,
+                          "quote": 0.662824,
+                          "differences": 0.452433,
+                          "support": 0.312978,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null,
+                          "span_relation": {
+                            "order": 5,
+                            "batch_ms": 522.116,
+                            "prompt_tokens": 656,
+                            "word_tokens": 322,
+                            "problem": null,
+                            "facets": [
+                              {
+                                "facet": "actor",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "object",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "trigger",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "effect",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "qualification",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              }
+                            ],
+                            "ignored_links": 0,
+                            "decision": "unknown"
+                          }
+                        },
+                        {
+                          "case_key": "bloor-v-falstaff-1979",
+                          "clause_id": 59657,
+                          "rank": 6,
+                          "type_agrees": false,
+                          "composite": 0.408423,
+                          "issue": 0.412038,
+                          "basis": 0.452557,
+                          "quote": 0.410599,
+                          "differences": 0.339358,
+                          "support": 0.410599,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null,
+                          "span_relation": {
+                            "order": 6,
+                            "batch_ms": 522.116,
+                            "prompt_tokens": 604,
+                            "word_tokens": 265,
+                            "problem": null,
+                            "facets": [
+                              {
+                                "facet": "actor",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "object",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "trigger",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "effect",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              },
+                              {
+                                "facet": "qualification",
+                                "status": "unknown",
+                                "support": [],
+                                "conflict": []
+                              }
+                            ],
+                            "ignored_links": 0,
+                            "decision": "unknown"
+                          }
+                        },
+                        {
+                          "case_key": "wood-v-duff-gordon-1917",
+                          "clause_id": 57480,
+                          "rank": 7,
+                          "type_agrees": false,
+                          "composite": 0.366979,
+                          "issue": 0.398162,
+                          "basis": 0.456252,
+                          "quote": 0.409654,
+                          "differences": 0.425025,
+                          "support": 0.398162,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null
+                        },
+                        {
+                          "case_key": "ppg-guardian-patent-license-statutory-merger",
+                          "clause_id": 59914,
+                          "rank": 8,
+                          "type_agrees": false,
+                          "composite": 0.366313,
+                          "issue": 0.428252,
+                          "basis": 0.372201,
+                          "quote": 0.443444,
+                          "differences": 0.323008,
+                          "support": 0.372201,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null
+                        },
+                        {
+                          "case_key": "wood-v-duff-gordon-1917",
+                          "clause_id": 57478,
+                          "rank": 9,
+                          "type_agrees": false,
+                          "composite": 0.363716,
+                          "issue": 0.398162,
+                          "basis": 0.432168,
+                          "quote": 0.449583,
+                          "differences": 0.412618,
+                          "support": 0.398162,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null
+                        },
+                        {
+                          "case_key": "siga-v-pharmathene-2015",
+                          "clause_id": 64061,
+                          "rank": 10,
+                          "type_agrees": false,
+                          "composite": 0.36159,
+                          "issue": 0.437861,
+                          "basis": 0.444285,
+                          "quote": 0.339613,
+                          "differences": 0.431183,
+                          "support": 0.339613,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null
+                        },
+                        {
+                          "case_key": "bloor-v-falstaff-1979",
+                          "clause_id": 59660,
+                          "rank": 11,
+                          "type_agrees": false,
+                          "composite": 0.360023,
+                          "issue": 0.412038,
+                          "basis": 0.335534,
+                          "quote": 0.317714,
+                          "differences": 0.325455,
+                          "support": 0.317714,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null
+                        },
+                        {
+                          "case_key": "american-broadcasting-v-wolf-1981",
+                          "clause_id": 61158,
+                          "rank": 12,
+                          "type_agrees": false,
+                          "composite": 0.357458,
+                          "issue": 0.384248,
+                          "basis": 0.374712,
+                          "quote": 0.33576,
+                          "differences": 0.298947,
+                          "support": 0.33576,
+                          "accepted": false,
+                          "typed_rank": null,
+                          "typed_similarity": null
+                        }
+                      ]
+                    },
+                    {
+                      "step": "retrieval_status",
+                      "result": "none",
+                      "coverage": "complete",
+                      "reasons": []
+                    },
+                    {
+                      "step": "precedent_retrieval",
+                      "policy": "span_relation",
+                      "result": "empty",
+                      "ms": 1231
+                    }
+                  ],
+                  "outcome": {
+                    "flagged": false,
+                    "method": null,
+                    "clause_type": null,
+                    "pattern_id": null,
+                    "unusual_wording": false,
+                    "synthetic_outcomes": false,
+                    "abstain_reason": "no_family_of_type_at_floor"
+                  }
+                }
+              ]
+            },
+            "plain_run": null
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "debug",
+          "text": "[vite] connecting..."
+        },
+        {
+          "type": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+        },
+        {
+          "type": "debug",
+          "text": "[vite] connected."
+        },
+        {
+          "type": "log",
+          "text": "%c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit"
+        },
+        {
+          "type": "log",
+          "text": "%c[Vercel Web Analytics]%c [view] http://127.0.0.1:5176/ color: rgb(120, 120, 120) color: inherit {o: http://127.0.0.1:5176/, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view"
+        }
+      ],
+      "page_errors": [],
+      "request_failures": [],
+      "captures": [
+        {
+          "viewport": {
+            "name": "desktop",
+            "width": 1440,
+            "height": 1000
+          },
+          "fit": true,
+          "screenshot": "ex_113-desktop.png"
+        },
+        {
+          "viewport": {
+            "name": "mobile",
+            "width": 375,
+            "height": 812
+          },
+          "fit": true,
+          "screenshot": "ex_113-mobile.png"
+        }
+      ],
+      "wall_ms": 16156,
+      "text": "Skip to content\nQuantify demo\nEmpirical Contract Risk & Wording Intelligence\nDraft Analyzer\nWording Explorer\nGraph\nReview queue\nFirm Beta & Graph\nHow to use this\nDraft Analyzer\n\nCheck a single clause or scan an entire US commercial contract draft against real CUAD wording families. Unrelated clauses abstain honestly instead of forcing a flag.\n\nWhat happens when you click Check vs. Run Live Specialist Panel?\nSingle clause\nFull contract draft\nLoad .txt / .md draft:\nPresets:\nUS Master Services Agreement (5 clauses)\nContract draft text\nAnalyze full contract\nRun Live Specialist Panel\nClear\n\nReference searches by clause · 2 completed\n\nKnown provider cost at response time was $0.00.\n\n2\nClauses checked for flags\n0\nFlagged for a closer look\n2\nChecked with no flag\nNames, dates and amounts\n\nWe could not pick out the names, dates and amounts for this contract.\n\nWe only show words that appear exactly as written in your contract.\n\nShow the detail for the whole contract\n\nClause 1\n\nNo wording-family match\n\nThe clause appears to be a covenant not to sue clause (a promise not to bring certain legal claims against the other party). The wording check did not select a family for a flag.\n\nNo reviewed reference met the acceptance rules for this collection.\n\nShow the detail and how we got here\n\nNo known clause pattern matched this text closely enough.\n\nHOW WE GOT HERE\nSplit out as a clause\nQuick screen: close enough to a known clause type\nClause type model: Covenant Not To Sue (score 0.51, 38 ms)\nStopped: no wording family of this type was close enough (43 ms)\nClause type model: Covenant Not To Sue (score 0.51, 35 ms)\nStopped: no_compatible_reference_type\nStopped: outside_qualified_license_transfer_types\nreference_span_relation (4439 ms)\nreviewed_reference_candidates\nNo reviewed reference met the acceptance rules for this collection.\nprecedent_retrieval (4487 ms)\n\nRun reference: fb5c6f42-ac6e-4a49-ba67-49c212d7f5d8. Clause fingerprint: 54f524d4a78b\n\nClause 2\n\nNo wording-family match\n\nThe clause appears to be an anti-assignment clause (terms that limit a party's right to transfer the contract to someone else without consent). The wording check did not select a family for a flag.\n\nNo reviewed reference met the acceptance rules for this collection.\n\nShow the detail and how we got here\n\nNo known clause pattern matched this text closely enough.\n\nHOW WE GOT HERE\nSplit out as a clause\nQuick screen: close enough to a known clause type\nClause type model: Anti-Assignment (score 0.49, 71 ms)\nStopped: no wording family of this type was close enough (43 ms)\nClause type model: Anti-Assignment (score 0.49, 58 ms)\nreference_span_relation (522 ms)\nreviewed_reference_candidates\nNo reviewed reference met the acceptance rules for this collection.\nprecedent_retrieval (1231 ms)\n\nRun reference: fb5c6f42-ac6e-4a49-ba67-49c212d7f5d8. Clause fingerprint: dd6504779242\n\nModel Guide: What each specialist model does (including Legal-BERT CUAD & RoBERTa-Large CUAD)",
+      "reference_text": [],
+      "alerts": []
+    }
+  ],
+  "viewport_note": "One real request per scenario; same response rendered at desktop and mobile widths."
+}

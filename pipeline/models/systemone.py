@@ -5,9 +5,9 @@ All of them take the same request: {"model", "state", "questions"}. Keyed backen
 from __future__ import annotations
 
 import json
+import math
 import os
 import threading
-import time
 
 from pipeline import config, spend
 from pipeline.models.interfaces import BackendUnavailable
@@ -32,9 +32,10 @@ _PROVIDER = {"jev": "typesafe", "scaledown-classify": "openrouter", "scaledown-e
              "kev": "openrouter", "kev-local": "local"}
 DEFECT_BACKENDS = ("jev", "kev", "kev-local")  # System One backends the defect detector's eval runner may use
 _KEY_OPTIONAL = {"kev-local"}
-# Questions per request. Jev takes 32. Kev-4B's context is 8K: on stored Jev dev-fast requests a request costs about
+# Questions per request. Jev takes 64. Kev-4B's context is 8K: on stored Jev dev-fast requests a request costs about
 # 2,060 + 211 x questions tokens, so 32 questions (median 8,820) overflow while 16 (about 5,400) fit with margin.
 MAX_QUESTIONS = {"kev": 16, "kev-local": 16}
+_ATTEMPT_TIMEOUT_S = 120
 
 
 def _scaledown_state(state):
@@ -59,32 +60,53 @@ class HttpTransport:
 
     def post(self, body: dict, tries: int = 5) -> dict:
         import httpx
+        if tries < 1:
+            raise ValueError("At least one attempt is required.")
         if self.name == "scaledown-classify" and "state" in body:
             body = {**body, "state": _scaledown_state(body["state"])}
         headers = {"Authorization": f"Bearer {self.key}"} if self.key else {}
         if len(str(body.get("state", ""))) > 100_000:  # roughly over the 32k-token default per-question limit
             headers["TypeSafe-Danger-Zone-Long-Context"] = "true"
+        payload = {"model": self.model, **body}
+        model = payload["model"]
+        if not isinstance(model, str) or not model or "://" in model:
+            raise ValueError("Invalid provider model identifier.")
         for i in range(tries):
-            r = httpx.post(self.url, headers=headers, json={"model": self.model, **body}, timeout=120)
+            r, d = spend.http_attempt(
+                _PROVIDER[self.name], model,
+                lambda: httpx.post(self.url, headers=headers, json=payload, timeout=_ATTEMPT_TIMEOUT_S),
+                stage=self.name,
+            )
             if r.status_code == 429 or r.status_code >= 500:
-                time.sleep(float(r.headers.get("retry-after") or 2 ** i))
+                if i + 1 == tries:
+                    break
+                try:
+                    delay = float(r.headers.get("retry-after") or 2 ** i)
+                    if not math.isfinite(delay) or delay < 0:
+                        delay = 2 ** i
+                except ValueError:
+                    delay = 2 ** i
+                if delay > _ATTEMPT_TIMEOUT_S:
+                    break
+                if not spend.retry_wait(delay):
+                    raise spend.AdmissionClosed("Paid work has closed.")
                 continue
             if r.status_code in (401, 403):  # e.g. OpenRouter "API key expired": skip the backend, don't score it
                 raise BackendUnavailable(f"{self.name}: key rejected (HTTP {r.status_code}): {r.text[:200]}")
             if r.status_code in (400, 413, 422):
                 raise RequestRejected(f"{self.name} HTTP {r.status_code}: {r.text[:300]}")
             if r.status_code != 200:
-                raise RuntimeError(f"{self.name} HTTP {r.status_code}: {r.text[:300]}")
-            d = r.json()
-            spend.record(_PROVIDER[self.name], self.model, d.get("usage"))
+                raise RuntimeError(f"{self.name} HTTP {r.status_code}")
+            if d is None:
+                raise ValueError(f"{self.name}: provider returned an invalid response")
             return d
-        raise RuntimeError(f"{self.name}: gave up after {tries} tries (last HTTP {r.status_code})")
+        raise RuntimeError(f"{self.name}: gave up after {i + 1} tries (last HTTP {r.status_code})")
 
 
 class LayaTransport:
-    def __init__(self, name: str = "laya"):
+    def __init__(self, name: str = "laya", *, device=None):
         from pipeline.models.laya import Laya
-        self.name, self.agent = name, Laya()
+        self.name, self.agent = name, Laya(device=device)
         self.model = self.agent.cfg["model_name"]
 
     def post(self, body: dict) -> dict:
@@ -107,10 +129,11 @@ class SystemOne:
 
     def ask(self, state, questions: dict) -> dict:
         r = self.t.post({"state": state, "questions": questions})
+        tin, tout = spend.usage_tokens(r.get("usage"))
         with self._lock:  # bake-offs call ask() from a thread pool
             self.usage["requests"] += 1
-            for k in ("input_tokens", "output_tokens"):
-                self.usage[k] += int((r.get("usage") or {}).get(k, 0))
+            self.usage["input_tokens"] += tin or 0
+            self.usage["output_tokens"] += tout or 0
             self.served_by = r.get("model", self.t.model)
         return r["answers"]
 
@@ -137,6 +160,6 @@ class SystemOneClassifier:
                 "confidence": float(a.get("confidence", 0)), "backend": self.client.name}
 
 
-def get_client(name: str) -> SystemOne:
+def get_client(name: str, *, device=None) -> SystemOne:
     """'jev', 'kev', 'scaledown-classify' (keyed), 'kev-local' (self-hosted server) or 'laya' (local weights)."""
-    return SystemOne(LayaTransport() if name == "laya" else HttpTransport(name))
+    return SystemOne(LayaTransport(device=device) if name == "laya" else HttpTransport(name))

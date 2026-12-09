@@ -1,0 +1,18 @@
+{
+  "prereg_sha256": "4d3e19fd5e8eb392e548bc1a48d30480b84b50258fde2f234937333ae78fff16",
+  "helper_sha256": "0fe2cd8907e7f38199d10715a061b6eeeff43a8031fa3cd87f2a89df34b304c9",
+  "sources": {
+    "docs/implementation/2026-12-04/runtime/source-agreement-v1.txt": "c9c939c124076c8aeec0cbdf6f0cd6f3328a1c3ce5f1afe90d11449172122a4c",
+    "docs/implementation/2026-12-04/runtime/source-agreement-v1.provenance.json": "e55975128e1df757902a89aa86da19be2653831ccd6c932b155bf2fbe6242150"
+  },
+  "phases": {
+    "natural": {
+      "manifest": "docs/implementation/2026-12-04/runs/runtime-natural-fast-ui-01/manifest.json",
+      "manifest_sha256": "62eb8d8d0b447662a963981415be0f97385bdc65c43ff7fb3fa9f834a44fc2a5",
+      "receipt": "docs/implementation/2026-12-04/runtime/span-relation-natural-ui-01/natural-api-receipt.json",
+      "input_sha256": {
+        "natural": "c9c939c124076c8aeec0cbdf6f0cd6f3328a1c3ce5f1afe90d11449172122a4c"
+      }
+    }
+  }
+}

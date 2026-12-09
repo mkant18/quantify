@@ -1,0 +1,7 @@
+INFO:     Started server process [79160]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8877 (Press CTRL+C to quit)
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'Qwen/Qwen3-Embedding-0.6B'.
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  26%|##6       | 81/310 [00:00<00:00, 786.47it/s]Loading weights:  52%|#####1    | 160/310 [00:00<00:00, 570.74it/s]Loading weights:  71%|#######1  | 221/310 [00:00<00:00, 514.57it/s]Loading weights:  89%|########8 | 275/310 [00:00<00:00, 490.28it/s]Loading weights: 100%|##########| 310/310 [00:00<00:00, 525.24it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:  24%|##3       | 48/201 [00:00<00:00, 430.61it/s]Loading weights: 100%|##########| 201/201 [00:00<00:00, 1168.77it/s]

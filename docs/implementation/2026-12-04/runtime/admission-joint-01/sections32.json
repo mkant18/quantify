@@ -1,0 +1,4541 @@
+{
+  "manifest_sha256": "4199d19b1e40ce26fc7702970057267e497e80652035424ce70c3f595749e979",
+  "probe_sha256": "3bb35fe410ee00de957f799fd7dcf7a4be4abcd27b0d6554c175d76150e6e18f",
+  "policy": "qwen_joint",
+  "endpoint": "/analyze",
+  "case": "sections32",
+  "server_pid": 93212,
+  "server_command": [
+    "C:\\Users\\micha\\AppData\\Roaming\\uv\\python\\cpython-3.13-windows-x86_64-none\\python.exe",
+    "-B",
+    "-m",
+    "eval.implementation_server",
+    "--manifest",
+    "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runs\\runtime-qwen-joint-admission-01\\manifest.json",
+    "--port",
+    "8877",
+    "--receipt",
+    "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runtime\\admission-joint-01\\receipt.json"
+  ],
+  "receipt": {
+    "candidate": "df7fd00e66e747027f5a657656754d2905daafd6",
+    "manifest_sha256": "4199d19b1e40ce26fc7702970057267e497e80652035424ce70c3f595749e979",
+    "policy": "qwen_joint",
+    "port": 8877
+  },
+  "memory_before": {
+    "server_rss_bytes": 6310772736,
+    "system_available_bytes": 16303083520
+  },
+  "memory_after": {
+    "server_rss_bytes": 6334791680,
+    "system_available_bytes": 15060553728
+  },
+  "concurrency_scope": null,
+  "id": null,
+  "input_chars": 25751,
+  "input_sha256": "04e3e2344dea1c88b1f528255a69b6b87539bf88bd20809c6254f4151434df48",
+  "wall_ms": 70502.967,
+  "results": [
+    {
+      "elapsed_ms": 70500.06,
+      "status": 200,
+      "body": {
+        "total_clauses": 32,
+        "flagged_count": 0,
+        "abstained_count": 32,
+        "clauses": [
+          {
+            "position": 0,
+            "heading": "1. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "1. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "complete",
+              "reasons": []
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "complete",
+                "reasons": []
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "complete",
+                  "reasons": []
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "complete",
+                "reasons": []
+              }
+            }
+          },
+          {
+            "position": 1,
+            "heading": "2. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "2. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "complete",
+              "reasons": []
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "complete",
+                "reasons": []
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "complete",
+                  "reasons": []
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "complete",
+                "reasons": []
+              }
+            }
+          },
+          {
+            "position": 2,
+            "heading": "3. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "3. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "complete",
+              "reasons": []
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "complete",
+                "reasons": []
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "complete",
+                  "reasons": []
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "complete",
+                "reasons": []
+              }
+            }
+          },
+          {
+            "position": 3,
+            "heading": "4. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "4. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_reranker_time_limit"
+              ]
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_reranker_time_limit"
+                ]
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_reranker_time_limit"
+                  ]
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_reranker_time_limit"
+                ]
+              }
+            }
+          },
+          {
+            "position": 4,
+            "heading": "5. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "5. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_budget_exhausted"
+              ]
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              }
+            }
+          },
+          {
+            "position": 5,
+            "heading": "6. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "6. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_budget_exhausted"
+              ]
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              }
+            }
+          },
+          {
+            "position": 6,
+            "heading": "7. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "7. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_budget_exhausted"
+              ]
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              }
+            }
+          },
+          {
+            "position": 7,
+            "heading": "8. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "8. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_budget_exhausted"
+              ]
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              }
+            }
+          },
+          {
+            "position": 8,
+            "heading": "9. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "9. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_budget_exhausted"
+              ]
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              }
+            }
+          },
+          {
+            "position": 9,
+            "heading": "10. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "10. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_budget_exhausted"
+              ]
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              }
+            }
+          },
+          {
+            "position": 10,
+            "heading": "11. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "11. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_budget_exhausted"
+              ]
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              }
+            }
+          },
+          {
+            "position": 11,
+            "heading": "12. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "12. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_budget_exhausted"
+              ]
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              }
+            }
+          },
+          {
+            "position": 12,
+            "heading": "13. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "13. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_budget_exhausted"
+              ]
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              }
+            }
+          },
+          {
+            "position": 13,
+            "heading": "14. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "14. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_budget_exhausted"
+              ]
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              }
+            }
+          },
+          {
+            "position": 14,
+            "heading": "15. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "15. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_budget_exhausted"
+              ]
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              }
+            }
+          },
+          {
+            "position": 15,
+            "heading": "16. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "16. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_budget_exhausted"
+              ]
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              }
+            }
+          },
+          {
+            "position": 16,
+            "heading": "17. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "17. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_budget_exhausted"
+              ]
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              }
+            }
+          },
+          {
+            "position": 17,
+            "heading": "18. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "18. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_budget_exhausted"
+              ]
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              }
+            }
+          },
+          {
+            "position": 18,
+            "heading": "19. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "19. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_budget_exhausted"
+              ]
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              }
+            }
+          },
+          {
+            "position": 19,
+            "heading": "20. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "20. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_budget_exhausted"
+              ]
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              }
+            }
+          },
+          {
+            "position": 20,
+            "heading": "21. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "21. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_budget_exhausted"
+              ]
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              }
+            }
+          },
+          {
+            "position": 21,
+            "heading": "22. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "22. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_budget_exhausted"
+              ]
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              }
+            }
+          },
+          {
+            "position": 22,
+            "heading": "23. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "23. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_budget_exhausted"
+              ]
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              }
+            }
+          },
+          {
+            "position": 23,
+            "heading": "24. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "24. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_budget_exhausted"
+              ]
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              }
+            }
+          },
+          {
+            "position": 24,
+            "heading": "25. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "25. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_budget_exhausted"
+              ]
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              }
+            }
+          },
+          {
+            "position": 25,
+            "heading": "26. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "26. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_budget_exhausted"
+              ]
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              }
+            }
+          },
+          {
+            "position": 26,
+            "heading": "27. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "27. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_budget_exhausted"
+              ]
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              }
+            }
+          },
+          {
+            "position": 27,
+            "heading": "28. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "28. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_budget_exhausted"
+              ]
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              }
+            }
+          },
+          {
+            "position": 28,
+            "heading": "29. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "29. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_budget_exhausted"
+              ]
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              }
+            }
+          },
+          {
+            "position": 29,
+            "heading": "30. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "30. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_budget_exhausted"
+              ]
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              }
+            }
+          },
+          {
+            "position": 30,
+            "heading": "31. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "31. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_budget_exhausted"
+              ]
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              }
+            }
+          },
+          {
+            "position": 31,
+            "heading": "32. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "text": "32. neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral neutral",
+            "matched": false,
+            "precedents": [],
+            "retrieval_status": {
+              "result": "none",
+              "coverage": "partial",
+              "reasons": [
+                "reference_budget_exhausted"
+              ]
+            },
+            "flag": {
+              "matched": false,
+              "message": "No known clause pattern matched this text closely enough.",
+              "precedents": [],
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              },
+              "plain": {
+                "headline": "No wording-family match",
+                "confidence": null,
+                "text": "This wording fell below the initial similarity threshold.",
+                "notice": null,
+                "retrieval_status": {
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                }
+              }
+            },
+            "plain": {
+              "headline": "No wording-family match",
+              "confidence": null,
+              "text": "This wording fell below the initial similarity threshold.",
+              "notice": null,
+              "retrieval_status": {
+                "result": "none",
+                "coverage": "partial",
+                "reasons": [
+                  "reference_budget_exhausted"
+                ]
+              }
+            }
+          }
+        ],
+        "key_terms": {
+          "ok": false,
+          "backend": "scaledown-extract",
+          "parties": [],
+          "dates": [],
+          "amounts": []
+        },
+        "spend": {
+          "run_id": "a7e14e0b-80e5-4a6e-8438-04e7c1fdabdd",
+          "cost_usd": 0.0,
+          "calls": 0,
+          "by_model": [],
+          "cost_complete": true,
+          "accounting_status": "complete",
+          "attempts": 0,
+          "pending_stages": [],
+          "pending_attempts": 0,
+          "unknown_stages": [],
+          "unknown_attempts": 0
+        },
+        "trace": {
+          "schema": 1,
+          "run_id": "a7e14e0b-80e5-4a6e-8438-04e7c1fdabdd",
+          "route": "/analyze",
+          "outcome": "ok",
+          "error": null,
+          "contract": {
+            "id": null,
+            "part": null,
+            "parts": null
+          },
+          "input": {
+            "chars": 25751,
+            "sha256": "04e3e2344dea1c88b1f528255a69b6b87539bf88bd20809c6254f4151434df48"
+          },
+          "models": {
+            "type": "encoder:legal-bert-base-cuad",
+            "embed": "Qwen/Qwen3-Embedding-0.6B",
+            "crosscheck": "jev-1.14.0",
+            "pattern_version": 1,
+            "estimates_run": "SYNTHETIC-outcomes:2026-12-03",
+            "deployment": "local"
+          },
+          "thresholds": {
+            "floor_sim": 0.4,
+            "typical_sim": 0.6,
+            "min_words": 6,
+            "max_crosschecks": 40,
+            "crosscheck_wait_s": 12
+          },
+          "path": "embedding",
+          "fallback_reason": null,
+          "ms_total": 70077,
+          "cost_complete": true,
+          "pending_stages": [],
+          "spend": {
+            "run_id": "a7e14e0b-80e5-4a6e-8438-04e7c1fdabdd",
+            "cost_usd": 0.0,
+            "calls": 0,
+            "by_model": [],
+            "cost_complete": true,
+            "accounting_status": "complete",
+            "attempts": 0,
+            "pending_stages": [],
+            "pending_attempts": 0,
+            "unknown_stages": [],
+            "unknown_attempts": 0
+          },
+          "run_steps": [
+            {
+              "step": "segment",
+              "clauses": 32,
+              "ms": 1
+            },
+            {
+              "step": "embed_batch",
+              "n": 32,
+              "ms": 12605
+            },
+            {
+              "step": "key_terms",
+              "ok": false,
+              "parties": 0,
+              "dates": 0,
+              "amounts": 0,
+              "reason": "spend_cap"
+            },
+            {
+              "step": "embed_batch",
+              "n": 1,
+              "ms": 419
+            }
+          ],
+          "clauses": [
+            {
+              "position": 0,
+              "start": 0,
+              "end": 804,
+              "chars": 802,
+              "words": 101,
+              "sha256": "66fb2adc6e6d64b292b4c51b83cbc0a50005e938c1681aecf0c26a4c74052de3",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.193,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 106
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "reference_reranker",
+                  "model": "qwen3-reranker-0.6b",
+                  "max_tokens": 1024,
+                  "device": "cpu",
+                  "dtype": "float32",
+                  "batch": 2,
+                  "activation": "yes_minus_no",
+                  "partial_reasons": [],
+                  "pairs": 6,
+                  "scored_pairs": 6,
+                  "oversize_pairs": 0,
+                  "longest_pair_tokens": 728,
+                  "ms": 15196
+                },
+                {
+                  "step": "reviewed_reference_candidates",
+                  "policy": "qwen_joint",
+                  "index_inventory": "5e66ca66425b1aee66016ef8321d07ac1b8487a252a578b723c916033f7f34f2",
+                  "depth_per_lane": 6,
+                  "candidate_count": 6,
+                  "reported_depth_per_lane": 12,
+                  "rows": [
+                    {
+                      "case_key": "kamco-supply-v-on-the-right-track-2017",
+                      "clause_id": 60350,
+                      "rank": 1,
+                      "type_agrees": true,
+                      "composite": 0.192149,
+                      "issue": 0.217255,
+                      "basis": 0.2348,
+                      "quote": 0.266859,
+                      "differences": 0.201117,
+                      "support": 0.217255,
+                      "accepted": false,
+                      "typed_rank": 1,
+                      "typed_similarity": 0.266859,
+                      "qwen_joint_margin": -6.264809608459473,
+                      "joint_prompt_tokens": 511
+                    },
+                    {
+                      "case_key": "american-broadcasting-v-wolf-1981",
+                      "clause_id": 61158,
+                      "rank": 2,
+                      "type_agrees": false,
+                      "composite": 0.188286,
+                      "issue": 0.217611,
+                      "basis": 0.30495,
+                      "quote": 0.186063,
+                      "differences": 0.16605,
+                      "support": 0.186063,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null,
+                      "qwen_joint_margin": -4.836830139160156,
+                      "joint_prompt_tokens": 433
+                    },
+                    {
+                      "case_key": "bloor-v-falstaff-1979",
+                      "clause_id": 59657,
+                      "rank": 3,
+                      "type_agrees": false,
+                      "composite": 0.186162,
+                      "issue": 0.245727,
+                      "basis": 0.185935,
+                      "quote": 0.242917,
+                      "differences": 0.179365,
+                      "support": 0.185935,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null,
+                      "qwen_joint_margin": -3.797964096069336,
+                      "joint_prompt_tokens": 480
+                    },
+                    {
+                      "case_key": "bloor-v-falstaff-1979",
+                      "clause_id": 59660,
+                      "rank": 4,
+                      "type_agrees": false,
+                      "composite": 0.167047,
+                      "issue": 0.245727,
+                      "basis": 0.18619,
+                      "quote": 0.238662,
+                      "differences": 0.176633,
+                      "support": 0.18619,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null,
+                      "qwen_joint_margin": -2.129161834716797,
+                      "joint_prompt_tokens": 508
+                    },
+                    {
+                      "case_key": "lafarge-pozament-renewal-negotiations-2010",
+                      "clause_id": 61158,
+                      "rank": 5,
+                      "type_agrees": false,
+                      "composite": 0.162074,
+                      "issue": 0.244397,
+                      "basis": 0.204797,
+                      "quote": 0.186063,
+                      "differences": 0.212138,
+                      "support": 0.186063,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null,
+                      "qwen_joint_margin": -3.919788360595703,
+                      "joint_prompt_tokens": 482
+                    },
+                    {
+                      "case_key": "jmd-holding-v-congress-financial-2005",
+                      "clause_id": 60047,
+                      "rank": 6,
+                      "type_agrees": false,
+                      "composite": 0.157776,
+                      "issue": 0.202869,
+                      "basis": 0.234807,
+                      "quote": 0.110956,
+                      "differences": 0.168836,
+                      "support": 0.110956,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null,
+                      "qwen_joint_margin": -6.643749237060547,
+                      "joint_prompt_tokens": 728
+                    },
+                    {
+                      "case_key": "brown-v-cara-2005",
+                      "clause_id": 62450,
+                      "rank": 7,
+                      "type_agrees": false,
+                      "composite": 0.153633,
+                      "issue": 0.25912,
+                      "basis": 0.339617,
+                      "quote": 0.242733,
+                      "differences": 0.200216,
+                      "support": 0.242733,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null
+                    },
+                    {
+                      "case_key": "siga-v-pharmathene-2015",
+                      "clause_id": 64061,
+                      "rank": 8,
+                      "type_agrees": false,
+                      "composite": 0.152602,
+                      "issue": 0.138912,
+                      "basis": 0.321813,
+                      "quote": 0.267435,
+                      "differences": 0.217136,
+                      "support": 0.138912,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null
+                    },
+                    {
+                      "case_key": "wood-v-duff-gordon-1917",
+                      "clause_id": 57480,
+                      "rank": 9,
+                      "type_agrees": false,
+                      "composite": 0.141289,
+                      "issue": 0.210147,
+                      "basis": 0.281241,
+                      "quote": 0.194444,
+                      "differences": 0.18973,
+                      "support": 0.194444,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null
+                    },
+                    {
+                      "case_key": "wood-v-duff-gordon-1917",
+                      "clause_id": 57478,
+                      "rank": 10,
+                      "type_agrees": false,
+                      "composite": 0.140121,
+                      "issue": 0.210147,
+                      "basis": 0.253086,
+                      "quote": 0.181359,
+                      "differences": 0.161259,
+                      "support": 0.181359,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null
+                    },
+                    {
+                      "case_key": "truck-rent-a-center-v-puritan-farms-1977",
+                      "clause_id": 60215,
+                      "rank": 11,
+                      "type_agrees": false,
+                      "composite": 0.125852,
+                      "issue": 0.21807,
+                      "basis": 0.232808,
+                      "quote": 0.106991,
+                      "differences": 0.209627,
+                      "support": 0.106991,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null
+                    },
+                    {
+                      "case_key": "ppg-guardian-patent-license-statutory-merger",
+                      "clause_id": 59913,
+                      "rank": 12,
+                      "type_agrees": false,
+                      "composite": 0.117421,
+                      "issue": 0.191737,
+                      "basis": 0.187267,
+                      "quote": 0.187713,
+                      "differences": 0.226055,
+                      "support": 0.187267,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null
+                    }
+                  ]
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "complete",
+                  "reasons": []
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 15729
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 1,
+              "start": 804,
+              "end": 1608,
+              "chars": 802,
+              "words": 101,
+              "sha256": "db61be17b5617e0bd89bd5061b527b5403dd29023c381d1a4f5f9d972eeddc7a",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.24,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 89
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "reference_reranker",
+                  "model": "qwen3-reranker-0.6b",
+                  "max_tokens": 1024,
+                  "device": "cpu",
+                  "dtype": "float32",
+                  "batch": 2,
+                  "activation": "yes_minus_no",
+                  "partial_reasons": [],
+                  "pairs": 6,
+                  "scored_pairs": 6,
+                  "oversize_pairs": 0,
+                  "longest_pair_tokens": 728,
+                  "ms": 15213
+                },
+                {
+                  "step": "reviewed_reference_candidates",
+                  "policy": "qwen_joint",
+                  "index_inventory": "5e66ca66425b1aee66016ef8321d07ac1b8487a252a578b723c916033f7f34f2",
+                  "depth_per_lane": 6,
+                  "candidate_count": 6,
+                  "reported_depth_per_lane": 12,
+                  "rows": [
+                    {
+                      "case_key": "kamco-supply-v-on-the-right-track-2017",
+                      "clause_id": 60350,
+                      "rank": 1,
+                      "type_agrees": true,
+                      "composite": 0.195958,
+                      "issue": 0.221315,
+                      "basis": 0.24043,
+                      "quote": 0.267525,
+                      "differences": 0.207358,
+                      "support": 0.221315,
+                      "accepted": false,
+                      "typed_rank": 1,
+                      "typed_similarity": 0.267525,
+                      "qwen_joint_margin": -6.419338226318359,
+                      "joint_prompt_tokens": 511
+                    },
+                    {
+                      "case_key": "american-broadcasting-v-wolf-1981",
+                      "clause_id": 61158,
+                      "rank": 2,
+                      "type_agrees": false,
+                      "composite": 0.188399,
+                      "issue": 0.214918,
+                      "basis": 0.314301,
+                      "quote": 0.195934,
+                      "differences": 0.167092,
+                      "support": 0.195934,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null,
+                      "qwen_joint_margin": -5.0547380447387695,
+                      "joint_prompt_tokens": 433
+                    },
+                    {
+                      "case_key": "bloor-v-falstaff-1979",
+                      "clause_id": 59657,
+                      "rank": 3,
+                      "type_agrees": false,
+                      "composite": 0.188128,
+                      "issue": 0.250678,
+                      "basis": 0.18984,
+                      "quote": 0.24351,
+                      "differences": 0.179539,
+                      "support": 0.18984,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null,
+                      "qwen_joint_margin": -3.9325647354125977,
+                      "joint_prompt_tokens": 480
+                    },
+                    {
+                      "case_key": "lafarge-pozament-renewal-negotiations-2010",
+                      "clause_id": 61158,
+                      "rank": 4,
+                      "type_agrees": false,
+                      "composite": 0.168792,
+                      "issue": 0.249082,
+                      "basis": 0.211745,
+                      "quote": 0.195934,
+                      "differences": 0.218632,
+                      "support": 0.195934,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null,
+                      "qwen_joint_margin": -3.9401235580444336,
+                      "joint_prompt_tokens": 482
+                    },
+                    {
+                      "case_key": "bloor-v-falstaff-1979",
+                      "clause_id": 59660,
+                      "rank": 5,
+                      "type_agrees": false,
+                      "composite": 0.166469,
+                      "issue": 0.250678,
+                      "basis": 0.187743,
+                      "quote": 0.2374,
+                      "differences": 0.173427,
+                      "support": 0.187743,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null,
+                      "qwen_joint_margin": -2.3104095458984375,
+                      "joint_prompt_tokens": 508
+                    },
+                    {
+                      "case_key": "jmd-holding-v-congress-financial-2005",
+                      "clause_id": 60047,
+                      "rank": 6,
+                      "type_agrees": false,
+                      "composite": 0.160353,
+                      "issue": 0.203687,
+                      "basis": 0.23682,
+                      "quote": 0.119443,
+                      "differences": 0.1745,
+                      "support": 0.119443,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null,
+                      "qwen_joint_margin": -6.864374160766602,
+                      "joint_prompt_tokens": 728
+                    },
+                    {
+                      "case_key": "brown-v-cara-2005",
+                      "clause_id": 62450,
+                      "rank": 7,
+                      "type_agrees": false,
+                      "composite": 0.158501,
+                      "issue": 0.262826,
+                      "basis": 0.345518,
+                      "quote": 0.246339,
+                      "differences": 0.20455,
+                      "support": 0.246339,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null
+                    },
+                    {
+                      "case_key": "siga-v-pharmathene-2015",
+                      "clause_id": 64061,
+                      "rank": 8,
+                      "type_agrees": false,
+                      "composite": 0.154396,
+                      "issue": 0.144234,
+                      "basis": 0.323748,
+                      "quote": 0.267395,
+                      "differences": 0.222816,
+                      "support": 0.144234,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null
+                    },
+                    {
+                      "case_key": "wood-v-duff-gordon-1917",
+                      "clause_id": 57478,
+                      "rank": 9,
+                      "type_agrees": false,
+                      "composite": 0.140589,
+                      "issue": 0.215147,
+                      "basis": 0.255595,
+                      "quote": 0.183205,
+                      "differences": 0.163155,
+                      "support": 0.183205,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null
+                    },
+                    {
+                      "case_key": "wood-v-duff-gordon-1917",
+                      "clause_id": 57480,
+                      "rank": 10,
+                      "type_agrees": false,
+                      "composite": 0.140194,
+                      "issue": 0.215147,
+                      "basis": 0.280453,
+                      "quote": 0.195674,
+                      "differences": 0.189797,
+                      "support": 0.195674,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null
+                    },
+                    {
+                      "case_key": "truck-rent-a-center-v-puritan-farms-1977",
+                      "clause_id": 60215,
+                      "rank": 11,
+                      "type_agrees": false,
+                      "composite": 0.130291,
+                      "issue": 0.222242,
+                      "basis": 0.237356,
+                      "quote": 0.114596,
+                      "differences": 0.21736,
+                      "support": 0.114596,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null
+                    },
+                    {
+                      "case_key": "ppg-guardian-patent-license-statutory-merger",
+                      "clause_id": 59913,
+                      "rank": 12,
+                      "type_agrees": false,
+                      "composite": 0.124969,
+                      "issue": 0.200479,
+                      "basis": 0.191683,
+                      "quote": 0.194675,
+                      "differences": 0.231405,
+                      "support": 0.191683,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null
+                    }
+                  ]
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "complete",
+                  "reasons": []
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 15302
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 2,
+              "start": 1608,
+              "end": 2412,
+              "chars": 802,
+              "words": 101,
+              "sha256": "0d4525c63ff8ffd6658b7871531a78b2e2038289e113fd5969c744f254f0f936",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.207,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 82
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "reference_reranker",
+                  "model": "qwen3-reranker-0.6b",
+                  "max_tokens": 1024,
+                  "device": "cpu",
+                  "dtype": "float32",
+                  "batch": 2,
+                  "activation": "yes_minus_no",
+                  "partial_reasons": [],
+                  "pairs": 6,
+                  "scored_pairs": 6,
+                  "oversize_pairs": 0,
+                  "longest_pair_tokens": 518,
+                  "ms": 13473
+                },
+                {
+                  "step": "reviewed_reference_candidates",
+                  "policy": "qwen_joint",
+                  "index_inventory": "5e66ca66425b1aee66016ef8321d07ac1b8487a252a578b723c916033f7f34f2",
+                  "depth_per_lane": 6,
+                  "candidate_count": 6,
+                  "reported_depth_per_lane": 12,
+                  "rows": [
+                    {
+                      "case_key": "kamco-supply-v-on-the-right-track-2017",
+                      "clause_id": 60350,
+                      "rank": 1,
+                      "type_agrees": true,
+                      "composite": 0.204483,
+                      "issue": 0.231236,
+                      "basis": 0.246833,
+                      "quote": 0.27265,
+                      "differences": 0.217851,
+                      "support": 0.231236,
+                      "accepted": false,
+                      "typed_rank": 1,
+                      "typed_similarity": 0.27265,
+                      "qwen_joint_margin": -6.478006362915039,
+                      "joint_prompt_tokens": 511
+                    },
+                    {
+                      "case_key": "bloor-v-falstaff-1979",
+                      "clause_id": 59657,
+                      "rank": 2,
+                      "type_agrees": false,
+                      "composite": 0.200482,
+                      "issue": 0.262628,
+                      "basis": 0.202573,
+                      "quote": 0.254503,
+                      "differences": 0.190032,
+                      "support": 0.202573,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null,
+                      "qwen_joint_margin": -3.938857078552246,
+                      "joint_prompt_tokens": 480
+                    },
+                    {
+                      "case_key": "american-broadcasting-v-wolf-1981",
+                      "clause_id": 61158,
+                      "rank": 3,
+                      "type_agrees": false,
+                      "composite": 0.196837,
+                      "issue": 0.223587,
+                      "basis": 0.320186,
+                      "quote": 0.20118,
+                      "differences": 0.169164,
+                      "support": 0.20118,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null,
+                      "qwen_joint_margin": -5.097355842590332,
+                      "joint_prompt_tokens": 433
+                    },
+                    {
+                      "case_key": "bloor-v-falstaff-1979",
+                      "clause_id": 59660,
+                      "rank": 4,
+                      "type_agrees": false,
+                      "composite": 0.175661,
+                      "issue": 0.262628,
+                      "basis": 0.194357,
+                      "quote": 0.239479,
+                      "differences": 0.17999,
+                      "support": 0.194357,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null,
+                      "qwen_joint_margin": -2.3463191986083984,
+                      "joint_prompt_tokens": 508
+                    },
+                    {
+                      "case_key": "lafarge-pozament-renewal-negotiations-2010",
+                      "clause_id": 61158,
+                      "rank": 5,
+                      "type_agrees": false,
+                      "composite": 0.173666,
+                      "issue": 0.253503,
+                      "basis": 0.218857,
+                      "quote": 0.20118,
+                      "differences": 0.228658,
+                      "support": 0.20118,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null,
+                      "qwen_joint_margin": -3.945384979248047,
+                      "joint_prompt_tokens": 482
+                    },
+                    {
+                      "case_key": "brown-v-cara-2005",
+                      "clause_id": 62450,
+                      "rank": 6,
+                      "type_agrees": false,
+                      "composite": 0.169552,
+                      "issue": 0.274292,
+                      "basis": 0.353015,
+                      "quote": 0.252896,
+                      "differences": 0.206625,
+                      "support": 0.252896,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null,
+                      "qwen_joint_margin": -3.1948328018188477,
+                      "joint_prompt_tokens": 518
+                    },
+                    {
+                      "case_key": "jmd-holding-v-congress-financial-2005",
+                      "clause_id": 60047,
+                      "rank": 7,
+                      "type_agrees": false,
+                      "composite": 0.167588,
+                      "issue": 0.21076,
+                      "basis": 0.24029,
+                      "quote": 0.125074,
+                      "differences": 0.179091,
+                      "support": 0.125074,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null
+                    },
+                    {
+                      "case_key": "siga-v-pharmathene-2015",
+                      "clause_id": 64061,
+                      "rank": 8,
+                      "type_agrees": false,
+                      "composite": 0.161341,
+                      "issue": 0.149946,
+                      "basis": 0.328282,
+                      "quote": 0.274883,
+                      "differences": 0.22849,
+                      "support": 0.149946,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null
+                    },
+                    {
+                      "case_key": "wood-v-duff-gordon-1917",
+                      "clause_id": 57478,
+                      "rank": 9,
+                      "type_agrees": false,
+                      "composite": 0.151005,
+                      "issue": 0.224844,
+                      "basis": 0.262877,
+                      "quote": 0.192811,
+                      "differences": 0.170559,
+                      "support": 0.192811,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null
+                    },
+                    {
+                      "case_key": "wood-v-duff-gordon-1917",
+                      "clause_id": 57480,
+                      "rank": 10,
+                      "type_agrees": false,
+                      "composite": 0.149935,
+                      "issue": 0.224844,
+                      "basis": 0.290474,
+                      "quote": 0.20255,
+                      "differences": 0.199219,
+                      "support": 0.20255,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null
+                    },
+                    {
+                      "case_key": "ppg-guardian-patent-license-statutory-merger",
+                      "clause_id": 59913,
+                      "rank": 11,
+                      "type_agrees": false,
+                      "composite": 0.133962,
+                      "issue": 0.208087,
+                      "basis": 0.195644,
+                      "quote": 0.202507,
+                      "differences": 0.240538,
+                      "support": 0.195644,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null
+                    },
+                    {
+                      "case_key": "truck-rent-a-center-v-puritan-farms-1977",
+                      "clause_id": 60215,
+                      "rank": 12,
+                      "type_agrees": false,
+                      "composite": 0.129147,
+                      "issue": 0.221608,
+                      "basis": 0.23867,
+                      "quote": 0.117765,
+                      "differences": 0.222131,
+                      "support": 0.117765,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null
+                    }
+                  ]
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "complete",
+                  "reasons": []
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 13556
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 3,
+              "start": 2412,
+              "end": 3216,
+              "chars": 802,
+              "words": 101,
+              "sha256": "ea2a32591ce9da196a7d0bc11d059072fdeb4bb80f06fecf541af572b5311949",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.266,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 85
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "reference_reranker",
+                  "model": "qwen3-reranker-0.6b",
+                  "max_tokens": 1024,
+                  "device": "cpu",
+                  "dtype": "float32",
+                  "batch": 2,
+                  "activation": "yes_minus_no",
+                  "partial_reasons": [
+                    "reference_reranker_time_limit"
+                  ],
+                  "pairs": 6,
+                  "scored_pairs": 4,
+                  "oversize_pairs": 0,
+                  "longest_pair_tokens": 728,
+                  "ms": 8865
+                },
+                {
+                  "step": "reviewed_reference_candidates",
+                  "policy": "qwen_joint",
+                  "index_inventory": "5e66ca66425b1aee66016ef8321d07ac1b8487a252a578b723c916033f7f34f2",
+                  "depth_per_lane": 6,
+                  "candidate_count": 6,
+                  "reported_depth_per_lane": 12,
+                  "rows": [
+                    {
+                      "case_key": "american-broadcasting-v-wolf-1981",
+                      "clause_id": 61158,
+                      "rank": 1,
+                      "type_agrees": false,
+                      "composite": 0.203226,
+                      "issue": 0.228335,
+                      "basis": 0.32469,
+                      "quote": 0.204694,
+                      "differences": 0.180681,
+                      "support": 0.204694,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null,
+                      "qwen_joint_margin": -5.020509719848633,
+                      "joint_prompt_tokens": 433
+                    },
+                    {
+                      "case_key": "kamco-supply-v-on-the-right-track-2017",
+                      "clause_id": 60350,
+                      "rank": 2,
+                      "type_agrees": true,
+                      "composite": 0.202138,
+                      "issue": 0.227747,
+                      "basis": 0.240365,
+                      "quote": 0.270698,
+                      "differences": 0.218445,
+                      "support": 0.227747,
+                      "accepted": false,
+                      "typed_rank": 1,
+                      "typed_similarity": 0.270698,
+                      "qwen_joint_margin": -6.3435211181640625,
+                      "joint_prompt_tokens": 511
+                    },
+                    {
+                      "case_key": "bloor-v-falstaff-1979",
+                      "clause_id": 59657,
+                      "rank": 3,
+                      "type_agrees": false,
+                      "composite": 0.200816,
+                      "issue": 0.260179,
+                      "basis": 0.201284,
+                      "quote": 0.253976,
+                      "differences": 0.190453,
+                      "support": 0.201284,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null,
+                      "qwen_joint_margin": -3.8974227905273438,
+                      "joint_prompt_tokens": 480
+                    },
+                    {
+                      "case_key": "lafarge-pozament-renewal-negotiations-2010",
+                      "clause_id": 61158,
+                      "rank": 4,
+                      "type_agrees": false,
+                      "composite": 0.181069,
+                      "issue": 0.256859,
+                      "basis": 0.226527,
+                      "quote": 0.204694,
+                      "differences": 0.229222,
+                      "support": 0.204694,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null,
+                      "qwen_joint_margin": -3.902681350708008,
+                      "joint_prompt_tokens": 482
+                    },
+                    {
+                      "case_key": "bloor-v-falstaff-1979",
+                      "clause_id": 59660,
+                      "rank": 5,
+                      "type_agrees": false,
+                      "composite": 0.176727,
+                      "issue": 0.260179,
+                      "basis": 0.193033,
+                      "quote": 0.238358,
+                      "differences": 0.18325,
+                      "support": 0.193033,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null,
+                      "qwen_joint_margin": null,
+                      "joint_prompt_tokens": 508
+                    },
+                    {
+                      "case_key": "jmd-holding-v-congress-financial-2005",
+                      "clause_id": 60047,
+                      "rank": 6,
+                      "type_agrees": false,
+                      "composite": 0.168867,
+                      "issue": 0.214652,
+                      "basis": 0.238947,
+                      "quote": 0.123896,
+                      "differences": 0.183466,
+                      "support": 0.123896,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null,
+                      "qwen_joint_margin": null,
+                      "joint_prompt_tokens": 728
+                    },
+                    {
+                      "case_key": "brown-v-cara-2005",
+                      "clause_id": 62450,
+                      "rank": 7,
+                      "type_agrees": false,
+                      "composite": 0.164728,
+                      "issue": 0.265176,
+                      "basis": 0.347388,
+                      "quote": 0.259879,
+                      "differences": 0.204899,
+                      "support": 0.259879,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null
+                    },
+                    {
+                      "case_key": "siga-v-pharmathene-2015",
+                      "clause_id": 64061,
+                      "rank": 8,
+                      "type_agrees": false,
+                      "composite": 0.1616,
+                      "issue": 0.146359,
+                      "basis": 0.325639,
+                      "quote": 0.280266,
+                      "differences": 0.225788,
+                      "support": 0.146359,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null
+                    },
+                    {
+                      "case_key": "wood-v-duff-gordon-1917",
+                      "clause_id": 57478,
+                      "rank": 9,
+                      "type_agrees": false,
+                      "composite": 0.147674,
+                      "issue": 0.22032,
+                      "basis": 0.256351,
+                      "quote": 0.190723,
+                      "differences": 0.174598,
+                      "support": 0.190723,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null
+                    },
+                    {
+                      "case_key": "wood-v-duff-gordon-1917",
+                      "clause_id": 57480,
+                      "rank": 10,
+                      "type_agrees": false,
+                      "composite": 0.147033,
+                      "issue": 0.22032,
+                      "basis": 0.287684,
+                      "quote": 0.19806,
+                      "differences": 0.196651,
+                      "support": 0.19806,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null
+                    },
+                    {
+                      "case_key": "truck-rent-a-center-v-puritan-farms-1977",
+                      "clause_id": 60215,
+                      "rank": 11,
+                      "type_agrees": false,
+                      "composite": 0.134547,
+                      "issue": 0.228368,
+                      "basis": 0.238118,
+                      "quote": 0.118028,
+                      "differences": 0.226851,
+                      "support": 0.118028,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null
+                    },
+                    {
+                      "case_key": "meso-scale-roche-reverse-triangular-merger",
+                      "clause_id": 60053,
+                      "rank": 12,
+                      "type_agrees": false,
+                      "composite": 0.130362,
+                      "issue": 0.186975,
+                      "basis": 0.17997,
+                      "quote": 0.154913,
+                      "differences": 0.192457,
+                      "support": 0.154913,
+                      "accepted": false,
+                      "typed_rank": null,
+                      "typed_similarity": null
+                    }
+                  ]
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_reranker_time_limit"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 8951
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 4,
+              "start": 3216,
+              "end": 4020,
+              "chars": 802,
+              "words": 101,
+              "sha256": "e32ad569b90a51cfbab8bb47c83b610c0fe6df10af5e25fa46ead91f89ecb897",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.202,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 100
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 100
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 5,
+              "start": 4020,
+              "end": 4824,
+              "chars": 802,
+              "words": 101,
+              "sha256": "3988f56cb63311db9085b9c222111c3123bce2041a6b48ec4dfa50f16e67c2d4",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.189,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 90
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 90
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 6,
+              "start": 4824,
+              "end": 5628,
+              "chars": 802,
+              "words": 101,
+              "sha256": "8888c99f693cf2cccf75ba5ef6a86674f8591e6abd9247003e9bf9e5461b3c63",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.236,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 80
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 80
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 7,
+              "start": 5628,
+              "end": 6432,
+              "chars": 802,
+              "words": 101,
+              "sha256": "a862841acf0f1b403e7ed26a0d6b08a044e12a69347fa146e975a854f1587a82",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.204,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 88
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 88
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 8,
+              "start": 6432,
+              "end": 7236,
+              "chars": 802,
+              "words": 101,
+              "sha256": "a54f5a9fb5d25ce30a1b78bc003671b8145ee085f7681d1fa0629dafc156c483",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.156,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 90
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 90
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 9,
+              "start": 7236,
+              "end": 8041,
+              "chars": 803,
+              "words": 101,
+              "sha256": "66180806b3d672c30dc6cc38ba5c8b4f19bcc4ad8a1ebe5e77a65bef921675e5",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.145,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 87
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 87
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 10,
+              "start": 8041,
+              "end": 8846,
+              "chars": 803,
+              "words": 101,
+              "sha256": "3ecef6300177ec710199cab666c5ad662c983ecd58034f454284d4c7ce6571c5",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.169,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 88
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 88
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 11,
+              "start": 8846,
+              "end": 9651,
+              "chars": 803,
+              "words": 101,
+              "sha256": "b109fc7848f30fe8b9351ba61291c55b7276bb967b324f69e9cab06922650ef5",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.217,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 88
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 88
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 12,
+              "start": 9651,
+              "end": 10456,
+              "chars": 803,
+              "words": 101,
+              "sha256": "b872985d50dd2ce0543e328ad29e622dbbf4328f3abb10277cd07b69207cb9bf",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.189,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 103
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 104
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 13,
+              "start": 10456,
+              "end": 11261,
+              "chars": 803,
+              "words": 101,
+              "sha256": "302ccf9e78348d012fee39f12bf3f83235cf5d39ae465ed6f1593785d57fc9d1",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.176,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 84
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 84
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 14,
+              "start": 11261,
+              "end": 12066,
+              "chars": 803,
+              "words": 101,
+              "sha256": "4424a4527e1840fd25c26820c23a4d5ad25669549702f324cfc4e801a1378bbb",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.251,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 88
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 88
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 15,
+              "start": 12066,
+              "end": 12871,
+              "chars": 803,
+              "words": 101,
+              "sha256": "12fce24dfea1e1fc4d4eae5ba77d0e7d956d5e161b436a80c94652fa73b0ac91",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.241,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 93
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 93
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 16,
+              "start": 12871,
+              "end": 13676,
+              "chars": 803,
+              "words": 101,
+              "sha256": "943eac0ae9839b4c99115698fa4df71b626d03004f95ba7a49a7f9656c0ac550",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.159,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 92
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 92
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 17,
+              "start": 13676,
+              "end": 14481,
+              "chars": 803,
+              "words": 101,
+              "sha256": "de383418af12f706c2e4be5dbec193080458ec967202d076b1c5d7b9bddb0fce",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.148,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 91
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 91
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 18,
+              "start": 14481,
+              "end": 15286,
+              "chars": 803,
+              "words": 101,
+              "sha256": "e472ab5e2b3933233e56e66e2ce7a9638b54d7fd992ddb8067f0fa963a6cfbcf",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.176,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 90
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 90
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 19,
+              "start": 15286,
+              "end": 16091,
+              "chars": 803,
+              "words": 101,
+              "sha256": "4a84642e9b22da851d2107297bec6cb93ba2276396f8882885ca9e2aee110902",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.19,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 94
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 94
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 20,
+              "start": 16091,
+              "end": 16896,
+              "chars": 803,
+              "words": 101,
+              "sha256": "de0484b94f023985183ba983922a228c2fa6cf58d5f0988a505c28cfa65ee028",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.146,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 91
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 91
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 21,
+              "start": 16896,
+              "end": 17701,
+              "chars": 803,
+              "words": 101,
+              "sha256": "2a70795e3115f25ba2d23a2cc1ddfa240cf2865a234ad824d0304464dbaf5d37",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.236,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 96
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 96
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 22,
+              "start": 17701,
+              "end": 18506,
+              "chars": 803,
+              "words": 101,
+              "sha256": "2998b6698abc9d4769f196567b424b3411d63af4a7242bbd1d2747c5f8c14290",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.22,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 96
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 96
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 23,
+              "start": 18506,
+              "end": 19311,
+              "chars": 803,
+              "words": 101,
+              "sha256": "1ccae6f935035d1ec296fbea26e50a2b51d13c4e22d40478494a510703aca18f",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.227,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 93
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 93
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 24,
+              "start": 19311,
+              "end": 20116,
+              "chars": 803,
+              "words": 101,
+              "sha256": "db9255374337665588bd611a00c2fedeaaf3b59f7f434fcf825126c2ad084662",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.192,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 93
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 93
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 25,
+              "start": 20116,
+              "end": 20921,
+              "chars": 803,
+              "words": 101,
+              "sha256": "681a2148a63937f20910c34251824699b80ae568e6300f5fc3bfe744670bed62",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.181,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 78
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 78
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 26,
+              "start": 20921,
+              "end": 21726,
+              "chars": 803,
+              "words": 101,
+              "sha256": "1998b8a5af61a4e68538dde39d27987b966e5e0ec015b29e7440b050462fed5d",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.219,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 98
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 98
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 27,
+              "start": 21726,
+              "end": 22531,
+              "chars": 803,
+              "words": 101,
+              "sha256": "f92acce08c543ac1854ff55f2e5ce9dd75ad87aef14ec6e92439e21e33609d27",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.159,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 81
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 81
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 28,
+              "start": 22531,
+              "end": 23336,
+              "chars": 803,
+              "words": 101,
+              "sha256": "5ae53ab008b7b4fcc63b54cabbe5eb60e61b9d3560f1c6b412bd11434b68dcbc",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.181,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 103
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 103
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 29,
+              "start": 23336,
+              "end": 24141,
+              "chars": 803,
+              "words": 101,
+              "sha256": "2cff59eeffaed85c574c24c7f97f768aa2e56f8ef946f245653c17a1bce43a0c",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.255,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 90
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 90
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 30,
+              "start": 24141,
+              "end": 24946,
+              "chars": 803,
+              "words": 101,
+              "sha256": "b2f1eebfdb0ee5596b52cf661d4f4718b40db10b6fa55d082082323afece34a2",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.258,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 94
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 94
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            },
+            {
+              "position": 31,
+              "start": 24946,
+              "end": 25751,
+              "chars": 803,
+              "words": 101,
+              "sha256": "6e47f616273fd530e143c2627281a7186e9e159a146fcf743345083323e43e9d",
+              "steps": [
+                {
+                  "step": "segment",
+                  "result": "pass"
+                },
+                {
+                  "step": "prefilter_floor",
+                  "result": "abstain",
+                  "why": "below_floor_any_type"
+                },
+                {
+                  "step": "type_model",
+                  "label": "Minimum Commitment",
+                  "score": 0.252,
+                  "backend": "encoder:legal-bert-base-cuad",
+                  "ms": 85
+                },
+                {
+                  "step": "precedents",
+                  "result": "empty",
+                  "why": "no_compatible_reference_above_threshold"
+                },
+                {
+                  "step": "reviewed_mechanism_retrieval",
+                  "result": "skipped",
+                  "why": "outside_qualified_license_transfer_types"
+                },
+                {
+                  "step": "retrieval_status",
+                  "result": "none",
+                  "coverage": "partial",
+                  "reasons": [
+                    "reference_budget_exhausted"
+                  ]
+                },
+                {
+                  "step": "precedent_retrieval",
+                  "policy": "qwen_joint",
+                  "result": "empty",
+                  "ms": 85
+                }
+              ],
+              "outcome": {
+                "flagged": false,
+                "method": null,
+                "clause_type": null,
+                "pattern_id": null,
+                "unusual_wording": false,
+                "synthetic_outcomes": false,
+                "abstain_reason": "below_floor_any_type"
+              }
+            }
+          ]
+        },
+        "plain_run": null
+      }
+    }
+  ]
+}

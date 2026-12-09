@@ -1,6 +1,6 @@
 import { useEffect, useState, type ChangeEvent } from 'react'
 import { BrowserRouter, NavLink, Route, Routes, useSearchParams } from 'react-router-dom'
-import { chunkContract, mergeAnalyses, runParts } from './chunk'
+import { chunkContract, mergeAnalyses, runParts, summarizeChecks } from './chunk'
 import {
   CLAUSE_PRESETS,
   MODEL_GUIDE,
@@ -10,6 +10,7 @@ import {
   pct,
   setReviewToken,
   usd,
+  type AccountingSummary,
   type AnalyzeResponse,
   type ClauseTrace,
   type PlainRun,
@@ -21,7 +22,7 @@ import {
   type Score,
   type SpecialistsResponse,
 } from './api'
-import { failureText, PartError, progressText } from './clientPlain'
+import { accountingText, failureAccounting, failureText, PartError, progressText, readAccounting } from './clientPlain'
 import { FlagCard } from './components/FlagCard'
 import { GraphView } from './components/GraphView'
 import { HowToUse } from './components/HowToUse'
@@ -52,6 +53,28 @@ function RunBanner({ run }: { run: PlainRun }) {
   )
 }
 
+function AccountingNotice({ summary }: { summary: AccountingSummary }) {
+  return <p className="muted" role="note">{accountingText(summary)}</p>
+}
+
+function ReferenceCoverage({ checks }: { checks: ReturnType<typeof summarizeChecks> }) {
+  const { references, worst } = checks
+  if (!worst) return null
+  const counts = [
+    [references.complete, 'completed'], [references.partial, 'partial'], [references.not_checked, 'skipped'],
+    [references.unavailable, 'unavailable'], [references.unknown, 'unknown'],
+  ].filter(([count]) => Number(count) > 0).map(([count, label]) => `${count} ${label}`).join(' · ')
+  const caveat = {
+    unavailable: 'At least one reference search was unavailable.',
+    not_checked: 'At least one reference search did not run.',
+    unknown: 'Coverage could not be confirmed for every clause.',
+    partial: 'At least one reference search ran only in part.',
+  }
+  return worst === 'complete'
+    ? <p className="muted">Reference searches by clause · {counts}</p>
+    : <RunBanner run={{ headline: 'Incomplete reference search coverage', text: `${caveat[worst]} Reference searches by clause · ${counts}` }} />
+}
+
 // /score returns one trace for one clause; give it the same shape as a merged clause's trace.
 function singleTrace(res: Score): ClauseTrace | undefined {
   const c = res.trace?.clauses?.[0]
@@ -68,6 +91,7 @@ function DraftAnalyzer() {
   const [specRes, setSpecRes] = useState<SpecialistsResponse | null>(null)
   const [loadingSpec, setLoadingSpec] = useState(false)
   const [err, setErr] = useState<unknown>(null)
+  const checks = contractRes ? summarizeChecks(contractRes.clauses) : null
 
   const runSingle = async (override?: string) => {
     const q = override ?? text
@@ -118,6 +142,7 @@ function DraftAnalyzer() {
   const runSpecialists = async () => {
     if (!text.trim()) return
     setLoadingSpec(true)
+    setSpecRes(null)
     setErr(null)
     try {
       setSpecRes(await callApi<SpecialistsResponse>('/specialists', { text }))
@@ -259,35 +284,43 @@ function DraftAnalyzer() {
       {err != null && <FailureBlock err={err} />}
       <div role="status" aria-live="polite" aria-busy={loading || loadingSpec}>
         {loading && progress && <p className="muted">{progress}</p>}
+        {err != null && <AccountingNotice summary={failureAccounting(err)} />}
         {mode === 'single' && res?.plain_run && <RunBanner run={res.plain_run} />}
-        {mode === 'single' && res && <FlagCard res={res} trace={singleTrace(res)} />}
+        {mode === 'single' && res && (
+          <>
+            <AccountingNotice summary={readAccounting(res.spend)} />
+            <FlagCard res={res} trace={singleTrace(res)} />
+          </>
+        )}
 
-        {mode === 'contract' && contractRes && (
+        {mode === 'contract' && contractRes && checks && (
           <>
             {contractRes.plain_run && <RunBanner run={contractRes.plain_run} />}
-            <p className="plain-text">
-              We checked {contractRes.total_clauses} {contractRes.total_clauses === 1 ? 'clause' : 'clauses'}. {contractRes.flagged_count} {contractRes.flagged_count === 1 ? 'is' : 'are'} flagged for a closer look and {contractRes.abstained_count} {contractRes.abstained_count === 1 ? 'is' : 'are'} not.
-            </p>
-            {contractRes.flagged_count > 0 && (
-              <p className="plain-text contract-guide">Each flagged clause below shows a confidence level and the reason for it.</p>
-            )}
+            <ReferenceCoverage checks={checks} />
+            <AccountingNotice summary={contractRes.accounting ?? readAccounting(contractRes.spend)} />
             {contractRes.clauses.some((c) => c.plain?.notice) && (
               <div role="note" className="notice-fake contract-notice">{CONTRACT_NOTICE}</div>
             )}
             <div className="summary-strip">
               <div className="stat-card">
-                <div className="num">{contractRes.total_clauses}</div>
-                <div className="lbl">Clauses checked</div>
+                <div className="num">{checks.checked}</div>
+                <div className="lbl">Clauses checked for flags</div>
               </div>
               <div className="stat-card">
-                <div className="num">{contractRes.flagged_count}</div>
+                <div className="num">{checks.flagged}</div>
                 <div className="lbl">Flagged for a closer look</div>
               </div>
               <div className="stat-card">
-                <div className="num">{contractRes.abstained_count}</div>
-                <div className="lbl">Not flagged</div>
+                <div className="num">{checks.checked - checks.flagged}</div>
+                <div className="lbl">Checked with no flag</div>
               </div>
             </div>
+            {(checks.notChecked > 0 || checks.unknown > 0) && (
+              <p className="muted">
+                {[checks.notChecked ? `${checks.notChecked} skipped in the wording check` : '',
+                  checks.unknown ? `${checks.unknown} with unknown wording-check coverage` : ''].filter(Boolean).join(' · ')}
+              </p>
+            )}
             {contractRes.key_terms && (
               <div className="card" style={{ marginBottom: '1rem' }}>
                 <h3 style={{ marginTop: 0 }}>Names, dates and amounts</h3>
@@ -315,14 +348,6 @@ function DraftAnalyzer() {
                   <div className="num">{contractRes.total_clauses}</div>
                   <div className="lbl">Clauses segmented</div>
                 </div>
-                <div className="stat-card">
-                  <div className="num">{contractRes.flagged_count}</div>
-                  <div className="lbl">Clauses flagged</div>
-                </div>
-                <div className="stat-card">
-                  <div className="num">{contractRes.abstained_count}</div>
-                  <div className="lbl">Unflagged / abstained</div>
-                </div>
               </div>
               {contractRes.key_terms && (
                 <div className="card" style={{ marginBottom: '1rem' }}>
@@ -346,7 +371,7 @@ function DraftAnalyzer() {
               )}
             </details>
             {contractRes.clauses.map((c) => (
-              <FlagCard key={c.position} res={c.flag} heading={c.heading ?? `Clause ${c.position + 1}`} trace={c.trace} />
+              <FlagCard key={c.position} res={c.flag} heading={c.heading ?? `Clause ${c.position + 1}`} trace={c.trace} retrievalStatus={c.retrieval_status} />
             ))}
           </>
         )}
@@ -357,6 +382,7 @@ function DraftAnalyzer() {
               <span className="badge badge-real">LIVE SPECIALIST MODELS</span>
             </div>
             <h3>Live Multi-Model Consensus &amp; Fact Extraction</h3>
+            <AccountingNotice summary={readAccounting(specRes.spend)} />
             <p className="muted">
               Side-by-side execution across local fine-tuned CUAD encoders (<code>legal-bert-base-cuad</code>,{' '}
               <code>roberta-large-cuad</code>), local fallback/extractors (<code>Laya</code>, <code>GLiNER2</code>),

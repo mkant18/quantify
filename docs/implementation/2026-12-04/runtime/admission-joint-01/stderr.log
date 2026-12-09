@@ -1,0 +1,9 @@
+INFO:     Started server process [93212]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8877 (Press CTRL+C to quit)
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'Qwen/Qwen3-Embedding-0.6B'.
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  28%|##8       | 88/310 [00:00<00:00, 845.61it/s]Loading weights:  56%|#####5    | 173/310 [00:00<00:00, 762.79it/s]Loading weights:  81%|########  | 250/310 [00:00<00:00, 725.22it/s]Loading weights: 100%|##########| 310/310 [00:00<00:00, 737.29it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:  34%|###4      | 69/201 [00:00<00:00, 668.48it/s]Loading weights:  68%|######7   | 136/201 [00:00<00:00, 175.08it/s]Loading weights: 100%|##########| 201/201 [00:00<00:00, 289.78it/s]
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  19%|#9        | 60/310 [00:00<00:00, 599.91it/s]Loading weights:  39%|###8      | 120/310 [00:00<00:00, 466.56it/s]Loading weights:  55%|#####4    | 169/310 [00:00<00:00, 354.34it/s]Loading weights:  69%|######9   | 215/310 [00:00<00:00, 385.58it/s]Loading weights:  85%|########4 | 262/310 [00:00<00:00, 407.61it/s]Loading weights: 100%|##########| 310/310 [00:00<00:00, 425.43it/s]

@@ -1,0 +1,27 @@
+{
+  "design": "Three additional constructed development hard negatives adjacent to PPG's reviewed transfer-consent comparison. Each assigns a non-license object or delegates a service while expressly retaining patent-license rights in the named licensee. These are dependent source-informed checks, not independent unseen-agreement gold.",
+  "judgment_policy": "Each row is a conservative retrieval-relevance rejection of the PPG patent-license statutory-merger mechanism. No legal outcome or finding about a new agreement is asserted. Unlisted cases remain unjudged.",
+  "queries": [
+    {
+      "id": "we_001", "anchor_id": "ex_105", "clause_type": "Anti-Assignment", "mechanism": "ppg-patent-license-statutory-merger", "polarity": "hard_negative", "group_id": "ppg-patent-license-statutory-merger", "split": "development", "judgment": "irrelevant",
+      "text": "Licensee may assign to its bank the right to receive invoices and other cash payments payable under this agreement as collateral for a loan. That assignment covers only payment proceeds; it conveys no right to manufacture under the listed patents, sublicense patent use, or transfer this license to the bank.",
+      "expected_reference_clause_ids": {}, "forbidden_case_keys": ["ppg-guardian-patent-license-statutory-merger"], "irrelevant_case_keys": ["ppg-guardian-patent-license-statutory-merger"],
+      "source_url": "https://law.resource.org/pub/us/case/reporter/F2/597/597.F2d.1090.77-3167.77-3166.html", "source_basis": "docs/research/litigation-2026-12-03/analogous/cases-02.json#ppg-guardian-patent-license-statutory-merger.links[clause_id=59913]; docs/research/litigation-2026-12-03/analogous/parent-review.json#ppg-guardian-patent-license-statutory-merger",
+      "basis": "The reviewed PPG link concerns licensor consent to transfer a license agreement, and its source comparison concerns patent-license rights shifting in a statutory merger. This clause assigns only payment proceeds and expressly excludes any transfer or sublicense of patent-use rights; reject PPG as a conservative retrieval match for this distinct object of assignment, without a legal conclusion."
+    },
+    {
+      "id": "we_002", "anchor_id": "ex_105", "clause_type": "Anti-Assignment", "mechanism": "ppg-patent-license-statutory-merger", "polarity": "hard_negative", "group_id": "ppg-patent-license-statutory-merger", "split": "development", "judgment": "irrelevant",
+      "text": "Licensee may hire a records vendor to prepare usage reports, reconcile royalty statements, and route renewal notices. The vendor receives no right to practice, copy, or sublicense any patented process, and Licensee remains the sole holder of the patent-use permission and the party responsible for its obligations.",
+      "expected_reference_clause_ids": {}, "forbidden_case_keys": ["ppg-guardian-patent-license-statutory-merger"], "irrelevant_case_keys": ["ppg-guardian-patent-license-statutory-merger"],
+      "source_url": "https://law.resource.org/pub/us/case/reporter/F2/597/597.F2d.1090.77-3167.77-3166.html", "source_basis": "docs/research/litigation-2026-12-03/analogous/cases-02.json#ppg-guardian-patent-license-statutory-merger.links[clause_id=59913]; docs/research/litigation-2026-12-03/analogous/parent-review.json#ppg-guardian-patent-license-statutory-merger",
+      "basis": "PPG's reviewed comparison concerns transfer of a patent license to a different rights holder; this clause delegates reporting and notice services while expressly keeping license rights with the named entity and denying the vendor any patent-use permission. The operative subject is service performance, not transfer of licensed rights; reject PPG as a retrieval match without asserting legal effect."
+    },
+    {
+      "id": "we_003", "anchor_id": "ex_105", "clause_type": "Anti-Assignment", "mechanism": "ppg-patent-license-statutory-merger", "polarity": "hard_negative", "group_id": "ppg-patent-license-statutory-merger", "split": "development", "judgment": "irrelevant",
+      "text": "The named licensee may grant its secured lender a lien in presses, molds, and other equipment used at the licensed site. Any foreclosure transfers title to that equipment only; it does not convey the licensee's permission to practice the patents or make the lender a successor licensee.",
+      "expected_reference_clause_ids": {}, "forbidden_case_keys": ["ppg-guardian-patent-license-statutory-merger"], "irrelevant_case_keys": ["ppg-guardian-patent-license-statutory-merger"],
+      "source_url": "https://law.resource.org/pub/us/case/reporter/F2/597/597.F2d.1090.77-3167.77-3166.html", "source_basis": "docs/research/litigation-2026-12-03/analogous/cases-02.json#ppg-guardian-patent-license-statutory-merger.links[clause_id=59913]; docs/research/litigation-2026-12-03/analogous/parent-review.json#ppg-guardian-patent-license-statutory-merger",
+      "basis": "The PPG source link concerns consent for transfer of the license agreement and the source review concerns patent-license rights passing through a statutory merger. This clause transfers only title to tangible equipment and expressly keeps patent-use permission with the named licensee; reject on the different transferred object, without a legal finding about the lien or license."
+    }
+  ]
+}

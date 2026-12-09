@@ -1,0 +1,9 @@
+{
+  "input": "1.",
+  "purpose": "structural heading and injected transport failure only",
+  "manifest_sha256": "ef7c7026705d3e5c4620eccd8efd7c0c882a8cb977af40be42bcf7f2adedea67",
+  "cases": [
+    "real_short_heading",
+    "intercepted_503"
+  ]
+}

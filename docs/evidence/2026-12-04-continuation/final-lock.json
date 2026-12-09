@@ -1,0 +1,275 @@
+{
+  "selection": "SELECTION-DECISION.md",
+  "budget": 173,
+  "original_final_rows": 33,
+  "eligible_final_rows": 25,
+  "quarantined_original_final_rows": 8,
+  "baseline": {
+    "source_root": "M:\\Coding_Projects\\quantify\\.worktrees\\continuation-main-baseline",
+    "head": "f6beb004bfc341d42141e69137edaac0b8828177",
+    "source_sha256": "40facf25ad2da299fc240ea1fd8830f0dbc0c46e3da870f4e0c81a5a4cf62ee4",
+    "configuration": {
+      "HF_HOME": "M:/Coding_Projects/quantify/data/hf_cache",
+      "QUANTIFY_DATA_DIR": "M:/Coding_Projects/quantify/data",
+      "LOCAL_EMBED_MODEL": "Qwen/Qwen3-Embedding-0.6B",
+      "PATTERN_VERSION": "1",
+      "MATCH_MIN_SIM": "0.6",
+      "SPEND_CAP_USD": "0",
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "USE_HUB_KERNELS": "NO",
+      "PYTHON_DOTENV_DISABLED": "1"
+    },
+    "index": {
+      "clause_pattern": {
+        "rows": 166,
+        "sha256": "72d2ce617d0d70c8f93e26f57deaea23019b41c0a53c3a56a1de4524e8616c8d"
+      },
+      "clause_pattern_member": {
+        "rows": 1534,
+        "sha256": "7a026cefea8daf990f1f5c1bc4ec95363787ebb08c8d13bda4c7cdacfd73f9ca"
+      },
+      "estimate": {
+        "rows": 957,
+        "sha256": "8d7e81a280a555e55690075c00da3846464451fd9370e6ae7556d441c03d020a"
+      },
+      "analogous_litigation_evidence": {
+        "rows": 21,
+        "sha256": "44253ddfa7397fa9e98647eb962c44d815e31a0ad05f6da26486a1fc54df3364"
+      },
+      "contract_litigation_evidence": {
+        "rows": 15,
+        "sha256": "e022541372ad85f89d895e0fbdf391367cc0542c3b44e12ba15d0a09b111fa7a"
+      },
+      "contract_litigation_research": {
+        "rows": 510,
+        "sha256": "93e40ab28cd8c0144b8d5ccb1663330e363406b454cb1808b14ccad45559ef9b"
+      },
+      "indexed_reference_clauses": {
+        "rows": 1549,
+        "sha256": "5a7bc09d030e6d2ed012daf7f01f60cb8934887ec75513b250aa15450bee0b30"
+      }
+    },
+    "models": {
+      "encoder_backend": "full_precision",
+      "embedder_model": "Qwen/Qwen3-Embedding-0.6B",
+      "files": {
+        "encoder/derived/models/legal-bert-base-cuad/config.json": "3a60443cfa1a502cf207e65c40f9113ab114d73b36948b0053cfff784d6bea9e",
+        "encoder/derived/models/legal-bert-base-cuad/eval_cuad_test.json": "ed19ddda82c2de819c70f35fbcd2a84d06ca9288219fa4ffbcea2eba68c18701",
+        "encoder/derived/models/legal-bert-base-cuad/model.safetensors": "f6bf8437ac9b7fff84fbd72c979bb1d453fe689c594c0b7633d1587014cf9057",
+        "encoder/derived/models/legal-bert-base-cuad/tokenizer.json": "ae56e2b79e3c2a3cedc8fa1fd72d878c11fe38858eab88ac738afaa2a563d7f5",
+        "encoder/derived/models/legal-bert-base-cuad/tokenizer_config.json": "b568faa40e8980cc2daf9019ca9e631972ad6cb9835068fb1106a3b8b4c83c1b",
+        "encoder/derived/models/legal-bert-base-cuad/train_meta.json": "0daf02e97a32010a3ea4122ff8060cccacd48fc521999da07e6d18e4dce14f95",
+        "embedder/hf_cache/hub/models--Qwen--Qwen3-Embedding-0.6B/snapshots/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/1_Pooling/config.json": "37bf193fa101f19101bfad9c31d3eb0f786e247b7b1e5cb7f007d730eed1ddbd",
+        "embedder/hf_cache/hub/models--Qwen--Qwen3-Embedding-0.6B/snapshots/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config.json": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+        "embedder/hf_cache/hub/models--Qwen--Qwen3-Embedding-0.6B/snapshots/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json": "10667c72ddb772627bf1780cb7f86af8e2ae0032b8c243c731172064105c6961",
+        "embedder/hf_cache/hub/models--Qwen--Qwen3-Embedding-0.6B/snapshots/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/generation_config.json": "28396d421a2108acce96383f6a7de78008f7f1b17f807958f3c14c51dbfb65fb",
+        "embedder/hf_cache/hub/models--Qwen--Qwen3-Embedding-0.6B/snapshots/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+        "embedder/hf_cache/hub/models--Qwen--Qwen3-Embedding-0.6B/snapshots/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/model.safetensors": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+        "embedder/hf_cache/hub/models--Qwen--Qwen3-Embedding-0.6B/snapshots/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+        "embedder/hf_cache/hub/models--Qwen--Qwen3-Embedding-0.6B/snapshots/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/README.md": "c34d9b7e5a267ad3fdd13227a253686bc90844ff4744a2a6a86c7c905e3d06f3",
+        "embedder/hf_cache/hub/models--Qwen--Qwen3-Embedding-0.6B/snapshots/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+        "embedder/hf_cache/hub/models--Qwen--Qwen3-Embedding-0.6B/snapshots/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+        "embedder/hf_cache/hub/models--Qwen--Qwen3-Embedding-0.6B/snapshots/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "embedder_refs/hf_cache/hub/models--Qwen--Qwen3-Embedding-0.6B/refs/main": "0ca71038fa6bcedec436848c09cdb6d8b14fdc13762d7a968c0499616fe637ed"
+      },
+      "sha256": "ad8bcccfe1e70021c711023e06a3f91ac373d19bd1bf6c4926e8090a60dcebe7"
+    },
+    "runner_sha256": "b0b372139a1f2130923a13818bab1a0f78873807aa4804aec8999079b30de5d6",
+    "evaluator_sha256": "a8e87b520b88b932a003c9808152447a82f282f68dcd026f40a9873fd52feb7e",
+    "application_modules": {
+      "api": {
+        "path": "M:\\Coding_Projects\\quantify\\.worktrees\\continuation-main-baseline\\api\\__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "api.main": {
+        "path": "M:\\Coding_Projects\\quantify\\.worktrees\\continuation-main-baseline\\api\\main.py",
+        "sha256": "205a8c82ddef358c729b133c05687417295b3a8eb4886cfa0e08ded932c35f6b"
+      },
+      "api.plain": {
+        "path": "M:\\Coding_Projects\\quantify\\.worktrees\\continuation-main-baseline\\api\\plain.py",
+        "sha256": "b6e873aaef3075053f2dfe3eb800045a6d07c4119a526f36cca5fdb3ce913544"
+      },
+      "api.repo": {
+        "path": "M:\\Coding_Projects\\quantify\\.worktrees\\continuation-main-baseline\\api\\repo.py",
+        "sha256": "5cb1964ab014f048e5c1f86c02172750497521d7bb69219ee92ff383d9888dad"
+      },
+      "eval.prepare_cohort": {
+        "path": "M:\\Coding_Projects\\quantify\\.worktrees\\audit-antigravity-tuning\\eval\\prepare_cohort.py",
+        "sha256": "72d4b2bbd9363e9ba3106290064b9e600b31b2c2eac4ca9e57ac46d9b059bccc"
+      },
+      "eval.scoring": {
+        "path": "M:\\Coding_Projects\\quantify\\.worktrees\\audit-antigravity-tuning\\eval\\scoring.py",
+        "sha256": "38b69947dd3c97f650621b05b880dc7b19d05b8ec83ec155d98cdaf5c0f75227"
+      },
+      "pipeline": {
+        "path": "M:\\Coding_Projects\\quantify\\.worktrees\\continuation-main-baseline\\pipeline\\__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "pipeline.config": {
+        "path": "M:\\Coding_Projects\\quantify\\.worktrees\\continuation-main-baseline\\pipeline\\config.py",
+        "sha256": "50591a6467daeed2da599acae917f1464ef291ce4fb797881396343c7ed6d6dd"
+      },
+      "pipeline.extract": {
+        "path": "M:\\Coding_Projects\\quantify\\.worktrees\\continuation-main-baseline\\pipeline\\extract\\__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "pipeline.extract.parse": {
+        "path": "M:\\Coding_Projects\\quantify\\.worktrees\\continuation-main-baseline\\pipeline\\extract\\parse.py",
+        "sha256": "0d779f50b83ab71f38b1cd2a4592ea7d9c8911c3c68d680fd8e348e39e7622d5"
+      },
+      "pipeline.spend": {
+        "path": "M:\\Coding_Projects\\quantify\\.worktrees\\continuation-main-baseline\\pipeline\\spend.py",
+        "sha256": "3d2356e8f624dc2ab62562026873ebe540c5aaa9467806395ad1984eab4ead40"
+      },
+      "pipeline.trace": {
+        "path": "M:\\Coding_Projects\\quantify\\.worktrees\\continuation-main-baseline\\pipeline\\trace.py",
+        "sha256": "64fdc66517dc10687a2d4addeb53839546f7704bf98d3f18173b66b5fcbabe7d"
+      }
+    },
+    "tag": "baseline",
+    "split": "test",
+    "modes": [
+      "embedding",
+      "type_only",
+      "keyword"
+    ],
+    "example_ids_sha256": "36b410add21036d0bfa6adb46610fe21a54ea6c156afb8101cb50795792f1dff",
+    "request_plan_sha256": "c0842ca9027e3db2f6af7b73908c0b1244a78b5271c8d444f8f781338bb6bfc9",
+    "example_count": 25
+  },
+  "candidate": {
+    "source_root": "M:\\Coding_Projects\\quantify\\.worktrees\\audit-antigravity-tuning",
+    "head": "bb24a1f24f1695fa46b6b7d51cfa29fe28692ed2",
+    "source_sha256": "6ff1ad87eb23cb7edf065be4cf180ed382fe73a2b91513cecd51852b70aa7ac0",
+    "configuration": {
+      "HF_HOME": "M:/Coding_Projects/quantify/data/hf_cache",
+      "QUANTIFY_DATA_DIR": "M:/Coding_Projects/quantify/data",
+      "LOCAL_EMBED_MODEL": "Qwen/Qwen3-Embedding-0.6B",
+      "PATTERN_VERSION": "1",
+      "MATCH_MIN_SIM": "0.6",
+      "SPEND_CAP_USD": "0",
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "USE_HUB_KERNELS": "NO",
+      "PYTHON_DOTENV_DISABLED": "1"
+    },
+    "index": {
+      "clause_pattern": {
+        "rows": 166,
+        "sha256": "72d2ce617d0d70c8f93e26f57deaea23019b41c0a53c3a56a1de4524e8616c8d"
+      },
+      "clause_pattern_member": {
+        "rows": 1534,
+        "sha256": "7a026cefea8daf990f1f5c1bc4ec95363787ebb08c8d13bda4c7cdacfd73f9ca"
+      },
+      "estimate": {
+        "rows": 957,
+        "sha256": "8d7e81a280a555e55690075c00da3846464451fd9370e6ae7556d441c03d020a"
+      },
+      "analogous_litigation_evidence": {
+        "rows": 21,
+        "sha256": "44253ddfa7397fa9e98647eb962c44d815e31a0ad05f6da26486a1fc54df3364"
+      },
+      "contract_litigation_evidence": {
+        "rows": 15,
+        "sha256": "e022541372ad85f89d895e0fbdf391367cc0542c3b44e12ba15d0a09b111fa7a"
+      },
+      "contract_litigation_research": {
+        "rows": 510,
+        "sha256": "93e40ab28cd8c0144b8d5ccb1663330e363406b454cb1808b14ccad45559ef9b"
+      },
+      "indexed_reference_clauses": {
+        "rows": 1549,
+        "sha256": "5a7bc09d030e6d2ed012daf7f01f60cb8934887ec75513b250aa15450bee0b30"
+      }
+    },
+    "models": {
+      "encoder_backend": "full_precision",
+      "embedder_model": "Qwen/Qwen3-Embedding-0.6B",
+      "files": {
+        "encoder/derived/models/legal-bert-base-cuad/config.json": "3a60443cfa1a502cf207e65c40f9113ab114d73b36948b0053cfff784d6bea9e",
+        "encoder/derived/models/legal-bert-base-cuad/eval_cuad_test.json": "ed19ddda82c2de819c70f35fbcd2a84d06ca9288219fa4ffbcea2eba68c18701",
+        "encoder/derived/models/legal-bert-base-cuad/model.safetensors": "f6bf8437ac9b7fff84fbd72c979bb1d453fe689c594c0b7633d1587014cf9057",
+        "encoder/derived/models/legal-bert-base-cuad/tokenizer.json": "ae56e2b79e3c2a3cedc8fa1fd72d878c11fe38858eab88ac738afaa2a563d7f5",
+        "encoder/derived/models/legal-bert-base-cuad/tokenizer_config.json": "b568faa40e8980cc2daf9019ca9e631972ad6cb9835068fb1106a3b8b4c83c1b",
+        "encoder/derived/models/legal-bert-base-cuad/train_meta.json": "0daf02e97a32010a3ea4122ff8060cccacd48fc521999da07e6d18e4dce14f95",
+        "embedder/hf_cache/hub/models--Qwen--Qwen3-Embedding-0.6B/snapshots/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/1_Pooling/config.json": "37bf193fa101f19101bfad9c31d3eb0f786e247b7b1e5cb7f007d730eed1ddbd",
+        "embedder/hf_cache/hub/models--Qwen--Qwen3-Embedding-0.6B/snapshots/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config.json": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+        "embedder/hf_cache/hub/models--Qwen--Qwen3-Embedding-0.6B/snapshots/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json": "10667c72ddb772627bf1780cb7f86af8e2ae0032b8c243c731172064105c6961",
+        "embedder/hf_cache/hub/models--Qwen--Qwen3-Embedding-0.6B/snapshots/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/generation_config.json": "28396d421a2108acce96383f6a7de78008f7f1b17f807958f3c14c51dbfb65fb",
+        "embedder/hf_cache/hub/models--Qwen--Qwen3-Embedding-0.6B/snapshots/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+        "embedder/hf_cache/hub/models--Qwen--Qwen3-Embedding-0.6B/snapshots/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/model.safetensors": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+        "embedder/hf_cache/hub/models--Qwen--Qwen3-Embedding-0.6B/snapshots/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+        "embedder/hf_cache/hub/models--Qwen--Qwen3-Embedding-0.6B/snapshots/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/README.md": "c34d9b7e5a267ad3fdd13227a253686bc90844ff4744a2a6a86c7c905e3d06f3",
+        "embedder/hf_cache/hub/models--Qwen--Qwen3-Embedding-0.6B/snapshots/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+        "embedder/hf_cache/hub/models--Qwen--Qwen3-Embedding-0.6B/snapshots/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+        "embedder/hf_cache/hub/models--Qwen--Qwen3-Embedding-0.6B/snapshots/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "embedder_refs/hf_cache/hub/models--Qwen--Qwen3-Embedding-0.6B/refs/main": "0ca71038fa6bcedec436848c09cdb6d8b14fdc13762d7a968c0499616fe637ed"
+      },
+      "sha256": "ad8bcccfe1e70021c711023e06a3f91ac373d19bd1bf6c4926e8090a60dcebe7"
+    },
+    "runner_sha256": "b0b372139a1f2130923a13818bab1a0f78873807aa4804aec8999079b30de5d6",
+    "evaluator_sha256": "a8e87b520b88b932a003c9808152447a82f282f68dcd026f40a9873fd52feb7e",
+    "application_modules": {
+      "api": {
+        "path": "M:\\Coding_Projects\\quantify\\.worktrees\\audit-antigravity-tuning\\api\\__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "api.main": {
+        "path": "M:\\Coding_Projects\\quantify\\.worktrees\\audit-antigravity-tuning\\api\\main.py",
+        "sha256": "6bad7c2ff6d7c35bdda7035d9dbc61c416a96832d6e06d16a3b64cfd695d942f"
+      },
+      "api.plain": {
+        "path": "M:\\Coding_Projects\\quantify\\.worktrees\\audit-antigravity-tuning\\api\\plain.py",
+        "sha256": "2631de138b5bf425df0d3678fb9bfcf92dd0eb3969511e2c449badfb72ae6d6c"
+      },
+      "api.repo": {
+        "path": "M:\\Coding_Projects\\quantify\\.worktrees\\audit-antigravity-tuning\\api\\repo.py",
+        "sha256": "d20a564bb90d29c11f3c619586ffe9304179d0f59821eb8dd728146ae2005a22"
+      },
+      "eval.prepare_cohort": {
+        "path": "M:\\Coding_Projects\\quantify\\.worktrees\\audit-antigravity-tuning\\eval\\prepare_cohort.py",
+        "sha256": "72d4b2bbd9363e9ba3106290064b9e600b31b2c2eac4ca9e57ac46d9b059bccc"
+      },
+      "eval.scoring": {
+        "path": "M:\\Coding_Projects\\quantify\\.worktrees\\audit-antigravity-tuning\\eval\\scoring.py",
+        "sha256": "38b69947dd3c97f650621b05b880dc7b19d05b8ec83ec155d98cdaf5c0f75227"
+      },
+      "pipeline": {
+        "path": "M:\\Coding_Projects\\quantify\\.worktrees\\audit-antigravity-tuning\\pipeline\\__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "pipeline.config": {
+        "path": "M:\\Coding_Projects\\quantify\\.worktrees\\audit-antigravity-tuning\\pipeline\\config.py",
+        "sha256": "50591a6467daeed2da599acae917f1464ef291ce4fb797881396343c7ed6d6dd"
+      },
+      "pipeline.extract": {
+        "path": "M:\\Coding_Projects\\quantify\\.worktrees\\audit-antigravity-tuning\\pipeline\\extract\\__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "pipeline.extract.parse": {
+        "path": "M:\\Coding_Projects\\quantify\\.worktrees\\audit-antigravity-tuning\\pipeline\\extract\\parse.py",
+        "sha256": "0d779f50b83ab71f38b1cd2a4592ea7d9c8911c3c68d680fd8e348e39e7622d5"
+      },
+      "pipeline.spend": {
+        "path": "M:\\Coding_Projects\\quantify\\.worktrees\\audit-antigravity-tuning\\pipeline\\spend.py",
+        "sha256": "5058ef8b96773e36f2b8f5daafbd796b23944ae07bfbb83d7e5a2701d63e4b82"
+      },
+      "pipeline.trace": {
+        "path": "M:\\Coding_Projects\\quantify\\.worktrees\\audit-antigravity-tuning\\pipeline\\trace.py",
+        "sha256": "3f7accb4e61f47b7baeb96c125d2b750dc896e46a0d529e92ad6a782bc0ddb36"
+      }
+    },
+    "tag": "candidate",
+    "split": "test",
+    "modes": [
+      "embedding",
+      "type_only",
+      "keyword"
+    ],
+    "example_ids_sha256": "36b410add21036d0bfa6adb46610fe21a54ea6c156afb8101cb50795792f1dff",
+    "request_plan_sha256": "c0842ca9027e3db2f6af7b73908c0b1244a78b5271c8d444f8f781338bb6bfc9",
+    "example_count": 25
+  }
+}

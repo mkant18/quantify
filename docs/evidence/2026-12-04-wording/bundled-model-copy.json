@@ -1,0 +1,30 @@
+{
+  "source": "M:\\Coding_Projects\\quantify\\.worktrees\\audit-antigravity-tuning\\api\\models\\legal-bert-cuad-int8",
+  "files": [
+    {
+      "file": "api/models/legal-bert-cuad-int8/meta.json",
+      "bytes": 1070,
+      "sha256": "990accbe5fca0453e032abe035205077ee33689f9bec3f78f35a76578b0b44be"
+    },
+    {
+      "file": "api/models/legal-bert-cuad-int8/model.onnx",
+      "bytes": 920696,
+      "sha256": "7a3527e86dd44d59a9696096815e0efbc871a69993605663993f9593542c2d84"
+    },
+    {
+      "file": "api/models/legal-bert-cuad-int8/tokenizer.json",
+      "bytes": 701933,
+      "sha256": "ae56e2b79e3c2a3cedc8fa1fd72d878c11fe38858eab88ac738afaa2a563d7f5"
+    },
+    {
+      "file": "api/models/legal-bert-cuad-int8/weights-0.bin",
+      "bytes": 54938112,
+      "sha256": "1178c2d6d2d3a0c44876560f2f64fd9df602eca1d2bb40893f0f4259ab812cd3"
+    },
+    {
+      "file": "api/models/legal-bert-cuad-int8/weights-1.bin",
+      "bytes": 54936576,
+      "sha256": "b53a701731da26b8a0e4a70f173f319acb016b20f876a79b81376703ecd9856e"
+    }
+  ]
+}

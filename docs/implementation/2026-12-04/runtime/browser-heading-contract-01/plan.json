@@ -1,0 +1,6 @@
+{
+  "input": "1.",
+  "route": "/analyze",
+  "purpose": "structural short-heading coverage only",
+  "server_manifest": "runtime-frozen-01"
+}

@@ -1,0 +1,33 @@
+{
+  "scope": "headless browser real UI, no mocks; ni_031 natural runtime-only semantics unknown",
+  "helper_sha256": "ba7eb8f721819885ed8760281e721e15bcfaa958143df3ee562830de3707f969",
+  "manifest_path": "docs/implementation/2026-12-04/runs/runtime-frozen-admission-01/manifest.json",
+  "manifest_sha256": "091f8433674f6d5b2bd4c222e7f07bd378fad103eb2d57d8e8c512dd6a131a12",
+  "receipt_path": "docs/implementation/2026-12-04/runtime/admission-frozen-01/receipt.json",
+  "natural_path": "docs/implementation/2026-12-04/runtime/source-agreement-v1.txt",
+  "natural_sha256": "c9c939c124076c8aeec0cbdf6f0cd6f3328a1c3ce5f1afe90d11449172122a4c",
+  "provenance_path": "docs/implementation/2026-12-04/runtime/source-agreement-v1.provenance.json",
+  "provenance_sha256": "e55975128e1df757902a89aa86da19be2653831ccd6c932b155bf2fbe6242150",
+  "charge": "ni_031",
+  "group": "4a51b57264aa2d9cce46",
+  "corpus_sha256": "b97d5e00903aca2157ad93db7f943b4166f40f607cd7dd286c01f23560c5e772",
+  "ex101_sha256": "a1a1ad73c16fe4bcc00fab0e99b639e16afeb08d43b53a3e96c758cf200109a3",
+  "dense_sha256": "35ec5b9a23e7c044523a84948ddf8670b806687a49a494f4fb86163b880635c3",
+  "dense_chars": 2268,
+  "dense_sections": 33,
+  "heading": "1.",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "width": 375,
+      "height": 812
+    }
+  ],
+  "api_pid": 38472,
+  "frontend_pid": 50756,
+  "source_link_navigation": "real optional popup access check",
+  "app_source_commit": "df7fd00e66e747027f5a657656754d2905daafd6"
+}

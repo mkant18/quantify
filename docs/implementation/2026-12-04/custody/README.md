@@ -1,0 +1,19 @@
+# Custodian packet and access log
+
+This directory contains the sealed source-review packets and public custody receipts. AES-256-GCM keys exist only in the custodian agent's functions.exec tool state; keys are never written to disk or sent to the implementation agent. Packet files are ciphertext. `access-probe-v2.json.enc` is a nonsemantic dummy proving an independent random key fails authentication. Do not use the earlier `access-probe.json.enc`; its ephemeral key was lost when a discarded Node REPL process ended.
+
+This is procedural separation, not adversarial host isolation. The raw CUAD archive is available to the same Windows login as the implementation worktree; a process with the owner's administrator rights could inspect it or recover machine-local files. No ACL, account, drive, or secret was changed. The custodian keeps reserved IDs, source paths, excerpts, adjudication and access mappings inside encrypted packet state; only aggregate counts and packet hashes go to the implementation agent. Two reviewers receive decrypted source-only batches separately and report judgments only to the custodian. Review messages contain no application outputs, ranks or diagnostics.
+
+Each new selected excerpt is charged in `../new-input-ledger.json` before its answer text is read or released for review. The sealed packet binds slot, split, source agreement/group, exact location, source/excerpt hashes, reviewer records and disposition. Reserved plaintext is never written to the shared workspace. The access log records packet digest, intended recipient, time, scope and any contamination. After candidate freeze, the reserved runner may return only the preregistered aggregate outcomes and group-bootstrap result.
+
+## Access probe
+
+`access-probe-v2.json.enc` contains a fixed nonsemantic test object encrypted with the in-memory custodian key. Its recorded wrong-key attempt fails AES-GCM authentication. A missing/incorrect key cannot decrypt a packet. Ciphertext is not access control against the same host administrator; honor the procedural boundary and report that limitation.
+
+## Key-loss status (2026-12-04)
+
+The original custodian key was held only in the custodian agent's `functions.exec` tool state and was not written to disk. It is unavailable in the current continuation. Preserve `sealed-roster-v1.json.enc` and `sealed-review-batch-01.json.enc` unchanged; do not attempt recovery, replay, rotation, or resealing. The roster and packet hashes are recorded in `roster-summary.json`, `new-input-ledger.json`, and `access-log.jsonl`.
+
+Forty new inputs were charged before extraction. Only the first ten development entries received two independent source reviews and an independent adjudication; their source-only development overlay is `development-source-overlay-v1.json`. Twenty-nine other charged entries remain inaccessible and unreleased. The separate whole-contract runtime-only entry passed two independent source-provenance checks and was released only for the preregistered runtime journey at `../runtime/source-agreement-v1.txt`; its semantics remain unknown/quarantined. The first-ten identity audit records reviewer-copy hashes and text-span discrepancies; it cannot provide per-entry commitments to the inaccessible sealed packet.
+
+Custody artifacts and source-review records contain hashes, source metadata and labels only; no candidate excerpt text or key is stored in this directory. The development overlay is released only for the first ten development entries. The retrospective overlay at `retrospective-source-overlay-v1.json` is separate and does not mutate original labels. The same-admin limitation remains: no durable custodian-exclusive key boundary exists under the shared Windows identity; an owner-provisioned independent custodian identity/runtime or external vault is needed for further sealed work.

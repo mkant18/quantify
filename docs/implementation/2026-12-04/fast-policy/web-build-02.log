@@ -1,0 +1,14 @@
+
+> web@0.0.0 build
+> tsc -b && vite build --outDir .constrained-web-verify-01
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 30 modules transformed.
+rendering chunks...
+computing gzip size...
+.constrained-web-verify-01/index.html                   1.00 kB │ gzip:   0.55 kB
+.constrained-web-verify-01/assets/index-BtGm2cSe.css   16.44 kB │ gzip:   4.13 kB
+.constrained-web-verify-01/assets/index-C8C5EWQi.js   358.40 kB │ gzip: 110.14 kB
+
+✓ built in 150ms

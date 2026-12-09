@@ -1,0 +1,23 @@
+{
+  "pid": 76940,
+  "command": [
+    "C:\\Users\\micha\\AppData\\Roaming\\uv\\python\\cpython-3.13-windows-x86_64-none\\python.exe",
+    "-B",
+    "-m",
+    "eval.implementation_server",
+    "--manifest",
+    "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runs\\runtime-frozen-grounded-rollback-01\\manifest.json",
+    "--port",
+    "8877",
+    "--receipt",
+    "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runtime\\grounded-ui-01\\frozen-api-receipt.json"
+  ],
+  "receipt": {
+    "candidate": "92b61abe5dd07bf30a5c426e4e723a5853986dca",
+    "manifest_sha256": "cb6f783ba66479602ce75fec025767c28be3214bc626d9055fac3831909a8221",
+    "policy": "frozen",
+    "port": 8877
+  },
+  "listener": "127.0.0.1:8877",
+  "state_note": "This identity served the verified rollback and was subsequently paused by root; see next-policy/fast-policy/api-pause-01.json for current state."
+}

@@ -1,0 +1,7 @@
+# Runtime-only input addendum
+
+Date: 2026-12-04. This append-only addendum is recorded before selecting the input. It authorizes one natural whole-contract development input from the existing CUAD source frame for actual full-contract/browser chunking verification, only if an eligible independent metadata group in the 15,000–50,000 character range exists.
+
+Charge one of the preregistered 60 development slots before reading the selected contract text. Require a distinct agreement/template group and exclude any source group already selected for development or reserve. Preserve exact source hash and span/location inside the sealed custodian packet. Two source reviewers check source provenance and group independence; they may judge relevance independently, but the runtime-only case remains `unknown`/quarantined unless both provide supported source judgments. It is excluded from primary positive/negative denominators, metric tuning, threshold selection, and relevance-gain claims. It may be used only for the preregistered full-contract runtime journey after its source hash/location is validated.
+
+If no eligible contract exists, do not use concatenated clauses or a manually generated contract; record the gap and continue without this journey. This addendum changes no reserved targets, floors, split assignments, metrics, uncertainty rules, or stopping rules. The input consumes one of the 200 new slots.

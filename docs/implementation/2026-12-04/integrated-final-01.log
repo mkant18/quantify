@@ -1,0 +1,33 @@
+........................................................................ [ 13%]
+........................................................................ [ 27%]
+........................................................................ [ 40%]
+..................................F..................................... [ 54%]
+........................................................................ [ 67%]
+........................................................................ [ 81%]
+........................................................................ [ 94%]
+.............................                                            [100%]
+================================== FAILURES ===================================
+___________ test_model_unavailable_maps_to_503_on_every_model_route ___________
+
+c = <starlette.testclient.TestClient object at 0x000001FD3372B930>
+
+    def test_model_unavailable_maps_to_503_on_every_model_route(c):
+        class Down(R.MemoryRepo):
+            name = "down"
+    
+            def match(self, text):
+                raise R.ModelUnavailable("encoder offline")
+    
+            analyze = specialists = match
+    
+        main._repo = Down()
+        for path in ("/score", "/analyze", "/specialists"):
+            r = c.post(path, json={"text": "Supplier shall use best efforts."})
+>           assert r.status_code == 503 and "no type was guessed" in r.json()["detail"]
+E           assert (200 == 503)
+E            +  where 200 = <Response [200 OK]>.status_code
+
+api\tests\test_features.py:239: AssertionError
+=========================== short test summary info ===========================
+FAILED api/tests/test_features.py::test_model_unavailable_maps_to_503_on_every_model_route
+1 failed, 532 passed in 82.76s (0:01:22)

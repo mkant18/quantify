@@ -1,0 +1,1586 @@
+{
+  "boundary": {},
+  "cold": {
+    "memory": [
+      {
+        "cuda_free_bytes": 15792603136,
+        "effective_free_bytes": 8105492480,
+        "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+        "nvsmi_free_bytes": 8105492480,
+        "peak_allocated_bytes": 0,
+        "peak_reserved_bytes": 0,
+        "phase": "before_load",
+        "required_free_bytes": 8053063680,
+        "reserved_bytes": 0,
+        "safe": true,
+        "total_bytes": 17170956288
+      },
+      {
+        "cuda_free_bytes": 11350835200,
+        "effective_free_bytes": 3606052864,
+        "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+        "nvsmi_free_bytes": 3606052864,
+        "peak_allocated_bytes": 4374663680,
+        "peak_reserved_bytes": 4397727744,
+        "phase": "after_load",
+        "required_free_bytes": 2147483648,
+        "reserved_bytes": 4397727744,
+        "safe": true,
+        "total_bytes": 17170956288
+      }
+    ],
+    "torch_interop_threads": 8,
+    "torch_threads": 4,
+    "wall_s": 4.042685099993832
+  },
+  "failure": {
+    "class": "ValueError",
+    "message": "whole-union native prefill warmup failed"
+  },
+  "manifest_sha256": "26f31176592531d7dd53b97241b72d2a2e6f8f9851043e2000129904eba69e83",
+  "platform": {
+    "environment": {
+      "CUDA_VISIBLE_DEVICES": "0",
+      "HF_HUB_DISABLE_TELEMETRY": "1",
+      "HF_HUB_OFFLINE": "1",
+      "MKL_NUM_THREADS": "4",
+      "OMP_NUM_THREADS": "4",
+      "PYTHON_DOTENV_DISABLED": "1",
+      "SPEND_CAP_USD": "0",
+      "TOKENIZERS_PARALLELISM": "false",
+      "TRANSFORMERS_OFFLINE": "1",
+      "USE_HUB_KERNELS": "NO"
+    },
+    "packages": {
+      "accelerate": "1.16.0",
+      "huggingface-hub": "2.5.0",
+      "psutil": "7.2.2",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.14.1+cu126",
+      "transformers": "5.25.0"
+    },
+    "python": {
+      "exe": "M:\\Coding_Projects\\quantify\\.venv\\Scripts\\python.exe",
+      "version": "3.13.14 (main, Jun 23 2026, 15:19:27) [MSC v.1944 64 bit (AMD64)]"
+    }
+  },
+  "runtime_sha256": "93a7a4fec34bca71142759e202840733366b959bef895beff5f97cdc27e84acf",
+  "source_coverage": {
+    "boundary": {
+      "fields": {
+        "B": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha.",
+        "D": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha. alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha.",
+        "I": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha.",
+        "M": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha. alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha. alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha.",
+        "Q": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha. alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha. alpha. alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha. alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha"
+      },
+      "input_ids_sha256": "4b1acdca92756c5472b95a7e8d6c1c7b6593f844fa81e969d571e18e0561dc2c",
+      "prompt_tokens": 972,
+      "span_count": 12
+    },
+    "clause_variants": 2,
+    "inventory_sha256": "5e66ca66425b1aee66016ef8321d07ac1b8487a252a578b723c916033f7f34f2",
+    "lengths": [
+      {
+        "lengths": [
+          {
+            "reference": [
+              "american-broadcasting-v-wolf-1981",
+              61158
+            ],
+            "tokens": 624
+          },
+          {
+            "reference": [
+              "bloor-v-falstaff-1979",
+              59657
+            ],
+            "tokens": 677
+          },
+          {
+            "reference": [
+              "bloor-v-falstaff-1979",
+              59660
+            ],
+            "tokens": 693
+          },
+          {
+            "reference": [
+              "brown-v-cara-2005",
+              62450
+            ],
+            "tokens": 715
+          },
+          {
+            "reference": [
+              "cincom-novelis-software-license-merger",
+              60461
+            ],
+            "tokens": 654
+          },
+          {
+            "reference": [
+              "jmd-holding-v-congress-financial-2005",
+              60047
+            ],
+            "tokens": 952
+          },
+          {
+            "reference": [
+              "kamco-supply-v-on-the-right-track-2017",
+              60350
+            ],
+            "tokens": 710
+          },
+          {
+            "reference": [
+              "lafarge-pozament-renewal-negotiations-2010",
+              61158
+            ],
+            "tokens": 691
+          },
+          {
+            "reference": [
+              "landsman-packing-v-continental-can-1989",
+              60466
+            ],
+            "tokens": 743
+          },
+          {
+            "reference": [
+              "meso-scale-roche-reverse-triangular-merger",
+              60053
+            ],
+            "tokens": 934
+          },
+          {
+            "reference": [
+              "metropolitan-life-v-noble-lowndes-1994",
+              60014
+            ],
+            "tokens": 735
+          },
+          {
+            "reference": [
+              "ppg-guardian-patent-license-statutory-merger",
+              59913
+            ],
+            "tokens": 565
+          },
+          {
+            "reference": [
+              "ppg-guardian-patent-license-statutory-merger",
+              59914
+            ],
+            "tokens": 696
+          },
+          {
+            "reference": [
+              "rolland-rang-v-valleau-1999",
+              62861
+            ],
+            "tokens": 712
+          },
+          {
+            "reference": [
+              "siga-v-pharmathene-2015",
+              64061
+            ],
+            "tokens": 569
+          },
+          {
+            "reference": [
+              "sommer-v-federal-signal-1992",
+              60379
+            ],
+            "tokens": 783
+          },
+          {
+            "reference": [
+              "truck-rent-a-center-v-puritan-farms-1977",
+              60215
+            ],
+            "tokens": 832
+          },
+          {
+            "reference": [
+              "vernor-autodesk-software-copy-ownership",
+              60460
+            ],
+            "tokens": 629
+          },
+          {
+            "reference": [
+              "wood-v-duff-gordon-1917",
+              57478
+            ],
+            "tokens": 630
+          },
+          {
+            "reference": [
+              "wood-v-duff-gordon-1917",
+              57480
+            ],
+            "tokens": 691
+          }
+        ],
+        "text_sha256": "21240df359a01a621237f1000bbcb86f608351cbed281031cf0791ce5af1a484"
+      },
+      {
+        "lengths": [
+          {
+            "reference": [
+              "american-broadcasting-v-wolf-1981",
+              61158
+            ],
+            "tokens": 627
+          },
+          {
+            "reference": [
+              "bloor-v-falstaff-1979",
+              59657
+            ],
+            "tokens": 680
+          },
+          {
+            "reference": [
+              "bloor-v-falstaff-1979",
+              59660
+            ],
+            "tokens": 696
+          },
+          {
+            "reference": [
+              "brown-v-cara-2005",
+              62450
+            ],
+            "tokens": 718
+          },
+          {
+            "reference": [
+              "cincom-novelis-software-license-merger",
+              60461
+            ],
+            "tokens": 657
+          },
+          {
+            "reference": [
+              "jmd-holding-v-congress-financial-2005",
+              60047
+            ],
+            "tokens": 955
+          },
+          {
+            "reference": [
+              "kamco-supply-v-on-the-right-track-2017",
+              60350
+            ],
+            "tokens": 713
+          },
+          {
+            "reference": [
+              "lafarge-pozament-renewal-negotiations-2010",
+              61158
+            ],
+            "tokens": 694
+          },
+          {
+            "reference": [
+              "landsman-packing-v-continental-can-1989",
+              60466
+            ],
+            "tokens": 746
+          },
+          {
+            "reference": [
+              "meso-scale-roche-reverse-triangular-merger",
+              60053
+            ],
+            "tokens": 937
+          },
+          {
+            "reference": [
+              "metropolitan-life-v-noble-lowndes-1994",
+              60014
+            ],
+            "tokens": 738
+          },
+          {
+            "reference": [
+              "ppg-guardian-patent-license-statutory-merger",
+              59913
+            ],
+            "tokens": 568
+          },
+          {
+            "reference": [
+              "ppg-guardian-patent-license-statutory-merger",
+              59914
+            ],
+            "tokens": 699
+          },
+          {
+            "reference": [
+              "rolland-rang-v-valleau-1999",
+              62861
+            ],
+            "tokens": 715
+          },
+          {
+            "reference": [
+              "siga-v-pharmathene-2015",
+              64061
+            ],
+            "tokens": 572
+          },
+          {
+            "reference": [
+              "sommer-v-federal-signal-1992",
+              60379
+            ],
+            "tokens": 786
+          },
+          {
+            "reference": [
+              "truck-rent-a-center-v-puritan-farms-1977",
+              60215
+            ],
+            "tokens": 835
+          },
+          {
+            "reference": [
+              "vernor-autodesk-software-copy-ownership",
+              60460
+            ],
+            "tokens": 632
+          },
+          {
+            "reference": [
+              "wood-v-duff-gordon-1917",
+              57478
+            ],
+            "tokens": 633
+          },
+          {
+            "reference": [
+              "wood-v-duff-gordon-1917",
+              57480
+            ],
+            "tokens": 694
+          }
+        ],
+        "text_sha256": "ceae9b79494334787787c7492ba704bbd0c5afb67e9a507abe326d7e4c40ef37"
+      },
+      {
+        "lengths": [
+          {
+            "reference": [
+              "american-broadcasting-v-wolf-1981",
+              61158
+            ],
+            "tokens": 619
+          },
+          {
+            "reference": [
+              "bloor-v-falstaff-1979",
+              59657
+            ],
+            "tokens": 672
+          },
+          {
+            "reference": [
+              "bloor-v-falstaff-1979",
+              59660
+            ],
+            "tokens": 688
+          },
+          {
+            "reference": [
+              "brown-v-cara-2005",
+              62450
+            ],
+            "tokens": 710
+          },
+          {
+            "reference": [
+              "cincom-novelis-software-license-merger",
+              60461
+            ],
+            "tokens": 649
+          },
+          {
+            "reference": [
+              "jmd-holding-v-congress-financial-2005",
+              60047
+            ],
+            "tokens": 947
+          },
+          {
+            "reference": [
+              "kamco-supply-v-on-the-right-track-2017",
+              60350
+            ],
+            "tokens": 705
+          },
+          {
+            "reference": [
+              "lafarge-pozament-renewal-negotiations-2010",
+              61158
+            ],
+            "tokens": 686
+          },
+          {
+            "reference": [
+              "landsman-packing-v-continental-can-1989",
+              60466
+            ],
+            "tokens": 738
+          },
+          {
+            "reference": [
+              "meso-scale-roche-reverse-triangular-merger",
+              60053
+            ],
+            "tokens": 929
+          },
+          {
+            "reference": [
+              "metropolitan-life-v-noble-lowndes-1994",
+              60014
+            ],
+            "tokens": 730
+          },
+          {
+            "reference": [
+              "ppg-guardian-patent-license-statutory-merger",
+              59913
+            ],
+            "tokens": 560
+          },
+          {
+            "reference": [
+              "ppg-guardian-patent-license-statutory-merger",
+              59914
+            ],
+            "tokens": 691
+          },
+          {
+            "reference": [
+              "rolland-rang-v-valleau-1999",
+              62861
+            ],
+            "tokens": 707
+          },
+          {
+            "reference": [
+              "siga-v-pharmathene-2015",
+              64061
+            ],
+            "tokens": 564
+          },
+          {
+            "reference": [
+              "sommer-v-federal-signal-1992",
+              60379
+            ],
+            "tokens": 778
+          },
+          {
+            "reference": [
+              "truck-rent-a-center-v-puritan-farms-1977",
+              60215
+            ],
+            "tokens": 827
+          },
+          {
+            "reference": [
+              "vernor-autodesk-software-copy-ownership",
+              60460
+            ],
+            "tokens": 624
+          },
+          {
+            "reference": [
+              "wood-v-duff-gordon-1917",
+              57478
+            ],
+            "tokens": 625
+          },
+          {
+            "reference": [
+              "wood-v-duff-gordon-1917",
+              57480
+            ],
+            "tokens": 686
+          }
+        ],
+        "text_sha256": "824570be2ce9dcadd354d70298f86513aa53329aa7919f462a7891133597cb8e"
+      },
+      {
+        "lengths": [
+          {
+            "reference": [
+              "american-broadcasting-v-wolf-1981",
+              61158
+            ],
+            "tokens": 631
+          },
+          {
+            "reference": [
+              "bloor-v-falstaff-1979",
+              59657
+            ],
+            "tokens": 684
+          },
+          {
+            "reference": [
+              "bloor-v-falstaff-1979",
+              59660
+            ],
+            "tokens": 700
+          },
+          {
+            "reference": [
+              "brown-v-cara-2005",
+              62450
+            ],
+            "tokens": 722
+          },
+          {
+            "reference": [
+              "cincom-novelis-software-license-merger",
+              60461
+            ],
+            "tokens": 661
+          },
+          {
+            "reference": [
+              "jmd-holding-v-congress-financial-2005",
+              60047
+            ],
+            "tokens": 959
+          },
+          {
+            "reference": [
+              "kamco-supply-v-on-the-right-track-2017",
+              60350
+            ],
+            "tokens": 717
+          },
+          {
+            "reference": [
+              "lafarge-pozament-renewal-negotiations-2010",
+              61158
+            ],
+            "tokens": 698
+          },
+          {
+            "reference": [
+              "landsman-packing-v-continental-can-1989",
+              60466
+            ],
+            "tokens": 750
+          },
+          {
+            "reference": [
+              "meso-scale-roche-reverse-triangular-merger",
+              60053
+            ],
+            "tokens": 941
+          },
+          {
+            "reference": [
+              "metropolitan-life-v-noble-lowndes-1994",
+              60014
+            ],
+            "tokens": 742
+          },
+          {
+            "reference": [
+              "ppg-guardian-patent-license-statutory-merger",
+              59913
+            ],
+            "tokens": 572
+          },
+          {
+            "reference": [
+              "ppg-guardian-patent-license-statutory-merger",
+              59914
+            ],
+            "tokens": 703
+          },
+          {
+            "reference": [
+              "rolland-rang-v-valleau-1999",
+              62861
+            ],
+            "tokens": 719
+          },
+          {
+            "reference": [
+              "siga-v-pharmathene-2015",
+              64061
+            ],
+            "tokens": 576
+          },
+          {
+            "reference": [
+              "sommer-v-federal-signal-1992",
+              60379
+            ],
+            "tokens": 790
+          },
+          {
+            "reference": [
+              "truck-rent-a-center-v-puritan-farms-1977",
+              60215
+            ],
+            "tokens": 839
+          },
+          {
+            "reference": [
+              "vernor-autodesk-software-copy-ownership",
+              60460
+            ],
+            "tokens": 636
+          },
+          {
+            "reference": [
+              "wood-v-duff-gordon-1917",
+              57478
+            ],
+            "tokens": 637
+          },
+          {
+            "reference": [
+              "wood-v-duff-gordon-1917",
+              57480
+            ],
+            "tokens": 698
+          }
+        ],
+        "text_sha256": "f55da00a54a8f21e97cd7bec0fe53f18da2e4c11604347187475446fc103e0bb"
+      },
+      {
+        "lengths": [
+          {
+            "reference": [
+              "american-broadcasting-v-wolf-1981",
+              61158
+            ],
+            "tokens": 613
+          },
+          {
+            "reference": [
+              "bloor-v-falstaff-1979",
+              59657
+            ],
+            "tokens": 666
+          },
+          {
+            "reference": [
+              "bloor-v-falstaff-1979",
+              59660
+            ],
+            "tokens": 682
+          },
+          {
+            "reference": [
+              "brown-v-cara-2005",
+              62450
+            ],
+            "tokens": 704
+          },
+          {
+            "reference": [
+              "cincom-novelis-software-license-merger",
+              60461
+            ],
+            "tokens": 643
+          },
+          {
+            "reference": [
+              "jmd-holding-v-congress-financial-2005",
+              60047
+            ],
+            "tokens": 941
+          },
+          {
+            "reference": [
+              "kamco-supply-v-on-the-right-track-2017",
+              60350
+            ],
+            "tokens": 699
+          },
+          {
+            "reference": [
+              "lafarge-pozament-renewal-negotiations-2010",
+              61158
+            ],
+            "tokens": 680
+          },
+          {
+            "reference": [
+              "landsman-packing-v-continental-can-1989",
+              60466
+            ],
+            "tokens": 732
+          },
+          {
+            "reference": [
+              "meso-scale-roche-reverse-triangular-merger",
+              60053
+            ],
+            "tokens": 923
+          },
+          {
+            "reference": [
+              "metropolitan-life-v-noble-lowndes-1994",
+              60014
+            ],
+            "tokens": 724
+          },
+          {
+            "reference": [
+              "ppg-guardian-patent-license-statutory-merger",
+              59913
+            ],
+            "tokens": 554
+          },
+          {
+            "reference": [
+              "ppg-guardian-patent-license-statutory-merger",
+              59914
+            ],
+            "tokens": 685
+          },
+          {
+            "reference": [
+              "rolland-rang-v-valleau-1999",
+              62861
+            ],
+            "tokens": 701
+          },
+          {
+            "reference": [
+              "siga-v-pharmathene-2015",
+              64061
+            ],
+            "tokens": 558
+          },
+          {
+            "reference": [
+              "sommer-v-federal-signal-1992",
+              60379
+            ],
+            "tokens": 772
+          },
+          {
+            "reference": [
+              "truck-rent-a-center-v-puritan-farms-1977",
+              60215
+            ],
+            "tokens": 821
+          },
+          {
+            "reference": [
+              "vernor-autodesk-software-copy-ownership",
+              60460
+            ],
+            "tokens": 618
+          },
+          {
+            "reference": [
+              "wood-v-duff-gordon-1917",
+              57478
+            ],
+            "tokens": 619
+          },
+          {
+            "reference": [
+              "wood-v-duff-gordon-1917",
+              57480
+            ],
+            "tokens": 680
+          }
+        ],
+        "text_sha256": "a13834b6cab965b0586f967dd975c490b72aa6fb9b307920c4f3782b3ca8b27d"
+      },
+      {
+        "lengths": [
+          {
+            "reference": [
+              "american-broadcasting-v-wolf-1981",
+              61158
+            ],
+            "tokens": 613
+          },
+          {
+            "reference": [
+              "bloor-v-falstaff-1979",
+              59657
+            ],
+            "tokens": 666
+          },
+          {
+            "reference": [
+              "bloor-v-falstaff-1979",
+              59660
+            ],
+            "tokens": 682
+          },
+          {
+            "reference": [
+              "brown-v-cara-2005",
+              62450
+            ],
+            "tokens": 704
+          },
+          {
+            "reference": [
+              "cincom-novelis-software-license-merger",
+              60461
+            ],
+            "tokens": 643
+          },
+          {
+            "reference": [
+              "jmd-holding-v-congress-financial-2005",
+              60047
+            ],
+            "tokens": 941
+          },
+          {
+            "reference": [
+              "kamco-supply-v-on-the-right-track-2017",
+              60350
+            ],
+            "tokens": 699
+          },
+          {
+            "reference": [
+              "lafarge-pozament-renewal-negotiations-2010",
+              61158
+            ],
+            "tokens": 680
+          },
+          {
+            "reference": [
+              "landsman-packing-v-continental-can-1989",
+              60466
+            ],
+            "tokens": 732
+          },
+          {
+            "reference": [
+              "meso-scale-roche-reverse-triangular-merger",
+              60053
+            ],
+            "tokens": 923
+          },
+          {
+            "reference": [
+              "metropolitan-life-v-noble-lowndes-1994",
+              60014
+            ],
+            "tokens": 724
+          },
+          {
+            "reference": [
+              "ppg-guardian-patent-license-statutory-merger",
+              59913
+            ],
+            "tokens": 554
+          },
+          {
+            "reference": [
+              "ppg-guardian-patent-license-statutory-merger",
+              59914
+            ],
+            "tokens": 685
+          },
+          {
+            "reference": [
+              "rolland-rang-v-valleau-1999",
+              62861
+            ],
+            "tokens": 701
+          },
+          {
+            "reference": [
+              "siga-v-pharmathene-2015",
+              64061
+            ],
+            "tokens": 558
+          },
+          {
+            "reference": [
+              "sommer-v-federal-signal-1992",
+              60379
+            ],
+            "tokens": 772
+          },
+          {
+            "reference": [
+              "truck-rent-a-center-v-puritan-farms-1977",
+              60215
+            ],
+            "tokens": 821
+          },
+          {
+            "reference": [
+              "vernor-autodesk-software-copy-ownership",
+              60460
+            ],
+            "tokens": 618
+          },
+          {
+            "reference": [
+              "wood-v-duff-gordon-1917",
+              57478
+            ],
+            "tokens": 619
+          },
+          {
+            "reference": [
+              "wood-v-duff-gordon-1917",
+              57480
+            ],
+            "tokens": 680
+          }
+        ],
+        "text_sha256": "4b352898abd51f50ae338fa006a90ae630636f7626f670164d09619892df058f"
+      },
+      {
+        "lengths": [
+          {
+            "reference": [
+              "american-broadcasting-v-wolf-1981",
+              61158
+            ],
+            "tokens": 626
+          },
+          {
+            "reference": [
+              "bloor-v-falstaff-1979",
+              59657
+            ],
+            "tokens": 679
+          },
+          {
+            "reference": [
+              "bloor-v-falstaff-1979",
+              59660
+            ],
+            "tokens": 695
+          },
+          {
+            "reference": [
+              "brown-v-cara-2005",
+              62450
+            ],
+            "tokens": 717
+          },
+          {
+            "reference": [
+              "cincom-novelis-software-license-merger",
+              60461
+            ],
+            "tokens": 656
+          },
+          {
+            "reference": [
+              "jmd-holding-v-congress-financial-2005",
+              60047
+            ],
+            "tokens": 954
+          },
+          {
+            "reference": [
+              "kamco-supply-v-on-the-right-track-2017",
+              60350
+            ],
+            "tokens": 712
+          },
+          {
+            "reference": [
+              "lafarge-pozament-renewal-negotiations-2010",
+              61158
+            ],
+            "tokens": 693
+          },
+          {
+            "reference": [
+              "landsman-packing-v-continental-can-1989",
+              60466
+            ],
+            "tokens": 745
+          },
+          {
+            "reference": [
+              "meso-scale-roche-reverse-triangular-merger",
+              60053
+            ],
+            "tokens": 936
+          },
+          {
+            "reference": [
+              "metropolitan-life-v-noble-lowndes-1994",
+              60014
+            ],
+            "tokens": 737
+          },
+          {
+            "reference": [
+              "ppg-guardian-patent-license-statutory-merger",
+              59913
+            ],
+            "tokens": 567
+          },
+          {
+            "reference": [
+              "ppg-guardian-patent-license-statutory-merger",
+              59914
+            ],
+            "tokens": 698
+          },
+          {
+            "reference": [
+              "rolland-rang-v-valleau-1999",
+              62861
+            ],
+            "tokens": 714
+          },
+          {
+            "reference": [
+              "siga-v-pharmathene-2015",
+              64061
+            ],
+            "tokens": 571
+          },
+          {
+            "reference": [
+              "sommer-v-federal-signal-1992",
+              60379
+            ],
+            "tokens": 785
+          },
+          {
+            "reference": [
+              "truck-rent-a-center-v-puritan-farms-1977",
+              60215
+            ],
+            "tokens": 834
+          },
+          {
+            "reference": [
+              "vernor-autodesk-software-copy-ownership",
+              60460
+            ],
+            "tokens": 631
+          },
+          {
+            "reference": [
+              "wood-v-duff-gordon-1917",
+              57478
+            ],
+            "tokens": 632
+          },
+          {
+            "reference": [
+              "wood-v-duff-gordon-1917",
+              57480
+            ],
+            "tokens": 693
+          }
+        ],
+        "text_sha256": "f42c9d896fdc70f698a3f9ab502bcd3b62537b3a0edaf55bfa52b4b49a2ab843"
+      },
+      {
+        "lengths": [
+          {
+            "reference": [
+              "american-broadcasting-v-wolf-1981",
+              61158
+            ],
+            "tokens": 644
+          },
+          {
+            "reference": [
+              "bloor-v-falstaff-1979",
+              59657
+            ],
+            "tokens": 697
+          },
+          {
+            "reference": [
+              "bloor-v-falstaff-1979",
+              59660
+            ],
+            "tokens": 713
+          },
+          {
+            "reference": [
+              "brown-v-cara-2005",
+              62450
+            ],
+            "tokens": 735
+          },
+          {
+            "reference": [
+              "cincom-novelis-software-license-merger",
+              60461
+            ],
+            "tokens": 674
+          },
+          {
+            "reference": [
+              "jmd-holding-v-congress-financial-2005",
+              60047
+            ],
+            "tokens": 972
+          },
+          {
+            "reference": [
+              "kamco-supply-v-on-the-right-track-2017",
+              60350
+            ],
+            "tokens": 730
+          },
+          {
+            "reference": [
+              "lafarge-pozament-renewal-negotiations-2010",
+              61158
+            ],
+            "tokens": 711
+          },
+          {
+            "reference": [
+              "landsman-packing-v-continental-can-1989",
+              60466
+            ],
+            "tokens": 763
+          },
+          {
+            "reference": [
+              "meso-scale-roche-reverse-triangular-merger",
+              60053
+            ],
+            "tokens": 954
+          },
+          {
+            "reference": [
+              "metropolitan-life-v-noble-lowndes-1994",
+              60014
+            ],
+            "tokens": 755
+          },
+          {
+            "reference": [
+              "ppg-guardian-patent-license-statutory-merger",
+              59913
+            ],
+            "tokens": 585
+          },
+          {
+            "reference": [
+              "ppg-guardian-patent-license-statutory-merger",
+              59914
+            ],
+            "tokens": 716
+          },
+          {
+            "reference": [
+              "rolland-rang-v-valleau-1999",
+              62861
+            ],
+            "tokens": 732
+          },
+          {
+            "reference": [
+              "siga-v-pharmathene-2015",
+              64061
+            ],
+            "tokens": 589
+          },
+          {
+            "reference": [
+              "sommer-v-federal-signal-1992",
+              60379
+            ],
+            "tokens": 803
+          },
+          {
+            "reference": [
+              "truck-rent-a-center-v-puritan-farms-1977",
+              60215
+            ],
+            "tokens": 852
+          },
+          {
+            "reference": [
+              "vernor-autodesk-software-copy-ownership",
+              60460
+            ],
+            "tokens": 649
+          },
+          {
+            "reference": [
+              "wood-v-duff-gordon-1917",
+              57478
+            ],
+            "tokens": 650
+          },
+          {
+            "reference": [
+              "wood-v-duff-gordon-1917",
+              57480
+            ],
+            "tokens": 711
+          }
+        ],
+        "text_sha256": "ab6db52ad0338d9b136b210a353ceab483c5567052095885e15f94cf085dec7a"
+      },
+      {
+        "lengths": [
+          {
+            "reference": [
+              "american-broadcasting-v-wolf-1981",
+              61158
+            ],
+            "tokens": 614
+          },
+          {
+            "reference": [
+              "bloor-v-falstaff-1979",
+              59657
+            ],
+            "tokens": 667
+          },
+          {
+            "reference": [
+              "bloor-v-falstaff-1979",
+              59660
+            ],
+            "tokens": 683
+          },
+          {
+            "reference": [
+              "brown-v-cara-2005",
+              62450
+            ],
+            "tokens": 705
+          },
+          {
+            "reference": [
+              "cincom-novelis-software-license-merger",
+              60461
+            ],
+            "tokens": 644
+          },
+          {
+            "reference": [
+              "jmd-holding-v-congress-financial-2005",
+              60047
+            ],
+            "tokens": 942
+          },
+          {
+            "reference": [
+              "kamco-supply-v-on-the-right-track-2017",
+              60350
+            ],
+            "tokens": 700
+          },
+          {
+            "reference": [
+              "lafarge-pozament-renewal-negotiations-2010",
+              61158
+            ],
+            "tokens": 681
+          },
+          {
+            "reference": [
+              "landsman-packing-v-continental-can-1989",
+              60466
+            ],
+            "tokens": 733
+          },
+          {
+            "reference": [
+              "meso-scale-roche-reverse-triangular-merger",
+              60053
+            ],
+            "tokens": 924
+          },
+          {
+            "reference": [
+              "metropolitan-life-v-noble-lowndes-1994",
+              60014
+            ],
+            "tokens": 725
+          },
+          {
+            "reference": [
+              "ppg-guardian-patent-license-statutory-merger",
+              59913
+            ],
+            "tokens": 555
+          },
+          {
+            "reference": [
+              "ppg-guardian-patent-license-statutory-merger",
+              59914
+            ],
+            "tokens": 686
+          },
+          {
+            "reference": [
+              "rolland-rang-v-valleau-1999",
+              62861
+            ],
+            "tokens": 702
+          },
+          {
+            "reference": [
+              "siga-v-pharmathene-2015",
+              64061
+            ],
+            "tokens": 559
+          },
+          {
+            "reference": [
+              "sommer-v-federal-signal-1992",
+              60379
+            ],
+            "tokens": 773
+          },
+          {
+            "reference": [
+              "truck-rent-a-center-v-puritan-farms-1977",
+              60215
+            ],
+            "tokens": 822
+          },
+          {
+            "reference": [
+              "vernor-autodesk-software-copy-ownership",
+              60460
+            ],
+            "tokens": 619
+          },
+          {
+            "reference": [
+              "wood-v-duff-gordon-1917",
+              57478
+            ],
+            "tokens": 620
+          },
+          {
+            "reference": [
+              "wood-v-duff-gordon-1917",
+              57480
+            ],
+            "tokens": 681
+          }
+        ],
+        "text_sha256": "5a261218d0f78f6d3b8e2c71db76dcb72eeb37e091977c9a929be75673c984fe"
+      },
+      {
+        "lengths": [
+          {
+            "reference": [
+              "american-broadcasting-v-wolf-1981",
+              61158
+            ],
+            "tokens": 590
+          },
+          {
+            "reference": [
+              "bloor-v-falstaff-1979",
+              59657
+            ],
+            "tokens": 643
+          },
+          {
+            "reference": [
+              "bloor-v-falstaff-1979",
+              59660
+            ],
+            "tokens": 659
+          },
+          {
+            "reference": [
+              "brown-v-cara-2005",
+              62450
+            ],
+            "tokens": 681
+          },
+          {
+            "reference": [
+              "cincom-novelis-software-license-merger",
+              60461
+            ],
+            "tokens": 620
+          },
+          {
+            "reference": [
+              "jmd-holding-v-congress-financial-2005",
+              60047
+            ],
+            "tokens": 918
+          },
+          {
+            "reference": [
+              "kamco-supply-v-on-the-right-track-2017",
+              60350
+            ],
+            "tokens": 676
+          },
+          {
+            "reference": [
+              "lafarge-pozament-renewal-negotiations-2010",
+              61158
+            ],
+            "tokens": 657
+          },
+          {
+            "reference": [
+              "landsman-packing-v-continental-can-1989",
+              60466
+            ],
+            "tokens": 709
+          },
+          {
+            "reference": [
+              "meso-scale-roche-reverse-triangular-merger",
+              60053
+            ],
+            "tokens": 900
+          },
+          {
+            "reference": [
+              "metropolitan-life-v-noble-lowndes-1994",
+              60014
+            ],
+            "tokens": 701
+          },
+          {
+            "reference": [
+              "ppg-guardian-patent-license-statutory-merger",
+              59913
+            ],
+            "tokens": 531
+          },
+          {
+            "reference": [
+              "ppg-guardian-patent-license-statutory-merger",
+              59914
+            ],
+            "tokens": 662
+          },
+          {
+            "reference": [
+              "rolland-rang-v-valleau-1999",
+              62861
+            ],
+            "tokens": 678
+          },
+          {
+            "reference": [
+              "siga-v-pharmathene-2015",
+              64061
+            ],
+            "tokens": 535
+          },
+          {
+            "reference": [
+              "sommer-v-federal-signal-1992",
+              60379
+            ],
+            "tokens": 749
+          },
+          {
+            "reference": [
+              "truck-rent-a-center-v-puritan-farms-1977",
+              60215
+            ],
+            "tokens": 798
+          },
+          {
+            "reference": [
+              "vernor-autodesk-software-copy-ownership",
+              60460
+            ],
+            "tokens": 595
+          },
+          {
+            "reference": [
+              "wood-v-duff-gordon-1917",
+              57478
+            ],
+            "tokens": 596
+          },
+          {
+            "reference": [
+              "wood-v-duff-gordon-1917",
+              57480
+            ],
+            "tokens": 657
+          }
+        ],
+        "text_sha256": "14fad7bb1cce81ad405f1d9460d0e89798c2d833d7fe0fdd1706f3d89da2af49"
+      }
+    ],
+    "max_original_prompt_tokens": 972,
+    "whole_drafts": 8
+  },
+  "source_sha256": {
+    "docs/implementation/2026-12-04/fast-policy/check_whole_union_admission.py": "18aabce7233ee4fc653cdb17b8deba39eb46a1fd55fface8fd22ad04fd0535f0",
+    "docs/implementation/2026-12-04/fast-policy/qwen-constrained-prereg-01.md": "f59f2016cd9d1a18f6061c03a52eae44ee247ba568d2dec1b4add802020bdea8",
+    "docs/implementation/2026-12-04/fast-policy/qwen-decoder-prereg-01.md": "9b42cb2f86b3e54b30b8f4fa97b8a1c531a3a8f7a35516fff853953952d13420",
+    "docs/implementation/2026-12-04/fast-policy/qwen-whole-union-admission-01.json": "97398ea71962c8560ad03792ec00e0fe861c0fe290a45d081f98394fe88f463a",
+    "docs/implementation/2026-12-04/fast-policy/qwen-whole-union-prereg-01.md": "920ab8600ab3d772373da94db21a89629032581ee9534cf10d06c5ad4965957b",
+    "eval/api_eval.py": "16447b7707307b9214029dd20e917a92626f94c6bdd2afb198dc1d588835a63a",
+    "eval/implementation_qwen_decoder.py": "63f815772412e1c49922e6dc066f130465fb394f352e188d2311ce49255e65f3",
+    "eval/implementation_qwen_prefill.py": "a754c65caeabeccf890952e5979284d551514e6a93c9e7f9fb7e78a0449f9118",
+    "eval/preflight.py": "a0318187dd1dfb6dba6e5c4c87346c3eaa42ddc08bd0cbd9ec94e23ec82c6639",
+    "eval/test_implementation_qwen_prefill.py": "05972964896f812e3ddff1c2c57570009cee6b404f4f4b15b7a89c26d1346f69",
+    "pipeline/models/grounded_constrained.py": "c350b55be3f51e027801f2cd7ca1430a484f9a7956ddfa08870a4dac6767fa8f",
+    "pipeline/models/grounded_constraint_protocol.py": "3ceab1a5366a3044feeece4fcf7d7ad1b9b90c1fdae07f6217dacb86c21ecf98",
+    "pipeline/models/grounded_reference.py": "7ff1fe01ff36b0f5ff3ac84f0ab03667a52ce2a9871caab0782091657062ca9b",
+    "pipeline/models/grounded_reference_config.py": "8c16a5893e7db6bff00c4cfd5087eec2c10f22359b1c1f7b5b947720ffe0f772",
+    "pipeline/tests/test_grounded_constrained.py": "5e1fd814c81440e6a3085c62444cb5928fb2c3ef2616f2cc728076a6318712d8"
+  },
+  "state": "failed",
+  "timed": {},
+  "warmups": {},
+  "whole_union_prefill": {
+    "passed": false,
+    "warmup": {
+      "completed": 0,
+      "decoded_tokens": 0,
+      "error": {
+        "class": "ValueError",
+        "message": "reference_grounded_constrained_memory"
+      },
+      "memory": [
+        {
+          "cuda_free_bytes": 11350835200,
+          "effective_free_bytes": 3606052864,
+          "gpu_uuid": "aac31dea-f7e7-c274-749c-c2a6f4cf232b",
+          "nvsmi_free_bytes": 3606052864,
+          "peak_allocated_bytes": 3441165312,
+          "peak_reserved_bytes": 4397727744,
+          "phase": "before_full_width_prefill",
+          "required_free_bytes": 3655335936,
+          "reserved_bytes": 4397727744,
+          "safe": false,
+          "total_bytes": 17170956288
+        }
+      ],
+      "wall_s": 0.0601543000084348
+    }
+  }
+}

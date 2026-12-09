@@ -1,0 +1,13 @@
+{
+  "candidate_code_commit": "dd4ec62859ceae80aedf9d21e1bb21fc5a3d7ee3",
+  "baseline_integrity_sha256": "994786112e4eac4b6a08c80083a61e091a2aeb4843be920cec2e31c036948493",
+  "preserved_artifact_count": 241,
+  "changed_or_missing_artifacts": [],
+  "changed_or_missing_frozen_source": [],
+  "expected_prepared_source_head": "b14f84df01f4e76a14a02f46668fac80ae9013dc",
+  "observed_prepared_source_head": "b14f84df01f4e76a14a02f46668fac80ae9013dc",
+  "hash_only": true,
+  "reserved_contents_opened": false,
+  "consumed_campaigns_rerun": false,
+  "passed": true
+}

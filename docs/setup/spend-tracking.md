@@ -1,77 +1,32 @@
 # Spend tracking
 
-Every paid model call the live API makes is metered and written to Supabase, so spend can be reviewed without opening each
-provider's console. For what each provider charges and where its own dashboard is, see `spend-map.md`.
-For how each run reached its result (steps, timings, fallbacks), keyed by the same `run_id`, see `run-trace.md`.
+The API accounts for physical provider sends from /score, /analyze and /specialists. Migration 0011 adds spend_attempt. A send requires a confirmed committed row with its run ID and a fresh attempt ID. Jev, ScaleDown Classify, ScaleDown Extract and remote embedding all use this admission path. In-process models have no outbound metered attempt.
 
-## What is recorded
+Each attempt starts pending. A validated receipt settles it as accounted or unknown. Reported cost takes priority. List prices apply when the known usage suffices for the configured prices. A partial or unpriced receipt retains validated tokens and any known spend. The raw attempt keeps unobserved token values and cost null. Unknown also covers unsuccessful status, a lost reply, a timeout and an unreadable response. It makes no assertion about provider billing. A stage that closes before dispatch can settle an admitted row as not_sent.
 
-`/score`, `/analyze` and `/specialists` each open a **run** (`pipeline/spend.py`). Every paid call inside it records its
-tokens and cost; when the request ends, the API writes **one row per provider and model per run** to `spend_event`
-(migration `0008_spend_event.sql`) and returns the run's cost in the response as `spend`:
+The service settles using a separate PostgreSQL transaction with a compare-and-set update on the original attempt ID. A settlement retry sends no provider work. The service closes paid admission when a stage's result wait ends and when the run returns. Work already in flight may settle later. After five minutes, reporting reads a still-pending row as unknown with reason completion_unobserved. This threshold allows for the normal 120-second specialist and 20-second embedding per-operation HTTP timeouts, plus settlement grace. A later receipt can still settle that row. Provider request execution can outlast the threshold.
 
-```json
-"spend": {"run_id": "…", "cost_usd": 0.0000123, "calls": 3, "by_model": [{"provider": "typesafe", "model": "jev-1.14.0", "calls": 2, …}]}
-```
+The API response and saved trace share one spend snapshot captured when the run closes. Calls counts metered receipts. Attempts counts physical dispatches visible at closure. Pending and unknown attempts and stages remain explicit. If accounting_status is pending, unknown or unavailable, cost_usd is known spend at response time, a lower bound. A valid provider-reported zero can be complete. Late settlement updates the operator ledger and leaves the delivered snapshot intact.
 
-Metered calls: Vercel AI Gateway embeddings (`RemoteEmbedder.embed`), and everything through `HttpTransport.post`: Jev
-(TypeSafe), ScaleDown classify and ScaleDown extract (OpenRouter). Only successful responses are recorded.
+## UTC-month threshold
 
-`cost_basis` says how exact a row is:
+SPEND_CAP_USD controls paid admission against known recorded spend for the UTC calendar month. The default is USD 10. Set SPEND_CAP_USD=0 to disable paid dispatch. The API checks the total before opening a paid stage and refreshes it in each admission statement. Concurrent sends can pass while in-flight costs are unsettled. Provider ceilings are needed for a hard dollar limit.
 
-| Basis | Meaning |
-|---|---|
-| `reported` | The provider's response stated the cost (`usage.cost`) |
-| `list_price` | Tokens × the price in `pipeline/spend.py` `PRICES` |
-| `partial` | Input priced, output tokens present but their price is not stated (ScaleDown classify) |
-| `unpriced` | Model not in `PRICES`: tokens counted, cost recorded as 0. Add its price |
+A database read or write failure blocks that run from further dispatch. A later run must confirm any unresolved in-process settlement and read the total before it can send. A stale pending row blocks admission until reconciled. A durably settled unknown usage outcome leaves billing uncertain and contributes only known spend. The retry policy can proceed from this state while the stage is open.
 
-Prices (USD per million tokens, input / output): AI Gateway `alibaba/qwen3-embedding-0.6b` 0.01 / 0; Jev `jev-1.14.0`
-0.042 / 0 (output free, decision 20); ScaleDown extract 0.04 / 0 (decision 33); ScaleDown classify 0.04 / not stated.
+## Read-only reconciliation
 
-## Monthly cap
+Use the API or operator database role. Preserve historical spend_event rows. The spend_usage view combines legacy receipts with ledger-backed receipts, and the old spend_run and spend_daily views use that combined source. Recent attempts can be associated with the time, provider and model recorded on the operator ledger.
 
-`SPEND_CAP_USD` (Vercel env; default **$10**, Michael's choice) caps all metered spend per calendar month (UTC). The API re-reads the
-month's total at most once a minute and after each write. Past the cap:
-- embeddings stop: matching uses the labelled type-only path ("over the monthly spend cap");
-- Jev cross-checks are skipped: "Cross-check skipped: monthly spend cap reached";
-- key terms and the specialist panel's paid models are skipped.
+    SELECT coalesce(sum(cost_usd), 0) AS month_usd
+    FROM spend_usage
+    WHERE at >= date_trunc('month', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'
+      AND at < (date_trunc('month', now() AT TIME ZONE 'UTC') + interval '1 month') AT TIME ZONE 'UTC';
 
-If the table is missing (before the migration), there is no cap and a warning is logged.
+    SELECT * FROM spend_run WHERE run_id = '<run UUID>';
+    SELECT * FROM spend_attempt_activity WHERE run_id = '<run UUID>';
+    SELECT * FROM spend_attempt_status WHERE run_id = '<run UUID>' ORDER BY admitted_at;
 
-## How to review (for a subagent)
+Amounts are attributed to the UTC admission day, even if the reply settles in a later month. Reconcile a missing receipt only with authoritative provider evidence matched to the attempt and a recorded source and time. A long contract comprises multiple runs. The browser combines their known spend once per run and retains any incomplete status.
 
-Read-only. Use the Supabase MCP `execute_sql` on project `jjmpgzvhypoxgrejvelg`. Never write to these tables.
-
-```sql
--- Month to date against the cap
-SELECT coalesce(sum(cost_usd), 0) AS month_usd FROM spend_event
-WHERE at >= date_trunc('month', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC';
-
--- Per day, per provider and model (last 14 days)
-SELECT * FROM spend_daily WHERE day >= current_date - 14 ORDER BY day DESC, cost_usd DESC;
-
--- Day totals
-SELECT day, sum(runs) AS runs, sum(calls) AS calls, sum(cost_usd) AS usd FROM spend_daily GROUP BY day ORDER BY day DESC LIMIT 14;
-
--- Per run: the 20 most expensive this week, and the average by route
-SELECT * FROM spend_run WHERE at > now() - interval '7 days' ORDER BY cost_usd DESC LIMIT 20;
-SELECT route, count(*) AS runs, avg(cost_usd) AS avg_usd, max(cost_usd) AS max_usd FROM spend_run
-WHERE at > now() - interval '7 days' GROUP BY route;
-
--- Rows whose cost is not exact
-SELECT cost_basis, count(*), sum(cost_usd) FROM spend_event GROUP BY cost_basis;
-```
-
-A long contract is several `/analyze` runs (the web app sends it in ~12k-character parts), so a contract's cost is the sum
-of the runs that arrived together.
-
-## Not covered
-
-- **Vercel function compute and Supabase** are free on Hobby and the Free plan, so they are not metered.
-- **Calls that finish after their run is written** (a Jev call past its 12 s wait keeps running) are billed by the
-  provider but not logged. Failed and retried HTTP attempts are not logged either.
-- **Runs with no paid calls** write no rows, so `spend_run` counts only runs that spent something.
-- Offline scripts (bake-offs, severity passes) are not metered; their costs are in `docs/setup/decisions.md`.
-- Compare with the provider dashboards now and then (Vercel AI Gateway, TypeSafe, OpenRouter); a gap means a call path
-  or price above is missing.
+Apply the additive migration before enabling a ledger-backed application. For an application rollback, retain the table and views for audit and disable paid dispatch until the active reader counts both generations. Offline tools outside API runs have no API ledger snapshot. See [provider map](spend-map.md) and [run traces](run-trace.md).

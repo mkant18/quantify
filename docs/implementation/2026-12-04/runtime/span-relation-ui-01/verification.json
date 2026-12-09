@@ -1,0 +1,87 @@
+{
+  "journeys": [
+    {
+      "id": "wd_001",
+      "wall_ms": 16295,
+      "requests": 1,
+      "viewport_fits": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "wd_002",
+      "wall_ms": 1805,
+      "requests": 1,
+      "viewport_fits": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "ex_113",
+      "wall_ms": 16156,
+      "requests": 1,
+      "viewport_fits": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "natural",
+      "wall_ms": 36848,
+      "requests": 2,
+      "viewport_fits": [
+        true,
+        true
+      ]
+    }
+  ],
+  "natural": {
+    "chunks": 2,
+    "clause_count": 15,
+    "source_and_ui_heading_order_verified": true,
+    "coverage": {
+      "complete": 2,
+      "unavailable": 12,
+      "partial": 1
+    },
+    "text_fidelity_failure": "Clause 8 response replaces five original U+2014 characters with U+00E2 U+20AC U+201D; trailing boundary newline also differs. Root cause not established.",
+    "interpretation": "runtime only; relevance unknown",
+    "text_fidelity_failure_status": "SUPERSEDED: false finding caused by decoding UTF-8 browser receipt with Windows default cp1252; see ../span-relation-natural-ui-01/utf8-correction-audit.json. Original claim retained above for history."
+  },
+  "ex113_offset_hashes_and_order_verified": true,
+  "frozen": {
+    "status": 200,
+    "wall_ms": 10647,
+    "expected_reference": "vernor-autodesk-software-copy-ownership",
+    "trace_policy": "frozen",
+    "identity": {
+      "pid": 102156,
+      "command": [
+        "C:\\Users\\micha\\AppData\\Roaming\\uv\\python\\cpython-3.13-windows-x86_64-none\\python.exe",
+        "-B",
+        "-m",
+        "eval.implementation_server",
+        "--manifest",
+        "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runs\\runtime-frozen-fast-rollback-01\\manifest.json",
+        "--port",
+        "8877",
+        "--receipt",
+        "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runtime\\span-relation-ui-01\\frozen-api-receipt.json"
+      ],
+      "receipt": {
+        "candidate": "26812511150a8d4471492025ff6cb928177507b3",
+        "manifest_sha256": "e7b41f4b590743648c226ef31141071d507a04f631558b9378ce7bf9ce205686",
+        "policy": "frozen",
+        "port": 8877
+      }
+    }
+  },
+  "viewer": {
+    "url": "http://127.0.0.1:5176",
+    "http": 200
+  },
+  "visual": "All eight full-page screenshots inspected; natural overview downscaled substantially by viewer so not proof every expanded detail is readable at viewport scale. Coverage banner and count visible in captured body text.",
+  "capture_note": "Same response rendered at both widths, not independent mobile requests."
+}

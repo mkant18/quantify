@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-04T14:01:42.916309+00:00",
+  "pid": 76940,
+  "command": [
+    "C:\\Users\\micha\\AppData\\Roaming\\uv\\python\\cpython-3.13-windows-x86_64-none\\python.exe",
+    "-B",
+    "-m",
+    "eval.implementation_server",
+    "--manifest",
+    "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runs\\runtime-frozen-grounded-rollback-01\\manifest.json",
+    "--port",
+    "8877",
+    "--receipt",
+    "M:\\Coding_Projects\\quantify\\.worktrees\\substantial-improvement\\docs\\implementation\\2026-12-04\\runtime\\grounded-ui-01\\frozen-api-receipt.json"
+  ],
+  "rss_bytes": 711401472,
+  "reason": "Serialize registered local GPU feasibility and matched experiments; restore frozen viewer afterward.",
+  "other_viewers_unchanged": true,
+  "stopped": true
+}

@@ -1,0 +1,31 @@
+....F.....................                                               [100%]
+================================== FAILURES ===================================
+________ test_candidate_order_and_unexpected_model_error_are_preserved ________
+
+    def test_candidate_order_and_unexpected_model_error_are_preserved():
+        unknown = json.dumps([["U"]] * 5)
+    
+        class Engine:
+            def reply(self, payload, deadline):
+                if payload["quote"][0][1] == "error":
+                    raise KeyError("fixture")
+                return (unknown, unknown), 30, None
+    
+        ass = gr.GroundedAssessor(Engine)
+        diagnostics = []
+        rows = [
+            (("fixture", 1), {"Q": "one"}, {}),
+            (("fixture", 2), {"Q": "two"}, {}),
+            (("fixture", 3), {"Q": "error"}, {}),
+        ]
+        assert ass.assess("Draft.", rows, diagnostics=diagnostics.append) == [gr.UNAVAILABLE]
+>       assert [row["order"] for row in diagnostics] == [1, 2]
+E       assert [3, 3] == [1, 2]
+E         
+E         At index 0 diff: 3 != 1
+E         Use -v to get more diff
+
+pipeline\tests\test_grounded_reference.py:137: AssertionError
+=========================== short test summary info ===========================
+FAILED pipeline/tests/test_grounded_reference.py::test_candidate_order_and_unexpected_model_error_are_preserved
+1 failed, 25 passed in 3.24s

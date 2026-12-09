@@ -6,18 +6,13 @@ import numpy as np
 from pipeline import config
 from pipeline.models.embed import _cached
 from pipeline.models.interfaces import BackendUnavailable
+from pipeline.models.qwen_reranker_config import BODY, INSTRUCTION, PREFIX as _PREFIX, REPO as QWEN, SUFFIX as _SUFFIX
 
 BGE = "BAAI/bge-reranker-v2-m3"
-QWEN = "Qwen/Qwen3-Reranker-0.6B"
-INSTRUCTION = "Given a contract drafting query, retrieve the contract clause that best answers it"
-# Verbatim from the Qwen3-Reranker model card (transformers recipe).
-_PREFIX = ("<|im_start|>system\nJudge whether the Document meets the requirements based on the Query and the Instruct provided. "
-           "Note that the answer can only be \"yes\" or \"no\".<|im_end|>\n<|im_start|>user\n")
-_SUFFIX = "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
 
 
 def qwen_prompt(query: str, doc: str, instruction: str = INSTRUCTION) -> str:
-    return f"{_PREFIX}<Instruct>: {instruction}\n\n<Query>: {query}\n\n<Document>: {doc}{_SUFFIX}"
+    return _PREFIX + BODY.format(instruction=instruction, query=query, doc=doc) + _SUFFIX
 
 
 def p_yes(yes: np.ndarray, no: np.ndarray) -> np.ndarray:
@@ -31,37 +26,85 @@ def _need(repo: str):
 
 
 class BGEReranker:
-    def __init__(self, name: str, max_len: int = 1024, batch: int = 16):
+    def __init__(self, name: str, max_len: int = 1024, batch: int = 16, device=None, revision=None):
         _need(BGE)
         import torch
         from sentence_transformers import CrossEncoder
-        self.name, self.batch = name, batch
-        dev = "cuda" if torch.cuda.is_available() else "cpu"
-        self.m = CrossEncoder(BGE, device=dev, max_length=max_len, model_kwargs={"torch_dtype": torch.float16 if dev == "cuda" else torch.float32})
+        self.name, self.batch, self.max_len = name, batch, max_len
+        dev = device or ("cuda" if torch.cuda.is_available() else "cpu")
+        self.m = CrossEncoder(BGE, device=dev, max_length=max_len, revision=revision, local_files_only=True,
+                              model_kwargs={"torch_dtype": torch.float16 if dev == "cuda" else torch.float32})
+        if device == "cpu":
+            parameter = next(self.m.parameters())
+            if parameter.device.type != "cpu" or parameter.dtype != torch.float32:
+                raise BackendUnavailable("BGE CPU evaluation requires float32 weights on CPU")
 
     def score(self, query, docs):
         return np.asarray(self.m.predict([(query, d) for d in docs], batch_size=self.batch, show_progress_bar=False), dtype=np.float32)
 
 
+    def pair_lengths(self, query, docs):
+        """Count input and special tokens, capped at one above the limit so truncation is observable."""
+        encoded = self.m.tokenizer([query] * len(docs), docs, truncation=True, padding=False,
+                                   max_length=self.max_len + 1, return_attention_mask=False)
+        return [len(seq) for seq in encoded["input_ids"]]
+
+    def logits(self, query, docs):
+        """Uncalibrated model output. Existing benchmark callers retain score()'s activation."""
+        import torch
+        values = self.m.predict([(query, doc) for doc in docs], batch_size=self.batch, show_progress_bar=False,
+                                activation_fn=torch.nn.Identity())
+        return np.asarray(values, dtype=np.float32).reshape(-1)
+
+
 class QwenReranker:
-    def __init__(self, name: str, max_len: int = 2048, batch: int = 8):
-        _need(QWEN)
+    def __init__(self, name: str, max_len: int = 2048, batch: int = 8, *, device=None, snapshot=None):
+        if snapshot is None:
+            _need(QWEN)
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
         self.name, self.batch, self.max_len = name, batch, max_len
-        dev = "cuda" if torch.cuda.is_available() else "cpu"
-        self.tok = AutoTokenizer.from_pretrained(QWEN, padding_side="left")
-        self.m = AutoModelForCausalLM.from_pretrained(QWEN, torch_dtype=torch.float16 if dev == "cuda" else torch.float32).to(dev).eval()
+        dev = device or ("cuda" if torch.cuda.is_available() else "cpu")
+        path = snapshot if snapshot is not None else QWEN
+        offline = {"local_files_only": True, "trust_remote_code": False} if snapshot is not None else {}
+        self.tok = AutoTokenizer.from_pretrained(path, padding_side="left", **offline)
         self.yes, self.no = self.tok.convert_tokens_to_ids("yes"), self.tok.convert_tokens_to_ids("no")
+        if snapshot is not None and (self.yes == self.no or
+                any(type(token) is not int or self.tok.encode(label, add_special_tokens=False) != [token]
+                    for label, token in (("yes", self.yes), ("no", self.no)))):
+            raise BackendUnavailable("Qwen yes and no must be distinct single tokens")
+        self.m = AutoModelForCausalLM.from_pretrained(
+            path, torch_dtype=torch.float16 if dev == "cuda" else torch.float32, **offline,
+        ).to(dev).eval()
+        parameter = next(self.m.parameters())
+        self.device, self.dtype = parameter.device.type, str(parameter.dtype).removeprefix("torch.")
+        if device == "cpu" and (self.device, self.dtype) != ("cpu", "float32"):
+            raise BackendUnavailable("Qwen CPU evaluation requires float32 weights on CPU")
         self.pre = self.tok.encode(_PREFIX, add_special_tokens=False)
         self.suf = self.tok.encode(_SUFFIX, add_special_tokens=False)
+
+    def pair_inputs(self, query, docs, instruction=INSTRUCTION):
+        """Use the card's prefix/body/suffix inputs and measure the whole pair without clipping."""
+        for start in range(0, len(docs), self.batch):
+            body = [BODY.format(instruction=instruction, query=query, doc=d) for d in docs[start:start + self.batch]]
+            encoded = self.tok(body, add_special_tokens=False, padding=False, truncation=False,
+                               return_attention_mask=False)["input_ids"]
+            yield from (self.pre + tokens + self.suf for tokens in encoded)
+
+    def pair_logits(self, pairs):
+        """Raw yes-minus-no for one complete batch, without allocating logits for prompt tokens."""
+        if not pairs or len(pairs) > self.batch or any(len(ids) > self.max_len for ids in pairs):
+            raise ValueError("Qwen pair batch exceeds its configured limit")
+        encoded = self.tok.pad({"input_ids": pairs}, padding=True, return_attention_mask=True,
+                               return_tensors="pt").to(self.m.device)
+        return qwen_last_token_margins(self.m, encoded, self.yes, self.no)
 
     def score(self, query, docs):
         import torch
         out = []
         for i in range(0, len(docs), self.batch):
             # card recipe: truncate the body (instruct+query+doc), then wrap with the fixed prefix/suffix tokens
-            body = [f"<Instruct>: {INSTRUCTION}\n\n<Query>: {query}\n\n<Document>: {d}" for d in docs[i:i + self.batch]]
+            body = [BODY.format(instruction=INSTRUCTION, query=query, doc=d) for d in docs[i:i + self.batch]]
             ids = self.tok(body, padding=False, truncation="longest_first", return_attention_mask=False,
                            max_length=self.max_len - len(self.pre) - len(self.suf))["input_ids"]
             enc = self.tok.pad({"input_ids": [self.pre + x + self.suf for x in ids]}, padding=True, return_tensors="pt").to(self.m.device)
@@ -69,6 +112,14 @@ class QwenReranker:
                 last = self.m(**enc).logits[:, -1, :].float()
             out += p_yes(last[:, self.yes].cpu().numpy(), last[:, self.no].cpu().numpy()).tolist()
         return np.asarray(out, dtype=np.float32)
+
+
+def qwen_last_token_margins(model, encoded, yes: int, no: int):
+    import torch
+
+    with torch.inference_mode():
+        last = model(**encoded, logits_to_keep=1, use_cache=False).logits[:, -1].float()
+        return (last[:, yes] - last[:, no]).cpu().numpy()
 
 
 class Kanon:

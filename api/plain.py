@@ -2,7 +2,7 @@
 
 NOTICE = ("The dispute and loss figures for this clause are made up: we invented them to show how the "
           "tool will work, and they are not based on real disputes. Do not rely on them for any decision.")
-_ELSEWHERE = "Nothing flagged here. This clause does not closely resemble any of the clause types we track."
+_ELSEWHERE = "Nothing flagged here. The check did not return a wording-family flag."
 _SKIP = {
     "spend_cap": "was skipped because this month's budget for paid checks is used up",
     "rate_limit": "was skipped because the service was busy",
@@ -78,10 +78,16 @@ def _abstained(o, steps):
     reason = o.get("abstain_reason")
     label = (_step(steps, "type_model") or {}).get("label")
     if reason == "too_short":
-        return "Not checked", "Not checked: this is a heading or a fragment too short to assess."
-    if reason in ("no_family_of_type_at_floor", "no_family_of_type", "no_estimate") and label:
-        return "Nothing flagged", (f"Nothing flagged here. It reads as {_type(label)}, and we have no similar "
-                                   "real clause of that type on file to compare it with.")
+        return "Not checked", "This is a heading or a fragment too short to assess."
+    if reason in ("no_family_of_type_at_floor", "no_family_of_type", "no_family_above_cut"):
+        detail = f"The clause appears to be {_type(label)}. " if label else ""
+        return "No wording-family match", f"{detail}The wording check did not select a family for a flag."
+    if reason == "no_estimate":
+        return "No estimate available", "The check could not provide a dispute or loss estimate for this clause."
+    if reason == "below_floor_any_type":
+        return "No wording-family match", "This wording fell below the initial similarity threshold."
+    if reason == "no_keyword":
+        return "Nothing flagged", "The keyword check did not return a flag."
     if reason == "crosscheck_rejected":
         sim = (_step(steps, "family_match") or {}).get("similarity")
         x = ("its wording could not be compared with real clauses" if sim is None
@@ -147,6 +153,36 @@ def _flagged(o, steps):
     return head, "Moderate", f"This looks like {t}, but {why}.{wording}", notice
 
 
+def _retrieval_status(steps):
+    status = _step(reversed(steps), "retrieval_status")
+    if status and status.get("result") in ("found", "none") and status.get("coverage") in (
+        "complete", "partial", "not_checked", "unavailable"
+    ):
+        reasons = status.get("reasons")
+        return {"result": status["result"], "coverage": status["coverage"],
+                "reasons": [r for r in reasons if isinstance(r, str)] if isinstance(reasons, list) else []}
+    return None
+
+
+def _precedent_note(steps, status, flagged: bool) -> str | None:
+    if status is None:
+        final = next((s for s in reversed(steps) if isinstance(s, dict) and s.get("step") == "precedents"
+                      and ("count" in s or "case_names" in s)), {})
+        count = final.get("count")
+        names = final.get("case_names")
+        found = (isinstance(count, int) and not isinstance(count, bool) and count > 0
+                 or isinstance(names, list) and bool(names))
+    else:
+        found = status["result"] == "found"
+    if not found:
+        return None
+    if flagged:
+        return ("This is retrieval only: a reviewed reference clause was found. It does not add or strengthen "
+                "the clause flag.")
+    return ("This is retrieval only: a reviewed reference clause was found. It does not add a flag or establish "
+            "litigation risk for this draft.")
+
+
 def _clause(cl):
     cl = cl if isinstance(cl, dict) else {}
     steps = cl.get("steps") if isinstance(cl.get("steps"), list) else []
@@ -155,7 +191,11 @@ def _clause(cl):
         headline, conf, text, notice = _flagged(o, steps)
     else:
         (headline, text), conf, notice = _abstained(o, steps), None, None
-    return {"headline": headline, "confidence": conf, "text": text, "notice": notice}
+    status = _retrieval_status(steps)
+    precedent_note = _precedent_note(steps, status, bool(o.get("flagged")))
+    return {"headline": headline, "confidence": conf, "text": text, "notice": notice,
+            **({"precedent_note": precedent_note} if precedent_note else {}),
+            **({"retrieval_status": status} if status else {})}
 
 
 def _run(t):
@@ -163,6 +203,12 @@ def _run(t):
     if outcome == "model_unavailable":
         return {"headline": _RUN_ERR, "text": "A service we rely on to read the text is not available right "
                 "now, so nothing was guessed.", "next": "Please try again in a few minutes."}
+    if admission := _step(t.get("run_steps") or [], "analyze_admission"):
+        count, limit = admission["meaningful_clauses"], admission["limit"]
+        return {"headline": "This section has too many clauses",
+                "text": f"This section has {count} clauses to check and one request supports up to {limit}. "
+                        "We checked none of this section.",
+                "next": "Split this section at complete clause boundaries, then check each piece separately."}
     if outcome != "ok":
         return {"headline": _RUN_ERR, "text": "Something went wrong on our side before the check finished, "
                 "so nothing was guessed.", "next": "Please try again. If it keeps happening, send us the "

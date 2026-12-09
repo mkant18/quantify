@@ -1,0 +1,268 @@
+{
+  "real_services_only": true,
+  "input": "wd_009",
+  "checks": [
+    {
+      "name": "unmatched_family",
+      "passed": true
+    },
+    {
+      "name": "reviewed_reference_returned",
+      "passed": true
+    },
+    {
+      "name": "reference_found_status",
+      "passed": true
+    },
+    {
+      "name": "draft_not_reviewed_disclosure",
+      "passed": true
+    },
+    {
+      "name": "stored_material_differences",
+      "passed": true
+    },
+    {
+      "name": "summary_avoids_no_reference_contradiction",
+      "passed": true
+    },
+    {
+      "name": "viewport_1440_fits",
+      "passed": true
+    },
+    {
+      "name": "viewport_375_fits",
+      "passed": true
+    }
+  ],
+  "status": 200,
+  "body": {
+    "matched": false,
+    "message": "No known clause pattern matched this text closely enough.",
+    "precedents": [
+      {
+        "case_key": "ppg-guardian-patent-license-statutory-merger",
+        "clause_id": 59913,
+        "case_name": "PPG Industries, Inc. v. Guardian Industries Corp.",
+        "court": "United States Court of Appeals for the Sixth Circuit",
+        "docket": "Nos. 77-3166, 77-3167",
+        "decision_date": "1979-05-04",
+        "clause_type": "Anti-Assignment",
+        "similarity": 0.617,
+        "retrieval_basis": "reviewed_mechanism_embedding",
+        "relationship": "analogous_different_agreement",
+        "different_agreement": true,
+        "similarity_basis": "Both require licensor consent to transfer a license/agreement, which frames whether an organizational transaction shifts license rights.",
+        "material_differences": "PPG involved statutory merger of patent licensee and a separately worded stock-control termination trigger; this CUAD text is a trademark license and lacks merger/operation-of-law language.",
+        "holding": "The Sixth Circuit held the patent license rights personal and nontransferable; merger into Guardian transferred them in violation of the agreement, and the separate change-of-control clause applied to the two PPG patents. It reversed the dismissal of PPG’s infringement case and affirmed rejection of Guardian’s defense under a different equipment license.",
+        "amounts": [],
+        "sources": [
+          {
+            "url": "https://law.resource.org/pub/us/case/reporter/F2/597/597.F2d.1090.77-3167.77-3166.html",
+            "kind": "opinion",
+            "title": "PPG Industries, Inc. v. Guardian Industries Corp., 597 F.2d 1090 (6th Cir. 1979)",
+            "locator": "Opinion text, paras. 9–14, 25–36, 38–40; especially paras. 30–36 and disposition."
+          }
+        ],
+        "limitations": "The full opinion is available in a Public.Resource.Org case-law reproduction; this search did not locate an official-host Sixth Circuit PDF. It reproduces the court's opinion, including caption, docket, decision date, reasoning and mandate. No later proceedings or recovery are asserted.",
+        "reference_clause": {
+          "clause_id": 59913,
+          "text": "This Agreement may not be assigned by Licensee without the consent of Licensor which consent shall not be unreasonably withheld."
+        },
+        "comparison_scope": "reviewed_reference_clause",
+        "draft_analysis": false,
+        "retrieval_margin": 0.033
+      }
+    ],
+    "retrieval_status": {
+      "result": "found",
+      "coverage": "complete",
+      "reasons": []
+    },
+    "spend": {
+      "run_id": "c73d6540-a8aa-47a6-8ce3-0f2ad89aeeae",
+      "cost_usd": 0,
+      "calls": 0,
+      "by_model": [],
+      "cost_complete": true,
+      "accounting_status": "complete",
+      "attempts": 0,
+      "pending_stages": [],
+      "pending_attempts": 0,
+      "unknown_stages": [],
+      "unknown_attempts": 0
+    },
+    "trace": {
+      "schema": 1,
+      "run_id": "c73d6540-a8aa-47a6-8ce3-0f2ad89aeeae",
+      "route": "/score",
+      "outcome": "ok",
+      "error": null,
+      "contract": {
+        "id": null,
+        "part": null,
+        "parts": null
+      },
+      "input": {
+        "chars": 293,
+        "sha256": "7138d2b5a768052e71a1191ba468421d777acfb177d8a46690c71cb6921bfd26"
+      },
+      "models": {
+        "type": "encoder:legal-bert-base-cuad",
+        "embed": "Qwen/Qwen3-Embedding-0.6B",
+        "crosscheck": "jev-1.14.0",
+        "pattern_version": 1,
+        "estimates_run": "SYNTHETIC-outcomes:2026-12-03",
+        "deployment": "local"
+      },
+      "thresholds": {
+        "floor_sim": 0.4,
+        "typical_sim": 0.6,
+        "min_words": 6,
+        "max_crosschecks": 40,
+        "crosscheck_wait_s": 12
+      },
+      "path": "embedding",
+      "fallback_reason": null,
+      "ms_total": 49576,
+      "cost_complete": true,
+      "pending_stages": [],
+      "spend": {
+        "run_id": "c73d6540-a8aa-47a6-8ce3-0f2ad89aeeae",
+        "cost_usd": 0,
+        "calls": 0,
+        "by_model": [],
+        "cost_complete": true,
+        "accounting_status": "complete",
+        "attempts": 0,
+        "pending_stages": [],
+        "pending_attempts": 0,
+        "unknown_stages": [],
+        "unknown_attempts": 0
+      },
+      "run_steps": [
+        {
+          "step": "embed_batch",
+          "n": 1,
+          "ms": 680
+        },
+        {
+          "step": "embed_cache",
+          "status": "hit",
+          "texts": 1
+        },
+        {
+          "step": "embed_batch",
+          "n": 1,
+          "ms": 551
+        },
+        {
+          "step": "embed_cache",
+          "status": "hit",
+          "texts": 1
+        },
+        {
+          "step": "embed_batch",
+          "n": 20,
+          "ms": 36439
+        }
+      ],
+      "clauses": [
+        {
+          "position": 0,
+          "start": 0,
+          "end": 293,
+          "chars": 293,
+          "words": 48,
+          "sha256": "7138d2b5a768052e71a1191ba468421d777acfb177d8a46690c71cb6921bfd26",
+          "steps": [
+            {
+              "step": "type_model",
+              "label": "Non-Transferable License",
+              "score": 0.359,
+              "backend": "encoder:legal-bert-base-cuad",
+              "ms": 113
+            },
+            {
+              "step": "family_match",
+              "result": "abstain",
+              "why": "no_family_of_type_at_floor",
+              "ms": 53
+            },
+            {
+              "step": "type_model",
+              "label": "Non-Transferable License",
+              "score": 0.359,
+              "backend": "encoder:legal-bert-base-cuad",
+              "ms": 91
+            },
+            {
+              "step": "precedents",
+              "result": "empty",
+              "why": "no_compatible_reference_above_threshold"
+            },
+            {
+              "step": "reviewed_mechanism_retrieval",
+              "result": "pass",
+              "retrieval_basis": "reviewed_mechanism_embedding",
+              "score": 0.617,
+              "minimum_score": 0.6,
+              "runner_up_case_key": "cincom-novelis-software-license-merger",
+              "runner_up_score": 0.583,
+              "margin": 0.033,
+              "minimum_margin": 0.03,
+              "candidate_cases": 17,
+              "type_compatibility": "reviewed_license_transfer_context"
+            },
+            {
+              "step": "retrieval_status",
+              "result": "found",
+              "coverage": "complete",
+              "reasons": []
+            },
+            {
+              "step": "precedents",
+              "count": 1,
+              "case_names": [
+                "PPG Industries, Inc. v. Guardian Industries Corp."
+              ]
+            },
+            {
+              "step": "precedent_retrieval",
+              "policy": "frozen",
+              "result": "found",
+              "ms": 37095
+            }
+          ],
+          "outcome": {
+            "flagged": false,
+            "method": null,
+            "clause_type": null,
+            "pattern_id": null,
+            "unusual_wording": false,
+            "synthetic_outcomes": false,
+            "abstain_reason": "no_family_of_type_at_floor"
+          }
+        }
+      ]
+    },
+    "plain_run": null,
+    "plain": {
+      "headline": "No wording-family match",
+      "confidence": null,
+      "text": "The clause appears to be a non-transferable license clause (terms that grant a licence the holder cannot pass on to anyone else). The wording check did not select a family for a flag.",
+      "notice": null,
+      "precedent_note": "This is retrieval only: a reviewed reference clause was found. It does not add a flag or establish litigation risk for this draft.",
+      "retrieval_status": {
+        "result": "found",
+        "coverage": "complete",
+        "reasons": []
+      }
+    }
+  },
+  "wall_ms": 49670,
+  "visible": "Skip to content\nQuantify demo\nEmpirical Contract Risk & Wording Intelligence\nDraft Analyzer\nWording Explorer\nGraph\nReview queue\nFirm Beta & Graph\nHow to use this\nDraft Analyzer\n\nCheck a single clause or scan an entire US commercial contract draft against real CUAD wording families. Unrelated clauses abstain honestly instead of forcing a flag.\n\nWhat happens when you click Check vs. Run Live Specialist Panel?\nSingle clause\nFull contract draft\nLoad .txt / .md draft:\nPresets:\nCap on Liability\nUncapped Liability\nTermination for Convenience\nNon-Compete\nUnrelated Clause (Abstains)\nClause text\nCheck\nRun Live Specialist Panel\nClear\n\nKnown provider cost at response time was $0.00.\n\nNo wording-family match\n\nThe clause appears to be a non-transferable license clause (terms that grant a licence the holder cannot pass on to anyone else). The wording check did not select a family for a flag.\n\nThis is retrieval only: a reviewed reference clause was found. It does not add a flag or establish litigation risk for this draft.\n\nShow the detail and how we got here\nModel Guide: What each specialist model does (including Legal-BERT CUAD & RoBERTa-Large CUAD)",
+  "references": [
+    "RETRIEVED REFERENCE COMPARISONS\n\nRetrieval similarity helps find reviewed material; it is not a legal relevance score or an estimate of this draft’s litigation risk.\n\nAnalogous case · different agreement\nreviewed-mechanism similarity 0.62\nAnti-Assignment\nPPG Industries, Inc. v. Guardian Industries Corp.\nUnited States Court of Appeals for the Sixth Circuit · 1979-05-04\n\nThe Sixth Circuit held the patent license rights personal and nontransferable; merger into Guardian transferred them in violation of the agreement, and the separate change-of-control clause applied to the two PPG patents. It reversed the dismissal of PPG’s infringement case and affirmed rejection of Guardian’s defense under a different equipment license.\n\nReviewed reference clause (59913)\nThis Agreement may not be assigned by Licensee without the consent of Licensor which consent shall not be unreasonably withheld.\nStored review notes about this reference clause\n\nThe submitted draft was not separately reviewed; these notes describe the displayed reference clause.\n\nBoth require licensor consent to transfer a license/agreement, which frames whether an organizational transaction shifts license rights.\n\nMaterial differences recorded in that review: PPG involved statutory merger of patent licensee and a separately worded stock-control termination trigger; this CUAD text is a trademark license and lacks merger/operation-of-law language.\n\nSources\nPPG Industries, Inc. v. Guardian Industries Corp., 597 F.2d 1090 (6th Cir. 1979) · opinion\nLimitations\nThe full opinion is available in a Public.Resource.Org case-law reproduction; this search did not locate an official-host Sixth Circuit PDF. It reproduces the court's opinion, including caption, docket, decision date, reasoning and mandate. No later proceedings or recovery are asserted."
+  ]
+}

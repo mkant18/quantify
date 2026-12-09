@@ -1,0 +1,14 @@
+{
+  "checked_at_utc": "2026-12-04T14:19:59.576666+00:00",
+  "checked_files": 241,
+  "baseline_root": "M:\\Coding_Projects\\quantify\\.worktrees\\wording-retrieval",
+  "expected_baseline_head": "b14f84df01f4e76a14a02f46668fac80ae9013dc",
+  "observed_baseline_head": "b14f84df01f4e76a14a02f46668fac80ae9013dc",
+  "missing": [],
+  "changed": [],
+  "frozen_source_changed": [],
+  "historical_campaigns_rerun": false,
+  "hash_only": true,
+  "reserved_data_opened": false,
+  "passed": true
+}

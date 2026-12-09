@@ -1,0 +1,35 @@
+INFO:     Started server process [80228]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8875 (Press CTRL+C to quit)
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'Qwen/Qwen3-Embedding-0.6B'.
+
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]
+Loading weights:  19%|#9        | 60/310 [00:00<00:00, 572.65it/s]
+Loading weights:  39%|###9      | 121/310 [00:00<00:00, 572.64it/s]
+Loading weights:  58%|#####7    | 179/310 [00:00<00:00, 534.08it/s]
+Loading weights:  75%|#######5  | 233/310 [00:00<00:00, 519.49it/s]
+Loading weights:  92%|#########2| 286/310 [00:00<00:00, 497.79it/s]
+Loading weights: 100%|##########| 310/310 [00:00<00:00, 525.02it/s]
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights:  30%|###       | 61/201 [00:00<00:00, 602.83it/s]
+Loading weights:  61%|######    | 122/201 [00:00<00:00, 594.24it/s]
+Loading weights: 100%|##########| 201/201 [00:00<00:00, 968.29it/s]
+INFO:     127.0.0.1:53361 - "POST /score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53361 - "POST /score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53361 - "POST /score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53361 - "POST /analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53361 - "POST /analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59519 - "OPTIONS /score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59519 - "POST /score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49975 - "OPTIONS /score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49975 - "POST /score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49975 - "POST /score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64021 - "OPTIONS /score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64021 - "POST /score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64021 - "POST /score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64021 - "POST /score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64021 - "OPTIONS /analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64022 - "POST /analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64022 - "POST /analyze HTTP/1.1" 200 OK

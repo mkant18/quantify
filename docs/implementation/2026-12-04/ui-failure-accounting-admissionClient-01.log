@@ -1,0 +1,22 @@
+INFO:     Started server process [28432]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+Scope: actual FastAPI HTTP transport, isolated MemoryRepo fixture, paid cap zero, no model/provider calls.
+INFO:     127.0.0.1:57709 - "POST /analyze HTTP/1.1" 413 Content Too Large
+INFO:     127.0.0.1:57710 - "POST /analyze HTTP/1.1" 413 Content Too Large
+INFO:     127.0.0.1:57709 - "POST /analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57711 - "POST /analyze HTTP/1.1" 413 Content Too Large
+INFO:     127.0.0.1:57709 - "POST /analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57710 - "POST /analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57713 - "POST /analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57712 - "POST /analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57711 - "POST /analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57714 - "POST /analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57709 - "POST /analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57710 - "POST /analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57712 - "POST /analyze HTTP/1.1" 200 OK
+Analyze admission client check passed: single and multipart 413, 120 ordered clauses across nine admitted parts
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [28432]

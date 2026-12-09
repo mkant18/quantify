@@ -1,0 +1,182 @@
+[
+  {
+    "split": "dev",
+    "id": "ex_002",
+    "task": "clause_typing_and_matching",
+    "mode": "embedding",
+    "endpoint": "/score",
+    "before": [],
+    "after": [
+      [
+        "metropolitan-life-v-noble-lowndes-1994",
+        60014
+      ]
+    ],
+    "judgment": {
+      "passed": true,
+      "critical_errors": [],
+      "abstain_reason_matches": null
+    }
+  },
+  {
+    "split": "dev",
+    "id": "ex_002",
+    "task": "clause_typing_and_matching",
+    "mode": "embedding",
+    "endpoint": "/analyze",
+    "before": [],
+    "after": [
+      [
+        "metropolitan-life-v-noble-lowndes-1994",
+        60014
+      ]
+    ],
+    "judgment": {
+      "passed": true,
+      "critical_errors": [],
+      "abstain_reason_matches": null
+    }
+  },
+  {
+    "split": "dev",
+    "id": "ex_122",
+    "task": "precedent_retrieval",
+    "mode": "embedding",
+    "endpoint": "/score",
+    "before": [],
+    "after": [
+      [
+        "kamco-supply-v-on-the-right-track-2017",
+        60350
+      ]
+    ],
+    "judgment": {
+      "passed": false,
+      "label_passed": false,
+      "critical_errors": [
+        "forbidden_case:kamco-supply-v-on-the-right-track-2017",
+        "irrelevant_case:kamco-supply-v-on-the-right-track-2017"
+      ],
+      "expected_case_keys": [],
+      "returned_case_keys": [
+        "kamco-supply-v-on-the-right-track-2017"
+      ],
+      "relevant_case_keys": [],
+      "missing_case_keys": [],
+      "wrong_reference_case_keys": [],
+      "forbidden_case_keys": [
+        "kamco-supply-v-on-the-right-track-2017"
+      ],
+      "irrelevant_case_keys": [
+        "kamco-supply-v-on-the-right-track-2017"
+      ],
+      "unjudged_case_keys": [],
+      "judgment_complete": true
+    }
+  },
+  {
+    "split": "dev",
+    "id": "ex_122",
+    "task": "precedent_retrieval",
+    "mode": "embedding",
+    "endpoint": "/analyze",
+    "before": [],
+    "after": [
+      [
+        "kamco-supply-v-on-the-right-track-2017",
+        60350
+      ]
+    ],
+    "judgment": {
+      "passed": false,
+      "label_passed": false,
+      "critical_errors": [
+        "forbidden_case:kamco-supply-v-on-the-right-track-2017",
+        "irrelevant_case:kamco-supply-v-on-the-right-track-2017"
+      ],
+      "expected_case_keys": [],
+      "returned_case_keys": [
+        "kamco-supply-v-on-the-right-track-2017"
+      ],
+      "relevant_case_keys": [],
+      "missing_case_keys": [],
+      "wrong_reference_case_keys": [],
+      "forbidden_case_keys": [
+        "kamco-supply-v-on-the-right-track-2017"
+      ],
+      "irrelevant_case_keys": [
+        "kamco-supply-v-on-the-right-track-2017"
+      ],
+      "unjudged_case_keys": [],
+      "judgment_complete": true
+    }
+  },
+  {
+    "split": "val",
+    "id": "nw_004",
+    "task": "precedent_retrieval",
+    "mode": "embedding",
+    "endpoint": "/score",
+    "before": [],
+    "after": [
+      [
+        "ppg-guardian-patent-license-statutory-merger",
+        59913
+      ]
+    ],
+    "judgment": {
+      "passed": true,
+      "label_passed": true,
+      "critical_errors": [],
+      "expected_case_keys": [
+        "ppg-guardian-patent-license-statutory-merger"
+      ],
+      "returned_case_keys": [
+        "ppg-guardian-patent-license-statutory-merger"
+      ],
+      "relevant_case_keys": [
+        "ppg-guardian-patent-license-statutory-merger"
+      ],
+      "missing_case_keys": [],
+      "wrong_reference_case_keys": [],
+      "forbidden_case_keys": [],
+      "irrelevant_case_keys": [],
+      "unjudged_case_keys": [],
+      "judgment_complete": true
+    }
+  },
+  {
+    "split": "val",
+    "id": "nw_004",
+    "task": "precedent_retrieval",
+    "mode": "embedding",
+    "endpoint": "/analyze",
+    "before": [],
+    "after": [
+      [
+        "ppg-guardian-patent-license-statutory-merger",
+        59913
+      ]
+    ],
+    "judgment": {
+      "passed": true,
+      "label_passed": true,
+      "critical_errors": [],
+      "expected_case_keys": [
+        "ppg-guardian-patent-license-statutory-merger"
+      ],
+      "returned_case_keys": [
+        "ppg-guardian-patent-license-statutory-merger"
+      ],
+      "relevant_case_keys": [
+        "ppg-guardian-patent-license-statutory-merger"
+      ],
+      "missing_case_keys": [],
+      "wrong_reference_case_keys": [],
+      "forbidden_case_keys": [],
+      "irrelevant_case_keys": [],
+      "unjudged_case_keys": [],
+      "judgment_complete": true
+    }
+  }
+]

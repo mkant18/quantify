@@ -1,0 +1,37 @@
+{
+  "policy": "span_relation",
+  "helper_sha256": "be32fd7079be9704368905c7803e29c9907c607dd98ea58c77457eaede84e42a",
+  "sources": {
+    "eval/wording_dev.json": "564f9c88038aa0db1854e067756c6cad622cf184bbc410c8e4cf03b8f43eff73",
+    "eval/manifest.json": "b97d5e00903aca2157ad93db7f943b4166f40f607cd7dd286c01f23560c5e772"
+  },
+  "journeys": [
+    {
+      "id": "wd_001",
+      "route": "/score",
+      "input_sha256": "4abbceb06393a1d59ad56023055aef4f295320a8ded4b196cc63e179e4f97395"
+    },
+    {
+      "id": "wd_002",
+      "route": "/score",
+      "input_sha256": "176e45f52584bf2accaf596ed88f6af46ffba6e296380f79b6f71a690c50369f"
+    },
+    {
+      "id": "ex_113",
+      "route": "/analyze",
+      "input_sha256": "73c2936d7b5f04253dee7dae6dfb223eca41cceb2540d4989530ce2ef27d76bc"
+    }
+  ],
+  "viewports": [
+    [
+      1440,
+      1000
+    ],
+    [
+      375,
+      812
+    ]
+  ],
+  "method": "One real request per journey; resize and capture same result at both viewports. Verify response, source notes, coverage, accounting, console and request failures, overflow and screenshot readability. For ex_113 verify parser order and source offset hashes. Then frozen rollback and one actual ex_113 HTTP request.",
+  "manifest_binding": "Separate create-once runtime plan binds fresh manifests and receipts after root authorization; no model or browser calls before GO."
+}

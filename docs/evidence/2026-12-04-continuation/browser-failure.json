@@ -1,0 +1,71 @@
+{
+  "mode": "failure",
+  "frontend": "http://127.0.0.1:5174",
+  "backend": "http://127.0.0.1:8875",
+  "real_services_only": true,
+  "inputs_used": [
+    "ex_153",
+    "fc_001"
+  ],
+  "assertions": [
+    {
+      "name": "frontend_loaded",
+      "passed": true,
+      "details": "http://127.0.0.1:5174/"
+    },
+    {
+      "name": "failure_is_visible_and_not_a_flag",
+      "passed": true,
+      "details": {
+        "status": 503,
+        "text": "We could not check this text\n\nA service we rely on to read the text is not available right now, so nothing was guessed.\n\nPlease try again in a few minutes.\n\nReference: 580b707f-0e35-4195-a6d0-674aea7e616f"
+      }
+    },
+    {
+      "name": "fc_001_full_contract_failure_visible",
+      "passed": true,
+      "details": {
+        "status": 503,
+        "text": "We could not check this text\n\nA service we rely on to read the text is not available right now, so nothing was guessed.\n\nPlease try again in a few minutes.\n\nReference: 1dae716f-fee2-4feb-be12-8887a1ffb65b"
+      }
+    }
+  ],
+  "requests": [
+    {
+      "id": "ex_153",
+      "route": "/score",
+      "status": 503,
+      "response": {
+        "detail": "A clause-type model is unavailable, so no type was guessed. Please try again later.",
+        "run_id": "580b707f-0e35-4195-a6d0-674aea7e616f",
+        "plain": {
+          "headline": "We could not check this text",
+          "text": "A service we rely on to read the text is not available right now, so nothing was guessed.",
+          "next": "Please try again in a few minutes."
+        }
+      }
+    },
+    {
+      "id": "fc_001",
+      "route": "/analyze",
+      "status": 503,
+      "response": {
+        "detail": "A clause-type model is unavailable, so no type was guessed. Please try again later.",
+        "run_id": "1dae716f-fee2-4feb-be12-8887a1ffb65b",
+        "plain": {
+          "headline": "We could not check this text",
+          "text": "A service we rely on to read the text is not available right now, so nothing was guessed.",
+          "next": "Please try again in a few minutes."
+        }
+      }
+    }
+  ],
+  "screenshots": [
+    "browser-failure-ex_153-failure.png",
+    "browser-failure-fc_001.png"
+  ],
+  "source_navigation": null,
+  "started_at": "2026-12-04T05:50:11.670Z",
+  "finished_at": "2026-12-04T05:50:12.376Z",
+  "complete": true
+}

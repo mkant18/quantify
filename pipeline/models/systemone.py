@@ -103,7 +103,7 @@ class SystemOne:
 
     @property
     def max_questions(self) -> int:
-        return MAX_QUESTIONS.get(self.t.name, 32)
+        return MAX_QUESTIONS.get(self.t.name, 64)
 
     def ask(self, state, questions: dict) -> dict:
         r = self.t.post({"state": state, "questions": questions})

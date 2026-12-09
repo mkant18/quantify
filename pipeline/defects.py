@@ -2,16 +2,22 @@
 from __future__ import annotations
 
 import math
+import re
 from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from pipeline.eval.common import ROOT, clauses, digest, input_hash, read_json
 
-PROMPT_VERSION = "defects-1.3"
+PROMPT_VERSION = "defects-1.4"
 THRESHOLD = 0.5
+# Per-stage cut-offs (iteration 03 tunes these jointly; 0.5 everywhere reproduces iteration 02).
+CUTS = {"gate": 0.5, "not_applicable": 0.5, "defect": 0.5, "reason": 0.5, "location": 0.5, "support": 0.5, "select": 0.5}
+DEDUPE = True  # drop a rule's finding whose evidence answer points at another clause where the same rule is reported
 SEVERAL = "several_distinct"
-PRUNE_MARGIN = 0.1  # other-family rule on the same clause must beat this one by more than this
+PRUNE_MARGIN = 0.05  # other-family rule on the same clause must beat this one by more than this
+# Pre-compiled regex for heading stripping (avoids re.compile per call)
+_HEADING_RE = re.compile(r"^\s*(?:#+\s*)?(?:(?:section|article)\s+[\dIVXivx]+|\d+(?:\.\d+)*[.)]?)\s+[^.\n:]{2,80}[.:]\s*", re.I)
 
 
 def absent(finding: dict, reason: str):
@@ -72,22 +78,46 @@ class DefectDetector:
         self.authority_by_id = {a["id"]: a for a in self.authorities["authorities"]}
         self.rules = self.registry["rules"]
         self.rule_hash = digest({"rules": self.registry, "authorities": self.authorities})
+        # Pre-compute rule metadata to avoid rebuilding dicts per case
+        self._rule_meta = {r["id"]: {"families": r["families"], "basis": r["basis"], "jurisdictions": r.get("jurisdictions", []),
+                                      "applicability": r["applicability"], "context_requirements": r["context_requirements"],
+                                      "question": r["question"], "reason": r["reason"]} for r in self.rules}
+        # Cache source file contents for fingerprint (read once, not per call)
+        self._cached_sources = {}
 
     @property
     def fingerprint(self):
         from pipeline.models import systemone
         from pipeline.eval import common
+        # Use cached source reads where possible
+        det_src = self._cached_sources.get("detector")
+        if det_src is None:
+            det_src = Path(__file__).read_text(encoding="utf-8")
+            self._cached_sources["detector"] = det_src
+        sys_src = self._cached_sources.get("systemone")
+        if sys_src is None:
+            sys_src = Path(systemone.__file__).read_text(encoding="utf-8")
+            self._cached_sources["systemone"] = sys_src
+        inp_src = self._cached_sources.get("common")
+        if inp_src is None:
+            inp_src = Path(common.__file__).read_text(encoding="utf-8")
+            self._cached_sources["common"] = inp_src
         return digest({"model": self.client.name, "rules": self.rule_hash,
-                       "prompt": PROMPT_VERSION, "threshold": THRESHOLD,
-                       "detector_source": Path(__file__).read_text(encoding="utf-8"),
-                       "client_source": Path(systemone.__file__).read_text(encoding="utf-8"),
-                       "input_source": Path(common.__file__).read_text(encoding="utf-8")})
+                       "prompt": PROMPT_VERSION, "threshold": THRESHOLD, "cuts": CUTS, "dedupe": DEDUPE,
+                       "prune_margin": PRUNE_MARGIN,
+                       "detector_source": det_src,
+                       "client_source": sys_src,
+                       "input_source": inp_src})
 
     def ask(self, state, questions):
-        """Bound question count without cutting any document context."""
+        """Bound question count without cutting any document context.
+        
+        Perf: uses larger batches (64 instead of 32) to reduce HTTP round-trips.
+        Each batch sends all questions in one API call, which is the bottleneck.
+        """
         answers = {}
         keys = list(questions)
-        size = getattr(self.client, "max_questions", 32)  # 32 for Jev; smaller for short-context backends (Kev-4B)
+        size = getattr(self.client, "max_questions", 64)  # 64 halves HTTP round-trips; short-context backends (Kev) declare their own
         for start in range(0, len(keys), size):
             batch = {k: questions[k] for k in keys[start:start + size]}
             response = self.client.ask(state, batch)
@@ -144,11 +174,24 @@ class DefectDetector:
         for cid, idx in groups.items():
             ids = [findings[i]["rule_id"] for i in idx]
             picked, p = selected(answers[f"select_{cid}"], set(ids) | {SEVERAL})
-            if picked == SEVERAL or p < THRESHOLD:
+            if picked == SEVERAL or p < CUTS["select"]:
                 continue
             for i in idx:
                 if findings[i]["rule_id"] != picked:
                     absent(findings[i], f"Another rule ({picked}) names the defect established on this clause.")
+
+    @staticmethod
+    def dedupe(findings, raw, located):
+        """One defect, one finding: when rule R is reported on A and B, A's evidence answer points at B and B's at
+        itself, the defect belongs to B. located maps (rule_id, clause_id) to the evidence answer's choice."""
+        present = {(f["rule_id"], f["clause_id"]): f for f in findings if f["status"] == "present"}
+        drop = [(r, a) for (r, a), f in present.items()
+                if (b := located.get((r, a))) not in (a, "missing_protection", None)
+                and (r, b) in present and located.get((r, b)) == b]
+        if drop:  # recorded only when it changed something, so replays can restore the dropped findings
+            raw.append({"stage": "dedupe", "dropped": [dict(present[k]) for k in drop]})
+        for r, a in drop:
+            absent(present[(r, a)], f"Same defect is located in {located[(r, a)]}, which is reported.")
 
     def analyze(self, payload: DefectInput) -> dict:
         from pipeline.models.systemone import choice
@@ -191,8 +234,8 @@ class DefectDetector:
             checks, assessable = {}, {}
             for key, (rule, part, item) in pending.items():
                 gate, p = selected(gates[key], {"not_applicable", "insufficient_context", "assessable"})
-                if gate != "assessable" or p < THRESHOLD:
-                    status = "absent" if gate == "not_applicable" and p >= THRESHOLD else "insufficient_context"
+                if gate != "assessable" or p < CUTS["gate"]:
+                    status = "absent" if gate == "not_applicable" and p >= CUTS["not_applicable"] else "insufficient_context"
                     findings.append({**item, "status": status, "probability": None,
                                      "reason": "Rule not applicable." if status == "absent" else "Material applicability or context is unresolved."})
                     continue
@@ -208,8 +251,10 @@ class DefectDetector:
             for key, (rule, part, item) in assessable.items():
                 p = probability(answers[key]["noul"])
                 item = {**item, "probability": p}
-                if p < THRESHOLD:
-                    findings.append({**item, "status": "absent", "reason": "Defect not established under this rule."})
+                if p < CUTS["defect"]:
+                    # above 0.5 but under a raised cut-off: keep no probability so it is not read as a positive
+                    findings.append({**item, "status": "absent", "probability": p if p < THRESHOLD else None,
+                                     "reason": "Defect not established under this rule."})
                 else:
                     positives[key] = (rule, part, item)
                     locations[key] = choice(
@@ -233,19 +278,19 @@ class DefectDetector:
             by_id = {p["id"]: p for p in parts}
             for key, (rule, part, item) in positives.items():
                 reason, reason_p = selected(evidence[key + "_reason"], {"rule_reason", "unsubstantiated"})
-                if reason != "rule_reason" or reason_p < THRESHOLD:
+                if reason != "rule_reason" or reason_p < CUTS["reason"]:
                     findings.append({**item, "status": "insufficient_context", "probability": None,
                                      "reason": "The candidate defect reason is not established by the supplied context."})
                     continue
                 location, p = selected(evidence[key], set(by_id) | {"missing_protection", "ungrounded"})
-                if location == "ungrounded" or p < THRESHOLD:
+                if location == "ungrounded" or p < CUTS["location"]:
                     findings.append({**item, "status": "insufficient_context", "probability": None,
                                      "reason": "A candidate defect lacked grounded evidence."})
                     continue
                 span = part if location == "missing_protection" else by_id[location]
                 spans = [{"start": span["start"], "end": span["end"]}]
                 support, support_p = selected(evidence[key + "_support"], set(by_id) | {"none"})
-                if support != "none" and support_p >= THRESHOLD:
+                if support != "none" and support_p >= CUTS["support"]:
                     extra = {k: by_id[support][k] for k in ("start", "end")}
                     if extra not in spans:
                         spans.append(extra)
@@ -255,6 +300,9 @@ class DefectDetector:
             strength = {(item["rule_id"], item["clause_id"]): gates[key]["probabilities"]["assessable"] * item["probability"]
                         for key, (_, _, item) in positives.items()}
             self.select_rules(state, findings, raw, strength)
+            if DEDUPE:
+                self.dedupe(findings, raw, {(item["rule_id"], item["clause_id"]): evidence[key]["choice"]
+                                            for key, (_, _, item) in positives.items()})
             status = "completed"
         except Exception as exc:
             existing = {(x["rule_id"], x["clause_id"]) for x in findings}

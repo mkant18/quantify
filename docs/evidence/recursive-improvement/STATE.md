@@ -71,8 +71,22 @@ Read as reversing decision 2: this session did step 0.
 - Spend about $1.90 (this iteration $0.72 including a first dev-fast run of selection alone). Val judgings 3 of 10.
 - Rule 14 judged against main 2d5dbca (docs-only difference from ede5742).
 
+## Update 2026-12-06 (later): iteration 02 merged; noise candidate; iteration 03
+- Iteration 02 merged (PR 13, main 0a3073c; evidence PR 14, 2c5a0db). Pytest baseline on main: 464 passed, 1 failed (ONNX). Main val baseline: 159, 166, and a third run 162.
+- Noise candidate (applicability voting x3, `claude/project-thread-basazd`): 20 exact-status flips between its two val runs vs baseline 21; gate flips 144 vs 246; exact 137/137. Not a win; not judged.
+- Tuning set `dev-wide` (300 cases) drawn from the reserve with Michael's yes ("Pick A"). Tuning only. Ids live in `dev-wide.json`, not `splits.json`: `splits.json` must equal `gate.cut_splits()` (a test checks it), so its reserve still lists all 800; a fresh val drawn from the reserve must exclude the 300 in `dev-wide.json`.
+- Iteration 03 (joint tuning; dedupe on, margin 0.05; `claude/ri-iter03-tune`, 8667662): pairing 1 passes (159 -> 187), pairing 2 fails rule 1 (166 -> 177, lower bound 0.0). Packet: `iter-03/VERIFY-iter03.md`.
+- Third candidate val run 176. Under the means rule (below): main 162.3 vs candidate 180.0 mean exact, rise 5.9 points, lower bound +3.3; rules 3 to 14 pass in all three pairings. PASS.
+- Spend about $4.27 of $10. Val judgings 4 of 10 (the third run belongs to the same judging).
+
+## Procedure change 2026-12-07 (Michael: "Sure yea, go ahead"), written before iteration 03's third val run finished
+- Three val runs per side, each with an empty cache. Rule 1 and rule 2 are judged on the means: the candidate's mean exact rate must exceed the baseline's mean by at least the rule 2 bar (2 points), and the per-case paired lower 95% bound, computed on each case's mean exact status over the three runs per side, must be above 0.
+- Rules 3 to 14 must pass in every pairing (run k vs baseline run k).
+- Baseline for main 2c5a0db: `iter02ps-val` (159), `iter02ps-val-rerun1` (166), `main2c5-val-run3` (162).
+- This change was made after iteration 03's first two runs were seen (pairing 2 failed the old rule 1), so iteration 03's verdict under it is weaker evidence than a clean test; later candidates are the first clean test.
+
 ## Waiting on Michael
-1. Merge decision for the iteration 02 PR.
+1. Push of the iteration 03 branches (blocked by the PC's safety check until he writes "push" in the thread).
 
 ## Next action
-If merged, re-record the pytest baseline and the val baseline on the new main before judging the next candidate (the noise-reduction candidate, applicability voting, branch `claude/project-thread-basazd`, edits the same file).
+Depends on item 1. The run-to-run spread (up to 10 cases on identical code) is now the main obstacle; a pre-registered rule using more runs per side would make future judgings less of a coin flip.

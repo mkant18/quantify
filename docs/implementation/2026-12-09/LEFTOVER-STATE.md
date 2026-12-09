@@ -23,15 +23,15 @@ The two snapshots are different branches of work from the same evening, not succ
 
 `origin/main` already carries a newer `task-state.md` — "Quantify substantial improvement — handoff state", last written by `a837e8a` on 2026-12-04, describing the faster-policy / grounded-compatibility delivery on branch `codex/substantial-improvement`. That content is newer than both Dec 3 snapshots and remains the live handoff unchanged. The only edit made to `task-state.md` on this branch is a one-line pointer to this directory, so the recovered material is discoverable without displacing the current state.
 
-## `.skillopt-sleep/`
+## `.skillopt-sleep/` (excluded, not committed)
 
-Copied verbatim to the repository root: 117 files, 1,349,962 bytes, all text (`.json` 63, `.jsonl` 26, `.md` 27, `.latest` 1). Largest file is `staging/20261205-020227/evidence.jsonl` at ~179 KB; the whole tree is well under any size limit and contains no binaries.
+The `.skillopt-sleep/` tree (117 files, ~1.35 MB, all text: `.json` 63, `.jsonl` 26, `.md` 27, `.latest` 1) is the nightly SkillOpt-Sleep staging output, and every run in it was rejected (`accepted=False`). It is **not** part of this branch: the directory is excluded via a `.skillopt-sleep/` entry in the root `.gitignore` and remains untracked in the owner checkout, where the nightly runs keep rewriting it. Committing it would dirty the working tree on every nightly run.
 
-- Included because it is small, text-only and is the staging output of the skill-optimizer nights (manifests, diagnostics, reports, proposed skill text, evidence logs).
+Provenance notes from the pre-exclusion review scan (kept for the record):
+
 - Scanned for credential shapes (private keys, `sk-`/`ghp_`/GitHub PAT tokens, JWTs, connection strings, `*_API_KEY`/`TOKEN`/`SECRET` assignments, AWS keys) and found none.
-- Note: `evidence.jsonl` files contain harvested session excerpts (heads of user prompts and truncated assistant outputs) from this private repository's agent sessions. The repository is private, so they are included as-is; they contain no credentials, and the only address-like strings are `user@example.com`.
-- No `.skillopt-sleep` entry is matched by `.gitignore`, so the tree commits as normal content.
+- The `evidence.jsonl` files contain harvested session excerpts (heads of user prompts and truncated assistant outputs) from this private repository's agent sessions, plus local machine paths and third-party skill text — another reason the tree stays local-only rather than being archived into the repository.
 
 ## Not done
 
-The `quantify-base` checkout was not modified, `stash@{0}` was not dropped, and the original `.skillopt-sleep` directory was left in place.
+The `quantify-base` checkout was not modified, `stash@{0}` was not dropped, and the original `.skillopt-sleep` directory was left in place (now gitignored rather than committed).

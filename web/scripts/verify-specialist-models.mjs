@@ -29,6 +29,7 @@ try {
   await expect(status).toContainText('Model run: SYNTHETIC-outcomes:')
   await expect(status).toContainText('SYNTHETIC outcomes: no public data links')
   await expect(status.locator('.synthetic')).toContainText('fitted to simulated disputes')  // badge right above the numbers
+  await page.locator('details.layer-detail > summary').first().click()
   await page.getByText('Most typical clause in this family (CUAD)').click()
   await shot(page, 'clause-matched-real-pattern')
 

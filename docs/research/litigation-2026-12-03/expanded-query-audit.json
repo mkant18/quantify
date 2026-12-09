@@ -1,0 +1,4101 @@
+{
+  "contracts_expected": 510,
+  "expanded_records": 510,
+  "duplicates": [],
+  "unexpected_ids": [],
+  "receipt_gates": {
+    "pass": 510
+  },
+  "assessment_counts": {
+    "no_public_match_after_expanded_search": 463,
+    "template_unidentifiable": 26,
+    "exact_match": 12,
+    "candidate": 9
+  },
+  "expanded_queries": 2227,
+  "unattributed_batch_steps": 1233,
+  "proved_no_litigation": 0,
+  "limitation": "Receipt gates check retained search coverage only. No public no-hit proves absence. Domain judgments require source review.",
+  "records": [
+    {
+      "contract_id": 5,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 6,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 7,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 8,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 9,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 10,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 11,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 12,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 13,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 14,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 15,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 16,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 17,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 18,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "template_unidentifiable",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 19,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 20,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "template_unidentifiable",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 21,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 22,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 23,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 24,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 25,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 26,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "exact_match",
+      "query_count": 4,
+      "sources_examined": 3
+    },
+    {
+      "contract_id": 27,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 28,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 29,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 30,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 31,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 32,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 33,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 34,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 35,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "template_unidentifiable",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 36,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 37,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 38,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 39,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 40,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 41,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 42,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 43,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 44,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 45,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 46,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 47,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 48,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 49,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 50,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "template_unidentifiable",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 51,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 52,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 3
+    },
+    {
+      "contract_id": 53,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 54,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "template_unidentifiable",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 55,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 56,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "template_unidentifiable",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 57,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 58,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 59,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 60,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 61,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 62,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 63,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 64,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "candidate",
+      "query_count": 17,
+      "sources_examined": 3
+    },
+    {
+      "contract_id": 65,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 66,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 67,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 68,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 69,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 70,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 71,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 72,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 73,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 74,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 75,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 76,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "template_unidentifiable",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 77,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 78,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 79,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 80,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 81,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "exact_match",
+      "query_count": 4,
+      "sources_examined": 4
+    },
+    {
+      "contract_id": 82,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 83,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 84,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 85,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 86,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 87,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "candidate",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 88,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 89,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 90,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 91,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "exact_match",
+      "query_count": 4,
+      "sources_examined": 2
+    },
+    {
+      "contract_id": 92,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 93,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 94,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 95,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 6,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 96,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 97,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 98,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "template_unidentifiable",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 99,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 100,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 101,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 102,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 103,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 104,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 2
+    },
+    {
+      "contract_id": 105,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 106,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 107,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 108,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 109,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 110,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 111,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "candidate",
+      "query_count": 8,
+      "sources_examined": 2
+    },
+    {
+      "contract_id": 112,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 113,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 114,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 115,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 116,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 117,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 118,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 119,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 120,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 121,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 122,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 123,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "template_unidentifiable",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 124,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 125,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 126,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 127,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 128,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 129,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 130,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 131,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 132,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 133,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 134,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 135,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 136,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 137,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 138,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 6,
+      "sources_examined": 3
+    },
+    {
+      "contract_id": 139,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 140,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 141,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 142,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 143,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 144,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 145,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 146,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 147,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 2
+    },
+    {
+      "contract_id": 148,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 149,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 150,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 151,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 152,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 153,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 154,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 155,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 8,
+      "sources_examined": 3
+    },
+    {
+      "contract_id": 156,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 157,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 158,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 159,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 160,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 161,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 162,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 163,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 164,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 165,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 9,
+      "sources_examined": 2
+    },
+    {
+      "contract_id": 166,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 167,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "template_unidentifiable",
+      "query_count": 5,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 168,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 169,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "template_unidentifiable",
+      "query_count": 5,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 170,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 171,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 172,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 173,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 174,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 175,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 176,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 177,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 178,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 179,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 180,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 181,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 6,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 182,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "exact_match",
+      "query_count": 17,
+      "sources_examined": 5
+    },
+    {
+      "contract_id": 183,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 184,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 8,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 185,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 186,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 187,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 188,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 189,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 190,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 191,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 192,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 193,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 194,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 195,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 196,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 197,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 198,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 199,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 200,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 201,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 202,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 203,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 204,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "template_unidentifiable",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 205,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 206,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "exact_match",
+      "query_count": 4,
+      "sources_examined": 5
+    },
+    {
+      "contract_id": 207,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 208,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 209,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 210,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 211,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 212,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 213,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 214,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 215,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 216,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 217,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "template_unidentifiable",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 218,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 219,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 220,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 221,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 222,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 223,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 224,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 225,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "template_unidentifiable",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 226,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 227,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "template_unidentifiable",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 228,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 229,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 230,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 231,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 232,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 233,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 234,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 8,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 235,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 236,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 237,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 238,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 239,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 240,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 241,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 242,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 6,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 243,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "candidate",
+      "query_count": 8,
+      "sources_examined": 4
+    },
+    {
+      "contract_id": 244,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 245,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 246,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 247,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 248,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 2
+    },
+    {
+      "contract_id": 249,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 250,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 251,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 252,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 253,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 254,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 255,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 256,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 257,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 258,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 259,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 260,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 261,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 262,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 263,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 264,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 265,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 266,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "exact_match",
+      "query_count": 8,
+      "sources_examined": 4
+    },
+    {
+      "contract_id": 267,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 268,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 2
+    },
+    {
+      "contract_id": 269,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 270,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 271,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 272,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 273,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 274,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 275,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "template_unidentifiable",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 276,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 2
+    },
+    {
+      "contract_id": 277,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 278,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 279,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "template_unidentifiable",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 280,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 8,
+      "sources_examined": 2
+    },
+    {
+      "contract_id": 281,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 282,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 283,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 284,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 285,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 286,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 287,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 288,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 289,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "exact_match",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 290,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 291,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 292,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 293,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 8,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 294,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 8,
+      "sources_examined": 2
+    },
+    {
+      "contract_id": 295,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 8,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 296,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 8,
+      "sources_examined": 2
+    },
+    {
+      "contract_id": 297,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 298,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 299,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 300,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 8,
+      "sources_examined": 2
+    },
+    {
+      "contract_id": 301,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 302,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 303,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 304,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 12,
+      "sources_examined": 2
+    },
+    {
+      "contract_id": 305,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 306,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 307,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 308,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 309,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "candidate",
+      "query_count": 24,
+      "sources_examined": 2
+    },
+    {
+      "contract_id": 310,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 311,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 312,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 313,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 314,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 315,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 316,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 317,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 318,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 2
+    },
+    {
+      "contract_id": 319,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 2
+    },
+    {
+      "contract_id": 320,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 321,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 322,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 323,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 12,
+      "sources_examined": 3
+    },
+    {
+      "contract_id": 324,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 325,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 326,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 327,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 328,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 329,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 330,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 331,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 2
+    },
+    {
+      "contract_id": 332,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 333,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 334,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 335,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 336,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "exact_match",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 337,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 338,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 339,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 340,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 341,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "template_unidentifiable",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 342,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 343,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 344,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 345,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 346,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 347,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 348,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 349,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 350,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "template_unidentifiable",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 351,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 352,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 353,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 354,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 355,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 356,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 357,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 358,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 359,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 360,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "exact_match",
+      "query_count": 4,
+      "sources_examined": 3
+    },
+    {
+      "contract_id": 361,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 362,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "template_unidentifiable",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 363,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 364,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 365,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 366,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 367,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "candidate",
+      "query_count": 4,
+      "sources_examined": 4
+    },
+    {
+      "contract_id": 368,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 369,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 370,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 371,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 372,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 373,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 374,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 375,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 376,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 377,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "template_unidentifiable",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 378,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 379,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 380,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 381,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 382,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 383,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "exact_match",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 384,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 385,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 386,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 387,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 388,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 389,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 390,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 391,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 392,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 393,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 394,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "exact_match",
+      "query_count": 4,
+      "sources_examined": 3
+    },
+    {
+      "contract_id": 395,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 396,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 397,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 398,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 399,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 400,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 401,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 402,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 403,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 404,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 405,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 406,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 407,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 7
+    },
+    {
+      "contract_id": 408,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 409,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 410,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 411,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 412,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 413,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 414,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 415,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 416,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "template_unidentifiable",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 417,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 418,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 419,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 420,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 421,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 422,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 423,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "candidate",
+      "query_count": 7,
+      "sources_examined": 4
+    },
+    {
+      "contract_id": 424,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 6,
+      "sources_examined": 4
+    },
+    {
+      "contract_id": 425,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 426,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 427,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 428,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 429,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 430,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 431,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 432,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 433,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 434,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 435,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 436,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 437,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 438,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 439,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 440,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 441,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 442,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 443,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 444,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 445,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 446,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 447,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 448,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 449,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 450,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "template_unidentifiable",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 451,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 452,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 453,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 454,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 455,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 456,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 457,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 458,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 459,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 460,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 461,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "candidate",
+      "query_count": 6,
+      "sources_examined": 2
+    },
+    {
+      "contract_id": 462,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 463,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "candidate",
+      "query_count": 7,
+      "sources_examined": 2
+    },
+    {
+      "contract_id": 464,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 465,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 466,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 467,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 468,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 469,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 470,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 471,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 472,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 473,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 474,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 475,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "template_unidentifiable",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 476,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 477,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 6,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 478,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 479,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "template_unidentifiable",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 480,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 481,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 482,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 483,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 484,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "template_unidentifiable",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 485,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 486,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 487,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 488,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 489,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 490,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 491,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 492,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 493,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 494,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "exact_match",
+      "query_count": 10,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 495,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 496,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 497,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 498,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 499,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 500,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 501,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 1
+    },
+    {
+      "contract_id": 502,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 7,
+      "sources_examined": 3
+    },
+    {
+      "contract_id": 503,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 504,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 9,
+      "sources_examined": 3
+    },
+    {
+      "contract_id": 505,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 506,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 507,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 508,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 509,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 510,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 511,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 5,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 512,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 513,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    },
+    {
+      "contract_id": 514,
+      "receipt_gate": "pass",
+      "issues": "",
+      "assessment": "no_public_match_after_expanded_search",
+      "query_count": 4,
+      "sources_examined": 0
+    }
+  ]
+}

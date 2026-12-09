@@ -1,0 +1,1928 @@
+[
+  {
+    "contract_id": 215,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "\"Kubient Inc.\" \"The Associated Press\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+      "site:sec.gov/Archives/edgar/data \"Kubient Inc.\" \"The Associated Press\" litigation OR settlement OR \"legal proceedings\"",
+      "\"Kubient Inc.\" \"The Associated Press\" \"the 5th day of February, 2020\" \"Master Services Agreement\" dispute OR breach OR arbitration OR termination",
+      "\"Kubient Inc.\" \"The Associated Press\" litigation OR lawsuit OR settlement court"
+    ],
+    "search_steps": [
+      {
+        "query": "\"Kubient Inc.\" \"The Associated Press\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+        "channel": "docket/opinion index",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Kubient Inc.\" \"The Associated Press\" litigation OR settlement OR \"legal proceedings\"",
+        "channel": "issuer SEC disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1729750/000110465920080690/tm2023792d1_ex10-14.htm",
+          "https://www.sec.gov/Archives/edgar/data/1729750/000110465921043439/tm214072d1_10k.htm",
+          "https://www.sec.gov/Archives/edgar/data/1729750/000110465920137630/tm2038291-2_s1.htm",
+          "https://www.sec.gov/Archives/edgar/data/1729750/000110465920092935/tm2026931d3_s1a.htm"
+        ],
+        "observation": " (https://www.sec.gov/Archives/edgar/data/1729750/000110465920080690/tm2023792d1_ex10-14.htm)\n【turn293search0】 [wordlim: 200] Published: 6.8 years ago; Crawled: 2 months ago; This Exhibit B is entered into as of the 26th day of March 2020 by and between Kubient, Inc. (\"Kubient\"), and The Associated Press (\"Customer\").\nDate:  | 02-05-2020  |  \n\nEXHIBIT ‘B’\n\n \n\nThis Exhibit B is entered into as of the 26th day of March 2020 by and between Kubient, Inc. (\"Kubient\"), and The Associated Press (\"Custo"
+      },
+      {
+        "query": "\"Kubient Inc.\" \"The Associated Press\" \"the 5th day of February, 2020\" \"Master Services Agreement\" dispute OR breach OR arbitration OR termination",
+        "channel": "exact agreement dispute",
+        "result_urls": [
+          "https://www.lawinsider.com/company/1729750/kubient-inc",
+          "https://github.com/JsyPhil/paper-2-data/blob/main/project_6_dataset.jsonl",
+          "https://www.lawinsider.com/contracts/tagged/0001104659-20-080690"
+        ],
+        "observation": "Kubient, Inc. Sample Contracts | Law Insider (https://www.lawinsider.com/company/1729750/kubient-inc)\n【turn294search0】 [wordlim: 200] Crawled: last week; (New York time) on the date that is five (5) years following the Effective Date (the “Termination Date”) but not thereafter, to subscribe for and purchase from KUBIENT, INC., a Delaware corporation (the “Company”), up to ______ shares of Common Stock, par value $0.00001 per share, of the Company (the “Warrant Shares”), as subject to adjustment "
+      },
+      {
+        "query": "\"Kubient Inc.\" \"The Associated Press\" litigation OR lawsuit OR settlement court",
+        "channel": "relaxed party-name litigation search",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1729750/000110465920137630/tm2038291-2_s1.htm",
+          "https://www.sec.gov/Archives/edgar/data/1729750/000110465920094765/tm2026931d6_424b4.htm",
+          "https://www.sec.gov/Archives/edgar/data/1729750/000110465920092935/tm2026931d3_s1a.htm",
+          "https://www.sec.gov/Archives/edgar/data/1729750/000110465920136536/filename1.htm"
+        ],
+        "observation": "tm2038291-2_s1 - none - 23.799742s (https://www.sec.gov/Archives/edgar/data/1729750/000110465920137630/tm2038291-2_s1.htm)\n【turn295search0】 [wordlim: 200] Published: 6.0 years ago; Crawled: 2 months ago; Kubient, Inc., Los Angeles County Superior Court Case No. ... On May 28, 2020, the Company filed a motion to dismiss AdKernel LLC’s lawsuit.\nOn August 31, 2018, Engage BDR, LLC filed suit against the Company (Engage BDR, LLC v. Kubient, Inc., Los Angeles County Superior Court Case No. SC129764) "
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Four focused searches executed using named parties: docket/opinion index, SEC issuer litigation/settlement disclosures, exact agreement date/type, and relaxed party-name litigation. Returned SEC exhibits and other company disclosures were screened; no contract-specific dispute or final outcome established. No-match is not proof no litigation exists.",
+    "remaining_gap": "No exact contract-specific public dispute, judicial ruling, or settlement outcome identified.",
+    "next_action": "Keep public-research status unresolved; do not infer absence.",
+    "cases": [],
+    "rejected_leads": []
+  },
+  {
+    "contract_id": 216,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "\"VerticalNet, Inc.\" \"Neoforma.com, Inc.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+      "site:sec.gov/Archives/edgar/data \"VerticalNet, Inc.\" \"Neoforma.com, Inc.\" litigation OR settlement OR \"legal proceedings\"",
+      "\"VerticalNet, Inc.\" \"Neoforma.com, Inc.\" \"November 19, 1999\" \"CO-BRANDING AGREEMENT\" dispute OR breach OR arbitration OR termination",
+      "\"VerticalNet, Inc.\" \"Neoforma.com, Inc.\" litigation OR lawsuit OR settlement court"
+    ],
+    "search_steps": [
+      {
+        "query": "\"VerticalNet, Inc.\" \"Neoforma.com, Inc.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+        "channel": "docket/opinion index",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"VerticalNet, Inc.\" \"Neoforma.com, Inc.\" litigation OR settlement OR \"legal proceedings\"",
+        "channel": "issuer SEC disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1093682/000095012300006708/defm14a.txt",
+          "https://www.sec.gov/Archives/edgar/data/1096219/000089161800003587/def14a.txt",
+          "https://www.sec.gov/Archives/edgar/data/1101290/000103221001000127/0001.txt",
+          "https://www.sec.gov/Archives/edgar/data/1100917/000103221001000108/0001.txt"
+        ],
+        "observation": "DEFM14A — defm14a.txt (https://www.sec.gov/Archives/edgar/data/1093682/000095012300006708/defm14a.txt)\n【turn297search0】 [wordlim: 200] Published: 26.4 years ago; Crawled: 4 weeks ago;     and Prodigy Communications, and (ii) Business-to-Business vertical market ...     Inc., Neoforma.com, Inc., PurchasePro.com, SciQuest.com, Inc., Ventro Corp.\n    (Chemdex) and VerticalNet. ...          In September 1999 the Company made the decision not to proceed with the\n    and Prodigy Communications, and (i"
+      },
+      {
+        "query": "\"VerticalNet, Inc.\" \"Neoforma.com, Inc.\" \"November 19, 1999\" \"CO-BRANDING AGREEMENT\" dispute OR breach OR arbitration OR termination",
+        "channel": "exact agreement dispute",
+        "result_urls": [
+          "https://rag-chunk-visualizer.modelpark.app/datasets/umarbutler/better-cuad/viewer/default/train"
+        ],
+        "observation": "umarbutler/better-cuad · Data Studio · Datasets at Hugging Face (https://rag-chunk-visualizer.modelpark.app/datasets/umarbutler/better-cuad/viewer/default/train)\n【turn298search0】 [wordlim: 200] Crawled: last week; NeoformaInc_19991202_S-1A_EX-10.26_5224521_EX-10.26_Co-Branding Agreement.pdf  | ['CO-BRANDING AGREEMENT']  | CO-BRANDING AGREEMENT  | ['VerticalNet, Inc.', 'VerticalNet', 'Neoforma', 'Neoforma.com, Inc.'] ... (\"Neoforma\")  | ['November 19, 1999']  | 11/19/99  | ['November 19, 1999']  "
+      },
+      {
+        "query": "\"VerticalNet, Inc.\" \"Neoforma.com, Inc.\" litigation OR lawsuit OR settlement court",
+        "channel": "relaxed party-name litigation search",
+        "result_urls": [
+          "https://www.casemine.com/judgement/us/5914b939add7b04934789d74",
+          "https://rulingly.com/cases/in-re-initial-public-offering-securities-litigation-2578155",
+          "https://huggingface.co/datasets/AgentPublic/evalap-legalbenchrag-evaluation-v1-111/viewer/legalbenchrag-evaluation-v1__70-1819/train?p=9",
+          "https://openjurist.org/241/fsupp2d/281/in-re-initial-public-offering-securities-litigation-2578155"
+        ],
+        "observation": "IN RE INITIAL PUBLIC OFFERING SECURITIES LITIGATION, (S.D.N.Y. 2001) | 21 MC 92(SAS). | S.D.N.Y. | Judgment | Law | CaseMine (https://www.casemine.com/judgement/us/5914b939add7b04934789d74)\n【turn299search0】 [wordlim: 200] Published: 25.0 years ago; Crawled: last month; Roberts, Neoforma.com, Inc., ONI Systems Corp., Razorfish, Inc., Jeffrey A.\nJack C. Auspitz, Esq., Morrison Foerster LLP, New York, NY, Liaison Counsel for Defendants (Issuers).\n\nJack C. Auspitz, Hilary M. Williams, Daniel W. Levy"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Four focused searches executed using named parties: docket/opinion index, SEC issuer litigation/settlement disclosures, exact agreement date/type, and relaxed party-name litigation. Returned SEC exhibits and other company disclosures were screened; no contract-specific dispute or final outcome established. No-match is not proof no litigation exists.",
+    "remaining_gap": "No exact contract-specific public dispute, judicial ruling, or settlement outcome identified.",
+    "next_action": "Keep public-research status unresolved; do not infer absence.",
+    "cases": [],
+    "rejected_leads": []
+  },
+  {
+    "contract_id": 217,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "\"American United Life Insurance Company\" \"OneAmerica Securities, Inc.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+      "site:sec.gov/Archives/edgar/data \"American United Life Insurance Company\" \"OneAmerica Securities, Inc.\" litigation OR settlement OR \"legal proceedings\"",
+      "\"American United Life Insurance Company\" \"OneAmerica Securities, Inc.\" \"this day of , 20\" \"SERVICING AGREEMENT\" dispute OR breach OR arbitration OR termination",
+      "\"American United Life Insurance Company\" \"OneAmerica Securities, Inc.\" litigation OR lawsuit OR settlement court"
+    ],
+    "search_steps": [
+      {
+        "query": "\"American United Life Insurance Company\" \"OneAmerica Securities, Inc.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+        "channel": "docket/opinion index",
+        "result_urls": [
+          "https://law.justia.com/cases/federal/wd-okla/2018/"
+        ],
+        "observation": "2018 Western District of Oklahoma U.S. Federal District Court Case Law, Court Opinions & Decisions :: Justia (https://law.justia.com/cases/federal/wd-okla/2018/)\n【turn300search0】 [wordlim: 200] Crawled: 2 weeks ago; Docket Number: 5:2018cv00425 ... Central United Life Insurance Company ... First American Title Insurance Company ... United States of America ... Oppenheimer Multifamily Housing & Healthcare Finance Inc ... OneAmerica Securities Inc et al\n\n# 2018 Western District of Oklahoma U.S. Fe"
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"American United Life Insurance Company\" \"OneAmerica Securities, Inc.\" litigation OR settlement OR \"legal proceedings\"",
+        "channel": "issuer SEC disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1043250/000110465926051238/tm263016d2_nvpfs.htm",
+          "https://www.sec.gov/Archives/edgar/data/856341/000110465925039403/tm256404d1_ex99-8d92.htm",
+          "https://www.sec.gov/Archives/edgar/data/1043250/000110465926051650/tm263016d2_nvpfsa.htm",
+          "https://www.sec.gov/Archives/edgar/data/856341/000110465923048951/tm236411d1_ex99-8d90.htm"
+        ],
+        "observation": " (https://www.sec.gov/Archives/edgar/data/1043250/000110465926051238/tm263016d2_nvpfs.htm)\n【turn301search0】 [wordlim: 200] Published: 7 months ago; Crawled: yesterday; American United Life Insurance Company ... The Company has two subsidiaries, OneAmerica Securities, Inc.\n \n\n16\n\n \n\n \n\nAmerican United Life Insurance Company\n\nNotes to Statutory Financial Statements, continued\n\nYears Ended December 31, 2025 and 2024\n\n(Dollars in tables in thousands)\n\n \n\nThe Company has two subsidiaries, OneAmerica "
+      },
+      {
+        "query": "\"American United Life Insurance Company\" \"OneAmerica Securities, Inc.\" \"this day of , 20\" \"SERVICING AGREEMENT\" dispute OR breach OR arbitration OR termination",
+        "channel": "exact agreement dispute",
+        "result_urls": [
+          "https://github.com/JsyPhil/paper-2-data/blob/main/project_6_dataset.jsonl",
+          "https://www.lawinsider.com/contracts/2zmu3aZS4jP",
+          "https://huggingface.co/datasets/wandb/ragbench-test-sample/viewer/default/train",
+          "https://www.sec.gov/Archives/edgar/data/856341/000110465920050962/a20-1032_1ex99d8d77.htm"
+        ],
+        "observation": "paper-2-data/project_6_dataset.jsonl at main · JsyPhil/paper-2-data · GitHub (https://github.com/JsyPhil/paper-2-data/blob/main/project_6_dataset.jsonl)\n【turn302search0】 [wordlim: 200] Crawled: last month; Termination of Employment 12 16. ... {\"id\": 15716, \"text\": \"Exhibit 8.77 SERVICING AGREEMENT NATIONWIDE MUTUAL FUNDS Agreement, made as of this day of , 20 between Nationwide Fund Management LLC (“Nationwide”), on behalf of Nationwide Mutual Funds or its surviving entity (“the Trust”), and Ame"
+      },
+      {
+        "query": "\"American United Life Insurance Company\" \"OneAmerica Securities, Inc.\" litigation OR lawsuit OR settlement court",
+        "channel": "relaxed party-name litigation search",
+        "result_urls": [
+          "https://files.brokercheck.finra.org/firm/firm_4173.pdf#page=31",
+          "https://www.sec.gov/Archives/edgar/data/1073701/000110465925039267/tm256545d1_nvpfs.htm",
+          "https://hallapproved.com/ma/cases/federal/district/2015/7316160/",
+          "https://www.sec.gov/Archives/edgar/data/1043250/000110465926051238/tm263016d2_nvpfs.htm"
+        ],
+        "observation": "www.finra.org/brokercheck (https://files.brokercheck.finra.org/firm/firm_4173.pdf#page=31)\n【turn303search12】 [wordlim: 200] Published: last month; Crawled: last month; | Allegations: | AS PART OF A SETTLEMENT MADE BY ITS PARENT AMERICAN UNITED LIFE INSURANCE COMPANY (AUL)WITH THE MARYLAND SECURITIES DEPT, AUL EQUITY SALES CORP. ... Report about ONEAMERICA SECURITIES, INC.\nwww.finra.org/brokercheck  \nUser Guidance  \nFINRA\n\nBURK, WHO MISAPPROPRIATED APPROXIMATELY $75,000 FROM AN ELDERLY CLIENT PRI"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "template_unidentifiable",
+    "search_notes": "The servicing agreement opening has a blank execution date; party labels include servicer entities but the executed version cannot be uniquely established. Searches of named parties found no associated case.",
+    "remaining_gap": "Executed date/version is blank.",
+    "next_action": "Do not attribute cases without a dated executed agreement.",
+    "cases": [],
+    "rejected_leads": []
+  },
+  {
+    "contract_id": 218,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "\"Forty Niners SC\" \"Violin Memory, Inc.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+      "site:sec.gov/Archives/edgar/data \"Forty Niners SC\" \"Violin Memory, Inc.\" litigation OR settlement OR \"legal proceedings\"",
+      "\"Forty Niners SC\" \"Violin Memory, Inc.\" \"June 13, 2012\" \"SPONSORSHIP AGREEMENT\" dispute OR breach OR arbitration OR termination",
+      "\"Forty Niners SC\" \"Violin Memory, Inc.\" litigation OR lawsuit OR settlement court"
+    ],
+    "search_steps": [
+      {
+        "query": "\"Forty Niners SC\" \"Violin Memory, Inc.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+        "channel": "docket/opinion index",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Forty Niners SC\" \"Violin Memory, Inc.\" litigation OR settlement OR \"legal proceedings\"",
+        "channel": "issuer SEC disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1407190/000119312513346734/d366503dex1014.htm",
+          "https://www.sec.gov/Archives/edgar/data/1407190/000095012312012892/filename78.htm",
+          "https://www.sec.gov/Archives/edgar/data/1407190/000119312517082025/d342353dex992.htm",
+          "https://www.sec.gov/Archives/edgar/data/1407190/000119312513466900/d614795d10q.htm"
+        ],
+        "observation": "EX-10.14 (https://www.sec.gov/Archives/edgar/data/1407190/000119312513346734/d366503dex1014.htm)\n【turn305search0】 [wordlim: 200] Published: 14.5 years ago; Crawled: last month; THIS SPONSORSHIP AGREEMENT (this “Agreement”) is made and entered into as of June 13, 2012 the (“Effective Date”), by and between Forty Niners SC Stadium Company LLC, a Delaware limited liability company (“Forty Niners SC”) having its principal place of business at 4949 Centennial Boulevard, Santa Clara, CA 95054, and Vio"
+      },
+      {
+        "query": "\"Forty Niners SC\" \"Violin Memory, Inc.\" \"June 13, 2012\" \"SPONSORSHIP AGREEMENT\" dispute OR breach OR arbitration OR termination",
+        "channel": "exact agreement dispute",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1407190/000095012312013714/filename4.htm",
+          "https://getfilings.com/sec-filings/150408/Violin-Memory-Inc_10-K/",
+          "https://getfilings.com/sec-filings/160406/Violin-Memory-Inc_10-K/",
+          "https://www.lawinsider.com/contracts/7uwBqP2FxKx"
+        ],
+        "observation": "Sponsorship Agreement (https://www.sec.gov/Archives/edgar/data/1407190/000095012312013714/filename4.htm)\n【turn306search0】 [wordlim: 200] Published: 14.5 years ago; Crawled: last month; THIS SPONSORSHIP AGREEMENT (this “Agreement”) is made and entered into as of June 13, 2012 the (“Effective Date”), by and between Forty Niners SC Stadium Company LLC, a Delaware limited liability company (“Forty Niners SC”) having its principal place of business at 4949 Centennial Boulevard, Santa Clara, CA 95054,"
+      },
+      {
+        "query": "\"Forty Niners SC\" \"Violin Memory, Inc.\" litigation OR lawsuit OR settlement court",
+        "channel": "relaxed party-name litigation search",
+        "result_urls": [
+          "https://getfilings.com/sec-filings/140911/Violin-Memory-Inc_10-Q/",
+          "https://getfilings.com/sec-filings/160914/Violin-Memory-Inc_10-Q/",
+          "https://getfilings.com/sec-filings/151204/Violin-Memory-Inc_10-Q/",
+          "https://www.sec.gov/Archives/edgar/data/1407190/000119312517082025/d342353dex992.htm"
+        ],
+        "observation": "Violin Memory Inc - FORM 10-Q - September 10, 2014 (https://getfilings.com/sec-filings/140911/Violin-Memory-Inc_10-Q/)\n【turn307search0】 [wordlim: 200] Published: 12.2 years ago; Crawled: 2 months ago; In June 2012, the Company entered into an agreement with the Forty Niners SC Stadium Company LLC, which was amended in April 2014. ... The Company is not currently a party to any litigation matters, except as discussed above, which, individually or in the aggregate, are expected to have a material "
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Four focused searches executed using named parties: docket/opinion index, SEC issuer litigation/settlement disclosures, exact agreement date/type, and relaxed party-name litigation. Returned SEC exhibits and other company disclosures were screened; no contract-specific dispute or final outcome established. No-match is not proof no litigation exists.",
+    "remaining_gap": "No exact contract-specific public dispute, judicial ruling, or settlement outcome identified.",
+    "next_action": "Keep public-research status unresolved; do not infer absence.",
+    "cases": [],
+    "rejected_leads": []
+  },
+  {
+    "contract_id": 219,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "\"Solutions Media, Inc.\" \"NETTAXI Online Communities, Inc.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+      "site:sec.gov/Archives/edgar/data \"Solutions Media, Inc.\" \"NETTAXI Online Communities, Inc.\" litigation OR settlement OR \"legal proceedings\"",
+      "\"Solutions Media, Inc.\" \"NETTAXI Online Communities, Inc.\" \"Nov  5,  1999\" \"CO-BRANDING AGREEMENT                                      (FORM)\" dispute OR breach OR arbitration OR termination",
+      "\"Solutions Media, Inc.\" \"NETTAXI Online Communities, Inc.\" litigation OR lawsuit OR settlement court"
+    ],
+    "search_steps": [
+      {
+        "query": "\"Solutions Media, Inc.\" \"NETTAXI Online Communities, Inc.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+        "channel": "docket/opinion index",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Solutions Media, Inc.\" \"NETTAXI Online Communities, Inc.\" litigation OR settlement OR \"legal proceedings\"",
+        "channel": "issuer SEC disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1084876/000101540201001010/0001.txt",
+          "https://www.sec.gov/Archives/edgar/data/1084876/000101540200001586/0001.txt",
+          "http://www.nettaxi.com"
+        ],
+        "observation": "10-K — 0001.txt (https://www.sec.gov/Archives/edgar/data/1084876/000101540201001010/0001.txt)\n【turn309search0】 [wordlim: 200] Published: 25.7 years ago; Crawled: 4 weeks ago; Legal Proceedings                                    34 ...     because  Solutions  Media,  Inc.  is  no  longer  in  business. ...     traffic  on  our  web  site  and  was  part  of the reason PC Data Online ranked ... Anti-takeover provisions of Nevada law could ...     an  online  community  is  substantially  different"
+      },
+      {
+        "query": "\"Solutions Media, Inc.\" \"NETTAXI Online Communities, Inc.\" \"Nov  5,  1999\" \"CO-BRANDING AGREEMENT                                      (FORM)\" dispute OR breach OR arbitration OR termination",
+        "channel": "exact agreement dispute",
+        "result_urls": [
+          "https://contracts.justia.com/companies/rae-systems-inc-38989/contract/931163/",
+          "http://www.NETTAXI.com",
+          "http://www.spinrecords.com",
+          "http://www.spinrecords.com.In"
+        ],
+        "observation": "Co-Branding Agreement between NETTAXI Online Communities, Inc | RAE SYSTEMS INC | Business Contracts | Justia (https://contracts.justia.com/companies/rae-systems-inc-38989/contract/931163/)\n【turn310search0】 [wordlim: 200] Published: 27.1 years ago; Crawled: last month; NETTAXI Online Communities, Inc. and Solutions Media, Inc. (doing business as SpinRecords.com) agree to co-brand their respective web services. ... EX-10.57 2 0002.txt CO-BRANDING AGREEMENT (FORM) This CO-BRANDING AGREEMENT (the \""
+      },
+      {
+        "query": "\"Solutions Media, Inc.\" \"NETTAXI Online Communities, Inc.\" litigation OR lawsuit OR settlement court",
+        "channel": "relaxed party-name litigation search",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1084876/000101540200001586/0001.txt",
+          "https://contracts.justia.com/companies/rae-systems-inc-38989/contract/931163/",
+          "http://www.NETTAXI.com",
+          "http://www.spinrecords.com"
+        ],
+        "observation": "S-1 — 0001.txt (https://www.sec.gov/Archives/edgar/data/1084876/000101540200001586/0001.txt)\n【turn311search0】 [wordlim: 200] Published: 26.5 years ago; Crawled: 4 weeks ago;          Nettaxi  is  one  of  the world's leading providers of online community and ...          -     SOLUTIONS  MEDIA,  INC. ...     States  District  Court  for  the  Northern  District  of  California  (Case No. ...     allegations  as  part  of  an  overall  settlement. ...     general  and  corporate  business  matter"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Four focused searches executed using named parties: docket/opinion index, SEC issuer litigation/settlement disclosures, exact agreement date/type, and relaxed party-name litigation. Returned SEC exhibits and other company disclosures were screened; no contract-specific dispute or final outcome established. No-match is not proof no litigation exists.",
+    "remaining_gap": "No exact contract-specific public dispute, judicial ruling, or settlement outcome identified.",
+    "next_action": "Keep public-research status unresolved; do not infer absence.",
+    "cases": [],
+    "rejected_leads": []
+  },
+  {
+    "contract_id": 220,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "\"D-Beta One Blocker EQ, Ltd.\" \"Yorkville Advisors GP, LLC\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+      "site:sec.gov/Archives/edgar/data \"D-Beta One Blocker EQ, Ltd.\" \"Yorkville Advisors GP, LLC\" litigation OR settlement OR \"legal proceedings\"",
+      "\"D-Beta One Blocker EQ, Ltd.\" \"Yorkville Advisors GP, LLC\" \"4/8/2020\" \"JOINT FILING AGREEMENT\" dispute OR breach OR arbitration OR termination",
+      "\"D-Beta One Blocker EQ, Ltd.\" \"Yorkville Advisors GP, LLC\" litigation OR lawsuit OR settlement court"
+    ],
+    "search_steps": [
+      {
+        "query": "\"D-Beta One Blocker EQ, Ltd.\" \"Yorkville Advisors GP, LLC\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+        "channel": "docket/opinion index",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"D-Beta One Blocker EQ, Ltd.\" \"Yorkville Advisors GP, LLC\" litigation OR settlement OR \"legal proceedings\"",
+        "channel": "issuer SEC disclosure",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "\"D-Beta One Blocker EQ, Ltd.\" \"Yorkville Advisors GP, LLC\" \"4/8/2020\" \"JOINT FILING AGREEMENT\" dispute OR breach OR arbitration OR termination",
+        "channel": "exact agreement dispute",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "\"D-Beta One Blocker EQ, Ltd.\" \"Yorkville Advisors GP, LLC\" litigation OR lawsuit OR settlement court",
+        "channel": "relaxed party-name litigation search",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Four focused searches executed using named parties: docket/opinion index, SEC issuer litigation/settlement disclosures, exact agreement date/type, and relaxed party-name litigation. Returned SEC exhibits and other company disclosures were screened; no contract-specific dispute or final outcome established. No-match is not proof no litigation exists.",
+    "remaining_gap": "No exact contract-specific public dispute, judicial ruling, or settlement outcome identified.",
+    "next_action": "Keep public-research status unresolved; do not infer absence.",
+    "cases": [],
+    "rejected_leads": []
+  },
+  {
+    "contract_id": 221,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "\"Zogenix, Inc.\" \"Nippon Shinyaku Company, Ltd.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+      "site:sec.gov/Archives/edgar/data \"Zogenix, Inc.\" \"Nippon Shinyaku Company, Ltd.\" litigation OR settlement OR \"legal proceedings\"",
+      "\"Zogenix, Inc.\" \"Nippon Shinyaku Company, Ltd.\" \"March 18, 2019\" \"DISTRIBUTORSHIP AGREEMENT\" dispute OR breach OR arbitration OR termination",
+      "\"Zogenix, Inc.\" \"Nippon Shinyaku Company, Ltd.\" litigation OR lawsuit OR settlement court"
+    ],
+    "search_steps": [
+      {
+        "query": "\"Zogenix, Inc.\" \"Nippon Shinyaku Company, Ltd.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+        "channel": "docket/opinion index",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Zogenix, Inc.\" \"Nippon Shinyaku Company, Ltd.\" litigation OR settlement OR \"legal proceedings\"",
+        "channel": "issuer SEC disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1375151/000137515119000028/zgnx-20190319x8k.htm",
+          "https://www.sec.gov/Archives/edgar/data/1375151/000137515122000015/zgnx-20211231.htm",
+          "https://www.sec.gov/Archives/edgar/data/1375151/000137515120000011/zgnx-20191231.htm",
+          "https://www.sec.gov/Archives/edgar/data/1375151/000137515119000060/ex-10220190331.htm"
+        ],
+        "observation": "Document (https://www.sec.gov/Archives/edgar/data/1375151/000137515119000028/zgnx-20190319x8k.htm)\n【turn317search0】 [wordlim: 200] Published: 7.7 years ago; Crawled: 2 months ago; On March 18, 2019, Zogenix, Inc. (the “Company”) entered into a Distributorship Agreement (the “Agreement”) with Nippon Shinyaku Company, Ltd. (“Shinyaku”), pursuant to which Shinyaku will act as the exclusive distributor for the promotion, marketing, sale and distribution of the Company’s product candidate FINTEPLA (t"
+      },
+      {
+        "query": "\"Zogenix, Inc.\" \"Nippon Shinyaku Company, Ltd.\" \"March 18, 2019\" \"DISTRIBUTORSHIP AGREEMENT\" dispute OR breach OR arbitration OR termination",
+        "channel": "exact agreement dispute",
+        "result_urls": [
+          "https://contracts.justia.com/companies/zogenix-inc-3084/contract/103632/",
+          "https://www.sec.gov/Archives/edgar/data/1375151/000137515119000060/ex-10220190331.htm",
+          "https://www.sec.gov/Archives/edgar/data/1375151/000137515119000028/zgnx-20190319x8k.htm",
+          "https://contracts.justia.com/index.php/companies/zogenix-inc-3084/contract/103632/"
+        ],
+        "observation": "Distributorship Agreement between Zogenix, Inc. and Nippon Shinyaku | ZOGENIX, INC. | Business Contracts | Justia (https://contracts.justia.com/companies/zogenix-inc-3084/contract/103632/)\n【turn318search0】 [wordlim: 200] Published: 7.7 years ago; Crawled: 2 months ago; This DISTRIBUTORSHIP AGREEMENT (“Agreement”) is entered into as of March 18, 2019 (the “Effective Date”) by and between ZOGENIX, INC., having a place of business at 5959 Horton Street, Suite 500, Emeryville, California 94608( “Zog"
+      },
+      {
+        "query": "\"Zogenix, Inc.\" \"Nippon Shinyaku Company, Ltd.\" litigation OR lawsuit OR settlement court",
+        "channel": "relaxed party-name litigation search",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1375151/000137515122000015/zgnx-20211231.htm",
+          "https://www.sec.gov/Archives/edgar/data/1375151/000137515119000028/zgnx-20190319x8k.htm",
+          "https://fintel.io/doc/sec-zgnx-zogenix-10k-annual-report-2020-march-02-18325",
+          "https://www.lawinsider.com/contracts/2g16FegXhAM"
+        ],
+        "observation": "zgnx-20211231 (https://www.sec.gov/Archives/edgar/data/1375151/000137515122000015/zgnx-20211231.htm)\n【turn319search0】 [wordlim: 200] Published: 4.8 years ago; Crawled: last week; cause our stock price to decline and, if judgments exceed our insurance coverage, could decrease our cash and have a material adverse effect on our business, results of operations, financial condition and prospects. ... Zogenix, Inc., Case No. 1:22-cv-00900, which was filed by a purported Zogenix stockholder in the Unit"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Four focused searches executed using named parties: docket/opinion index, SEC issuer litigation/settlement disclosures, exact agreement date/type, and relaxed party-name litigation. Returned SEC exhibits and other company disclosures were screened; no contract-specific dispute or final outcome established. No-match is not proof no litigation exists.",
+    "remaining_gap": "No exact contract-specific public dispute, judicial ruling, or settlement outcome identified.",
+    "next_action": "Keep public-research status unresolved; do not infer absence.",
+    "cases": [],
+    "rejected_leads": []
+  },
+  {
+    "contract_id": 222,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "\"LeadersOnline, Inc.\" \"VerticalNet, Inc.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+      "site:sec.gov/Archives/edgar/data \"LeadersOnline, Inc.\" \"VerticalNet, Inc.\" litigation OR settlement OR \"legal proceedings\"",
+      "\"LeadersOnline, Inc.\" \"VerticalNet, Inc.\" \"March 15, 2000\" \"CO-BRANDING AGREEMENT\" dispute OR breach OR arbitration OR termination",
+      "\"LeadersOnline, Inc.\" \"VerticalNet, Inc.\" litigation OR lawsuit OR settlement court"
+    ],
+    "search_steps": [
+      {
+        "query": "\"LeadersOnline, Inc.\" \"VerticalNet, Inc.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+        "channel": "docket/opinion index",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"LeadersOnline, Inc.\" \"VerticalNet, Inc.\" litigation OR settlement OR \"legal proceedings\"",
+        "channel": "issuer SEC disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1066605/000094018002000635/d10k.txt",
+          "https://www.sec.gov/Archives/edgar/data/1066605/000095013101504174/d10q.txt",
+          "https://www.sec.gov/Archives/edgar/data/1066605/000095013101500399/d10k.txt",
+          "https://www.sec.gov/Archives/edgar/data/1066605/000095013100006410/0001.txt"
+        ],
+        "observation": "10-K — d10k.txt (https://www.sec.gov/Archives/edgar/data/1066605/000094018002000635/d10k.txt)\n【turn321search0】 [wordlim: 200] Published: 24.7 years ago; Crawled: 4 weeks ago;     the integration of LeadersOnline into our Executive Search business and will ... The square footage and lease payment data exclude ... LEGAL PROCEEDINGS ...     VerticalNet, Inc. and to certain of our employees for $5.00 per share. ...     LeadersOnline, and in the corporate departments. ...     the Company paid $3.1 mi"
+      },
+      {
+        "query": "\"LeadersOnline, Inc.\" \"VerticalNet, Inc.\" \"March 15, 2000\" \"CO-BRANDING AGREEMENT\" dispute OR breach OR arbitration OR termination",
+        "channel": "exact agreement dispute",
+        "result_urls": [
+          "https://www.lawinsider.com/contracts/8VwFKfTHvrq",
+          "https://rag-chunk-visualizer.modelpark.app/datasets/umarbutler/better-cuad/viewer/default/train",
+          "https://github.com/JsyPhil/paper-2-data/blob/main/project_6_dataset.jsonl"
+        ],
+        "observation": "BACKGROUND by Leadersonline Inc | Law Insider (https://www.lawinsider.com/contracts/8VwFKfTHvrq)\n【turn322search0】 [wordlim: 200] Published: 26.6 years ago; Crawled: last week;         This Co-Branding Agreement (this \"Agreement\") dated March 15, 2000  (the ...     ▇▇▇▇▇▇▇, ▇▇▇▇▇▇▇▇▇▇▇▇, ▇▇▇▇▇ (\"VerticalNet\"), and LeadersOnline, Inc. a Delaware ... Following termination, LeadersOnline shall provide VerticalNet\n\n# BACKGROUND\n    \n                                                                    "
+      },
+      {
+        "query": "\"LeadersOnline, Inc.\" \"VerticalNet, Inc.\" litigation OR lawsuit OR settlement court",
+        "channel": "relaxed party-name litigation search",
+        "result_urls": [
+          "https://huggingface.co/api/resolve-cache/datasets/theatticusproject/cuad/a3c393f5d103fd0c516374e4fdff676c8176dcb1/CUAD_v1%2Ffull_contract_pdf%2FPart_I%2FCo_Branding%2FLeadersonlineInc_20000427_S-1A_EX-10.8_4991089_EX-10.8_Co-Branding%20Agreement.pdf?download=true&etag=%22985c85c4b60724ad0371b29aa2b81264f86c140b%22#page=7",
+          "https://www.sec.gov/Archives/edgar/data/1066605/000095013101504174/d10q.txt",
+          "https://www.lawinsider.com/contracts/8VwFKfTHvrq",
+          "https://www.sec.gov/Archives/edgar/data/1066605/000095013101500399/d10k.txt"
+        ],
+        "observation": "11.1. Disclaimer of Warranties by VerticalNet. EXCEPT AS EXPRESSLY SET FORTH IN THIS AGREEMENT, VERTICALNET HEREBY DISCLAIMS ALL WARRANTIES, EXPRESS, IMPLIED OR STATUTORY, WITH RESPECT TO THE VERTICALNET SITES AND ALL MATERIALS CONTAINED THEREIN OR PROVIDED HEREUNDER, INCLUDING BUT NOT LIMITED TO ANY IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. VERTICALNET EXPRESSLY DISCLAIMS ANY AND ALL WARRANTIES AS TO THE USER INTERFACE OR USER EXPERIENCE ASSOCIATED WITH THE VER"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Four focused searches executed using named parties: docket/opinion index, SEC issuer litigation/settlement disclosures, exact agreement date/type, and relaxed party-name litigation. Returned SEC exhibits and other company disclosures were screened; no contract-specific dispute or final outcome established. No-match is not proof no litigation exists.",
+    "remaining_gap": "No exact contract-specific public dispute, judicial ruling, or settlement outcome identified.",
+    "next_action": "Keep public-research status unresolved; do not infer absence.",
+    "cases": [],
+    "rejected_leads": []
+  },
+  {
+    "contract_id": 223,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "\"Prime Offshore L.L.C.\" \"PrimeEnergy Corporation\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+      "site:sec.gov/Archives/edgar/data \"Prime Offshore L.L.C.\" \"PrimeEnergy Corporation\" litigation OR settlement OR \"legal proceedings\"",
+      "\"Prime Offshore L.L.C.\" \"PrimeEnergy Corporation\" \"June 29, 2006\" \"COMPLEHON AGREEMENT AND UQITDITV MAINTENANCE AGREEMENT\" dispute OR breach OR arbitration OR termination",
+      "\"Prime Offshore L.L.C.\" \"PrimeEnergy Corporation\" litigation OR lawsuit OR settlement court"
+    ],
+    "search_steps": [
+      {
+        "query": "\"Prime Offshore L.L.C.\" \"PrimeEnergy Corporation\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+        "channel": "docket/opinion index",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Prime Offshore L.L.C.\" \"PrimeEnergy Corporation\" litigation OR settlement OR \"legal proceedings\"",
+        "channel": "issuer SEC disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/56868/000119312508066797/d10k.htm",
+          "https://www.sec.gov/Archives/edgar/data/56868/000005686806000007/pec6200610q.htm",
+          "https://www.sec.gov/Archives/edgar/data/56868/000095013407007227/d44173exv10w25.htm",
+          "https://www.sec.gov/Archives/edgar/data/56868/000095013406006803/d34472e10vk.htm"
+        ],
+        "observation": "FORM 10-K (https://www.sec.gov/Archives/edgar/data/56868/000119312508066797/d10k.htm)\n【turn325search0】 [wordlim: 200] Published: 18.7 years ago; Crawled: 2 months ago; PrimeEnergy Corporation ... (Prime Offshore), formerly F-W Oil Exploration L.L.C., a subsidiary of the Company, entered into a limited partnership agreement (the “Partners Agreement”), wherein Prime Offshore is the General Partner of FWOE Partners L.P.\n\nIn August 2005, the Company completed a transaction involving its interests in"
+      },
+      {
+        "query": "\"Prime Offshore L.L.C.\" \"PrimeEnergy Corporation\" \"June 29, 2006\" \"COMPLEHON AGREEMENT AND UQITDITV MAINTENANCE AGREEMENT\" dispute OR breach OR arbitration OR termination",
+        "channel": "exact agreement dispute",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "\"Prime Offshore L.L.C.\" \"PrimeEnergy Corporation\" litigation OR lawsuit OR settlement court",
+        "channel": "relaxed party-name litigation search",
+        "result_urls": [
+          "https://contracts.justia.com/index.php/companies/primeenergy-resources-corp-8738/contract/997817/",
+          "https://www.sec.gov/Archives/edgar/data/56868/000095013407007227/d44173exv10w25.htm",
+          "https://www.sec.gov/Archives/edgar/data/56868/000119312517126669/d300492dex1022512.htm",
+          "https://getfilings.com/sec-filings/170418/PRIMEENERGY-CORP_10-K/d300492dex1022512.htm"
+        ],
+        "observation": "Subordination Agreement among Prime Offshore L.L.C., PrimeEnergy | PRIMEENERGY RESOURCES CORP | Business Contracts | Justia (https://contracts.justia.com/index.php/companies/primeenergy-resources-corp-8738/contract/997817/)\n【turn327search0】 [wordlim: 200] Published: 20.4 years ago; Crawled: 2 months ago; # Subordination Agreement among Prime Offshore L.L.C., PrimeEnergy Corporation, and Guaranty Bank, FSB (June 29, 2006) ... EACH OF THE BORROWER AND SP HEREBY SUBMIT TO THE JURISDICTION OF ANY LO"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Four focused searches executed using named parties: docket/opinion index, SEC issuer litigation/settlement disclosures, exact agreement date/type, and relaxed party-name litigation. Returned SEC exhibits and other company disclosures were screened; no contract-specific dispute or final outcome established. No-match is not proof no litigation exists.",
+    "remaining_gap": "No exact contract-specific public dispute, judicial ruling, or settlement outcome identified.",
+    "next_action": "Keep public-research status unresolved; do not infer absence.",
+    "cases": [],
+    "rejected_leads": []
+  },
+  {
+    "contract_id": 224,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "\"Agape ATP International Holding Limited\" \"Organic Preparations Inc.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+      "site:sec.gov/Archives/edgar/data \"Agape ATP International Holding Limited\" \"Organic Preparations Inc.\" litigation OR settlement OR \"legal proceedings\"",
+      "\"Agape ATP International Holding Limited\" \"Organic Preparations Inc.\" \"15t h day of January 2018\" \"ODM SUPPLY AGREEMENT\" dispute OR breach OR arbitration OR termination",
+      "\"Agape ATP International Holding Limited\" \"Organic Preparations Inc.\" litigation OR lawsuit OR settlement court"
+    ],
+    "search_steps": [
+      {
+        "query": "\"Agape ATP International Holding Limited\" \"Organic Preparations Inc.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+        "channel": "docket/opinion index",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Agape ATP International Holding Limited\" \"Organic Preparations Inc.\" litigation OR settlement OR \"legal proceedings\"",
+        "channel": "issuer SEC disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1713210/000149315219018590/ex10-1.htm",
+          "https://www.sec.gov/Archives/edgar/data/1713210/000149315221024752/forms-1a.htm",
+          "https://www.sec.gov/Archives/edgar/data/1713210/000149315220013599/forms-1.htm",
+          "https://www.sec.gov/Archives/edgar/data/1713210/000149315219014069/ex10-1.htm"
+        ],
+        "observation": " (https://www.sec.gov/Archives/edgar/data/1713210/000149315219018590/ex10-1.htm)\n【turn329search0】 [wordlim: 200] Published: 8.9 years ago; Crawled: 2 months ago; ORGANIC PREPARATIONS INC. ... AGAPE ATP INTERNATIONAL HOLDING LIMITED\n\nODM - SUPPLY AGREEMENT\n\n \n\n \n\n \n\nBETWEEN:\n\n \n\nORGANIC PREPARATIONS INC.\n\n2^{nd }Floor, Transpacific Haus\n\nLini Highway, Port Vila. Vanuatu\n\n“the Manufacturer”\n\n \n\n-- AND --\n\n \n\nAGAPE ATP INTERNATIONAL HOLDING LIMITED\n\nUnit 05, 4F, Energy Plaza\n\nNo. 92, Granville Road"
+      },
+      {
+        "query": "\"Agape ATP International Holding Limited\" \"Organic Preparations Inc.\" \"15t h day of January 2018\" \"ODM SUPPLY AGREEMENT\" dispute OR breach OR arbitration OR termination",
+        "channel": "exact agreement dispute",
+        "result_urls": [
+          "https://rag-chunk-visualizer.modelpark.app/datasets/umarbutler/better-cuad/viewer/default/train",
+          "https://github.com/JsyPhil/paper-2-data/blob/main/project_6_dataset.jsonl"
+        ],
+        "observation": "umarbutler/better-cuad · Data Studio · Datasets at Hugging Face (https://rag-chunk-visualizer.modelpark.app/datasets/umarbutler/better-cuad/viewer/default/train)\n【turn330search0】 [wordlim: 200] Crawled: last week; (\"Company\"); Phototronics and DNP (\"Shareholder\" and collectively as \"Shareholders\"); Shareholder and PDMC (\"Supplier\" and collectively as the Suppliers\"...  | ['16t h day of May, 2017,']  | 5/16/17  | []  | null  | ['This Agreement shall become effective as of the Effective Date and s"
+      },
+      {
+        "query": "\"Agape ATP International Holding Limited\" \"Organic Preparations Inc.\" litigation OR lawsuit OR settlement court",
+        "channel": "relaxed party-name litigation search",
+        "result_urls": [
+          "https://contracts.justia.com/companies/agape-atp-corp-5961/contract/74905/",
+          "https://www.sec.gov/Archives/edgar/data/1713210/000149315219018590/ex10-1.htm",
+          "https://www.sec.gov/Archives/edgar/data/1713210/000149315220012615/filename1.htm",
+          "https://www.sec.gov/Archives/edgar/data/1713210/000149315221024752/forms-1a.htm"
+        ],
+        "observation": "ODM Supply Agreement between Organic Preparations Inc. and Agape | Agape ATP Corp | Business Contracts | Justia (https://contracts.justia.com/companies/agape-atp-corp-5961/contract/74905/)\n【turn331search0】 [wordlim: 200] Published: 8.9 years ago; Crawled: last month; # ODM Supply Agreement between Organic Preparations Inc. and Agape ATP International Holding Limited ... This agreement is between Organic Preparations Inc. (the Manufacturer) and Agape ATP International Holding Limited (the Custome"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Four focused searches executed using named parties: docket/opinion index, SEC issuer litigation/settlement disclosures, exact agreement date/type, and relaxed party-name litigation. Returned SEC exhibits and other company disclosures were screened; no contract-specific dispute or final outcome established. No-match is not proof no litigation exists.",
+    "remaining_gap": "No exact contract-specific public dispute, judicial ruling, or settlement outcome identified.",
+    "next_action": "Keep public-research status unresolved; do not infer absence.",
+    "cases": [],
+    "rejected_leads": []
+  },
+  {
+    "contract_id": 225,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "\"ARCA U.S. Treasury Fund\" \"ARCA Capital Management, LLC\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+      "site:sec.gov/Archives/edgar/data \"ARCA U.S. Treasury Fund\" \"ARCA Capital Management, LLC\" litigation OR settlement OR \"legal proceedings\"",
+      "\"ARCA U.S. Treasury Fund\" \"ARCA Capital Management, LLC\" \"[___], 2020\" \"BLOCKCHAIN ADMINISTRATION AND DEVELOPMENT AGREEMENT\" dispute OR breach OR arbitration OR termination",
+      "\"ARCA U.S. Treasury Fund\" \"ARCA Capital Management, LLC\" litigation OR lawsuit OR settlement court"
+    ],
+    "search_steps": [
+      {
+        "query": "\"ARCA U.S. Treasury Fund\" \"ARCA Capital Management, LLC\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+        "channel": "docket/opinion index",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"ARCA U.S. Treasury Fund\" \"ARCA Capital Management, LLC\" litigation OR settlement OR \"legal proceedings\"",
+        "channel": "issuer SEC disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1758583/000158064225007959/arca-40_17g.htm",
+          "https://www.sec.gov/Archives/edgar/data/1758583/000121465920005869/s624200n2a2.htm",
+          "https://www.sec.gov/Archives/edgar/data/1758583/000121465920006145/j76202497.htm",
+          "https://www.sec.gov/Archives/edgar/data/1053092/000137036810000015/a100326ar20f.htm"
+        ],
+        "observation": " (https://www.sec.gov/Archives/edgar/data/1758583/000158064225007959/arca-40_17g.htm)\n【turn333search0】 [wordlim: 200] Published: last year; Crawled: 2 months ago; Arca Capital Management, LLC ... The Underwriter shall have thirty days after notice and proof of loss within which to investigate the claim, but where the loss is clear and undisputed, settlement shall be made within forty-eight hours; and this shall apply notwithstanding the loss is made up wholly or in part of securities of which du"
+      },
+      {
+        "query": "\"ARCA U.S. Treasury Fund\" \"ARCA Capital Management, LLC\" \"[___], 2020\" \"BLOCKCHAIN ADMINISTRATION AND DEVELOPMENT AGREEMENT\" dispute OR breach OR arbitration OR termination",
+        "channel": "exact agreement dispute",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1758583/000121465920001068/ex99_k5.htm",
+          "https://www.lawinsider.com/contracts/aXfRJYQDlK8"
+        ],
+        "observation": " (https://www.sec.gov/Archives/edgar/data/1758583/000121465920001068/ex99_k5.htm)\n【turn334search0】 [wordlim: 200] Crawled: last month; FORM OF BLOCKCHAIN ADMINISTRATION AND DEVELOPMENT AGREEMENT ... This Agreement (\"Agreement\") is made as of [___], 2020 by and between ARCA U.S. TREASURY FUND, a Delaware statutory trust (the \"Fund\"), and ARCA CAPITAL MANAGEMENT, LLC, a Delaware limited liability company (the \"Blockchain Administrator\"). ... In compliance with the requirements of Rule 31a-3 under "
+      },
+      {
+        "query": "\"ARCA U.S. Treasury Fund\" \"ARCA Capital Management, LLC\" litigation OR lawsuit OR settlement court",
+        "channel": "relaxed party-name litigation search",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1758583/000121465920006145/j76202497.htm",
+          "https://www.sec.gov/Archives/edgar/data/1758583/000121465920005869/s624200n2a2.htm",
+          "https://www.sec.gov/Archives/edgar/data/1758583/000158064225007959/arca-40_17g.htm",
+          "https://www.streetinsider.com/SEC%2BFilings/Form%2B40-17G%2BArca%2BU.S.%2BTreasury%2BFund/25770372.html"
+        ],
+        "observation": " (https://www.sec.gov/Archives/edgar/data/1758583/000121465920006145/j76202497.htm)\n【turn335search0】 [wordlim: 200] Published: 6.4 years ago; Crawled: last month; court orders and legal investigations, or report to credit bureau  | Yes  | No ... December 2019  |    | Co-Founder and Chief Investment Officer, Praesidium Partners, Inc. (parent holding company), Arca Investment Management, LLC. (investment adviser) and Arca Capital Management LLC (May 2018 - present); Vice President of Business Deve"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "template_unidentifiable",
+    "search_notes": "This is expressly a form of Blockchain Administration and Development Agreement with a blank date. Named Fund and manager are identifiable, but no executed version is established.",
+    "remaining_gap": "Execution date and whether this form was executed are unknown.",
+    "next_action": "Require executed agreement before assigning case.",
+    "cases": [],
+    "rejected_leads": []
+  },
+  {
+    "contract_id": 226,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "\"Cargill, Incorporated\" \"BioAmber S.A.S.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+      "site:sec.gov/Archives/edgar/data \"Cargill, Incorporated\" \"BioAmber S.A.S.\" litigation OR settlement OR \"legal proceedings\"",
+      "\"Cargill, Incorporated\" \"BioAmber S.A.S.\" \"7/18/11\" \"First Amendment\" dispute OR breach OR arbitration OR termination",
+      "\"Cargill, Incorporated\" \"BioAmber S.A.S.\" litigation OR lawsuit OR settlement court"
+    ],
+    "search_steps": [
+      {
+        "query": "\"Cargill, Incorporated\" \"BioAmber S.A.S.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+        "channel": "docket/opinion index",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Cargill, Incorporated\" \"BioAmber S.A.S.\" litigation OR settlement OR \"legal proceedings\"",
+        "channel": "issuer SEC disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1534287/000095012313001103/filename9.htm",
+          "https://www.sec.gov/Archives/edgar/data/1534287/000119312513134977/d442100dex1038.htm",
+          "https://www.sec.gov/Archives/edgar/data/1534287/000156459016014867/bioa-10k_20151231.htm"
+        ],
+        "observation": "EX-10.38 (https://www.sec.gov/Archives/edgar/data/1534287/000095012313001103/filename9.htm)\n【turn337search0】 [wordlim: 200] Published: 15.1 years ago; Crawled: last month; THIS JOINT VENTURE AGREEMENT (this “Agreement”) is made and entered into as of the 2nd day of November, 2011, by and among BioAmber Inc., a corporation organized under the laws of Delaware (“BioAmber”), BioAmber International S.à.r.l., a limited liability company organized under the laws of Luxembourg and a direct wholly owned"
+      },
+      {
+        "query": "\"Cargill, Incorporated\" \"BioAmber S.A.S.\" \"7/18/11\" \"First Amendment\" dispute OR breach OR arbitration OR termination",
+        "channel": "exact agreement dispute",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1534287/000119312512038890/d244198dex1034.htm",
+          "https://www.sec.gov/Archives/edgar/data/1534287/000095012313001103/filename5.htm",
+          "https://contracts.justia.com/companies/bioamber-inc-16129/contract/560702/",
+          "https://contracts.justia.com/companies/bioamber-inc-16129/contract/597140/"
+        ],
+        "observation": "Development Agreement (https://www.sec.gov/Archives/edgar/data/1534287/000119312512038890/d244198dex1034.htm)\n【turn338search0】 [wordlim: 200] Published: 16.6 years ago; Crawled: last month; | Term and Termination. ... This is the First Amendment (“First Amendment”) to the Development Agreement (“Development Agreement”) entered into on April 15, 2010, by and between Cargill, Incorporated through its [***], having its principal place of business at [***] (“Cargill”) and BioAmber S.A.S., having a p"
+      },
+      {
+        "query": "\"Cargill, Incorporated\" \"BioAmber S.A.S.\" litigation OR lawsuit OR settlement court",
+        "channel": "relaxed party-name litigation search",
+        "result_urls": [
+          "https://huggingface.co/datasets/orgrctera/legalbenchrag_cuad/viewer/default/default?p=6",
+          "https://contracts.justia.com/categories/business-operations/bioamber-inc-16129/",
+          "https://www.otcmarkets.com/filing/html?guid=q3xMUeSHJM8Qv8h&id=12658021",
+          "https://huggingface.co/datasets/AgentPublic/evalap-legalbenchrag-evaluation-v1-111/viewer/legalbenchrag-evaluation-v1__70-1819/train?p=2"
+        ],
+        "observation": "orgrctera/legalbenchrag_cuad · Datasets at Hugging Face (https://huggingface.co/datasets/orgrctera/legalbenchrag_cuad/viewer/default/default?p=6)\n【turn339search0】 [wordlim: 200] Crawled: last month; a60a5c39-d5ab-472b-aa0f-da73721fda28  | Consider the Development Agreement between Cargill, Incorporated and Bioamber S.A.S. for the Production of Succinic Acid; Is there a cap on liability under this contract? ... b9874d0c-0b2d-4382-a6ae-f187aaf163b4  | Consider the Development Agreement between Car"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Four focused searches executed using named parties: docket/opinion index, SEC issuer litigation/settlement disclosures, exact agreement date/type, and relaxed party-name litigation. Returned SEC exhibits and other company disclosures were screened; no contract-specific dispute or final outcome established. No-match is not proof no litigation exists.",
+    "remaining_gap": "No exact contract-specific public dispute, judicial ruling, or settlement outcome identified.",
+    "next_action": "Keep public-research status unresolved; do not infer absence.",
+    "cases": [],
+    "rejected_leads": []
+  },
+  {
+    "contract_id": 227,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "\"XACCT Technologies, Inc.\" \"Licensee\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+      "site:sec.gov/Archives/edgar/data \"XACCT Technologies, Inc.\" \"Licensee\" litigation OR settlement OR \"legal proceedings\"",
+      "\"XACCT Technologies, Inc.\" \"Licensee\" \"the ____ day of _______________2000\" \"Support and Maintenance Agreement\" dispute OR breach OR arbitration OR termination",
+      "\"XACCT Technologies, Inc.\" \"Licensee\" litigation OR lawsuit OR settlement court"
+    ],
+    "search_steps": [
+      {
+        "query": "\"XACCT Technologies, Inc.\" \"Licensee\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+        "channel": "docket/opinion index",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"XACCT Technologies, Inc.\" \"Licensee\" litigation OR settlement OR \"legal proceedings\"",
+        "channel": "issuer SEC disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1096738/000104746910006501/a2199369zs-1.htm",
+          "https://www.sec.gov/Archives/edgar/data/1036425/000119312505250977/dprem14a.htm",
+          "https://www.sec.gov/Archives/edgar/data/909793/000119312508071289/d10k.htm",
+          "https://www.sec.gov/Archives/edgar/data/1036425/000119312506003523/ddefm14a.htm"
+        ],
+        "observation": " (https://www.sec.gov/Archives/edgar/data/1096738/000104746910006501/a2199369zs-1.htm)\n【turn341search0】 [wordlim: 200] Published: 16.4 years ago; Crawled: last month; We also expect to seek to license technology and content from third parties for future products and services. ...     we may experience significant problems or liabilities associated with product quality, technology and legal contingencies relating to the acquired business or technology, such as intellectual property or employment "
+      },
+      {
+        "query": "\"XACCT Technologies, Inc.\" \"Licensee\" \"the ____ day of _______________2000\" \"Support and Maintenance Agreement\" dispute OR breach OR arbitration OR termination",
+        "channel": "exact agreement dispute",
+        "result_urls": [
+          "https://www.lawinsider.com/contracts/Pbt6NhdjUH",
+          "https://huggingface.co/datasets/pawaritl/cuad_agreements/viewer",
+          "https://www.lawinsider.com/contracts/tagged/support-and-maintenance-agreement",
+          "https://huggingface.co/datasets/yangzhi3/cuad-deepseek/viewer/default/train?p=0"
+        ],
+        "observation": "EXHIBIT 10.16 DRAFT (Americas) 1/12/00 (Rev 1) SUPPORT AND MAINTENANCE... | Law Insider (https://www.lawinsider.com/contracts/Pbt6NhdjUH)\n【turn342search0】 [wordlim: 200] Published: 26.7 years ago; Crawled: 2 months ago; # EXHIBIT 10.16 DRAFT (Americas) 1/12/00 (Rev 1) SUPPORT AND MAINTENANCE AGREEMENT This Support and Maintenance Agreement (\"Agreement\") is entered into and is effective as of the ____ day of _______________2000 (the \"Effective Date\") by and between... ...              License Agr"
+      },
+      {
+        "query": "\"XACCT Technologies, Inc.\" \"Licensee\" litigation OR lawsuit OR settlement court",
+        "channel": "relaxed party-name litigation search",
+        "result_urls": [
+          "https://github.com/JsyPhil/paper-2-data/blob/main/project_6_dataset.jsonl",
+          "https://www.lawinsider.com/contracts/7uIG6Pv6j4E",
+          "https://huggingface.co/datasets/pawaritl/cuad_agreements/viewer",
+          "https://www.lawinsider.com/contracts/iEqyxb83gtB"
+        ],
+        "observation": "paper-2-data/project_6_dataset.jsonl at main · JsyPhil/paper-2-data · GitHub (https://github.com/JsyPhil/paper-2-data/blob/main/project_6_dataset.jsonl)\n【turn343search0】 [wordlim: 200] Crawled: last month; {\"id\": 15622, \"text\": \"EXHIBIT 10.16 DRAFT (Americas) 1/12/00 (Rev 1) SUPPORT AND MAINTENANCE AGREEMENT This Support and Maintenance Agreement (\\\"Agreement\\\") is entered into and is effective as of the day of 2000 (the \\\"Effective Date\\\") by and between XACCT Technologies, Inc., a Delaware cor"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "template_unidentifiable",
+    "search_notes": "Source is marked DRAFT; both Effective Date and Licensee identity are blank. No executed licensee/version could be identified.",
+    "remaining_gap": "Executed licensee and date are absent.",
+    "next_action": "Require completed agreement to attribute any litigation.",
+    "cases": [],
+    "rejected_leads": []
+  },
+  {
+    "contract_id": 228,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "\"Changepoint, Inc.\" \"Corio Inc.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+      "site:sec.gov/Archives/edgar/data \"Changepoint, Inc.\" \"Corio Inc.\" litigation OR settlement OR \"legal proceedings\"",
+      "\"Changepoint, Inc.\" \"Corio Inc.\" \"December 13, 1999\" \"License and Hosting Agreement\" dispute OR breach OR arbitration OR termination",
+      "\"Changepoint, Inc.\" \"Corio Inc.\" litigation OR lawsuit OR settlement court"
+    ],
+    "search_steps": [
+      {
+        "query": "\"Changepoint, Inc.\" \"Corio Inc.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+        "channel": "docket/opinion index",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Changepoint, Inc.\" \"Corio Inc.\" litigation OR settlement OR \"legal proceedings\"",
+        "channel": "issuer SEC disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1107086/000091205700030538/f-1a.txt",
+          "https://www.sec.gov/Archives/edgar/data/1111001/000089161800003678/ex10-9.txt",
+          "https://www.sec.gov/Archives/edgar/data/1107086/000091205700033331/f-1a.txt",
+          "https://www.sec.gov/Archives/edgar/data/1107086/000091205700037730/f-1a.txt"
+        ],
+        "observation": "F-1/A — f-1a.txt (https://www.sec.gov/Archives/edgar/data/1107086/000091205700030538/f-1a.txt)\n【turn345search0】 [wordlim: 200] Published: 26.4 years ago; Crawled: 4 weeks ago;     Changepoint for Corporate IT, which automate core IT services business ...     which Changepoint and Corio will exclusively promote each others' solutions. ...     LEGAL PROCEEDINGS ...                                                            CHANGEPOINT INC.\n    generate accurate invoices more quickly than before.\n "
+      },
+      {
+        "query": "\"Changepoint, Inc.\" \"Corio Inc.\" \"December 13, 1999\" \"License and Hosting Agreement\" dispute OR breach OR arbitration OR termination",
+        "channel": "exact agreement dispute",
+        "result_urls": [
+          "https://www.lawinsider.com/contracts/dCq6EdNAQrt",
+          "https://github.com/JsyPhil/paper-2-data/blob/main/project_6_dataset.jsonl",
+          "https://www.sec.gov/Archives/edgar/data/1107086/000091205700037730/f-1a.txt",
+          "https://www.sec.gov/Archives/edgar/data/1107086/000091205700030538/f-1a.txt"
+        ],
+        "observation": "CORIO INC. by Changepoint Corp | Law Insider (https://www.lawinsider.com/contracts/dCq6EdNAQrt)\n【turn346search0】 [wordlim: 200] Published: 27.0 years ago; Crawled: last month;     entered into as of December 13, 1999 (\"EFFECTIVE DATE\") by and between Corio\n    Inc., a Delaware corporation, having its principal place of business at ▇▇▇ ▇▇▇ ...              this Agreement and for a period of nine (9) months after termination or ...              Changepoint contact Corio Customers regarding a non-h"
+      },
+      {
+        "query": "\"Changepoint, Inc.\" \"Corio Inc.\" litigation OR lawsuit OR settlement court",
+        "channel": "relaxed party-name litigation search",
+        "result_urls": [
+          "https://www.lawinsider.com/contracts/dCq6EdNAQrt",
+          "https://rag-chunk-visualizer.modelpark.app/datasets/orgrctera/legalbenchrag_cuad/viewer/default/default",
+          "https://github.com/JsyPhil/paper-2-data/blob/main/project_6_dataset.jsonl",
+          "https://www.sec.gov/Archives/edgar/data/1107086/000091205700037730/f-1a.txt"
+        ],
+        "observation": "CORIO INC. by Changepoint Corp | Law Insider (https://www.lawinsider.com/contracts/dCq6EdNAQrt)\n【turn347search0】 [wordlim: 200] Published: 27.0 years ago; Crawled: last month;     Inc., a Delaware corporation, having its principal place of business at ▇▇▇ ▇▇▇\n    ▇▇▇▇, ▇▇▇▇▇ ▇▇▇, ▇▇▇▇▇▇▇ ▇▇▇▇, ▇▇ ▇▇▇▇▇ (\"CORIO\") and Changepoint, Inc., a ...              Changepoint shall provide training to Corio employees at Corio's ...              court against Changepoint and its affiliated companies, and fr"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Four focused searches executed using named parties: docket/opinion index, SEC issuer litigation/settlement disclosures, exact agreement date/type, and relaxed party-name litigation. Returned SEC exhibits and other company disclosures were screened; no contract-specific dispute or final outcome established. No-match is not proof no litigation exists.",
+    "remaining_gap": "No exact contract-specific public dispute, judicial ruling, or settlement outcome identified.",
+    "next_action": "Keep public-research status unresolved; do not infer absence.",
+    "cases": [],
+    "rejected_leads": []
+  },
+  {
+    "contract_id": 229,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "\"Apollo Endosurgery, Inc.\" \"Establishment Labs, S.A.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+      "site:sec.gov/Archives/edgar/data \"Apollo Endosurgery, Inc.\" \"Establishment Labs, S.A.\" litigation OR settlement OR \"legal proceedings\"",
+      "\"Apollo Endosurgery, Inc.\" \"Establishment Labs, S.A.\" \"Effective Date\" shall mean December 5, 2014.\" \"Manufacturing and Supply Agreement\" dispute OR breach OR arbitration OR termination",
+      "\"Apollo Endosurgery, Inc.\" \"Establishment Labs, S.A.\" litigation OR lawsuit OR settlement court"
+    ],
+    "search_steps": [
+      {
+        "query": "\"Apollo Endosurgery, Inc.\" \"Establishment Labs, S.A.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+        "channel": "docket/opinion index",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Apollo Endosurgery, Inc.\" \"Establishment Labs, S.A.\" litigation OR settlement OR \"legal proceedings\"",
+        "channel": "issuer SEC disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1688757/000162828018008184/exhibit1019s-1.htm",
+          "https://www.sec.gov/Archives/edgar/data/1688757/000162828018009277/exhibit1019s-1a3.htm",
+          "https://www.sec.gov/Archives/edgar/data/1688757/000162828018008184/establishmentlabss-1.htm",
+          "https://www.sec.gov/Archives/edgar/data/1688757/000162828018009213/exhibit1019s-1a2.htm"
+        ],
+        "observation": "Exhibit (https://www.sec.gov/Archives/edgar/data/1688757/000162828018008184/exhibit1019s-1.htm)\n【turn349search0】 [wordlim: 200] Crawled: 2 months ago; This Manufacturing and Supply Agreement (this “Agreement”) is entered into as of the Effective Date (as defined below) by and between (1) Apollo Endosurgery, Delaware corporation having offices at 1120 S Capital of Texas Highway #300, Austin, TX 78746 (“APOLLO”), and (2) Establishment Labs, S.A a corporation organized under the laws of Costa Rica "
+      },
+      {
+        "query": "\"Apollo Endosurgery, Inc.\" \"Establishment Labs, S.A.\" \"Effective Date\" shall mean December 5, 2014.\" \"Manufacturing and Supply Agreement\" dispute OR breach OR arbitration OR termination",
+        "channel": "exact agreement dispute",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1688757/000162828018008184/exhibit1019s-1.htm",
+          "https://www.sec.gov/Archives/edgar/data/1688757/000162828018009277/exhibit1019s-1a3.htm",
+          "https://contracts.justia.com/companies/establishment-labs-holdings-inc-5690/contract/291864/",
+          "https://www.sec.gov/Archives/edgar/data/1688757/000168875720000015/establishmentlabs10k_2019q4.htm"
+        ],
+        "observation": "Exhibit (https://www.sec.gov/Archives/edgar/data/1688757/000162828018008184/exhibit1019s-1.htm)\n【turn350search0】 [wordlim: 200] Crawled: 2 months ago; This Manufacturing and Supply Agreement (this “Agreement”) is entered into as of the Effective Date (as defined below) by and between (1) Apollo Endosurgery, Delaware corporation having offices at 1120 S Capital of Texas Highway #300, Austin, TX 78746 (“APOLLO”), and (2) Establishment Labs, S.A a corporation organized under the laws of Costa Rica "
+      },
+      {
+        "query": "\"Apollo Endosurgery, Inc.\" \"Establishment Labs, S.A.\" litigation OR lawsuit OR settlement court",
+        "channel": "relaxed party-name litigation search",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1688757/000162828018008184/exhibit1019s-1.htm",
+          "https://www.sec.gov/Archives/edgar/data/1688757/000162828018009277/exhibit1019s-1a3.htm",
+          "https://www.companiesmarketcap.com/inr/establishment-labs/sec-reports-10k/0001688757-21-000028/",
+          "https://www.sec.gov/Archives/edgar/data/1688757/000168875719000013/establishmentlabs10k_2018q4.htm"
+        ],
+        "observation": "Exhibit (https://www.sec.gov/Archives/edgar/data/1688757/000162828018008184/exhibit1019s-1.htm)\n【turn351search0】 [wordlim: 200] Crawled: 2 months ago; This Manufacturing and Supply Agreement (this “Agreement”) is entered into as of the Effective Date (as defined below) by and between (1) Apollo Endosurgery, Delaware corporation having offices at 1120 S Capital of Texas Highway #300, Austin, TX 78746 (“APOLLO”), and (2) Establishment Labs, S.A a corporation organized under the laws of Costa Rica "
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Four focused searches executed using named parties: docket/opinion index, SEC issuer litigation/settlement disclosures, exact agreement date/type, and relaxed party-name litigation. Returned SEC exhibits and other company disclosures were screened; no contract-specific dispute or final outcome established. No-match is not proof no litigation exists.",
+    "remaining_gap": "No exact contract-specific public dispute, judicial ruling, or settlement outcome identified.",
+    "next_action": "Keep public-research status unresolved; do not infer absence.",
+    "cases": [],
+    "rejected_leads": []
+  },
+  {
+    "contract_id": 230,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "\"MJ Syndicated, Inc.\" \"Simply Herbal\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+      "site:sec.gov/Archives/edgar/data \"MJ Syndicated, Inc.\" \"Simply Herbal\" litigation OR settlement OR \"legal proceedings\"",
+      "\"MJ Syndicated, Inc.\" \"Simply Herbal\" \"27th day of November 2018\" \"JOINT VENTURE AGREEMEN\" dispute OR breach OR arbitration OR termination",
+      "\"MJ Syndicated, Inc.\" \"Simply Herbal\" litigation OR lawsuit OR settlement court"
+    ],
+    "search_steps": [
+      {
+        "query": "\"MJ Syndicated, Inc.\" \"Simply Herbal\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+        "channel": "docket/opinion index",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"MJ Syndicated, Inc.\" \"Simply Herbal\" litigation OR settlement OR \"legal proceedings\"",
+        "channel": "issuer SEC disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1543272/000154327219000026/mjb10k2018_10k.htm"
+        ],
+        "observation": "BullsNBears.com, Inc. (Form: 10-K, Received: 04/24/2015 15:52:17) (https://www.sec.gov/Archives/edgar/data/1543272/000154327219000026/mjb10k2018_10k.htm)\n【turn353search0】 [wordlim: 200] Published: 7.4 years ago; Crawled: 2 months ago; The financial statements included herein have been prepared by MJ Biotech, Inc. (formerly Michael James Enterprises, Inc.) (the “Company”) in accordance with accounting principles generally accepted in the United States of America and the rules of the Securities an"
+      },
+      {
+        "query": "\"MJ Syndicated, Inc.\" \"Simply Herbal\" \"27th day of November 2018\" \"JOINT VENTURE AGREEMEN\" dispute OR breach OR arbitration OR termination",
+        "channel": "exact agreement dispute",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "\"MJ Syndicated, Inc.\" \"Simply Herbal\" litigation OR lawsuit OR settlement court",
+        "channel": "relaxed party-name litigation search",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1543272/000154327219000026/mjb10k2018_10k.htm",
+          "https://www.otcmarkets.com/filing/html?guid=ku3SUHuX-EUjfth&id=13533990",
+          "https://www.scribd.com/document/386368435/LNP-April-1-2018",
+          "https://www.scribd.com/document/788654597/English-Pronunciation-Dictionary-for-Ben"
+        ],
+        "observation": "BullsNBears.com, Inc. (Form: 10-K, Received: 04/24/2015 15:52:17) (https://www.sec.gov/Archives/edgar/data/1543272/000154327219000026/mjb10k2018_10k.htm)\n【turn355search0】 [wordlim: 200] Published: 7.4 years ago; Crawled: 2 months ago; On October 26, 2018 The Companies wholly owned subsidiary MJ Syndicated, Inc a Florida Corporation signed a Joint Venture Agreement with MarijuanaDoctor.com. for the distribution of CBD infused Teas for with MarijuanaDoctor.com. which operates 15 Marijuana Licensin"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Four focused searches executed using named parties: docket/opinion index, SEC issuer litigation/settlement disclosures, exact agreement date/type, and relaxed party-name litigation. Returned SEC exhibits and other company disclosures were screened; no contract-specific dispute or final outcome established. No-match is not proof no litigation exists.",
+    "remaining_gap": "No exact contract-specific public dispute, judicial ruling, or settlement outcome identified.",
+    "next_action": "Keep public-research status unresolved; do not infer absence.",
+    "cases": [],
+    "rejected_leads": []
+  },
+  {
+    "contract_id": 231,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "\"Shenzhen iDreamSky Technology Co., Ltd.\" \"Dazzle Interactive Network Technologies Co., Ltd.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+      "site:sec.gov/Archives/edgar/data \"Shenzhen iDreamSky Technology Co., Ltd.\" \"Dazzle Interactive Network Technologies Co., Ltd.\" litigation OR settlement OR \"legal proceedings\"",
+      "\"Shenzhen iDreamSky Technology Co., Ltd.\" \"Dazzle Interactive Network Technologies Co., Ltd.\" \"January 1, 2013\" \"Cooperation Agreement\" dispute OR breach OR arbitration OR termination",
+      "\"Shenzhen iDreamSky Technology Co., Ltd.\" \"Dazzle Interactive Network Technologies Co., Ltd.\" litigation OR lawsuit OR settlement court"
+    ],
+    "search_steps": [
+      {
+        "query": "\"Shenzhen iDreamSky Technology Co., Ltd.\" \"Dazzle Interactive Network Technologies Co., Ltd.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+        "channel": "docket/opinion index",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Shenzhen iDreamSky Technology Co., Ltd.\" \"Dazzle Interactive Network Technologies Co., Ltd.\" litigation OR settlement OR \"legal proceedings\"",
+        "channel": "issuer SEC disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1600527/000119312516569319/d180253d20f.htm",
+          "https://www.sec.gov/Archives/edgar/data/1600527/000119312515159477/d902553dex441.htm",
+          "https://www.sec.gov/Archives/edgar/data/1600527/000095012314006410/filename8.htm",
+          "https://www.sec.gov/Archives/edgar/data/1600527/000119312514280606/d677329df1a.htm"
+        ],
+        "observation": " (https://www.sec.gov/Archives/edgar/data/1600527/000119312516569319/d180253d20f.htm)\n【turn357search0】 [wordlim: 200] Published: 10.6 years ago; Crawled: 2 days ago; Pursuant to the irrevocable power of attorney, the shareholder appointed Chuangmeng Wuxian as his exclusive attorney-in-fact to attend shareholders’ meetings of Shenzhen iDreamSky, to exercise his shareholder’s rights and voting rights under PRC laws and under articles of association of Shenzhen iDreamSky, including but not limited "
+      },
+      {
+        "query": "\"Shenzhen iDreamSky Technology Co., Ltd.\" \"Dazzle Interactive Network Technologies Co., Ltd.\" \"January 1, 2013\" \"Cooperation Agreement\" dispute OR breach OR arbitration OR termination",
+        "channel": "exact agreement dispute",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1600527/000119312514260689/d677329dex1039.htm",
+          "https://www.sec.gov/Archives/edgar/data/1600527/000095012314006410/filename8.htm",
+          "https://www.sec.gov/Archives/edgar/data/1600527/000095012314006766/filename1.htm",
+          "https://www.lawinsider.com/contracts/cdJdmB53OzL"
+        ],
+        "observation": "EX-10.39 (https://www.sec.gov/Archives/edgar/data/1600527/000119312514260689/d677329dex1039.htm)\n【turn358search0】 [wordlim: 200] Published: 13.9 years ago; Crawled: last month; 6.4 If Party B fails to properly solve the accusation, lawsuit, complaint, negative media report, administrative penalty and such other dispute, which has brought goodwill or economic loss to Party A, Party A will withhold all amounts whose settlement has been suspended and full amount of the performance bond already paid"
+      },
+      {
+        "query": "\"Shenzhen iDreamSky Technology Co., Ltd.\" \"Dazzle Interactive Network Technologies Co., Ltd.\" litigation OR lawsuit OR settlement court",
+        "channel": "relaxed party-name litigation search",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1600527/000119312516569319/d180253d20f.htm",
+          "https://www.sec.gov/Archives/edgar/data/1600527/000119312515159477/d902553d20f.htm",
+          "https://www.sec.gov/Archives/edgar/data/1600527/000119312515159477/d902553dex441.htm",
+          "https://www.sec.gov/Archives/edgar/data/1600527/000119312514260689/d677329dex1039.htm"
+        ],
+        "observation": " (https://www.sec.gov/Archives/edgar/data/1600527/000119312516569319/d180253d20f.htm)\n【turn359search0】 [wordlim: 200] Published: 10.6 years ago; Crawled: 2 days ago; District Court for the Southern District of New York and one putative securities class action lawsuit filed in New York state court: Hung v. iDreamSky Technology Limited, et al., Civil Action No. 1:15-cv-02514 (S.D.N.Y.; filed on April 2, 2015); Griffith v. iDreamSky Technology Limited, et al., Civil Action No. 1:15-cv-02944 (S.D.N."
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Four focused searches executed using named parties: docket/opinion index, SEC issuer litigation/settlement disclosures, exact agreement date/type, and relaxed party-name litigation. Returned SEC exhibits and other company disclosures were screened; no contract-specific dispute or final outcome established. No-match is not proof no litigation exists.",
+    "remaining_gap": "No exact contract-specific public dispute, judicial ruling, or settlement outcome identified.",
+    "next_action": "Keep public-research status unresolved; do not infer absence.",
+    "cases": [],
+    "rejected_leads": []
+  },
+  {
+    "contract_id": 232,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "\"Cano Petroleum, Inc.\" \"R. C. Boyd Enterprises, LLC\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+      "site:sec.gov/Archives/edgar/data \"Cano Petroleum, Inc.\" \"R. C. Boyd Enterprises, LLC\" litigation OR settlement OR \"legal proceedings\"",
+      "\"Cano Petroleum, Inc.\" \"R. C. Boyd Enterprises, LLC\" \"5th day of December, 2007\" \"Sponsorship Agreement\" dispute OR breach OR arbitration OR termination",
+      "\"Cano Petroleum, Inc.\" \"R. C. Boyd Enterprises, LLC\" litigation OR lawsuit OR settlement court"
+    ],
+    "search_steps": [
+      {
+        "query": "\"Cano Petroleum, Inc.\" \"R. C. Boyd Enterprises, LLC\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+        "channel": "docket/opinion index",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Cano Petroleum, Inc.\" \"R. C. Boyd Enterprises, LLC\" litigation OR settlement OR \"legal proceedings\"",
+        "channel": "issuer SEC disclosure",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "\"Cano Petroleum, Inc.\" \"R. C. Boyd Enterprises, LLC\" \"5th day of December, 2007\" \"Sponsorship Agreement\" dispute OR breach OR arbitration OR termination",
+        "channel": "exact agreement dispute",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "\"Cano Petroleum, Inc.\" \"R. C. Boyd Enterprises, LLC\" litigation OR lawsuit OR settlement court",
+        "channel": "relaxed party-name litigation search",
+        "result_urls": [
+          "https://embed-rech-01.dialog.cm/fndr/docs/jacksonville_daily_record_11_19_26",
+          "https://bisprofiles.com/news/fl/fl-24-03-2025",
+          "https://www.pacodeandbulletin.gov/secure/pabulletin/data/vol51/51-33/1305b.html",
+          "https://www.scribd.com/document/872707716/Registered-Bidders"
+        ],
+        "observation": "Jacksonville Daily Record 11/19/26 by Daily Record & Observer LLC - Issuu (https://embed-rech-01.dialog.cm/fndr/docs/jacksonville_daily_record_11_19_26)\n【turn363search0】 [wordlim: 200] Published: 2 weeks ago; Crawled: today; Fidelity is mainly a title insurance company but made numerous investments in unrelated businesses. ... “ Jo h n ’s just a ve r y straightforward, honest guy,” Bill Vogel said. ... Type: Flex/warehouse Parcel size: 1.26 acres Building size: 10,146 square feet Buyer: Milea En"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Four focused searches executed using named parties: docket/opinion index, SEC issuer litigation/settlement disclosures, exact agreement date/type, and relaxed party-name litigation. Returned SEC exhibits and other company disclosures were screened; no contract-specific dispute or final outcome established. No-match is not proof no litigation exists.",
+    "remaining_gap": "No exact contract-specific public dispute, judicial ruling, or settlement outcome identified.",
+    "next_action": "Keep public-research status unresolved; do not infer absence.",
+    "cases": [],
+    "rejected_leads": []
+  },
+  {
+    "contract_id": 233,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "\"Phoenix Satellite Television Company Limited\" \"Beijing Tianying Jiuzhou Network Technology Co., Ltd.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+      "site:sec.gov/Archives/edgar/data \"Phoenix Satellite Television Company Limited\" \"Beijing Tianying Jiuzhou Network Technology Co., Ltd.\" litigation OR settlement OR \"legal proceedings\"",
+      "\"Phoenix Satellite Television Company Limited\" \"Beijing Tianying Jiuzhou Network Technology Co., Ltd.\" \"November 24, 2009\" \"Program Content License Agreement\" dispute OR breach OR arbitration OR termination",
+      "\"Phoenix Satellite Television Company Limited\" \"Beijing Tianying Jiuzhou Network Technology Co., Ltd.\" litigation OR lawsuit OR settlement court"
+    ],
+    "search_steps": [
+      {
+        "query": "\"Phoenix Satellite Television Company Limited\" \"Beijing Tianying Jiuzhou Network Technology Co., Ltd.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+        "channel": "docket/opinion index",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Phoenix Satellite Television Company Limited\" \"Beijing Tianying Jiuzhou Network Technology Co., Ltd.\" litigation OR settlement OR \"legal proceedings\"",
+        "channel": "issuer SEC disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1509646/000095017025055759/feng-ex4_61.htm",
+          "https://www.sec.gov/Archives/edgar/data/1509646/000156459022016225/feng-ex465_257.htm",
+          "https://www.sec.gov/Archives/edgar/data/1509646/000095017025055759/feng-20241231.htm",
+          "https://www.sec.gov/Archives/edgar/data/1509646/000119312526188853/feng-20251231.htm"
+        ],
+        "observation": "EX-4.61 (https://www.sec.gov/Archives/edgar/data/1509646/000095017025055759/feng-ex4_61.htm)\n【turn365search0】 [wordlim: 200] Published: 1.7 years ago; Crawled: last month; Phoenix Satellite Television Company Limited ... Beijing Tianying Jiuzhou Network Technology Co., Ltd.\nENGLISH TRANSLATION. FOR REFERENCE ONLY.\n\nTHE ORIGINAL AGREEMENT EXECUTED IN CHINESE SHALL CONTROL.\n\nExhibit 4.61\n\n \n\nPhoenix Satellite Television Company Limited\n\n \n\nand\n\nBeijing Tianying Jiuzhou Network Technology Co., Ltd."
+      },
+      {
+        "query": "\"Phoenix Satellite Television Company Limited\" \"Beijing Tianying Jiuzhou Network Technology Co., Ltd.\" \"November 24, 2009\" \"Program Content License Agreement\" dispute OR breach OR arbitration OR termination",
+        "channel": "exact agreement dispute",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1509646/000104746911003949/a2201510zex-10_17.htm",
+          "https://www.sec.gov/Archives/edgar/data/1509646/000095017025055759/feng-20241231.htm",
+          "https://www.sec.gov/Archives/edgar/data/1509646/000110465916114871/a16-4574_120f.htm",
+          "https://www.sec.gov/Archives/edgar/data/1509646/000110465915032006/a15-9459_120f.htm"
+        ],
+        "observation": " (https://www.sec.gov/Archives/edgar/data/1509646/000104746911003949/a2201510zex-10_17.htm)\n【turn366search0】 [wordlim: 200] Published: 17.0 years ago; Crawled: last month; This Program Content License Agreement (“Agreement”) is entered into between the following two parties on November 24, 2009 in Beijing: ... In accordance with the “Agreement Between Phoenix Satellite TV and Phoenix New Media Regarding Cooperation in the Fields of Content, Branding, Promotion and Technology” dated November 24, "
+      },
+      {
+        "query": "\"Phoenix Satellite Television Company Limited\" \"Beijing Tianying Jiuzhou Network Technology Co., Ltd.\" litigation OR lawsuit OR settlement court",
+        "channel": "relaxed party-name litigation search",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1509646/000156459022016225/feng-ex465_257.htm",
+          "https://www.sec.gov/Archives/edgar/data/1509646/000095017025055759/feng-ex4_61.htm",
+          "https://financialfilings.com/filings/phoenix-media-investment-holdings-limited/annual-report/2025/30806386/",
+          "https://www.lawinsider.com/contracts/1PAoCEHTcCh"
+        ],
+        "observation": "feng-ex465_257.htm (https://www.sec.gov/Archives/edgar/data/1509646/000156459022016225/feng-ex465_257.htm)\n【turn367search0】 [wordlim: 200] Published: 5.3 years ago; Crawled: 2 months ago; Phoenix Satellite Television Company Limited ... Beijing Tianying Jiuzhou Network Technology Co., Ltd. ... (“Party B” or “Tianying Jiuzhou”), a limited company duly established and validly existing under the laws of the People’s Republic of China with its registered address at Room 201, Floor 2, Building 2, Cou"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Four focused searches executed using named parties: docket/opinion index, SEC issuer litigation/settlement disclosures, exact agreement date/type, and relaxed party-name litigation. Returned SEC exhibits and other company disclosures were screened; no contract-specific dispute or final outcome established. No-match is not proof no litigation exists.",
+    "remaining_gap": "No exact contract-specific public dispute, judicial ruling, or settlement outcome identified.",
+    "next_action": "Keep public-research status unresolved; do not infer absence.",
+    "cases": [],
+    "rejected_leads": []
+  },
+  {
+    "contract_id": 234,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "\"Homewood Suites Franchise LLC\" \"Homewood Suites Stratford Connecticut franchisee\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+      "site:sec.gov/Archives/edgar/data \"Homewood Suites Franchise LLC\" \"Homewood Suites Stratford Connecticut franchisee\" litigation OR settlement OR \"legal proceedings\"",
+      "\"Homewood Suites Franchise LLC\" \"Homewood Suites Stratford Connecticut franchisee\" \"date not stated\" \"FRANCHISE AGREEMENT\" dispute OR breach OR arbitration OR termination",
+      "\"Homewood Suites Franchise LLC\" \"Homewood Suites Stratford Connecticut franchisee\" litigation OR lawsuit OR settlement court",
+      "\"ARC Hospitality TRS Stratford LLC\" \"Homewood Suites Franchise LLC\" lawsuit court case",
+      "site:sec.gov/Archives/edgar/data \"ARC Hospitality TRS Stratford LLC\" \"Homewood Suites Franchise LLC\" litigation",
+      "\"ARC Hospitality TRS Stratford LLC\" \"Homewood Suites by Hilton Stratford\" \"March 21, 2014\" dispute lawsuit",
+      "\"ARC Hospitality TRS Stratford LLC\" \"Homewood Suites Franchise LLC\" lawsuit settlement arbitration"
+    ],
+    "search_steps": [
+      {
+        "query": "\"Homewood Suites Franchise LLC\" \"Homewood Suites Stratford Connecticut franchisee\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+        "channel": "docket/opinion index",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Homewood Suites Franchise LLC\" \"Homewood Suites Stratford Connecticut franchisee\" litigation OR settlement OR \"legal proceedings\"",
+        "channel": "issuer SEC disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1583077/000114420415059244/v421923_ex10-1.htm",
+          "https://www.sec.gov/Archives/edgar/data/1583077/000114420414038604/v381115_424b3.htm",
+          "https://www.sec.gov/Archives/edgar/data/1583077/000158307714000005/archost-20131231x10k.htm",
+          "https://www.sec.gov/Archives/edgar/data/1583077/000158307715000004/v404612_ex10-27.htm"
+        ],
+        "observation": " (https://www.sec.gov/Archives/edgar/data/1583077/000114420415059244/v421923_ex10-1.htm)\n【turn369search0】 [wordlim: 200] Published: 11.2 years ago; Crawled: 2 months ago; (a)          Lender shall, or shall direct Servicer to, disburse the PIP Reserve Funds to Borrowers out of the PIP Reserve Account provided that (i) such disbursement is for PIP Alterations contemplated by the applicable PIP Plans; (ii) the applicable Borrower for whom such disbursement is made shall have satisfied each of the "
+      },
+      {
+        "query": "\"Homewood Suites Franchise LLC\" \"Homewood Suites Stratford Connecticut franchisee\" \"date not stated\" \"FRANCHISE AGREEMENT\" dispute OR breach OR arbitration OR termination",
+        "channel": "exact agreement dispute",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "\"Homewood Suites Franchise LLC\" \"Homewood Suites Stratford Connecticut franchisee\" litigation OR lawsuit OR settlement court",
+        "channel": "relaxed party-name litigation search",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1583077/000158307715000004/v404612_ex10-27.htm",
+          "https://www.sec.gov/Archives/edgar/data/1583077/000114420415059244/v421923_ex10-1.htm",
+          "https://www.sec.gov/Archives/edgar/data/1583077/000114420414038604/v381115_424b3.htm",
+          "https://www.sec.gov/Archives/edgar/data/1583077/000158307714000005/archost-20131231x10k.htm"
+        ],
+        "observation": " (https://www.sec.gov/Archives/edgar/data/1583077/000158307715000004/v404612_ex10-27.htm)\n【turn371search0】 [wordlim: 200] Published: 11.8 years ago; Crawled: 2 months ago; “Assignment of Property Management Agreement” shall mean, collectively, that certain (i) Assignment of Management Agreement and Subordination of Management Fees (Management Agreement) (Crestline), dated as of February 27, 2015, among ARC Hospitality Portfolio II NTC TRS, LP and ARC Hospitality Portfolio II TRS, LLC to Secured "
+      },
+      {
+        "query": "\"ARC Hospitality TRS Stratford LLC\" \"Homewood Suites Franchise LLC\" lawsuit court case",
+        "channel": "executed-party docket/opinion follow-up",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1583077/000158307714000005/v373726_ex10-26.htm"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Search results included the exact 2014 SEC-filed franchise agreement; no case opinion identified."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"ARC Hospitality TRS Stratford LLC\" \"Homewood Suites Franchise LLC\" litigation",
+        "channel": "executed-party SEC disclosure follow-up",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1583077/000158307714000005/v373726_ex10-26.htm",
+          "https://www.sec.gov/Archives/edgar/data/1583077/000114420415059244/v421923_ex10-1.htm"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "SEC filings confirm exact agreement and property; no agreement litigation disclosed in returned hits."
+      },
+      {
+        "query": "\"ARC Hospitality TRS Stratford LLC\" \"Homewood Suites by Hilton Stratford\" \"March 21, 2014\" dispute lawsuit",
+        "channel": "exact agreement dispute follow-up",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1583077/000158307714000005/v373726_ex10-26.htm"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Exact source exhibit returned; no dispute outcome identified."
+      },
+      {
+        "query": "\"ARC Hospitality TRS Stratford LLC\" \"Homewood Suites Franchise LLC\" lawsuit settlement arbitration",
+        "channel": "relaxed executed-party litigation follow-up",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1583077/000158307714000005/v373726_ex10-26.htm"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "No specific lawsuit/arbitration/settlement tied to the executed Stratford agreement identified."
+      }
+    ],
+    "sources_examined": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1583077/000158307714000005/v373726_ex10-26.htm",
+        "title": "Homewood Suites by Hilton Stratford Franchise Agreement, SEC Ex. 10.26",
+        "locator": "Lines 220–225, 1322–1347; addendum and execution blocks",
+        "observation": "Executed agreement between Homewood Suites Franchise LLC and ARC Hospitality TRS Stratford, LLC; effective Mar. 21, 2014; Stratford hotel identified.",
+        "source_kind": "sec_filing"
+      }
+    ],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Additional searches used the actual executed franchisee found in the SEC exhibit: ARC Hospitality TRS Stratford, LLC. The exact agreement version, parties, hotel, and date are verified; no dispute/docket was found in the searched public sources.",
+    "remaining_gap": "No exact contract-specific public dispute, judicial ruling, or settlement outcome identified.",
+    "next_action": "Keep public-research status unresolved; do not infer absence.",
+    "cases": [],
+    "rejected_leads": []
+  },
+  {
+    "contract_id": 235,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "\"ConvergTV, Inc.\" \"Fulucai Productions Ltd.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+      "site:sec.gov/Archives/edgar/data \"ConvergTV, Inc.\" \"Fulucai Productions Ltd.\" litigation OR settlement OR \"legal proceedings\"",
+      "\"ConvergTV, Inc.\" \"Fulucai Productions Ltd.\" \"November 15, 2012\" \"CONTENT DISTRIBUTION AND LICENSE AGREEMENT\" dispute OR breach OR arbitration OR termination",
+      "\"ConvergTV, Inc.\" \"Fulucai Productions Ltd.\" litigation OR lawsuit OR settlement court"
+    ],
+    "search_steps": [
+      {
+        "query": "\"ConvergTV, Inc.\" \"Fulucai Productions Ltd.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+        "channel": "docket/opinion index",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"ConvergTV, Inc.\" \"Fulucai Productions Ltd.\" litigation OR settlement OR \"legal proceedings\"",
+        "channel": "issuer SEC disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1492116/000159406213000020/ex109.htm",
+          "https://www.sec.gov/Archives/edgar/data/1492116/000152477712000477/form10q.htm",
+          "https://www.sec.gov/Archives/edgar/data/1492116/000152477713000310/form10k.htm",
+          "https://www.sec.gov/Archives/edgar/data/1492116/000152477713000373/form10q.htm"
+        ],
+        "observation": "ex109.htm (https://www.sec.gov/Archives/edgar/data/1492116/000159406213000020/ex109.htm)\n【turn373search0】 [wordlim: 200] Published: 14.1 years ago; Crawled: 2 months ago; This CONTENT DISTRIBUTION AND LICENSE AGREEMENT (the “Agreement”) is entered into as of November 15, 2012 (the “Effective Date”) by and between, CONVERGTV, INC., a Delaware Corporation, (“ConvergTV”), whose principal place of business is located at 3201 Budinger Ave., St. ... Box 540817, Merritt Island, Florida 32954, and Fuluc"
+      },
+      {
+        "query": "\"ConvergTV, Inc.\" \"Fulucai Productions Ltd.\" \"November 15, 2012\" \"CONTENT DISTRIBUTION AND LICENSE AGREEMENT\" dispute OR breach OR arbitration OR termination",
+        "channel": "exact agreement dispute",
+        "result_urls": [
+          "https://contracts.justia.com/companies/fulucai-productions-ltd-24779/contract/562775/",
+          "https://getfilings.com/sec-filings/131223/Fulucai-Productions-Ltd_10-Q/ex109.htm",
+          "https://rag-chunk-visualizer.modelpark.app/datasets/umarbutler/better-cuad/viewer/default/train",
+          "https://huggingface.co/datasets/umarbutler/better-cuad"
+        ],
+        "observation": "Content Distribution and License Agreement between Fulucai Productions | Fulucai Productions Ltd. | Business Contracts | Justia (https://contracts.justia.com/companies/fulucai-productions-ltd-24779/contract/562775/)\n【turn374search0】 [wordlim: 200] Published: 14.1 years ago; Crawled: 4 weeks ago; # Content Distribution and License Agreement between Fulucai Productions Ltd. and ConvergTV, Inc. ... EX-10.9 2 ex109.htm LICENSING AND DISTRIBUTION AGREEMENT DATED NOVEMBER 15, 2012 BETWEEN THE COMPANY "
+      },
+      {
+        "query": "\"ConvergTV, Inc.\" \"Fulucai Productions Ltd.\" litigation OR lawsuit OR settlement court",
+        "channel": "relaxed party-name litigation search",
+        "result_urls": [
+          "https://contracts.justia.com/companies/fulucai-productions-ltd-24779/contract/562775/",
+          "https://www.lawinsider.com/contracts/bt58vC8Ahys",
+          "https://getfilings.com/sec-filings/131223/Fulucai-Productions-Ltd_10-Q/ex109.htm",
+          "https://www.sec.gov/Archives/edgar/data/1492116/000159406213000020/ex109.htm"
+        ],
+        "observation": "Content Distribution and License Agreement between Fulucai Productions | Fulucai Productions Ltd. | Business Contracts | Justia (https://contracts.justia.com/companies/fulucai-productions-ltd-24779/contract/562775/)\n【turn375search0】 [wordlim: 200] Published: 14.1 years ago; Crawled: 4 weeks ago; # Content Distribution and License Agreement between Fulucai Productions Ltd. and ConvergTV, Inc. ... Box 540817, Merritt Island, Florida 32954, and Fulucai Productions Ltd. (the producer, publisher, con"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Four focused searches executed using named parties: docket/opinion index, SEC issuer litigation/settlement disclosures, exact agreement date/type, and relaxed party-name litigation. Returned SEC exhibits and other company disclosures were screened; no contract-specific dispute or final outcome established. No-match is not proof no litigation exists.",
+    "remaining_gap": "No exact contract-specific public dispute, judicial ruling, or settlement outcome identified.",
+    "next_action": "Keep public-research status unresolved; do not infer absence.",
+    "cases": [],
+    "rejected_leads": []
+  },
+  {
+    "contract_id": 236,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "\"Värde Investment Partners, L.P.\" \"OneMain Holdings, Inc.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+      "site:sec.gov/Archives/edgar/data \"Värde Investment Partners, L.P.\" \"OneMain Holdings, Inc.\" litigation OR settlement OR \"legal proceedings\"",
+      "\"Värde Investment Partners, L.P.\" \"OneMain Holdings, Inc.\" \"February 20, 2020\" \"JOINT FILING AGREEMENT\" dispute OR breach OR arbitration OR termination",
+      "\"Värde Investment Partners, L.P.\" \"OneMain Holdings, Inc.\" litigation OR lawsuit OR settlement court"
+    ],
+    "search_steps": [
+      {
+        "query": "\"Värde Investment Partners, L.P.\" \"OneMain Holdings, Inc.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+        "channel": "docket/opinion index",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Värde Investment Partners, L.P.\" \"OneMain Holdings, Inc.\" litigation OR settlement OR \"legal proceedings\"",
+        "channel": "issuer SEC disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1584207/000119312521153739/d207303dsc13da.htm",
+          "https://www.sec.gov/Archives/edgar/data/1584207/000119312518212342/d887083dsc13d.htm",
+          "https://www.sec.gov/Archives/edgar/data/1584207/000119312524131933/d830838dsc13da.htm",
+          "https://www.sec.gov/Archives/edgar/data/1054846/000119312520043638/d886186dsc13da.htm"
+        ],
+        "observation": "SC 13D/A (https://www.sec.gov/Archives/edgar/data/1584207/000119312521153739/d207303dsc13da.htm)\n【turn377search0】 [wordlim: 200] Published: 5.6 years ago; Crawled: last month; OneMain Holdings, Inc. ... |    | SEC Use Only ... |    | Check if Disclosure of Legal Proceedings Is Required Pursuant to Items 2(d) or 2(e)   ☐ ... This Amendment No. 3 is filed to reflect that on May 4, 2021, V-OMH II, L.P. ... The following sets forth information with respect to certain of the executive officers and ma"
+      },
+      {
+        "query": "\"Värde Investment Partners, L.P.\" \"OneMain Holdings, Inc.\" \"February 20, 2020\" \"JOINT FILING AGREEMENT\" dispute OR breach OR arbitration OR termination",
+        "channel": "exact agreement dispute",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "\"Värde Investment Partners, L.P.\" \"OneMain Holdings, Inc.\" litigation OR lawsuit OR settlement court",
+        "channel": "relaxed party-name litigation search",
+        "result_urls": [
+          "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001584207/251b50ed-eb0e-4a70-a73a-623c3378d175.html",
+          "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001584207/0bb34c4e-ee83-4eae-bea5-23bb3d559832.html",
+          "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001584207/e679f549-10db-476b-a4f7-32bef240dbba.html",
+          "https://www.sec.gov/Archives/edgar/data/1584207/000110465924052921/tm242741d6_def14a.htm"
+        ],
+        "observation": "OneMain Holdings, Inc. (Form: DEF 14A, Received: 04/28/2023 16:44:08) (https://d18rn0p25nwr6d.cloudfront.net/CIK-0001584207/251b50ed-eb0e-4a70-a73a-623c3378d175.html)\n【turn379search0】 [wordlim: 200] Published: 3.6 years ago; Crawled: 2 months ago; “Permitted Transferee” means, with respect to each Founding Stockholder, (i) any other Founding Stockholder, (ii) such Founding Stockholder’s Affiliates, (iii) in the case of any Founding Stockholder, (A) any member or general or limited partner of suc"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Four focused searches executed using named parties: docket/opinion index, SEC issuer litigation/settlement disclosures, exact agreement date/type, and relaxed party-name litigation. Returned SEC exhibits and other company disclosures were screened; no contract-specific dispute or final outcome established. No-match is not proof no litigation exists.",
+    "remaining_gap": "No exact contract-specific public dispute, judicial ruling, or settlement outcome identified.",
+    "next_action": "Keep public-research status unresolved; do not infer absence.",
+    "cases": [],
+    "rejected_leads": []
+  },
+  {
+    "contract_id": 237,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "\"Marathon Petroleum Company LP\" \"Marathon Pipe Line LLC\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+      "site:sec.gov/Archives/edgar/data \"Marathon Petroleum Company LP\" \"Marathon Pipe Line LLC\" litigation OR settlement OR \"legal proceedings\"",
+      "\"Marathon Petroleum Company LP\" \"Marathon Pipe Line LLC\" \"June 11, 2015,\" \"TRANSPORTATION SERVICES AGREEMENT\" dispute OR breach OR arbitration OR termination",
+      "\"Marathon Petroleum Company LP\" \"Marathon Pipe Line LLC\" litigation OR lawsuit OR settlement court"
+    ],
+    "search_steps": [
+      {
+        "query": "\"Marathon Petroleum Company LP\" \"Marathon Pipe Line LLC\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+        "channel": "docket/opinion index",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Marathon Petroleum Company LP\" \"Marathon Pipe Line LLC\" litigation OR settlement OR \"legal proceedings\"",
+        "channel": "issuer SEC disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1510295/000151029525000012/mpc-20241231.htm",
+          "https://www.sec.gov/Archives/edgar/data/1510295/000119312512454458/d435261dex102.htm",
+          "https://www.sec.gov/Archives/edgar/data/1552000/000155200024000007/mplx-20231231.htm",
+          "https://www.sec.gov/Archives/edgar/data/1552000/000119312512454448/d435263dex103.htm"
+        ],
+        "observation": "mpc-20241231 (https://www.sec.gov/Archives/edgar/data/1510295/000151029525000012/mpc-20241231.htm)\n【turn381search0】 [wordlim: 200] Published: 1.8 years ago; Crawled: today; General information about MPC, including our Corporate Governance Principles, our Code of Business Conduct and our Code of Ethics for Senior Financial Officers, can be found on our website at www.marathonpetroleum.com/Investors/Corporate-Governance/. ... The SEC maintains a website that contains reports, proxy and information"
+      },
+      {
+        "query": "\"Marathon Petroleum Company LP\" \"Marathon Pipe Line LLC\" \"June 11, 2015,\" \"TRANSPORTATION SERVICES AGREEMENT\" dispute OR breach OR arbitration OR termination",
+        "channel": "exact agreement dispute",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1552000/000155200015000022/transportationservicesagre.htm",
+          "https://www.sec.gov/Archives/edgar/data/1552000/000155200015000022/mplxform8-kxentryintomater.htm",
+          "https://contracts.justia.com/companies/mplx-lp-4258/contract/473811/",
+          "https://www.sec.gov/Archives/edgar/data/1552000/000155200015000065/mplx-2015930x10q.htm"
+        ],
+        "observation": "Transportation Services Agreement (https://www.sec.gov/Archives/edgar/data/1552000/000155200015000022/transportationservicesagre.htm)\n【turn382search0】 [wordlim: 200] Published: 11.5 years ago; Crawled: 2 months ago; THIS TRANSPORTATION SERVICES AGREEMENT (this “Agreement”) is dated as of June 11, 2015, by and between Marathon Petroleum Company LP (“Shipper”) and Marathon Pipe Line LLC, a Delaware limited liability company (“MPL”), both referred to jointly as the “Parties” and each individually a"
+      },
+      {
+        "query": "\"Marathon Petroleum Company LP\" \"Marathon Pipe Line LLC\" litigation OR lawsuit OR settlement court",
+        "channel": "relaxed party-name litigation search",
+        "result_urls": [
+          "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001510295/2087d2c3-1d71-4c2d-9548-22c39b798de4.html",
+          "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001510295/78d28a47-8898-4299-9151-b1959c1119fb.html",
+          "https://www.sec.gov/Archives/edgar/data/1552000/000119312512454448/d435263dex102.htm",
+          "https://www.lawinsider.com/contracts/imUX95YqveT"
+        ],
+        "observation": "Marathon Petroleum Corp (Form: 10-K, Received: 02/27/2025 12:02:35) (https://d18rn0p25nwr6d.cloudfront.net/CIK-0001510295/2087d2c3-1d71-4c2d-9548-22c39b798de4.html)\n【turn383search0】 [wordlim: 200] Published: 1.8 years ago; Crawled: today; Although each suit is separate and unique, the lawsuits generally allege defendants made knowing misrepresentations about knowingly concealing, or failing to warn of the impacts of their petroleum products, which led to ... In April 2021, THPP filed a lawsuit i"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Four focused searches executed using named parties: docket/opinion index, SEC issuer litigation/settlement disclosures, exact agreement date/type, and relaxed party-name litigation. Returned SEC exhibits and other company disclosures were screened; no contract-specific dispute or final outcome established. No-match is not proof no litigation exists.",
+    "remaining_gap": "No exact contract-specific public dispute, judicial ruling, or settlement outcome identified.",
+    "next_action": "Keep public-research status unresolved; do not infer absence.",
+    "cases": [],
+    "rejected_leads": []
+  },
+  {
+    "contract_id": 238,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "\"Logan's Roadhouse, Inc.\" \"Southern Racing Promotions, Inc.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+      "site:sec.gov/Archives/edgar/data \"Logan's Roadhouse, Inc.\" \"Southern Racing Promotions, Inc.\" litigation OR settlement OR \"legal proceedings\"",
+      "\"Logan's Roadhouse, Inc.\" \"Southern Racing Promotions, Inc.\" \"24th day of February, 1998,\" \"SPONSORSHIP AGREEMENT\" dispute OR breach OR arbitration OR termination",
+      "\"Logan's Roadhouse, Inc.\" \"Southern Racing Promotions, Inc.\" litigation OR lawsuit OR settlement court"
+    ],
+    "search_steps": [
+      {
+        "query": "\"Logan's Roadhouse, Inc.\" \"Southern Racing Promotions, Inc.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+        "channel": "docket/opinion index",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Logan's Roadhouse, Inc.\" \"Southern Racing Promotions, Inc.\" litigation OR settlement OR \"legal proceedings\"",
+        "channel": "issuer SEC disclosure",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "\"Logan's Roadhouse, Inc.\" \"Southern Racing Promotions, Inc.\" \"24th day of February, 1998,\" \"SPONSORSHIP AGREEMENT\" dispute OR breach OR arbitration OR termination",
+        "channel": "exact agreement dispute",
+        "result_urls": [
+          "https://github.com/JsyPhil/paper-2-data/blob/main/project_6_dataset.jsonl",
+          "http://www.excite.com"
+        ],
+        "observation": "paper-2-data/project_6_dataset.jsonl at main · JsyPhil/paper-2-data · GitHub (https://github.com/JsyPhil/paper-2-data/blob/main/project_6_dataset.jsonl)\n【turn386search0】 [wordlim: 200] Crawled: last month; {\"id\": 15789, \"text\": \"1 Exhibit 10.17 SPONSORSHIP AGREEMENT THIS SPONSORSHIP AGREEMENT (the \\\"Agreement\\\") is made and entered into this the 24th day of February, 1998, by and between Southern Racing Promotions, Inc., (\\\"SRP\\\") a Tennessee corporation, and Logan's Roadhouse, Inc., a Tennessee"
+      },
+      {
+        "query": "\"Logan's Roadhouse, Inc.\" \"Southern Racing Promotions, Inc.\" litigation OR lawsuit OR settlement court",
+        "channel": "relaxed party-name litigation search",
+        "result_urls": [
+          "https://github.com/JsyPhil/paper-2-data/blob/main/project_6_dataset.jsonl",
+          "https://huggingface.co/datasets/AgentPublic/evalap-legalbenchrag-evaluation-v1-111/viewer/legalbenchrag-evaluation-v1__70-1819/train?p=1",
+          "https://huggingface.co/datasets/AgentPublic/evalap-legalbenchrag-evaluation-v1-111/viewer/legalbenchrag-evaluation-v1__70-1819/train?p=2"
+        ],
+        "observation": "paper-2-data/project_6_dataset.jsonl at main · JsyPhil/paper-2-data · GitHub (https://github.com/JsyPhil/paper-2-data/blob/main/project_6_dataset.jsonl)\n【turn387search0】 [wordlim: 200] Crawled: last month; WITNESSETH: WHEREAS, Theismann is recognized and widely known throughout the world as a retired, hall of fame professional athlete, and sports celebrity; and WHEREAS, Theismann’s name, by virtue of his ability and experience, has acquired a meaning in the mind of the purchasing public importan"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Four focused searches executed using named parties: docket/opinion index, SEC issuer litigation/settlement disclosures, exact agreement date/type, and relaxed party-name litigation. Returned SEC exhibits and other company disclosures were screened; no contract-specific dispute or final outcome established. No-match is not proof no litigation exists.",
+    "remaining_gap": "No exact contract-specific public dispute, judicial ruling, or settlement outcome identified.",
+    "next_action": "Keep public-research status unresolved; do not infer absence.",
+    "cases": [],
+    "rejected_leads": []
+  },
+  {
+    "contract_id": 239,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "\"FuelCell Energy, Inc.\" \"ExxonMobil Research and Engineering Company\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+      "site:sec.gov/Archives/edgar/data \"FuelCell Energy, Inc.\" \"ExxonMobil Research and Engineering Company\" litigation OR settlement OR \"legal proceedings\"",
+      "\"FuelCell Energy, Inc.\" \"ExxonMobil Research and Engineering Company\" \"November 5, 2019\" \"JOINT DEVELOPMENT AGREEMENT\" dispute OR breach OR arbitration OR termination",
+      "\"FuelCell Energy, Inc.\" \"ExxonMobil Research and Engineering Company\" litigation OR lawsuit OR settlement court"
+    ],
+    "search_steps": [
+      {
+        "query": "\"FuelCell Energy, Inc.\" \"ExxonMobil Research and Engineering Company\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+        "channel": "docket/opinion index",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"FuelCell Energy, Inc.\" \"ExxonMobil Research and Engineering Company\" litigation OR settlement OR \"legal proceedings\"",
+        "channel": "issuer SEC disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/886128/000110465926104501/fcel-20260731x10q.htm",
+          "https://www.sec.gov/Archives/edgar/data/886128/000110465926071183/fcel-20260430x10q.htm",
+          "https://www.sec.gov/Archives/edgar/data/886128/000110465926017151/fcel-20251231xars.pdf#page=147",
+          "https://www.sec.gov/Archives/edgar/data/886128/000156459019040696/fcel-ex101_10.htm"
+        ],
+        "observation": "FUELCELL ENERGY, INC._July 31, 2026 (https://www.sec.gov/Archives/edgar/data/886128/000110465926104501/fcel-20260731x10q.htm)\n【turn389search0】 [wordlim: 200] Published: 3 months ago; Crawled: today; On June 22, 2026, the Company entered into a Capital Equipment Purchase Agreement (the “CEPA”) with Fit Energy USA LP (“Fit”), by its general partner, Fit US Inc. ... The fuel cell systems are intended to supply baseload electricity for data center applications. ... Development Agreement with ExxonMo"
+      },
+      {
+        "query": "\"FuelCell Energy, Inc.\" \"ExxonMobil Research and Engineering Company\" \"November 5, 2019\" \"JOINT DEVELOPMENT AGREEMENT\" dispute OR breach OR arbitration OR termination",
+        "channel": "exact agreement dispute",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/886128/000156459019040696/fcel-ex101_10.htm",
+          "https://rag-chunk-visualizer.modelpark.app/datasets/umarbutler/better-cuad/viewer/default/train",
+          "https://www.sec.gov/Archives/edgar/data/886128/000155837021017054/fcel-20211031x10k.htm",
+          "https://www.sec.gov/Archives/edgar/data/886128/000156459020001558/fcel-10k_20191031.htm"
+        ],
+        "observation": "fcel-ex101_10.htm (https://www.sec.gov/Archives/edgar/data/886128/000156459019040696/fcel-ex101_10.htm)\n【turn390search0】 [wordlim: 200] Published: 7.1 years ago; Crawled: 2 months ago; JOINT DEVELOPMENT AGREEMENT ... ExxonMobil Research and Engineering Company, a corporation of the State of Delaware having offices at 1545 Route 22 East, Annandale, New Jersey 08801 (“ExxonMobil”); and\n\nFuelCell Energy, Inc., a corporation of the State of Delaware having offices at 3 Great Pasture Road, Danbury, C"
+      },
+      {
+        "query": "\"FuelCell Energy, Inc.\" \"ExxonMobil Research and Engineering Company\" litigation OR lawsuit OR settlement court",
+        "channel": "relaxed party-name litigation search",
+        "result_urls": [
+          "https://www.merlintrader.com/fuelcell-energy-stock-hub/",
+          "https://www.sec.gov/Archives/edgar/data/886128/000156459019040696/fcel-ex101_10.htm",
+          "https://www.sec.gov/Archives/edgar/data/886128/000110465926017151/fcel-20251231xars.pdf#page=147",
+          "https://s21.q4cdn.com/256256048/files/doc_financials/annual_report/FuelCell-AR2021.pdf#page=158"
+        ],
+        "observation": "FCEL Stock: FuelCell Energy News, Output & Financing (https://www.merlintrader.com/fuelcell-energy-stock-hub/)\n【turn391search0】 [wordlim: 200] Published: 4 months ago; Crawled: today; It sells plants, earns service revenue under long-term service agreements, sells electricity from plants it owns, and runs funded research such as its carbon capture program with ExxonMobil. ... District Court for the Southern District of New York, case number 1:26-cv-07953, against FuelCell Energy, Chief Executive"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Four focused searches executed using named parties: docket/opinion index, SEC issuer litigation/settlement disclosures, exact agreement date/type, and relaxed party-name litigation. Returned SEC exhibits and other company disclosures were screened; no contract-specific dispute or final outcome established. No-match is not proof no litigation exists.",
+    "remaining_gap": "No exact contract-specific public dispute, judicial ruling, or settlement outcome identified.",
+    "next_action": "Keep public-research status unresolved; do not infer absence.",
+    "cases": [],
+    "rejected_leads": []
+  },
+  {
+    "contract_id": 240,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "\"Brett Haumann\" \"Theravance Biopharma UK Limited\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+      "site:sec.gov/Archives/edgar/data \"Brett Haumann\" \"Theravance Biopharma UK Limited\" litigation OR settlement OR \"legal proceedings\"",
+      "\"Brett Haumann\" \"Theravance Biopharma UK Limited\" \"1 April, 2020\" \"SERVICE AGREEMENT\" dispute OR breach OR arbitration OR termination",
+      "\"Brett Haumann\" \"Theravance Biopharma UK Limited\" litigation OR lawsuit OR settlement court"
+    ],
+    "search_steps": [
+      {
+        "query": "\"Brett Haumann\" \"Theravance Biopharma UK Limited\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+        "channel": "docket/opinion index",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Brett Haumann\" \"Theravance Biopharma UK Limited\" litigation OR settlement OR \"legal proceedings\"",
+        "channel": "issuer SEC disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1583107/000155837020006021/tbph-20200331xex10d2.htm",
+          "https://www.sec.gov/Archives/edgar/data/1583107/000104746919001474/a2238165zdef14a.htm",
+          "https://www.sec.gov/Archives/edgar/data/1583107/000104746920001736/a2241129zdef14a.htm",
+          "https://www.sec.gov/Archives/edgar/data/1583107/000155837021002006/tbph-20201231x10k.htm"
+        ],
+        "observation": "tbph_Ex10_2 (https://www.sec.gov/Archives/edgar/data/1583107/000155837020006021/tbph-20200331xex10d2.htm)\n【turn393search0】 [wordlim: 200] Published: 6.7 years ago; Crawled: 2 months ago; THERAVANCE BIOPHARMA UK LIMITED   and   BRETT HAUMANN ... \"Confidential Information\"  means trade secrets, knowhow and information (whether or not recorded in documentary form, or stored on any magnetic or optical disk or memory) relating to the business, products, affairs and finances of any Group Company or an"
+      },
+      {
+        "query": "\"Brett Haumann\" \"Theravance Biopharma UK Limited\" \"1 April, 2020\" \"SERVICE AGREEMENT\" dispute OR breach OR arbitration OR termination",
+        "channel": "exact agreement dispute",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1583107/000155837020006021/tbph-20200331xex10d2.htm",
+          "https://contracts.justia.com/companies/theravance-biopharma-inc-4567/contract/115651/",
+          "https://github.com/JsyPhil/paper-2-data/blob/main/project_6_dataset.jsonl",
+          "https://huggingface.co/datasets/strickvl/cuad-deepseek/viewer/default/train?p=0"
+        ],
+        "observation": "tbph_Ex10_2 (https://www.sec.gov/Archives/edgar/data/1583107/000155837020006021/tbph-20200331xex10d2.htm)\n【turn394search0】 [wordlim: 200] Published: 6.7 years ago; Crawled: 2 months ago; THERAVANCE BIOPHARMA UK LIMITED   and   BRETT HAUMANN ... THIS AGREEMENT is entered into between the parties on 1 April, 2020. ...  | 19.1  |  | Following service of notice to terminate the employment by either party, or if the Executive purports to terminate the employment in breach of contract, the Company may"
+      },
+      {
+        "query": "\"Brett Haumann\" \"Theravance Biopharma UK Limited\" litigation OR lawsuit OR settlement court",
+        "channel": "relaxed party-name litigation search",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1583107/000155837020006021/tbph-20200331xex10d2.htm",
+          "https://contracts.justia.com/companies/theravance-biopharma-inc-4567/contract/115651/",
+          "https://rag-chunk-visualizer.modelpark.app/datasets/orgrctera/legalbenchrag_cuad/viewer/default/default",
+          "https://contracts.justia.com/companies/theravance-biopharma-inc-4567/"
+        ],
+        "observation": "tbph_Ex10_2 (https://www.sec.gov/Archives/edgar/data/1583107/000155837020006021/tbph-20200331xex10d2.htm)\n【turn395search0】 [wordlim: 200] Published: 6.7 years ago; Crawled: 2 months ago; THERAVANCE BIOPHARMA UK LIMITED   and   BRETT HAUMANN ... \"Confidential Information\"  means trade secrets, knowhow and information (whether or not recorded in documentary form, or stored on any magnetic or optical disk or memory) relating to the business, products, affairs and finances of any Group Company or an"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Four focused searches executed using named parties: docket/opinion index, SEC issuer litigation/settlement disclosures, exact agreement date/type, and relaxed party-name litigation. Returned SEC exhibits and other company disclosures were screened; no contract-specific dispute or final outcome established. No-match is not proof no litigation exists.",
+    "remaining_gap": "No exact contract-specific public dispute, judicial ruling, or settlement outcome identified.",
+    "next_action": "Keep public-research status unresolved; do not infer absence.",
+    "cases": [],
+    "rejected_leads": []
+  },
+  {
+    "contract_id": 241,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "\"Berkshire Bank\" \"Geno Auriemma\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+      "site:sec.gov/Archives/edgar/data \"Berkshire Bank\" \"Geno Auriemma\" litigation OR settlement OR \"legal proceedings\"",
+      "\"Berkshire Bank\" \"Geno Auriemma\" \"5/17/12\" \"ENDORSEMENT AGREEMENT\" dispute OR breach OR arbitration OR termination",
+      "\"Berkshire Bank\" \"Geno Auriemma\" litigation OR lawsuit OR settlement court"
+    ],
+    "search_steps": [
+      {
+        "query": "\"Berkshire Bank\" \"Geno Auriemma\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+        "channel": "docket/opinion index",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Berkshire Bank\" \"Geno Auriemma\" litigation OR settlement OR \"legal proceedings\"",
+        "channel": "issuer SEC disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1108134/000110465913026448/a13-9119_1def14a.htm",
+          "https://www.sec.gov/Archives/edgar/data/1108134/000110465914004493/a14-4443_1ex99d1.htm",
+          "https://www.sec.gov/Archives/edgar/data/1108134/000110465912056446/a12-14588_3ex10d16.htm",
+          "https://www.sec.gov/Archives/edgar/data/1108134/000110813418000007/bhlb-20171231x10k.htm"
+        ],
+        "observation": " (https://www.sec.gov/Archives/edgar/data/1108134/000110465913026448/a13-9119_1def14a.htm)\n【turn397search0】 [wordlim: 200] Published: 13.7 years ago; Crawled: 2 months ago; Geno Auriemma**  |    |    |    |    |    |    |    |    |    | ... Auriemma brings his skills in team building, organizational management and communication to Berkshire, as well as experience with the banking industry in Berkshire’s Central Connecticut market, following the merger of The Connecticut Bank and Trust Company wi"
+      },
+      {
+        "query": "\"Berkshire Bank\" \"Geno Auriemma\" \"5/17/12\" \"ENDORSEMENT AGREEMENT\" dispute OR breach OR arbitration OR termination",
+        "channel": "exact agreement dispute",
+        "result_urls": [
+          "https://contracts.justia.com/index.php/companies/berkshire-hills-bancorp-inc-178/contract/564000/",
+          "https://www.sec.gov/Archives/edgar/data/1108134/000110465912056446/a12-14588_3ex10d16.htm",
+          "https://www.contractscounsel.com/t/us/endorsement-agreement"
+        ],
+        "observation": "Endorsement Agreement between Geno Auriemma and Berkshire Bank | Berkshire Hills Bancorp, Inc. | Business Contracts | Justia (https://contracts.justia.com/index.php/companies/berkshire-hills-bancorp-inc-178/contract/564000/)\n【turn398search0】 [wordlim: 200] Published: 14.6 years ago; Crawled: 2 months ago; # Endorsement Agreement between Geno Auriemma and Berkshire Bank ... If either BERKSHIRE or Auriemma fails to choose an arbitrator within 30 days after notice of commencement of arbitration or "
+      },
+      {
+        "query": "\"Berkshire Bank\" \"Geno Auriemma\" litigation OR lawsuit OR settlement court",
+        "channel": "relaxed party-name litigation search",
+        "result_urls": [
+          "https://contracts.justia.com/index.php/companies/berkshire-hills-bancorp-inc-178/contract/564000/",
+          "https://www.sec.gov/Archives/edgar/data/1108134/000110813417000005/bhlb-20161231x10k.htm",
+          "https://www.sec.gov/Archives/edgar/data/1108134/000110465912056446/a12-14588_3ex10d16.htm",
+          "https://www.sec.gov/Archives/edgar/data/1108134/000110813418000007/bhlb-20171231x10k.htm"
+        ],
+        "observation": "Endorsement Agreement between Geno Auriemma and Berkshire Bank | Berkshire Hills Bancorp, Inc. | Business Contracts | Justia (https://contracts.justia.com/index.php/companies/berkshire-hills-bancorp-inc-178/contract/564000/)\n【turn399search0】 [wordlim: 200] Published: 14.6 years ago; Crawled: 2 months ago; # Endorsement Agreement between Geno Auriemma and Berkshire Bank ... THIS ENDORSEMENT AGREEMENT (“Agreement”) by and between GENO AURIEMMA (“Auriemma”) and BERKSHIRE BANK, a Massachusetts savin"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Four focused searches executed using named parties: docket/opinion index, SEC issuer litigation/settlement disclosures, exact agreement date/type, and relaxed party-name litigation. Returned SEC exhibits and other company disclosures were screened; no contract-specific dispute or final outcome established. No-match is not proof no litigation exists.",
+    "remaining_gap": "No exact contract-specific public dispute, judicial ruling, or settlement outcome identified.",
+    "next_action": "Keep public-research status unresolved; do not infer absence.",
+    "cases": [],
+    "rejected_leads": []
+  },
+  {
+    "contract_id": 242,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "\"Dynamex Inc.\" \"Purolator Courier Ltd.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+      "site:sec.gov/Archives/edgar/data \"Dynamex Inc.\" \"Purolator Courier Ltd.\" litigation OR settlement OR \"legal proceedings\"",
+      "\"Dynamex Inc.\" \"Purolator Courier Ltd.\" \"20 day of November, 1995\" \"MARKETING AND TRANSPORTATION SERVICES AGREEMENT\" dispute OR breach OR arbitration OR termination",
+      "\"Dynamex Inc.\" \"Purolator Courier Ltd.\" litigation OR lawsuit OR settlement court",
+      "\"Parcelway Courier Systems Canada Ltd.\" \"Purolator Courier Ltd.\" lawsuit settlement",
+      "site:sec.gov/Archives/edgar/data \"Parcelway\" \"Purolator\" lawsuit Dynamex"
+    ],
+    "search_steps": [
+      {
+        "query": "\"Dynamex Inc.\" \"Purolator Courier Ltd.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+        "channel": "docket/opinion index",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Dynamex Inc.\" \"Purolator Courier Ltd.\" litigation OR settlement OR \"legal proceedings\"",
+        "channel": "issuer SEC disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1015483/000095013400005452/e10-k.txt",
+          "https://www.sec.gov/Archives/edgar/data/1015483/000095013401508403/d92115e10-k.txt",
+          "https://www.sec.gov/Archives/edgar/data/1015483/000095013404015007/d18653e10vk.htm",
+          "https://www.sec.gov/Archives/edgar/data/1015483/000095012309050311/d69544e10vk.htm"
+        ],
+        "observation": "10-K — e10-k.txt (https://www.sec.gov/Archives/edgar/data/1015483/000095013400005452/e10-k.txt)\n【turn401search0】 [wordlim: 200] Published: 26.4 years ago; Crawled: 4 weeks ago;     for Dynamex Inc. (the \"Company\" and \"Dynamex\") contain \"forward-looking ...     the Irving Group, Purolator Courier Ltd. and Sunbury Transport Ltd., where he\n    standards. Those standards require that we plan and perform the audit to obtain\n    reasonable assurance about whether the financial statements are free of\n "
+      },
+      {
+        "query": "\"Dynamex Inc.\" \"Purolator Courier Ltd.\" \"20 day of November, 1995\" \"MARKETING AND TRANSPORTATION SERVICES AGREEMENT\" dispute OR breach OR arbitration OR termination",
+        "channel": "exact agreement dispute",
+        "result_urls": [
+          "https://github.com/JsyPhil/paper-2-data/blob/main/project_6_dataset.jsonl"
+        ],
+        "observation": "paper-2-data/project_6_dataset.jsonl at main · JsyPhil/paper-2-data · GitHub (https://github.com/JsyPhil/paper-2-data/blob/main/project_6_dataset.jsonl)\n【turn402search0】 [wordlim: 200] Crawled: last month; {\"id\": 15699, \"text\": \"1 EXHIBIT 10.4 MARKETING AND TRANSPORTATION SERVICES AGREEMENT THIS AGREEMENT made in duplicate this 20 day of November, 1995. ... (\\\"Dynamex\\\") WHEREAS Purolator inter alia, is licensed to provide courier services for compensation across Canada and the United States of "
+      },
+      {
+        "query": "\"Dynamex Inc.\" \"Purolator Courier Ltd.\" litigation OR lawsuit OR settlement court",
+        "channel": "relaxed party-name litigation search",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1015483/000095013400005452/e10-k.txt",
+          "https://publications.gc.ca/site/eng/weeklyChecklist/issues/2006/06-12-full.html",
+          "http://www.cirb-ccri.gc.ca/decisions/index_e.asp",
+          "http://publications.gc.ca/helpAndInfo/cntcts-e.htm#1"
+        ],
+        "observation": "10-K — e10-k.txt (https://www.sec.gov/Archives/edgar/data/1015483/000095013400005452/e10-k.txt)\n【turn403search0】 [wordlim: 200] Published: 26.4 years ago; Crawled: 4 weeks ago;     for Dynamex Inc. (the \"Company\" and \"Dynamex\") contain \"forward-looking ...         Deloitte & Touche and Deloitte & Touche LLP (the Court subsequently ... The lawsuit alleges violations ...                                   between Purolator Courier Ltd. and Parcelway\n    standards. Those standards require that we pl"
+      },
+      {
+        "query": "\"Parcelway Courier Systems Canada Ltd.\" \"Purolator Courier Ltd.\" lawsuit settlement",
+        "channel": "corrected-counterparty litigation search",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1015483/000095013400005452/e10-k.txt"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "SEC results contained the company’s 2000 shareholder securities class action, not an agreement dispute."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Parcelway\" \"Purolator\" lawsuit Dynamex",
+        "channel": "corrected-counterparty SEC disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1015483/000095013400005452/e10-k.txt",
+          "https://www.sec.gov/Archives/edgar/data/1015483/000095013406019119/d40312e10vk.htm"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "SEC results surfaced securities and employee-classification litigation, with no indication either concerned the 1995 Purolator agreement."
+      }
+    ],
+    "sources_examined": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1015483/000095013400005452/e10-k.txt",
+        "title": "Dynamex Form 10-K for fiscal 1999",
+        "locator": "Item 3, lines 979–1000",
+        "observation": "Describes a shareholder securities class action and insurance declaratory action, neither tied to the 1995 Purolator/Parcelway service agreement.",
+        "source_kind": "sec_filing"
+      }
+    ],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Four focused searches executed using named parties: docket/opinion index, SEC issuer litigation/settlement disclosures, exact agreement date/type, and relaxed party-name litigation. Returned SEC exhibits and other company disclosures were screened; no contract-specific dispute or final outcome established. No-match is not proof no litigation exists.",
+    "remaining_gap": "No exact contract-specific public dispute, judicial ruling, or settlement outcome identified.",
+    "next_action": "Keep public-research status unresolved; do not infer absence.",
+    "cases": [],
+    "rejected_leads": [
+      {
+        "lead": "Dynamex shareholder class action and California driver-misclassification actions",
+        "reason": "SEC filings describe securities and wage/classification claims, not a dispute under the 1995 Purolator–Parcelway Marketing and Transportation Services Agreement.",
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1015483/000095013400005452/e10-k.txt",
+          "https://www.sec.gov/Archives/edgar/data/1015483/000095013406019119/d40312e10vk.htm"
+        ]
+      }
+    ]
+  },
+  {
+    "contract_id": 243,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "\"Baoding Fengfan Group Limited Liability Company\" \"Valence Technology, Inc.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+      "site:sec.gov/Archives/edgar/data \"Baoding Fengfan Group Limited Liability Company\" \"Valence Technology, Inc.\" litigation OR settlement OR \"legal proceedings\"",
+      "\"Baoding Fengfan Group Limited Liability Company\" \"Valence Technology, Inc.\" \"November 8, 2002\" \"JOINT VENTURE CONTRACT\" dispute OR breach OR arbitration OR termination",
+      "\"Baoding Fengfan Group Limited Liability Company\" \"Valence Technology, Inc.\" litigation OR lawsuit OR settlement court",
+      "\"Baoding Fengfan\" \"Valence\" joint venture dispute court lawsuit action 2004",
+      "\"Baoding Fengfan - Valence Battery\" litigation settlement joint venture",
+      "site:sec.gov/Archives/edgar/data \"Baoding Fengfan\" \"action to enforce\" \"joint venture\"",
+      "site:sec.gov/Archives/edgar/data \"Baoding Fengfan\" \"$67,325\""
+    ],
+    "search_steps": [
+      {
+        "query": "\"Baoding Fengfan Group Limited Liability Company\" \"Valence Technology, Inc.\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+        "channel": "docket/opinion index",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Baoding Fengfan Group Limited Liability Company\" \"Valence Technology, Inc.\" litigation OR settlement OR \"legal proceedings\"",
+        "channel": "issuer SEC disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/885551/000101143807000340/form_10k-valence.txt",
+          "https://www.sec.gov/Archives/edgar/data/885551/000092153005000435/valence_form10ka-062105.txt",
+          "https://www.sec.gov/Archives/edgar/data/885551/000101143805000039/form_10-q.txt",
+          "https://www.sec.gov/Archives/edgar/data/885551/000101143803000057/exhibit_10-3.txt"
+        ],
+        "observation": "10-K — form_10k-valence.txt (https://www.sec.gov/Archives/edgar/data/885551/000101143807000340/form_10k-valence.txt)\n【turn405search0】 [wordlim: 200] Published: 19.5 years ago; Crawled: 4 weeks ago;     Settlement Agreement\", with Baoding Fengfan Group Limited Liability Company, ...          Valence Technology, Inc. (with its subsidiaries, the \"Company\") was founded\n                                           26\n    <PAGE>\n    \n    \n    CONTRACT SETTLEMENT CHARGE\n    \n    Since 1994, pursuant to a"
+      },
+      {
+        "query": "\"Baoding Fengfan Group Limited Liability Company\" \"Valence Technology, Inc.\" \"November 8, 2002\" \"JOINT VENTURE CONTRACT\" dispute OR breach OR arbitration OR termination",
+        "channel": "exact agreement dispute",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/885551/000101143803000057/exhibit_10-3.txt",
+          "https://www.sec.gov/Archives/edgar/data/885551/000101143803000057/form_10-q.txt",
+          "https://www.sec.gov/Archives/edgar/data/885551/000101143807000340/form_10k-valence.txt",
+          "https://www.sec.gov/Archives/edgar/data/885551/000101143803000317/form_10-q.txt"
+        ],
+        "observation": "10-Q — exhibit_10-3.txt (https://www.sec.gov/Archives/edgar/data/885551/000101143803000057/exhibit_10-3.txt)\n【turn406search0】 [wordlim: 200] Published: 24.1 years ago; Crawled: 4 weeks ago;     Sino-foreign equity joint venture limited liability company formed by Party A ...     Fengfan-Valence Battery Company, Ltd.Baoding City High and New Technology ...     this Contract in Baoding, People's Republic of China on November 8, 2002.\n    \n    \n    \n    FENGFAN GROUP LIMITED                       V"
+      },
+      {
+        "query": "\"Baoding Fengfan Group Limited Liability Company\" \"Valence Technology, Inc.\" litigation OR lawsuit OR settlement court",
+        "channel": "relaxed party-name litigation search",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/885551/000092153005000435/valence_form10ka-062105.txt",
+          "https://www.sec.gov/Archives/edgar/data/885551/000101143805000039/form_10-q.txt",
+          "https://www.sec.gov/Archives/edgar/data/885551/000101143806000487/valence_10qa1-123105.txt",
+          "https://www.sec.gov/Archives/edgar/data/885551/000101143806000486/form_10-k.txt"
+        ],
+        "observation": "10-K/A — valence_form10ka-062105.txt (https://www.sec.gov/Archives/edgar/data/885551/000092153005000435/valence_form10ka-062105.txt)\n【turn407search0】 [wordlim: 200] Published: 21.5 years ago; Crawled: 4 weeks ago;     Settlement Agreement, with Baoding Fengfan Group Limited Liability Company, ...     agreement with Baoding Fengfan Group Limited Liability Company, Ltd., or Fengfan ...                                                   VALENCE TECHNOLOGY, INC.\n    our initiation of an action to enf"
+      },
+      {
+        "query": "\"Baoding Fengfan\" \"Valence\" joint venture dispute court lawsuit action 2004",
+        "channel": "contract-specific court/dispute follow-up",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/885551/000101143807000340/form_10k-valence.txt",
+          "https://www.sec.gov/Archives/edgar/data/885551/000101143806000486/form_10-k.txt"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Grouped search results returned SEC Valence filings describing dispute/action and later JV settlement; no public docket/opinion surfaced."
+      },
+      {
+        "query": "\"Baoding Fengfan - Valence Battery\" litigation settlement joint venture",
+        "channel": "contract-specific litigation follow-up",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/885551/000101143807000340/form_10k-valence.txt",
+          "https://www.sec.gov/Archives/edgar/data/885551/000101143805000154/form_10-k.txt"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "SEC primary filings describe settlement and dissolution; no docket or judicial ruling identified."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Baoding Fengfan\" \"action to enforce\" \"joint venture\"",
+        "channel": "SEC action and settlement-payment follow-up",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/885551/000101143805000154/form_10-k.txt",
+          "https://www.sec.gov/Archives/edgar/data/885551/000092153005000435/valence_form10ka-062105.txt"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "SEC records describe the enforcement action and distinguish settlement compensation, equipment purchases, and charge."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Baoding Fengfan\" \"$67,325\"",
+        "channel": "SEC final-payment follow-up",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/885551/000101143807000340/form_10k-valence.txt",
+          "https://www.sec.gov/Archives/edgar/data/885551/000101143806000487/valence_10qa1-123105.txt"
+        ],
+        "result_scope": "batch_response_unattributed",
+        "observation": "Later SEC filing states the $67,325 final compensation payment was made on final dissolution."
+      }
+    ],
+    "sources_examined": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/885551/000101143803000057/exhibit_10-3.txt",
+        "title": "Valence Technology 10-Q, Exhibit 10.3, Joint Venture Contract",
+        "locator": "Lines 16–50 and 1574–1590",
+        "observation": "Exact contract between Baoding Fengfan Group Limited Liability Company and Valence Technology, Inc.; signed Nov. 8, 2002.",
+        "source_kind": "sec_filing"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/885551/000101143804000259/form_10-q.txt",
+        "title": "Valence Technology Form 10-Q, Note 14 Joint Venture",
+        "locator": "Lines 958–996",
+        "observation": "Discloses Fengfan dispute, March 2004 breach notice, loss of control, enforcement actions, and preparation for termination arbitration in Singapore; no arbitration award reported.",
+        "source_kind": "sec_filing"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/885551/000092153005000435/valence_form10ka-062105.txt",
+        "title": "Valence Technology Form 10-K/A, Joint Venture section",
+        "locator": "Lines 1324–1341",
+        "observation": "Confirms enforcement action under JV agreement; Nov. 17, 2004 settlement to dissolve JV; $224,417 compensation, $275,583 equipment purchases, $157,092 paid and $67,325 due on final dissolution.",
+        "source_kind": "sec_filing"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/885551/000101143807000340/form_10k-valence.txt",
+        "title": "Valence Technology Form 10-K, Joint Venture section",
+        "locator": "Lines 273–276",
+        "observation": "Confirms $67,325 final compensation paid upon dissolution and all equipment purchases completed; notes $224,217 settlement charge and $108,075 accounting credit.",
+        "source_kind": "sec_filing"
+      }
+    ],
+    "assessment": "candidate",
+    "search_notes": "A direct Valence/Fengfan private JV dispute and settlement is documented, including arbitration preparation and final payments. Exact agreement version remains unresolved: this Quantify source is the SEC-filed Joint Venture Contract signed Nov. 8, 2002, but SEC indexes also identify a later Joint Venture Contract dated July 8, 2003. The 2004 dispute/settlement filings refer generically to the joint venture agreement and do not date it. Preserve payment facts as a candidate lead only; do not attribute the 2004 settlement to the Nov. 8, 2002 Quantify version without a bridge.",
+    "remaining_gap": "No source found tying the Nov. 8, 2002 contract specifically to the 2004 dispute and Nov. 17, 2004 settlement rather than the separately indexed July 8, 2003 contract.",
+    "next_action": "Locate the July 8, 2003 filed agreement and compare text/amendment lineage; require an express bridge before exact attribution.",
+    "cases": [
+      {
+        "case_name": "Valence Technology, Inc.–Baoding Fengfan joint-venture dispute",
+        "court": "Private dispute; issuer said it was preparing for arbitration in Singapore; no tribunal/docket identified",
+        "docket": null,
+        "docket_url": null,
+        "match_status": "candidate",
+        "contract_match_evidence": "The SEC-filed Quantify contract version is signed Nov. 8, 2002 (https://www.sec.gov/Archives/edgar/data/885551/000101143803000057/exhibit_10-3.txt, signature lines 1574–1587). Valence 2004 Form 10-Q and 2005–2007 filings identify a Fengfan JV dispute/enforcement action and settlement, but refer generically to the joint venture agreement. SEC exhibit indexes separately list a Joint Venture Contract dated July 8, 2003 (https://www.sec.gov/Archives/edgar/data/885551/000101143803000317/form_10-q.txt, Exhibit 10.1). No source bridges the 2002 Quantify version to the dispute rather than that later contract.",
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/885551/000101143803000057/exhibit_10-3.txt",
+          "https://www.sec.gov/Archives/edgar/data/885551/000101143804000259/form_10-q.txt",
+          "https://www.sec.gov/Archives/edgar/data/885551/000092153005000435/valence_form10ka-062105.txt",
+          "https://www.sec.gov/Archives/edgar/data/885551/000101143807000340/form_10k-valence.txt"
+        ],
+        "sources": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/885551/000101143803000057/exhibit_10-3.txt",
+            "title": "Valence Technology 10-Q Ex. 10.3 Joint Venture Contract",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/885551/000101143804000259/form_10-q.txt",
+            "title": "Valence Technology Form 10-Q, Note 14",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/885551/000092153005000435/valence_form10ka-062105.txt",
+            "title": "Valence Technology Form 10-K/A",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/885551/000101143807000340/form_10k-valence.txt",
+            "title": "Valence Technology Form 10-K",
+            "kind": "sec_filing",
+            "accessed_at": "2026-12-03",
+            "local_path": null
+          }
+        ],
+        "decision_date": null,
+        "filed_date": null,
+        "procedural_status": "In March 2004 Valence notified Fengfan of termination for alleged breach; by June 30, 2004 Valence said it was preparing for arbitration in Singapore and liquidation under PRC law. Parties settled Nov. 17, 2004, agreeing to dissolve the JV and settle remaining obligations. No arbitration proceeding, award, court, or docket identified. The 2007 filing confirms final $67,325 compensation payment made and all equipment purchases completed.",
+        "decision_summary": "Contract dispute followed operational/control conflict in the joint venture. The parties settled and dissolved the JV before any located merits ruling; no award/damages recovery for Valence was reported.",
+        "judicial_language": [],
+        "amounts": [
+          {
+            "value": "224417",
+            "currency": "USD",
+            "kind": "settled",
+            "date": "2004-11-17",
+            "is_final": true,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/885551/000101143807000340/form_10k-valence.txt",
+            "locator": "Joint Venture section, line 275",
+            "description": "Compensation payment obligation in JV settlement; later filing reports $157,092 plus $67,325 final amount paid."
+          },
+          {
+            "value": "157092",
+            "currency": "USD",
+            "kind": "paid",
+            "date": null,
+            "is_final": true,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/885551/000101143807000340/form_10k-valence.txt",
+            "locator": "Joint Venture section, line 275",
+            "description": "Compensation payments reported made before final dissolution."
+          },
+          {
+            "value": "67325",
+            "currency": "USD",
+            "kind": "paid",
+            "date": null,
+            "is_final": true,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/885551/000101143807000340/form_10k-valence.txt",
+            "locator": "Joint Venture section, line 275",
+            "description": "Final compensation payment reported made upon final dissolution."
+          },
+          {
+            "value": "275583",
+            "currency": "USD",
+            "kind": "paid",
+            "date": null,
+            "is_final": true,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/885551/000101143807000340/form_10k-valence.txt",
+            "locator": "Joint Venture section, line 275",
+            "description": "Equipment purchases under settlement; company reported all purchases completed. Not damages or recovery."
+          }
+        ],
+        "final_amount_status": "disclosed",
+        "clause_links": [],
+        "limitations": [
+          "No public docket, arbitration proceeding, tribunal, or judicial language located; Singapore arbitration was being prepared for, not reported as completed.",
+          "Settlement compensation is distinct from equipment purchases; do not sum them as damages/recovery.",
+          "SEC filing contains an accounting charge of $224,217 despite stated $224,417 compensation and later a $108,075 accounting credit; they are not additional payments.",
+          "Version ambiguity is material: the 2004 dispute/settlement may relate to the separately listed July 8, 2003 contract, not the Nov. 8, 2002 Quantify version. Payment facts remain candidate-only."
+        ]
+      }
+    ],
+    "rejected_leads": []
+  },
+  {
+    "contract_id": 244,
+    "searched_at": "2026-12-03",
+    "appended_queries": [
+      "\"Ultragenyx Pharmaceutical Inc.\" \"Cremer Oleo GmbH & Co KG\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+      "site:sec.gov/Archives/edgar/data \"Ultragenyx Pharmaceutical Inc.\" \"Cremer Oleo GmbH & Co KG\" litigation OR settlement OR \"legal proceedings\"",
+      "\"Ultragenyx Pharmaceutical Inc.\" \"Cremer Oleo GmbH & Co KG\" \"November 19t h, 2012\" \"SUPPLY AGREEMENT\" dispute OR breach OR arbitration OR termination",
+      "\"Ultragenyx Pharmaceutical Inc.\" \"Cremer Oleo GmbH & Co KG\" litigation OR lawsuit OR settlement court"
+    ],
+    "search_steps": [
+      {
+        "query": "\"Ultragenyx Pharmaceutical Inc.\" \"Cremer Oleo GmbH & Co KG\" site:courtlistener.com OR site:law.justia.com lawsuit opinion docket",
+        "channel": "docket/opinion index",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "site:sec.gov/Archives/edgar/data \"Ultragenyx Pharmaceutical Inc.\" \"Cremer Oleo GmbH & Co KG\" litigation OR settlement OR \"legal proceedings\"",
+        "channel": "issuer SEC disclosure",
+        "result_urls": [
+          "https://www.sec.gov/Archives/edgar/data/1515673/000119312513482988/d601113dex109.htm",
+          "https://www.sec.gov/Archives/edgar/data/1515673/000119312513435507/d601113dex109.htm",
+          "https://www.sec.gov/Archives/edgar/data/1515673/000095012313007701/filename19.htm",
+          "https://www.sec.gov/Archives/edgar/data/1515673/000156459018002535/rare-ex1011_421.htm"
+        ],
+        "observation": "EX-10.9 (https://www.sec.gov/Archives/edgar/data/1515673/000119312513482988/d601113dex109.htm)\n【turn409search0】 [wordlim: 200] Published: 14.0 years ago; Crawled: last month; CREMER OLEO GmbH & Co KG, Glockengiesserwall 3, 20095 Hamburg, ... Whereas, Ultragenyx is a biotechnology company committed to bringing life-enhancing therapeutics for patients with rare and ultra-rare genetic diseases, also known as orphan diseases, to market; ... Whereas, Ultragenyx intends to process the Product into a p"
+      },
+      {
+        "query": "\"Ultragenyx Pharmaceutical Inc.\" \"Cremer Oleo GmbH & Co KG\" \"November 19t h, 2012\" \"SUPPLY AGREEMENT\" dispute OR breach OR arbitration OR termination",
+        "channel": "exact agreement dispute",
+        "result_urls": [],
+        "observation": "Search returned no results."
+      },
+      {
+        "query": "\"Ultragenyx Pharmaceutical Inc.\" \"Cremer Oleo GmbH & Co KG\" litigation OR lawsuit OR settlement court",
+        "channel": "relaxed party-name litigation search",
+        "result_urls": [
+          "https://ir.ultragenyx.com/node/16561/html",
+          "https://contracts.justia.com/index.php/companies/ultragenyx-pharmaceutical-inc-4015/contract/569057/",
+          "https://www.sec.gov/Archives/edgar/data/1515673/000095012313007701/filename19.htm",
+          "https://www.sec.gov/Archives/edgar/data/1515673/000119312513435507/d601113dex109.htm"
+        ],
+        "observation": "SEC Filing—Ultragenyx Pharmaceutical Inc. (https://ir.ultragenyx.com/node/16561/html)\n【turn411search0】 [wordlim: 200] Published: 2.8 years ago; Crawled: last week; Haupt Pharma closed its Wolfrathshausen, Germany site, which produces the Dojolvi drug product, at the end of 2023. ... 10.18*  |    | Commercial Supply Agreement, dated June 19, 2023, between Ultragenyx Pharmaceutical Inc. and IOI Oleo GmbH  |    |    |    |    |    |    |    | X ... Whereas, given IOI’s know-how, expertise, capabili"
+      }
+    ],
+    "sources_examined": [],
+    "assessment": "no_public_match_after_expanded_search",
+    "search_notes": "Four focused searches executed using named parties: docket/opinion index, SEC issuer litigation/settlement disclosures, exact agreement date/type, and relaxed party-name litigation. Returned SEC exhibits and other company disclosures were screened; no contract-specific dispute or final outcome established. No-match is not proof no litigation exists.",
+    "remaining_gap": "No exact contract-specific public dispute, judicial ruling, or settlement outcome identified.",
+    "next_action": "Keep public-research status unresolved; do not infer absence.",
+    "cases": [],
+    "rejected_leads": []
+  }
+]

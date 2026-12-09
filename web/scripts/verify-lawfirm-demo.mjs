@@ -5,7 +5,6 @@ import fs from 'node:fs'
 const out = process.argv[2] ?? 'evidence-lawfirm'
 fs.mkdirSync(out, { recursive: true })
 const APP = process.env.APP_URL ?? 'http://localhost:5173'
-const API = process.env.API_URL ?? 'http://localhost:8000'
 let n = 0
 const shot = (page, name, fullPage = false) =>
   page.screenshot({ path: `${out}/${String(++n).padStart(2, '0')}-${name}.png`, fullPage })
@@ -19,6 +18,7 @@ try {
   await page.getByRole('button', { name: 'Check' }).click()
   const status = page.getByRole('status')
   await expect(status).toContainText('Cap On Liability: wording family', { timeout: 60000 })
+  await page.locator('details.layer-detail > summary').first().click()
   await page.getByRole('button', { name: /Inspect underlying CUAD contracts/ }).click()
   await expect(status).toContainText('Source clauses in this wording family', { timeout: 15000 })
   await shot(page, 'draft-single-clause-provenance', true)

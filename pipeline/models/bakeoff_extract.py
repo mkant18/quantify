@@ -133,7 +133,7 @@ def main() -> None:
         res["asbca"] = run_asbca(ex, rows)
         res["asbca"]["sec_per_doc"] = (time.time() - t1) / max(1, len(rows))
     except xl.BackendUnavailable as e:
-        print(f"UNAVAILABLE {a.backend}: {e}")
+        print(f"UNAVAILABLE {a.backend}: {type(e).__name__}")
         raise SystemExit(2)
     (OUT / f"extract-{a.backend}.json").write_text(json.dumps(res, indent=1, default=str), encoding="utf-8")
     write_handcheck()

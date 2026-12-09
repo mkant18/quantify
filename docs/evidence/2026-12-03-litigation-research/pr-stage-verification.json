@@ -1,0 +1,7 @@
+{
+  "staged_files": 213,
+  "research_blob_hashes_match": 143,
+  "excluded_owner_paths_absent": true,
+  "credential_pattern_check": "pass",
+  "scope": "Exact token-pattern check; not a general secret detector"
+}

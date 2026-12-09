@@ -1,0 +1,25 @@
+[
+  {
+    "case_key": "wood-v-duff-gordon-1917",
+    "url": "https://www.nycourts.gov/reporter/archives/wood_lucy.htm",
+    "status": 200,
+    "bytes": 7413,
+    "source_text_path": "verified-sources/wood-v-duff-gordon-1917.txt",
+    "source_text_sha256": "03cc3efb000b4cbd04189586d405eeeda0c8f05c014802e91bae349b6820c633",
+    "text_characters": 5437
+  },
+  {
+    "case_key": "truck-rent-a-center-v-puritan-farms-1977",
+    "url": "https://openjurist.org/41/ny2d/420/truck-rent-a-center-inc-v-puritan-farms-2nd-inc-2592506",
+    "status": 200,
+    "bytes": 391375,
+    "source_text_path": "verified-sources/truck-rent-a-center-v-puritan-farms-1977.txt",
+    "source_text_sha256": "c50863575f0bcdc323282e4fe4f19262ba14779797be5d722bae13a1f4713860",
+    "text_characters": 18982
+  },
+  {
+    "case_key": "jmd-holding-v-congress-financial-2005",
+    "url": "https://www.nycourts.gov/reporter/files/bv/04NY3d.pdf",
+    "error": "ModuleNotFoundError: No module named 'pypdf'"
+  }
+]

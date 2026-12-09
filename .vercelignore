@@ -1,0 +1,16 @@
+# Only the web app and the API function ship. The int8 Legal-BERT in api/models/ is gitignored (110 MB) but must deploy.
+data/
+docs/
+addin/
+infra/
+prompts/
+worker/
+supabase/
+.worktrees/
+.claude/
+api/tests/
+pipeline/tests/
+web/node_modules/
+web/dist/
+*.png
+benchmarks/

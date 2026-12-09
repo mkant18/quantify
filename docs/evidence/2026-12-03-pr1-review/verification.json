@@ -1,0 +1,16 @@
+{
+  "source_commit": "fcbc32f",
+  "isolated_checkout": true,
+  "python_tests": {
+    "passed": 110,
+    "seconds": 24.63,
+    "skipped": 0
+  },
+  "web_build": "passed",
+  "oxlint": "passed without warnings",
+  "graph_browser": "passed; 8 screenshots",
+  "built_app_browser": "passed; analyzer, filters, guide, all six routes at 375px, isolated review actions",
+  "minimal_serverless_runtime": "passed with requirements.txt only; six routes, keyword score, rewrite query, all mutation gates",
+  "production_review_rows_modified": false,
+  "concurrent_litigation_changes_excluded": true
+}

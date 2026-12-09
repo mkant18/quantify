@@ -79,8 +79,8 @@ def run(embedder: str, rerankers: list[str], k: int, limit: int | None, pool: bo
         try:
             rr = get_reranker(name)
         except BackendUnavailable as e:
-            print(f"SKIP {name}: {e}")
-            res["systems"][f"{embedder}+{name}"] = {"skipped": str(e)}
+            print(f"SKIP {name}: {type(e).__name__}")
+            res["systems"][f"{embedder}+{name}"] = {"skipped": type(e).__name__}
             continue
         rr.score("warm up", ["warm up"])
         t, m = time.time(), []

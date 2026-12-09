@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+.vercel
 
 # data: only the manifest is tracked
 data/*
@@ -24,3 +25,7 @@ dist/
 *.nc
 .worktrees/
 benchmarks/contracts/staging/
+supabase/.temp/
+
+# int8 ONNX clause-type model, 110 MB: rebuilt by `python -m pipeline.models.encoder_onnx export`, shipped by the Vercel CLI
+api/models/

@@ -1,0 +1,251 @@
+[
+  {
+    "case_key": "meso-scale-roche-reverse-triangular-merger",
+    "queries": [
+      "site:courts.delaware.gov Meso Scale Diagnostics Roche Diagnostics 2011 anti-assignment opinion",
+      "Meso Scale Diagnostics LLC v Roche Diagnostics GmbH 2011 2011 WL 1348438 official full opinion download Delaware",
+      "Meso Scale Roche Chancery Court April 8 2011 assignment"
+    ],
+    "search_steps": [
+      {
+        "query": "site:courts.delaware.gov Meso Scale Diagnostics Roche Diagnostics 2011 anti-assignment opinion",
+        "result_scope": "batch_response_unattributed",
+        "result_urls": [
+          "https://courts.delaware.gov/opinions/download.aspx?ID=185600",
+          "https://law.justia.com/cases/delaware/court-of-chancery/2011/153210.html"
+        ],
+        "observation": "Search found official Delaware Court of Chancery opinion and case-law mirror; official 2013 revised opinion reviewed."
+      },
+      {
+        "query": "Meso Scale Diagnostics LLC v Roche Diagnostics GmbH 2011 2011 WL 1348438 official full opinion download Delaware",
+        "result_scope": "batch_response_unattributed",
+        "result_urls": [
+          "https://courts.delaware.gov/opinions/download.aspx?ID=185600",
+          "https://law.justia.com/cases/delaware/court-of-chancery/2011/153210.html"
+        ],
+        "observation": "The 2013 official opinion discusses the April 2011 decision and the reverse-triangular merger interpretation; later final status of separate Count II not covered here."
+      },
+      {
+        "query": "Meso Scale Roche Chancery Court April 8 2011 assignment",
+        "result_scope": "batch_response_unattributed",
+        "result_urls": [
+          "https://courts.delaware.gov/opinions/download.aspx?ID=185600",
+          "https://law.justia.com/cases/delaware/court-of-chancery/2011/153210.html"
+        ],
+        "observation": "The 2013 official opinion discusses the April 2011 decision and the reverse-triangular merger interpretation; later final status of separate Count II not covered here."
+      }
+    ],
+    "sources_examined": [
+      {
+        "url": "https://courts.delaware.gov/opinions/download.aspx?ID=185600",
+        "title": "Official Delaware Court of Chancery opinion",
+        "locator": "pp. 2, 48–49",
+        "observation": "Court grants Roche summary judgment on anti-assignment Count I because the reverse triangular merger was not an assignment by operation of law; separate field-of-use Count II survives summary judgment.",
+        "source_kind": "official_opinion"
+      }
+    ]
+  },
+  {
+    "case_key": "cincom-novelis-software-license-merger",
+    "queries": [
+      "site:ca6.uscourts.gov Cincom Systems Novelis assignment operation of law 2009 opinion",
+      "Cincom Systems Inc v Novelis Corp 581 F.3d 431 ca6 2009 opinion PDF",
+      "Cincom Systems Inc v Novelis Corp 581 F.3d 431 opinion official assignment license"
+    ],
+    "search_steps": [
+      {
+        "query": "site:ca6.uscourts.gov Cincom Systems Novelis assignment operation of law 2009 opinion",
+        "result_scope": "batch_response_unattributed",
+        "result_urls": [
+          "https://www.ca6.uscourts.gov/opinions.pdf/09a0346p-06.pdf",
+          "https://www.opn.ca6.uscourts.gov/opinions.pdf/09a0346p-06.pdf"
+        ],
+        "observation": "Search returned the Sixth Circuit's official PDF. The reviewed opinion identifies No. 07-4142, Sept. 25, 2009, and affirms summary judgment for Cincom."
+      },
+      {
+        "query": "Cincom Systems Inc v Novelis Corp 581 F.3d 431 ca6 2009 opinion PDF",
+        "result_scope": "batch_response_unattributed",
+        "result_urls": [
+          "https://www.ca6.uscourts.gov/opinions.pdf/09a0346p-06.pdf",
+          "https://www.opn.ca6.uscourts.gov/opinions.pdf/09a0346p-06.pdf"
+        ],
+        "observation": "Search returned the Sixth Circuit's official PDF. The reviewed opinion identifies No. 07-4142, Sept. 25, 2009, and affirms summary judgment for Cincom."
+      },
+      {
+        "query": "Cincom Systems Inc v Novelis Corp 581 F.3d 431 opinion official assignment license",
+        "result_scope": "batch_response_unattributed",
+        "result_urls": [
+          "https://www.ca6.uscourts.gov/opinions.pdf/09a0346p-06.pdf",
+          "https://www.opn.ca6.uscourts.gov/opinions.pdf/09a0346p-06.pdf"
+        ],
+        "observation": "Search returned the Sixth Circuit's official PDF. The reviewed opinion identifies No. 07-4142, Sept. 25, 2009, and affirms summary judgment for Cincom."
+      }
+    ],
+    "sources_examined": [
+      {
+        "url": "https://www.opn.ca6.uscourts.gov/opinions.pdf/09a0346p-06.pdf",
+        "title": "Official Sixth Circuit opinion",
+        "locator": "pp. 10–11",
+        "observation": "Court says Alcan Ohio was the sole licensed entity and affirmed after its merger left Novelis holding the license; the opinion does not quantify a final money recovery.",
+        "source_kind": "official_opinion"
+      }
+    ]
+  },
+  {
+    "case_key": "kimble-marvel-post-patent-royalties",
+    "queries": [
+      "site:supremecourt.gov Kimble v Marvel 576 U.S. 446 opinion PDF $500,000"
+    ],
+    "search_steps": [
+      {
+        "query": "site:supremecourt.gov Kimble v Marvel 576 U.S. 446 opinion PDF $500,000",
+        "result_scope": "batch_response_unattributed",
+        "result_urls": [
+          "https://www.supremecourt.gov/opinions/boundvolumes/576BV.pdf#page=491"
+        ],
+        "observation": "Search returned the official U.S. Reports volume. Opened the syllabus and opinion, which identify No. 13-720, decision June 22, 2015, the holding, and approximate earlier settlement consideration."
+      }
+    ],
+    "sources_examined": [
+      {
+        "url": "https://www.supremecourt.gov/opinions/boundvolumes/576BV.pdf#page=491",
+        "title": "Official U.S. Reports, Kimble v. Marvel Entertainment, LLC",
+        "locator": "Syllabus pp. 446–447; opinion pp. 450–465",
+        "observation": "Supreme Court affirmed the royalty cutoff after patent expiration. The approximately $500,000 lump sum was part of the pre-suit settlement consideration, not an award in the declaratory action.",
+        "source_kind": "official_opinion"
+      }
+    ]
+  },
+  {
+    "case_key": "ppg-guardian-patent-license-statutory-merger",
+    "queries": [
+      "\"PPG Industries, Inc. v. Guardian Industries Corp.\" assignment agreement change of control court opinion",
+      "site:opn.ca6.uscourts.gov 597 F.2d 1090 PPG Guardian 1979 pdf",
+      "PPG Industries Guardian Industries 597 F.2d 1090 official Sixth Circuit opinion PDF"
+    ],
+    "search_steps": [
+      {
+        "query": "\"PPG Industries, Inc. v. Guardian Industries Corp.\" assignment agreement change of control court opinion",
+        "result_scope": "batch_response_unattributed",
+        "result_urls": [
+          "https://law.resource.org/pub/us/case/reporter/F2/597/597.F2d.1090.77-3167.77-3166.html",
+          "https://law.justia.com/cases/federal/appellate-courts/F2/597/1090/125938/"
+        ],
+        "observation": "Search located the complete Sixth Circuit opinion in public case-law reproductions; this pass did not find an official-host historical PDF."
+      },
+      {
+        "query": "site:opn.ca6.uscourts.gov 597 F.2d 1090 PPG Guardian 1979 pdf",
+        "result_scope": "batch_response_unattributed",
+        "result_urls": [
+          "https://law.resource.org/pub/us/case/reporter/F2/597/597.F2d.1090.77-3167.77-3166.html",
+          "https://law.justia.com/cases/federal/appellate-courts/F2/597/1090/125938/"
+        ],
+        "observation": "Search located the complete Sixth Circuit opinion in public case-law reproductions; this pass did not find an official-host historical PDF."
+      },
+      {
+        "query": "PPG Industries Guardian Industries 597 F.2d 1090 official Sixth Circuit opinion PDF",
+        "result_scope": "batch_response_unattributed",
+        "result_urls": [
+          "https://law.resource.org/pub/us/case/reporter/F2/597/597.F2d.1090.77-3167.77-3166.html",
+          "https://law.justia.com/cases/federal/appellate-courts/F2/597/1090/125938/"
+        ],
+        "observation": "Search located the complete Sixth Circuit opinion in public case-law reproductions; this pass did not find an official-host historical PDF."
+      }
+    ],
+    "sources_examined": [
+      {
+        "url": "https://law.resource.org/pub/us/case/reporter/F2/597/597.F2d.1090.77-3167.77-3166.html",
+        "title": "Sixth Circuit opinion text reproduced by Public.Resource.Org",
+        "locator": "Paras. 30–40",
+        "observation": "Opinion states licenses personal/nontransferable, merger transferred rights, reverses infringement dismissal, affirms cross-appeal, remands; no damages award.",
+        "source_kind": "opinion_reproduction"
+      }
+    ]
+  },
+  {
+    "case_key": "mdy-blizzard-license-scope-software-terms",
+    "queries": [
+      "site:ca9.uscourts.gov MDY Industries Blizzard 629 F.3d 928 opinion PDF damages final",
+      "MDY Industries LLC v Blizzard 629 F.3d 928 official PDF Ninth Circuit 2010",
+      "\"MDY Industries\" \"6.5 million\" district court award Blizzard 2010 opinion"
+    ],
+    "search_steps": [
+      {
+        "query": "site:ca9.uscourts.gov MDY Industries Blizzard 629 F.3d 928 opinion PDF damages final",
+        "result_scope": "batch_response_unattributed",
+        "result_urls": [
+          "https://cdn.ca9.uscourts.gov/datastore/opinions/2011/02/17/09-15932.pdf"
+        ],
+        "observation": "Official amended Ninth Circuit PDF located and reviewed; it recites a $6.5 million district judgment and vacates/reverses substantial parts, remanding for further proceedings."
+      },
+      {
+        "query": "MDY Industries LLC v Blizzard 629 F.3d 928 official PDF Ninth Circuit 2010",
+        "result_scope": "batch_response_unattributed",
+        "result_urls": [
+          "https://cdn.ca9.uscourts.gov/datastore/opinions/2011/02/17/09-15932.pdf"
+        ],
+        "observation": "Official amended Ninth Circuit PDF located and reviewed; it recites a $6.5 million district judgment and vacates/reverses substantial parts, remanding for further proceedings."
+      },
+      {
+        "query": "\"MDY Industries\" \"6.5 million\" district court award Blizzard 2010 opinion",
+        "result_scope": "batch_response_unattributed",
+        "result_urls": [
+          "https://cdn.ca9.uscourts.gov/datastore/opinions/2011/02/17/09-15932.pdf"
+        ],
+        "observation": "Official amended Ninth Circuit PDF located and reviewed; it recites a $6.5 million district judgment and vacates/reverses substantial parts, remanding for further proceedings."
+      }
+    ],
+    "sources_examined": [
+      {
+        "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2011/02/17/09-15932.pdf",
+        "title": "Official amended Ninth Circuit opinion",
+        "locator": "pp. 1–8, 43–47",
+        "observation": "Appeal held anti-bot terms were covenants for copyright purposes, affirmed DMCA 1201(a)(2) as to dynamic nonliteral elements, remanded remaining contract interference issues; prior judgment partly vacated.",
+        "source_kind": "official_opinion"
+      }
+    ]
+  },
+  {
+    "case_key": "vernor-autodesk-software-copy-ownership",
+    "queries": [
+      "site:ca9.uscourts.gov Vernor v Autodesk 621 F.3d 1102 opinion PDF",
+      "Vernor v Autodesk Inc 621 F.3d 1102 official PDF 2010 Ninth Circuit",
+      "site:govinfo.gov \"Vernor\" \"Autodesk\" 621 F.3d 1102"
+    ],
+    "search_steps": [
+      {
+        "query": "site:ca9.uscourts.gov Vernor v Autodesk 621 F.3d 1102 opinion PDF",
+        "result_scope": "batch_response_unattributed",
+        "result_urls": [
+          "https://cdn.ca9.uscourts.gov/datastore/opinions/2010/09/10/09-35969.pdf"
+        ],
+        "observation": "Official Ninth Circuit PDF located; opinion holds Autodesk customers were licensees rather than owners and remands."
+      },
+      {
+        "query": "Vernor v Autodesk Inc 621 F.3d 1102 official PDF 2010 Ninth Circuit",
+        "result_scope": "batch_response_unattributed",
+        "result_urls": [
+          "https://cdn.ca9.uscourts.gov/datastore/opinions/2010/09/10/09-35969.pdf"
+        ],
+        "observation": "Official Ninth Circuit PDF located; opinion holds Autodesk customers were licensees rather than owners and remands."
+      },
+      {
+        "query": "site:govinfo.gov \"Vernor\" \"Autodesk\" 621 F.3d 1102",
+        "result_scope": "batch_response_unattributed",
+        "result_urls": [
+          "https://cdn.ca9.uscourts.gov/datastore/opinions/2010/09/10/09-35969.pdf"
+        ],
+        "observation": "Official Ninth Circuit PDF located; opinion holds Autodesk customers were licensees rather than owners and remands."
+      }
+    ],
+    "sources_examined": [
+      {
+        "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2010/09/10/09-35969.pdf",
+        "title": "Official Ninth Circuit opinion",
+        "locator": "pp. 1–3, 12–16",
+        "observation": "Court applied three-factor licensee test and reversed the declaratory judgment; no damages amount given.",
+        "source_kind": "official_opinion"
+      }
+    ]
+  }
+]

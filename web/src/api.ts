@@ -1,4 +1,23 @@
-export const API = import.meta.env.VITE_API_URL ?? 'http://localhost:8000'
+export const API = import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? 'http://localhost:8000' : '/api')
+
+const REVIEW_TOKEN_KEY = 'quantify_review_token'
+
+export function getReviewToken(): string {
+  try {
+    return sessionStorage.getItem(REVIEW_TOKEN_KEY) ?? ''
+  } catch {
+    return ''
+  }
+}
+
+export function setReviewToken(token: string): void {
+  try {
+    if (token) sessionStorage.setItem(REVIEW_TOKEN_KEY, token)
+    else sessionStorage.removeItem(REVIEW_TOKEN_KEY)
+  } catch {
+    // ignore storage errors
+  }
+}
 
 export type AlternativePattern = {
   pattern_id: number | string
@@ -9,13 +28,56 @@ export type AlternativePattern = {
   severity_median: number | null
 }
 
+// Written by the server (api/plain.py); the browser shows it as given.
+export type Plain = { headline: string; confidence: string | null; text: string; notice: string | null }
+export type PlainRun = { headline: string; text: string; next?: string }
+
+export type TraceStep = { step: string; result?: string; why?: string; ms?: number; [k: string]: unknown }
+export type TraceOutcome = {
+  flagged?: boolean
+  method?: string | null
+  clause_type?: string | null
+  pattern_id?: number | string | null
+  unusual_wording?: boolean
+  synthetic_outcomes?: boolean
+  abstain_reason?: string | null
+}
+export type TraceClause = {
+  position: number
+  start?: number
+  end?: number
+  chars?: number
+  words?: number
+  sha256?: string
+  steps: TraceStep[]
+  outcome: TraceOutcome
+}
+export type Trace = {
+  schema?: number
+  run_id: string
+  route?: string
+  outcome?: string
+  error?: string | null
+  contract?: { id: string | null; part: number | null; parts: number | null }
+  ms_total?: number
+  run_steps?: TraceStep[]
+  clauses: TraceClause[]
+  [k: string]: unknown
+}
+// Attached by mergeAnalyses: the part's run id plus this clause's own trace entry.
+export type ClauseTrace = { run_id: string; part: number; sha256?: string; steps: TraceStep[]; outcome: TraceOutcome }
+
 export type Score = {
+  plain?: Plain
+  plain_run?: PlainRun | null
+  trace?: Trace
   matched: boolean
   message?: string
   pattern_id?: string | number
   clause_type?: string
   pattern_label?: string
   similarity?: number
+  matching_method?: 'keyword' | 'embedding' | 'type_only'
   margin?: number | null
   exemplar?: string | null
   explanation?: string
@@ -27,7 +89,7 @@ export type Score = {
   sources?: { disputes: number; contracts: number }
   alternatives?: AlternativePattern[]
   encoder_classification?: { label: string; score: number; backend: string }
-  verification?: { status: 'verified' | 'divergent' | 'single_model'; summary: string }
+  verification?: { status: 'verified' | 'divergent' | 'single_model'; summary: string; votes?: Record<string, string>; held_out_accuracy?: number } | null
   unusual_wording?: boolean
 }
 
@@ -76,13 +138,25 @@ export type AnalyzedClause = {
   text: string
   matched: boolean
   flag: Score
+  plain?: Plain
+  trace?: ClauseTrace
 }
 
 export type AnalyzeResponse = {
+  plain_run?: PlainRun | null
+  trace?: Trace
+  run_ids?: string[]
   total_clauses: number
   flagged_count: number
   abstained_count: number
   clauses: AnalyzedClause[]
+  key_terms?: {
+    ok: boolean
+    backend: string
+    parties: string[]
+    dates: { value: string; kind?: string | null }[]
+    amounts: { value: string; context?: string }[]
+  }
 }
 
 export type PatternSummary = {
@@ -141,14 +215,14 @@ export const MODEL_GUIDE: { id: string; name: string; kind: string; job: string;
     name: 'Qwen3-Embedding-0.6B',
     kind: 'Local Embedding',
     job: 'Matches your draft clause to known CUAD wording families',
-    details: 'Converts contract text into a 1,024-number meaning vector and measures cosine similarity against 153+ clustered CUAD wording families. Abstains if similarity is below 0.60.',
+    details: 'Retrieves a wording family within the classifier-selected clause type. Local matching abstains below 0.40 similarity and marks results below 0.60 as unusual. Without the classifier, retrieval requires 0.60. The hosted demo uses keywords when no embedding worker is configured.',
   },
   {
     id: 'legal-bert-cuad',
     name: 'legal-bert-base-cuad',
     kind: 'Local Fine-Tuned Encoder',
-    job: 'Independent CUAD clause-type classification',
-    details: 'A Legal-BERT encoder fine-tuned directly on CUAD contract clauses. Acts as a fast local second opinion on what legal category a clause belongs to.',
+    job: 'Selects the clause type before family retrieval',
+    details: 'A Legal-BERT encoder fine-tuned on CUAD clauses. It selects from all CUAD types; types without indexed families abstain. Its output guides retrieval and is not independent verification of that retrieval.',
   },
   {
     id: 'roberta-cuad',
@@ -219,13 +293,46 @@ export const pct = (x: number) => `${(x * 100).toFixed(1)}%`
 export const usd = (x: number) => `$${Math.round(x).toLocaleString()}`
 
 export async function callApi<T>(path: string, body?: unknown): Promise<T> {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' }
+  const tok = getReviewToken()
+  if (tok && path.startsWith('/review/')) {
+    headers['X-Review-Token'] = tok
+  }
   const r = await fetch(API + path, {
     method: body === undefined ? 'GET' : 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: body === undefined ? undefined : JSON.stringify(body),
   })
-  if (!r.ok) throw new Error(`${r.status} ${r.statusText}`)
+  if (!r.ok) {
+    let body: { detail?: unknown; run_id?: unknown; plain?: unknown } = {}
+    try {
+      const j = await r.json()
+      if (j && typeof j === 'object') body = j
+    } catch {
+      // non-JSON body: keep the status line only
+    }
+    throw new ApiError(r.status, r.statusText, {
+      detail: typeof body.detail === 'string' ? body.detail : undefined,
+      plain: body.plain && typeof body.plain === 'object' ? (body.plain as PlainRun) : undefined,
+      runId: typeof body.run_id === 'string' ? body.run_id : undefined,
+    })
+  }
   return r.json()
+}
+
+export class ApiError extends Error {
+  status: number
+  statusText: string
+  detail?: string
+  plain?: PlainRun
+  runId?: string
+  constructor(status: number, statusText: string, extra: { detail?: string; plain?: PlainRun; runId?: string } = {}) {
+    super(`${status} ${statusText}`) // same text as before, so "401" checks still hold
+    this.name = 'ApiError'
+    this.status = status
+    this.statusText = statusText
+    Object.assign(this, extra)
+  }
 }
 
 export const CLAUSE_PRESETS: { label: string; text: string }[] = [

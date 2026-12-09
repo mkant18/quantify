@@ -1,0 +1,16 @@
+{
+  "contract_id": 182,
+  "reviewed_at": "2026-12-03",
+  "target": "Signed December31,2022 approval order, reported adversary Doc.95 in22-50456",
+  "attempts": [
+    "Focused searches for Doc.95 / 22-50456 / December31,2022",
+    "Attempted official Omni case-document index; access error/403",
+    "Reviewed executed SEC settlement and later court-filed plan references"
+  ],
+  "source_urls": [
+    "https://cases.omniagentsolutions.com/documents/index?clientid=3642&tagid=1333",
+    "https://www.sec.gov/Archives/edgar/data/1169245/000116924523000002/phasebio_sfj-settlementa.htm",
+    "https://www.sec.gov/Archives/edgar/data/1169245/000119312524178615/d854608dex21.htm"
+  ],
+  "finding": "No direct signed adversary Doc.95 PDF/header retrieved. Do not conflate main-case and adversary numbering, and do not quote a proposed order as judicial language. Exact agreement/cases and closing cash remain established by executed settlement and court-filed plan; signed-order retrieval remains open."
+}

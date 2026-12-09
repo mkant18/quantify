@@ -1,0 +1,164 @@
+[
+  {
+    "case_key": "truck-rent-a-center-v-puritan-farms-1977",
+    "executed_queries": [
+      {
+        "query": "site:nycourts.gov/reporter \"Truck Rent-A-Center\" \"41 N.Y.2d 420\"",
+        "results_scope": "Search response did not surface the original opinion at the official court site; it surfaced later NY court opinions quoting it. No specific result attribution asserted.",
+        "followup_source": "https://openjurist.org/41/ny2d/420/truck-rent-a-center-inc-v-puritan-farms-2nd-inc-2592506",
+        "observation": "Full reported Court of Appeals opinion is available as public-domain opinion text; it identifies 1977-02-24 decision, facts, formula, trial calculation, affirmance and outcome."
+      },
+      {
+        "query": "\"Truck Rent-A-Center, Inc. v. Puritan Farms\" 41 NY2d 420 opinion text",
+        "results_scope": "Search result surfaced OpenJurist full opinion; treated as a public reproduction of the judicial opinion, not an official court-hosted copy.",
+        "followup_source": "https://openjurist.org/41/ny2d/420/truck-rent-a-center-inc-v-puritan-farms-2nd-inc-2592506",
+        "observation": "Opened through lines 39–103: lease terms, outcome, affirmed judgment, both numerical amounts and Article 16 text."
+      }
+    ]
+  },
+  {
+    "case_key": "jmd-holding-v-congress-financial-2005",
+    "executed_queries": [
+      {
+        "query": "site:nycourts.gov/reporter \"JMD Holding\" \"4 N.Y.3d 373\"",
+        "results_scope": "Search response located the official NY Reports PDF at nycourts.gov; exact result was case opinion and summary.",
+        "followup_source": "https://www.nycourts.gov/reporter/files/bv/04NY3d.pdf#page=437",
+        "observation": "Official opinion lines 10734–10923 inspected; fee, lower award, Court of Appeals holding, reserve holding and remand all identified."
+      },
+      {
+        "query": "\"JMD Holding Corp. v. Congress Financial\" 4 N.Y.3d 373 official opinion pdf",
+        "results_scope": "Search response returned the same official NY Reports PDF plus nonprimary mirrors; official PDF used for facts and holding.",
+        "followup_source": "https://www.nycourts.gov/reporter/files/bv/04NY3d.pdf#page=437",
+        "observation": "Official summary and opinion opened. $600,000 = 1.5% of $40m; lower $1,098,090.41 award; appellate modification/remand; no final net cash recovery established."
+      }
+    ]
+  },
+  {
+    "case_key": "kamco-supply-v-on-the-right-track-2017",
+    "executed_queries": [
+      {
+        "query": "site:nycourts.gov/reporter \"Kamco Supply Corp.\" \"minimum purchase requirements\"",
+        "results_scope": "Search response targeted official New York appellate opinions; official decision identified and opened.",
+        "followup_source": "https://www.nycourts.gov/REPORTER/3dseries/2017/2017_02025.htm",
+        "observation": "Official opinion describes minimum-purchase shortfall, notice/waiver dispute and affirmed dismissal; inventory return is not damages."
+      },
+      {
+        "query": "\"Kamco Supply Corp. v. On the Right Track\" 149 AD3d 275 minimum purchase official",
+        "results_scope": "Search response returned the cited Appellate Division decision and secondary citations; official court text used.",
+        "followup_source": "https://www.nycourts.gov/REPORTER/3dseries/2017/2017_02025.htm",
+        "observation": "Decision date and citation cross-checked; no shortfall damages award identified."
+      },
+      {
+        "query": "\"Kamco Supply Corp\" On the Right Track 2017 NY Slip Op",
+        "results_scope": "Search response returned the 2017 NY Slip Op opinion.",
+        "followup_source": "https://www.nycourts.gov/REPORTER/3dseries/2017/2017_02025.htm",
+        "observation": "Official court opinion is the primary source; downloadable official PDF also located at https://www.nycourts.gov/courts/ad2/Handdowns/2017/Decisions/D49202.pdf#page=10."
+      },
+      {
+        "query": "site:nycourts.gov/reporter \"minimum purchase requirements\" supply agreements waiver",
+        "results_scope": "Search response yielded related New York minimum-purchase authorities; used to validate legal issue framing, not as proof of this case facts.",
+        "followup_source": "https://www.nycourts.gov/REPORTER/3dseries/2017/2017_02025.htm",
+        "observation": "Specific holding and record facts verified against Kamco opinion."
+      }
+    ],
+    "download_attempts": [
+      {
+        "url": "https://www.nycourts.gov/REPORTER/3dseries/2017/2017_02025.htm",
+        "outcome": "Direct PowerShell download returned HTTP 403; source content was accessible through web search/open, not retained locally."
+      }
+    ]
+  },
+  {
+    "case_key": "landsman-packing-v-continental-can-1989",
+    "executed_queries": [
+      {
+        "query": "\"Landsman Packing\" \"Continental Can\" 864 F.2d 721 warranty official opinion",
+        "results_scope": "Search response located full reported opinion text; official-hosted source not surfaced.",
+        "followup_source": "https://law.resource.org/pub/us/case/reporter/F2/864/864.F2d.721.87-5998.html",
+        "observation": "Opinion text reviewed for warranty duration, renewal, jury amounts and vacatur/remand."
+      },
+      {
+        "query": "\"Landsman Packing Co. v. Continental Can\" \"12 month warranty\"",
+        "results_scope": "Search response surfaced case-specific analysis and reporter opinion reproduction.",
+        "followup_source": "https://law.resource.org/pub/us/case/reporter/F2/864/864.F2d.721.87-5998.html",
+        "observation": "Used full reproduced opinion as source; not represented as official court-hosted copy."
+      },
+      {
+        "query": "site:law.resource.org \"864 F.2d 721\" Landsman Packing",
+        "results_scope": "Search response identified the complete reporter text at law.resource.org.",
+        "followup_source": "https://law.resource.org/pub/us/case/reporter/F2/864/864.F2d.721.87-5998.html",
+        "observation": "Downloaded full HTML opinion locally; SHA-256 D9ACB752CED55B19EFA18B280AAC87E1D1E43937B5A128A7B7AF12191F9A97BA; path analogous/source-texts/landsman-1989.html."
+      }
+    ]
+  },
+  {
+    "case_key": "sommer-v-federal-signal-1992",
+    "executed_queries": [
+      {
+        "query": "Sommer v Federal Signal Corp 79 NY2d 540 official opinion pdf 1992",
+        "results_scope": "Search response located the opinion text and citation; public full text at Cornell was opened.",
+        "followup_source": "https://www.law.cornell.edu/nyctap/079_0540.htm",
+        "observation": "Read opinion for contract cap wording, gross-negligence exception, procedural posture and no damages determination."
+      },
+      {
+        "query": "site:nycourts.gov/reporter \"Sommer v Federal Signal\" \"79 N.Y.2d 540\"",
+        "results_scope": "Search response returned citations and later court references; no separate official opinion PDF located.",
+        "followup_source": "https://www.law.cornell.edu/nyctap/079_0540.htm",
+        "observation": "Cornell hosts the full public opinion text; no original damages award/payment established in this decision."
+      },
+      {
+        "query": "\"Sommer v Federal Signal\" 79 NY2d 540 damages jury award affirmed",
+        "results_scope": "Search response returned case outcome references; verified posture against opinion text.",
+        "followup_source": "https://www.law.cornell.edu/nyctap/079_0540.htm",
+        "observation": "Court of Appeals reversed summary judgment and remitted for further proceedings; it did not adjudicate liability or damages."
+      },
+      {
+        "query": "Sommer Federal Signal 1992 79 NY2d 540 official NY Reports",
+        "results_scope": "Search response returned reported opinion references; Cornell full text used as opinion reproduction.",
+        "followup_source": "https://www.law.cornell.edu/nyctap/079_0540.htm",
+        "observation": "Downloaded full HTML locally; SHA-256 666B2858B50497F979DC062690F47C28A7774960F6CA3329DF9BA0828194F1E3; path analogous/source-texts/sommer-1992.html."
+      }
+    ],
+    "download_attempts": [
+      {
+        "url": "https://www.law.cornell.edu/nyctap/079_0540.htm",
+        "outcome": "HTTP 200; full HTML opinion retained locally."
+      }
+    ]
+  },
+  {
+    "case_key": "metropolitan-life-v-noble-lowndes-1994",
+    "executed_queries": [
+      {
+        "query": "\"Metropolitan Life Ins. Co. v. Noble Lowndes\" 84 NY2d 430 full opinion",
+        "results_scope": "Search response located full reported Court of Appeals opinion reproduction.",
+        "followup_source": "https://openjurist.org/84/ny2d/430/metropolitan-life-insurance-v-noble-lowndes-international-inc-2252995",
+        "observation": "Opinion text reviewed for cap/exclusion terms, jury verdict, Appellate Division reduction and affirmed result."
+      },
+      {
+        "query": "\"Noble Lowndes\" \"84 N.Y.2d 430\" site:nycourts.gov/reporter/pdfs",
+        "results_scope": "Search response targeted official reporter PDFs; no individually accessible official PDF returned.",
+        "followup_source": "https://openjurist.org/84/ny2d/430/metropolitan-life-insurance-v-noble-lowndes-international-inc-2252995",
+        "observation": "Full opinion reproduction used; not described as official court-hosted text."
+      },
+      {
+        "query": "\"Noble Lowndes International\" \"limitation of liability\" 84 NY2d 430 official",
+        "results_scope": "Search response returned case and later citations; full opinion checked for actual clause terms and holding.",
+        "followup_source": "https://openjurist.org/84/ny2d/430/metropolitan-life-insurance-v-noble-lowndes-international-inc-2252995",
+        "observation": "Court of Appeals affirmed $204,000 reduction plus interest/costs; payment unknown."
+      },
+      {
+        "query": "\"84 NY2d 430\" \"willful acts\" 1994 pdf",
+        "results_scope": "Search response located reported decision text and related citations.",
+        "followup_source": "https://openjurist.org/84/ny2d/430/metropolitan-life-insurance-v-noble-lowndes-international-inc-2252995",
+        "observation": "Direct PowerShell download from OpenJurist returned HTTP 403; opinion remains accessible as web source but was not retained locally."
+      }
+    ],
+    "download_attempts": [
+      {
+        "url": "https://openjurist.org/84/ny2d/430/metropolitan-life-insurance-v-noble-lowndes-international-inc-2252995",
+        "outcome": "Direct PowerShell download returned HTTP 403; no local copy retained."
+      }
+    ]
+  }
+]

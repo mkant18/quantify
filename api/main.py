@@ -1,21 +1,71 @@
 """Quantify demo API. Starts without a DB (in-memory SYNTHETIC seed); uses Postgres when DATABASE_URL connects."""
+import functools
+import hashlib
+import hmac
+import logging
+import os
+import traceback
+import uuid
 from typing import Literal
 
-from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
+from fastapi.responses import JSONResponse, PlainTextResponse
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, model_validator
 
-from .repo import _format_flag, get_repo
+from pipeline import spend, trace
 from pipeline.defects import DefectDetector, DefectInput
 
+from . import plain
+from .repo import ModelUnavailable, _format_flag, get_repo
+
+_extra_origins = [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()]
 app = FastAPI(title="Quantify demo API")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "https://localhost:3000"],
+    allow_origins=["http://localhost:5173", "https://localhost:3000", *_extra_origins],
     allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$",
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+class _QuietServerErrors:
+    """Answer an unhandled error with the same plain 500, logging the class and frames only.
+
+    Otherwise the server would print the exception text, which can hold a provider body or a database error.
+    """
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        started = False
+
+        async def tracking_send(message):
+            nonlocal started
+            started = started or message["type"] == "http.response.start"
+            await send(message)
+
+        try:
+            await self.app(scope, receive, tracking_send)
+        except Exception as exc:
+            logging.getLogger(__name__).error(
+                "Unhandled %s\n%s", type(exc).__name__, "".join(traceback.format_tb(exc.__traceback__)))
+            if not started:
+                await PlainTextResponse("Internal Server Error", status_code=500)(scope, receive, send)
+
+
+app.add_middleware(_QuietServerErrors)
+
+
+@app.exception_handler(ModelUnavailable)
+def _model_unavailable(request: Request, exc: ModelUnavailable):
+    content = {"detail": "A clause-type model is unavailable, so no type was guessed. Please try again later."}
+    content.update({k: getattr(exc, k) for k in ("run_id", "plain") if hasattr(exc, k)})
+    return JSONResponse(status_code=503, content=content)
 _repo = None
 _defect_detector = None
 
@@ -52,20 +102,71 @@ def current_user():
     return "demo-user"
 
 
+def require_write_auth(
+    x_review_token: str | None = Header(default=None, alias="X-Review-Token"),
+    authorization: str | None = Header(default=None),
+):
+    expected = os.getenv("REVIEW_WRITE_TOKEN")
+    if not expected:
+        if os.getenv("VERCEL"):
+            raise HTTPException(503, "Review writes are disabled until REVIEW_WRITE_TOKEN is configured")
+        return "demo-user"
+    supplied = x_review_token
+    if not supplied and authorization and authorization.lower().startswith("bearer "):
+        supplied = authorization[7:].strip()
+    if not supplied or not hmac.compare_digest(supplied.encode(), expected.encode()):
+        raise HTTPException(401, "Valid X-Review-Token or Bearer token required for review mutations")
+    return "authenticated-reviewer"
+
+
 class ScoreIn(BaseModel):
-    text: str
+    text: str = Field(min_length=1, max_length=100_000)  # spend guardrail: about 25k tokens per request at most
+    contract_id: uuid.UUID | None = None
+    part: int | None = Field(default=None, ge=1)
+    parts: int | None = Field(default=None, ge=1)
 
 
 class EditIn(BaseModel):
     evidence_text: str | None = None
-    evidence_start: int | None = None
-    evidence_end: int | None = None
+    evidence_start: int | None = Field(default=None, ge=0)
+    evidence_end: int | None = Field(default=None, ge=0)
     role: Literal["primary", "contributing", "mentioned", "none"] | None = None
+
+    @model_validator(mode="after")
+    def validate_evidence(self):
+        if self.evidence_text is not None and not self.evidence_text.strip() and self.role != "none":
+            raise ValueError("Evidence must not be blank unless the role is none")
+        if self.evidence_start is not None and self.evidence_end is not None and self.evidence_end < self.evidence_start:
+            raise ValueError("Evidence end must not precede its start")
+        return self
 
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "repo": repo().name}
+    return {"status": "ok", "repo": repo().name, "write_gated": bool(os.getenv("REVIEW_WRITE_TOKEN") or os.getenv("VERCEL")),
+            "type_model": _type_model_check(),
+            "embeddings": "hosted" if os.getenv("EMBED_API_URL") else "local or keyword fallback"}
+
+
+_CANARY = "In no event shall either party's aggregate liability exceed the fees paid in the twelve months preceding the claim."
+
+
+@functools.lru_cache(maxsize=1)  # /health is public: loading ~110 MB per call would let a few requests exhaust memory; failed loads raise, so are not cached
+def _canary_classifier(model_dir):
+    from pipeline.models.encoder_onnx import OnnxEncoderClassifier
+    return OnnxEncoderClassifier(model_dir)
+
+
+def _type_model_check() -> dict:
+    """Run the bundled type model on a known cap clause, so a model that loads but computes nonsense is visible."""
+    from .repo import _ONNX_DIR
+    if not (_ONNX_DIR / "model.onnx").exists():
+        return {"bundled": False}
+    try:
+        r = _canary_classifier(_ONNX_DIR).classify(_CANARY)
+        return {"bundled": True, "canary_ok": r["label"] == "Cap On Liability", "canary": r["label"], "score": round(r["score"], 3)}
+    except Exception as e:
+        return {"bundled": True, "canary_ok": False, "error": type(e).__name__}
 
 
 @app.get("/overview")
@@ -83,9 +184,70 @@ def flags(user=Depends(current_user)):
     return repo().flags()
 
 
+def _render(record) -> dict:
+    try:
+        return plain.render(record)
+    except Exception:  # the plain text must never fail a request or mask a 503
+        return {"run": None, "clauses": []}
+
+
+def _metered(route: str, fn, body: ScoreIn):
+    """Run fn inside a spend run, log its paid calls and its trace (even when fn fails) and attach cost, trace and plain text."""
+    r = repo()
+    record = None
+    with spend.run(route) as run:
+        try:
+            try:
+                ctx = r.trace_context()
+            except Exception:  # the trace header must never fail a request
+                ctx = {}
+            trace.set_run(input={"chars": len(body.text), "sha256": hashlib.sha256(body.text.encode("utf-8")).hexdigest()},
+                          contract={"id": str(body.contract_id) if body.contract_id else None, "part": body.part, "parts": body.parts}, **ctx)
+            out = fn()
+            try:
+                trace.set_run(**r.trace_context())  # include models and estimates loaded by this cold run
+            except Exception:
+                pass
+        except ModelUnavailable as exc:
+            if run.trace.error is None:
+                trace.fail("unknown", exc)  # class names only, never the message
+            record = run.trace.finish(run)
+            exc.run_id, exc.plain = record["run_id"], _render(record)["run"]
+            raise
+        except BaseException:
+            record = run.trace.finish(run, "error")
+            raise
+        finally:
+            r.log_spend(run)
+            record = record or run.trace.finish(run)
+            try:
+                r.log_trace(record)
+            except Exception:  # a repo double without log_trace, or a failed write: the answer still goes out
+                pass
+    if isinstance(out, dict):
+        out["spend"] = run.summary()
+        rendered = _render(record)
+        out["trace"], out["plain_run"] = record, rendered["run"]
+        by_pos = {c["position"]: p for c, p in zip(record["clauses"], rendered["clauses"])}
+        if route == "/score":
+            out["plain"] = rendered["clauses"][0] if rendered["clauses"] else None
+        elif route == "/analyze":
+            for i, item in enumerate(out.get("clauses") or []):
+                item["plain"] = by_pos.get(i)
+                if isinstance(item.get("flag"), dict):
+                    item["flag"] = {**item["flag"], "plain": item["plain"]}  # copy: the flag may be shared repo state
+    return out
+
+
 @app.post("/score")
 def score(body: ScoreIn, user=Depends(current_user)):
-    f = repo().match(body.text)
+    return _metered("/score", lambda: _score(body.text), body)
+
+
+def _score(text: str):
+    trace.meta(0, text)
+    f = repo().match(text)
+    trace.outcome(0, f)
     if f is None:
         return {"matched": False, "message": "No known clause pattern matched this text closely enough."}
     return _format_flag(f)
@@ -93,12 +255,12 @@ def score(body: ScoreIn, user=Depends(current_user)):
 
 @app.post("/analyze")
 def analyze(body: ScoreIn, user=Depends(current_user)):
-    return repo().analyze(body.text)
+    return _metered("/analyze", lambda: repo().analyze(body.text), body)
 
 
 @app.post("/specialists")
 def specialists(body: ScoreIn, user=Depends(current_user)):
-    return repo().specialists(body.text)
+    return _metered("/specialists", lambda: repo().specialists(body.text), body)
 
 
 @app.post("/defects")
@@ -145,20 +307,20 @@ def _act(id: int, status: str, edit: dict | None = None):
 
 
 @app.post("/review/{id}/approve")
-def approve(id: int, user=Depends(current_user)):
+def approve(id: int, user=Depends(require_write_auth)):
     return _act(id, "approved")
 
 
 @app.post("/review/{id}/reject")
-def reject(id: int, user=Depends(current_user)):
+def reject(id: int, user=Depends(require_write_auth)):
     return _act(id, "rejected")
 
 
 @app.post("/review/{id}/edit")
-def edit(id: int, body: EditIn, user=Depends(current_user)):
+def edit(id: int, body: EditIn, user=Depends(require_write_auth)):
     return _act(id, "edited", body.model_dump(exclude_none=True))
 
 
 @app.post("/review/{id}/reopen")
-def reopen(id: int, user=Depends(current_user)):
+def reopen(id: int, user=Depends(require_write_auth)):
     return _act(id, "proposed")

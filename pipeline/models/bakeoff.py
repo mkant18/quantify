@@ -257,7 +257,7 @@ def main(argv=None):
         try:
             r = run(n, a.limit, triples, a.norm)
         except BackendUnavailable as e:
-            print(f"SKIP {n}: {e}")
+            print(f"SKIP {n}: {type(e).__name__}")
             continue
         (OUT / f"{n}{'-norm' if a.norm else ''}{'-limit' + str(a.limit) if a.limit else ''}.json").write_text(json.dumps(r, indent=1), encoding="utf-8")
         print(json.dumps(r))

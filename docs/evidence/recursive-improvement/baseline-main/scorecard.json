@@ -1,0 +1,111 @@
+{
+ "phase": "1 (free offline baseline)",
+ "date": "2026-12-04",
+ "commit": "f6beb004bfc341d42141e69137edaac0b8828177",
+ "commit_note": "origin/main tip (git ls-remote). Run from worktree HEAD 3a4a2c4, which adds only the plan document.",
+ "repo": "postgres",
+ "paid_calls": 0,
+ "provider_keys_in_env": false,
+ "embed_api_url_set": false,
+ "pytest": {
+  "passed": 399,
+  "failed": 1,
+  "errors": 0,
+  "skipped": 0,
+  "failed_tests": [
+   "pipeline/tests/test_pipeline_unit.py::test_bundled_model_types_a_liability_cap_clause"
+  ],
+  "failure_note": "api/models/legal-bert-cuad-int8/model.onnx is gitignored and has not been exported on this machine; not a code regression."
+ },
+ "verify_package": {
+  "files_hash_checked": 143,
+  "contracts": 510,
+  "scope": "retained package consistency, not legal truth"
+ },
+ "self_test": {
+  "repo": "postgres",
+  "positive_total": 12,
+  "pg_top1_correct": 12,
+  "pg_top1_accuracy": 1.0,
+  "mem_top1_accuracy": 1.0,
+  "abstain_correct": 4,
+  "abstain_total": 4,
+  "cross_model_verified": 0,
+  "graph_summary": {
+   "type": 7,
+   "family": 166,
+   "contract": 510,
+   "dispute": 49
+  },
+  "graph_dangling_edges": 0,
+  "review_summary": {
+   "proposed": 18,
+   "approved": 0,
+   "rejected": 0,
+   "edited": 0
+  },
+  "low_margin_cases": 4,
+  "embedding_path": "local Qwen/Qwen3-Embedding-0.6B (code default), offline",
+  "type_model": "local legal-bert-base-cuad full precision",
+  "cross_model_note": "0 verified is expected: no TYPESAFE_API_KEY, so every match is single_model."
+ },
+ "bakeoff_type": {
+  "n_train": 7227,
+  "n_test": 1799,
+  "all-34": {
+   "family, cut 0.6 + guard (current)": 0.473,
+   "family, no cut": 0.6009,
+   "kNN k=10 over train clauses": 0.7021,
+   "legal-bert": 0.7977,
+   "roberta-large": 0.8088
+  },
+  "demo-7": {
+   "family, cut 0.6 + guard (current)": {
+    "right": 0.861,
+    "in_scope_right": 0.4943,
+    "in_scope_abstain": 0.3655,
+    "out_of_scope_false_flag": 0.022
+   },
+   "legal-bert": {
+    "right": 0.8999,
+    "in_scope_right": 0.7701,
+    "in_scope_abstain": 0.1402,
+    "out_of_scope_false_flag": 0.0587
+   },
+   "roberta-large": {
+    "right": 0.9055,
+    "in_scope_right": 0.7793,
+    "in_scope_abstain": 0.1448,
+    "out_of_scope_false_flag": 0.0543
+   }
+  },
+  "note": "Family and kNN arms recomputed here from fresh local embeddings. Classifier arms (legal-bert, roberta-large, jev, scaledown, laya) reuse predictions saved 2026-12-02; not rerun. The cut sweep is tuned on test."
+ },
+ "database": {
+  "container": "infra-db-1",
+  "migrations_applied_through": "0009_run_trace.sql",
+  "repo_migrations_through": "0010_litigation_evidence_rls.sql",
+  "clause_pattern": 166,
+  "clause_instance": 71251,
+  "estimate": 957,
+  "pattern_version": 1,
+  "rows_unchanged_by_run": "run_trace, spend_event, attribution and schema count identical before and after"
+ },
+ "settings": {
+  "MATCH_MIN_SIM": 0.6,
+  "FLOOR_SIM": 0.4,
+  "PATTERN_VERSION": 1,
+  "HF_HUB_OFFLINE": 1
+ },
+ "limits": [
+  "Self-test is 12 positives and 4 unrelated sentences written during development; it is a regression check, not accuracy.",
+  "Estimates in the database are fitted to synthetic outcomes.",
+  "The defect detector and the 1,560-case benchmark are not on main, so nothing here measures them."
+ ],
+ "files": [
+  "self-test.json",
+  "type-cuad.json",
+  "type-cuad-summary.txt",
+  "pytest-tail.txt"
+ ]
+}

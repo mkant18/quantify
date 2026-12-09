@@ -177,7 +177,12 @@ def test_heading_keeps_operative_sentence_and_fallback_keeps_types(monkeypatch):
     assert PgRepo._strip_heading("3. Limitation of Liability. Vendor liability is capped.") == "Vendor liability is capped."
     monkeypatch.setattr(main, "_repo", MemoryRepo())
     client = TestClient(main.app)
-    assert not client.post("/score", json={"text": "Customer may terminate for convenience without cause."}).json()["matched"]
+    # The memory fallback keeps the keyword-matched type, never borrows another type's similarity, and
+    # labels its outcomes as invented rather than presenting them as retrieved statistics.
+    fallback = client.post("/score", json={"text": "Customer may terminate for convenience without cause."}).json()
+    assert fallback["matched"] and fallback["clause_type"] == "Termination For Convenience"
+    assert fallback["matching_method"] == "keyword" and "similarity" not in fallback
+    assert fallback["model_run"] == "SYNTHETIC-fallback" and "invented" in fallback["explanation"]
     assert client.post("/score", json={"text": "Supplier shall use best efforts."}).json()["clause_type"] == "efforts"
 
 

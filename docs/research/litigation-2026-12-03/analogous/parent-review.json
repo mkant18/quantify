@@ -1,0 +1,134 @@
+{
+  "wood-v-duff-gordon-1917": {
+    "disposition": "publish",
+    "checked_at": "2026-12-03",
+    "source_observation": "Parent read official NY reporter opinion at pages90-92: exclusive endorsement/design agency, half profits, implied reasonable efforts; pleading demurrer reversed, not breach damages. Compared exact two stored Adams endorsement clauses. Direct HTTPX retrieval403; web official text readable. No payment claim.",
+    "overrides": {
+      "docket": null,
+      "citation": "222 N.Y. 88 (1917)",
+      "judicial_language": [
+        {
+          "quote": "The implication of a promise here finds support in many circumstances.",
+          "source_url": "https://www.nycourts.gov/reporter/archives/wood_lucy.htm",
+          "locator": "222 N.Y. at91"
+        }
+      ]
+    }
+  },
+  "truck-rent-a-center-v-puritan-farms-1977": {
+    "disposition": "publish",
+    "checked_at": "2026-12-03",
+    "source_observation": "Parent read judicial opinion reproduction paras1-15, actual lease formula and affirmation. Para7 expressly awards88677.60, para13 comparison says92341.79 without reconciliation. Do not infer payment or sum amounts. Clause60215 read: delay1percent/28days rather than lease termination less rerental. Public judicial text via OpenJurist, not official court hosting.",
+    "overrides": {
+      "docket": null,
+      "citation": "41 N.Y.2d 420 (1977)"
+    }
+  },
+  "jmd-holding-v-congress-financial-2005": {
+    "disposition": "publish",
+    "checked_at": "2026-12-03",
+    "source_observation": "Parent read official bound NY Reports pp373,376-386 (PDF436,439-449).600000charged fee, lower1098090.41judgment modified; borrower failed prima facie penalty showing, case remitted. Fee is not liability cap; root relabels termination_fee. Clause60047 shares lending-linked early-termination percentage but payor/trigger/collateral differ. No final net payment verified.",
+    "overrides": {
+      "docket": null,
+      "citation": "4 N.Y.3d 373 (2005)"
+    }
+  },
+  "meso-scale-roche-reverse-triangular-merger": {
+    "disposition": "publish",
+    "checked_at": "2026-12-03",
+    "source_observation": "Parent read official revised Chancery opinion cover, pp2,35-49, and compared full107/60053expressmerger-controlclause. CountI summaryjudgment forRoche; CountII ambiguous license remainedpending in thisopinion. Explicitchangeofcontrolwordingdiff material. OfficialPDFdownloaded200/fulltextretained.",
+    "overrides": {
+      "revision_date": "2013-03-08"
+    }
+  },
+  "cincom-novelis-software-license-merger": {
+    "disposition": "publish",
+    "checked_at": "2026-12-03",
+    "source_observation": "Parent read official SixthCircuitopinion pp1-4, transfer discussion andfullretainedtext; samecomputer differentlicenseeaftermerger. Crucial p3-4courtapprovedstipulateddamages459530 onAug2,2007; affirmancefinaljudgmentbutnoactualpaymentproven. Originalworkeromittedamount; rootrequiredcorrection. Clause60051 consentbyoperationoflawcompared, additionalchangeofcontroldefinitionlimitsanalogy.",
+    "overrides": {}
+  },
+  "kimble-marvel-post-patent-royalties": {
+    "disposition": "withhold",
+    "checked_at": "2026-12-03",
+    "source_observation": "Withhold all proposed edges: post-termination royalty-bearing patent/know-how clause60190does not establish post-patent-expiry royalty accrual; all-clause scout found no closer explicit provision. Root read official majority pp449-454/465, corrected Reporter syllabus quote.500000is approximate earlier contract consideration, not current recovery. Research/source retained.",
+    "overrides": {}
+  },
+  "kamco-supply-v-on-the-right-track-2017": {
+    "disposition": "publish",
+    "checked_at": "2026-12-03",
+    "source_observation": "Parent read official NY decision at149AD3d283-286: conduct and no timely reservation produced prospective waiver. Exact60350annualminimum/notice shares mechanism; remove60352separatecurewindow because not adjudicated. Inventory return47709.92is not damages. Further appellate history not established.",
+    "overrides": {}
+  },
+  "landsman-packing-v-continental-can-1989": {
+    "disposition": "publish",
+    "checked_at": "2026-12-03",
+    "source_observation": "Parent read full judicial reproduction, paras5-14,23-28 and remand. Exact60466shipment-based warranty comparison sound, with software/media and period differences.500490direct/5332500consequential and8710remittitur are historical vacated figures, not paid. Separate26672.20rent/parts judgment not attributed to warranty.",
+    "overrides": {}
+  },
+  "sommer-v-federal-signal-1992": {
+    "disposition": "publish",
+    "checked_at": "2026-12-03",
+    "source_observation": "Parent read authored Kaye opinion through sectionIII and contribution discussion. Gross-negligence exception60379is specific; onlytriableissue, no liability/paymentfinding. Source sectionIII says Holmes urged55.50cap;250is onlyone branch of lesser-of formula. Both are contract limits, not awards.",
+    "overrides": {}
+  },
+  "metropolitan-life-v-noble-lowndes-1994": {
+    "disposition": "publish",
+    "checked_at": "2026-12-03",
+    "source_observation": "Parent read full judicial reproduction paras3-21: consequential-damage exclusion enforced despite economically motivated intentional nonperformance.3961000historicalverdict reduced to204000plusinterest/costs andaffirmed; paymentunknown. Accept60014lostprofits exclusion; remove60015genericrollingaggregatecap.",
+    "overrides": {}
+  },
+  "ppg-guardian-patent-license-statutory-merger": {
+    "disposition": "publish",
+    "checked_at": "2026-12-03",
+    "source_observation": "Parent read judicial reproduction paras9-14,31-40: mergertransfer and separately drafted majority-stock termination condition; reversed/remanded, no finalmoney. Accept59913consent and59914conditionalcontrolchange comparisons; retain patent-versus-trademark and opposite drafting-effect differences. Independent worker01challenge concurs.",
+    "overrides": {}
+  },
+  "vernor-autodesk-software-copy-ownership": {
+    "disposition": "publish",
+    "checked_at": "2026-12-03",
+    "source_observation": "Parent read official opinion pp2,16-18 anddisposition; softwarecopyowner/licensee distinction based onlicense/transfer/use restrictions andtitlecontext. Accept60460specifictransferrestraint with physical-copy/equipment/title differences. Withhold60458baregrant comparator per independent challenge. Vacatur/remand, no money.",
+    "overrides": {}
+  },
+  "mdy-blizzard-license-scope-software-terms": {
+    "disposition": "withhold",
+    "checked_at": "2026-12-03",
+    "source_observation": "Withhold all proposed edges: Cisco transfer/secondhand equipment restrictions are not close enough to adjudicated anti-bot covenant/condition mechanism. Official amended opinion read;6.5m district judgment historical vacated/remanded, not final recovery. Root replaces mandateboilerplate with substantive majority excerpt and records2011amendment.",
+    "overrides": {}
+  },
+  "siga-v-pharmathene-2015": {
+    "disposition": "publish",
+    "checked_at": "2026-12-03",
+    "source_observation": "Parent read official Delaware opinion cover/pp2-4,113mexpectation-damage discussion andaffirmance; SEC2016Form10K PharmAtheneLitigation andbankruptcy sections explicitly report195mjudgment includingprejudgmentinterest and217mcumulativepaid throughNov16,2016includinginterest, fullsatisfaction. Notadditive.64061exclusivegoodfaith license negotiations relevant; different facts/law and detailedtermsheet retained.",
+    "overrides": {}
+  },
+  "rolland-rang-v-valleau-1999": {
+    "disposition": "publish",
+    "checked_at": "2026-12-03",
+    "source_observation": "Parent read entire official two-page unpublishedMichiganopinion: bona fide offer required,30000trialaward affirmed, paymentunknown.62861preciselysharesofferdisclosure/election; remove62862resalewindow not adjudicated.",
+    "overrides": {}
+  },
+  "bloor-v-falstaff-1979": {
+    "disposition": "publish",
+    "checked_at": "2026-12-03",
+    "source_observation": "Parent read judicial reproduction best-efforts breach and lost-royalty methodology. Reject old114/60232genericadvertising split; accept repaired90/59657exclusive promotion reasonable-efforts clause and paired59660referred-sales commission, with best-versus-reasonableefforts and limitedcommissionbase differences. No finalpaymentfigure established.",
+    "overrides": {}
+  },
+  "american-broadcasting-v-wolf-1981": {
+    "disposition": "publish",
+    "checked_at": "2026-12-03",
+    "source_observation": "Parent read judicial reproduction majoritysectionsII-IV: goodfaithnegotiation breached; no postexpiryinjunction, damagesleftopen.151/61158renewal-negotiation comparison qualified by absence of detailedexclusive/firstrefusal framework. Parentfound official Lafarge2010opinion expresslydistinguishingABC; preservecontrastingauthority, no universalenforceabilityclaim.",
+    "overrides": {}
+  },
+  "brown-v-cara-2005": {
+    "disposition": "publish",
+    "checked_at": "2026-12-03",
+    "source_observation": "Parent read judicial reproduction paras43-50 andremand: TypeIIframework bindsgoodfaithnegotiations butnotultimateproject; no finalbreach/damages.192/62450termination-triggeredjointIPnegotiations shares lateragreementmechanism butnotrealestateMOU/facts. Shortenedjudgeexcerpt to exactsubstring.",
+    "overrides": {}
+  },
+  "lafarge-pozament-renewal-negotiations-2010": {
+    "disposition": "publish",
+    "checked_at": "2026-12-03",
+    "source_observation": "Parent discovered/read official uncorrectedNYtrialdecision AnalysisB.2 andconclusion. It rejects barecontinuation promise, expresslydistinguishesABCdetailedframework, and gives independentprocurement/damagesgrounds.151/61158is closerbare-renewalcomparator. Separate764080.12tipping-feeclaim intentionallynotattributedtorenewal.",
+    "overrides": {}
+  }
+}

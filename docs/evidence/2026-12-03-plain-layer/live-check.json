@@ -1,0 +1,349 @@
+{
+ "status": 200,
+ "run_id": "bb973c74-f051-4fea-9463-2e9812990e9f",
+ "spend": {
+  "run_id": "bb973c74-f051-4fea-9463-2e9812990e9f",
+  "cost_usd": 0.00010914,
+  "calls": 5,
+  "by_model": [
+   {
+    "provider": "openrouter",
+    "model": "scaledown/extract",
+    "calls": 1,
+    "input_tokens": 561,
+    "output_tokens": 57,
+    "cost_usd": 0.00002244,
+    "cost_basis": "reported"
+   },
+   {
+    "provider": "typesafe",
+    "model": "jev-1.14.0",
+    "calls": 3,
+    "input_tokens": 2024,
+    "output_tokens": 1186,
+    "cost_usd": 0.00008501,
+    "cost_basis": "list_price"
+   },
+   {
+    "provider": "vercel-ai-gateway",
+    "model": "alibaba/qwen3-embedding-0.6b",
+    "calls": 1,
+    "input_tokens": 169,
+    "output_tokens": 0,
+    "cost_usd": 0.00000169,
+    "cost_basis": "list_price"
+   }
+  ]
+ },
+ "plain_run": null,
+ "total_clauses": 4,
+ "flagged_count": 2,
+ "abstained_count": 2,
+ "key_terms_ok": true,
+ "plain": [
+  {
+   "headline": "Nothing flagged",
+   "confidence": null,
+   "text": "Nothing flagged here. Our first reading of the clause type suggested an exclusivity clause (terms that require a party to deal only with the other party, or bar it from dealing with others), but a second, independent reading disagreed and its wording gave no strong match to real clauses, so we are not flagging it.",
+   "notice": null
+  },
+  {
+   "headline": "Change of control",
+   "confidence": "High",
+   "text": "This looks like a change of control clause (terms that apply when ownership or control of a party changes), and two independent readings of the clause agreed on its type; in tests on public contracts that kind of result was right 89% of the time. Its wording is close to a known group of real clauses.",
+   "notice": "The dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision."
+  },
+  {
+   "headline": "Cap on liability",
+   "confidence": "High",
+   "text": "This looks like a cap on liability clause (terms that limit how much a party can be made to pay if something goes wrong), and two independent readings of the clause agreed on its type; in tests on public contracts that kind of result was right 89% of the time. Its wording is close to a known group of real clauses.",
+   "notice": "The dispute and loss figures for this clause are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision."
+  },
+  {
+   "headline": "Nothing flagged",
+   "confidence": null,
+   "text": "Nothing flagged here. This clause does not closely resemble any of the clause types we track.",
+   "notice": null
+  }
+ ],
+ "trace": {
+  "schema": 1,
+  "run_id": "bb973c74-f051-4fea-9463-2e9812990e9f",
+  "route": "/analyze",
+  "outcome": "ok",
+  "error": null,
+  "contract": {
+   "id": "553a03f6-750a-45fe-b6fc-2700cbbaf432",
+   "part": 1,
+   "parts": 1
+  },
+  "input": {
+   "chars": 734,
+   "sha256": "ca00be4d209375a375dec6c1772a1300c9eb3d1edf8e38850a59e8f3a1d720da"
+  },
+  "models": {
+   "type": null,
+   "embed": null,
+   "crosscheck": "jev-1.14.0",
+   "pattern_version": 1,
+   "estimates_run": null,
+   "deployment": "dpl_5XKv1eSDhxTRipUEsPe835zuAgAS"
+  },
+  "thresholds": {
+   "floor_sim": 0.4,
+   "typical_sim": 0.6,
+   "min_words": 6,
+   "max_crosschecks": 40,
+   "crosscheck_wait_s": 12
+  },
+  "path": "embedding",
+  "fallback_reason": null,
+  "ms_total": 4007,
+  "run_steps": [
+   {
+    "step": "segment",
+    "clauses": 4,
+    "ms": 0
+   },
+   {
+    "step": "embed_batch",
+    "n": 4,
+    "ms": 2010
+   },
+   {
+    "step": "key_terms",
+    "ok": true,
+    "parties": 0,
+    "dates": 1,
+    "amounts": 1,
+    "reason": null
+   }
+  ],
+  "clauses": [
+   {
+    "position": 0,
+    "start": 0,
+    "end": 83,
+    "chars": 82,
+    "words": 15,
+    "sha256": "3b1a6e973f16888df887db70e382a6e1d22bf6ea7fd8cb28f17d1b8def250d6a",
+    "steps": [
+     {
+      "step": "segment",
+      "result": "pass"
+     },
+     {
+      "step": "prefilter_floor",
+      "result": "pass"
+     },
+     {
+      "step": "type_model",
+      "label": "Exclusivity",
+      "score": 0.213,
+      "backend": "encoder:legal-bert-base-cuad",
+      "ms": 90
+     },
+     {
+      "step": "family_match",
+      "result": "pass",
+      "pattern_id": 124,
+      "similarity": 0.455,
+      "margin": 0.001,
+      "ms": 15
+     },
+     {
+      "step": "gate_force_majeure",
+      "result": "pass"
+     },
+     {
+      "step": "gate_typical",
+      "result": "pass",
+      "unusual_wording": true
+     },
+     {
+      "step": "crosscheck",
+      "status": "divergent",
+      "reason": null,
+      "votes": {
+       "jev": "Governing Law"
+      },
+      "held_out_accuracy": 0.453,
+      "ms": 108
+     },
+     {
+      "step": "gate_weak_and_rejected",
+      "result": "abstain",
+      "why": "crosscheck_rejected"
+     }
+    ],
+    "outcome": {
+     "flagged": false,
+     "method": null,
+     "clause_type": null,
+     "pattern_id": null,
+     "unusual_wording": false,
+     "synthetic_outcomes": false,
+     "abstain_reason": "crosscheck_rejected"
+    }
+   },
+   {
+    "position": 1,
+    "start": 83,
+    "end": 517,
+    "chars": 433,
+    "words": 72,
+    "sha256": "e772914b1166adcee7ea235c31a2929cad0c3669d478750ba8316ec3de9ae933",
+    "steps": [
+     {
+      "step": "segment",
+      "result": "pass"
+     },
+     {
+      "step": "prefilter_floor",
+      "result": "pass"
+     },
+     {
+      "step": "type_model",
+      "label": "Change Of Control",
+      "score": 0.918,
+      "backend": "encoder:legal-bert-base-cuad",
+      "ms": 269
+     },
+     {
+      "step": "family_match",
+      "result": "pass",
+      "pattern_id": 154,
+      "similarity": 0.783,
+      "margin": 0.077,
+      "ms": 6
+     },
+     {
+      "step": "gate_force_majeure",
+      "result": "pass"
+     },
+     {
+      "step": "gate_typical",
+      "result": "pass",
+      "unusual_wording": false
+     },
+     {
+      "step": "crosscheck",
+      "status": "verified",
+      "reason": null,
+      "votes": {
+       "jev": "Change Of Control"
+      },
+      "held_out_accuracy": 0.894,
+      "ms": 114
+     },
+     {
+      "step": "gate_weak_and_rejected",
+      "result": "pass"
+     }
+    ],
+    "outcome": {
+     "flagged": true,
+     "method": "embedding",
+     "clause_type": "Change Of Control",
+     "pattern_id": 154,
+     "unusual_wording": false,
+     "synthetic_outcomes": true,
+     "abstain_reason": null
+    }
+   },
+   {
+    "position": 2,
+    "start": 517,
+    "end": 681,
+    "chars": 163,
+    "words": 27,
+    "sha256": "17ff2ddb4859f8ae8b486993a931baf6ee4e24ed4e83641d86dd066d34a9ebec",
+    "steps": [
+     {
+      "step": "segment",
+      "result": "pass"
+     },
+     {
+      "step": "prefilter_floor",
+      "result": "pass"
+     },
+     {
+      "step": "type_model",
+      "label": "Cap On Liability",
+      "score": 0.882,
+      "backend": "encoder:legal-bert-base-cuad",
+      "ms": 106
+     },
+     {
+      "step": "family_match",
+      "result": "pass",
+      "pattern_id": 31,
+      "similarity": 0.786,
+      "margin": 0.022,
+      "ms": 16
+     },
+     {
+      "step": "gate_force_majeure",
+      "result": "pass"
+     },
+     {
+      "step": "gate_typical",
+      "result": "pass",
+      "unusual_wording": false
+     },
+     {
+      "step": "crosscheck",
+      "status": "verified",
+      "reason": null,
+      "votes": {
+       "jev": "Cap On Liability"
+      },
+      "held_out_accuracy": 0.894,
+      "ms": 146
+     },
+     {
+      "step": "gate_weak_and_rejected",
+      "result": "pass"
+     }
+    ],
+    "outcome": {
+     "flagged": true,
+     "method": "embedding",
+     "clause_type": "Cap On Liability",
+     "pattern_id": 31,
+     "unusual_wording": false,
+     "synthetic_outcomes": true,
+     "abstain_reason": null
+    }
+   },
+   {
+    "position": 3,
+    "start": 681,
+    "end": 734,
+    "chars": 53,
+    "words": 8,
+    "sha256": "cab434d66fb10f751f152fdf11081305eff2b022f3760d134a2242fbb9f16824",
+    "steps": [
+     {
+      "step": "segment",
+      "result": "pass"
+     },
+     {
+      "step": "prefilter_floor",
+      "result": "abstain",
+      "why": "below_floor_any_type"
+     }
+    ],
+    "outcome": {
+     "flagged": false,
+     "method": null,
+     "clause_type": null,
+     "pattern_id": null,
+     "unusual_wording": false,
+     "synthetic_outcomes": false,
+     "abstain_reason": "below_floor_any_type"
+    }
+   }
+  ]
+ }
+}

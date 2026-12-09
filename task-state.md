@@ -31,3 +31,18 @@ Original same ledger.cache/contract-eval/budget.sqlite:47 requests,220800 report
 Source-checked synthetic benchmark labels, not lawyer certification. Legal scope is four NY/DE Article2 rules for domestic B2B goods; services/licensing mostly drafting and explicit briefs. Authority matches measure source consistency, not independent research or complete free-form legal reasoning. No retraining, threshold sweep, improvement cycle, deployment or production database writes. Holdout stays unrun until separately authorized evaluation mode.
 
 Read docs/setup/contract-benchmark.md for usage and docs/evidence/contract-benchmark/VERIFY.md for measured outcomes/limits. Historical staging scripts can be stale or contain placeholders; do not rerun them blindly. No outstanding authoring, review, implementation or verification work. No remaining implementation or delivery work. Do not resume model improvement or run holdout automatically; those require a new user instruction.
+
+## Earlier main state (kept on merge): Review, fix and merge PRs 3 and 4
+
+Objective: Review both open Quantify PRs, repair findings, verify combined behavior, merge both into main.
+Constraints: Isolated worktree only; owner checkout/other sessions preserved. Matching rules, provenance, reviewer write gate and Vercel production guard retained. No hosted migrations, paid inference or manual deployment.
+Completed: PR4 repaired, checked and merged at 94ded0ce361c992465eac33dd24f26370d1d0512. Repairs clear stale results, show single fallback banner, refresh lazy trace metadata and remove public exception text. Concurrent test/evidence additions preserved.
+Verified combined: 400 Python tests pass across full run (399 pass, one host-temp setup error) and project-local retry (1 pass), zero skips. Build/lint and three TypeScript checks pass. 143 package hashes/510 identities pass. API: 732 nodes, 1179 edges, 14 exact links, 20 comparison triples/17 judicial-text hashes match. Real graph, analogy, keyboard and mobile browser checks pass with no page errors.
+PR3 fixes: reconcile attributes with main, additive RLS migration 0010 for all three evidence tables, real non-owner-role regression. Migration not applied to hosted/shared local tables. Actual browser graph API connection read-only.
+Evidence: docs/evidence/2026-12-03-prs-3-4-review/REVIEW.md, logs, JSON and screenshots. Source checkout: .worktrees/review-prs-3-4, branch codex/review-pr3.
+Remaining: push reviewed PR3, wait preview check, merge with expected head SHA, confirm both PRs merged and final remote tree equals checked source.
+Next: stage scoped PR3 fixes/evidence, verify staged package hashes, commit and push.
+
+## Merge of main (105 commits) into codex/contract-benchmark
+
+Resolved conflicts: .gitignore keeps both sides' ignores (.worktrees/, benchmarks/contracts/staging/ plus supabase/.temp/ and api/models/). api/main.py and api/repo.py keep main's spend/trace/plain/ONNX/RemoteEmbedder/hosted work plus the branch's POST /defects detector wiring and heading whitelist (extended with `restriction` so main's heading tests still strip it). pipeline/defects.py and pipeline/tests/test_contract_eval.py take main's later detector iterations (per-stage cuts, rule pruning, dedupe, typed-reason confirmation) with the branch's API/self-test tests kept on top. pipeline/link/self_test.py keeps the branch's backend enforcement, --suite drafting entry point and actual-backend/report naming plus main's evaluation_scope and null-unless-Postgres pg metrics. MemoryRepo.match keeps main's later, clearly disclosed synthetic fallback ("SYNTHETIC-fallback", invented outcomes, no borrowed similarity) rather than the branch's abstention, so both sides' endpoint tests stay meaningful.

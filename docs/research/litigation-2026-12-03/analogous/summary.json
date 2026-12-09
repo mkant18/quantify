@@ -1,0 +1,12 @@
+{
+  "cases_evaluated": 19,
+  "published_cases": 17,
+  "published_clause_links": 20,
+  "linked_contracts": 12,
+  "unlinked_contracts_in_this_pass": 498,
+  "withheld_cases": [
+    "kimble-marvel-post-patent-royalties",
+    "mdy-blizzard-license-scope-software-terms"
+  ],
+  "scope": "Specific clause analogies; different agreements and parties; not exhaustive precedent coverage or adjudicated defects."
+}

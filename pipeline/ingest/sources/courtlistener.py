@@ -142,7 +142,7 @@ def stream_records(url: str, family: str, budget: fetch.Budget, max_bytes: int |
                     if len(row) == len(header):
                         yield {f: row[idx[f]] for f in want}
             except csv.Error as e:  # record cut off by the byte cap; anything else must not pass silently
-                print(f"{family}: stopped at a truncated record ({e})", file=sys.stderr, flush=True)
+                print(f"{family}: stopped at a truncated record ({type(e).__name__})", file=sys.stderr, flush=True)
 
 
 def is_match(text: str) -> bool:

@@ -1,13 +1,18 @@
 import { useEffect, useState, type ChangeEvent } from 'react'
 import { BrowserRouter, NavLink, Route, Routes, useSearchParams } from 'react-router-dom'
+import { chunkContract, mergeAnalyses, runParts } from './chunk'
 import {
   CLAUSE_PRESETS,
   MODEL_GUIDE,
   SAMPLE_US_CONTRACT,
   callApi,
+  getReviewToken,
   pct,
+  setReviewToken,
   usd,
   type AnalyzeResponse,
+  type ClauseTrace,
+  type PlainRun,
   type Overview,
   type PatternDetail,
   type PatternSummary,
@@ -16,9 +21,42 @@ import {
   type Score,
   type SpecialistsResponse,
 } from './api'
+import { failureText, PartError, progressText } from './clientPlain'
 import { FlagCard } from './components/FlagCard'
 import { GraphView } from './components/GraphView'
 import { HowToUse } from './components/HowToUse'
+
+// api/plain.py NOTICE, with "for flagged clauses" in place of "for this clause".
+const CONTRACT_NOTICE =
+  'The dispute and loss figures for flagged clauses are made up: we invented them to show how the tool will work, and they are not based on real disputes. Do not rely on them for any decision.'
+
+function FailureBlock({ err, context = 'check' }: { err: unknown; context?: 'check' | 'page' }) {
+  const f = failureText(err, context)
+  return (
+    <div className="error failure" role="alert">
+      <p className="failure-head">{f.headline}</p>
+      <p>{f.text}</p>
+      <p>{f.next}</p>
+      {f.reference && <p className="muted">Reference: {f.reference}</p>}
+    </div>
+  )
+}
+
+function RunBanner({ run }: { run: PlainRun }) {
+  return (
+    <div className="run-banner" role="note">
+      <p className="failure-head">{run.headline}</p>
+      <p>{run.text}</p>
+      {run.next && <p>{run.next}</p>}
+    </div>
+  )
+}
+
+// /score returns one trace for one clause; give it the same shape as a merged clause's trace.
+function singleTrace(res: Score): ClauseTrace | undefined {
+  const c = res.trace?.clauses?.[0]
+  return res.trace && c ? { run_id: res.trace.run_id, part: 1, sha256: c.sha256, steps: c.steps, outcome: c.outcome } : undefined
+}
 
 function DraftAnalyzer() {
   const [mode, setMode] = useState<'single' | 'contract'>('single')
@@ -26,22 +64,26 @@ function DraftAnalyzer() {
   const [loading, setLoading] = useState(false)
   const [res, setRes] = useState<Score | null>(null)
   const [contractRes, setContractRes] = useState<AnalyzeResponse | null>(null)
+  const [progress, setProgress] = useState('')
   const [specRes, setSpecRes] = useState<SpecialistsResponse | null>(null)
   const [loadingSpec, setLoadingSpec] = useState(false)
-  const [err, setErr] = useState('')
+  const [err, setErr] = useState<unknown>(null)
 
   const runSingle = async (override?: string) => {
     const q = override ?? text
     if (!q.trim()) return
     setLoading(true)
-    setErr('')
+    setErr(null)
+    setRes(null)
     setContractRes(null)
+    setProgress(progressText(0, 1))
     try {
       setRes(await callApi<Score>('/score', { text: q }))
     } catch (e) {
-      setErr(String(e))
+      setErr(e)
     } finally {
       setLoading(false)
+      setProgress('')
     }
   }
 
@@ -49,25 +91,38 @@ function DraftAnalyzer() {
     const q = override ?? text
     if (!q.trim()) return
     setLoading(true)
-    setErr('')
+    setErr(null)
     setRes(null)
+    setContractRes(null)
     try {
-      setContractRes(await callApi<AnalyzeResponse>('/analyze', { text: q }))
+      const parts = chunkContract(q)
+      const contract_id = crypto.randomUUID?.() // undefined on a non-secure http origin; the API treats it as optional
+      setProgress(progressText(0, parts.length))
+      const results = await runParts(
+        parts,
+        (part, i) =>
+          callApi<AnalyzeResponse>('/analyze', { text: part, ...(contract_id ? { contract_id } : {}), part: i + 1, parts: parts.length }).catch((e) => {
+            throw new PartError(i + 1, parts.length, e)
+          }),
+        (done) => setProgress(progressText(done, parts.length)),
+      )
+      setContractRes(mergeAnalyses(results))
     } catch (e) {
-      setErr(String(e))
+      setErr(e)
     } finally {
       setLoading(false)
+      setProgress('')
     }
   }
 
   const runSpecialists = async () => {
     if (!text.trim()) return
     setLoadingSpec(true)
-    setErr('')
+    setErr(null)
     try {
       setSpecRes(await callApi<SpecialistsResponse>('/specialists', { text }))
     } catch (e) {
-      setErr(String(e))
+      setErr(e)
     } finally {
       setLoadingSpec(false)
     }
@@ -87,8 +142,8 @@ function DraftAnalyzer() {
     <section>
       <h2>Draft Analyzer</h2>
       <p className="lead">
-        Check a single clause or scan an entire US commercial contract draft against 166 real CUAD wording families
-        using local embeddings. Unrelated clauses abstain honestly instead of forcing a flag.
+        Check a single clause or scan an entire US commercial contract draft against real CUAD wording families.
+        Unrelated clauses abstain honestly instead of forcing a flag.
       </p>
 
       <details className="card" style={{ padding: '0.85rem 1.25rem' }}>
@@ -99,9 +154,9 @@ function DraftAnalyzer() {
           <div className="metric-box">
             <div className="metric-title">1. Check / Analyze full contract (Primary Pipeline)</div>
             <p className="muted" style={{ marginBottom: 0 }}>
-              Uses <code>Qwen3-Embedding-0.6B</code> locally to match your text against clustered CUAD wording
-              families (abstaining if cosine similarity &lt; 0.60), cross-checks with <code>legal-bert-base-cuad</code>,
-              and attaches <code>PyMC</code> dispute-rate &amp; dollar-loss intervals.
+              When local models are available, <code>legal-bert-base-cuad</code> selects the clause type and
+              <code> Qwen3-Embedding-0.6B</code> retrieves a family within that type. The hosted demo uses a
+              labeled keyword fallback when those models are unavailable. All risk and loss figures are synthetic.
             </p>
           </div>
           <div className="metric-box">
@@ -122,7 +177,7 @@ function DraftAnalyzer() {
               type="button"
               aria-pressed={mode === 'single'}
               className={mode === 'single' ? 'active' : ''}
-              onClick={() => { setMode('single'); setContractRes(null); setErr('') }}
+              onClick={() => { setMode('single'); setContractRes(null); setErr(null) }}
             >
               Single clause
             </button>
@@ -130,7 +185,7 @@ function DraftAnalyzer() {
               type="button"
               aria-pressed={mode === 'contract'}
               className={mode === 'contract' ? 'active' : ''}
-              onClick={() => { setMode('contract'); setRes(null); setErr('') }}
+              onClick={() => { setMode('contract'); setRes(null); setErr(null) }}
             >
               Full contract draft
             </button>
@@ -149,7 +204,7 @@ function DraftAnalyzer() {
                 key={p.label}
                 type="button"
                 className="chip"
-                onClick={() => { setText(p.text); setRes(null); setErr('') }}
+                onClick={() => { setText(p.text); setRes(null); setErr(null) }}
               >
                 {p.label}
               </button>
@@ -158,7 +213,7 @@ function DraftAnalyzer() {
             <button
               type="button"
               className="chip"
-              onClick={() => { setText(SAMPLE_US_CONTRACT); setContractRes(null); setErr('') }}
+              onClick={() => { setText(SAMPLE_US_CONTRACT); setContractRes(null); setErr(null) }}
             >
               US Master Services Agreement (5 clauses)
             </button>
@@ -194,40 +249,104 @@ function DraftAnalyzer() {
             {loadingSpec ? 'Running live models…' : 'Run Live Specialist Panel'}
           </button>
           {text && (
-            <button type="button" onClick={() => { setText(''); setRes(null); setContractRes(null); setSpecRes(null); setErr('') }}>
+            <button type="button" onClick={() => { setText(''); setRes(null); setContractRes(null); setSpecRes(null); setErr(null) }}>
               Clear
             </button>
           )}
         </div>
       </div>
 
+      {err != null && <FailureBlock err={err} />}
       <div role="status" aria-live="polite" aria-busy={loading || loadingSpec}>
-        {err && <p className="error">{err}</p>}
-        {mode === 'single' && res && !res.matched && (
-          <article className="flag abstained">
-            <p>{res.message}</p>
-          </article>
-        )}
-        {mode === 'single' && res?.matched && <FlagCard res={res} />}
+        {loading && progress && <p className="muted">{progress}</p>}
+        {mode === 'single' && res?.plain_run && <RunBanner run={res.plain_run} />}
+        {mode === 'single' && res && <FlagCard res={res} trace={singleTrace(res)} />}
 
         {mode === 'contract' && contractRes && (
           <>
+            {contractRes.plain_run && <RunBanner run={contractRes.plain_run} />}
+            <p className="plain-text">
+              We checked {contractRes.total_clauses} {contractRes.total_clauses === 1 ? 'clause' : 'clauses'}. {contractRes.flagged_count} {contractRes.flagged_count === 1 ? 'is' : 'are'} flagged for a closer look and {contractRes.abstained_count} {contractRes.abstained_count === 1 ? 'is' : 'are'} not.
+            </p>
+            {contractRes.flagged_count > 0 && (
+              <p className="plain-text contract-guide">Each flagged clause below shows a confidence level and the reason for it.</p>
+            )}
+            {contractRes.clauses.some((c) => c.plain?.notice) && (
+              <div role="note" className="notice-fake contract-notice">{CONTRACT_NOTICE}</div>
+            )}
             <div className="summary-strip">
               <div className="stat-card">
                 <div className="num">{contractRes.total_clauses}</div>
-                <div className="lbl">Clauses segmented</div>
+                <div className="lbl">Clauses checked</div>
               </div>
               <div className="stat-card">
                 <div className="num">{contractRes.flagged_count}</div>
-                <div className="lbl">Wording families flagged</div>
+                <div className="lbl">Flagged for a closer look</div>
               </div>
               <div className="stat-card">
                 <div className="num">{contractRes.abstained_count}</div>
-                <div className="lbl">Unflagged / abstained</div>
+                <div className="lbl">Not flagged</div>
               </div>
             </div>
+            {contractRes.key_terms && (
+              <div className="card" style={{ marginBottom: '1rem' }}>
+                <h3 style={{ marginTop: 0 }}>Names, dates and amounts</h3>
+                {contractRes.key_terms.ok ? (
+                  <dl className="key-terms">
+                    <dt>Parties</dt>
+                    <dd>{contractRes.key_terms.parties.join('; ') || 'None found'}</dd>
+                    <dt>Dates</dt>
+                    <dd>{contractRes.key_terms.dates.map((d) => (d.kind ? `${d.value} (${d.kind})` : d.value)).join('; ') || 'None found'}</dd>
+                    <dt>Amounts</dt>
+                    <dd>{contractRes.key_terms.amounts.map((a) => a.value).join('; ') || 'None found'}</dd>
+                  </dl>
+                ) : (
+                  <p className="muted">We could not pick out the names, dates and amounts for this contract.</p>
+                )}
+                <p className="muted" style={{ marginBottom: 0 }}>
+                  We only show words that appear exactly as written in your contract.
+                </p>
+              </div>
+            )}
+            <details className="contract-detail">
+              <summary>Show the detail for the whole contract</summary>
+              <div className="detail-strip">
+                <div className="stat-card">
+                  <div className="num">{contractRes.total_clauses}</div>
+                  <div className="lbl">Clauses segmented</div>
+                </div>
+                <div className="stat-card">
+                  <div className="num">{contractRes.flagged_count}</div>
+                  <div className="lbl">Clauses flagged</div>
+                </div>
+                <div className="stat-card">
+                  <div className="num">{contractRes.abstained_count}</div>
+                  <div className="lbl">Unflagged / abstained</div>
+                </div>
+              </div>
+              {contractRes.key_terms && (
+                <div className="card" style={{ marginBottom: '1rem' }}>
+                  <h3 style={{ marginTop: 0 }}>Key terms</h3>
+                  {contractRes.key_terms.ok ? (
+                    <dl className="key-terms">
+                      <dt>Parties</dt>
+                      <dd>{contractRes.key_terms.parties.join('; ') || 'none found verbatim'}</dd>
+                      <dt>Dates</dt>
+                      <dd>{contractRes.key_terms.dates.map((d) => (d.kind ? `${d.value} (${d.kind})` : d.value)).join('; ') || 'none found verbatim'}</dd>
+                      <dt>Amounts</dt>
+                      <dd>{contractRes.key_terms.amounts.map((a) => a.value).join('; ') || 'none found verbatim'}</dd>
+                    </dl>
+                  ) : (
+                    <p className="muted">Key-term extraction was unavailable for this contract.</p>
+                  )}
+                  <p className="muted" style={{ marginBottom: 0 }}>
+                    Extracted by ScaleDown; only terms that appear word for word in the contract are shown.
+                  </p>
+                </div>
+              )}
+            </details>
             {contractRes.clauses.map((c) => (
-              <FlagCard key={c.position} res={c.flag} heading={c.heading ?? `Clause ${c.position + 1}`} />
+              <FlagCard key={c.position} res={c.flag} heading={c.heading ?? `Clause ${c.position + 1}`} trace={c.trace} />
             ))}
           </>
         )}
@@ -372,22 +491,26 @@ function WordingExplorer() {
   }
 
   const [patterns, setPatterns] = useState<PatternSummary[]>([])
+  const [types, setTypes] = useState<string[]>([])
   const [compareIds, setCompareIds] = useState<(number | string)[]>([])
   const [selected, setSelected] = useState<PatternDetail | null>(null)
-  const [err, setErr] = useState('')
+  const [err, setErr] = useState<unknown>(null)
   const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    callApi<Overview>('/overview').then((overview) => setTypes(overview.clause_types.map((t) => t.clause_type)), (e) => setErr(e))
+  }, [])
 
   useEffect(() => {
     let active = true
     const q = clauseType ? `?clause_type=${encodeURIComponent(clauseType)}` : ''
     callApi<PatternSummary[]>(`/patterns${q}`)
-      .then((rows) => { if (active) { setPatterns(rows); setErr('') } })
-      .catch((e) => { if (active) setErr(String(e)) })
+      .then((rows) => { if (active) { setPatterns(rows); setErr(null) } })
+      .catch((e) => { if (active) setErr(e) })
       .finally(() => { if (active) setLoading(false) })
     return () => { active = false }
   }, [clauseType])
 
-  const types = Array.from(new Set(patterns.map((p) => p.clause_type)))
   const toggleCompare = (id: number | string) => {
     setCompareIds((prev) =>
       prev.includes(id) ? prev.filter((x) => x !== id) : prev.length < 2 ? [...prev, id] : [prev[1], id],
@@ -396,7 +519,7 @@ function WordingExplorer() {
 
   const inspectPattern = (id: number | string) => {
     callApi<PatternDetail>(`/patterns/${id}`)
-      .then(setSelected, (e) => setErr(String(e)))
+      .then(setSelected, (e) => setErr(e))
   }
 
   const compared = compareIds
@@ -411,7 +534,7 @@ function WordingExplorer() {
         inspect their underlying SEC-filed contracts, and compare two wordings side-by-side by their dispute rate and exposure intervals.
       </p>
 
-      {err && <p className="error" role="alert">{err}</p>}
+      {err != null && <FailureBlock err={err} context="page" />}
 
       <div className="card">
         <div className="toolbar">
@@ -566,17 +689,23 @@ function ReviewQueue() {
 
   const [items, setItems] = useState<ReviewItem[]>([])
   const [summary, setSummary] = useState<ReviewSummary | null>(null)
-  const [err, setErr] = useState('')
+  const [err, setErr] = useState<unknown>(null)
   const [editErr, setEditErr] = useState('')
   const [lastAction, setLastAction] = useState<{ id: number; dispute: string; action: string } | null>(null)
   const [editing, setEditing] = useState<number | null>(null)
   const [draft, setDraft] = useState('')
   const [roleDraft, setRoleDraft] = useState('primary')
+  const [writeGated, setWriteGated] = useState(false)
+  const [tokenInput, setTokenInput] = useState(() => getReviewToken())
 
   const load = (st = status) => {
-    callApi<ReviewItem[]>(`/review?status=${st}`).then(setItems, (e) => setErr(String(e)))
+    callApi<ReviewItem[]>(`/review?status=${st}`).then(setItems, (e) => setErr(e))
     callApi<ReviewSummary>('/review/summary').then(setSummary, () => {})
   }
+
+  useEffect(() => {
+    callApi<{ write_gated?: boolean }>('/health').then((h) => setWriteGated(Boolean(h.write_gated)), () => {})
+  }, [])
 
   useEffect(() => { load(status) }, [status])
 
@@ -589,11 +718,12 @@ function ReviewQueue() {
     callApi(`/review/${id}/${action}`, body).then(
       () => {
         setEditing(null)
+        setErr(null)
         if (disputeLabel && action !== 'reopen') setLastAction({ id, dispute: disputeLabel, action })
         else if (action === 'reopen') setLastAction(null)
         load(status)
       },
-      (e) => setErr(String(e)),
+      (e) => setErr(e),
     )
   }
 
@@ -601,17 +731,18 @@ function ReviewQueue() {
     <section>
       <h2>Review queue ({items.length} {status === 'proposed' ? 'pending' : status})</h2>
       <p className="lead">
-        Human-in-the-loop verification for AI-proposed links between real <strong>ASBCA contract disputes</strong> and{' '}
-        <strong>contract clauses</strong>. Nothing enters firm-wide risk baselines until a reviewer checks it.
+        Review AI-proposed links between <strong>ASBCA contract disputes</strong> and similarly worded
+        <strong> corpus clauses</strong>. The source contracts were not necessarily involved in the dispute.
+        Review decisions update the graph; displayed risk baselines remain synthetic.
       </p>
 
       <div className="card" style={{ borderLeft: '4px solid var(--accent)', background: 'var(--accent-soft)' }}>
         <h3 style={{ marginTop: 0 }}>What you are being asked to decide</h3>
         <p style={{ marginTop: 0 }}>
           For each item below, an AI model read a real dispute decision and proposed that a specific{' '}
-          <strong>contract clause</strong> played a causal role (<code>primary</code>, <code>contributing</code>,{' '}
-          <code>mentioned</code>, or <code>none</code>) in that dispute. Your decision trains and cleans the underlying
-          contract-to-dispute graph:
+          <strong>similar corpus clause</strong> could help identify the wording at issue (<code>primary</code>, <code>contributing</code>,{' '}
+          <code>mentioned</code>, or <code>none</code>). This is a candidate wording link, not proof that its source contract was litigated.
+          Your decision updates the graph; it does not retrain a model:
         </p>
         <div className="decision-legend">
           <div>
@@ -627,31 +758,55 @@ function ReviewQueue() {
       </div>
 
       <div className="card" style={{ padding: '0.75rem 1rem' }}>
-        <div className="segmented" role="tablist" aria-label="Review status filter">
-          {(['proposed', 'approved', 'rejected', 'edited'] as const).map((st) => (
-            <button
-              key={st}
-              type="button"
-              role="tab"
-              aria-selected={status === st}
-              className={status === st ? 'active' : ''}
-              onClick={() => setStatus(st)}
-            >
-              {st[0].toUpperCase() + st.slice(1)}
-              {summary ? ` (${summary[st] ?? 0})` : ''}
-            </button>
-          ))}
+        <div className="toolbar" style={{ marginBottom: 0 }}>
+          <div className="segmented" role="tablist" aria-label="Review status filter">
+            {(['proposed', 'approved', 'rejected', 'edited'] as const).map((st) => (
+              <button
+                key={st}
+                type="button"
+                role="tab"
+                aria-selected={status === st}
+                className={status === st ? 'active' : ''}
+                onClick={() => setStatus(st)}
+              >
+                {st[0].toUpperCase() + st.slice(1)}
+                {summary ? ` (${summary[st] ?? 0})` : ''}
+              </button>
+            ))}
+          </div>
+          {writeGated && (
+            <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.85rem' }}>
+              <span>Reviewer token:</span>
+              <input
+                type="password"
+                aria-label="Reviewer token"
+                placeholder="Enter token to unlock edits"
+                value={tokenInput}
+                onChange={(e) => {
+                  setTokenInput(e.target.value)
+                  setReviewToken(e.target.value)
+                }}
+                style={{ width: '13rem', padding: '0.25rem 0.5rem' }}
+              />
+              {tokenInput && <span className="badge badge-muted">Token entered</span>}
+            </label>
+          )}
         </div>
+        {writeGated && !tokenInput && (
+          <p className="muted" style={{ margin: '0.5rem 0 0', fontSize: '0.85rem' }}>
+            Read-only preview — browse all proposals and ASBCA decision context freely, or enter the reviewer token above to approve, reject, or edit items.
+          </p>
+        )}
       </div>
 
-      {err && <p className="error" role="alert">{err}</p>}
+      {err != null && <FailureBlock err={err} context="page" />}
       {lastAction && (
         <div className="verification-ok toolbar" role="status" aria-live="polite" style={{ marginBottom: '1rem' }}>
           <span>
             Marked <strong>{lastAction.dispute}</strong> as <strong>{lastAction.action}</strong>.
           </span>
           <button type="button" className="chip" onClick={() => act(lastAction.id, 'reopen')}>
-            Undo (return to pending)
+            Return to pending
           </button>
         </div>
       )}
@@ -678,7 +833,7 @@ function ReviewQueue() {
               <strong>Decision context:</strong> Does{' '}
               <strong>{i.dispute}</strong>
               {i.contract_title ? (
-                <> (linked to <em>{i.contract_title}</em>{i.pattern_label ? ` · ${i.pattern_label}` : ''})</>
+                <> (candidate wording from <em>{i.contract_title}</em>{i.pattern_label ? ` · ${i.pattern_label}` : ''})</>
               ) : null}{' '}
               support attributing a <strong>{i.role}</strong> role to this{' '}
               {i.clause_type ? <strong>{i.clause_type}</strong> : 'contract'} clause?
@@ -757,10 +912,10 @@ function ReviewQueue() {
 
 function FirmBeta() {
   const [ov, setOv] = useState<Overview | null>(null)
-  const [err, setErr] = useState('')
+  const [err, setErr] = useState<unknown>(null)
 
   useEffect(() => {
-    callApi<Overview>('/overview').then(setOv, (e) => setErr(String(e)))
+    callApi<Overview>('/overview').then(setOv, (e) => setErr(e))
   }, [])
 
   return (
@@ -771,7 +926,7 @@ function FirmBeta() {
         training, strict client-confidentiality controls, and Microsoft Word integration.
       </p>
 
-      {err && <p className="error" role="alert">{err}</p>}
+      {err != null && <FailureBlock err={err} context="page" />}
 
       {ov && (
         <>

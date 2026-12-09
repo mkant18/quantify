@@ -1,5 +1,39 @@
-import { useState } from 'react'
-import { callApi, pct, usd, type PatternDetail, type Score } from '../api'
+import { useState, type ReactNode } from 'react'
+import { callApi, pct, usd, type ClauseTrace, type PatternDetail, type Plain, type Score } from '../api'
+import { stepLabel } from '../clientPlain'
+
+// Shown under the made-up-figures notice, never in place of it.
+const PATTERN_NOT_CAUSE = 'The figures show a pattern across contracts, not that this clause causes disputes or losses.'
+
+// Default layer: server-written plain wording, shown as given. Everything else sits one click away in <details>.
+function Layered({ plain, heading, trace, abstained, children }: { plain: Plain; heading?: string | null; trace?: ClauseTrace; abstained?: boolean; children: ReactNode }) {
+  const fp = trace?.sha256?.slice(0, 12)
+  return (
+    <article className={abstained ? 'flag abstained' : 'flag'}>
+      {heading && <p className="muted" style={{ marginTop: 0 }}><strong>{heading}</strong></p>}
+      <div className="plain-head">
+        <p role="heading" aria-level={3} className="plain-headline">{plain.headline}</p>
+        {plain.confidence && <span className="conf-chip">Confidence: {plain.confidence}</span>}
+      </div>
+      <p className="plain-text">{plain.text}</p>
+      {plain.notice && <div role="note" className="notice-fake">{plain.notice}</div>}
+      {plain.notice && <p className="pattern-note">{PATTERN_NOT_CAUSE}</p>}
+      <details className="layer-detail">
+        <summary>Show the detail and how we got here</summary>
+        {children}
+        {trace && trace.steps.length > 0 && (
+          <>
+            <h4>How we got here</h4>
+            <ol className="trace-steps">{trace.steps.map((s, i) => <li key={i}>{stepLabel(s)}</li>)}</ol>
+          </>
+        )}
+        {trace && (
+          <p className="muted">Run reference: {trace.run_id}{fp ? `. Clause fingerprint: ${fp}` : ''}</p>
+        )}
+      </details>
+    </article>
+  )
+}
 
 function IntervalBar({ lo, mid, hi, maxVal }: { lo: number; mid: number; hi: number; maxVal: number }) {
   const scale = Math.max(maxVal, hi * 1.15, 1e-6)
@@ -17,19 +51,24 @@ function IntervalBar({ lo, mid, hi, maxVal }: { lo: number; mid: number; hi: num
 export function FlagCard({
   res,
   heading,
+  trace,
 }: {
   res: Score
   heading?: string | null
+  trace?: ClauseTrace
 }) {
   const [detail, setDetail] = useState<PatternDetail | null>(null)
   const [loadingProv, setLoadingProv] = useState(false)
   const [provErr, setProvErr] = useState('')
+  const plain = res.plain
 
   if (!res.matched || !res.rate) {
+    const msg = <p>{res.message ?? 'No known clause pattern matched this text closely enough.'}</p>
+    if (plain) return <Layered plain={plain} heading={heading} trace={trace} abstained>{msg}</Layered>
     return (
       <article className="flag abstained">
         {heading && <p className="muted"><strong>{heading}</strong></p>}
-        <p>{res.message ?? 'No known clause pattern matched this text closely enough.'}</p>
+        {msg}
       </article>
     )
   }
@@ -52,11 +91,12 @@ export function FlagCard({
     }
   }
 
-  return (
-    <article className="flag">
-      {heading && <p className="muted" style={{ marginTop: 0 }}><strong>Section: {heading}</strong></p>}
+  const body = (
+    <>
       <div className="badge-row">
-        <span className="badge badge-real">REAL WORDING FAMILY (CUAD)</span>
+        <span className={`badge ${res.matching_method === 'embedding' || res.matching_method === 'type_only' ? 'badge-real' : 'badge-synth'}`}>
+          {res.matching_method === 'embedding' ? 'REAL WORDING FAMILY (CUAD)' : res.matching_method === 'type_only' ? 'TYPE ONLY, WORDING NOT COMPARED' : 'KEYWORD MATCH (LAST RESORT)'}
+        </span>
         {res.similarity != null && (
           <span className="badge badge-sim">
             cosine similarity {res.similarity.toFixed(2)}
@@ -66,10 +106,10 @@ export function FlagCard({
         {res.verification && (
           <span className={`badge ${res.verification.status === 'verified' ? 'badge-real' : res.verification.status === 'divergent' ? 'badge-synth' : 'badge-muted'}`}>
             {res.verification.status === 'verified'
-              ? 'Cross-Model Verified'
+              ? 'Legal-BERT and Jev agree'
               : res.verification.status === 'divergent'
-                ? 'Cross-Check Needed'
-                : 'Single-Model Match'}
+                ? 'Jev differs: review'
+                : res.matching_method === 'keyword' ? 'Keyword fallback' : 'Cross-check incomplete'}
           </span>
         )}
         {res.encoder_classification && (
@@ -88,11 +128,11 @@ export function FlagCard({
         <p className="muted" style={{ marginTop: 0 }}>
           Closest wording family, cosine similarity {res.similarity.toFixed(2)}.
           {res.unusual_wording && ' This wording is unlike any known family of its type, so the figures below may not apply.'}
-          </p>
-        )}
-        {res.verification && (
-          <p className="muted">
-            {res.verification.summary}
+        </p>
+      )}
+      {res.verification && (
+        <p className="muted">
+          {res.verification.summary}
         </p>
       )}
       {res.explanation && <p>{res.explanation}</p>}
@@ -234,6 +274,15 @@ export function FlagCard({
         Sources: {res.sources?.disputes} disputes, {res.sources?.contracts} contracts.
         {res.model_run && ` Model run: ${res.model_run}.`}
       </p>
+    </>
+  )
+
+  const head = heading ? `Section: ${heading}` : null
+  if (plain) return <Layered plain={plain} heading={head} trace={trace}>{body}</Layered>
+  return (
+    <article className="flag">
+      {head && <p className="muted" style={{ marginTop: 0 }}><strong>{head}</strong></p>}
+      {body}
     </article>
   )
 }

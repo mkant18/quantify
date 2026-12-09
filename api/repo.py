@@ -6,8 +6,12 @@ import os
 import time
 from copy import deepcopy
 
-from pipeline import config
+from pathlib import Path
+
+from pipeline import config, spend, trace
 from pipeline.extract.parse import split_clauses
+
+_ONNX_DIR = Path(__file__).parent / "models" / "legal-bert-cuad-int8"  # built by pipeline.models.encoder_onnx export
 
 _SAMPLE_FLAG = {  # SYNTHETIC: invented numbers, used only if SYNTHETIC_flags.json is absent
     "pattern_id": "efforts_0", "clause_type": "efforts", "n_contracts": 337, "n_disputes": 104,
@@ -49,6 +53,7 @@ _KEYWORDS = {
     "Non-Compete": ("competes", "not to compete", "non-compete", "noncompete", "directly or indirectly engage"),
     "Exclusivity": ("exclusive", "exclusively", "solely from"),
     "Liquidated Damages": ("liquidated damages", "pre-agreed damages"),
+    "Change Of Control": ("change of control", "change in control"),
     "efforts": ("best efforts", "reasonable efforts", "reasonable endeavours"),
     "indemnity": ("indemnif", "hold harmless"),
     "termination": ("terminat",),
@@ -60,7 +65,7 @@ def _format_flag(f: dict) -> dict:
         "matched": True,
         "pattern_id": f["pattern_id"],
         "clause_type": f["clause_type"],
-        **{k: f[k] for k in ("pattern_label", "similarity", "margin", "exemplar", "explanation", "model_run", "alternatives", "encoder_classification", "verification", "unusual_wording") if k in f},
+        **{k: f[k] for k in ("pattern_label", "similarity", "margin", "exemplar", "explanation", "model_run", "alternatives", "encoder_classification", "verification", "unusual_wording", "matching_method") if k in f},
         "rate": {
             "per_contract_year": f["rate_per_contract_year"],
             "interval_90": f["rate_interval_90"],
@@ -96,9 +101,12 @@ def _model_inventory() -> list[dict]:
     cuad_bert = config.DATA_DIR / "derived" / "models" / "legal-bert-base-cuad"
     cuad_rob = config.DATA_DIR / "derived" / "models" / "roberta-large-cuad"
     laya_dir = config.DATA_DIR / "hf_cache" / "hub" / "models--convaiinnovations--laya"
+    embed_api = bool(os.getenv("EMBED_API_URL"))
+    qwen_status = "active (remote)" if embed_api else ("active" if _cached("Qwen/Qwen3-Embedding-0.6B") else "keyword fallback")
     return [
-        {"id": "qwen3-embed", "name": os.getenv("LOCAL_EMBED_MODEL", "Qwen/Qwen3-Embedding-0.6B"), "role": "Clause embedding & pattern matching", "kind": "local", "status": "active" if _cached("Qwen/Qwen3-Embedding-0.6B") else "missing"},
-        {"id": "legal-bert-cuad", "name": "legal-bert-base-cuad (fine-tuned)", "role": "CUAD clause-type classifier", "kind": "local", "status": "active" if cuad_bert.exists() else "missing"},
+        {"id": "qwen3-embed", "name": os.getenv("LOCAL_EMBED_MODEL", "Qwen/Qwen3-Embedding-0.6B"), "role": "Clause embedding & pattern matching", "kind": "hosted (EMBED_API_URL)" if embed_api else "local", "status": qwen_status},
+        {"id": "legal-bert-cuad", "name": "legal-bert-base-cuad (fine-tuned)", "role": "CUAD clause-type classifier (decides the type)",
+         "kind": "local" if cuad_bert.exists() else "int8 ONNX in the API", "status": "active" if cuad_bert.exists() or (_ONNX_DIR / "model.onnx").exists() else "missing"},
         {"id": "roberta-cuad", "name": "roberta-large-cuad (fine-tuned)", "role": "CUAD clause-type classifier", "kind": "local", "status": "active" if cuad_rob.exists() else "missing"},
         {"id": "jev", "name": f"jev:{os.getenv('JEV_MODEL', 'jev-1.14.0')} (TypeSafe)", "role": "Typed decisions, linking & severity", "kind": "keyed (TYPESAFE_API_KEY)", "status": "active" if config.key("TYPESAFE_API_KEY") else "missing key"},
         {"id": "scaledown-classify", "name": "scaledown/classify-1 (OpenRouter)", "role": "Hosted typed clause classification", "kind": "keyed (OPENROUTER_API_KEY)", "status": "active" if config.key("OPENROUTER_API_KEY") else "missing key"},
@@ -106,6 +114,93 @@ def _model_inventory() -> list[dict]:
         {"id": "laya", "name": "laya-typed-decisions", "role": "Local typed-decision fallback", "kind": "local", "status": "active" if laya_dir.exists() else "missing"},
         {"id": "gliner2", "name": "fastino/gliner2-base-v1", "role": "Local entity extraction (parties/dates)", "kind": "local", "status": "active" if _cached("fastino/gliner2-base-v1") else "missing"},
     ]
+
+
+class RemoteEmbedder:
+    """OpenAI-compatible `/embeddings` client for hosted Qwen3-Embedding-0.6B: Vercel AI Gateway
+    (EMBED_API_URL=https://ai-gateway.vercel.sh/v1, EMBED_MODEL=alibaba/qwen3-embedding-0.6b, auth by the function's OIDC token),
+    DeepInfra, or worker/embed_app.py. Documents are embedded without an instruction prompt, as the stored vectors were."""
+
+    def __init__(self, url: str, token: str | None = None, model: str | None = None):
+        self.url, self.token = url.rstrip("/"), token
+        self.model = model or os.getenv("EMBED_MODEL", "alibaba/qwen3-embedding-0.6b")
+
+    def embed(self, texts: list[str], kind: str = "doc"):
+        import httpx
+        import numpy as np
+
+        token = self.token or os.getenv("AI_GATEWAY_API_KEY") or os.getenv("VERCEL_OIDC_TOKEN")
+        headers = {"Authorization": f"Bearer {token}"} if token else {}
+        r = httpx.post(f"{self.url}/embeddings", json={"model": self.model, "input": list(texts)}, headers=headers, timeout=20)
+        r.raise_for_status()
+        spend.record("vercel-ai-gateway" if "ai-gateway.vercel.sh" in self.url else self.url.split("/")[2], self.model, r.json().get("usage"))
+        rows = sorted(r.json()["data"], key=lambda d: d["index"])
+        arr = np.asarray([d["embedding"] for d in rows], dtype=np.float32)
+        if arr.shape != (len(texts), 1024):  # the stored vectors are 1024-d Qwen3; anything else would match nonsense
+            raise ValueError(f"embedding service returned shape {arr.shape}, expected ({len(texts)}, 1024)")
+        return arr / np.clip(np.linalg.norm(arr, axis=1, keepdims=True), 1e-12, None)
+
+
+_MAX_CROSSCHECKS = 40
+_MIN_WORDS = 6  # segments under this are headings or section numbers
+_JEV_WAIT_S = 12  # seconds to wait for the Jev cross-check
+
+
+def _trace_crosscheck(v: dict | None, ms: int | None) -> None:
+    """Record the cross-check from its verification dict, so it works when a test stubs `_corroborate`."""
+    v = v if isinstance(v, dict) else {}
+    trace.step("crosscheck", status=v.get("status"), reason=v.get("reason"), votes=v.get("votes") or {},
+               held_out_accuracy=v.get("held_out_accuracy"), ms=ms)
+
+
+def _trace_weak(m: dict | None) -> bool:
+    rejected = _weak_and_rejected(m)
+    trace.step("gate_weak_and_rejected", **({"result": "abstain", "why": "crosscheck_rejected"} if rejected else {"result": "pass"}))
+    return rejected
+
+
+def _unavailable(stage: str, msg: str, cause: BaseException | None = None) -> "ModelUnavailable":
+    err = ModelUnavailable(msg)
+    err.__cause__ = cause
+    trace.fail(stage, err)
+    return err
+
+
+def _weak_and_rejected(m: dict | None) -> bool:
+    """A flag on weak wording evidence (type only, or cosine below the typical cut) abstains when Jev answers and rejects
+    Legal-BERT's type (decision 44; until then Jev and ScaleDown both had to reject). Type only, on held-out CUAD (demo scope), this cuts wrong-type flags from 9.0% to 3.7%
+    and out-of-scope flags from 5.9% to 3.3%, at the cost of in-scope recall 0.770 -> 0.685. The 0.4 floor alone let a plain
+    "Term ... between Acme and Beta" line through as Exclusivity (cosine 0.46, Legal-BERT 21%). A check that failed, timed
+    out or was skipped is not a rejection, so the flag stays, marked "Cross-check incomplete"."""
+    if not m or not (m.get("matching_method") == "type_only" or m.get("unusual_wording")):
+        return False
+    v = m.get("verification")
+    return bool(v) and v.get("agree") == 0
+
+
+_PAID_CALLS: list[float] = []
+
+
+def _paid_call_allowed(limit_per_minute: int = 600) -> bool:
+    """shortcut: per-instance limit on paid specialist calls; a provider-side monthly cap is the real ceiling."""
+    now = time.time()
+    _PAID_CALLS[:] = [t for t in _PAID_CALLS if now - t < 60]
+    if len(_PAID_CALLS) >= limit_per_minute:
+        return False
+    _PAID_CALLS.append(now)
+    return True
+
+
+class EmbeddingCreditOut(RuntimeError):
+    """The hosted embedding service refused for lack of prepaid credit (HTTP 402)."""
+
+
+class ModelUnavailable(RuntimeError):
+    """A configured hosted model failed; the API answers 503 instead of guessing a clause type."""
+
+
+# Measured on the 1,799 held-out CUAD spans (34 types): share right for the Legal-BERT type, by agreement with Jev.
+_AGREEMENT_ACCURACY = {"jev_agrees": 0.894, "jev_differs": 0.453}  # held-out CUAD, 1,799 spans; Jev agrees on 78%
 
 
 class MemoryRepo:
@@ -119,22 +214,43 @@ class MemoryRepo:
         return self._flags
 
     def match(self, text: str) -> dict | None:
-        """No-DB fallback: only a SYNTHETIC flag of the actual matched type."""
+        """No-DB fallback: keyword match to a SYNTHETIC flag of the type, or a clearly disclosed synthetic fallback template."""
+        trace.set_run(path="memory_keyword", fallback_reason="no_estimates")
         t = text.lower()
         for ctype, words in _KEYWORDS.items():
             if any(w in t for w in words):
+                trace.step("keyword_match", result="pass", clause_type=ctype)
                 found = next((f for f in self._flags if f["clause_type"] == ctype), None)
                 if found:
                     return found
-                return None
+                base = deepcopy(_SAMPLE_FLAG)
+                base.update({
+                    "pattern_id": f"{ctype.lower().replace(' ', '_')}_0",
+                    "clause_type": ctype,
+                    "pattern_label": f"{ctype}: wording family (synthetic fallback)",
+                    "matching_method": "keyword",
+                    "model_run": "SYNTHETIC-fallback",
+                    "explanation": "Keyword-only demo result with invented outcomes; no wording family was retrieved.",
+                    "verification": {
+                        "status": "single_model",
+                        "summary": "Keyword fallback match (Postgres offline).",
+                    },
+                })
+                return base
+        trace.step("keyword_match", result="abstain", why="no_keyword")
         return None
 
     def analyze(self, text: str) -> dict:
-        clauses = split_clauses(text)
+        with trace.run_timed("segment") as seg:
+            clauses = split_clauses(text)
+            seg["clauses"] = len(clauses)
         out = []
         flagged = 0
-        for c in clauses:
-            m = self.match(c["text"])
+        for i, c in enumerate(clauses):
+            trace.meta(i, c["text"], c["start"], c["end"])
+            with trace.clause(i):
+                m = self.match(c["text"])
+            trace.outcome(i, m)
             if m:
                 flagged += 1
                 flag = _format_flag(m)
@@ -153,6 +269,24 @@ class MemoryRepo:
             "abstained_count": len(out) - flagged,
             "clauses": out,
         }
+
+    def trace_context(self) -> dict:
+        """Models and thresholds for the trace header: the in-memory demo loads no model."""
+        first = self._flags[0] if self._flags else {}
+        return {"models": {"type": None, "embed": None, "crosscheck": None, "pattern_version": 0,
+                           "estimates_run": first.get("model_run"),
+                           "deployment": os.getenv("VERCEL_DEPLOYMENT_ID") or os.getenv("VERCEL_URL") or "local"},
+                "thresholds": {"floor_sim": None, "typical_sim": None, "min_words": None, "max_crosschecks": None,
+                               "crosscheck_wait_s": None}}
+
+    def log_spend(self, run) -> None:  # the in-memory demo makes no paid calls
+        pass
+
+    def log_trace(self, record) -> None:
+        pass
+
+    def spend_cap_reached(self) -> bool:
+        return False
 
     def specialists(self, text: str) -> dict:
         return {
@@ -261,7 +395,7 @@ class PgRepo(MemoryRepo):
         super().__init__()
         self.conn, self._embedder = conn, embedder
         self.version = int(os.getenv("PATTERN_VERSION", "1"))
-        self._est = None
+        self._est, self._est_at, self._lookups = None, 0.0, {}
         self._encoder = None
         self._roberta_encoder = None
         self._gliner = None
@@ -269,19 +403,84 @@ class PgRepo(MemoryRepo):
 
     def _get_embedder(self):
         if self._embedder is None:
-            from pipeline.models.embed import get_embedder
-            self._embedder = get_embedder(os.getenv("LOCAL_EMBED_MODEL", "qwen3-0.6b"))
-        return self._embedder
+            embed_url = os.getenv("EMBED_API_URL")
+            if embed_url:
+                self._embedder = RemoteEmbedder(embed_url, os.getenv("EMBED_API_TOKEN"))
+            else:
+                try:
+                    from pipeline.models.embed import get_embedder
+                    self._embedder = get_embedder(os.getenv("LOCAL_EMBED_MODEL", "qwen3-0.6b"))
+                except Exception:
+                    self._embedder = False
+        return self._embedder or None
 
     def _get_encoder(self):
+        """Fine-tuned Legal-BERT: full precision when the local weights exist, else the int8 ONNX copy bundled with the API
+        (agrees with full precision on 97.4% of held-out CUAD spans; accuracy 0.795 against 0.798)."""
         if self._encoder is None:
             d = config.DATA_DIR / "derived" / "models" / "legal-bert-base-cuad"
             if d.exists():
                 from pipeline.models.encoder_cls import EncoderClassifier
                 self._encoder = EncoderClassifier(d)
+            elif (_ONNX_DIR / "model.onnx").exists():
+                try:
+                    from pipeline.models.encoder_onnx import OnnxEncoderClassifier
+                    self._encoder = OnnxEncoderClassifier(_ONNX_DIR)
+                except Exception as e:  # bundled but broken: never fall back to an untyped match
+                    raise _unavailable("type_model", f"Legal-BERT ONNX failed to load: {e}", e) from e
+            elif os.getenv("VERCEL"):
+                raise _unavailable("type_model", "the Legal-BERT ONNX model was not bundled with this deployment")
             else:
                 self._encoder = False
         return self._encoder or None
+
+    @staticmethod
+    def _embed(emb, texts):
+        try:
+            with trace.run_timed("embed_batch", n=len(texts)):
+                return emb.embed(texts)
+        except Exception as e:
+            # AI Gateway answers 402 when prepaid credit or a budget runs out: drop to the labelled type-only path, never 503.
+            if getattr(getattr(e, "response", None), "status_code", None) == 402:
+                raise EmbeddingCreditOut(str(e)) from e
+            raise _unavailable("embedding", f"embedding service failed: {e}", e) from e
+
+    def _type_labels(self) -> list[str]:
+        enc = self._get_encoder()
+        return list(getattr(enc, "labels", None) or enc.model.config.label2id)
+
+    def _corroborate(self, text: str, label: str) -> dict:
+        """Ask Jev the same 34-label question Legal-BERT answered. Jev does not change the type (Legal-BERT is right more often
+        when they differ); its agreement says how far to trust it. ScaleDown tags key terms but is not a correctness check
+        (decision 44): on held-out CUAD the weak-wording rule does as well with Jev alone."""
+        from concurrent.futures import wait
+        from pipeline.models.systemone import SystemOneClassifier, get_client
+        if self.spend_cap_reached():
+            return {"status": "single_model", "votes": {}, "reason": "spend_cap", "summary": f"Legal-BERT typed this {label}. Cross-check skipped: monthly spend cap reached."}
+        labels, body = self._type_labels(), self._strip_heading(text)
+        if not _paid_call_allowed():
+            return {"status": "single_model", "votes": {}, "reason": "rate_limit", "summary": f"Legal-BERT typed this {label}. Cross-check skipped: rate limit reached."}
+        pool = ThreadPoolExecutor(max_workers=1)
+        fut = pool.submit(spend.carry(lambda: SystemOneClassifier(get_client("jev")).classify(body, labels)))
+        wait([fut], timeout=_JEV_WAIT_S)
+        pool.shutdown(wait=False, cancel_futures=True)
+        try:
+            vote = fut.result(timeout=0)["label"]
+        except Exception as e:
+            logging.getLogger(__name__).warning("jev corroboration failed: %s (run %s)", type(e).__name__, getattr(spend._RUN.get(), "id", None))
+            return {"status": "single_model", "votes": {}, "reason": "no_answer", "summary": f"Legal-BERT typed this {label}. Cross-check incomplete (Jev did not answer)."}
+        agree = vote == label
+        acc = _AGREEMENT_ACCURACY["jev_agrees" if agree else "jev_differs"]
+        summary = (f"Legal-BERT and Jev both typed this {label}: on held-out CUAD clauses Legal-BERT was right {acc:.0%} of the time when Jev agreed."
+                   if agree else f"Legal-BERT typed this {label}; Jev says {vote}. When Jev differs, Legal-BERT was right {acc:.0%} of the time on held-out CUAD clauses.")
+        return {"status": "verified" if agree else "divergent", "votes": {"jev": vote}, "agree": int(agree), "held_out_accuracy": acc, "summary": summary}
+
+    def _crosscheck(self, text: str, label: str) -> dict:
+        """`_corroborate`, timed, with the outcome recorded as a trace step."""
+        t0 = time.perf_counter()
+        v = self._corroborate(text, label)
+        _trace_crosscheck(v, int((time.perf_counter() - t0) * 1000))
+        return v
 
     def _get_roberta_encoder(self):
         if self._roberta_encoder is None:
@@ -313,14 +512,26 @@ class PgRepo(MemoryRepo):
 
     def _estimates(self) -> dict[int, dict]:
         from pipeline.stats import estimates
-        if self._est is None:
-            self._est = estimates.read(self.conn, self.version)
+        # Re-read after 60 s: a serverless instance can outlive a re-export (on 2026-12-03 one served 153 families for minutes).
+        if self._est is None or time.time() - self._est_at > 60:
+            self._est, self._est_at = estimates.read(self.conn, self.version), time.time()
+            self._lookups = {}  # per-type family lookups below depend only on the data, so they refresh with it
         return self._est
+
+    def _cached(self, key, fn):
+        """Memoise a pure lookup until the next estimate refresh (a 250-clause contract made ~700 identical queries)."""
+        self._estimates()
+        if key not in self._lookups:
+            self._lookups[key] = fn()
+        return self._lookups[key]
 
     def flags(self):
         return list(self._estimates().values()) or super().flags()
 
     def _alternatives_for(self, clause_type: str, exclude_id: int, limit: int = 3) -> list[dict]:
+        return self._cached(("alt", clause_type, exclude_id, limit), lambda: self._alternatives_query(clause_type, exclude_id, limit))
+
+    def _alternatives_query(self, clause_type: str, exclude_id: int, limit: int) -> list[dict]:
         rows = self.conn.execute(
             """SELECT p.pattern_id, p.label, count(m.clause_instance_id) AS n
                FROM clause_pattern p
@@ -357,37 +568,55 @@ class PgRepo(MemoryRepo):
         heading = match.group(1).strip().casefold()
         headings = {"limitation of liability", "limitations of liability", "liability", "indemnification",
                     "confidentiality", "termination", "termination for convenience", "term and renewal",
-                    "non-compete", "exclusivity", "liquidated damages", "change of control", "force majeure",
-                    "governing law", "notices", "payment", "fees", "warranties", "dispute resolution"}
+                    "non-compete", "restriction", "exclusivity", "liquidated damages", "change of control",
+                    "force majeure", "governing law", "notices", "payment", "fees", "warranties", "dispute resolution"}
         return (text[match.end():] or text) if heading in headings else text
 
     def _classify_encoder(self, text: str) -> dict | None:
         enc = self._get_encoder()
         if not enc:
             return None
-        res = enc.classify(self._strip_heading(text))  # all CUAD labels, including out-of-scope types
-        return {"label": res["label"], "score": round(res["score"], 3), "backend": res["backend"]}
+        with trace.timed("type_model") as d:
+            try:
+                res = enc.classify(self._strip_heading(text))  # all CUAD labels, including out-of-scope types
+            except Exception as e:
+                raise _unavailable("type_model", f"Legal-BERT failed: {e}", e) from e
+            out = {"label": res["label"], "score": round(res["score"], 3), "backend": res["backend"]}
+            d.update(out)
+        return out
 
-    def _match_vec(self, text: str, vec) -> dict | None:
+    def _match_vec(self, text: str, vec, corroborate: bool = True) -> dict | None:
         from pipeline.link import patterns
         from pipeline.models.explain import TemplateExplainer
         typical = float(os.getenv("MATCH_MIN_SIM", patterns.MIN_SIM))
         enc_cls = self._classify_encoder(text)
-        if enc_cls:
-            # The encoder decides the type (decision 39: 0.78 of in-scope held-out clauses right, against 0.49 for the nearest
-            # family); the family only supplies the exemplar and statistics. A type with no families abstains.
-            m = patterns.match(self.conn, vec, self.version, min_sim=patterns.FLOOR_SIM, clause_type=enc_cls["label"])
-        else:  # no encoder weights: nearest family of any type, above the cut
-            m = patterns.match(self.conn, vec, self.version, min_sim=typical)
+        with trace.timed("family_match") as d:
+            if enc_cls:
+                # The encoder decides the type (decision 39: 0.78 of in-scope held-out clauses right, against 0.49 for the nearest
+                # family); the family only supplies the exemplar and statistics. A type with no families abstains.
+                m = patterns.match(self.conn, vec, self.version, min_sim=patterns.FLOOR_SIM, clause_type=enc_cls["label"])
+            else:  # no encoder weights: nearest family of any type, above the cut
+                m = patterns.match(self.conn, vec, self.version, min_sim=typical)
+            if m:
+                mg = m.get("margin")
+                d.update(result="pass", pattern_id=m["pattern_id"], similarity=round(m["similarity"], 3), margin=None if mg is None else float(mg))
+            else:
+                d.update(result="abstain", why="no_family_of_type_at_floor" if enc_cls else "no_family_above_cut")
         f = m and self._estimates().get(m["pattern_id"])
         if not f:
+            if m:
+                trace.step("gate_estimate", result="abstain", why="no_estimate")
             return None
         # Guard against Force Majeure boilerplate falsely matching Cap On Liability ("neither party shall be liable for delay...")
         low = text.lower()
-        if m["clause_type"] == "Cap On Liability" and (
+        guarded = m["clause_type"] == "Cap On Liability" and (
             "force majeure" in low or "beyond its reasonable control" in low or "beyond the reasonable control" in low
-        ) and not any(k in low for k in ("fees paid", "aggregate liability", "maximum liability", "shall not exceed")):
+        ) and not any(k in low for k in ("fees paid", "aggregate liability", "maximum liability", "shall not exceed"))
+        trace.step("gate_force_majeure", **({"result": "abstain", "why": "force_majeure_guard"} if guarded else {"result": "pass"}))
+        if guarded:
             return None
+        unusual = m["similarity"] < typical
+        trace.step("gate_typical", result="pass", unusual_wording=bool(unusual))
         out = {
             **f,
             "pattern_label": m["label"],
@@ -396,14 +625,14 @@ class PgRepo(MemoryRepo):
             "exemplar": m["exemplar"],
             "explanation": TemplateExplainer().explain(text, m["exemplar"] or "")["text"],
             "alternatives": self._alternatives_for(m["clause_type"], m["pattern_id"], limit=2),
-            "unusual_wording": m["similarity"] < typical,  # right type, but no family is close: statistics may not apply
+            "unusual_wording": unusual,  # right type, but no family is close: statistics may not apply
+            "matching_method": "embedding",
         }
         if enc_cls:
             out["encoder_classification"] = enc_cls
-            out["verification"] = {
-                "status": "single_model",
-                "summary": f"Legal-BERT classified this as {enc_cls['label']} ({enc_cls['score']:.0%}); Qwen selected a wording family within that type. This is not an independent cross-check.",
-            }
+            out["verification"] = self._crosscheck(text, enc_cls["label"]) if corroborate else None
+            if corroborate and _trace_weak(out):  # analyze() cross-checks later and applies the same rule
+                return None
         else:
             out["verification"] = {
                 "status": "single_model",
@@ -411,28 +640,194 @@ class PgRepo(MemoryRepo):
             }
         return out
 
+
+    def _match_typed(self, text: str, corroborate: bool = True) -> dict | None:
+        """No embedding service: Legal-BERT decides the type (Jev corroborates); the family shown is the largest of
+        that type. No similarity is reported, because no wording was compared. Without Legal-BERT, last resort: keywords."""
+        enc_cls = self._classify_encoder(text)
+        if not enc_cls:
+            trace.set_run(path="keyword")
+            m = self._match_keyword(text)
+            trace.step("keyword_match", **({"result": "pass", "clause_type": m.get("clause_type")} if m else {"result": "abstain", "why": "no_keyword"}))
+            return m
+        trace.set_run(path="type_only")
+        m = self._match_keyword(text, ctype=enc_cls["label"])
+        if not m:
+            trace.step("family_pick", result="abstain", why="no_family_of_type")
+            return None
+        trace.step("family_pick", result="pass", pattern_id=m.get("pattern_id"))
+        verification = self._crosscheck(text, enc_cls["label"]) if corroborate else None
+        out = {**m, "matching_method": "type_only", "unusual_wording": False, "encoder_classification": enc_cls, "verification": verification,
+               "explanation": f"Legal-BERT typed this {enc_cls['label']}. Wording was not compared (embedding service off, out of credit or over the monthly spend cap), so the "
+                              "family shown is the largest of that type and its synthetic figures do not measure this draft."}
+        return None if corroborate and _trace_weak(out) else out  # analyze() cross-checks later and applies the same rule
+
+    def _match_keyword(self, text: str, ctype: str | None = None) -> dict | None:
+        t = text.lower()
+        matched_ctype = ctype or next((ct for ct, words in _KEYWORDS.items() if any(w in t for w in words)), None)
+        if not matched_ctype:
+            return None
+        row = self._cached(("largest", matched_ctype), lambda: self.conn.execute(
+            """SELECT p.pattern_id, p.label, p.clause_type,
+                      (SELECT c.text FROM clause_pattern_member cm
+                       JOIN clause_instance c ON c.id = cm.clause_instance_id
+                       WHERE cm.pattern_id = p.pattern_id AND cm.pattern_version = p.version
+                       ORDER BY cm.similarity DESC LIMIT 1) AS exemplar
+               FROM clause_pattern p
+               LEFT JOIN clause_pattern_member m ON m.pattern_id = p.pattern_id AND m.pattern_version = p.version
+               WHERE p.version = %s AND p.clause_type = %s
+               GROUP BY p.pattern_id, p.label, p.clause_type, p.version
+               ORDER BY count(m.clause_instance_id) DESC, p.pattern_id LIMIT 1""",
+            (self.version, matched_ctype),
+        ).fetchone())
+        if not row:
+            return None
+        pid, label, ctype, exemplar = row
+        f = self._estimates().get(pid)
+        if not f:
+            return None
+        return {
+            **f,
+            "pattern_label": label,
+            "matching_method": "keyword",
+            "unusual_wording": True,
+            "verification": {"status": "single_model", "summary": "Keyword-only type match; vector and encoder models were unavailable. This is a representative family, not a measured wording match."},
+            "exemplar": exemplar,
+            "explanation": "Keywords suggest this clause type. The displayed family is the largest of that type; its synthetic figures do not measure this draft.",
+            "alternatives": self._alternatives_for(ctype, pid, limit=2),
+        }
+
     def match(self, text):
         if not self._estimates():
             return super().match(text)
+        emb = self._paid_embedder()
+        if not emb:
+            trace.set_run(fallback_reason=self._no_embedder_reason())
+            return self._match_typed(text)
         from pipeline.link import patterns
-        vec = self._get_embedder().embed([patterns.normalise(text)])[0]
+        try:
+            vec = self._embed(emb, [patterns.normalise(text)])[0]
+        except EmbeddingCreditOut:
+            trace.set_run(fallback_reason="credit_out_402")
+            return self._match_typed(text)
+        trace.set_run(path="embedding")
         return self._match_vec(text, vec)
+
+    def _no_embedder_reason(self) -> str:
+        """Why `_paid_embedder` returned None: the spend cap removed a hosted embedder, or none is configured."""
+        return "spend_cap" if isinstance(self._get_embedder(), RemoteEmbedder) else "no_embedder"
+
+    def trace_context(self) -> dict:
+        """Models and thresholds for the trace header, from state already loaded (no model load, no query, no URLs or keys)."""
+        from pipeline.link import patterns
+        dep = os.getenv("VERCEL_DEPLOYMENT_ID") or os.getenv("VERCEL_URL") or "local"
+        enc, emb = self._encoder, self._embedder
+        name = getattr(enc, "name", None) if enc else None
+        est = self._est if isinstance(self._est, dict) else {}
+        run = next((f.get("model_run") for f in est.values() if isinstance(f, dict) and f.get("model_run")), None)
+        try:
+            typical = float(os.getenv("MATCH_MIN_SIM", patterns.MIN_SIM))
+        except ValueError:
+            typical = None
+        return {"models": {"type": f"encoder:{name}" if isinstance(name, str) else None,
+                           "embed": (getattr(emb, "model", None) if isinstance(emb, RemoteEmbedder)
+                                     else os.getenv("LOCAL_EMBED_MODEL", "qwen3-0.6b") if emb else None),
+                           "crosscheck": os.getenv("JEV_MODEL", "jev-1.14.0"), "pattern_version": self.version,
+                           "estimates_run": run, "deployment": dep},
+                "thresholds": {"floor_sim": patterns.FLOOR_SIM, "typical_sim": typical, "min_words": _MIN_WORDS,
+                               "max_crosschecks": _MAX_CROSSCHECKS, "crosscheck_wait_s": _JEV_WAIT_S}}
 
     def analyze(self, text: str) -> dict:
         if not self._estimates():
             return super().analyze(text)
-        from pipeline.link import patterns
-        clauses = split_clauses(text)
+        with trace.run_timed("segment") as seg:
+            clauses = split_clauses(text)
+            seg["clauses"] = len(clauses)
         if not clauses:
             return {"total_clauses": 0, "flagged_count": 0, "abstained_count": 0, "clauses": []}
-        vecs = self._get_embedder().embed([patterns.normalise(c["text"]) for c in clauses])
+        pool = ThreadPoolExecutor(max_workers=6)
+        try:
+            return self._analyze(text, clauses, pool)
+        finally:
+            pool.shutdown(wait=False, cancel_futures=True)
+
+    def _analyze(self, text: str, clauses: list[dict], pool) -> dict:
+        from concurrent.futures import TimeoutError as FutureTimeout
+        from pipeline.link import patterns
+        terms = None if self.spend_cap_reached() else pool.submit(spend.carry(self._key_terms), text)  # one ScaleDown call for the whole contract, in parallel with matching
+        emb = self._paid_embedder()
+        if not emb:
+            trace.set_run(fallback_reason=self._no_embedder_reason())
+        # Segments under 6 words are headings or bare section numbers ("12."); Legal-BERT typed 6 of 240 such fragments as a
+        # flaggable type in a long test contract. Skipping them also saves CPU.
+        real = [len(c["text"].split()) >= _MIN_WORDS for c in clauses]
+        idx = [i for i, ok in enumerate(real) if ok]
+        for i, (c, ok) in enumerate(zip(clauses, real)):
+            trace.meta(i, c["text"], c["start"], c["end"])
+            with trace.clause(i):
+                trace.step("segment", **({"result": "pass"} if ok else {"result": "abstain", "why": "too_short"}))
+        if emb:
+            try:
+                vecs = self._embed(emb, [patterns.normalise(clauses[i]["text"]) for i in idx]) if idx else []
+                trace.set_run(path="embedding")
+            except EmbeddingCreditOut:
+                trace.set_run(fallback_reason="credit_out_402")
+                emb = None
+        if not emb:
+            matches = []
+            for i, (c, ok) in enumerate(zip(clauses, real)):
+                with trace.clause(i):
+                    matches.append(self._match_typed(c["text"], corroborate=False) if ok else None)
+        else:
+            matches = [None] * len(clauses)
+            for i, v in zip(idx, vecs):
+                with trace.clause(i):
+                    # Below the floor for every family means below it within any type: abstain without running Legal-BERT.
+                    if patterns.match(self.conn, v, self.version, min_sim=patterns.FLOOR_SIM) is not None:
+                        trace.step("prefilter_floor", result="pass")
+                        matches[i] = self._match_vec(clauses[i]["text"], v, corroborate=False)
+                    else:
+                        trace.step("prefilter_floor", result="abstain", why="below_floor_any_type")
+        typed = [(c, m) for c, m in zip(clauses, matches) if m and m.get("encoder_classification")]
+        for c, m in typed[_MAX_CROSSCHECKS:]:  # spend guardrail on paid specialist calls per contract
+            m["verification"] = {"status": "single_model", "reason": "over_limit", "summary": f"Cross-check skipped: only the first {_MAX_CROSSCHECKS} flagged clauses are cross-checked."}
+            with trace.clause(c["position"]):
+                _trace_crosscheck(m["verification"], None)
+        typed = typed[:_MAX_CROSSCHECKS]
+
+        def check(cm):
+            with trace.clause(cm[0]["position"]):  # set here: the worker thread has its own copy of the context
+                return self._crosscheck(cm[0]["text"], cm[1]["encoder_classification"]["label"])
+        checks = pool.map(spend.carry(check), typed)
+        for (_, m), v in zip(typed, checks):
+            m["verification"] = v
+        unconfirmed = {}
+        for i, m in enumerate(matches):
+            if m and m.get("encoder_classification"):
+                with trace.clause(i):
+                    if _trace_weak(m):
+                        unconfirmed[i] = m["matching_method"]
+            elif _weak_and_rejected(m):
+                unconfirmed[i] = m["matching_method"]
+        matches = [None if i in unconfirmed else m for i, m in enumerate(matches)]
+        try:
+            key_terms = terms.result(timeout=15) if terms else {"ok": False, "backend": "scaledown-extract", "parties": [], "dates": [], "amounts": []}
+            kt_reason = None if terms else "spend_cap"
+        except FutureTimeout:
+            key_terms = {"ok": False, "backend": "scaledown-extract", "parties": [], "dates": [], "amounts": []}
+            kt_reason = "timeout"
+        trace.run_step("key_terms", ok=bool(key_terms.get("ok")), parties=len(key_terms.get("parties") or []), dates=len(key_terms.get("dates") or []),
+                       amounts=len(key_terms.get("amounts") or []), reason=kt_reason)
         out = []
         flagged = 0
-        for c, vec in zip(clauses, vecs):
-            m = self._match_vec(c["text"], vec)
+        for i, (c, m) in enumerate(zip(clauses, matches)):
+            trace.outcome(i, m)
             if m:
                 flagged += 1
                 flag = _format_flag(m)
+            elif i in unconfirmed:
+                why = "wording was not compared" if unconfirmed[i] == "type_only" else "the wording gave no strong match"
+                flag = {"matched": False, "message": f"Not flagged: Jev rejected Legal-BERT's clause type, and {why}."}
             else:
                 flag = {"matched": False, "message": "No known clause pattern matched this text closely enough."}
             out.append({
@@ -447,7 +842,36 @@ class PgRepo(MemoryRepo):
             "flagged_count": flagged,
             "abstained_count": len(out) - flagged,
             "clauses": out,
+            "key_terms": key_terms,
         }
+
+    @staticmethod
+    def _key_terms(text: str) -> dict:
+        """Parties, dates and amounts from ScaleDown extract; only terms found verbatim in the contract are kept."""
+        try:
+            from pipeline.models.extract_local import ScaleDownExtractor
+            r = ScaleDownExtractor().extract(text[:60000])  # shortcut: first 60k characters only; chunk if contracts run longer
+        except Exception as e:
+            logging.getLogger(__name__).warning("ScaleDown extract failed: %s (run %s)", type(e).__name__, getattr(spend._RUN.get(), "id", None))
+            return {"ok": False, "backend": "scaledown-extract", "parties": [], "dates": [], "amounts": []}
+        return {"ok": bool(r.get("valid_json")), "backend": r["backend"],
+                "parties": [p for p, ok in zip(r["parties"], r["parties_verbatim"]) if ok],
+                "dates": [d for d in r["dates"] if d.get("verbatim")],
+                "amounts": [a for a in r["amounts"] if a.get("in_source")]}
+
+    def log_spend(self, run) -> None:
+        spend.write(self.conn, run)
+
+    def log_trace(self, record) -> None:
+        trace.write(self.conn, record)
+
+    def spend_cap_reached(self) -> bool:
+        """Hard monthly cap on all metered spend (SPEND_CAP_USD, default $10): past it, paid calls are skipped and labelled."""
+        return spend.month_to_date(self.conn) >= spend.CAP_USD
+
+    def _paid_embedder(self):
+        emb = self._get_embedder()
+        return None if isinstance(emb, RemoteEmbedder) and self.spend_cap_reached() else emb
 
     def specialists(self, text: str) -> dict:
         """Run all available live specialist models (Jev, ScaleDown Classify & Extract, Laya, Legal-BERT, GLiNER2) on `text`."""
@@ -456,6 +880,14 @@ class PgRepo(MemoryRepo):
         from pipeline.models.extract_local import ScaleDownExtractor
 
         labels = [*DEMO_TYPES, "Other / Unrelated"]
+        capped = self.spend_cap_reached()
+
+        def paid(fn):
+            def go():
+                if capped:
+                    raise RuntimeError("skipped: monthly spend cap reached")
+                return fn()
+            return go
 
         def run_cls(fn):
             t0 = time.time()
@@ -463,7 +895,7 @@ class PgRepo(MemoryRepo):
                 r = fn()
                 return {**r, "ok": True, "seconds": round(time.time() - t0, 2)}
             except Exception as e:
-                return {"ok": False, "error": str(e), "seconds": round(time.time() - t0, 2)}
+                return {"ok": False, "error": type(e).__name__, "seconds": round(time.time() - t0, 2)}
 
         def run_ext(name, fn):
             t0 = time.time()
@@ -471,7 +903,7 @@ class PgRepo(MemoryRepo):
                 r = fn()
                 return {**r, "ok": True, "seconds": round(time.time() - t0, 2)}
             except Exception as e:
-                return {"backend": name, "ok": False, "error": str(e), "seconds": round(time.time() - t0, 2)}
+                return {"backend": name, "ok": False, "error": type(e).__name__, "seconds": round(time.time() - t0, 2)}
 
         def cls_jev():
             return SystemOneClassifier(get_client("jev")).classify(text, labels)
@@ -506,24 +938,34 @@ class PgRepo(MemoryRepo):
                 raise RuntimeError("GLiNER2 weights not available")
             return g.extract(text)
 
-        with ThreadPoolExecutor(max_workers=4) as pool:
-            f_jev = pool.submit(run_cls, cls_jev)
-            f_sd_c = pool.submit(run_cls, cls_sd)
-            f_sd_e = pool.submit(run_ext, "scaledown-extract", ext_sd)
-            # Local PyTorch models run sequentially on the main/single thread to avoid CUDA contention
-            enc_res = run_cls(cls_enc)
-            rob_res = run_cls(cls_rob)
-            laya_res = run_cls(cls_laya)
-            gliner_res = run_ext("gliner2", ext_gliner)
+        from concurrent.futures import wait
+
+        pool = ThreadPoolExecutor(max_workers=4)
+        f_jev = pool.submit(spend.carry(run_cls), paid(cls_jev))
+        f_sd_c = pool.submit(spend.carry(run_cls), paid(cls_sd))
+        f_sd_e = pool.submit(spend.carry(run_ext), "scaledown-extract", paid(ext_sd))
+        # Local PyTorch models run sequentially on the main/single thread to avoid CUDA contention
+        enc_res = run_cls(cls_enc)
+        rob_res = run_cls(cls_rob)
+        laya_res = run_cls(cls_laya)
+        gliner_res = run_ext("gliner2", ext_gliner)
+
+        wait([f_jev, f_sd_c, f_sd_e], timeout=18)
+        pool.shutdown(wait=False, cancel_futures=True)
+
+        def _take(fut, default):
+            if fut.done():
+                return fut.result()
+            return {**default, "ok": False, "error": "Timed out (>18s)", "seconds": 18.0}
 
         classifications = [
-            {"model": "jev:jev-1.14.0", **f_jev.result()},
-            {"model": "scaledown-classify:scaledown/classify-1", **f_sd_c.result()},
+            {"model": "jev:jev-1.14.0", **_take(f_jev, {})},
+            {"model": "scaledown-classify:scaledown/classify-1", **_take(f_sd_c, {})},
             {"model": "encoder:legal-bert-base-cuad", **enc_res},
             {"model": "encoder:roberta-large-cuad", **rob_res},
             {"model": "laya:laya-typed-decisions", **laya_res},
         ]
-        extractions = [f_sd_e.result(), gliner_res]
+        extractions = [_take(f_sd_e, {"backend": "scaledown-extract"}), gliner_res]
 
         ok_cls = [c for c in classifications if c.get("ok") and c.get("label")]
         votes: dict[str, int] = {}
@@ -637,11 +1079,19 @@ class PgRepo(MemoryRepo):
         alts = [x for x in pats if x["clause_type"] == p["clause_type"] and x["pattern_id"] != pid][:5]
         return {"pattern": p, "members": members, "alternatives": alts}
 
+    def _corpus_stats(self) -> dict[str, object]:
+        try:
+            rows = self.conn.execute("SELECT key, value FROM corpus_stats").fetchall()
+            return {k: v for k, v in rows}
+        except Exception:
+            return {}
+
     def graph(self) -> dict:
         g = super().graph()
         fams = {n["id"] for n in g["nodes"] if n["kind"] == "family"}
         if not self._estimates():
-            return g
+            from .litigation import enrich_graph
+            return enrich_graph(self.conn, g)
         # One edge per (family, contract): how many of the contract's clauses sit in the family.
         seen = set()
         for pid, cid, title, ext, law, src, corpus, n, sim in self.conn.execute(
@@ -659,8 +1109,7 @@ class PgRepo(MemoryRepo):
                                    "source": src, "is_corpus": corpus})
             g["edges"].append({"source": f"f:{pid}", "target": f"c:{cid}", "kind": "member", "clauses": n,
                                "similarity": round(float(sim), 3)})
-        # A dispute links to the wording family its model-proposed clause belongs to, never to the contract:
-        # the clause is a corpus look-alike, the contract itself was not litigated (dispute_contract is empty).
+        # Wording-similarity proposals remain distinct from independently checked actual-contract litigation.
         seen, pairs = set(), set()
         for did, docket, forum, pid, status, role, conf, ev, judge in self.conn.execute(
                 """SELECT d.id, d.docket, d.forum, m.pattern_id, a.status, a.role, a.confidence, a.evidence_text, a.judge_type
@@ -678,15 +1127,20 @@ class PgRepo(MemoryRepo):
                 g["nodes"].append({"id": f"d:{did}", "kind": "dispute", "label": docket, "forum": forum})
             g["edges"].append({"source": f"d:{did}", "target": f"f:{pid}", "kind": "attribution", "status": status,
                                "role": role, "confidence": conf, "judge": judge, "evidence": (ev or "")[:300]})
-        g["meta"]["disputes_total"] = self.conn.execute("SELECT count(*) FROM dispute").fetchone()[0]
-        return g
+        # The hosted database holds only a subset of disputes; corpus_stats carries the full-corpus count.
+        g["meta"]["disputes_total"] = ((self._corpus_stats().get("counts") or {}).get("disputes")
+                                        or self.conn.execute("SELECT count(*) FROM dispute").fetchone()[0])
+        from .litigation import enrich_graph
+        return enrich_graph(self.conn, g)
 
     def overview(self) -> dict:
         from pipeline.link import patterns
-        c_cnt = self.conn.execute("SELECT count(*) FROM contract").fetchone()[0]
-        cl_cnt = self.conn.execute("SELECT count(*) FROM clause_instance").fetchone()[0]
+        stats = self._corpus_stats()
+        sc = stats.get("counts") or {}
+        c_cnt = sc.get("contracts") or self.conn.execute("SELECT count(*) FROM contract").fetchone()[0]
+        cl_cnt = sc.get("clauses") or self.conn.execute("SELECT count(*) FROM clause_instance").fetchone()[0]
         p_cnt = self.conn.execute("SELECT count(*) FROM clause_pattern WHERE version = %s", (self.version,)).fetchone()[0]
-        d_cnt = self.conn.execute("SELECT count(*) FROM dispute").fetchone()[0]
+        d_cnt = sc.get("disputes") or self.conn.execute("SELECT count(*) FROM dispute").fetchone()[0]
         a_rows = self.conn.execute("SELECT status, count(*) FROM attribution GROUP BY status").fetchall()
         by_status = {r[0]: r[1] for r in a_rows}
         sev_cnt = self.conn.execute("SELECT count(DISTINCT dispute_id) FROM dispute_severity").fetchone()[0]
@@ -698,10 +1152,14 @@ class PgRepo(MemoryRepo):
                GROUP BY p.clause_type ORDER BY count(m.clause_instance_id) DESC""",
             (self.version,),
         ).fetchall()
-        forum_rows = self.conn.execute(
-            """SELECT CASE WHEN forum LIKE 'D:%' THEN 'FJC Federal District Courts' ELSE forum END AS grp, count(*)
-               FROM dispute GROUP BY grp ORDER BY count(*) DESC LIMIT 10"""
-        ).fetchall()
+        if stats.get("dispute_forums"):
+            forums = stats["dispute_forums"]
+        else:
+            forum_rows = self.conn.execute(
+                """SELECT CASE WHEN forum LIKE 'D:%' THEN 'FJC Federal District Courts' ELSE forum END AS grp, count(*)
+                   FROM dispute GROUP BY grp ORDER BY count(*) DESC LIMIT 10"""
+            ).fetchall()
+            forums = [{"forum": r[0], "count": r[1]} for r in forum_rows]
         return {
             "repo": self.name,
             "embed_model": os.getenv("LOCAL_EMBED_MODEL", "Qwen/Qwen3-Embedding-0.6B"),
@@ -717,7 +1175,7 @@ class PgRepo(MemoryRepo):
                 "severity_scored": sev_cnt,
             },
             "clause_types": [{"clause_type": r[0], "pattern_count": r[1], "clause_count": r[2]} for r in ct_rows],
-            "dispute_forums": [{"forum": r[0], "count": r[1]} for r in forum_rows],
+            "dispute_forums": forums,
             "models": _model_inventory(),
         }
 
@@ -727,7 +1185,7 @@ class PgRepo(MemoryRepo):
               FROM attribution a JOIN dispute d ON d.id = a.dispute_id
               LEFT JOIN clause_instance c ON c.id = a.clause_instance_id
               LEFT JOIN contract ct ON ct.id = c.contract_id
-              LEFT JOIN clause_pattern_member m ON m.clause_instance_id = c.id AND m.pattern_version = 1
+              LEFT JOIN clause_pattern_member m ON m.clause_instance_id = c.id AND m.pattern_version = %s
               LEFT JOIN clause_pattern cp ON cp.pattern_id = m.pattern_id AND cp.version = m.pattern_version
               LEFT JOIN LATERAL (SELECT band, confidence, model FROM dispute_severity WHERE dispute_id = a.dispute_id
                                  ORDER BY id DESC LIMIT 1) s ON true"""
@@ -736,9 +1194,9 @@ class PgRepo(MemoryRepo):
     def review(self, status="proposed"):
         from pipeline.link.severity import LABELS, MIN_CONF
         if status == "all":
-            rows = self.conn.execute(self._SEL + " ORDER BY a.id").fetchall()
+            rows = self.conn.execute(self._SEL + " ORDER BY a.id", (self.version,)).fetchall()
         else:
-            rows = self.conn.execute(self._SEL + " WHERE a.status = %s ORDER BY a.id", (status,)).fetchall()
+            rows = self.conn.execute(self._SEL + " WHERE a.status = %s ORDER BY a.id", (self.version, status)).fetchall()
         return [{
             **dict(zip(self._KEYS, r)),
             "severity_band": None if r[9] is None else LABELS[r[9]],
@@ -773,7 +1231,7 @@ class PgRepo(MemoryRepo):
 def get_repo():
     try:
         import psycopg
-        return PgRepo(psycopg.connect(config.DATABASE_URL, connect_timeout=2, autocommit=True))  # reads never hold a transaction open
+        return PgRepo(psycopg.connect(config.DATABASE_URL, connect_timeout=5, autocommit=True, prepare_threshold=None))  # reads never hold a transaction open
     except Exception as e:  # no DB: run on SYNTHETIC seed; /health reports which repo is live
-        logging.getLogger(__name__).warning("Postgres unavailable (%s); using in-memory SYNTHETIC repo", e)
+        logging.getLogger(__name__).warning("Postgres unavailable (%s); using in-memory SYNTHETIC repo", type(e).__name__)
         return MemoryRepo()

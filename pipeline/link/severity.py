@@ -85,7 +85,7 @@ if __name__ == "__main__":
     try:
         client = get_client(a.backend)
     except BackendUnavailable as e:
-        raise SystemExit(f"{a.backend}: skipped: {e}")
+        raise SystemExit(f"{a.backend}: skipped: {type(e).__name__}")
     with connect() as conn:
         if a.proposed:
             ids = [r[0] for r in conn.execute("SELECT DISTINCT dispute_id FROM attribution WHERE status = 'proposed'").fetchall()]

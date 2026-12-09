@@ -26,6 +26,8 @@ const check = async text => {
 try {
   await page.goto(`${API}/health`)
   await expect(page.locator('body')).toContainText('"repo":"postgres"')
+  const health = await (await page.request.get(`${API}/health`)).json()
+  const hosted = health.embeddings === 'hosted' || API.startsWith('http://localhost')  // without hosted embeddings: type only, no cosine
   await shot(page, 'api-health-postgres')
 
   // The test clause is flagged as Change Of Control, not Non-Compete, and the encoder badge agrees.
@@ -36,6 +38,8 @@ try {
   await expect(status).not.toContainText('Non-Compete')
   await expect(status).toContainText('legal-bert-base-cuad: Change Of Control')
   await expect(status).toContainText('Model run: SYNTHETIC-outcomes:')
+  if (!API.startsWith('http://localhost')) await expect(status).toContainText('Legal-BERT and Jev agree')
+  await expect(status).toContainText(hosted ? 'cosine similarity' : 'TYPE ONLY, WORDING NOT COMPARED')
   await shot(page, 'test-clause-flagged-change-of-control')
 
   // A clause of a type with no wording families (Anti-Assignment) abstains, although its nearest family is above the 0.6 cut.
@@ -51,11 +55,13 @@ try {
   await shot(page, 'cap-clause-still-flags')
 
   // Classifier-first (decision 39): the right type with no close family is flagged and marked, not dropped.
-  await check('Should a third party take over the Vendor, the Client is free to bring this contract to an end.')
-  await expect(status.locator('h3')).toContainText('Flag: Change Of Control: wording family', { timeout: 90000 })
-  await expect(status).toContainText('UNUSUAL WORDING')
-  await expect(status).toContainText('unlike any known family of its type')
-  await shot(page, 'unusual-wording-marked')
+  if (hosted) {
+    await check('Should a third party take over the Vendor, the Client is free to bring this contract to an end.')
+    await expect(status.locator('h3')).toContainText('Flag: Change Of Control: wording family', { timeout: 90000 })
+    await expect(status).toContainText('UNUSUAL WORDING')
+    await expect(status).toContainText('unlike any known family of its type')
+    await shot(page, 'unusual-wording-marked')
+  }
 
   // Text that is not a contract clause still abstains.
   await check("The cafeteria serves lunch from noon until two o'clock on weekdays.")

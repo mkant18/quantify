@@ -1,0 +1,21 @@
+# Contract benchmark
+
+The corpus contains 1,560 reviewed cases. The manifest records the current validation status. [The Delaware source correction ledger](legal-corrigendum.json) records revised cases, before and after hashes, and the two holdout freezes.
+
+Synthetic English-language B2B supply, services, and licensing scenarios under selected New York or Delaware law. Cases test explicit contract-text defects, departures from a supplied negotiation brief, and narrow statutory effectiveness questions. Labels are synthetic benchmark judgments reviewed by a model, without lawyer certification.
+
+The tuning set has 1,000 faulty, 150 clean, and 100 insufficient-context cases. The holdout has 250 faulty, 36 clean, and 24 insufficient-context cases. Related variants share a scenario ID within a single split. Tuning has 767 independent faulty scenarios and holdout has 191. Tuning includes 234 cases with at least two separately reviewed defects and 66 repaired clean controls with faulty partners. Holdout includes 75 cases with at least two defects and 25 repaired controls. Use the manifest's split-specific shard lists to load only the requested split. The manifest records SHA-256 hashes of all frozen holdout shards. Keep holdout texts, gold and review records out of the tuning run.
+
+The model-visible fields are text, client_side, brief, jurisdiction, and facts. Canonicalize those fields as UTF-8 JSON with sorted keys, compact separators, and unescaped Unicode before SHA-256 hashing. Treat each blank-line-separated paragraph as a clause, in order from c1. Evidence offsets count characters with a zero-based start and an exclusive end in the full text. The gold contains focal reviewed decisions, and an omitted decision supplies no gold label for that clause and rule.
+
+The sole substantive reviewer assigns labels from the input and rule registry before comparing author labels. Reviews record the independent verdict and the reason. The reviewer rereads revised inputs before checking the revised author gold, then compares reasons, evidence spans, and proposed repairs against the current packet. The per-case review shards record findings, disagreements and changes when applicable. The Delaware source correction included an audit of all 50 inputs in the affected source batch and a mechanical stale-reference screen across 800 previously reviewed records. The reviewer inspected all 17 flags and corrected five previously accepted records identified by that screen.
+
+The legal cases cover four source-catalogued Article 2 rules under New York and Delaware law. They address merchantability disclaimers (§ 2-316), liquidated damages (§ 2-718), express remedy exclusivity (§ 2-719), and contractual periods for filing suit (§ 2-725). The legal cases stipulate domestic goods sales and identify their governing jurisdiction. The catalogue supplies the benchmark applicability date. The authority registry links official statutory texts and records the material predicates and exceptions. Version 1.2 adds source-backed original effective dates and separates them from current-text applicability on December 3, 2026. This metadata update leaves operative rules and case labels unchanged. Each legal label is a source-checked synthetic judgment about the targeted clause's legal effect. There are 125 New York and 125 Delaware legal faults in tuning, and 30 per jurisdiction in holdout. The services and licensing scenarios assess drafting defects and alignment with negotiation briefs.
+
+Representative tuning cases:
+
+- Misleading heading, A-h08T-021. A support-only caption precedes operative permission to use identifiable customer data for model training.
+- Exception and negation, A-h07T-034. An as-is receipt covers visible finish only. A separate signed rider governs internal-fatigue claims and omits merchantability.
+- Cross-reference, B-t08F-011. A contemporaneously signed product schedule expressly overrides the master agreement's filing period for the specific sensor defect.
+- Interacting defects, A-3016. A minority nonvoting stake triggers an exit right that also omits the agreed competitor requirement and shortens notice.
+- Repaired pair, A-h07T-039 and A-h07T-043. The same facts and brief isolate the warranty clock's change from carrier pickup to commissioning.

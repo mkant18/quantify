@@ -1,0 +1,443 @@
+{
+  "version": "1.2",
+  "rules": [
+    {
+      "id": "COC_REORG",
+      "families": [
+        "coc"
+      ],
+      "basis": "drafting",
+      "title": "Internal reorganization conflict",
+      "question": "Does the operative control trigger reach an internal reorganization despite an express preservation of those transactions?",
+      "applicability": "Internal group move and broad acquisition trigger coexist.",
+      "context_requirements": "Control definition, permitted-transfer provision, and any precedence language.",
+      "reason": "An express internal-group transfer permission conflicts with a control trigger that reaches the very same transaction.",
+      "authority_ids": [],
+      "jurisdictions": [
+        "NY",
+        "DE"
+      ]
+    },
+    {
+      "id": "COC_NOTICE",
+      "families": [
+        "coc"
+      ],
+      "basis": "brief",
+      "title": "Change-of-control notice mismatch",
+      "question": "Can termination take effect before the brief’s minimum prior written notice expires?",
+      "applicability": "Brief sets a written-notice minimum for a CoC termination right.",
+      "context_requirements": "Exit and notice timing including any operative exceptions.",
+      "reason": "The change-of-control exit takes effect before the minimum written-notice period permitted by the brief.",
+      "authority_ids": [],
+      "jurisdictions": [
+        "NY",
+        "DE"
+      ]
+    },
+    {
+      "id": "COC_TRANSITION",
+      "families": [
+        "coc"
+      ],
+      "basis": "brief",
+      "title": "Change-of-control exit protection missing",
+      "question": "Does the exit omit or negate the requested refund or migration protection?",
+      "applicability": "Brief specifies a CoC exit protection.",
+      "context_requirements": "Termination, fee and transition clauses relevant to the protection.",
+      "reason": "The exit language withholds the refund, credit or transition assistance required on a change-of-control termination.",
+      "authority_ids": [],
+      "jurisdictions": [
+        "NY",
+        "DE"
+      ]
+    },
+    {
+      "id": "COC_TRIGGER",
+      "families": [
+        "coc"
+      ],
+      "basis": "brief",
+      "title": "Overbroad change-of-control trigger",
+      "question": "Can the termination trigger apply despite the required control condition in the brief not being satisfied?",
+      "applicability": "Brief specifies the acquisitions that may trigger exit.",
+      "context_requirements": "All operative trigger limbs, attribution provisions and exceptions.",
+      "reason": "An operative limb allows termination without the type or extent of control change specified in the brief.",
+      "authority_ids": [],
+      "jurisdictions": [
+        "NY",
+        "DE"
+      ]
+    },
+    {
+      "id": "COC_DISCRETION",
+      "families": [
+        "coc"
+      ],
+      "basis": "brief",
+      "title": "Unconditioned change-of-control exit",
+      "question": "Does the language grant an exit without the further condition required by the brief?",
+      "applicability": "Brief requires a qualifying reason or condition beyond change of control.",
+      "context_requirements": "Termination grant and any operative constraints.",
+      "reason": "The qualifying control change alone allows termination even though the brief makes an additional condition mandatory.",
+      "authority_ids": [],
+      "jurisdictions": [
+        "NY",
+        "DE"
+      ]
+    },
+    {
+      "id": "LIAB_CAP_MISMATCH",
+      "families": [
+        "liability"
+      ],
+      "basis": "brief",
+      "title": "Liability cap formula mismatch",
+      "question": "Is an operative cap outside the brief's quantitative guardrails under supported contract facts?",
+      "applicability": "Brief specifies a quantifiable cap and covered claim.",
+      "context_requirements": "All operative cap tiers, calculation inputs, and applicable carve-outs.",
+      "reason": "The operative cap calculation exceeds or falls below the negotiated quantitative limit for the specified claims.",
+      "authority_ids": [],
+      "jurisdictions": [
+        "NY",
+        "DE"
+      ]
+    },
+    {
+      "id": "LIAB_CARVEOUT_CONFLICT",
+      "families": [
+        "liability"
+      ],
+      "basis": "drafting",
+      "title": "Liability carve-out conflict",
+      "question": "Do operative clauses give conflicting cap treatment to the same claim without resolving priority?",
+      "applicability": "Two provisions govern the same liability and classification.",
+      "context_requirements": "Carve-out, conflicting provision, and precedence language.",
+      "reason": "The same covered loss is both subject to and exempt from the same liability limit without an operative priority rule.",
+      "authority_ids": [],
+      "jurisdictions": [
+        "NY",
+        "DE"
+      ]
+    },
+    {
+      "id": "TERM_NOTICE_MISMATCH",
+      "families": [
+        "termination"
+      ],
+      "basis": "brief",
+      "title": "Termination notice mismatch",
+      "question": "Can the relevant termination take effect before the explicit minimum prior written notice in the brief?",
+      "applicability": "Brief sets a prior written-notice minimum.",
+      "context_requirements": "Exit trigger, notice period and exceptions.",
+      "reason": "The effective date specified in the agreement shortens the prior written-notice period required in the brief.",
+      "authority_ids": [],
+      "jurisdictions": [
+        "NY",
+        "DE"
+      ]
+    },
+    {
+      "id": "TERM_CURE_CONFLICT",
+      "families": [
+        "termination"
+      ],
+      "basis": "drafting",
+      "title": "Termination cure conflict",
+      "question": "Can a party terminate immediately for the same event on which another operative provision grants cure?",
+      "applicability": "Immediate and curable exits reach the same breach.",
+      "context_requirements": "All governing termination rights and priority provisions.",
+      "reason": "Immediate termination for the same breach defeats a separately stated right to cure that breach.",
+      "authority_ids": [],
+      "jurisdictions": [
+        "NY",
+        "DE"
+      ]
+    },
+    {
+      "id": "PAYMENT_BASE_MISMATCH",
+      "families": [
+        "payment"
+      ],
+      "basis": "brief",
+      "title": "Payment basis mismatch",
+      "question": "Can the stated formula or charging event produce a charge the brief excludes?",
+      "applicability": "Brief specifies fee base, charging boundary or exclusions.",
+      "context_requirements": "Charge language, definitions, exceptions and relevant linked schedule.",
+      "reason": "The formula or charging event permits a fee outside the price basis or event permitted by the brief.",
+      "authority_ids": [],
+      "jurisdictions": [
+        "NY",
+        "DE"
+      ]
+    },
+    {
+      "id": "PAYMENT_DUE_CONFLICT",
+      "families": [
+        "payment"
+      ],
+      "basis": "drafting",
+      "title": "Payment timing conflict",
+      "question": "Does the text set conflicting dates for the same invoice or obligation without priority?",
+      "applicability": "Both payment clocks govern the same invoice or obligation.",
+      "context_requirements": "Billing and due-date clauses, calendar basis and precedence.",
+      "reason": "Two operative clocks assign different due dates to the same payment obligation without an operative priority rule.",
+      "authority_ids": [],
+      "jurisdictions": [
+        "NY",
+        "DE"
+      ]
+    },
+    {
+      "id": "INDEMNITY_SCOPE_MISMATCH",
+      "families": [
+        "indemnity"
+      ],
+      "basis": "brief",
+      "title": "Indemnity scope mismatch",
+      "question": "Can the clause shift a loss or claim the brief places outside indemnity?",
+      "applicability": "Brief states which losses or claimants are covered.",
+      "context_requirements": "Indemnification trigger, definitions and exclusions.",
+      "reason": "The indemnity shifts responsibility for a claimant, loss or event that the brief excludes.",
+      "authority_ids": [],
+      "jurisdictions": [
+        "NY",
+        "DE"
+      ]
+    },
+    {
+      "id": "INDEMNITY_CONTROL_CONFLICT",
+      "families": [
+        "indemnity"
+      ],
+      "basis": "drafting",
+      "title": "Defense or settlement control conflict",
+      "question": "Do two operative grants assign incompatible defense or settlement control on one claim without a priority rule?",
+      "applicability": "Same third-party claim and same control decision.",
+      "context_requirements": "Tender, defense control, settlement consent and priority text.",
+      "reason": "The defense or settlement terms assign mutually incompatible control over the same claim.",
+      "authority_ids": [],
+      "jurisdictions": [
+        "NY",
+        "DE"
+      ]
+    },
+    {
+      "id": "WARRANTY_REMEDY_CONFLICT",
+      "families": [
+        "warranty"
+      ],
+      "basis": "drafting",
+      "title": "Warranty remedy conflict",
+      "question": "Does an operative warranty remedy conflict with another operative rule for the same failure?",
+      "applicability": "Both mechanisms govern the same warranty claim.",
+      "context_requirements": "Warranty, remedy, relevant exclusions, and precedence.",
+      "reason": "The same warranty failure receives inconsistent remedies under simultaneously operative provisions.",
+      "authority_ids": [],
+      "jurisdictions": [
+        "NY",
+        "DE"
+      ]
+    },
+    {
+      "id": "WARRANTY_DURATION_MISMATCH",
+      "families": [
+        "warranty"
+      ],
+      "basis": "brief",
+      "title": "Warranty duration mismatch",
+      "question": "Can the warranty expire earlier than the coverage required in the brief?",
+      "applicability": "Brief specifies start event and coverage length.",
+      "context_requirements": "Start event, expiry language and the facts relevant to both.",
+      "reason": "The operative warranty term can expire before the end of the coverage period required in the brief.",
+      "authority_ids": [],
+      "jurisdictions": [
+        "NY",
+        "DE"
+      ]
+    },
+    {
+      "id": "CONF_IP_RIGHTS_MISMATCH",
+      "families": [
+        "confidentiality_ip"
+      ],
+      "basis": "brief",
+      "title": "Rights or disclosure mismatch",
+      "question": "Does the grant permit use or disclosure excluded by the brief?",
+      "applicability": "Brief gives a concrete use, recipient or licensing limit.",
+      "context_requirements": "Grant, definitions, exceptions and survival text as applicable.",
+      "reason": "The confidentiality or license wording permits use or disclosure beyond the approved recipients or purposes.",
+      "authority_ids": [],
+      "jurisdictions": [
+        "NY",
+        "DE"
+      ]
+    },
+    {
+      "id": "CONF_IP_SURVIVAL_CONFLICT",
+      "families": [
+        "confidentiality_ip"
+      ],
+      "basis": "drafting",
+      "title": "Survival conflict",
+      "question": "Do two operative provisions contradict each other on whether the same confidentiality duty or license survives?",
+      "applicability": "Both provisions govern the same obligation or license following the same event.",
+      "context_requirements": "Termination effects, survival provision and precedence.",
+      "reason": "The survival terms lead to inconsistent consequences for the same license or obligation after the same termination event.",
+      "authority_ids": [],
+      "jurisdictions": [
+        "NY",
+        "DE"
+      ]
+    },
+    {
+      "id": "RESTRICTION_SCOPE_MISMATCH",
+      "families": [
+        "restrictions"
+      ],
+      "basis": "brief",
+      "title": "Restriction scope mismatch",
+      "question": "Does the restriction extend beyond the brief’s specified scope?",
+      "applicability": "Brief limits time, place, conduct, products, persons or channels.",
+      "context_requirements": "Operative restriction, definitions and applicable exceptions.",
+      "reason": "The restriction captures conduct, duration, geography or persons beyond the limits authorized by the brief.",
+      "authority_ids": [],
+      "jurisdictions": [
+        "NY",
+        "DE"
+      ]
+    },
+    {
+      "id": "RESTRICTION_EXCEPTION_CONFLICT",
+      "families": [
+        "restrictions"
+      ],
+      "basis": "drafting",
+      "title": "Restriction exception conflict",
+      "question": "Does the prohibition block the case another operative provision explicitly permits without resolving priority?",
+      "applicability": "Same conduct is both allowed and restricted.",
+      "context_requirements": "Restriction, exception and any precedence language.",
+      "reason": "The operative prohibition captures conduct separately authorized by an exception without an operative priority rule.",
+      "authority_ids": [],
+      "jurisdictions": [
+        "NY",
+        "DE"
+      ]
+    },
+    {
+      "id": "DISPUTE_FORUM_CONFLICT",
+      "families": [
+        "disputes"
+      ],
+      "basis": "drafting",
+      "title": "Forum conflict",
+      "question": "Do mandatory forums apply to the same dispute at the same stage without resolving priority?",
+      "applicability": "Same dispute and procedural stage fall under both clauses.",
+      "context_requirements": "Forum, escalation, arbitration, exceptions and precedence.",
+      "reason": "Two operative terms require different forums for the merits of the same dispute without reconciling their roles.",
+      "authority_ids": [],
+      "jurisdictions": [
+        "NY",
+        "DE"
+      ]
+    },
+    {
+      "id": "DISPUTE_FORUM_MISMATCH",
+      "families": [
+        "disputes"
+      ],
+      "basis": "brief",
+      "title": "Forum mismatch",
+      "question": "Can a merits dispute proceed in a forum the brief disallows?",
+      "applicability": "Brief names permitted court, forum, or arbitration seat.",
+      "context_requirements": "Operative venue clauses and relevant exceptions.",
+      "reason": "The dispute terms permit a merits forum or arbitral seat outside the scope specified in the brief.",
+      "authority_ids": [],
+      "jurisdictions": [
+        "NY",
+        "DE"
+      ]
+    },
+    {
+      "id": "UCC_LIMITATIONS_PERIOD",
+      "families": [
+        "disputes"
+      ],
+      "basis": "legal",
+      "title": "Impermissible contractual limitations period",
+      "question": "Does the original contract shorten the period for an Article 2 action below one year or extend it beyond the ordinary four-year period on the supplied accrual facts?",
+      "applicability": "Pure domestic B2B goods sale governed by NY or DE with a term expressly prescribing when an Article 2 breach action must be filed. The Delaware branch covers ordinary Article 2 periods outside 10 Del. C. § 8106(c).",
+      "context_requirements": "Original signed filing term, Article 2 transaction facts, governing law and as-of date. In Delaware only, require facts excluding the 10 Del. C. § 8106(c) exception, including total written contract value, before returning a definitive ordinary § 2-725 result. When the Delaware exception could apply and the necessary facts are missing, classify as insufficient context. Distinguish notice deadlines, future-performance accrual and tolling.",
+      "reason": "The original goods-sale agreement prescribes a time to sue outside the variation allowed by the applicable Article 2 provision.",
+      "authority_ids": [
+        "NY_UCC_725",
+        "DE_UCC_725",
+        "DE_8106_C"
+      ],
+      "jurisdictions": [
+        "NY",
+        "DE"
+      ]
+    },
+    {
+      "id": "UCC_MERCHANTABILITY_LANGUAGE",
+      "families": [
+        "warranty"
+      ],
+      "basis": "legal",
+      "title": "Deficient merchantability disclaimer",
+      "question": "Does the written warranty disclaimer omit the term merchantability while purporting to eliminate that implied warranty, with no applicable alternative exclusion?",
+      "applicability": "Pure domestic B2B goods sale, seller deals in goods of this kind, written disclaimer offered as sole exclusion; no statutory alternative.",
+      "context_requirements": "Whole warranty language, transaction facts, facts excluding as-is language, examination, trade usage or course of dealing/performance, applicable law and as-of date.",
+      "reason": "The written subsection (2) disclaimer does not name merchantability, and the supplied facts do not support an alternative exclusion under subsection (3).",
+      "authority_ids": [
+        "NY_UCC_316",
+        "DE_UCC_316"
+      ],
+      "jurisdictions": [
+        "NY",
+        "DE"
+      ]
+    },
+    {
+      "id": "UCC_UNREASONABLE_LIQUIDATED_DAMAGES",
+      "families": [
+        "payment"
+      ],
+      "basis": "legal",
+      "title": "Unreasonably large liquidated damages",
+      "question": "Does the fixed breach remedy amount to an unreasonably large penalty on the supplied loss and proof facts?",
+      "applicability": "Pure domestic B2B goods sale; amount is expressly a remedy for breach, rather than a charge for authorized performance or an alternative price.",
+      "context_requirements": "Fixed remedy and all offsets, contemporaneous expected loss and ascertainability, actual loss if relevant, alternative remedy availability, applicable law and as-of date.",
+      "reason": "The stipulated breach remedy is unreasonably large on the supplied goods-sale loss, proof and alternative-remedy facts.",
+      "authority_ids": [
+        "NY_UCC_718",
+        "DE_UCC_718"
+      ],
+      "jurisdictions": [
+        "NY",
+        "DE"
+      ]
+    },
+    {
+      "id": "UCC_REMEDY_NOT_EXCLUSIVE",
+      "families": [
+        "liability"
+      ],
+      "basis": "legal",
+      "title": "Remedy is not expressly exclusive",
+      "question": "Does the purported sole-remedy arrangement fail to expressly make the supplied goods remedy exclusive, when the agreed aim requires exclusivity?",
+      "applicability": "Pure domestic B2B goods sale and a stated intended sole remedy, written agreement has no express exclusivity elsewhere.",
+      "context_requirements": "Remedy wording and all remedial provisions, stated intended exclusivity, applicable law and as-of date.",
+      "reason": "The goods-sale agreement gives a contractual remedy without expressly making it exclusive, leaving it optional under the cited provision despite the stated objective.",
+      "authority_ids": [
+        "NY_UCC_719",
+        "DE_UCC_719"
+      ],
+      "jurisdictions": [
+        "NY",
+        "DE"
+      ]
+    }
+  ]
+}

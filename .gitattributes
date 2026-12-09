@@ -11,3 +11,5 @@ docs/evidence/2026-12-04-wording/reserved/*.json -text
 # These custody records contain hashes of one another's exact bytes.
 docs/evidence/2026-12-04-wording/challenge*.json -text
 docs/evidence/2026-12-04-wording/*.started -text
+# Keep frozen corpus shard hashes stable across Windows and Unix checkouts.
+benchmarks/contracts/**/*.jsonl text eol=lf

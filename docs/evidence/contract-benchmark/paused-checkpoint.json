@@ -1,0 +1,32 @@
+{
+  "state": "paused_incomplete",
+  "release_ready": false,
+  "canonical_records": 1245,
+  "counts": {
+    "total": 1245,
+    "tune": {
+      "faulty": 738,
+      "clean": 120,
+      "insufficient_context": 77
+    },
+    "holdout": {
+      "faulty": 250,
+      "clean": 36,
+      "insufficient_context": 24
+    }
+  },
+  "remaining_tuning": 315,
+  "structural_validation": {
+    "ok": true,
+    "warnings": []
+  },
+  "known_source_and_gold_corrections_pending": true,
+  "original_holdout_hashes_verified": 21,
+  "tracked_corpus_and_staging_files": 481,
+  "tracked_bytes": 7195973,
+  "staging_text_source_files": 399,
+  "python_tests_passed": 145,
+  "raw_provider_outputs": "local ignored cache only",
+  "paid_requests": 41,
+  "estimated_direct_Jev_usd": 0.007870506
+}

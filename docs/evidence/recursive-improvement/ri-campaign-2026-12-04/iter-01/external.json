@@ -1,0 +1,8 @@
+{
+  "8": {"status": "pass", "baseline": {"commit": "ede5742", "passed": 456, "failed": 1, "skipped": 0}, "candidate": {"commit": "208f175", "passed": 460, "failed": 1, "skipped": 0}, "note": "same single tolerated failure (missing ONNX model)"},
+  "9": {"status": "pass", "files": 143, "contracts": 510, "note": "run on the committed bytes (git archive with core.autocrlf=false); the working checkout has CRLF line endings from the machine's git setting, which breaks the byte hashes on main as well"},
+  "10": {"status": "pass", "ok": true, "errors": 0},
+  "11": {"status": "pass", "repo": "postgres", "top1": "12/12", "abstain": "4/4", "dangling_edges": 0, "null_similarities": 0, "note": "clause_pattern count and PATTERN_VERSION not re-read"},
+  "12": {"status": "not applicable", "note": "diff touches no api/ or web/ file"},
+  "13": {"status": "pass", "links_matched": 7, "links_type_agree": 7, "null_similarity": 0, "rejected_text_found": 6, "repo": "postgres"}
+}

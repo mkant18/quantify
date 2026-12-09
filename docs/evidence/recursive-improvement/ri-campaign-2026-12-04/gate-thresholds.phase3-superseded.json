@@ -1,0 +1,34 @@
+{
+  "min_rise": 0.02,
+  "noise": 0.0,
+  "clean_allowance": 0,
+  "context_allowance": 0,
+  "grounded_drop": 0.02,
+  "source_drop": 0.02,
+  "family_loss": 2,
+  "regression_allowance": 0,
+  "fixed_on": "2026-12-04",
+  "not_adjusted_afterwards": true,
+  "from_repeat_run": {
+    "repeat_cases": 30,
+    "exact_status_flips": 0,
+    "clean_cases": 10,
+    "clean_flips": 0,
+    "context_cases": 10,
+    "context_overreach_flips": 0,
+    "grounded_recall_diff": 0.0,
+    "legal_source_recall_diff": 0,
+    "finding_statuses_compared": 950,
+    "finding_statuses_changed": 18,
+    "finding_changes": {
+      "absent->insufficient_context": 10,
+      "insufficient_context->absent": 7,
+      "insufficient_context->present": 1
+    },
+    "max_probability_difference": 0.11,
+    "the_one_change_to_present": "In a faulty case that was already not exact in both runs: an extra finding on a pair with no gold label (false positives 0 -> 1). No clean or insufficient-context case was involved, so rules 3 and 4 counters did not move."
+  },
+  "largest_family_val_cases": 60,
+  "regressions_listed": 0,
+  "caution": "No flip in 10 repeats per class does not show a zero flip rate. Finding-level statuses did change between runs, so an unchanged detector can still fail rule 3, 4 or 7 by chance; report such a failure as possible noise."
+}

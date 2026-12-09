@@ -1,0 +1,1 @@
+{'base_runs': [159, 166, 162], 'cand_runs': [187, 177, 176], 'base_mean_rate': 0.5411, 'cand_mean_rate': 0.6, 'rise': 0.0589, 'lower_95': 0.0333, 'pass': True}

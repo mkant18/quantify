@@ -261,33 +261,45 @@ class _FakeLayaModel:
         return self.logits
 
 
-def _make_laya(logits, temperature):
+def _make_laya(logits, temperature=(1.0, 1.0, 1.0), temperatures=(1.0, 1.0, 1.0), by_options=None):
     import torch
     from pipeline.models import laya
     agent = laya.Laya.__new__(laya.Laya)
     agent.cfg = {"model_name": "laya-test", "max_len": 256, "head_max_len": 256,
-                 "temperature": [1.0] * 3, "temperature_by_options": {}}
+                 "temperature": list(temperatures), "temperature_by_options": dict(by_options or {})}
     agent.tok, agent.dev, agent.dtype = _FakeLayaTok(), torch.device("cpu"), torch.float16
     agent.m = _FakeLayaModel(logits, temperature)
     return agent
 
 
-def test_laya_system_one_applies_temperature_buffer():
-    # choice question, two options; raw logits [0, 2]. Without temperature: p1 ~ 0.8808.
-    # learned buffer [2.0, 1.0, 1.0] divides logits by 2 -> softmax([0, 1]) -> p1 ~ 0.7311.
-    agent = _make_laya([[0.0, 2.0]], [2.0, 1.0, 1.0])
-    out = agent.system_one("state text", {"q": {"type": "choice", "criteria": {"yes": "", "no": ""},
+def _choice(agent):
+    return agent.system_one("state text", {"q": {"type": "choice", "criteria": {"yes": "", "no": ""},
                                                 "instructions": "Pick one."}})
+
+
+def test_laya_system_one_applies_the_checkpoint_temperature_map():
+    # raw logits [0, 2]: no scaling gives p1 ~ 0.8808. The checkpoint config's per-type temperature of 2
+    # gives softmax([0, 1]) -> p1 ~ 0.7311, which is the calibration the published runtime applies.
+    out = _choice(_make_laya([[0.0, 2.0]], temperatures=(2.0, 1.0, 1.0)))
     p = out["answers"]["q"]["probabilities"]
     assert p["no"] == pytest.approx(0.7311, abs=1e-3) and p["yes"] == pytest.approx(0.2689, abs=1e-3)
     assert out["answers"]["q"]["type"] == "choice" and out["model"] == "laya-test"
+    assert _choice(_make_laya([[0.0, 2.0]]))["answers"]["q"]["probabilities"]["no"] == pytest.approx(0.8808, abs=1e-3)
 
 
-def test_laya_system_one_unit_buffer_matches_plain_softmax():
-    agent = _make_laya([[0.0, 2.0]], [1.0, 1.0, 1.0])  # untrained buffer: behaviour unchanged
-    out = agent.system_one("state text", {"q": {"type": "choice", "criteria": {"a": "", "b": ""},
-                                                "instructions": "Pick one."}})
-    assert out["answers"]["q"]["probabilities"]["b"] == pytest.approx(0.8808, abs=1e-3)
+def test_laya_system_one_prefers_a_fitted_option_count_bucket():
+    # temperature_by_options is keyed by (type, option count) and wins over the per-type scalar, as in
+    # laya/agent.py `t_scale = temperature_by_options.get(bucket, temperature[qt])`.
+    agent = _make_laya([[0.0, 2.0]], temperatures=(1.0, 4.0, 1.0), by_options={"choice:2": 2.0})
+    assert _choice(agent)["answers"]["q"]["probabilities"]["no"] == pytest.approx(0.7311, abs=1e-3)
+
+
+def test_laya_system_one_ignores_the_state_dict_temperature_buffer():
+    # The buffer exists so the strict state-dict load succeeds: it is all ones in the shipped
+    # typed-decisions checkpoint, and laya/agent.py never reads it. Dividing by it as well would apply a
+    # fitted map twice, so a non-unit buffer must leave the probabilities alone.
+    agent = _make_laya([[0.0, 2.0]], temperature=(2.0, 1.0, 1.0))
+    assert _choice(agent)["answers"]["q"]["probabilities"]["no"] == pytest.approx(0.8808, abs=1e-3)
 
 
 def test_openrouter_rerank_routes_through_spend_http_attempt(keyed, monkeypatch):
@@ -306,3 +318,97 @@ def test_openrouter_rerank_routes_through_spend_http_attempt(keyed, monkeypatch)
     scores = rr.OpenRouterReranker().score("q", ["doc"])
     assert scores.tolist() == pytest.approx([0.9])
     assert seen == [("openrouter", rr.OPENROUTER_RERANK_MODEL_DEFAULT, "reference_reranker")]
+
+
+# ---- response-shape validation shared by the adapters ----
+
+def test_by_index_rejects_gaps_duplicates_and_absent_keys(keyed):
+    assert em._by_index([], 0, "x") == []
+    with pytest.raises(KeyError):
+        em._by_index([{"embedding": [1.0]}], 1, "x")  # no index at all
+    for items in ([{"index": "0", "embedding": [1.0]}],   # a non-integer index is not coverage
+                  [{"index": 2, "embedding": [1.0]}]):
+        with pytest.raises(ValueError, match="got"):
+            em._by_index(items, 1, "x")
+
+
+def test_aligned_by_index_orders_by_index_and_requires_full_coverage(keyed):
+    out = rr._aligned_by_index([], 0, "x")
+    assert (out.shape, out.dtype) == ((0,), np.float32)
+    assert rr._aligned_by_index([{"index": 1, "relevance_score": 0.25},
+                                 {"index": 0, "relevance_score": 0.5}], 2, "x").tolist() == [0.5, pytest.approx(0.25)]
+    for results in ([{"index": 1, "relevance_score": 0.25}],  # a gap is never zero-filled
+                    [{"index": 2, "relevance_score": 0.5}, {"index": 0, "relevance_score": 0.1}],
+                    [{"index": 0, "relevance_score": 0.5}, {"index": 0, "relevance_score": 0.1}]):
+        with pytest.raises(ValueError, match="indices must cover"):
+            rr._aligned_by_index(results, 2, "x")
+
+
+def test_openrouter_embed_validates_each_batch_separately(keyed, monkeypatch):
+    payloads = [{"data": [{"index": i, "embedding": [1.0, 0.0]} for i in range(64)]},
+                {"data": [{"index": i, "embedding": [1.0, 0.0]} for i in range(3)]}]
+    post, calls = _postReturning(200, payloads[0])
+    posts = []
+
+    def sequence(url, **kw):
+        posts.append(kw["json"]["input"])
+        return httpx.Response(200, json=payloads[len(posts) - 1], request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(httpx, "post", sequence)
+    assert em.OpenRouterEmbed().embed([f"t{i}" for i in range(67)]).shape == (67, 2)
+    assert [len(batch) for batch in posts] == [64, 3]
+
+    # A bad index in the *second* batch fails the whole call rather than returning 64 good rows.
+    posts.clear()
+    payloads[1] = {"data": [{"index": i, "embedding": [1.0, 0.0]} for i in range(2)]}
+    with pytest.raises(ValueError, match="openrouter embeddings: response indices"):
+        em.OpenRouterEmbed().embed([f"t{i}" for i in range(67)])
+    assert len(posts) == 2
+
+
+def test_openrouter_embed_omits_dimensions_when_disabled(keyed, monkeypatch):
+    post, calls = _postReturning(200, {"data": [{"index": 0, "embedding": [1.0, 0.0]}]})
+    monkeypatch.setattr(httpx, "post", post)
+    monkeypatch.delenv("OPENROUTER_EMBED_DIMENSIONS", raising=False)
+    em.OpenRouterEmbed(dimensions=None).embed(["a"])
+    assert "dimensions" not in calls[0][1]["json"]
+
+
+def test_openrouter_embed_reports_a_body_without_a_data_list(keyed, monkeypatch):
+    for payload in ({"error": "nope"}, {"data": "not-a-list"}):
+        post, _ = _postReturning(200, payload)
+        monkeypatch.setattr(httpx, "post", post)
+        with pytest.raises(BackendUnavailable, match="no data list"):
+            em.OpenRouterEmbed().embed(["a"])
+
+
+def test_openrouter_reranker_reports_a_body_without_a_results_list(keyed, monkeypatch):
+    for payload in ({"error": "nope"}, {"results": {"index": 0}}):
+        post, _ = _postReturning(200, payload)
+        monkeypatch.setattr(httpx, "post", post)
+        with pytest.raises(BackendUnavailable, match="no results list"):
+            rr.OpenRouterReranker().score("q", ["a"])
+
+
+def test_isaacus_embed_settles_through_spend_http_attempt(monkeypatch):
+    from pipeline import spend
+
+    seen = []
+    real = spend.http_attempt
+
+    def spy(provider, model, send, *, stage="provider"):
+        seen.append((provider, model, stage))
+        return real(provider, model, send, stage=stage)
+
+    monkeypatch.setattr(spend, "http_attempt", spy)
+    i = em.Isaacus.__new__(em.Isaacus)  # skip the key check; only embed() is under test
+    i.name, i.k = "isaacus", "fake"
+    post, calls = _postReturning(200, {"embeddings": [{"index": 0, "embedding": [2.0, 0.0]}]})
+    monkeypatch.setattr(httpx, "post", post)
+    assert i.embed(["a"]).tolist() == [pytest.approx([1.0, 0.0])]
+    assert seen == [("isaacus", em.ISAACUS_MODEL, "embedding")]
+    assert calls[0][1]["json"] == {"model": em.ISAACUS_MODEL, "texts": ["a"], "task": "retrieval/document"}
+    with pytest.raises(ValueError, match="no embeddings list"):
+        post, _ = _postReturning(200, {"oops": []})
+        monkeypatch.setattr(httpx, "post", post)
+        i.embed(["a"])

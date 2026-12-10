@@ -71,10 +71,39 @@ def reply(usage, status=200, **extra):
     (CLASSIFY, {"input_tokens": 1_000_000, "output_tokens": 7}, "unknown", "partial", "0.04"),
     (CLASSIFY, {"input_tokens": 1_000_000, "output_tokens": 0}, "accounted", "list_price", "0.04"),
     (("new-provider", "new-model"), {"input_tokens": 1, "output_tokens": 0}, "unknown", "unpriced", None),
+    # Input-only endpoints (OpenRouter embeddings / rerank): the live body carries a reported cost, and the
+    # list-price fallback needs the model in PRICES plus a token count taken from `total_tokens`.
+    (("openrouter", "qwen/qwen3-embedding-4b"), {"prompt_tokens": 1_000_000, "total_tokens": 1_000_000},
+     "accounted", "list_price", "0.02"),
+    (("openrouter", "cohere/rerank-5-fast"), {"total_tokens": 1_000_000}, "accounted", "list_price", "0.02"),
+    (("openrouter", "cohere/rerank-5-fast"), {"total_tokens": 5, "cost": 1e-07}, "accounted", "reported", "1E-7"),
+    (("openrouter", "qwen/qwen3-embedding-4b"), {"usage": None}, "unknown", "unpriced", None),
+    (("openrouter", "qwen/qwen3-embedding-4b"), {"total_tokens": -1}, "unknown", "unpriced", None),
+    # An override to an unpriced model stays unpriced rather than borrowing another model's price.
+    (("openrouter", "other/rerank-1"), {"total_tokens": 1_000_000}, "unknown", "unpriced", None),
 ])
 def test_receipt_usage_validation(provider, usage, state, basis, cost):
     receipt = spend._receipt(*provider, {"usage": usage}, success=True)
     assert (receipt.state, receipt.cost_basis, receipt.cost_usd) == (state, basis, Decimal(cost) if cost is not None else None)
+
+
+def test_usage_tokens_reads_an_input_only_total_but_never_overrides_a_split():
+    assert spend.usage_tokens({"total_tokens": 5}) == (5, None)  # rerank: no split at all
+    assert spend.usage_tokens({"prompt_tokens": 2, "total_tokens": 2}) == (2, None)
+    assert spend.usage_tokens({"prompt_tokens": 2, "completion_tokens": 3, "total_tokens": 5}) == (2, 3)
+    assert spend.usage_tokens({"input_tokens": 0, "total_tokens": 9}) == (0, None)  # a split always wins
+    assert spend.usage_tokens({"total_tokens": True}) == (None, None)
+    assert spend.usage_tokens({"total_tokens": 2**63}) == (None, None)
+    assert spend.usage_tokens(None) == (None, None)
+
+
+def test_paid_openrouter_endpoints_are_priced_for_the_cap_fallback():
+    # The live bodies report usage.cost, so these rows only price the fallback. Without them a 200 that omits
+    # the cost settles unpriced, spend_usage projects 0, and the monthly cap cannot see the call.
+    for model in ("qwen/qwen3-embedding-4b", "cohere/rerank-5-fast"):
+        assert spend.PRICES[("openrouter", model)] == (0.02, 0.0)
+        receipt = spend._receipt("openrouter", model, {"usage": {"total_tokens": 1_000_000}}, success=True)
+        assert (receipt.state, receipt.cost_usd) == ("accounted", Decimal("0.02"))
 
 
 @pytest.mark.parametrize("retry_status", [429, 503])

@@ -506,3 +506,434 @@ def test_missing_reference_vectors_are_reported_under_an_assessor(monkeypatch):
     repo = _assessor_repo(monkeypatch, records)
     monkeypatch.setattr(repo._reference_index, "get", lambda *a: ri.LoadedIndex({}, _vectors(records)))
     assert repo.search_precedents("draft text", vec=unit(1.0), clause_type="X")["retrieval_status"]["reasons"] == []
+
+
+# ---- hosted reranker: one paid call per clause, deadline, failures, abandonment ----
+
+def _full_item(case, cid):
+    """A reviewed-reference row with every field _precedent_output reads, and per-clause wording fields
+    (the shared item() helper repeats one issue/basis/quote/difference, which would collapse to one document)."""
+    record = item(case, cid)
+    record.update({k: "placeholder" for k in ("case_name", "court", "docket", "decision_date", "holding", "limitations")})
+    record.update(amounts=[], issue=f"i{cid}", similarity_basis=f"b{cid}", clause_quote=f"q{cid}",
+                  material_differences=f"d{cid}", reference_clause={"clause_id": cid, "text": f"q{cid}"})
+    return record
+
+
+def _openrouter_repo(monkeypatch, records, *, score=None):
+    from pipeline.models import embed as embed_mod
+
+    monkeypatch.setattr(embed_mod, "Local", Local)
+    monkeypatch.setenv("QUANTIFY_RETRIEVAL_POLICY", "openrouter")
+    monkeypatch.setenv("QUANTIFY_REFERENCE_INDEX", "/tmp/index.npz")
+    monkeypatch.setenv("QUANTIFY_REFERENCE_INDEX_SHA256", "a" * 64)
+    repo = PgRepo(None, embedder=Local())
+    monkeypatch.setattr(repo, "_published_analogies", lambda: records)
+    monkeypatch.setattr(repo, "_classify_encoder", lambda text: {"label": "X", "score": 0.9})
+    monkeypatch.setattr(repo, "_estimates", lambda: {1: {}})
+    vectors = np.array([[unit(0.9 - i * 0.02) for _ in range(5)] for i in range(len(records))])
+    monkeypatch.setattr(repo._reference_index, "get", lambda *a: ri.LoadedIndex({}, vectors))
+    repo._reference_reranker.spend_check = lambda: False
+    if score is not None:
+        repo._reference_reranker.model = SimpleNamespace(score=score)
+    return repo
+
+
+def test_remote_reranker_is_billed_one_clause_slot_and_one_call_per_clause(monkeypatch):
+    scored = []
+    repo = _openrouter_repo(monkeypatch, [_full_item("a", 1), _full_item("b", 2)],
+                            score=lambda q, docs: scored.append(list(docs)) or np.full(len(docs), 0.9))
+    with spend.run("openrouter-admission") as run:
+        run.trace.contract = {"part": 1, "parts": 1}  # RERANKER_MAX_CLAUSES clauses for the whole run
+        for _ in range(ri.RERANKER_MAX_CLAUSES):
+            assert repo.search_precedents("draft text", vec=unit(1.0), clause_type="X")["retrieval_status"]["reasons"] == []
+        # _retrieve_candidate skips admit_clause for a remote reranker; _assess_remote charges it exactly once,
+        # together with the one hosted request. Anything else would bill (or refuse) the same clause twice.
+        assert run._reference_clauses == ri.RERANKER_MAX_CLAUSES == len(scored)
+        exhausted = repo.search_precedents("draft text", vec=unit(1.0), clause_type="X")
+    assert exhausted["retrieval_status"]["reasons"] == ["reference_budget_exhausted"]
+    assert len(scored) == ri.RERANKER_MAX_CLAUSES  # a refused clause makes no hosted call
+    assert run._reference_clauses == ri.RERANKER_MAX_CLAUSES
+
+
+def test_remote_reranker_scores_each_unique_document_once(monkeypatch):
+    scored = []
+    records = [_full_item("a", 1), _full_item("b", 2)]
+    records[1]["material_differences"] = records[0]["material_differences"]  # the same difference text
+    repo = _openrouter_repo(monkeypatch, records,
+                            score=lambda q, docs: scored.append(list(docs)) or np.array(
+                                [0.9 if doc.startswith("Issue") else 0.4 for doc in docs]))
+    timing = {}
+    candidates = [(0.7, ri.reference_key(record), record, {"accepted": True}) for record in records]
+    assert repo._reference_reranker.assess("draft", candidates, None, timing) == []
+    # Two candidates, one shared difference document: three unique documents in one request.
+    assert [len(docs) for docs in scored] == [3]
+    assert timing == {"pairs": 3, "scored_pairs": 3, "device": "hosted"}
+    assert all(candidate[3]["accepted"] for candidate in candidates)
+    assert [candidate[3]["openrouter_gap"] for candidate in candidates] == pytest.approx([0.5, 0.5])
+
+    # An identical support and difference score is no evidence gap at all, so nothing is accepted.
+    flat = ri.ReferenceReranker("openrouter", spend_check=lambda: False)
+    flat.model = SimpleNamespace(score=lambda q, docs: np.full(len(docs), 0.9))
+    flat_candidates = _remote_candidates([_full_item("a", 1)])
+    assert flat.assess("draft", flat_candidates, None) == []
+    assert flat_candidates[0][3]["openrouter_gap"] == pytest.approx(0.0)
+    assert flat_candidates[0][3]["accepted"] is False
+
+
+def test_remote_reranker_checks_the_run_deadline_and_budget_before_loading(monkeypatch):
+    loaded = []
+    ranker = ri.ReferenceReranker("openrouter", spend_check=lambda: pytest.fail("deadline must gate first"))
+    monkeypatch.setattr(ranker, "_load", lambda: loaded.append(True))
+    expired = SimpleNamespace(started=time.time() - ri.RERANKER_DEADLINE_S - 1, _reference_clauses=0,
+                              trace=SimpleNamespace(contract={"part": 1, "parts": 1}))
+    assert ranker.assess("q", _remote_candidates([item("a", 1)]), expired) == ["reference_reranker_time_limit"]
+    assert loaded == [] and expired._reference_clauses == 0  # no request, no weight load, no clause slot
+    # No run at all (a direct /score call) still has to pass the cap gate.
+    ranker.spend_check = lambda: True
+    assert ranker.assess("q", _remote_candidates([item("a", 1)]), None) == ["reference_reranker_spend_cap"]
+
+
+def test_remote_reranker_abandons_a_slow_hosted_call_and_resets_evidence(monkeypatch):
+    monkeypatch.setattr(ri, "RERANKER_REMOTE_WAIT_S", 0.05)
+    finished = threading.Event()
+
+    def slow(query, docs):
+        time.sleep(0.2)
+        finished.set()
+        return np.ones(len(docs))
+
+    ranker = ri.ReferenceReranker("openrouter", spend_check=lambda: False)
+    ranker.model = SimpleNamespace(score=slow)
+    candidates = _remote_candidates([item("a", 1)])
+    with spend.run("openrouter-timeout") as run:
+        assert ranker.assess("q", candidates, run) == ["reference_reranker_time_limit"]
+        # The run still reports the abandoned stage while the worker finishes, then settles by itself.
+        assert [stage.name for stage in run._stages] == ["reference_reranker"]
+    assert candidates[0][3] == {"accepted": False, "openrouter_support": None,
+                                "openrouter_differences": None, "openrouter_gap": None}
+    assert finished.wait(2)  # the worker still ends on its own, bounded by the request timeout
+    deadline = time.time() + 2
+    while time.time() < deadline and any(t.name.startswith("ThreadPoolExecutor") for t in threading.enumerate()):
+        time.sleep(0.01)
+    assert not any(t.name.startswith("ThreadPoolExecutor") for t in threading.enumerate())
+
+
+def test_remote_reranker_reports_a_failed_hosted_call(monkeypatch):
+    steps = []
+    monkeypatch.setattr(ri.trace, "step", lambda name, /, **data: steps.append({"step": name, **data}))
+    ranker = ri.ReferenceReranker("openrouter", spend_check=lambda: False)
+    ranker.model = SimpleNamespace(score=lambda q, docs: (_ for _ in ()).throw(RuntimeError("guardrail")))
+    assert ranker.assess("q", _remote_candidates([item("a", 1)]), None) == ["reference_reranker_unavailable"]
+    assert steps == [{"step": "reference_reranker_failure", "error_class": "RuntimeError", "hosted": True}]
+
+
+def test_remote_reranker_validates_the_hosted_scores():
+    # One candidate brings two unique documents (composite, differences), so two scores are the only valid reply.
+    for values, expected in ((np.array([0.9, 0.1, 0.2]), "reference_reranker_invalid"),
+                             (np.array([np.nan, 0.2]), "reference_reranker_invalid"),
+                             (np.array([np.inf, 0.2]), "reference_reranker_invalid")):
+        ranker = ri.ReferenceReranker("openrouter", spend_check=lambda: False)
+        ranker.model = SimpleNamespace(score=lambda q, docs, values=values: values)
+        assert ranker.assess("q", _remote_candidates([_full_item("a", 1)]), None) == [expected]
+
+
+def test_remote_rerank_request_cannot_outlive_the_reranker_wait():
+    from pipeline.models import rerank
+
+    # _assess_remote abandons the future after RERANKER_REMOTE_WAIT_S; the POST must end no later than that or
+    # the worker thread (and the call we already paid for) outlives the run.
+    assert rerank.OPENROUTER_RERANK_TIMEOUT_S <= ri.RERANKER_REMOTE_WAIT_S
+    calls = []
+
+    def post(url, **kw):
+        calls.append(kw["timeout"])
+        return httpx.Response(200, json={"results": [{"index": 0, "relevance_score": 0.9}]},
+                              request=httpx.Request("POST", url))
+
+    import httpx
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setenv("OPENROUTER_API_KEY", "fake-or-key")
+        patch.setattr(httpx, "post", post)
+        assert rerank.OpenRouterReranker().score("q", ["doc"]).tolist() == pytest.approx([0.9])
+    assert calls == [rerank.OPENROUTER_RERANK_TIMEOUT_S]
+
+
+# ---- local (resident) reranker: the lock split must not change its outcomes ----
+
+def test_local_reranker_reports_busy_rather_than_queueing(monkeypatch):
+    ranker = ri.ReferenceReranker()
+    ranker.model = SimpleNamespace(pair_lengths=lambda q, d: [10] * len(d), logits=lambda q, d: np.ones(len(d)))
+    assert ranker.lock.acquire(timeout=0)  # another request is scoring
+    try:
+        assert ranker.assess("q", _remote_candidates([item("a", 1)]), None) == ["reference_reranker_busy"]
+    finally:
+        ranker.lock.release()
+
+
+def test_local_reranker_checks_the_deadline_before_a_cold_load(monkeypatch):
+    ranker = ri.ReferenceReranker()
+    monkeypatch.setattr(ranker, "_load", lambda: pytest.fail("an expired run must not load weights"))
+    expired = SimpleNamespace(started=time.time() - ri.RERANKER_DEADLINE_S - 1, trace=SimpleNamespace(contract=None))
+    assert ranker.assess("q", _remote_candidates([item("a", 1)]), expired) == ["reference_reranker_time_limit"]
+    assert ranker.model is None and not ranker.lock.locked()
+
+
+def test_local_reranker_retries_a_failed_cold_load(monkeypatch):
+    ranker = ri.ReferenceReranker()
+    loads = []
+
+    def load():
+        loads.append(True)
+        if len(loads) == 1:
+            raise ValueError("weights missing")
+        return SimpleNamespace(pair_lengths=lambda q, d: [10] * len(d), logits=lambda q, d: np.ones(len(d)))
+
+    monkeypatch.setattr(ranker, "_load", load)
+    with pytest.raises(ValueError, match="weights missing"):
+        ranker.assess("q", _remote_candidates([item("a", 1)]), None)
+    assert ranker.model is None and not ranker.lock.locked()  # a failed load releases both locks
+    assert ranker.assess("q", _remote_candidates([item("a", 1)]), None) == []
+    assert len(loads) == 2
+
+
+# ---- IndexCache: rejected loads never occupy a slot; concurrent readers both succeed ----
+
+class _LocalEmbed:
+    name = "qwen3-0.6b"
+
+    def embed(self, texts, kind):
+        assert kind == "doc"
+        return np.stack([unit(0.6) for _ in texts])
+
+
+def _built_index(tmp_path, monkeypatch):
+    from pipeline.models import embed as embed_mod
+
+    monkeypatch.setattr(embed_mod, "Local", _LocalEmbed)
+    monkeypatch.setattr(ri, "model_revision", lambda: "snapshot")
+    record = item("a", 1)
+    path = tmp_path / "index.npz"
+    metadata = ri.build([record], _LocalEmbed(), path)
+    return path, hashlib.sha256(path.read_bytes()).hexdigest(), record, metadata
+
+
+def test_index_cache_rejects_unconfigured_unknown_and_mismatched_indexes(tmp_path, monkeypatch):
+    path, sha, record, metadata = _built_index(tmp_path, monkeypatch)
+    rows, source = ri.inventory([record])
+    cache = ri.IndexCache()
+    for arguments in ((None, sha, rows, source), ("", sha, rows, source), (path, "abc", rows, source),
+                      (path, None, rows, source)):
+        with pytest.raises(ValueError, match="reference_index_unconfigured"):
+            cache.get(*arguments)
+    assert cache.slots == {}
+    with pytest.raises(ValueError, match="reference_index_digest_mismatch"):
+        cache.get(path, "0" * 64, rows, source)
+    # Right bytes, different reviewed inventory: the stored vectors no longer describe these rows.
+    other_rows, other_source = ri.inventory([record, item("b", 2)])
+    with pytest.raises(ValueError, match="reference_index_identity_mismatch"):
+        cache.get(path, sha, other_rows, other_source)
+    # Right bytes and rows, different resident model snapshot.
+    monkeypatch.setattr(ri, "model_revision", lambda: "other-snapshot")
+    with pytest.raises(ValueError, match="reference_index_identity_mismatch"):
+        cache.get(path, sha, rows, source)
+    assert cache.slots == {}  # a rejected load never becomes a slot a later reader could trust
+    monkeypatch.setattr(ri, "model_revision", lambda: "snapshot")
+    assert cache.get(path, sha, rows, source).metadata == metadata
+    assert len(cache.slots) == 1
+
+
+def test_index_cache_concurrent_cold_readers_both_get_a_verified_index(tmp_path, monkeypatch):
+    path, sha, record, metadata = _built_index(tmp_path, monkeypatch)
+    rows, source = ri.inventory([record])
+    cache = ri.IndexCache()
+    ready = threading.Barrier(2)
+    results = []
+
+    def read():
+        ready.wait(timeout=5)
+        results.append(cache.get(path, sha, rows, source))
+
+    threads = [threading.Thread(target=read) for _ in range(2)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join(timeout=10)
+    assert [value.metadata for value in results] == [metadata, metadata]
+    assert len(cache.slots) == 1
+
+
+# ---- which runner-up the reported margin came from ----
+
+def test_match_vec_labels_the_margin_scope_it_reused(monkeypatch):
+    repo = PgRepo(None)
+    monkeypatch.setattr(repo, "_classify_encoder", lambda text: {"label": "Cap On Liability", "score": 0.9})
+    monkeypatch.setattr(repo, "_estimates", lambda: {})
+    family = {"pattern_id": 1, "clause_type": "Cap On Liability", "similarity": 0.8, "margin": 0.05,
+              "exemplar": "e", "label": "Cap"}
+    calls = []
+    monkeypatch.setattr(patterns, "match", lambda *a, **k: calls.append(k) or dict(family, margin=0.2))
+    with spend.run("margin-scope") as run:
+        repo._match_vec("t", None, corroborate=False, family=family)  # reused: no SQL round-trip
+        repo._match_vec("t", None, corroborate=False, family=dict(family, clause_type="Non-Compete"))
+        steps = [step for step in run.trace.entry(0)["steps"] if step["step"] == "family_match"]
+    # A reused prefilter hit reports the nearest family of ANY type; a restricted re-query reports its own runner-up.
+    assert [(step["margin"], step["margin_scope"]) for step in steps] == [(0.05, "any_type"), (0.2, "same_type")]
+    assert calls == [{"clause_type": "Cap On Liability", "min_sim": patterns.FLOOR_SIM}]
+
+
+# ---- reference_types handed to the precedent search ----
+
+def _search_stub(searched):
+    return lambda text, vec=None, clause_type=None, **kw: searched.append(clause_type) or {
+        "precedents": [], "retrieval_status": {"result": "none", "coverage": "complete", "reasons": []}}
+
+
+def test_analyze_keeps_the_encoder_type_for_precedents_after_a_low_confidence_abstain(monkeypatch):
+    repo = _analysis_repo(monkeypatch)
+    typed, searched = [], []
+    monkeypatch.setattr(patterns, "match", lambda *a, **k: {"pattern_id": 1, "clause_type": "Non-Compete",
+                                                            "similarity": 0.7, "margin": None, "exemplar": "e",
+                                                            "label": "Non-Compete"})
+    monkeypatch.setattr(repo, "_classify_encoder", lambda text: typed.append(text) or
+                        {"label": "Non-Compete", "score": 0.05})
+    monkeypatch.setattr(repo, "search_precedents", _search_stub(searched))
+    out = repo.analyze("1. Clause one says liability shall not exceed the fees paid.")
+    assert out["flagged_count"] == 0  # below _MIN_ENC_SCORE: the family gate abstains
+    assert len(typed) == 1  # one Legal-BERT run; the preceding prefilter is still reused
+    # The type still reaches the precedent search (legal references are not a flag), and no second run happens.
+    assert searched == ["Non-Compete"]
+
+
+def test_analyze_below_the_floor_skips_matching_and_passes_no_type(monkeypatch):
+    repo = _analysis_repo(monkeypatch)
+    matched, typed, searched = [], [], []
+    monkeypatch.setattr(patterns, "match", lambda *a, **k: None)
+    monkeypatch.setattr(repo, "_match_vec", lambda *a, **kw: matched.append(True))
+    monkeypatch.setattr(repo, "_classify_encoder", lambda text: typed.append(text) or {"label": "X", "score": 0.9})
+    monkeypatch.setattr(repo, "search_precedents", _search_stub(searched))
+    repo.analyze("1. Clause one says liability shall not exceed the fees paid.")
+    # Below the floor for every family means below it within any type: no Legal-BERT run during matching.
+    assert matched == [] and typed == []
+    # search_precedents is handed None and resolves the type itself, so nothing is skipped or invented.
+    assert searched == [None]
+
+
+# ---- end-to-end receipts: the paid calls settle under the new backends ----
+
+class FakeLedger:
+    """The slice of spend.Ledger a run needs: admit, settle, and the two read-only checks."""
+
+    def __init__(self):
+        self.reserved, self.settled = [], {}
+
+    def reserve(self, attempt):
+        self.reserved.append(attempt)
+        return True
+
+    def settle(self, attempt, receipt):
+        self.settled[attempt.id] = receipt
+        return receipt
+
+    def has_unconfirmed(self):
+        return False
+
+    def over_limit(self):
+        return False
+
+
+def _reply(monkeypatch, payload):
+    import httpx
+    monkeypatch.setattr(httpx, "post", lambda url, **kw: httpx.Response(
+        200, json=payload, request=httpx.Request("POST", url)))
+
+
+def test_hosted_reranker_settles_a_receipt_in_the_worker_thread(monkeypatch):
+    from decimal import Decimal
+    from pipeline.models.rerank import OpenRouterReranker
+
+    monkeypatch.setenv("OPENROUTER_API_KEY", "fake-or-key")
+    monkeypatch.delenv("OPENROUTER_RERANK_MODEL", raising=False)
+    _reply(monkeypatch, {"results": [{"index": 0, "relevance_score": 0.9}, {"index": 1, "relevance_score": 0.2}],
+                         "usage": {"total_tokens": 5, "cost": 1e-07}})
+    ranker = ri.ReferenceReranker("openrouter", spend_check=lambda: False)
+    ranker.model = OpenRouterReranker()  # the real adapter, so http_attempt runs inside the worker thread
+    ledger = FakeLedger()
+    candidates = _remote_candidates([_full_item("a", 1)])
+    with spend.run("openrouter", ledger) as run:
+        assert ranker.assess("draft", candidates, run) == []
+        summary = run.summary()
+    # The worker's copied context carried the run and the stage, so the attempt is attributable and paid.
+    assert [(attempt.stage, attempt.provider, attempt.model) for attempt in ledger.reserved] == [
+        ("reference_reranker", "openrouter", "cohere/rerank-5-fast")]
+    (receipt,) = ledger.settled.values()
+    assert (receipt.state, receipt.cost_basis, receipt.cost_usd, receipt.input_tokens) == (
+        "accounted", "reported", Decimal("1E-7"), 5)
+    assert (summary["calls"], summary["cost_usd"], summary["accounting_status"]) == (1, 1e-07, "complete")
+    assert summary["by_model"][0]["model"] == "cohere/rerank-5-fast"
+
+
+def test_hosted_embedder_settles_a_receipt_for_the_embedding_stage(monkeypatch):
+    from decimal import Decimal
+    from pipeline.models.embed import OpenRouterEmbed
+
+    monkeypatch.setenv("OPENROUTER_API_KEY", "fake-or-key")
+    monkeypatch.delenv("OPENROUTER_EMBED_MODEL", raising=False)
+    _reply(monkeypatch, {"data": [{"index": 0, "embedding": [1.0, 0.0]}],
+                         "usage": {"prompt_tokens": 2, "total_tokens": 2, "cost": 4e-08}})
+    ledger = FakeLedger()
+    with spend.run("openrouter", ledger) as run:
+        vectors = PgRepo._embed(OpenRouterEmbed(), ["a text"])
+        summary = run.summary()
+    assert vectors.shape == (1, 2)
+    assert [(attempt.stage, attempt.provider, attempt.model) for attempt in ledger.reserved] == [
+        ("embedding", "openrouter", "qwen/qwen3-embedding-4b")]
+    (receipt,) = ledger.settled.values()
+    assert (receipt.state, receipt.cost_usd) == ("accounted", Decimal("4E-8"))
+    assert (summary["calls"], summary["cost_usd"], summary["cost_complete"]) == (1, 4e-08, True)
+
+
+def test_hosted_endpoints_price_the_call_when_the_body_omits_its_cost(monkeypatch):
+    # The live bodies report usage.cost; if a proxy or a BYOK response drops it, PRICES still prices the call
+    # from the token count, so the monthly cap keeps seeing the spend instead of a silent zero.
+    from decimal import Decimal
+    from pipeline.models.embed import OpenRouterEmbed
+
+    monkeypatch.setenv("OPENROUTER_API_KEY", "fake-or-key")
+    _reply(monkeypatch, {"data": [{"index": 0, "embedding": [1.0, 0.0]}],
+                         "usage": {"prompt_tokens": 1_000_000, "total_tokens": 1_000_000}})
+    ledger = FakeLedger()
+    with spend.run("openrouter", ledger) as run:
+        PgRepo._embed(OpenRouterEmbed(), ["a text"])
+    (receipt,) = ledger.settled.values()
+    assert (receipt.state, receipt.cost_basis, receipt.cost_usd) == ("accounted", "list_price", Decimal("0.02"))
+
+
+def test_hosted_embedder_only_configuration_still_reports_the_reference_limit(monkeypatch):
+    from pipeline.models import embed as embed_mod
+
+    class Hosted:
+        name, model = "openrouter", "qwen/qwen3-embedding-4b"
+
+        def embed(self, texts, kind="doc"):
+            return np.stack([unit(1.0) for _ in texts])
+
+    monkeypatch.setattr(embed_mod, "Local", Local)
+    monkeypatch.setenv("QUANTIFY_RETRIEVAL_POLICY", "bge")
+    repo = PgRepo(None, embedder=Hosted())
+    repo._estimates = lambda: {1: {}}
+    records = [_full_item("a", 1)]
+    monkeypatch.setattr(repo, "_published_analogies", lambda: records)
+    monkeypatch.setattr(repo, "_classify_encoder", lambda text: {"label": "X", "score": 0.9})
+    result = repo.search_precedents("draft text", vec=unit(1.0), clause_type="X")
+    # The reviewed-reference index is keyed to the local 1024-d Qwen3 vectors, so a hosted-only embedder
+    # cannot score it. Without this reason the clause would look like it simply found nothing.
+    assert result["retrieval_status"]["reasons"] == ["local_qwen3_embedder_required"]
+    assert result["retrieval_status"]["coverage"] == "partial"
+
+
+def test_hosted_reranker_reports_a_failed_submission(monkeypatch):
+    ranker = ri.ReferenceReranker("openrouter", spend_check=lambda: False)
+    ranker.model = SimpleNamespace(score=lambda q, docs: np.ones(len(docs)))
+    monkeypatch.setattr(spend, "submit", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("pool is shut down")))
+    assert ranker.assess("q", _remote_candidates([_full_item("a", 1)]), None) == ["reference_reranker_unavailable"]

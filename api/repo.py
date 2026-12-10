@@ -105,15 +105,36 @@ def _excerpt(decision_text: str | None, evidence_text: str | None, radius: int =
     return snippet + ("..." if len(decision_text) > radius * 2 else "")
 
 
+def openrouter_embed_model() -> str | None:
+    """The hosted OpenRouter embedder's model id when that backend is selected, else None.
+
+    Mirrors PgRepo._get_embedder: EMBED_API_URL (the AI Gateway / worker client) wins, then either
+    LOCAL_EMBED_MODEL=openrouter or an OPENROUTER_EMBED_MODEL override selects the paid hosted embedder."""
+    if os.getenv("EMBED_API_URL"):
+        return None
+    from pipeline.models.embed import OPENROUTER_EMBED_MODEL_DEFAULT
+    if os.getenv("LOCAL_EMBED_MODEL") == "openrouter" or os.getenv("OPENROUTER_EMBED_MODEL"):
+        return os.getenv("OPENROUTER_EMBED_MODEL") or OPENROUTER_EMBED_MODEL_DEFAULT
+    return None
+
+
 def _model_inventory() -> list[dict]:
     from pipeline.models.embed import _cached
     cuad_bert = config.DATA_DIR / "derived" / "models" / "legal-bert-base-cuad"
     cuad_rob = config.DATA_DIR / "derived" / "models" / "roberta-large-cuad"
     laya_dir = config.DATA_DIR / "hf_cache" / "hub" / "models--convaiinnovations--laya"
     embed_api = bool(os.getenv("EMBED_API_URL"))
-    qwen_status = "active (remote)" if embed_api else ("active" if _cached("Qwen/Qwen3-Embedding-0.6B") else "keyword fallback")
+    hosted = openrouter_embed_model()
+    if embed_api:
+        qwen_kind, qwen_status = "hosted (EMBED_API_URL)", "active (remote)"
+    elif hosted:
+        qwen_kind = "hosted (OpenRouter)"
+        qwen_status = "active" if config.key("OPENROUTER_API_KEY") else "missing key"
+    else:
+        qwen_kind = "local"
+        qwen_status = "active" if _cached("Qwen/Qwen3-Embedding-0.6B") else "keyword fallback"
     return [
-        {"id": "qwen3-embed", "name": os.getenv("LOCAL_EMBED_MODEL", "Qwen/Qwen3-Embedding-0.6B"), "role": "Clause embedding & pattern matching", "kind": "hosted (EMBED_API_URL)" if embed_api else "local", "status": qwen_status},
+        {"id": "qwen3-embed", "name": hosted or os.getenv("LOCAL_EMBED_MODEL", "Qwen/Qwen3-Embedding-0.6B"), "role": "Clause embedding & pattern matching", "kind": qwen_kind, "status": qwen_status},
         {"id": "legal-bert-cuad", "name": "legal-bert-base-cuad (fine-tuned)", "role": "CUAD clause-type classifier (decides the type)",
          "kind": "local" if cuad_bert.exists() else "int8 ONNX in the API", "status": "active" if cuad_bert.exists() or (_ONNX_DIR / "model.onnx").exists() else "missing"},
         {"id": "roberta-cuad", "name": "roberta-large-cuad (fine-tuned)", "role": "CUAD clause-type classifier", "kind": "local", "status": "active" if cuad_rob.exists() else "missing"},
@@ -523,7 +544,7 @@ class PgRepo(MemoryRepo):
             openrouter_model = os.getenv("OPENROUTER_EMBED_MODEL")
             if embed_url:
                 self._embedder = RemoteEmbedder(embed_url, os.getenv("EMBED_API_TOKEN"))
-            elif model == "openrouter" or openrouter_model:
+            elif openrouter_embed_model():
                 # Hosted OpenRouter embedding (default qwen/qwen3-embedding-4b at 1024 dims): a paid remote
                 # embedder like RemoteEmbedder, so the spend cap removes it the same way.
                 try:
@@ -774,6 +795,12 @@ class PgRepo(MemoryRepo):
                                 else "reference_inventory_invalid"]
         legacy = [] if assessor else [r for r in previous if (r["case_key"], r["clause_id"]) in allowed]
         problems = ["incomplete_reviewed_metadata"] if len(rows) != len(items) else []
+        # The same-type lane in ri.rank needs each reference row's stored clause vector. Legacy retrieval
+        # backfilled a missing one with a paid embed batch; with that lane skipped under an assessor policy
+        # the backfill no longer runs, so the recall limit is reported instead of failing silently.
+        if clause_type is not None and any(item.get("clause_type") == clause_type and item.get("embedding") is None
+                                           for _, _, item in rows):
+            problems.append("reference_embeddings_missing")
         if not rows:
             record_omissions(set())
             return legacy, False, problems or ["no_eligible_references"]
@@ -1401,7 +1428,8 @@ class PgRepo(MemoryRepo):
         except ValueError:
             typical = None
         return {"models": {"type": f"encoder:{name}" if isinstance(name, str) else None,
-                           "embed": (getattr(emb, "model", None) if isinstance(emb, RemoteEmbedder)
+                           "embed": ((getattr(emb, "model", None) or os.getenv("LOCAL_EMBED_MODEL", "qwen3-0.6b"))
+                                     if self._is_paid_remote(emb)
                                      else os.getenv("LOCAL_EMBED_MODEL", "qwen3-0.6b") if emb else None),
                            "crosscheck": os.getenv("JEV_MODEL", "jev-1.14.0"), "pattern_version": self.version,
                            "estimates_run": run, "deployment": dep},

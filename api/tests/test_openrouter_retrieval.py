@@ -417,3 +417,92 @@ def test_openrouter_embed_routes_through_spend_http_attempt(monkeypatch):
     out = embed_mod.OpenRouterEmbed().embed(["a"])
     assert out.shape == (1, 2)
     assert seen == [("openrouter", embed_mod.OPENROUTER_EMBED_MODEL_DEFAULT, "embedding")]
+
+
+# ---- hosted embedder reporting (trace header, /models, /health) ----
+
+def test_hosted_openrouter_embedder_is_reported_everywhere(monkeypatch):
+    from api import repo as repo_mod
+
+    monkeypatch.delenv("EMBED_API_URL", raising=False)
+    monkeypatch.delenv("OPENROUTER_EMBED_MODEL", raising=False)
+    monkeypatch.setenv("LOCAL_EMBED_MODEL", "qwen3-0.6b")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "fake-or-key")
+    assert repo_mod.openrouter_embed_model() is None
+    row = next(m for m in repo_mod._model_inventory() if m["id"] == "qwen3-embed")
+    assert (row["kind"], row["name"]) == ("local", "qwen3-0.6b")
+
+    monkeypatch.setenv("OPENROUTER_EMBED_MODEL", "qwen/qwen3-embedding-4b")
+    assert repo_mod.openrouter_embed_model() == "qwen/qwen3-embedding-4b"
+    row = next(m for m in repo_mod._model_inventory() if m["id"] == "qwen3-embed")
+    # /models must not claim a local embedder (and a keyword fallback) for a live paid hosted one.
+    assert (row["kind"], row["name"], row["status"]) == ("hosted (OpenRouter)", "qwen/qwen3-embedding-4b", "active")
+    monkeypatch.delenv("OPENROUTER_API_KEY")
+    assert next(m for m in repo_mod._model_inventory() if m["id"] == "qwen3-embed")["status"] == "missing key"
+
+    from pipeline.models import embed as embed_mod
+
+    class OpenRouterEmbed:
+        name = "openrouter"
+
+        def __init__(self, name="openrouter", *, model=None, dimensions=1024):
+            self.model = model
+
+    monkeypatch.setattr(embed_mod, "OpenRouterEmbed", OpenRouterEmbed, raising=False)
+    repo = PgRepo(None)
+    repo._embedder = OpenRouterEmbed(model="qwen/qwen3-embedding-4b")
+    # The trace header records the model that produced the vectors, not the backend selector.
+    assert repo.trace_context()["models"]["embed"] == "qwen/qwen3-embedding-4b"
+    monkeypatch.setenv("EMBED_API_URL", "https://embed.invalid/v1")
+    assert repo_mod.openrouter_embed_model() is None  # the gateway client still wins
+
+
+def test_health_reports_a_hosted_openrouter_embedder(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from api import main
+
+    monkeypatch.delenv("EMBED_API_URL", raising=False)
+    monkeypatch.delenv("LOCAL_EMBED_MODEL", raising=False)
+    monkeypatch.delenv("OPENROUTER_EMBED_MODEL", raising=False)
+    assert TestClient(main.app).get("/health").json()["embeddings"] == "local or keyword fallback"
+    monkeypatch.setenv("OPENROUTER_EMBED_MODEL", "qwen/qwen3-embedding-4b")
+    assert TestClient(main.app).get("/health").json()["embeddings"] == "hosted (qwen/qwen3-embedding-4b)"
+
+
+# ---- the same-type lane's stored vectors are reported when the legacy backfill no longer runs ----
+
+def _assessor_repo(monkeypatch, records):
+    from pipeline.models import embed as embed_mod
+
+    monkeypatch.setattr(embed_mod, "Local", Local)
+    monkeypatch.setenv("QUANTIFY_RETRIEVAL_POLICY", "grounded")
+    repo = PgRepo(None, embedder=Local())
+    repo._grounded_assessor = SimpleNamespace(assess=lambda *a, **k: [])
+    monkeypatch.setattr(repo, "_published_analogies", lambda: records)
+    monkeypatch.setattr(repo, "_classify_encoder", lambda text: {"label": "X", "score": 0.9})
+    monkeypatch.setattr(repo, "_estimates", lambda: {1: {}})
+    return repo
+
+
+def _vectors(records):
+    return np.array([[unit(0.9 - i * 0.02) for _ in range(5)] for i in range(len(records))])
+
+
+def test_missing_reference_vectors_are_reported_under_an_assessor(monkeypatch):
+    records = [item("a", 1), dict(item("b", 2), embedding=None)]
+    repo = _assessor_repo(monkeypatch, records)
+    monkeypatch.setattr(repo._reference_index, "get", lambda *a: ri.LoadedIndex({}, _vectors(records)))
+    result = repo.search_precedents("draft text", vec=unit(1.0), clause_type="X")
+    # Legacy clause-text retrieval used to backfill these (a paid embed batch) and report the shortfall.
+    # An assessor policy skips it, so the candidate lane must report the limit itself instead of "complete".
+    assert result["retrieval_status"]["reasons"] == ["reference_embeddings_missing"]
+    assert result["retrieval_status"]["coverage"] == "partial"
+    # Without a stored clause vector the row also drops out of ri.rank's same-type lane (the assessor stub
+    # here accepts nothing), so no precedent can be reported for it.
+    assert result["precedents"] == []
+
+    records = [item("a", 1), item("b", 2)]
+    repo = _assessor_repo(monkeypatch, records)
+    monkeypatch.setattr(repo._reference_index, "get", lambda *a: ri.LoadedIndex({}, _vectors(records)))
+    assert repo.search_precedents("draft text", vec=unit(1.0), clause_type="X")["retrieval_status"]["reasons"] == []

@@ -17,7 +17,7 @@ from pipeline import spend, trace
 from pipeline.defects import DefectDetector, DefectInput
 
 from . import plain
-from .repo import AnalyzeAdmissionError, ModelUnavailable, _format_flag, _reference_result, get_repo, meaningful_segment
+from .repo import AnalyzeAdmissionError, ModelUnavailable, _format_flag, _reference_result, get_repo, meaningful_segment, openrouter_embed_model
 
 _extra_origins = [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()]
 app = FastAPI(title="Quantify demo API")
@@ -145,9 +145,13 @@ class EditIn(BaseModel):
 
 @app.get("/health")
 def health():
+    embeddings = "hosted" if os.getenv("EMBED_API_URL") else None
+    if embeddings is None:
+        hosted = openrouter_embed_model()
+        embeddings = f"hosted ({hosted})" if hosted else "local or keyword fallback"
     return {"status": "ok", "repo": repo().name, "write_gated": bool(os.getenv("REVIEW_WRITE_TOKEN") or os.getenv("VERCEL")),
             "type_model": _type_model_check(),
-            "embeddings": "hosted" if os.getenv("EMBED_API_URL") else "local or keyword fallback"}
+            "embeddings": embeddings}
 
 
 _CANARY = "In no event shall either party's aggregate liability exceed the fees paid in the twelve months preceding the claim."

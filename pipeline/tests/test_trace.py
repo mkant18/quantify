@@ -267,6 +267,7 @@ def test_meta_none_and_write_never_raise():
         trace.write(None, bad)
 
 
+@pytest.mark.postgres
 def test_write_from_many_threads_on_one_autocommit_connection_keeps_every_row(caplog):
     """The API shares one autocommit connection across request threads."""
     import uuid

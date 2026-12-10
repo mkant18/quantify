@@ -56,5 +56,12 @@ url = "https://download.pytorch.org/whl/cu126"
 explicit = true
 
 [tool.pytest.ini_options]
-testpaths = ["pipeline/tests", "api/tests"]
+testpaths = ["pipeline/tests", "api/tests", "eval"]
 pythonpath = ["."]
+addopts = "--strict-markers"
+markers = [
+  "postgres: requires a live PostgreSQL/pgvector database",
+  "accounting: requires QUANTIFY_TEST_ACCOUNTING_DSN isolated accounting DB",
+  "legacy_local: local ONNX/CUDA/HF-weight models (deferred to future Local-Only Edition per Decision 48)",
+  "live: makes live paid network API calls (excluded from offline unit/integration suites)",
+]

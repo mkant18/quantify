@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "test": "node scripts/check-chunk.ts && node scripts/check-chunk-edges.ts && node scripts/check-plain.ts",
     "preview": "vite preview"
   },
   "dependencies": {

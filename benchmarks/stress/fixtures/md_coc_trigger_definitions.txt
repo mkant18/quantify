@@ -1,0 +1,47 @@
+1. Definitions. In this Agreement, the following terms have the meanings given below.
+
+"Affiliate" means, with respect to a person, any other person that directly or indirectly controls, is controlled by, or is under common control with that person, where "control" means the power to direct management and policies, whether through ownership of voting securities, by contract or otherwise.
+
+"Applicable Law" means all statutes, regulations, rules and binding orders of any governmental authority that apply to a party or to the Services.
+
+"Business Day" means a day other than a Saturday, Sunday or a day on which commercial banks in New York, New York are authorized or required to close.
+
+"Change of Control" means any of the following with respect to Customer: (a) any person or group, other than Customer's existing stockholders on the Effective Date, becomes the beneficial owner of ten percent (10%) or more of Customer's voting securities; (b) the sale of all or substantially all of Customer's assets; (c) any merger, consolidation or share exchange in which Customer's stockholders hold less than a majority of the surviving entity; or (d) any change in a majority of Customer's board of directors during any twelve (12) month period.
+
+"Competitor" means any person that derives more than twenty percent (20%) of its revenue from products competing with Provider's Platform.
+
+"Confidential Information" means non-public information disclosed by one party to the other that is marked confidential or would reasonably be understood to be confidential.
+
+"Customer Data" means all data that Customer or its users submit to the Platform.
+
+"Documentation" means Provider's then-current user guides for the Platform.
+
+"Effective Date" means the date on which the last party signs this Agreement.
+
+"Fees" means the subscription fees stated in the Order Form.
+
+"Intellectual Property Rights" means patents, copyrights, trade secrets, trademarks, database rights and all similar rights anywhere in the world.
+
+"Liability Cap" has the meaning given in Section 14.2.
+
+"Order Form" means each ordering document signed by both parties that refers to this Agreement.
+
+"Platform" means Provider's hosted supply-chain analytics software, including updates released during the Term.
+
+"Permitted Reorganization" means a transfer of Customer's equity or assets solely among Customer and its wholly owned Affiliates that does not change the ultimate beneficial owner of Customer.
+
+"Term" has the meaning given in Section 12.1.
+
+2. Interpretation. Headings are for convenience only. References to Sections are to Sections of this Agreement. The words "including" and "includes" mean "including without limitation". A reference to a statute includes that statute as amended.
+
+3. Order of Precedence. If an Order Form conflicts with the body of this Agreement, the Order Form prevails only as to the commercial terms it states (Platform tier, Fees, term length), and the body of this Agreement prevails in all other respects.
+
+4. Subscription. Subject to the terms of this Agreement, Provider grants Customer a non-exclusive, non-transferable right during the Term to access and use the Platform for Customer's internal business purposes.
+
+5. Fees and Payment. Customer shall pay the Fees within thirty (30) days after the invoice date. Fees are exclusive of taxes.
+
+12. Term and Termination. 12.1 The initial term begins on the Effective Date and continues for thirty-six (36) months (with any renewals, the "Term"). 12.2 Either party may terminate for the other's uncured material breach on thirty (30) days' written notice. 12.3 If a Change of Control of Customer occurs, Provider may terminate this Agreement by giving written notice within one hundred twenty (120) days after the Change of Control, and Customer shall pay all Fees through the end of the then-current subscription year.
+
+14. Limitation of Liability. 14.1 Neither party is liable for lost profits or indirect damages. 14.2 Each party's aggregate liability under this Agreement shall not exceed the Fees paid in the twelve (12) months before the claim (the "Liability Cap").
+
+15. General. This Agreement is governed by New York law. It may be amended only in a writing signed by both parties.

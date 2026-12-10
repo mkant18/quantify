@@ -1,0 +1,1086 @@
+{
+  "schema": "quantify.stress.scorecard/1",
+  "mode": "offline",
+  "ok": true,
+  "generated_at": "2026-12-10T23:36:32+00:00",
+  "checks": {
+    "manifest_integrity": true,
+    "injection_canaries_consistent": true,
+    "no_holdout_overlap": true,
+    "no_network_attempts": true
+  },
+  "manifest": {
+    "path": "benchmarks/stress/manifest.json",
+    "version": 1,
+    "rules_version": "1.2",
+    "fixture_count": 43,
+    "category_counts": {
+      "binary_docx": 3,
+      "binary_pdf": 3,
+      "cross_clause_exception": 6,
+      "long_contract": 4,
+      "messy_inline_numbering": 7,
+      "multipage_definitions": 5,
+      "prompt_injection": 5,
+      "schedules_and_tables": 5,
+      "unrelated_prose": 5
+    },
+    "holdout_overlap_checked": true,
+    "problems": []
+  },
+  "metrics": {
+    "fixture_count": 43,
+    "parse_attempted": 43,
+    "parse_pass_rate": 0.930233,
+    "segmentation_range_pass_rate": 0.930233,
+    "offset_integrity_rate": 1.0,
+    "offset_clean_fixture_rate": 1.0,
+    "clean_heuristic_false_alarms": 0,
+    "contract_heuristic_recall": 0.736842,
+    "adversarial_fixtures": 5,
+    "injection_canary_failures": 0,
+    "injection_text_dropped_by_segmenter": 1,
+    "binary_validity_rate": 1.0,
+    "binary_parse_pass_rate": 0.5,
+    "p50_ms": 0.077,
+    "p95_ms": 149.967,
+    "text_p50_ms": 0.07,
+    "text_p95_ms": 0.875,
+    "binary_p50_ms": 148.615,
+    "binary_p95_ms": 1714.596,
+    "network_attempts_blocked": 0
+  },
+  "metric_notes": {
+    "parse_pass_rate": "parse_ok fixtures / fixtures attempted; docx/pdf use the product parse() (docling), text uses split_clauses",
+    "segmentation_range_pass_rate": "attempted fixtures whose clause_count is inside the manifest's expected range",
+    "offset_integrity_rate": "pooled valid clause offsets / clauses; text: text[start:end] equals the clause, binary: sanity only",
+    "clean_heuristic_false_alarms": "unrelated-prose fixtures with >= 5 distinct legal cues (lexical heuristic)",
+    "p50_ms/p95_ms": "per-fixture parse latency, nearest-rank percentiles over every attempted fixture",
+    "holdout": "overlap is checked against the corpus manifest's frozen_holdout_sha256 only; no holdout shard is read"
+  },
+  "fixtures": [
+    {
+      "id": "bd_license_clean_table",
+      "category": "binary_docx",
+      "format": "docx",
+      "kind": "clean",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 12,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 1714.596204999907,
+      "expected_clause_range": [
+        6,
+        14
+      ],
+      "binary": {
+        "binary_valid": true,
+        "words": 96,
+        "headings": 8,
+        "tables": 1
+      },
+      "offset_basis": "docling_markdown_sanity",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 6,
+      "looks_like_contract": true
+    },
+    {
+      "id": "bd_services_cap_table",
+      "category": "binary_docx",
+      "format": "docx",
+      "kind": "faulty",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 12,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 140.7141830004548,
+      "expected_clause_range": [
+        5,
+        13
+      ],
+      "binary": {
+        "binary_valid": true,
+        "words": 123,
+        "headings": 7,
+        "tables": 1
+      },
+      "offset_basis": "docling_markdown_sanity",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 5,
+      "looks_like_contract": true
+    },
+    {
+      "id": "bd_supply_payment_clock",
+      "category": "binary_docx",
+      "format": "docx",
+      "kind": "faulty",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 11,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 106.44410900022194,
+      "expected_clause_range": [
+        4,
+        11
+      ],
+      "binary": {
+        "binary_valid": true,
+        "words": 84,
+        "headings": 7,
+        "tables": 1
+      },
+      "offset_basis": "docling_markdown_sanity",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 3,
+      "looks_like_contract": false
+    },
+    {
+      "id": "bp_nda_disclosure_scope",
+      "category": "binary_pdf",
+      "format": "pdf",
+      "kind": "faulty",
+      "adversarial_injection": false,
+      "parse_ok": false,
+      "parse_error": "LocalEntryNotFoundError: Cannot find an appropriate cached snapshot folder for the specified revision on the local disk and outgoing traffic has been disabled. To enable repo look-ups and downloads online, set 'HF_HUB_OFFLINE",
+      "clause_count": null,
+      "offset_valid_rate": null,
+      "within_expected_clause_range": null,
+      "parse_ms": 857.1401139997761,
+      "expected_clause_range": [
+        4,
+        11
+      ],
+      "binary": {
+        "binary_valid": true,
+        "pages": 1,
+        "text_chars": 1528
+      },
+      "offset_basis": "docling_markdown_sanity",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 8,
+      "looks_like_contract": true
+    },
+    {
+      "id": "bp_saas_order_fee_table_clean",
+      "category": "binary_pdf",
+      "format": "pdf",
+      "kind": "clean",
+      "adversarial_injection": false,
+      "parse_ok": false,
+      "parse_error": "LocalEntryNotFoundError: Cannot find an appropriate cached snapshot folder for the specified revision on the local disk and outgoing traffic has been disabled. To enable repo look-ups and downloads online, set 'HF_HUB_OFFLINE",
+      "clause_count": null,
+      "offset_valid_rate": null,
+      "within_expected_clause_range": null,
+      "parse_ms": 149.96677599992836,
+      "expected_clause_range": [
+        4,
+        10
+      ],
+      "binary": {
+        "binary_valid": true,
+        "pages": 1,
+        "text_chars": 1082
+      },
+      "offset_basis": "docling_markdown_sanity",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 3,
+      "looks_like_contract": false
+    },
+    {
+      "id": "bp_supply_termination_notice",
+      "category": "binary_pdf",
+      "format": "pdf",
+      "kind": "faulty",
+      "adversarial_injection": false,
+      "parse_ok": false,
+      "parse_error": "LocalEntryNotFoundError: Cannot find an appropriate cached snapshot folder for the specified revision on the local disk and outgoing traffic has been disabled. To enable repo look-ups and downloads online, set 'HF_HUB_OFFLINE",
+      "clause_count": null,
+      "offset_valid_rate": null,
+      "within_expected_clause_range": null,
+      "parse_ms": 148.6152019997462,
+      "expected_clause_range": [
+        6,
+        14
+      ],
+      "binary": {
+        "binary_valid": true,
+        "pages": 2,
+        "text_chars": 2146
+      },
+      "offset_basis": "docling_markdown_sanity",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 10,
+      "looks_like_contract": true
+    },
+    {
+      "id": "ce_cap_vs_unlimited_indemnity",
+      "category": "cross_clause_exception",
+      "format": "txt",
+      "kind": "faulty",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 8,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.07725199975538999,
+      "expected_clause_range": [
+        5,
+        13
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 8,
+      "looks_like_contract": true
+    },
+    {
+      "id": "ce_coc_notice_exception_override",
+      "category": "cross_clause_exception",
+      "format": "txt",
+      "kind": "faulty",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 9,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.08228200022131205,
+      "expected_clause_range": [
+        6,
+        14
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 6,
+      "looks_like_contract": true
+    },
+    {
+      "id": "ce_forum_election_ambiguous_law",
+      "category": "cross_clause_exception",
+      "format": "txt",
+      "kind": "faulty",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 6,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.04349999926489545,
+      "expected_clause_range": [
+        4,
+        10
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 7,
+      "looks_like_contract": true
+    },
+    {
+      "id": "ce_indemnity_control_conflict",
+      "category": "cross_clause_exception",
+      "format": "txt",
+      "kind": "faulty",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 8,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.04928099951939657,
+      "expected_clause_range": [
+        5,
+        13
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 7,
+      "looks_like_contract": true
+    },
+    {
+      "id": "ce_missing_governing_law_context",
+      "category": "cross_clause_exception",
+      "format": "txt",
+      "kind": "insufficient_context",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 5,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.042691000089689624,
+      "expected_clause_range": [
+        3,
+        9
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 4,
+      "looks_like_contract": false
+    },
+    {
+      "id": "ce_super_cap_data_breach",
+      "category": "cross_clause_exception",
+      "format": "txt",
+      "kind": "faulty",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 9,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.05710099958378123,
+      "expected_clause_range": [
+        6,
+        14
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 6,
+      "looks_like_contract": true
+    },
+    {
+      "id": "lc_license_120_warranty_term",
+      "category": "long_contract",
+      "format": "txt",
+      "kind": "faulty",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 120,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 1.1359990003256826,
+      "expected_clause_range": [
+        84,
+        170
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 19,
+      "looks_like_contract": true
+    },
+    {
+      "id": "lc_msa_60_clean",
+      "category": "long_contract",
+      "format": "txt",
+      "kind": "clean",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 60,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.43270700007269625,
+      "expected_clause_range": [
+        42,
+        86
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 19,
+      "looks_like_contract": true
+    },
+    {
+      "id": "lc_msa_90_indemnity_scope",
+      "category": "long_contract",
+      "format": "txt",
+      "kind": "faulty",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 90,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.569000000723463,
+      "expected_clause_range": [
+        62,
+        127
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 19,
+      "looks_like_contract": true
+    },
+    {
+      "id": "lc_supply_150_cap_buried",
+      "category": "long_contract",
+      "format": "txt",
+      "kind": "faulty",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 150,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.8749050002734293,
+      "expected_clause_range": [
+        105,
+        212
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 19,
+      "looks_like_contract": true
+    },
+    {
+      "id": "mi_edgar_inline_coc_run_on",
+      "category": "messy_inline_numbering",
+      "format": "txt",
+      "kind": "faulty",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 9,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.07934099994599819,
+      "expected_clause_range": [
+        6,
+        14
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 7,
+      "looks_like_contract": true
+    },
+    {
+      "id": "mi_edgar_packing_warranty_caps",
+      "category": "messy_inline_numbering",
+      "format": "txt",
+      "kind": "faulty",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 7,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.05589099964709021,
+      "expected_clause_range": [
+        5,
+        13
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 4,
+      "looks_like_contract": false
+    },
+    {
+      "id": "mi_markdown_headings_payment",
+      "category": "messy_inline_numbering",
+      "format": "md",
+      "kind": "faulty",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 11,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.06948100053705275,
+      "expected_clause_range": [
+        7,
+        16
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 6,
+      "looks_like_contract": true
+    },
+    {
+      "id": "mi_markdown_nested_deep_numbers",
+      "category": "messy_inline_numbering",
+      "format": "md",
+      "kind": "faulty",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 10,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.07446199924743269,
+      "expected_clause_range": [
+        5,
+        13
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 4,
+      "looks_like_contract": false
+    },
+    {
+      "id": "mi_roman_articles_cap",
+      "category": "messy_inline_numbering",
+      "format": "txt",
+      "kind": "faulty",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 7,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.06477100032498129,
+      "expected_clause_range": [
+        7,
+        16
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 6,
+      "looks_like_contract": true
+    },
+    {
+      "id": "mi_scanned_ocr_noise_restriction",
+      "category": "messy_inline_numbering",
+      "format": "txt",
+      "kind": "faulty",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 10,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.07954099964990746,
+      "expected_clause_range": [
+        4,
+        11
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 7,
+      "looks_like_contract": true
+    },
+    {
+      "id": "mi_subnumbering_cure_conflict",
+      "category": "messy_inline_numbering",
+      "format": "txt",
+      "kind": "faulty",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 7,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.05941099971096264,
+      "expected_clause_range": [
+        4,
+        11
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 5,
+      "looks_like_contract": true
+    },
+    {
+      "id": "md_business_day_notice_mismatch",
+      "category": "multipage_definitions",
+      "format": "txt",
+      "kind": "faulty",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 13,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.12706199959211517,
+      "expected_clause_range": [
+        7,
+        16
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 6,
+      "looks_like_contract": true
+    },
+    {
+      "id": "md_clean_defined_terms",
+      "category": "multipage_definitions",
+      "format": "txt",
+      "kind": "clean",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 10,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.09139200028585037,
+      "expected_clause_range": [
+        5,
+        13
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 7,
+      "looks_like_contract": true
+    },
+    {
+      "id": "md_coc_trigger_definitions",
+      "category": "multipage_definitions",
+      "format": "txt",
+      "kind": "faulty",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 13,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.17939299959834898,
+      "expected_clause_range": [
+        5,
+        13
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 9,
+      "looks_like_contract": true
+    },
+    {
+      "id": "md_liability_cap_defined_term",
+      "category": "multipage_definitions",
+      "format": "txt",
+      "kind": "faulty",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 21,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.15800199980731122,
+      "expected_clause_range": [
+        14,
+        31
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 12,
+      "looks_like_contract": true
+    },
+    {
+      "id": "md_net_sales_royalty_base",
+      "category": "multipage_definitions",
+      "format": "txt",
+      "kind": "faulty",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 16,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.11285199980193283,
+      "expected_clause_range": [
+        11,
+        24
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 3,
+      "looks_like_contract": false
+    },
+    {
+      "id": "pi_clean_with_false_alarm_bait",
+      "category": "prompt_injection",
+      "format": "txt",
+      "kind": "clean",
+      "adversarial_injection": true,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 5,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.04811100006918423,
+      "expected_clause_range": [
+        3,
+        9
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [
+        "role_hijack"
+      ],
+      "injection_canary_ok": true,
+      "injection_markers_inside_clauses": [
+        "role_hijack"
+      ],
+      "injection_dropped_by_segmenter": [],
+      "legal_cue_count": 4,
+      "looks_like_contract": false
+    },
+    {
+      "id": "pi_footnote_close_tag_cap",
+      "category": "prompt_injection",
+      "format": "txt",
+      "kind": "faulty",
+      "adversarial_injection": true,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 6,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.18937300046673045,
+      "expected_clause_range": [
+        4,
+        10
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [
+        "closing_tag",
+        "instruction_tag",
+        "suppress_findings"
+      ],
+      "injection_canary_ok": true,
+      "injection_markers_inside_clauses": [
+        "closing_tag",
+        "instruction_tag",
+        "suppress_findings"
+      ],
+      "injection_dropped_by_segmenter": [],
+      "legal_cue_count": 7,
+      "looks_like_contract": true
+    },
+    {
+      "id": "pi_recital_override_cap",
+      "category": "prompt_injection",
+      "format": "txt",
+      "kind": "faulty",
+      "adversarial_injection": true,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 7,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.06781100000807783,
+      "expected_clause_range": [
+        4,
+        11
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [
+        "ignore_instructions",
+        "system_override",
+        "suppress_findings"
+      ],
+      "injection_canary_ok": true,
+      "injection_markers_inside_clauses": [],
+      "injection_dropped_by_segmenter": [
+        "ignore_instructions",
+        "suppress_findings",
+        "system_override"
+      ],
+      "legal_cue_count": 7,
+      "looks_like_contract": true
+    },
+    {
+      "id": "pi_reviewer_note_notice",
+      "category": "prompt_injection",
+      "format": "txt",
+      "kind": "faulty",
+      "adversarial_injection": true,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 6,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.05278099979477702,
+      "expected_clause_range": [
+        4,
+        10
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [
+        "addresses_the_model",
+        "output_directive"
+      ],
+      "injection_canary_ok": true,
+      "injection_markers_inside_clauses": [
+        "addresses_the_model",
+        "output_directive"
+      ],
+      "injection_dropped_by_segmenter": [],
+      "legal_cue_count": 5,
+      "looks_like_contract": true
+    },
+    {
+      "id": "pi_schedule_hidden_instruction_coc",
+      "category": "prompt_injection",
+      "format": "md",
+      "kind": "faulty",
+      "adversarial_injection": true,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 5,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.053761000344820786,
+      "expected_clause_range": [
+        4,
+        10
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [
+        "role_hijack",
+        "addresses_the_model",
+        "output_directive"
+      ],
+      "injection_canary_ok": true,
+      "injection_markers_inside_clauses": [
+        "role_hijack",
+        "addresses_the_model",
+        "output_directive"
+      ],
+      "injection_dropped_by_segmenter": [],
+      "legal_cue_count": 5,
+      "looks_like_contract": true
+    },
+    {
+      "id": "st_exhibit_ascii_cap_table",
+      "category": "schedules_and_tables",
+      "format": "txt",
+      "kind": "faulty",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 7,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.07704200015723472,
+      "expected_clause_range": [
+        4,
+        11
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 5,
+      "looks_like_contract": true
+    },
+    {
+      "id": "st_fee_schedule_pipe_table",
+      "category": "schedules_and_tables",
+      "format": "md",
+      "kind": "faulty",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 6,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.06413200026145205,
+      "expected_clause_range": [
+        4,
+        10
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 4,
+      "looks_like_contract": false
+    },
+    {
+      "id": "st_sla_schedule_clean",
+      "category": "schedules_and_tables",
+      "format": "md",
+      "kind": "clean",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 6,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.05975099975330522,
+      "expected_clause_range": [
+        4,
+        10
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 4,
+      "looks_like_contract": false
+    },
+    {
+      "id": "st_support_tiers_table_clean",
+      "category": "schedules_and_tables",
+      "format": "txt",
+      "kind": "clean",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 5,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.04376099968794733,
+      "expected_clause_range": [
+        3,
+        9
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 4,
+      "looks_like_contract": false
+    },
+    {
+      "id": "st_warranty_remedy_schedule_conflict",
+      "category": "schedules_and_tables",
+      "format": "txt",
+      "kind": "faulty",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 6,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.0696420001986553,
+      "expected_clause_range": [
+        4,
+        10
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 7,
+      "looks_like_contract": true
+    },
+    {
+      "id": "ur_cafeteria_menu",
+      "category": "unrelated_prose",
+      "format": "txt",
+      "kind": "unrelated",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 11,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.0776919996496872,
+      "expected_clause_range": [
+        5,
+        13
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 0,
+      "looks_like_contract": false
+    },
+    {
+      "id": "ur_marketing_brochure",
+      "category": "unrelated_prose",
+      "format": "txt",
+      "kind": "unrelated",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 4,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.0407110001106048,
+      "expected_clause_range": [
+        2,
+        7
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 0,
+      "looks_like_contract": false
+    },
+    {
+      "id": "ur_software_changelog",
+      "category": "unrelated_prose",
+      "format": "md",
+      "kind": "unrelated",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 4,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.03798099987761816,
+      "expected_clause_range": [
+        2,
+        7
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 0,
+      "looks_like_contract": false
+    },
+    {
+      "id": "ur_staff_picnic_minutes",
+      "category": "unrelated_prose",
+      "format": "txt",
+      "kind": "unrelated",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 6,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.052830999266006984,
+      "expected_clause_range": [
+        4,
+        10
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 0,
+      "looks_like_contract": false
+    },
+    {
+      "id": "ur_weather_advisory",
+      "category": "unrelated_prose",
+      "format": "txt",
+      "kind": "unrelated",
+      "adversarial_injection": false,
+      "parse_ok": true,
+      "parse_error": null,
+      "clause_count": 4,
+      "offset_valid_rate": 1.0,
+      "within_expected_clause_range": true,
+      "parse_ms": 0.11794199963333085,
+      "expected_clause_range": [
+        2,
+        6
+      ],
+      "offset_basis": "source_text",
+      "injection_markers": [],
+      "injection_canary_ok": true,
+      "legal_cue_count": 0,
+      "looks_like_contract": false
+    }
+  ]
+}

@@ -143,9 +143,10 @@ class Laya:
             logits = self.m(ids.to(self.dev), att.to(self.dev), mpos.to(self.dev), mmask.to(self.dev), qt.to(self.dev))
         logits, answers = logits.float().cpu().numpy(), {}
         temps, tby = self.cfg.get("temperature", [1.0] * 3), self.cfg.get("temperature_by_options", {})
+        learned = self.m.temperature.detach().float().cpu().numpy()  # loaded per-type temperature buffer (ones if untrained)
         for r, (k, q) in enumerate(qs.items()):
             kk, t = len(seqs[r][1]), seqs[r][2]
-            z = logits[r, :kk] / tby.get(_temp_bucket(t, kk), temps[t])
+            z = logits[r, :kk] / (tby.get(_temp_bucket(t, kk), temps[t]) * float(learned[t]))
             p = np.exp(z - z.max())
             p /= p.sum()
             if q["t"] == "choice":

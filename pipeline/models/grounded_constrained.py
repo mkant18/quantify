@@ -73,6 +73,16 @@ def require_time(deadline):
         raise ValueError(TIME_LIMIT)
 
 
+def elapsed_since(started):
+    """Seconds since a run's start, resolved on whichever clock produced the timestamp.
+
+    Run-level `started` stamps are wall clock (time.time()), while internal deadlines here are
+    monotonic. Elapsed time is clock-invariant, but the two clocks must never be differenced
+    against each other, so the timestamp's own clock is selected before subtracting."""
+    wall, mono = time.time(), time.monotonic()
+    return wall - started if started > mono else mono - started
+
+
 class Memory:
     def __init__(self, torch):
         self.cuda = torch.cuda
@@ -282,22 +292,37 @@ def assess_batch(engine, fields, deadline, *, forced=False):
     failure = None
     for first in range(0, len(pending), BATCH):
         group = pending[first:first + BATCH]
-        outputs = []
+        outputs = {}
         if failure is None:
             try:
-                outputs = engine.decode([(ids, spans) for _, ids, spans in group], deadline, forced=forced)
-                if len(outputs) != len(group):
+                decoded = engine.decode([(ids, spans) for _, ids, spans in group], deadline, forced=forced)
+                if len(decoded) != len(group):
                     failure = INVALID
+                else:
+                    outputs = dict(zip([index for index, _, _ in group], decoded, strict=True))
             except ValueError as exc:
-                failure = str(exc) if str(exc) in {MEMORY, CONTEXT, TIME_LIMIT, INVALID} else INVALID
+                reason = str(exc) if str(exc) in {MEMORY, CONTEXT, TIME_LIMIT, INVALID} else INVALID
+                if reason != CONTEXT:
+                    failure = reason
+                else:
+                    # Context overflow belongs to one row, not the microbatch: retry the group row by
+                    # row so valid rows still decode and only the oversized row is marked CONTEXT.
+                    for index, ids, spans in group:
+                        try:
+                            outputs[index] = engine.decode([(ids, spans)], deadline, forced=forced)[0]
+                        except Exception as row_exc:
+                            outputs[index] = (str(row_exc) if isinstance(row_exc, ValueError)
+                                              and str(row_exc) in {MEMORY, CONTEXT, TIME_LIMIT, INVALID}
+                                              else UNAVAILABLE)
             except Exception:
                 failure = UNAVAILABLE
-        for position, (index, _, spans) in enumerate(group):
+        for index, _, spans in group:
             data = rows[index][1]
-            if failure:
-                data["problem"] = failure
+            outcome = failure if failure is not None else outputs[index]
+            if isinstance(outcome, str):
+                data["problem"] = outcome
                 continue
-            raw, stats = outputs[position]
+            raw, stats = outcome
             data.update(stats)
             try:
                 data.update(grounded.validate_reply(raw, spans))
@@ -342,7 +367,7 @@ class ConstrainedAssessor:
             return [INVALID]
         if not candidates:
             return []
-        remaining = DEADLINE_S if request_started is None else DEADLINE_S - (time.time() - request_started)
+        remaining = DEADLINE_S if request_started is None else DEADLINE_S - elapsed_since(request_started)
         if remaining <= 0:
             return [TIME_LIMIT]
         deadline = time.monotonic() + remaining

@@ -247,13 +247,19 @@ def test_qwen_joint_real_routes_keep_control_hit_and_fill_remaining_cases(monkey
             result = body if route == "/score" else body["clauses"][0]
             assert not result["matched"]
             hits = result["precedents"]
-            assert hits[0]["retrieval_basis"] == "clause_embedding"
+            # Vetted candidate hits lead; the legacy 0.72-cosine hit ("z", 5) only fills the remainder, so it
+            # drops out entirely once three accepted candidates fit under limit. Candidates sort by margin,
+            # so the 3e-9 hit ("a", 0) follows the 4e-9 ties (b before c, then clause_id).
             assert [(r["case_key"], r["clause_id"]) for r in hits] == (
-                [("z", 5), ("b", 2), ("c", 4)] if reason is None else [("z", 5)]
+                [("b", 2), ("c", 4), ("a", 0)] if reason is None else [("z", 5)]
             )
+            assert hits[0]["retrieval_basis"] == ("reviewed_reference_cross_encoder" if reason is None else "clause_embedding")
             assert all(r["sources"] == records[r["clause_id"]]["sources"] for r in hits)
             assert all(r["reference_clause"] == records[r["clause_id"]]["reference_clause"] for r in hits)
-            assert all(r["reranker_margin"] == 4e-9 for r in hits[1:])
+            if reason is None:
+                assert [r["reranker_margin"] for r in hits] == [4e-9, 4e-9, 3e-9]
+            else:
+                assert all(r["reranker_margin"] == 4e-9 for r in hits[1:])
             assert all("reranker_evidence_gap" not in r and "reranker_logit" not in r for r in hits)
             assert result["retrieval_status"] == {
                 "result": "found", "coverage": "partial" if reason else "complete", "reasons": [reason] if reason else [],
@@ -394,10 +400,9 @@ def test_score_short_segments_skip_match_and_search_up_to_six_word_boundary(monk
         assert calls == [("match", text), ("search", text)]
 
 
-@pytest.mark.parametrize("legacy", ["primary", "fallback"])
 @pytest.mark.parametrize("index_missing", [False, True])
 @pytest.mark.parametrize("policy", ["grounded", "span_relation"])
-def test_evidence_routes_send_only_vetted_hits(monkeypatch, legacy, index_missing, policy):
+def test_evidence_routes_send_only_vetted_hits(monkeypatch, index_missing, policy):
     import json
 
     from fastapi.testclient import TestClient
@@ -414,6 +419,7 @@ def test_evidence_routes_send_only_vetted_hits(monkeypatch, legacy, index_missin
             return np.stack([unit(1.0) for _ in texts])
 
     calls = []
+    legacy_calls = []
 
     class Model:
         def reply(self, payload, deadline):
@@ -470,10 +476,9 @@ def test_evidence_routes_send_only_vetted_hits(monkeypatch, legacy, index_missin
     for i, record in enumerate(records):
         record.update({k: "placeholder" for k in ("case_name", "court", "docket", "decision_date", "holding", "limitations")})
         record.update(amounts=[], material_differences=str(i))
-    # Both legacy keys are eligible. One conflicts and the other is outside both lanes of the union.
-    legacy_hits = [repo._precedent_output(records[i], 0.8, "structural") for i in (1, 7)]
-    monkeypatch.setattr(repo, "_retrieve_precedents", lambda *a: (legacy_hits if legacy == "primary" else [], True, []))
-    monkeypatch.setattr(repo, "_retrieve_reviewed_mechanisms", lambda *a: (legacy_hits, True, []))
+    # An assessor policy skips the legacy retrievals entirely: their hits would be discarded anyway.
+    monkeypatch.setattr(repo, "_retrieve_precedents", lambda *a: legacy_calls.append("precedents") or ([], True, []))
+    monkeypatch.setattr(repo, "_retrieve_reviewed_mechanisms", lambda *a: legacy_calls.append("mechanisms") or ([], True, []))
     monkeypatch.setattr(repo, "_published_analogies", lambda: records)
     monkeypatch.setattr(repo, "_classify_encoder", lambda text: {"label": "X", "score": 0.9})
     monkeypatch.setattr(repo, "_estimates", lambda: {1: {}})
@@ -501,8 +506,6 @@ def test_evidence_routes_send_only_vetted_hits(monkeypatch, legacy, index_missin
             assert all(r["retrieval_basis"] == f"reviewed_reference_{policy}" for r in hits)
             assert all(r["reference_clause"] == records[r["clause_id"]]["reference_clause"] for r in hits)
             assert result["retrieval_status"]["coverage"] == ("unavailable" if index_missing else "complete")
-            steps = body["trace"]["clauses"][0]["steps"]
-            omitted = next(s["keys"] for s in steps if s["step"] == f"{policy}_previous_omitted")
-            assert {r["clause_id"] for r in omitted} == ({1, 7} if index_missing else {7})
             assert "raw_model_output" not in response.text
+    assert legacy_calls == []
     assert calls == ([] if index_missing else list(range(6)) * 2)

@@ -172,13 +172,12 @@ class DefectDetector:
         candidates = {cid: [dict(findings[i]) for i in idx] for cid, idx in by_clause.items() if len(idx) > 1}
         if not candidates:
             return
-        family = {r["id"]: r["families"][0] for r in self.rules}
+        # Full family sets: a sibling sharing any family is the same family, not "another family".
+        family = {r["id"]: set(r["families"]) for r in self.rules}
         s = lambda i: strength[(findings[i]["rule_id"], findings[i]["clause_id"])]
         pruned = {i for idx in by_clause.values() for i in idx
-                  if any(family[findings[j]["rule_id"]] != family[findings[i]["rule_id"]] and s(j) > s(i) + PRUNE_MARGIN
-                         for j in idx)}
-        for i in pruned:
-            absent(findings[i], "Another rule family is clearly stronger on this clause.")
+                  if any(not family[findings[j]["rule_id"]] & family[findings[i]["rule_id"]]
+                         and s(j) > s(i) + PRUNE_MARGIN for j in idx)}
         groups = {cid: [i for i in idx if i not in pruned] for cid, idx in by_clause.items()}
         groups = {cid: idx for cid, idx in groups.items() if len(idx) > 1}
         rule_by_id = {r["id"]: r for r in self.rules}
@@ -200,6 +199,10 @@ class DefectDetector:
         raw.append({"stage": "rule_selection", "answers": answers, "candidates": candidates})
         if set(answers) != set(questions):
             raise ValueError("missing or unexpected rule-selection answers")
+        # Pruning mutations land only once the comparison ask succeeded, so a failed ask leaves
+        # the findings untouched for the error replay instead of half-mutating them.
+        for i in sorted(pruned):
+            absent(findings[i], "Another rule family is clearly stronger on this clause.")
         for cid, idx in groups.items():
             ids = [findings[i]["rule_id"] for i in idx]
             picked, p = selected(answers[f"select_{cid}"], set(ids) | {SEVERAL})
@@ -211,12 +214,32 @@ class DefectDetector:
 
     @staticmethod
     def dedupe(findings, raw, located):
-        """One defect, one finding: when rule R is reported on A and B, A's evidence answer points at B and B's at
-        itself, the defect belongs to B. located maps (rule_id, clause_id) to the evidence answer's choice."""
+        """One defect, one finding: rule R reported on several clauses collapses onto the clause where R's
+        evidence chain ends. A's evidence answer points at B and B's at itself, the defect belongs to B;
+        chains resolve transitively (A points at B, B at C, C at itself: the defect belongs to C, so A
+        and B are both dropped). Open, missing or cyclic chains keep every finding. located maps
+        (rule_id, clause_id) to the evidence answer's choice."""
         present = {(f["rule_id"], f["clause_id"]): f for f in findings if f["status"] == "present"}
-        drop = [(r, a) for (r, a), f in present.items()
-                if (b := located.get((r, a))) not in (a, "missing_protection", None)
-                and (r, b) in present and located.get((r, b)) == b]
+
+        def chain(rule, clause):
+            """Follow evidence pointers from `clause`; return the visited chain when it ends at a
+            reported clause whose own evidence points at itself, else None."""
+            walked, seen = [clause], {clause}
+            while True:
+                where = located.get((rule, walked[-1]))
+                if where == walked[-1]:
+                    return walked
+                if where in ("missing_protection", None) or where in seen or (rule, where) not in present:
+                    return None
+                walked.append(where)
+                seen.add(where)
+
+        drop = []
+        for (r, a) in present:
+            walked = chain(r, a)
+            if walked and walked[-1] != a:
+                drop.extend((r, clause) for clause in walked[:-1])
+        drop = list(dict.fromkeys(drop))
         if drop:  # recorded only when it changed something, so replays can restore the dropped findings
             raw.append({"stage": "dedupe", "dropped": [dict(present[k]) for k in drop]})
         for r, a in drop:

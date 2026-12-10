@@ -1,6 +1,8 @@
 """Cross-encoder rerankers. score(query, docs) -> np.ndarray, higher = more relevant. Missing weights/key -> BackendUnavailable."""
 from __future__ import annotations
 
+import os
+
 import numpy as np
 
 from pipeline import config
@@ -9,6 +11,8 @@ from pipeline.models.interfaces import BackendUnavailable
 from pipeline.models.qwen_reranker_config import BODY, INSTRUCTION, PREFIX as _PREFIX, REPO as QWEN, SUFFIX as _SUFFIX
 
 BGE = "BAAI/bge-reranker-v2-m3"
+OPENROUTER_RERANK_URL = "https://openrouter.ai/api/v1/rerank"
+OPENROUTER_RERANK_MODEL_DEFAULT = "cohere/rerank-5-fast"  # override with OPENROUTER_RERANK_MODEL in .env
 
 
 def qwen_prompt(query: str, doc: str, instruction: str = INSTRUCTION) -> str:
@@ -16,8 +20,20 @@ def qwen_prompt(query: str, doc: str, instruction: str = INSTRUCTION) -> str:
 
 
 def p_yes(yes: np.ndarray, no: np.ndarray) -> np.ndarray:
-    """softmax over the (no, yes) logits, as the card does."""
-    return 1 / (1 + np.exp(np.asarray(no, dtype=np.float64) - np.asarray(yes, dtype=np.float64)))
+    """softmax over the (no, yes) logits, as the card does. tanh form of the sigmoid: never overflows np.exp."""
+    diff = np.asarray(yes, dtype=np.float64) - np.asarray(no, dtype=np.float64)
+    return 0.5 * (1.0 + np.tanh(0.5 * diff))
+
+
+def _aligned_by_index(results, n: int, what: str) -> np.ndarray:
+    """Scores ordered by document position, validating strict 0..n-1 index coverage."""
+    idx = [e["index"] for e in results]
+    if sorted(idx) != list(range(n)):
+        raise ValueError(f"{what}: response indices must cover 0..{n - 1} exactly, got {idx}")
+    out = np.zeros(n, dtype=np.float32)
+    for e in results:
+        out[e["index"]] = e["relevance_score"]
+    return out
 
 
 def _need(repo: str):
@@ -69,10 +85,7 @@ class QwenReranker:
         offline = {"local_files_only": True, "trust_remote_code": False} if snapshot is not None else {}
         self.tok = AutoTokenizer.from_pretrained(path, padding_side="left", **offline)
         self.yes, self.no = self.tok.convert_tokens_to_ids("yes"), self.tok.convert_tokens_to_ids("no")
-        if snapshot is not None and (self.yes == self.no or
-                any(type(token) is not int or self.tok.encode(label, add_special_tokens=False) != [token]
-                    for label, token in (("yes", self.yes), ("no", self.no)))):
-            raise BackendUnavailable("Qwen yes and no must be distinct single tokens")
+        _check_yes_no(self.tok, self.yes, self.no)
         self.m = AutoModelForCausalLM.from_pretrained(
             path, torch_dtype=torch.float16 if dev == "cuda" else torch.float32, **offline,
         ).to(dev).eval()
@@ -114,6 +127,45 @@ class QwenReranker:
         return np.asarray(out, dtype=np.float32)
 
 
+def _check_yes_no(tok, yes, no):
+    """yes/no must each map to one distinct single token, whatever the snapshot; else scoring reads the wrong logits."""
+    if yes == no or any(type(token) is not int or tok.encode(label, add_special_tokens=False) != [token]
+                        for label, token in (("yes", yes), ("no", no))):
+        raise BackendUnavailable("Qwen yes and no must be distinct single tokens")
+
+
+class OpenRouterReranker:
+    """OpenRouter rerank endpoint ({"results": [{"index", "relevance_score"}]}); needs OPENROUTER_API_KEY."""
+
+    def __init__(self, name: str = "openrouter", *, model: str | None = None):
+        self.key = config.key("OPENROUTER_API_KEY")
+        if not self.key:
+            raise BackendUnavailable("OPENROUTER_API_KEY not set in .env")
+        self.name = name
+        self.model = model or os.getenv("OPENROUTER_RERANK_MODEL") or OPENROUTER_RERANK_MODEL_DEFAULT
+
+    def _scores(self, query, docs):
+        import httpx
+        docs = list(docs)
+        try:
+            r = httpx.post(OPENROUTER_RERANK_URL, headers={"Authorization": f"Bearer {self.key}"},
+                           json={"model": self.model, "query": query, "documents": docs}, timeout=120)
+        except httpx.HTTPError as e:
+            raise BackendUnavailable(f"openrouter rerank request failed: {e}") from e
+        if r.status_code in (402, 404, 429):  # credits, unknown model, rate limit: skip this backend
+            raise BackendUnavailable(f"openrouter rerank HTTP {r.status_code}: {r.text[:200]}")
+        if r.status_code != 200:
+            raise BackendUnavailable(f"openrouter rerank HTTP {r.status_code}: {r.text[:200]}")
+        return _aligned_by_index(r.json()["results"], len(docs), "openrouter rerank")
+
+    def score(self, query, docs):
+        return self._scores(query, docs)
+
+    def logits(self, query, docs):
+        """OpenRouter returns relevance only; no raw logits are exposed, so the same aligned scores serve both."""
+        return self._scores(query, docs)
+
+
 def qwen_last_token_margins(model, encoded, yes: int, no: int):
     import torch
 
@@ -129,7 +181,8 @@ class Kanon:
         raise BackendUnavailable("kanon-2-reranker HTTP call not implemented")
 
 
-REGISTRY = {"bge-reranker-v2-m3": BGEReranker, "qwen3-reranker-0.6b": QwenReranker, "kanon-2-reranker": Kanon}
+REGISTRY = {"bge-reranker-v2-m3": BGEReranker, "qwen3-reranker-0.6b": QwenReranker, "kanon-2-reranker": Kanon,
+            "openrouter": OpenRouterReranker}
 
 
 def get_reranker(name: str):

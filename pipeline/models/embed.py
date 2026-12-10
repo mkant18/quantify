@@ -1,6 +1,8 @@
 """Embedders. Local sentence-transformers need no key; API ones raise BackendUnavailable without one."""
 from __future__ import annotations
 
+import os
+
 import numpy as np
 
 from pipeline import config
@@ -14,7 +16,10 @@ ISAACUS_URL = "https://api.isaacus.com/v1/embeddings"
 ISAACUS_MODEL = "kanon-2-embedder"
 COHERE_MODEL = "embed-v4.0"  # read Cohere's benchmarking terms first (doc 11)
 OPENAI_EMBED_MODEL = "text-embedding-3-large"
-KEYS = {**{n: "VOYAGE_API_KEY" for n in VOYAGE}, "cohere": "COHERE_API_KEY", "isaacus": "ISAACUS_API_KEY", "openai": "OPENAI_API_KEY"}
+OPENROUTER_EMBED_URL = "https://openrouter.ai/api/v1/embeddings"
+OPENROUTER_EMBED_MODEL_DEFAULT = "qwen/qwen3-embedding-4b"  # override with OPENROUTER_EMBED_MODEL in .env
+KEYS = {**{n: "VOYAGE_API_KEY" for n in VOYAGE}, "cohere": "COHERE_API_KEY", "isaacus": "ISAACUS_API_KEY",
+        "openai": "OPENAI_API_KEY", "openrouter": "OPENROUTER_API_KEY"}
 
 
 def _unit(a) -> np.ndarray:
@@ -44,6 +49,14 @@ def _need_key(name: str) -> str:
     if not config.key(KEYS[name]):
         raise BackendUnavailable(f"{KEYS[name]} not set in .env")
     return config.key(KEYS[name])
+
+
+def _by_index(items, n: int, what: str):
+    """Order response items by 'index', validating strict 0..n-1 coverage (no gaps, duplicates or out-of-range)."""
+    idx = [e["index"] for e in items]
+    if sorted(idx) != list(range(n)):
+        raise ValueError(f"{what}: response indices must cover 0..{n - 1} exactly, got {idx}")
+    return [e["embedding"] for e in sorted(items, key=lambda e: e["index"])]
 
 
 class Local:
@@ -101,7 +114,7 @@ class Isaacus:
             r = httpx.post(ISAACUS_URL, headers={"Authorization": f"Bearer {self.k}"}, timeout=120,
                            json={"model": ISAACUS_MODEL, "texts": b, "task": task})
             r.raise_for_status()
-            out += [e["embedding"] for e in sorted(r.json()["embeddings"], key=lambda e: e["index"])]
+            out += _by_index(r.json()["embeddings"], len(b), "isaacus embeddings")
         return _unit(out)
 
 
@@ -115,13 +128,39 @@ class OpenAIEmbed:
                       for d in self.c.embeddings.create(model=OPENAI_EMBED_MODEL, input=b).data])
 
 
+class OpenRouterEmbed:
+    """OpenRouter embeddings over its OpenAI-compatible endpoint ({"data": [{"index", "embedding"}]}); needs OPENROUTER_API_KEY."""
+
+    def __init__(self, name: str = "openrouter", *, model: str | None = None, dimensions: int | None = 1024):
+        self.name, self.key = name, _need_key(name)
+        self.model = model or os.getenv("OPENROUTER_EMBED_MODEL") or OPENROUTER_EMBED_MODEL_DEFAULT
+        env_dims = os.getenv("OPENROUTER_EMBED_DIMENSIONS")
+        self.dimensions = int(env_dims) if env_dims else dimensions
+
+    def embed(self, texts, kind="doc"):
+        import httpx
+        out = []
+        for b in _batches(texts, 64):
+            body = {"model": self.model, "input": b}
+            if self.dimensions:
+                body["dimensions"] = self.dimensions
+            try:
+                r = httpx.post(OPENROUTER_EMBED_URL, headers={"Authorization": f"Bearer {self.key}"}, json=body, timeout=120)
+            except httpx.HTTPError as e:
+                raise BackendUnavailable(f"openrouter embeddings request failed: {e}") from e
+            if r.status_code != 200:  # 402 (credits), 404 (model unknown) and friends all mean: skip this backend
+                raise BackendUnavailable(f"openrouter embeddings HTTP {r.status_code}: {r.text[:200]}")
+            out += _by_index(r.json().get("data"), len(b), "openrouter embeddings")
+        return _unit(out)
+
+
 class OllamaStub:
     def __init__(self, name="ollama"):
         raise BackendUnavailable("Ollama is not running (OLLAMA_URL in .env); this backend is a stub")
 
 
 REGISTRY = {**{n: Local for n in LOCAL}, **{n: Voyage for n in VOYAGE},
-            "cohere": Cohere, "isaacus": Isaacus, "openai": OpenAIEmbed, "ollama": OllamaStub}
+            "cohere": Cohere, "isaacus": Isaacus, "openai": OpenAIEmbed, "openrouter": OpenRouterEmbed, "ollama": OllamaStub}
 
 
 def get_embedder(name: str, *, device: str | None = None):

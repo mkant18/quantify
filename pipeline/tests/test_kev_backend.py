@@ -91,7 +91,9 @@ def test_cli_passes_backend(monkeypatch, tmp_path):
     assert seen["backend"] == "kev"
 
 
-def test_kev_batches_16_questions_jev_32():
+def test_kev_batches_16_questions_jev_64():
+    """DefectDetector.ask batches by client.max_questions: SystemOne defaults to 64 (Jev), while
+    Kev declares 16. The old expectation of 32 for Jev predated the 64-question default."""
     from pipeline.defects import DefectDetector
 
     class T:
@@ -102,7 +104,7 @@ def test_kev_batches_16_questions_jev_32():
             self.sizes.append(len(body["questions"]))
             return {"model": "m", "answers": {k: {} for k in body["questions"]}, "usage": {}}
     qs = {f"q{i}": {} for i in range(40)}
-    for name, want in (("jev", [32, 8]), ("kev", [16, 16, 8])):
+    for name, want in (("jev", [40]), ("kev", [16, 16, 8])):
         t = T(name)
         d = DefectDetector.__new__(DefectDetector)
         d.client = so.SystemOne(t)

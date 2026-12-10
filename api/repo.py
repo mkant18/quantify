@@ -478,7 +478,7 @@ class PgRepo(MemoryRepo):
         self._analogies, self._analogies_at = None, 0.0
         self._reference_policy = os.getenv("QUANTIFY_RETRIEVAL_POLICY", "frozen")
         if self._reference_policy not in {"frozen", "simple", "bge", "qwen_pair", "qwen_joint", "grounded",
-                                         "span_relation", "grounded_constrained"}:
+                                         "span_relation", "grounded_constrained", "openrouter"}:
             raise ValueError("Unknown reference retrieval policy")
         self._reference_index = None
         self._reference_reranker = None
@@ -506,6 +506,8 @@ class PgRepo(MemoryRepo):
             elif self._reference_policy == "grounded_constrained":
                 from pipeline.models.grounded_constrained import ASSESSOR
                 self._grounded_constrained_assessor = ASSESSOR
+            elif self._reference_policy == "openrouter":
+                self._reference_reranker = ReferenceReranker("openrouter", spend_check=self.spend_cap_reached)
         self._encoder = None
         self._roberta_encoder = None
         self._gliner = None
@@ -517,16 +519,30 @@ class PgRepo(MemoryRepo):
     def _get_embedder(self):
         if self._embedder is None:
             embed_url = os.getenv("EMBED_API_URL")
+            model = os.getenv("LOCAL_EMBED_MODEL", "qwen3-0.6b")
+            openrouter_model = os.getenv("OPENROUTER_EMBED_MODEL")
             if embed_url:
                 self._embedder = RemoteEmbedder(embed_url, os.getenv("EMBED_API_TOKEN"))
+            elif model == "openrouter" or openrouter_model:
+                # Hosted OpenRouter embedding (default qwen/qwen3-embedding-4b at 1024 dims): a paid remote
+                # embedder like RemoteEmbedder, so the spend cap removes it the same way.
+                try:
+                    from pipeline.models.embed import OpenRouterEmbed
+                    self._embedder = OpenRouterEmbed("openrouter", model=openrouter_model or None)
+                except Exception:
+                    self._embedder = False
             else:
                 try:
                     from pipeline.models.embed import get_embedder
-                    self._embedder = get_embedder(os.getenv("LOCAL_EMBED_MODEL", "qwen3-0.6b"),
-                                                  **self._local_device_options())
+                    self._embedder = get_embedder(model, **self._local_device_options())
                 except Exception:
                     self._embedder = False
         return self._embedder or None
+
+    @staticmethod
+    def _is_paid_remote(emb) -> bool:
+        """Embedders whose calls cost money: the hosted /embeddings client or the OpenRouter embedder."""
+        return isinstance(emb, RemoteEmbedder) or getattr(emb, "name", None) == "openrouter"
 
     def _get_encoder(self):
         """Fine-tuned Legal-BERT: full precision when the local weights exist, else the int8 ONNX copy bundled with the API
@@ -711,17 +727,22 @@ class PgRepo(MemoryRepo):
                 timing["result"] = "empty"
                 return _reference_result([], "unavailable", [fallback])
             items = self._published_analogies()
+            vetted = self._grounded_assessor or self._span_relation_assessor or self._grounded_constrained_assessor
             if items and clause_type is None:
                 enc_cls = self._classify_encoder(text)
                 clause_type = enc_cls["label"] if enc_cls else None
-            results, searched, problems = self._retrieve_precedents(text, vec, clause_type, min_sim, limit, items)
-            if not results and items and limit > 0:
-                results, completed, missing = self._retrieve_reviewed_mechanisms(text, vec, clause_type, items)
-                searched = searched or completed
-                problems.extend(missing)
+            if vetted:
+                # An assessor policy keeps only accepted candidates (_retrieve_candidate discards legacy hits),
+                # so skip the legacy retrievals instead of paying embeddings for hits that are thrown away.
+                results, searched, problems = [], True, []
+            else:
+                results, searched, problems = self._retrieve_precedents(text, vec, clause_type, min_sim, limit, items)
+                if not results and items and limit > 0:
+                    results, completed, missing = self._retrieve_reviewed_mechanisms(text, vec, clause_type, items)
+                    searched = searched or completed
+                    problems.extend(missing)
             if self._reference_policy != "frozen" and items and limit > 0:
                 results, completed, missing = self._retrieve_candidate(text, vec, items, results, limit, clause_type)
-                vetted = self._grounded_assessor or self._span_relation_assessor or self._grounded_constrained_assessor
                 searched = completed if vetted else searched or completed
                 problems.extend(missing)
             timing["result"] = "found" if results else "empty"
@@ -749,15 +770,15 @@ class PgRepo(MemoryRepo):
             record_omissions(set())
             return [], False, [str(exc) if str(exc) in {"reference_identity_conflict", "reference_inventory_over_limit"}
                                 else "reference_inventory_invalid"]
-        results = [] if assessor else [r for r in previous if (r["case_key"], r["clause_id"]) in allowed]
+        legacy = [] if assessor else [r for r in previous if (r["case_key"], r["clause_id"]) in allowed]
         problems = ["incomplete_reviewed_metadata"] if len(rows) != len(items) else []
         if not rows:
             record_omissions(set())
-            return results, False, problems or ["no_eligible_references"]
+            return legacy, False, problems or ["no_eligible_references"]
         emb = self._paid_embedder()
         if not isinstance(emb, Local) or getattr(emb, "name", None) != "qwen3-0.6b":
             record_omissions(set())
-            return results, False, problems + ["local_qwen3_embedder_required"]
+            return legacy, False, problems + ["local_qwen3_embedder_required"]
         maximum = ri.RERANKER_MAX_CLAUSES if self._reference_reranker else ri.MAX_CLAUSES
         if self._grounded_assessor:
             from pipeline.models import grounded_reference_config as gc
@@ -770,9 +791,12 @@ class PgRepo(MemoryRepo):
             assessor_config = cc
         if assessor:
             maximum = assessor_config.MAX_CLAUSES
-        if not ri.admit_clause(run, maximum):
+        # A remote reranker charges the run's clause admission itself (see ReferenceReranker._assess_remote);
+        # admitting here too would bill every clause twice.
+        remote_reranker = bool(self._reference_reranker) and getattr(self._reference_reranker, "is_remote", False)
+        if not remote_reranker and not ri.admit_clause(run, maximum):
             record_omissions(set())
-            return results, False, problems + ["reference_budget_exhausted"]
+            return legacy, False, problems + ["reference_budget_exhausted"]
         try:
             index = self._reference_index.get(os.getenv("QUANTIFY_REFERENCE_INDEX"),
                                               os.getenv("QUANTIFY_REFERENCE_INDEX_SHA256"), rows, identity)
@@ -781,7 +805,7 @@ class PgRepo(MemoryRepo):
             reason = str(exc)
             known = {"reference_index_unconfigured", "reference_index_digest_mismatch",
                      "reference_index_identity_mismatch", "reference_model_unavailable", "reference_vectors_invalid"}
-            return results, False, problems + [reason if reason in known else "reference_index_unavailable"]
+            return legacy, False, problems + [reason if reason in known else "reference_index_unavailable"]
         if vec is None:
             vec = self._embed(emb, [normalise(text)])[0]
         try:
@@ -815,8 +839,9 @@ class PgRepo(MemoryRepo):
                 evidence["accepted"] = False
             try:
                 with trace.timed("reference_reranker", model=reranker.name, max_tokens=reranker.max_tokens,
-                                 device="cpu", dtype="float32", batch=reranker.batch,
-                                 activation="yes_minus_no" if reranker.is_qwen else "identity") as timing:
+                                 device=getattr(reranker, "device", "cpu"), dtype="float32", batch=reranker.batch,
+                                 activation=getattr(reranker, "activation",
+                                                    "yes_minus_no" if reranker.is_qwen else "identity")) as timing:
                     if reranker.is_joint:
                         timing["partial_reasons"] = ["reference_reranker_unavailable"]
                     reranker_problems = reranker.assess(text, candidates, spend._RUN.get(), timing)
@@ -826,12 +851,11 @@ class PgRepo(MemoryRepo):
             except (RuntimeError, ImportError, OSError, ValueError, MemoryError) as exc:
                 problems.append("reference_reranker_unavailable")
                 trace.step("reference_reranker_failure", error_class=type(exc).__name__)
-        kept = {r["case_key"] for r in results}
+        kept = {r["case_key"] for r in legacy}
         admitted = sorted((r for r in candidates if r[3]["accepted"]),
                           key=lambda r: (-r[3][priority], -r[0], r[1]))
+        admitted_hits = []
         for similarity, (key, _), item, evidence in admitted:
-            if len(results) >= limit:
-                break
             if key not in kept:
                 hit = self._precedent_output(item, similarity, basis)
                 if reranker and reranker.is_joint:
@@ -839,8 +863,10 @@ class PgRepo(MemoryRepo):
                 elif reranker:
                     hit["reranker_logit"] = round(evidence[reranker.support_key], 4)
                     hit["reranker_evidence_gap"] = round(evidence[reranker.gap_key], 4)
-                results.append(hit)
+                admitted_hits.append(hit)
                 kept.add(key)
+        # Vetted candidate hits lead; legacy cosine hits only fill the remainder up to limit.
+        results = (admitted_hits + legacy)[:limit]
         trace.step("reviewed_reference_candidates", policy=self._reference_policy, index_inventory=identity,
                    depth_per_lane=ri.DEPTH, candidate_count=len(candidates), reported_depth_per_lane=min(12, len(ranking)),
                    rows=[{"case_key": key, "clause_id": cid, "rank": position,
@@ -1208,16 +1234,26 @@ class PgRepo(MemoryRepo):
             return "waiver_boilerplate_guard"
         return None
 
-    def _match_vec(self, text: str, vec, corroborate: bool = True) -> dict | None:
+    def _match_vec(self, text: str, vec, corroborate: bool = True, family: dict | None = None,
+                   enc_out: list | None = None) -> dict | None:
+        """`family` is an analyze prefilter result: a same-type family match at FLOOR_SIM is reused instead of
+        re-querying. `enc_out`, when given, receives the encoder classification (possibly None) so the caller can
+        hand the type to precedent search instead of running Legal-BERT a second time."""
         from pipeline.link import patterns
         from pipeline.models.explain import TemplateExplainer
         typical = float(os.getenv("MATCH_MIN_SIM", patterns.MIN_SIM))
         enc_cls = self._classify_encoder(text)
+        if enc_out is not None:
+            enc_out.append(enc_cls)
         if enc_cls and enc_cls["score"] < _MIN_ENC_SCORE:
             trace.step("gate_encoder_confidence", result="abstain", why="low_encoder_confidence", score=enc_cls["score"])
             return None
         with trace.timed("family_match") as d:
-            if enc_cls:
+            if enc_cls and family is not None and family.get("clause_type") == enc_cls["label"]:
+                # The prefilter already ran this exact same-type query at FLOOR_SIM (its margin is the
+                # unrestricted runner-up, which only reports).
+                m = family
+            elif enc_cls:
                 # The encoder decides the type (decision 39: 0.78 of in-scope held-out clauses right, against 0.49 for the nearest
                 # family); the family only supplies the exemplar and statistics. A type with no families abstains.
                 m = patterns.match(self.conn, vec, self.version, min_sim=patterns.FLOOR_SIM, clause_type=enc_cls["label"])
@@ -1348,7 +1384,7 @@ class PgRepo(MemoryRepo):
 
     def _no_embedder_reason(self) -> str:
         """Why `_paid_embedder` returned None: the spend cap removed a hosted embedder, or none is configured."""
-        return "spend_cap" if isinstance(self._get_embedder(), RemoteEmbedder) else "no_embedder"
+        return "spend_cap" if self._is_paid_remote(self._get_embedder()) else "no_embedder"
 
     def trace_context(self) -> dict:
         """Models and thresholds for the trace header, from state already loaded (no model load, no query, no URLs or keys)."""
@@ -1405,6 +1441,7 @@ class PgRepo(MemoryRepo):
                 embedding_reason = "credit_out_402"
                 trace.set_run(fallback_reason=embedding_reason)
                 emb = None
+        enc_cls_by_idx = {}
         if not emb:
             vec_by_idx = {}
             matches = []
@@ -1417,11 +1454,14 @@ class PgRepo(MemoryRepo):
             for i, v in zip(idx, vecs):
                 with trace.clause(i):
                     # Below the floor for every family means below it within any type: abstain without running Legal-BERT.
-                    if patterns.match(self.conn, v, self.version, min_sim=patterns.FLOOR_SIM) is not None:
-                        trace.step("prefilter_floor", result="pass")
-                        matches[i] = self._match_vec(clauses[i]["text"], v, corroborate=False)
-                    else:
+                    pref = patterns.match(self.conn, v, self.version, min_sim=patterns.FLOOR_SIM)
+                    if pref is None:
                         trace.step("prefilter_floor", result="abstain", why="below_floor_any_type")
+                        continue
+                    trace.step("prefilter_floor", result="pass")
+                    enc_out = []
+                    matches[i] = self._match_vec(clauses[i]["text"], v, corroborate=False, family=pref, enc_out=enc_out)
+                    enc_cls_by_idx[i] = enc_out[0] if enc_out else None
         typed = [(c, m) for c, m in zip(clauses, matches) if m and m.get("encoder_classification")]
         for c, m in typed[_MAX_CROSSCHECKS:]:  # spend guardrail on paid specialist calls per contract
             m["verification"] = {"status": "single_model", "reason": "over_limit", "summary": f"Cross-check skipped: only the first {_MAX_CROSSCHECKS} flagged clauses are cross-checked."}
@@ -1443,9 +1483,12 @@ class PgRepo(MemoryRepo):
                         unconfirmed[i] = m["matching_method"]
             elif _weak_and_rejected(m):
                 unconfirmed[i] = m["matching_method"]
-        reference_types = [((m.get("encoder_classification") or {}).get("label") or m.get("clause_type"))
-                           if m else None for m in matches]
         matches = [None if i in unconfirmed else m for i, m in enumerate(matches)]
+        # Computed after the nulling: a Jev-rejected clause keeps no type and receives no precedents.
+        # An unmatched clause reuses the encoder type from matching, so Legal-BERT does not run twice.
+        reference_types = [((m.get("encoder_classification") or {}).get("label") or m.get("clause_type")) if m
+                           else None if i in unconfirmed else (enc_cls_by_idx.get(i) or {}).get("label")
+                           for i, m in enumerate(matches)]
         try:
             key_terms = terms.result(timeout=_KEY_TERMS_WAIT_S) if terms else {"ok": False, "backend": "scaledown-extract", "parties": [], "dates": [], "amounts": []}
             kt_reason = None if terms else "spend_cap"
@@ -1472,6 +1515,8 @@ class PgRepo(MemoryRepo):
             with trace.clause(i):
                 if not meaningful[i]:
                     search = _reference_result([], "not_checked", ["too_short"])
+                elif i in unconfirmed:
+                    search = _reference_result([], "unavailable", ["crosscheck_rejected"])
                 elif embedding_reason:
                     search = _reference_result([], "unavailable", [embedding_reason])
                 else:
@@ -1516,7 +1561,7 @@ class PgRepo(MemoryRepo):
 
     def _paid_embedder(self):
         emb = self._get_embedder()
-        return None if isinstance(emb, RemoteEmbedder) and self.spend_cap_reached() else emb
+        return None if self._is_paid_remote(emb) and self.spend_cap_reached() else emb
 
     def specialists(self, text: str) -> dict:
         """Run all available live specialist models (Jev, ScaleDown Classify & Extract, Laya, Legal-BERT, GLiNER2) on `text`."""

@@ -13,6 +13,9 @@ from pipeline.models.qwen_reranker_config import BODY, INSTRUCTION, PREFIX as _P
 BGE = "BAAI/bge-reranker-v2-m3"
 OPENROUTER_RERANK_URL = "https://openrouter.ai/api/v1/rerank"
 OPENROUTER_RERANK_MODEL_DEFAULT = "cohere/rerank-5-fast"  # override with OPENROUTER_RERANK_MODEL in .env
+# api.reference_index.RERANKER_REMOTE_WAIT_S abandons this call after 20 s; the request must end no later than
+# that, or the worker thread (and the provider call we already paid for) outlives the run. A test pins the pair.
+OPENROUTER_RERANK_TIMEOUT_S = 20
 
 
 def qwen_prompt(query: str, doc: str, instruction: str = INSTRUCTION) -> str:
@@ -153,7 +156,7 @@ class OpenRouterReranker:
             r, body = spend.http_attempt("openrouter", self.model,
                                          lambda: httpx.post(OPENROUTER_RERANK_URL,
                                                             headers={"Authorization": f"Bearer {self.key}"},
-                                                            json=payload, timeout=120),
+                                                            json=payload, timeout=OPENROUTER_RERANK_TIMEOUT_S),
                                          stage="reference_reranker")
         except httpx.HTTPError as e:
             raise BackendUnavailable(f"openrouter rerank request failed: {e}") from e

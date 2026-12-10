@@ -779,18 +779,11 @@ class PgRepo(MemoryRepo):
 
         run = spend._RUN.get()
         assessor = self._grounded_assessor or self._span_relation_assessor or self._grounded_constrained_assessor
-        previous_keys = {(r["case_key"], r["clause_id"]) for r in previous} if assessor else set()
-
-        def record_omissions(union):
-            if previous_keys - union:
-                trace.step(f"{self._reference_policy}_previous_omitted", keys=[
-                    {"case_key": case, "clause_id": clause} for case, clause in sorted(previous_keys - union)
-                ])
-
+        # Only a non-assessor policy carries legacy hits in (`search_precedents` stops computing them for an
+        # assessor, which keeps only what it assesses), so there is nothing left to report as omitted.
         try:
             rows, identity, allowed = ri.request_inventory(items, run)
         except ValueError as exc:
-            record_omissions(set())
             return [], False, [str(exc) if str(exc) in {"reference_identity_conflict", "reference_inventory_over_limit"}
                                 else "reference_inventory_invalid"]
         legacy = [] if assessor else [r for r in previous if (r["case_key"], r["clause_id"]) in allowed]
@@ -802,11 +795,9 @@ class PgRepo(MemoryRepo):
                                            for _, _, item in rows):
             problems.append("reference_embeddings_missing")
         if not rows:
-            record_omissions(set())
             return legacy, False, problems or ["no_eligible_references"]
         emb = self._paid_embedder()
         if not isinstance(emb, Local) or getattr(emb, "name", None) != "qwen3-0.6b":
-            record_omissions(set())
             return legacy, False, problems + ["local_qwen3_embedder_required"]
         maximum = ri.RERANKER_MAX_CLAUSES if self._reference_reranker else ri.MAX_CLAUSES
         if self._grounded_assessor:
@@ -824,13 +815,11 @@ class PgRepo(MemoryRepo):
         # admitting here too would bill every clause twice.
         remote_reranker = bool(self._reference_reranker) and getattr(self._reference_reranker, "is_remote", False)
         if not remote_reranker and not ri.admit_clause(run, maximum):
-            record_omissions(set())
             return legacy, False, problems + ["reference_budget_exhausted"]
         try:
             index = self._reference_index.get(os.getenv("QUANTIFY_REFERENCE_INDEX"),
                                               os.getenv("QUANTIFY_REFERENCE_INDEX_SHA256"), rows, identity)
         except (OSError, KeyError, ValueError) as exc:
-            record_omissions(set())
             reason = str(exc)
             known = {"reference_index_unconfigured", "reference_index_digest_mismatch",
                      "reference_index_identity_mismatch", "reference_model_unavailable", "reference_vectors_invalid"}
@@ -848,7 +837,6 @@ class PgRepo(MemoryRepo):
             policy = self._reference_policy
             cfg = assessor_config
             basis, priority = f"reviewed_reference_{policy}", "composite"
-            record_omissions({r[1] for r in candidates})
             for *_, evidence in ranking:
                 evidence["accepted"] = False
             assessments = [(key, {"Q": item["clause_quote"], "B": item["similarity_basis"],
@@ -1278,9 +1266,10 @@ class PgRepo(MemoryRepo):
             trace.step("gate_encoder_confidence", result="abstain", why="low_encoder_confidence", score=enc_cls["score"])
             return None
         with trace.timed("family_match") as d:
-            if enc_cls and family is not None and family.get("clause_type") == enc_cls["label"]:
-                # The prefilter already ran this exact same-type query at FLOOR_SIM (its margin is the
-                # unrestricted runner-up, which only reports).
+            # The prefilter already ran `vec` against every family at FLOOR_SIM, so a same-type hit is reusable:
+            # it is the global nearest, itself in the encoder's type, hence also the nearest of that type.
+            reused = bool(enc_cls) and family is not None and family.get("clause_type") == enc_cls["label"]
+            if reused:
                 m = family
             elif enc_cls:
                 # The encoder decides the type (decision 39: 0.78 of in-scope held-out clauses right, against 0.49 for the nearest
@@ -1290,7 +1279,11 @@ class PgRepo(MemoryRepo):
                 m = patterns.match(self.conn, vec, self.version, min_sim=typical)
             if m:
                 mg = m.get("margin")
-                d.update(result="pass", pattern_id=m["pattern_id"], similarity=round(m["similarity"], 3), margin=None if mg is None else float(mg))
+                # margin_scope records which runner-up the reported margin was measured against: a reused
+                # prefilter hit reports the nearest family of ANY type (never closer than the same-type one, so
+                # the figure understates distinctness), a restricted query reports the same-type runner-up.
+                d.update(result="pass", pattern_id=m["pattern_id"], similarity=round(m["similarity"], 3),
+                         margin=None if mg is None else float(mg), margin_scope="any_type" if reused else "same_type")
             else:
                 d.update(result="abstain", why="no_family_of_type_at_floor" if enc_cls else "no_family_above_cut")
         f = m and self._estimates().get(m["pattern_id"])

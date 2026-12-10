@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 
 import numpy as np
 
-from pipeline import spend
+from pipeline import spend, trace
 from pipeline.models import qwen_reranker_config as qc
 
 MODEL = "Qwen/Qwen3-Embedding-0.6B"
@@ -32,7 +32,7 @@ BGE_MIN_DIFFERENCE = 0.0
 RERANKER_MAX_CLAUSES = BGE_MAX_CLAUSES
 RERANKER_LOCK_WAIT_S = 0.5
 RERANKER_DEADLINE_S = 65
-RERANKER_REMOTE_WAIT_S = 20  # a hosted rerank call must not outlive the run's remaining time
+RERANKER_REMOTE_WAIT_S = 20  # how long a hosted rerank may hold the request: the POST is capped at rerank.OPENROUTER_RERANK_TIMEOUT_S
 OPENROUTER_RERANK_MODEL = "cohere/rerank-5-fast"  # .env override: OPENROUTER_RERANK_MODEL
 INDEX_CACHE_SLOTS = 4  # bounded multi-slot cache: a few live (path, digest, source) identities stay resident
 QWEN_JOINT_MARGIN = "qwen_joint_margin"
@@ -368,11 +368,14 @@ class ReferenceReranker:
                 stage.stop()
                 return ["reference_reranker_time_limit"]
             values = np.asarray(future.result(), dtype=np.float64).reshape(-1)
-        except Exception:
+        except Exception as exc:
+            trace.step("reference_reranker_failure", error_class=type(exc).__name__, hosted=True)
             return ["reference_reranker_unavailable"]
         finally:
             if stage is not None:
-                stage.stop()
+                stage.stop()  # idempotent; the timeout branch above has already closed it
+            # The worker's httpx client times out at OPENROUTER_RERANK_TIMEOUT_S <= RERANKER_REMOTE_WAIT_S, so a
+            # request abandoned here ends on its own instead of holding the thread and the provider call.
             pool.shutdown(wait=False, cancel_futures=True)
         if values.shape != (len(unique),) or not np.isfinite(values).all():
             return ["reference_reranker_invalid"]

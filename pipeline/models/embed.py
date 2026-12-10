@@ -108,13 +108,22 @@ class Isaacus:
 
     def embed(self, texts, kind="doc"):
         import httpx
+        from pipeline import spend
         task = "retrieval/query" if kind == "query" else "retrieval/document"
         out = []
         for b in _batches(texts, 64):
-            r = httpx.post(ISAACUS_URL, headers={"Authorization": f"Bearer {self.k}"}, timeout=120,
-                           json={"model": ISAACUS_MODEL, "texts": b, "task": task})
+            # http_attempt admits against the monthly cap and settles the receipt before the response is trusted,
+            # exactly as the OpenRouter and AI Gateway embedders do.
+            r, body = spend.http_attempt(
+                "isaacus", ISAACUS_MODEL,
+                lambda: httpx.post(ISAACUS_URL, headers={"Authorization": f"Bearer {self.k}"}, timeout=120,
+                                   json={"model": ISAACUS_MODEL, "texts": b, "task": task}),
+                stage="embedding",
+            )
             r.raise_for_status()
-            out += _by_index(r.json()["embeddings"], len(b), "isaacus embeddings")
+            if not isinstance(body, dict) or not isinstance(body.get("embeddings"), list):
+                raise ValueError("isaacus embeddings: response has no embeddings list")
+            out += _by_index(body["embeddings"], len(b), "isaacus embeddings")
         return _unit(out)
 
 

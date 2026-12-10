@@ -139,18 +139,27 @@ class OpenRouterEmbed:
 
     def embed(self, texts, kind="doc"):
         import httpx
+        from pipeline import spend
         out = []
         for b in _batches(texts, 64):
             body = {"model": self.model, "input": b}
             if self.dimensions:
                 body["dimensions"] = self.dimensions
-            try:
-                r = httpx.post(OPENROUTER_EMBED_URL, headers={"Authorization": f"Bearer {self.key}"}, json=body, timeout=120)
+            try:  # http_attempt admits against the monthly cap and settles the receipt, like every other paid backend
+                r, data = spend.http_attempt("openrouter", self.model,
+                                             lambda: httpx.post(OPENROUTER_EMBED_URL,
+                                                                headers={"Authorization": f"Bearer {self.key}"},
+                                                                json=body, timeout=120),
+                                             stage="embedding")
             except httpx.HTTPError as e:
                 raise BackendUnavailable(f"openrouter embeddings request failed: {e}") from e
             if r.status_code != 200:  # 402 (credits), 404 (model unknown) and friends all mean: skip this backend
-                raise BackendUnavailable(f"openrouter embeddings HTTP {r.status_code}: {r.text[:200]}")
-            out += _by_index(r.json().get("data"), len(b), "openrouter embeddings")
+                err = BackendUnavailable(f"openrouter embeddings HTTP {r.status_code}: {r.text[:200]}")
+                err.status_code = r.status_code  # PgRepo._embed reads this: 402 must fall back, never 503
+                raise err
+            if not isinstance(data, dict) or not isinstance(data.get("data"), list):
+                raise BackendUnavailable("openrouter embeddings: response has no data list")
+            out += _by_index(data["data"], len(b), "openrouter embeddings")
         return _unit(out)
 
 

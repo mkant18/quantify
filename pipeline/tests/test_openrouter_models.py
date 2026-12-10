@@ -288,3 +288,21 @@ def test_laya_system_one_unit_buffer_matches_plain_softmax():
     out = agent.system_one("state text", {"q": {"type": "choice", "criteria": {"a": "", "b": ""},
                                                 "instructions": "Pick one."}})
     assert out["answers"]["q"]["probabilities"]["b"] == pytest.approx(0.8808, abs=1e-3)
+
+
+def test_openrouter_rerank_routes_through_spend_http_attempt(keyed, monkeypatch):
+    from pipeline import spend
+
+    seen = []
+    real = spend.http_attempt
+
+    def spy(provider, model, send, *, stage="provider"):
+        seen.append((provider, model, stage))
+        return real(provider, model, send, stage=stage)
+
+    monkeypatch.setattr(spend, "http_attempt", spy)
+    post, _ = _postReturning(200, {"results": [{"index": 0, "relevance_score": 0.9}]})
+    monkeypatch.setattr(httpx, "post", post)
+    scores = rr.OpenRouterReranker().score("q", ["doc"])
+    assert scores.tolist() == pytest.approx([0.9])
+    assert seen == [("openrouter", rr.OPENROUTER_RERANK_MODEL_DEFAULT, "reference_reranker")]

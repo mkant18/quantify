@@ -146,17 +146,24 @@ class OpenRouterReranker:
 
     def _scores(self, query, docs):
         import httpx
+        from pipeline import spend
         docs = list(docs)
-        try:
-            r = httpx.post(OPENROUTER_RERANK_URL, headers={"Authorization": f"Bearer {self.key}"},
-                           json={"model": self.model, "query": query, "documents": docs}, timeout=120)
+        payload = {"model": self.model, "query": query, "documents": docs}
+        try:  # http_attempt admits against the monthly cap and settles the receipt, like every other paid backend
+            r, body = spend.http_attempt("openrouter", self.model,
+                                         lambda: httpx.post(OPENROUTER_RERANK_URL,
+                                                            headers={"Authorization": f"Bearer {self.key}"},
+                                                            json=payload, timeout=120),
+                                         stage="reference_reranker")
         except httpx.HTTPError as e:
             raise BackendUnavailable(f"openrouter rerank request failed: {e}") from e
-        if r.status_code in (402, 404, 429):  # credits, unknown model, rate limit: skip this backend
-            raise BackendUnavailable(f"openrouter rerank HTTP {r.status_code}: {r.text[:200]}")
-        if r.status_code != 200:
-            raise BackendUnavailable(f"openrouter rerank HTTP {r.status_code}: {r.text[:200]}")
-        return _aligned_by_index(r.json()["results"], len(docs), "openrouter rerank")
+        if r.status_code != 200:  # 402 (credits), 404 (unknown model), 429 (rate limit): skip this backend
+            err = BackendUnavailable(f"openrouter rerank HTTP {r.status_code}: {r.text[:200]}")
+            err.status_code = r.status_code
+            raise err
+        if not isinstance(body, dict) or not isinstance(body.get("results"), list):
+            raise BackendUnavailable("openrouter rerank: response has no results list")
+        return _aligned_by_index(body["results"], len(docs), "openrouter rerank")
 
     def score(self, query, docs):
         return self._scores(query, docs)

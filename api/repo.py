@@ -590,8 +590,10 @@ class PgRepo(MemoryRepo):
                 cache[key] = (True, value)
             return value
         except Exception as e:
-            # AI Gateway answers 402 when prepaid credit or a budget runs out: drop to the labelled type-only path, never 503.
-            if getattr(getattr(e, "response", None), "status_code", None) == 402:
+            # A hosted embedder answers 402 when prepaid credit or a budget runs out: drop to the labelled type-only
+            # path, never 503. httpx carries the status on .response; OpenRouterEmbed attaches it to its error.
+            status = getattr(getattr(e, "response", None), "status_code", None) or getattr(e, "status_code", None)
+            if status == 402:
                 error = EmbeddingCreditOut(str(e))
                 if cache is not None:
                     cache[key] = (False, error)

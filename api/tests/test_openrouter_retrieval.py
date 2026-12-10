@@ -373,3 +373,47 @@ def test_reranker_concurrent_cold_calls_load_the_model_once(monkeypatch):
     for thread in threads:
         thread.join()
     assert loads == [False]  # loaded once, and never while the scoring lock was held
+# ---- credit-out mapping and spend accounting for the OpenRouter embedder ----
+
+def _openrouter_post(monkeypatch, status, payload):
+    import httpx
+
+    calls = []
+
+    def post(url, **kw):
+        calls.append((url, kw))
+        return httpx.Response(status, json=payload, request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(httpx, "post", post)
+    return calls
+
+
+def test_openrouter_embed_402_falls_back_instead_of_503(monkeypatch):
+    from api.repo import EmbeddingCreditOut, ModelUnavailable
+    from pipeline.models import embed as embed_mod
+
+    monkeypatch.setenv("OPENROUTER_API_KEY", "fake-or-key")
+    _openrouter_post(monkeypatch, 402, {"error": "credits"})
+    with pytest.raises(EmbeddingCreditOut):  # credit-out degrades to the type-only path, never a 503
+        PgRepo._embed(embed_mod.OpenRouterEmbed(), ["a text"])
+    _openrouter_post(monkeypatch, 500, {"error": "boom"})
+    with pytest.raises(ModelUnavailable, match="embedding service failed"):
+        PgRepo._embed(embed_mod.OpenRouterEmbed(), ["a text"])
+
+
+def test_openrouter_embed_routes_through_spend_http_attempt(monkeypatch):
+    from pipeline.models import embed as embed_mod
+
+    monkeypatch.setenv("OPENROUTER_API_KEY", "fake-or-key")
+    seen = []
+    real = spend.http_attempt
+
+    def spy(provider, model, send, *, stage="provider"):
+        seen.append((provider, model, stage))
+        return real(provider, model, send, stage=stage)
+
+    monkeypatch.setattr(spend, "http_attempt", spy)
+    _openrouter_post(monkeypatch, 200, {"data": [{"index": 0, "embedding": [1.0, 0.0]}]})
+    out = embed_mod.OpenRouterEmbed().embed(["a"])
+    assert out.shape == (1, 2)
+    assert seen == [("openrouter", embed_mod.OPENROUTER_EMBED_MODEL_DEFAULT, "embedding")]

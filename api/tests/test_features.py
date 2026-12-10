@@ -40,7 +40,9 @@ def test_health_reports_repo_and_embedding_mode(c, monkeypatch):
     h = c.get("/health").json()
     assert h["repo"].startswith("memory") and h["write_gated"] is False and h["embeddings"] == "local or keyword fallback"
     monkeypatch.setenv("EMBED_API_URL", "https://example.invalid/v1")
-    assert c.get("/health").json()["embeddings"] == "hosted"
+    assert c.get("/health").json()["embeddings"] == "hosted (alibaba/qwen3-embedding-0.6b)"
+    monkeypatch.setenv("EMBED_MODEL", "qwen/qwen3-embedding-4b")
+    assert "not compatible with the stored vectors" in c.get("/health").json()["embeddings"]
 
 
 def test_health_type_model_not_bundled(c, monkeypatch, tmp_path):

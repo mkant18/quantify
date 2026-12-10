@@ -133,8 +133,12 @@ def _model_inventory() -> list[dict]:
     else:
         qwen_kind = "local"
         qwen_status = "active" if _cached("Qwen/Qwen3-Embedding-0.6B") else "keyword fallback"
+    from pipeline.link import patterns
+    declared = os.getenv("EMBED_MODEL", "alibaba/qwen3-embedding-0.6b") if embed_api else hosted
+    if (embed_api or hosted) and not patterns.corpus_compatible_model(declared):
+        qwen_status = f"not compatible with the stored vectors ({patterns.corpus_model()})"
     return [
-        {"id": "qwen3-embed", "name": hosted or os.getenv("LOCAL_EMBED_MODEL", "Qwen/Qwen3-Embedding-0.6B"), "role": "Clause embedding & pattern matching", "kind": qwen_kind, "status": qwen_status},
+        {"id": "qwen3-embed", "name": declared or os.getenv("LOCAL_EMBED_MODEL", "Qwen/Qwen3-Embedding-0.6B"), "role": "Clause embedding & pattern matching", "kind": qwen_kind, "status": qwen_status},
         {"id": "legal-bert-cuad", "name": "legal-bert-base-cuad (fine-tuned)", "role": "CUAD clause-type classifier (decides the type)",
          "kind": "local" if cuad_bert.exists() else "int8 ONNX in the API", "status": "active" if cuad_bert.exists() or (_ONNX_DIR / "model.onnx").exists() else "missing"},
         {"id": "roberta-cuad", "name": "roberta-large-cuad (fine-tuned)", "role": "CUAD clause-type classifier", "kind": "local", "status": "active" if cuad_rob.exists() else "missing"},
@@ -493,6 +497,7 @@ class PgRepo(MemoryRepo):
     def __init__(self, conn, embedder=None, spend_ledger=None):
         super().__init__()
         self.conn, self._embedder = conn, embedder
+        self._embedder_reason = None  # why a configured embedder was refused (never a silent substitution)
         self.spend_ledger = spend_ledger
         self.version = int(os.getenv("PATTERN_VERSION", "1"))
         self._est, self._est_at, self._lookups = None, 0.0, {}
@@ -558,6 +563,14 @@ class PgRepo(MemoryRepo):
                     self._embedder = get_embedder(model, **self._local_device_options())
                 except Exception:
                     self._embedder = False
+            if self._embedder:
+                # The stored pattern centroids and clause vectors were built with one Qwen3-Embedding size. A
+                # different size is a different space, so a cosine against it is meaningless: refuse it and
+                # report why, instead of silently matching nonsense.
+                from pipeline.link import patterns
+                declared = getattr(self._embedder, "model", None) or getattr(self._embedder, "name", None)
+                if not patterns.corpus_compatible_model(declared):
+                    self._embedder, self._embedder_reason = False, "embed_model_mismatch"
         return self._embedder or None
 
     @staticmethod
@@ -1405,8 +1418,9 @@ class PgRepo(MemoryRepo):
         return self._match_vec(text, vec)
 
     def _no_embedder_reason(self) -> str:
-        """Why `_paid_embedder` returned None: the spend cap removed a hosted embedder, or none is configured."""
-        return "spend_cap" if self._is_paid_remote(self._get_embedder()) else "no_embedder"
+        """Why `_paid_embedder` returned None: the corpus-model guard refused it, the spend cap removed it, or none is configured."""
+        emb = self._get_embedder()
+        return self._embedder_reason or ("spend_cap" if self._is_paid_remote(emb) else "no_embedder")
 
     def trace_context(self) -> dict:
         """Models and thresholds for the trace header, from state already loaded (no model load, no query, no URLs or keys)."""

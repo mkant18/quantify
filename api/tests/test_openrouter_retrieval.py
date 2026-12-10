@@ -178,12 +178,37 @@ def test_get_embedder_wires_openrouter_as_a_paid_remote(monkeypatch):
     monkeypatch.delenv("EMBED_API_URL", raising=False)
     monkeypatch.setenv("LOCAL_EMBED_MODEL", "openrouter")
     monkeypatch.setenv("OPENROUTER_EMBED_MODEL", "qwen/qwen3-embedding-4b")
+    monkeypatch.setenv("PATTERN_EMBED_MODEL", "qwen3-4b")  # the fake stands in for a corpus built with 4B
     repo = PgRepo(None)
     emb = repo._get_embedder()
     assert isinstance(emb, OpenRouterEmbed) and emb.model == "qwen/qwen3-embedding-4b"
     assert repo._is_paid_remote(emb)
     repo.spend_cap_reached = lambda: True  # a hosted embedder is removed by the spend cap like RemoteEmbedder
     assert repo._paid_embedder() is None and repo._no_embedder_reason() == "spend_cap"
+
+
+def test_get_embedder_refuses_a_qwen3_size_that_does_not_match_the_stored_vectors(monkeypatch):
+    monkeypatch.delenv("EMBED_API_URL", raising=False)
+    monkeypatch.delenv("PATTERN_EMBED_MODEL", raising=False)
+    monkeypatch.setenv("LOCAL_EMBED_MODEL", "openrouter")
+    monkeypatch.setenv("OPENROUTER_EMBED_MODEL", "qwen/qwen3-embedding-4b")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "fake-or-key")
+    repo = PgRepo(None)
+    assert repo._get_embedder() is None  # 4B vectors cannot be compared with the stored 0.6B centroids
+    assert repo._no_embedder_reason() == "embed_model_mismatch"
+    monkeypatch.setenv("PATTERN_EMBED_MODEL", "qwen3-4b")  # only after the stored vectors are rebuilt with 4B
+    assert getattr(PgRepo(None)._get_embedder(), "model", None) == "qwen/qwen3-embedding-4b"
+
+
+def test_model_inventory_reports_an_incompatible_hosted_embedder(monkeypatch):
+    from api.repo import _model_inventory
+
+    monkeypatch.delenv("EMBED_API_URL", raising=False)
+    monkeypatch.delenv("PATTERN_EMBED_MODEL", raising=False)
+    monkeypatch.setenv("LOCAL_EMBED_MODEL", "openrouter")
+    monkeypatch.setenv("OPENROUTER_EMBED_MODEL", "qwen/qwen3-embedding-4b")
+    qwen = next(m for m in _model_inventory() if m["id"] == "qwen3-embed")
+    assert qwen["name"] == "qwen/qwen3-embedding-4b" and "not compatible" in qwen["status"]
 
 
 def test_get_embedder_prefers_gateway_and_tolerates_a_missing_openrouter_class(monkeypatch):
@@ -435,8 +460,12 @@ def test_hosted_openrouter_embedder_is_reported_everywhere(monkeypatch):
     monkeypatch.setenv("OPENROUTER_EMBED_MODEL", "qwen/qwen3-embedding-4b")
     assert repo_mod.openrouter_embed_model() == "qwen/qwen3-embedding-4b"
     row = next(m for m in repo_mod._model_inventory() if m["id"] == "qwen3-embed")
-    # /models must not claim a local embedder (and a keyword fallback) for a live paid hosted one.
-    assert (row["kind"], row["name"], row["status"]) == ("hosted (OpenRouter)", "qwen/qwen3-embedding-4b", "active")
+    # /models must not claim a local embedder (and a keyword fallback) for a live paid hosted one, and must
+    # say when the selected model cannot be compared with the stored vectors.
+    assert (row["kind"], row["name"]) == ("hosted (OpenRouter)", "qwen/qwen3-embedding-4b")
+    assert row["status"] == "not compatible with the stored vectors (qwen3-0.6b)"
+    monkeypatch.setenv("PATTERN_EMBED_MODEL", "qwen3-4b")  # the corpus model the vectors would be rebuilt with
+    assert next(m for m in repo_mod._model_inventory() if m["id"] == "qwen3-embed")["status"] == "active"
     monkeypatch.delenv("OPENROUTER_API_KEY")
     assert next(m for m in repo_mod._model_inventory() if m["id"] == "qwen3-embed")["status"] == "missing key"
 
@@ -467,6 +496,9 @@ def test_health_reports_a_hosted_openrouter_embedder(monkeypatch):
     monkeypatch.delenv("OPENROUTER_EMBED_MODEL", raising=False)
     assert TestClient(main.app).get("/health").json()["embeddings"] == "local or keyword fallback"
     monkeypatch.setenv("OPENROUTER_EMBED_MODEL", "qwen/qwen3-embedding-4b")
+    assert (TestClient(main.app).get("/health").json()["embeddings"]
+            == "hosted (qwen/qwen3-embedding-4b); not compatible with the stored vectors (qwen3-0.6b)")
+    monkeypatch.setenv("PATTERN_EMBED_MODEL", "qwen3-4b")
     assert TestClient(main.app).get("/health").json()["embeddings"] == "hosted (qwen/qwen3-embedding-4b)"
 
 

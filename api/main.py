@@ -145,10 +145,13 @@ class EditIn(BaseModel):
 
 @app.get("/health")
 def health():
-    embeddings = "hosted" if os.getenv("EMBED_API_URL") else None
-    if embeddings is None:
-        hosted = openrouter_embed_model()
-        embeddings = f"hosted ({hosted})" if hosted else "local or keyword fallback"
+    from pipeline.link import patterns
+    embed_api = bool(os.getenv("EMBED_API_URL"))
+    hosted = openrouter_embed_model()
+    declared = os.getenv("EMBED_MODEL", "alibaba/qwen3-embedding-0.6b") if embed_api else hosted
+    embeddings = f"hosted ({declared})" if declared else "local or keyword fallback"
+    if declared and not patterns.corpus_compatible_model(declared):
+        embeddings += f"; not compatible with the stored vectors ({patterns.corpus_model()})"
     return {"status": "ok", "repo": repo().name, "write_gated": bool(os.getenv("REVIEW_WRITE_TOKEN") or os.getenv("VERCEL")),
             "type_model": _type_model_check(),
             "embeddings": embeddings}

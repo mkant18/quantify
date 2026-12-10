@@ -100,3 +100,16 @@ def test_ensure_vector_waits_for_registration_to_finish(monkeypatch):
     finished = state["done"]
     t.join()
     assert finished
+
+
+def test_corpus_model_guard_only_rejects_another_qwen3_size(monkeypatch):
+    monkeypatch.delenv("PATTERN_EMBED_MODEL", raising=False)
+    assert patterns.corpus_compatible_model("qwen3-0.6b")
+    assert patterns.corpus_compatible_model("Qwen/Qwen3-Embedding-0.6B")
+    assert patterns.corpus_compatible_model("alibaba/qwen3-embedding-0.6b")
+    assert not patterns.corpus_compatible_model("qwen/qwen3-embedding-4b")
+    assert not patterns.corpus_compatible_model("qwen/qwen3-embedding-8b")
+    assert patterns.corpus_compatible_model("hash")  # other families and undeclared names are not judged
+    monkeypatch.setenv("PATTERN_EMBED_MODEL", "qwen3-4b")  # the switch after a deliberate 4B rebuild
+    assert patterns.corpus_compatible_model("qwen/qwen3-embedding-4b")
+    assert not patterns.corpus_compatible_model("qwen3-0.6b")

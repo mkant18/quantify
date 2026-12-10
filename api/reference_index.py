@@ -32,7 +32,7 @@ BGE_MIN_DIFFERENCE = 0.0
 RERANKER_MAX_CLAUSES = BGE_MAX_CLAUSES
 RERANKER_LOCK_WAIT_S = 0.5
 RERANKER_DEADLINE_S = 65
-RERANKER_REMOTE_WAIT_S = 20  # how long a hosted rerank may hold the request: the POST is capped at rerank.OPENROUTER_RERANK_TIMEOUT_S
+RERANKER_REMOTE_WAIT_S = 20  # how long a hosted rerank may hold the request; the POST's per-operation budget is rerank.OPENROUTER_RERANK_TIMEOUT_S
 OPENROUTER_RERANK_MODEL = "cohere/rerank-5-fast"  # .env override: OPENROUTER_RERANK_MODEL
 INDEX_CACHE_SLOTS = 4  # bounded multi-slot cache: a few live (path, digest, source) identities stay resident
 QWEN_JOINT_MARGIN = "qwen_joint_margin"
@@ -374,8 +374,9 @@ class ReferenceReranker:
         finally:
             if stage is not None:
                 stage.stop()  # idempotent; the timeout branch above has already closed it
-            # The worker's httpx client times out at OPENROUTER_RERANK_TIMEOUT_S <= RERANKER_REMOTE_WAIT_S, so a
-            # request abandoned here ends on its own instead of holding the thread and the provider call.
+            # The wait above, not the POST's per-operation timeout, is what stops the caller. A worker still
+            # inside send() keeps its thread until the request ends and then settles its own attempt; the run
+            # reports that stage as pending in the meantime.
             pool.shutdown(wait=False, cancel_futures=True)
         if values.shape != (len(unique),) or not np.isfinite(values).all():
             return ["reference_reranker_invalid"]

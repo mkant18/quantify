@@ -144,7 +144,8 @@ class Laya:
         logits, answers = logits.float().cpu().numpy(), {}
         # Calibration is the checkpoint config's map only: `temperature` per question type and
         # `temperature_by_options` per (type, option count), matching the published runtime
-        # (`laya/agent.py`: `t_scale = temperature_by_options.get(bucket, temperature[qt])`; `z = logits / t_scale`).
+        # (`rl_agent_api.py:62`: `z = logits[r, :k] / temperature_by_options.get(temp_bucket(qt, k), temperature[qt])`,
+        # both maps read from the checkpoint's rl_agent_config.json).
         # DecisionModel also registers a `temperature` buffer only so the strict state-dict load succeeds: it is
         # all ones in convaiinnovations/laya typed-decisions, and the runtime never reads it, so dividing by it
         # here as well would double-apply any map a future checkpoint fits into it.

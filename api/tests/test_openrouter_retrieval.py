@@ -638,11 +638,12 @@ def test_remote_reranker_validates_the_hosted_scores():
         assert ranker.assess("q", _remote_candidates([_full_item("a", 1)]), None) == [expected]
 
 
-def test_remote_rerank_request_cannot_outlive_the_reranker_wait():
+def test_remote_rerank_request_budget_does_not_exceed_the_reranker_wait():
     from pipeline.models import rerank
 
-    # _assess_remote abandons the future after RERANKER_REMOTE_WAIT_S; the POST must end no later than that or
-    # the worker thread (and the call we already paid for) outlives the run.
+    # _assess_remote stops waiting after RERANKER_REMOTE_WAIT_S. httpx timeouts are per operation, so this
+    # budget does not bound the request in wall clock; keeping it at or below the wait gives the worker no
+    # more time than the caller was willing to give it.
     assert rerank.OPENROUTER_RERANK_TIMEOUT_S <= ri.RERANKER_REMOTE_WAIT_S
     calls = []
 

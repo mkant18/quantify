@@ -13,8 +13,9 @@ from pipeline.models.qwen_reranker_config import BODY, INSTRUCTION, PREFIX as _P
 BGE = "BAAI/bge-reranker-v2-m3"
 OPENROUTER_RERANK_URL = "https://openrouter.ai/api/v1/rerank"
 OPENROUTER_RERANK_MODEL_DEFAULT = "cohere/rerank-5-fast"  # override with OPENROUTER_RERANK_MODEL in .env
-# api.reference_index.RERANKER_REMOTE_WAIT_S abandons this call after 20 s; the request must end no later than
-# that, or the worker thread (and the provider call we already paid for) outlives the run. A test pins the pair.
+# api.reference_index.RERANKER_REMOTE_WAIT_S stops waiting for this call after 20 s. httpx's timeout is
+# per operation (connect/read/write/pool) and a read timeout restarts on every chunk, so this bounds no wall
+# clock: the wait, not this value, is what bounds the caller. A test pins this budget at or below the wait.
 OPENROUTER_RERANK_TIMEOUT_S = 20
 
 

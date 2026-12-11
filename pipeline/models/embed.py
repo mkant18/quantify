@@ -3,6 +3,7 @@ Local sentence-transformers (Decision 48: roadmap Local-Only Edition) import tor
 from __future__ import annotations
 
 import math
+import os
 import time
 
 import httpx
@@ -20,8 +21,9 @@ ISAACUS_MODEL = "kanon-2-embedder"
 COHERE_MODEL = "embed-v4.0"  # read Cohere's benchmarking terms first (doc 11)
 OPENAI_EMBED_MODEL = "text-embedding-3-large"
 OPENROUTER_EMBED_URL = "https://openrouter.ai/api/v1/embeddings"
-OPENROUTER_EMBED_MODEL = "qwen/qwen3-embedding-4b"
-OPENROUTER_EMBED_DIM = 1024  # Matryoshka cut matching the pgvector column
+OPENROUTER_EMBED_MODEL = "qwen/qwen3-embedding-4b"  # override with OPENROUTER_EMBED_MODEL in .env
+OPENROUTER_EMBED_MODEL_DEFAULT = OPENROUTER_EMBED_MODEL  # the name the retrieval layer and its tests use
+OPENROUTER_EMBED_DIM = 1024  # Matryoshka cut matching the pgvector column; override with OPENROUTER_EMBED_DIMENSIONS in .env
 OPENROUTER_BATCH = 64
 KEYS = {**{n: "VOYAGE_API_KEY" for n in VOYAGE}, "cohere": "COHERE_API_KEY", "isaacus": "ISAACUS_API_KEY", "openai": "OPENAI_API_KEY",
         "openrouter": "OPENROUTER_API_KEY", OPENROUTER_EMBED_MODEL: "OPENROUTER_API_KEY"}
@@ -194,13 +196,18 @@ class Isaacus:
         task = "retrieval/query" if kind == "query" else "retrieval/document"
         out = []
         for b in _batches(texts, 64):
-            r = httpx.post(ISAACUS_URL, headers={"Authorization": f"Bearer {self.k}"}, timeout=120,
-                           json={"model": ISAACUS_MODEL, "texts": b, "task": task})
+            # http_attempt admits against the monthly cap and settles the receipt before the response is trusted,
+            # exactly as the OpenRouter and AI Gateway embedders do.
+            r, body = spend.http_attempt(
+                "isaacus", ISAACUS_MODEL,
+                lambda: httpx.post(ISAACUS_URL, headers={"Authorization": f"Bearer {self.k}"}, timeout=120,
+                                   json={"model": ISAACUS_MODEL, "texts": b, "task": task}),
+                stage="embedding",
+            )
             r.raise_for_status()
-            try:
-                items = r.json()["embeddings"]
-            except (ValueError, KeyError, TypeError):
-                raise ProviderRequestError("malformed_response", None, "isaacus: no embeddings in response") from None
+            items = body.get("embeddings") if isinstance(body, dict) else None
+            if not isinstance(items, list):
+                raise ProviderRequestError("malformed_response", None, "isaacus: no embeddings in response")
             out += _ordered_vectors(items, len(b), "isaacus")
         return _unit(out)
 
@@ -209,8 +216,11 @@ class OpenRouterEmbed:
     """qwen/qwen3-embedding-4b through OpenRouter at 1024 dims. Strict about the response: wrong count/index/dimension/NaN raises
     ProviderRequestError instead of silently misaligning vectors with texts. `last_usage` holds the latest embed() call's telemetry."""
 
-    def __init__(self, name="openrouter", *, model: str = OPENROUTER_EMBED_MODEL, timeout: float = 60.0):
-        self.name, self.model, self.timeout, self.k = name, model, timeout, _need_key(name)
+    def __init__(self, name="openrouter", *, model: str | None = None, timeout: float = 60.0, dimensions: int | None = None):
+        self.name, self.timeout, self.k = name, timeout, _need_key(name)
+        self.model = model or os.getenv("OPENROUTER_EMBED_MODEL") or OPENROUTER_EMBED_MODEL
+        env_dims = os.getenv("OPENROUTER_EMBED_DIMENSIONS")
+        self.dimensions = dimensions or (int(env_dims) if env_dims else OPENROUTER_EMBED_DIM)
         self.last_usage: dict = {}
 
     def embed(self, texts, kind="doc"):
@@ -219,9 +229,9 @@ class OpenRouterEmbed:
         self.last_usage = usage
         out = []
         for b in _batches(texts, OPENROUTER_BATCH):
-            body, latency = openrouter_post(OPENROUTER_EMBED_URL, {"model": self.model, "input": b, "dimensions": OPENROUTER_EMBED_DIM},
+            body, latency = openrouter_post(OPENROUTER_EMBED_URL, {"model": self.model, "input": b, "dimensions": self.dimensions},
                                             self.k, timeout=self.timeout, what="openrouter embeddings", stage="embedding")
-            out += _ordered_vectors(body.get("data"), len(b), "openrouter embeddings", OPENROUTER_EMBED_DIM)
+            out += _ordered_vectors(body.get("data"), len(b), "openrouter embeddings", self.dimensions)
             u = body.get("usage") if isinstance(body.get("usage"), dict) else {}
             usage["latency_ms"] += latency
             for f in ("prompt_tokens", "total_tokens"):
@@ -229,7 +239,7 @@ class OpenRouterEmbed:
             if isinstance(u.get("cost"), (int, float)) and math.isfinite(u["cost"]):
                 usage["cost"] = (usage["cost"] or 0.0) + u["cost"]
         if not out:
-            return np.zeros((0, OPENROUTER_EMBED_DIM), dtype=np.float32)
+            return np.zeros((0, self.dimensions), dtype=np.float32)
         return _unit(out)
 
 

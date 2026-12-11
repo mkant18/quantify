@@ -328,3 +328,197 @@ def test_openrouter_calls_are_metered_through_spend(post, monkeypatch):
     OpenRouterEmbed().embed(["a"])
     OpenRouterReranker().score("q", ["d"])
     assert seen == [("openrouter", embed.OPENROUTER_EMBED_MODEL, "embedding"), ("openrouter", rerank.OPENROUTER_RERANK_MODEL, "rerank")]
+
+
+# ---- Retrieval-layer behaviour carried over from the OpenRouter accuracy/speed branch ----
+# (error contracts are covered above by the ProviderRequestError tests; these pin env overrides, the bounded rerank
+# budget, Isaacus spend routing, the Qwen yes/no checks, p_yes stability and the Laya temperature map)
+import warnings
+
+em, rr = embed, rerank
+
+
+def _postReturning(status, payload):
+    calls = []
+
+    def post(url, **kw):
+        calls.append((url, kw))
+        return httpx.Response(status, json=payload, request=httpx.Request("POST", url))
+
+    return post, calls
+
+
+@pytest.fixture
+def keyed(monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "fake-or-key")
+
+
+def test_openrouter_embed_defaults_and_env_overrides(keyed, monkeypatch):
+    monkeypatch.delenv("OPENROUTER_EMBED_MODEL", raising=False)
+    monkeypatch.delenv("OPENROUTER_EMBED_DIMENSIONS", raising=False)
+    e = em.OpenRouterEmbed()
+    assert e.name == "openrouter" and e.model == em.OPENROUTER_EMBED_MODEL_DEFAULT and e.dimensions == 1024
+    monkeypatch.setenv("OPENROUTER_EMBED_MODEL", "some/embed-model")
+    monkeypatch.setenv("OPENROUTER_EMBED_DIMENSIONS", "512")
+    e = em.OpenRouterEmbed()
+    assert e.model == "some/embed-model" and e.dimensions == 512
+    assert em.OpenRouterEmbed(model="explicit/model", dimensions=77).dimensions == 77
+
+
+def test_openrouter_reranker_env_override_and_bounded_budget(keyed, monkeypatch):
+    from api import reference_index as ri
+    monkeypatch.delenv("OPENROUTER_RERANK_MODEL", raising=False)
+    assert rr.OpenRouterReranker().model == rr.OPENROUTER_RERANK_MODEL_DEFAULT
+    monkeypatch.setenv("OPENROUTER_RERANK_MODEL", "other/rerank-1")
+    assert rr.OpenRouterReranker().model == "other/rerank-1"
+    assert rr.OpenRouterReranker(model="explicit/r").model == "explicit/r"
+    # the per-operation HTTP budget never exceeds the wait the retrieval layer is willing to give the call
+    assert rr.OpenRouterReranker().timeout == rr.OPENROUTER_RERANK_TIMEOUT_S <= ri.RERANKER_REMOTE_WAIT_S
+
+
+def test_openrouter_reranker_logits_are_the_aligned_scores(keyed, monkeypatch):
+    post, _ = _postReturning(200, {"results": [{"index": 1, "relevance_score": 0.9}, {"index": 0, "relevance_score": 0.2}]})
+    monkeypatch.setattr(httpx, "post", post)
+    assert rr.OpenRouterReranker().logits("q", ["a", "b"]).tolist() == pytest.approx([0.2, 0.9])
+
+
+# ---- QwenReranker yes/no token validation ----
+
+class _FakeTok:
+    def __init__(self, ids, encodings):
+        self._ids, self._enc = ids, encodings
+
+    def convert_tokens_to_ids(self, token):
+        return self._ids[token]
+
+    def encode(self, token, add_special_tokens=False):
+        return self._enc[token]
+
+
+def test_qwen_yes_no_validation_accepts_distinct_single_tokens():
+    tok = _FakeTok({"yes": 12, "no": 13}, {"yes": [12], "no": [13]})
+    rr._check_yes_no(tok, 12, 13)  # must not raise
+
+
+@pytest.mark.parametrize("ids, enc", [
+    ({"yes": 12, "no": 12}, {"yes": [12], "no": [12]}),                        # same token
+    ({"yes": None, "no": None}, {"yes": [], "no": []}),                         # unknown to vocab
+    ({"yes": 12, "no": 13}, {"yes": [12, 14], "no": [13]}),                     # multi-token yes
+    ({"yes": 12, "no": 13}, {"yes": [12], "no": []}),                           # no-token encodes to nothing
+])
+def test_qwen_yes_no_validation_rejects_bad_tokens(ids, enc):
+    with pytest.raises(BackendUnavailable, match="distinct single tokens"):
+        rr._check_yes_no(_FakeTok(ids, enc), ids["yes"], ids["no"])
+
+
+def test_qwen_yes_no_validation_runs_without_snapshot(monkeypatch):
+    # the check lives in __init__ unconditionally; prove it is not gated on `snapshot is not None`
+    import inspect
+    src = inspect.getsource(rr.QwenReranker.__init__)
+    assert "if snapshot is not None and" not in src
+    assert "_check_yes_no(self.tok, self.yes, self.no)" in src
+
+
+# ---- p_yes numerical stability ----
+
+def test_p_yes_matches_sigmoid_semantics():
+    assert rr.p_yes(np.array([0.0, 0.0, 10.0]), np.array([0.0, 5.0, 0.0]))[0] == pytest.approx(0.5)
+    assert rr.p_yes(np.array([0.0]), np.array([0.0]))[0] == pytest.approx(0.5)
+
+
+def test_p_yes_does_not_overflow_on_extreme_logits():
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")  # any RuntimeWarning (overflow) becomes a test failure
+        low = rr.p_yes(np.array([0.0]), np.array([1000.0]))
+        high = rr.p_yes(np.array([1000.0]), np.array([0.0]))
+    assert low[0] == pytest.approx(0.0, abs=1e-12)
+    assert high[0] == pytest.approx(1.0, abs=1e-12)
+
+
+# ---- Laya.system_one applies the loaded temperature buffer ----
+
+class _FakeLayaTok:
+    cls_token_id, sep_token_id, pad_token_id = 0, 1, 1
+    mask_token, mask_token_id = "[MASK]", 2
+
+    def __call__(self, text, add_special_tokens=False):
+        return {"input_ids": [3 + (sum(map(ord, w)) % 97) for w in text.split()] or [3]}
+
+
+class _FakeLayaModel:
+    def __init__(self, logits, temperature):
+        import torch
+        self.logits = torch.tensor(logits, dtype=torch.float32)
+        self.temperature = torch.tensor(temperature, dtype=torch.float32)
+
+    def __call__(self, *args, **kwargs):
+        return self.logits
+
+
+def _make_laya(logits, temperature=(1.0, 1.0, 1.0), temperatures=(1.0, 1.0, 1.0), by_options=None):
+    import torch
+    from pipeline.models import laya
+    agent = laya.Laya.__new__(laya.Laya)
+    agent.cfg = {"model_name": "laya-test", "max_len": 256, "head_max_len": 256,
+                 "temperature": list(temperatures), "temperature_by_options": dict(by_options or {})}
+    agent.tok, agent.dev, agent.dtype = _FakeLayaTok(), torch.device("cpu"), torch.float16
+    agent.m = _FakeLayaModel(logits, temperature)
+    return agent
+
+
+def _choice(agent):
+    return agent.system_one("state text", {"q": {"type": "choice", "criteria": {"yes": "", "no": ""},
+                                                "instructions": "Pick one."}})
+
+
+@pytest.mark.legacy_local  # needs torch / local model runtime (D48); runs on GPU dev boxes, not in hosted CI
+def test_laya_system_one_applies_the_checkpoint_temperature_map():
+    # raw logits [0, 2]: no scaling gives p1 ~ 0.8808. The checkpoint config's per-type temperature of 2
+    # gives softmax([0, 1]) -> p1 ~ 0.7311, which is the calibration the published runtime applies.
+    out = _choice(_make_laya([[0.0, 2.0]], temperatures=(2.0, 1.0, 1.0)))
+    p = out["answers"]["q"]["probabilities"]
+    assert p["no"] == pytest.approx(0.7311, abs=1e-3) and p["yes"] == pytest.approx(0.2689, abs=1e-3)
+    assert out["answers"]["q"]["type"] == "choice" and out["model"] == "laya-test"
+    assert _choice(_make_laya([[0.0, 2.0]]))["answers"]["q"]["probabilities"]["no"] == pytest.approx(0.8808, abs=1e-3)
+
+
+@pytest.mark.legacy_local  # needs torch / local model runtime (D48); runs on GPU dev boxes, not in hosted CI
+def test_laya_system_one_prefers_a_fitted_option_count_bucket():
+    # temperature_by_options is keyed by (type, option count) and wins over the per-type scalar, as in
+    # laya/agent.py `t_scale = temperature_by_options.get(bucket, temperature[qt])`.
+    agent = _make_laya([[0.0, 2.0]], temperatures=(1.0, 4.0, 1.0), by_options={"choice:2": 2.0})
+    assert _choice(agent)["answers"]["q"]["probabilities"]["no"] == pytest.approx(0.7311, abs=1e-3)
+
+
+@pytest.mark.legacy_local  # needs torch / local model runtime (D48); runs on GPU dev boxes, not in hosted CI
+def test_laya_system_one_ignores_the_state_dict_temperature_buffer():
+    # The buffer exists so the strict state-dict load succeeds: it is all ones in the shipped
+    # typed-decisions checkpoint, and laya/agent.py never reads it. Dividing by it as well would apply a
+    # fitted map twice, so a non-unit buffer must leave the probabilities alone.
+    agent = _make_laya([[0.0, 2.0]], temperature=(2.0, 1.0, 1.0))
+    assert _choice(agent)["answers"]["q"]["probabilities"]["no"] == pytest.approx(0.8808, abs=1e-3)
+
+
+
+def test_isaacus_embed_settles_through_spend_http_attempt(monkeypatch):
+    from pipeline import spend
+
+    seen = []
+    real = spend.http_attempt
+
+    def spy(provider, model, send, *, stage="provider"):
+        seen.append((provider, model, stage))
+        return real(provider, model, send, stage=stage)
+
+    monkeypatch.setattr(spend, "http_attempt", spy)
+    i = em.Isaacus.__new__(em.Isaacus)  # skip the key check; only embed() is under test
+    i.name, i.k = "isaacus", "fake"
+    post, calls = _postReturning(200, {"embeddings": [{"index": 0, "embedding": [2.0, 0.0]}]})
+    monkeypatch.setattr(httpx, "post", post)
+    assert i.embed(["a"]).tolist() == [pytest.approx([1.0, 0.0])]
+    assert seen == [("isaacus", em.ISAACUS_MODEL, "embedding")]
+    assert calls[0][1]["json"] == {"model": em.ISAACUS_MODEL, "texts": ["a"], "task": "retrieval/document"}
+    with pytest.raises(em.ProviderRequestError, match="embeddings"):
+        post, _ = _postReturning(200, {"oops": []})
+        monkeypatch.setattr(httpx, "post", post)
+        i.embed(["a"])

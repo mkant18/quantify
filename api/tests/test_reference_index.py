@@ -400,8 +400,14 @@ def test_get_embedder_never_falls_back_to_local_weights(monkeypatch):
     monkeypatch.setattr(embed, "get_embedder", lambda *a, **k: (_ for _ in ()).throw(AssertionError("local weights loaded")))
     assert R.PgRepo(None)._get_embedder() is None
     monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
+    # The hosted default is Qwen3-Embedding-4B; the stored vectors are 0.6B unless the corpus was rebuilt, so a
+    # keyed repo refuses it (embed_model_mismatch) until PATTERN_EMBED_MODEL declares the 4B rebuild.
+    refused = R.PgRepo(None)
+    assert refused._get_embedder() is None and refused._embedder_reason == "embed_model_mismatch"
+    monkeypatch.setenv("PATTERN_EMBED_MODEL", "qwen3-4b")
     assert isinstance(R.PgRepo(None)._get_embedder(), embed.OpenRouterEmbed)
     assert R._is_hosted_embedder(R.PgRepo(None)._get_embedder())  # the monthly spend cap applies to it
+    monkeypatch.delenv("PATTERN_EMBED_MODEL")  # back to the 0.6B corpus: the hosted 0.6B worker is compatible
     monkeypatch.setenv("EMBED_API_URL", "https://example.invalid/v1")
     assert isinstance(R.PgRepo(None)._get_embedder(), R.RemoteEmbedder)  # an explicit hosted service still wins
     assert R.PgRepo(None, embedder=False)._get_embedder() is None  # `False` pins "no embedder" (spend tests)
@@ -423,7 +429,7 @@ def test_index_cache_hits_and_loads_do_not_block_each_other(tmp_path, monkeypatc
 
     cache = ri.IndexCache()
     cached = ri.LoadedIndex({"id": "cached"}, np.zeros((1, 1, 1024), dtype=np.float32))
-    cache.value, cache.identity = cached, ("cached.npz", "a" * 64, "source")
+    cache.slots[("cached.npz", "a" * 64, "source")] = cached
     slow = tmp_path / "slow.npz"
     slow.write_bytes(b"not read: digest is intercepted")
     started, release, outcome = threading.Event(), threading.Event(), {}
@@ -456,4 +462,4 @@ def test_index_cache_hits_and_loads_do_not_block_each_other(tmp_path, monkeypatc
         release.set()
         loader.join(10)
     assert outcome["error"] == "reference_index_digest_mismatch"
-    assert cache.identity == ("cached.npz", "a" * 64, "source")  # a failed load never replaces the resident index
+    assert list(cache.slots) == [("cached.npz", "a" * 64, "source")]  # a failed load never evicts or replaces the resident index

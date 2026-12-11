@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 from pathlib import Path
 import re
 import threading
@@ -38,6 +39,28 @@ def _load_thresholds(path: Path | None = None) -> tuple[float, float]:
 
 
 FLOOR_SIM, MIN_SIM = _load_thresholds()
+
+_QWEN3_EMBED = re.compile(r"qwen3(?:[-_ ]?embedding)?[-_ ]?(\d+(?:\.\d+)?)b", re.I)
+
+
+def corpus_model() -> str:
+    """The model the stored clause vectors and pattern centroids were built with (set when rebuilding them)."""
+    return os.getenv("PATTERN_EMBED_MODEL", "qwen3-0.6b")
+
+
+def qwen3_embedding_size(name) -> str | None:
+    match = _QWEN3_EMBED.search(str(name or ""))
+    return match.group(1) if match else None
+
+
+def corpus_compatible_model(name) -> bool:
+    """Whether a query embedder's declared model shares the stored vectors' space.
+
+    The centroids and clause vectors come from one Qwen3-Embedding size; a different size is a different space, so
+    a cosine against it is meaningless. Only a declared Qwen3-Embedding of another size is rejected: other families
+    and undeclared names (custom workers, test doubles) are not judged here."""
+    size = qwen3_embedding_size(name)
+    return size is None or size == qwen3_embedding_size(corpus_model())
 
 
 def normalise(t: str) -> str:

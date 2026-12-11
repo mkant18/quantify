@@ -142,6 +142,13 @@ class Laya:
         with torch.no_grad(), torch.autocast(self.dev.type, dtype=self.dtype, enabled=self.dev.type == "cuda"):
             logits = self.m(ids.to(self.dev), att.to(self.dev), mpos.to(self.dev), mmask.to(self.dev), qt.to(self.dev))
         logits, answers = logits.float().cpu().numpy(), {}
+        # Calibration is the checkpoint config's map only: `temperature` per question type and
+        # `temperature_by_options` per (type, option count), matching the published runtime
+        # (`rl_agent_api.py:62`: `z = logits[r, :k] / temperature_by_options.get(temp_bucket(qt, k), temperature[qt])`,
+        # both maps read from the checkpoint's rl_agent_config.json).
+        # DecisionModel also registers a `temperature` buffer only so the strict state-dict load succeeds: it is
+        # all ones in convaiinnovations/laya typed-decisions, and the runtime never reads it, so dividing by it
+        # here as well would double-apply any map a future checkpoint fits into it.
         temps, tby = self.cfg.get("temperature", [1.0] * 3), self.cfg.get("temperature_by_options", {})
         for r, (k, q) in enumerate(qs.items()):
             kk, t = len(seqs[r][1]), seqs[r][2]

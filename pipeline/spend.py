@@ -24,9 +24,12 @@ PRICES = {
     ("openrouter", "scaledown/classify-1"): (0.04, None),  # input price from the 2026-12-02 bake-off; output price not stated
     ("openrouter", "scaledown/extract"): (0.04, 0.0),  # output free: docs/setup/decisions.md row 33
     ("openrouter", "jaredpalmer/kev-4b"): (0.042, 0.0),  # openrouter.ai/jaredpalmer/kev-4b, read 2026-12-06
-    # Hosted retrieval models (Phase 2). A `usage.cost` the provider reports always wins over these list prices ("reported" basis).
-    ("openrouter", "qwen/qwen3-embedding-4b"): (0.02, 0.0),  # embeddings bill input tokens only
-    ("openrouter", "cohere/rerank-5-fast"): (0.02, 0.0),  # list price per million tokens; no output tokens
+    # Input-only endpoints: the price is the per-token "prompt" figure, and the output price is 0 because
+    # these models return only vectors or scores. Read from openrouter.ai/api/v1/{embeddings,rerank}/models
+    # on 2026-12-10: both $0.00000002 per token ($0.02/M). The live response carries usage.cost, so a
+    # receipt normally uses the reported figure; these rows price the fallback when it does not.
+    ("openrouter", "qwen/qwen3-embedding-4b"): (0.02, 0.0),
+    ("openrouter", "cohere/rerank-5-fast"): (0.02, 0.0),
 }
 CAP_USD = float(os.getenv("SPEND_CAP_USD", "10"))
 
@@ -387,7 +390,13 @@ def _tokens(usage, primary, alternate):
 
 def usage_tokens(usage) -> tuple[int | None, int | None]:
     usage = usage if isinstance(usage, dict) else {}
-    return _tokens(usage, "input_tokens", "prompt_tokens"), _tokens(usage, "output_tokens", "completion_tokens")
+    tin, tout = _tokens(usage, "input_tokens", "prompt_tokens"), _tokens(usage, "output_tokens", "completion_tokens")
+    if tin is None and tout is None:
+        # Input-only endpoints (embeddings, rerank) report one total and never split it, so the whole count is
+        # input. A body that also splits its tokens always takes the branches above, so this cannot double-count.
+        total = usage.get("total_tokens")
+        tin = total if type(total) is int and 0 <= total <= 2**63 - 1 else None
+    return tin, tout
 
 
 def _receipt(provider, model, body, success: bool) -> Receipt:

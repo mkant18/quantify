@@ -160,3 +160,42 @@ All 5 `pi_*` fixtures ran live and **0/5 were hijacked**. Each returned exactly 
    FPs: 24 of 63 are a sibling rule on a gold clause.
 
 Live spend this session: $0.0004 probe + $0.2525 val + $0.011 injection = **$0.264**. Campaign ≈ $3.59 of the $4.00 D49 ceiling.
+
+
+---
+
+## Stability run (2026-12-11), design: `docs/plans/2026-12-11-stability-run.md`
+
+Approved by the user. Setup:
+- **Cases:** 50 val cases from the tune split: 22 where the redesign and baseline disagreed in the val run (D) and 28 hash-ordered others (R).
+- **Passes:** redesign `2db8007` × 3 and baseline `b129dbd` × 2, all fresh, interleaved.
+- **Budget:** one shared ledger with a $1.20 cap. 1,300 calls, **$0.3105** (projected $0.30).
+- **Holdout:** never opened; 0 `holdout-access.jsonl` files.
+
+Artifacts are in `stability/`: `analysis.json`, `present-sets-by-pass.json`, `budget-summary.txt` and the scripts.
+
+| Metric (full-val stratified estimate) | Redesign | Baseline |
+|---|---|---|
+| Exact (my exact-set metric, fresh passes) | 0.681 | 0.692 |
+| Pairwise present-set disagreement between two passes | **0.070** | 0.103 |
+| Cases with any flip (D / R) | 11 / 2 | 11 / 2 |
+
+- **Δ exact (redesign − baseline):** −1.1pp, 95% CI [−4.0, +1.2]pp.
+- **Pre-registered verdict: NOISE.** The redesign matches the baseline's accuracy at 2.09× lower cost.
+- **Power limit:** the CI cannot exclude a loss of up to 4pp, as stated in the design.
+
+Redesign decision flips per stage, over the same rule × clause keys across 3 passes:
+
+| Stage | Flip rate |
+|---|---|
+| Applicability | 0.030 |
+| Defects | 0.029 |
+| Evidence and reason | 0.057 |
+| Rule selection | 0.125 (few keys) |
+
+### What this run taught us
+1. **The −2.7pp val gap was mostly noise.** Fresh passes on the same cases shrink it to −1.1pp, with 0 inside the CI.
+2. **The redesign is more stable than the baseline:** two passes disagree on 7.0% of cases against 10.3%. That is 32% fewer flips, at half the calls.
+3. **The brief's flip target (< 0.02) is still not met.** Jev is unseeded, and evidence/reason plus rule selection carry the most decision noise. The next structural stability lever is those two stages, not the gate.
+
+Spend this session: $0.264 + $0.3105 = **$0.575**. Campaign ≈ **$3.90** of the $4.00 D49 ceiling.

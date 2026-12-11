@@ -3,20 +3,25 @@ import functools
 import hashlib
 import hmac
 import logging
+import json
 import os
+import re
 import traceback
+import types
 import uuid
+from pathlib import PurePath
 from typing import Literal
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import JSONResponse, PlainTextResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, model_validator
+from starlette.concurrency import run_in_threadpool
 
 from pipeline import spend, trace
 from pipeline.defects import DefectDetector, DefectInput
 
-from . import plain
+from . import plain, review_orchestrator
 from .repo import AnalyzeAdmissionError, ModelUnavailable, _format_flag, _reference_result, get_repo, meaningful_segment
 
 _extra_origins = [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()]
@@ -294,7 +299,9 @@ def _score(text: str):
         flag = _format_flag(f) if f else {
             "matched": False, "message": "No known clause pattern matched this text closely enough."}
         if "retrieval_status" not in flag:
-            flag.update(r.search_precedents(text, clause_type=((f or {}).get("encoder_classification") or {}).get("label")))
+            # `match` already typed the clause (a missing label means it abstained): do not run Legal-BERT a second time.
+            flag.update(r.search_precedents(text, clause_type=((f or {}).get("encoder_classification") or {}).get("label"),
+                                            clause_type_resolved=f is not None))
         return flag
 
 
@@ -334,6 +341,102 @@ def pattern_detail(pattern_id: str, user=Depends(current_user)):
     if detail is None:
         raise HTTPException(404, "pattern not found")
     return detail
+
+
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024
+_MULTIPART_OVERHEAD = 64 * 1024  # boundaries and part headers around the file
+
+
+class ParseJsonIn(BaseModel):
+    text: str
+    filename: str | None = None
+
+
+class ReviewIn(BaseModel):
+    text: str = Field(min_length=1, max_length=200_000)
+    filename: str | None = None
+    brief: str = ""
+    client_side: Literal["buyer", "seller", "customer", "vendor", "licensor", "licensee", "neutral"] | str = "buyer"
+    jurisdiction: str = "NY"
+    facts: dict = Field(default_factory=dict)
+    include_synthetic_risk: bool = False  # Decision 47: invented outcome statistics are opt-in
+    include_precedents: bool = True
+    include_defects: bool = True
+
+
+async def _read_capped(request: Request, limit: int) -> bytes:
+    declared = request.headers.get("content-length")
+    if declared and declared.isdigit() and int(declared) > limit:
+        raise HTTPException(413, "File exceeds 10 MiB limit")
+    chunks, size = [], 0
+    async for chunk in request.stream():
+        size += len(chunk)
+        if size > limit:
+            raise HTTPException(413, "File exceeds 10 MiB limit")
+        chunks.append(chunk)
+    return b"".join(chunks)
+
+
+def _multipart_file(body: bytes, content_type: str) -> tuple[str, bytes] | None:
+    """The `file` part of a multipart/form-data body as (filename, bytes); None when absent. python-multipart is not installed."""
+    m = re.search(r'boundary=(?:"([^"]+)"|([^;\s]+))', content_type, re.I)
+    if not m:
+        raise HTTPException(422, "multipart body has no boundary")
+    delimiter = b"--" + (m.group(1) or m.group(2)).encode("latin-1")
+    for part in body.split(delimiter)[1:]:
+        if part.startswith(b"--"):
+            break  # closing delimiter
+        head, sep, payload = part.lstrip(b"\r\n").partition(b"\r\n\r\n")
+        if not sep:
+            continue
+        headers = head.decode("utf-8", "replace")
+        name = re.search(r'\bname="([^"]*)"', headers)
+        if not name or name.group(1) != "file":
+            continue
+        filename = re.search(r'\bfilename="([^"]*)"', headers)
+        return PurePath((filename.group(1) if filename else "").replace("\\", "/")).name, payload.removesuffix(b"\r\n")
+    return None
+
+
+@app.post("/parse")
+async def parse_document(request: Request, user=Depends(current_user)):
+    """Parse a contract (.docx, .pdf, .txt, .md, .html) into text, clauses and definitions. Multipart `file` or JSON {text, filename}."""
+    from pipeline.extract.parse import SUPPORTED_EXTENSIONS, parse_bytes
+    content_type = request.headers.get("content-type", "")
+    body = await _read_capped(request, MAX_UPLOAD_BYTES + _MULTIPART_OVERHEAD)
+    if content_type.lower().startswith("multipart/form-data"):
+        found = _multipart_file(body, content_type)
+        if found is None:
+            raise HTTPException(422, "multipart body needs a `file` part")
+        filename, data = found
+    elif content_type.lower().startswith("application/json"):
+        try:
+            payload = ParseJsonIn.model_validate(json.loads(body or b"null"))
+        except (ValueError, UnicodeDecodeError) as exc:
+            raise HTTPException(422, "JSON body needs {\"text\": str, \"filename\": str?}") from exc
+        filename, data = payload.filename or "document.txt", payload.text.encode("utf-8")
+    else:
+        raise HTTPException(415, "Unsupported content type: send multipart/form-data with a file, or JSON {text, filename}")
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise HTTPException(413, "File exceeds 10 MiB limit")
+    if PurePath(filename).suffix.lower() not in SUPPORTED_EXTENSIONS:
+        raise HTTPException(415, "Unsupported file extension")
+    try:
+        parsed = await run_in_threadpool(parse_bytes, data, filename)
+    except Exception as exc:  # unreadable or corrupt file: class name only, never document text
+        raise HTTPException(422, f"Could not read document ({type(exc).__name__})") from exc
+    if not parsed["text"].strip() or not parsed["clauses"]:
+        raise HTTPException(422, "Document contains no text")
+    return {**{k: parsed[k] for k in ("text", "clauses", "definitions", "parser", "warnings")}, "clause_count": len(parsed["clauses"])}
+
+
+@app.post("/review")
+def review_document(body: ReviewIn, user=Depends(current_user)):
+    """Deterministic one-shot review: clauses, wording diagnostics, precedents and (when configured) defects."""
+    if not body.text.strip():
+        raise HTTPException(422, "Document contains no text")
+    meter = types.SimpleNamespace(text=body.text, contract_id=None, part=None, parts=None)
+    return _metered("/review", lambda: review_orchestrator.run_review(body, repo(), defect_detector), meter)
 
 
 @app.get("/review")

@@ -1,10 +1,12 @@
-"""Cross-encoder rerankers. score(query, docs) -> np.ndarray, higher = more relevant. Missing weights/key -> BackendUnavailable."""
+"""Rerankers. score(query, docs) -> np.ndarray, higher = more relevant. Missing weights/key -> BackendUnavailable.
+Production path is hosted (OpenRouter cohere/rerank-5-fast, 32K context); the local cross-encoders import torch/transformers lazily
+inside their constructors (Decision 48: roadmap Local-Only Edition), never at module import."""
 from __future__ import annotations
 
 import numpy as np
 
 from pipeline import config
-from pipeline.models.embed import _cached
+from pipeline.models.embed import ProviderRequestError, UnknownBackend, _cached, _indexed, openrouter_post
 from pipeline.models.interfaces import BackendUnavailable
 from pipeline.models.qwen_reranker_config import BODY, INSTRUCTION, PREFIX as _PREFIX, REPO as QWEN, SUFFIX as _SUFFIX
 
@@ -129,8 +131,49 @@ class Kanon:
         raise BackendUnavailable("kanon-2-reranker HTTP call not implemented")
 
 
-REGISTRY = {"bge-reranker-v2-m3": BGEReranker, "qwen3-reranker-0.6b": QwenReranker, "kanon-2-reranker": Kanon}
+OPENROUTER_RERANK_URL = "https://openrouter.ai/api/v1/rerank"
+OPENROUTER_RERANK_MODEL = "cohere/rerank-5-fast"
+
+
+class OpenRouterReranker:
+    """cohere/rerank-5-fast through OpenRouter. Scores are aligned 1:1 with the docs passed in; the response must cover 0..n-1 exactly."""
+
+    def __init__(self, name: str = "openrouter", *, model: str = OPENROUTER_RERANK_MODEL, timeout: float = 60.0):
+        k = config.key("OPENROUTER_API_KEY")
+        if not k:
+            raise BackendUnavailable("OPENROUTER_API_KEY not set in .env")
+        self.name, self.model, self.timeout, self.k = name, model, timeout, k
+        self.last_meta: dict = {}
+
+    def score_with_meta(self, query, docs) -> dict:
+        docs = list(docs)
+        if not docs:
+            self.last_meta = {"scores": np.zeros((0,), dtype=np.float32), "margin": None, "model": self.model, "latency_ms": 0.0, "usage": {}}
+            return self.last_meta
+        body, latency = openrouter_post(OPENROUTER_RERANK_URL, {"model": self.model, "query": query, "documents": docs, "top_n": len(docs)},
+                                        self.k, timeout=self.timeout, what="openrouter rerank")
+        items = _indexed(body.get("results"), len(docs), "openrouter rerank", "relevance_score")
+        raw = [it["relevance_score"] for it in items]
+        if any(isinstance(x, bool) or not isinstance(x, (int, float)) for x in raw):
+            raise ProviderRequestError("malformed_response", None, "openrouter rerank: relevance_score is not numeric")
+        scores = np.asarray(raw, dtype=np.float64)
+        if not np.all(np.isfinite(scores)):
+            raise ProviderRequestError("non_finite", None, "openrouter rerank: relevance_score has NaN/Inf")
+        top = np.sort(scores)[::-1]
+        usage = body.get("usage") if isinstance(body.get("usage"), dict) else {}
+        self.last_meta = {"scores": scores.astype(np.float32), "margin": float(top[0] - top[1]) if len(top) >= 2 else None,
+                          "model": self.model, "latency_ms": latency, "usage": dict(usage)}
+        return self.last_meta
+
+    def score(self, query, docs):
+        return self.score_with_meta(query, docs)["scores"]
+
+
+REGISTRY = {"bge-reranker-v2-m3": BGEReranker, "qwen3-reranker-0.6b": QwenReranker, "kanon-2-reranker": Kanon,
+            "openrouter": OpenRouterReranker, OPENROUTER_RERANK_MODEL: OpenRouterReranker}
 
 
 def get_reranker(name: str):
+    if name not in REGISTRY:
+        raise UnknownBackend(f"unknown reranker {name!r}; registered: {', '.join(sorted(REGISTRY))}")
     return REGISTRY[name](name)

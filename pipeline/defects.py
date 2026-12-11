@@ -172,13 +172,14 @@ class DefectDetector:
         candidates = {cid: [dict(findings[i]) for i in idx] for cid, idx in by_clause.items() if len(idx) > 1}
         if not candidates:
             return
-        family = {r["id"]: r["families"][0] for r in self.rules}
+        families = {r["id"]: set(r["families"]) for r in self.rules}  # a rule may belong to several families
         s = lambda i: strength[(findings[i]["rule_id"], findings[i]["clause_id"])]
+        # rules sharing ANY family are siblings, not rivals: only a disjoint-family rule that is clearly stronger prunes
         pruned = {i for idx in by_clause.values() for i in idx
-                  if any(family[findings[j]["rule_id"]] != family[findings[i]["rule_id"]] and s(j) > s(i) + PRUNE_MARGIN
+                  if any(families[findings[j]["rule_id"]].isdisjoint(families[findings[i]["rule_id"]]) and s(j) > s(i) + PRUNE_MARGIN
                          for j in idx)}
-        for i in pruned:
-            absent(findings[i], "Another rule family is clearly stronger on this clause.")
+        # nothing below mutates findings until every question has been answered and validated, so a transient
+        # self.ask() failure leaves the findings untouched for the caller's error handling
         groups = {cid: [i for i in idx if i not in pruned] for cid, idx in by_clause.items()}
         groups = {cid: idx for cid, idx in groups.items() if len(idx) > 1}
         rule_by_id = {r["id"]: r for r in self.rules}
@@ -200,27 +201,45 @@ class DefectDetector:
         raw.append({"stage": "rule_selection", "answers": answers, "candidates": candidates})
         if set(answers) != set(questions):
             raise ValueError("missing or unexpected rule-selection answers")
+        decisions = []
         for cid, idx in groups.items():
             ids = [findings[i]["rule_id"] for i in idx]
             picked, p = selected(answers[f"select_{cid}"], set(ids) | {SEVERAL})
-            if picked == SEVERAL or p < CUTS["select"]:
-                continue
-            for i in idx:
-                if findings[i]["rule_id"] != picked:
-                    absent(findings[i], f"Another rule ({picked}) names the defect established on this clause.")
+            if picked != SEVERAL and p >= CUTS["select"]:
+                decisions.append((picked, [i for i in idx if findings[i]["rule_id"] != picked]))
+        for i in sorted(pruned):
+            absent(findings[i], "Another rule family is clearly stronger on this clause.")
+        for picked, losers in decisions:
+            for i in losers:
+                absent(findings[i], f"Another rule ({picked}) names the defect established on this clause.")
 
     @staticmethod
     def dedupe(findings, raw, located):
         """One defect, one finding: when rule R is reported on A and B, A's evidence answer points at B and B's at
-        itself, the defect belongs to B. located maps (rule_id, clause_id) to the evidence answer's choice."""
+        itself, the defect belongs to B. Chains are followed transitively (A -> B -> C where C points at itself), so every
+        copy before the final holder is dropped; a cycle or a hop to an unreported clause drops nothing.
+        located maps (rule_id, clause_id) to the evidence answer's choice."""
         present = {(f["rule_id"], f["clause_id"]): f for f in findings if f["status"] == "present"}
-        drop = [(r, a) for (r, a), f in present.items()
-                if (b := located.get((r, a))) not in (a, "missing_protection", None)
-                and (r, b) in present and located.get((r, b)) == b]
+
+        def holder(r, a):
+            """The reported clause that finally holds rule r's defect when started from a, or None."""
+            seen, cur = {a}, a
+            while True:
+                b = located.get((r, cur))
+                if b in (None, "missing_protection") or (r, cur) not in present:
+                    return None
+                if b == cur:
+                    return cur if cur != a else None
+                if b in seen or (r, b) not in present:  # cycle, or the pointer leaves the reported clauses
+                    return None
+                seen.add(b)
+                cur = b
+
+        drop = [((r, a), t) for (r, a) in present if (t := holder(r, a)) is not None]
         if drop:  # recorded only when it changed something, so replays can restore the dropped findings
-            raw.append({"stage": "dedupe", "dropped": [dict(present[k]) for k in drop]})
-        for r, a in drop:
-            absent(present[(r, a)], f"Same defect is located in {located[(r, a)]}, which is reported.")
+            raw.append({"stage": "dedupe", "dropped": [dict(present[k]) for k, _ in drop]})
+        for k, target in drop:
+            absent(present[k], f"Same defect is located in {target}, which is reported.")
 
     def analyze(self, payload: DefectInput) -> dict:
         from pipeline.models.systemone import choice

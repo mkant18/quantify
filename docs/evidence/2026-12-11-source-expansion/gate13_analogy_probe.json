@@ -1,0 +1,14 @@
+{
+  "repo": "postgres",
+  "links_total": 20,
+  "rejected_total": 6,
+  "handled_types": 15,
+  "links_in_handled_types": 11,
+  "links_matched": 19,
+  "links_type_agree": 10,
+  "links_abstained": 1,
+  "rejected_text_found": 6,
+  "rejected_matched": 6,
+  "rejected_abstained": 0,
+  "null_similarity": 0
+}

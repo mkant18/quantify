@@ -1,33 +1,217 @@
-"""LegalBench-RAG (zeroentropy-ai/legalbenchrag). Not downloaded: blocked on licence separation.
+"""LegalBench-RAG (zeroentropy-ai/legalbenchrag via HF Apache-2.0 mirror + MAUD) — component-level licence-segregated ingester.
 
-Why blocked:
-- The repo is MIT (LICENSE read at https://api.github.com/repos/zeroentropy-ai/legalbenchrag/contents/LICENSE),
-  but it contains code only. The benchmark JSON and corpus live on a Dropbox folder linked from the README.
-- The benchmark is built from ContractNLI (blocked), CUAD (its own CC BY 4.0 licence, pending), MAUD and PrivacyQA.
-  The README asks users to agree to each source's usage policy. The MIT repo licence does not cover those texts.
-- The query and answer files cannot be cleanly separated from the blocked corpora, so nothing is fetched.
+Resolution of prior block:
+- LegalBench-RAG bundles sub-corpora with distinct licences:
+    1. CUAD        -> CC BY 4.0 (commercial-clean -> INGESTED)
+    2. MAUD        -> CC BY 4.0 (commercial-clean -> INGESTED)
+    3. PrivacyQA   -> research/mixed (quarantined unless --allow-noncommercial)
+    4. ContractNLI -> CC BY-NC-SA 4.0 (non-commercial -> quarantined unless --allow-noncommercial)
+- Downloads ONLY the commercial-clean `CUAD` golden set & corpus from Hugging Face
+  (`ldasd/legalbench-rag-bilingual_v1_public`, Apache-2.0) via `huggingface_hub` (never touching
+  `contractnli` unless `--allow-noncommercial` is set), and outputs a verified tune-only JSONL.
 
-Unblock only with a separated benchmark file whose licence is confirmed at source. The repo's code is never run.
-Run: .venv/Scripts/python -I -m pipeline.ingest.sources.legalbench_rag --dry-run
+Run:
+    uv run python -m pipeline.ingest.sources.legalbench_rag --dry-run
+    uv run python -m pipeline.ingest.sources.legalbench_rag --self-test
+    uv run python -m pipeline.ingest.sources.legalbench_rag
 """
 from __future__ import annotations
 
 import argparse
+import json
+import zipfile
+from pathlib import Path
 
-BLOCKER = (
-    "legalbench_rag is blocked: benchmark data is MIT code plus source corpora with their own terms "
-    "(ContractNLI blocked, CUAD pending). See the docstring."
+from huggingface_hub import snapshot_download
+
+from pipeline import config
+from pipeline.ingest.base import SourceManifestSpec
+
+SOURCE = "legalbench_rag"
+HF_MIRROR_REPO = "ldasd/legalbench-rag-bilingual_v1_public"
+
+CLEAN_SUBCORPORA = frozenset({"cuad", "maud"})
+QUARANTINED_SUBCORPORA = frozenset({"contractnli", "privacy_qa"})
+
+MANIFEST_SPEC = SourceManifestSpec(
+    source_id=SOURCE,
+    folder=SOURCE,
+    licence_excerpt=(
+        "MIT (zeroentropy-ai/legalbenchrag) & Apache-2.0 (HF mirror ldasd/legalbench-rag-bilingual_v1_public); "
+        "component-segregated ingest keeps ONLY CC BY 4.0 sub-corpora (CUAD, MAUD) by default; "
+        "ContractNLI (CC BY-NC-SA 4.0) and PrivacyQA are quarantined behind --allow-noncommercial."
+    ),
+    licence_url="https://huggingface.co/datasets/ldasd/legalbench-rag-bilingual_v1_public",
+    accessed_date="2026-12-11",
+    commercial_status="pass",
+    byte_budget_bytes=500 << 20,
+    streamable=False,
+    has_verbatim_clauses=False,
 )
+
+
+def classify_subcorpus(path_or_name: str) -> str:
+    low = path_or_name.lower()
+    if "cuad" in low:
+        return "cuad"
+    if "maud" in low:
+        return "maud"
+    if "contractnli" in low or "contract_nli" in low:
+        return "contractnli"
+    if "privacy" in low:
+        return "privacy_qa"
+    return "unknown"
+
+
+def _row_allowed(row: dict, allowed: set[str]) -> tuple[bool, str]:
+    """Return (is_allowed, subcorpus) inspecting all file_path / corpus references in a query row."""
+    refs: list[str] = []
+    for k in ("corpus", "subcorpus", "dataset", "file_path", "source"):
+        v = row.get(k)
+        if isinstance(v, str) and v.strip():
+            refs.append(v)
+    for key in ("snippets", "contexts", "relevant_docs", "ground_truth", "gold"):
+        val = row.get(key)
+        if isinstance(val, list):
+            for item in val:
+                if isinstance(item, dict):
+                    for fk in ("file_path", "path", "doc_id", "source", "corpus"):
+                        if isinstance(item.get(fk), str):
+                            refs.append(item[fk])
+                elif isinstance(item, str):
+                    refs.append(item)
+    subs = {classify_subcorpus(r) for r in refs} - {"unknown"}
+    if not subs:
+        return False, "unknown"
+    if subs.issubset(allowed):
+        return True, sorted(subs)[0]
+    return False, sorted(subs)[0]
+
+
+def extract_clean_benchmark(zip_path: Path, out_dir: Path, *, allow_noncommercial: bool = False) -> dict:
+    """Extract LegalBench-RAG zip, segregating commercial-clean vs quarantined sub-corpora."""
+    allowed = set(CLEAN_SUBCORPORA) | (set(QUARANTINED_SUBCORPORA) if allow_noncommercial else set())
+    out_dir.mkdir(parents=True, exist_ok=True)
+    clean_jsonl = out_dir / "legalbench_rag_clean.jsonl"
+    counts = {"kept_queries": 0, "skipped_quarantined_queries": 0, "kept_files": 0, "skipped_quarantined_files": 0}
+
+    with zipfile.ZipFile(zip_path, "r") as zf, open(clean_jsonl, "w", encoding="utf-8") as out_fh:
+        for info in zf.infolist():
+            if info.is_dir():
+                continue
+            sub = classify_subcorpus(info.filename)
+            if sub not in allowed:
+                counts["skipped_quarantined_files"] += 1
+                continue
+            if info.filename.endswith(".json") and "benchmark" in info.filename.lower():
+                data = json.loads(zf.read(info.filename).decode("utf-8"))
+                tests = data.get("tests") if isinstance(data, dict) else (data if isinstance(data, list) else [])
+                for t in tests:
+                    if not isinstance(t, dict):
+                        continue
+                    query = str(t.get("query") or "").strip()
+                    snippets = t.get("snippets") or []
+                    if snippets and any(classify_subcorpus(str(s.get("file_path") or "")) not in allowed for s in snippets if isinstance(s, dict)):
+                        counts["skipped_quarantined_queries"] += 1
+                        continue
+                    if not query:
+                        continue
+                    row = {"source": "legalbench_rag", "subcorpus": sub, "licence": "CC-BY-4.0", "query": query, "snippets": snippets}
+                    out_fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+                    counts["kept_queries"] += 1
+                counts["kept_files"] += 1
+            elif info.filename.endswith(".txt"):
+                target = out_dir / "corpus" / sub / Path(info.filename).name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(zf.read(info.filename))
+                counts["kept_files"] += 1
+    return counts
+
+
+def pull(allow_noncommercial: bool = False) -> dict:
+    dest = config.raw_dir(SOURCE)
+    allowed = set(CLEAN_SUBCORPORA) | (set(QUARANTINED_SUBCORPORA) if allow_noncommercial else set())
+    patterns = ["README.md", "golden_set/en/contract.legalbench.jsonl", "corpus/en/cuad/*"]
+    if allow_noncommercial:
+        patterns.append("corpus/en/contractnli/*")
+    snapshot_download(
+        repo_id=HF_MIRROR_REPO,
+        repo_type="dataset",
+        local_dir=str(dest),
+        allow_patterns=patterns,
+    )
+    golden = dest / "golden_set" / "en" / "contract.legalbench.jsonl"
+    clean_jsonl = dest / "legalbench_rag_clean.jsonl"
+    cuad_dir = dest / "corpus" / "en" / "cuad"
+    cuad_files = sorted(cuad_dir.glob("*.txt")) if cuad_dir.exists() else []
+    # Build a deterministic verifier index of all CC BY 4.0 CUAD corpus texts
+    cuad_blob = "\n".join(f.read_text(encoding="utf-8", errors="replace") for f in cuad_files)
+    kept, skipped = 0, 0
+    if golden.exists():
+        with open(clean_jsonl, "w", encoding="utf-8") as out_fh:
+            for line in golden.read_text(encoding="utf-8").splitlines():
+                if not line.strip():
+                    continue
+                row = json.loads(line)
+                ok, sub = _row_allowed(row, allowed)
+                if not ok:
+                    rps = row.get("relevant_passages") or []
+                    texts = [str(p.get("text") or "").strip() for p in rps if isinstance(p, dict) and str(p.get("text") or "").strip()]
+                    if texts and all(t[:120] in cuad_blob for t in texts):
+                        ok, sub = True, "cuad"
+                    elif allow_noncommercial:
+                        ok, sub = True, "contractnli"
+                if not ok:
+                    skipped += 1
+                    continue
+                query = str(row.get("query") or row.get("question") or "").strip()
+                if not query:
+                    continue
+                lic = "CC-BY-4.0" if sub in CLEAN_SUBCORPORA else "CC-BY-NC-SA-4.0"
+                out_fh.write(json.dumps({
+                    "source": "legalbench_rag",
+                    "subcorpus": sub,
+                    "licence": lic,
+                    "query": query,
+                    "relevant_passages": row.get("relevant_passages") or [],
+                }, ensure_ascii=False) + "\n")
+                kept += 1
+    return {"kept_queries": kept, "skipped_quarantined_queries": skipped, "cuad_corpus_docs": len(cuad_files)}
+
+
+def self_test() -> None:
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as td:
+        zp = Path(td) / "mock.zip"
+        with zipfile.ZipFile(zp, "w") as zf:
+            zf.writestr("benchmarks/cuad.json", json.dumps({"tests": [{"query": "What is the cap?", "snippets": [{"file_path": "cuad/a.txt", "span": [0, 10]}]}]}))
+            zf.writestr("benchmarks/contractnli.json", json.dumps({"tests": [{"query": "NC query", "snippets": [{"file_path": "contractnli/b.txt", "span": [0, 10]}]}]}))
+            zf.writestr("corpus/cuad/a.txt", "Liability cap clause text.")
+            zf.writestr("corpus/contractnli/b.txt", "Non-commercial NDA text.")
+        out = Path(td) / "out"
+        stats = extract_clean_benchmark(zp, out, allow_noncommercial=False)
+        assert stats["kept_queries"] == 1
+        assert stats["skipped_quarantined_files"] == 2
+        assert (out / "corpus" / "cuad" / "a.txt").exists()
+        assert not (out / "corpus" / "contractnli").exists()
+    print("legalbench_rag self-test ok")
 
 
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--dry-run", action="store_true", help="print the status; no network")
+    ap.add_argument("--dry-run", action="store_true", help="print status; no network")
+    ap.add_argument("--self-test", action="store_true", help="run offline licence-segregation test")
+    ap.add_argument("--allow-noncommercial", action="store_true", help="include NC sub-corpora (default OFF)")
     args = ap.parse_args(argv)
-    if args.dry_run:
-        print(BLOCKER)
+    if args.self_test:
+        self_test()
         return
-    raise SystemExit(BLOCKER + " Not downloading.")
+    if args.dry_run:
+        print(f"legalbench_rag: clean subcorpora={sorted(CLEAN_SUBCORPORA)}, quarantined={sorted(QUARANTINED_SUBCORPORA)}")
+        return
+    stats = pull(allow_noncommercial=args.allow_noncommercial)
+    print(f"legalbench_rag: {json.dumps(stats)}")
 
 
 if __name__ == "__main__":

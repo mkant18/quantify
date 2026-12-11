@@ -1,0 +1,187 @@
+{
+  "timestamp": "2026-12-11T07:04:57.364982+00:00",
+  "repo": "postgres",
+  "positive_total": 12,
+  "actual_backend": "postgres",
+  "synthetic_fallback": false,
+  "evaluation_scope": "Development regression examples used during refinement; not held-out accuracy. pg metrics are null unless Postgres is actually in use.",
+  "classification_top1_correct": 11,
+  "classification_top1_accuracy": 0.9167,
+  "defect_detection": "Not assessed by this classification audit; use --suite drafting",
+  "pg_top1_correct": 11,
+  "pg_top1_accuracy": 0.9167,
+  "mem_top1_correct": 12,
+  "mem_top1_accuracy": 1.0,
+  "cross_model_agreed": 0,
+  "cross_model_agreement_rate": 0.0,
+  "abstain_correct": 3,
+  "abstain_total": 4,
+  "abstain_rate": 0.75,
+  "abstain_failures": [
+    {
+      "got": "Payment Terms",
+      "similarity": 0.686,
+      "text": "Please send updated billing contact details to accounts@example.com by Friday."
+    }
+  ],
+  "divergent_cases": [],
+  "low_margin_cases": [
+    {
+      "expected": "Cap On Liability",
+      "matched": "Uncapped Liability",
+      "margin": 0.002,
+      "text": "Each party's total aggregate liability under this Agreement shall not exceed the fees paid"
+    },
+    {
+      "expected": "Cap On Liability",
+      "matched": "Cap On Liability",
+      "margin": 0.014,
+      "text": "In no event shall Vendor's maximum liability for all claims arising out of this Agreement "
+    },
+    {
+      "expected": "Uncapped Liability",
+      "matched": "Uncapped Liability",
+      "margin": 0.026,
+      "text": "Nothing in this Agreement shall limit or exclude either party's liability for indemnificat"
+    },
+    {
+      "expected": "Uncapped Liability",
+      "matched": "Uncapped Liability",
+      "margin": 0.028,
+      "text": "The limitations of liability set forth in Section 8 shall not apply to breaches of confide"
+    },
+    {
+      "expected": "Exclusivity",
+      "matched": "Exclusivity",
+      "margin": 0.017,
+      "text": "Vendor grants Customer the exclusive right to distribute the Software within the Territory"
+    },
+    {
+      "expected": "Liquidated Damages",
+      "matched": "Liquidated Damages",
+      "margin": 0.016,
+      "text": "The parties agree that early termination fees represent a reasonable pre-estimate of damag"
+    }
+  ],
+  "specialists_consensus": {
+    "top_label": "Cap On Liability",
+    "agreement_count": 2,
+    "active_models": 2,
+    "total_models": 5,
+    "amounts_verified": 1,
+    "amounts_total": 1,
+    "dates_verified": 1,
+    "dates_total": 1
+  },
+  "graph_summary": {
+    "type": 15,
+    "family": 271,
+    "contract": 1020,
+    "dispute": 510
+  },
+  "graph_dangling_edges": 0,
+  "review_summary": {
+    "proposed": 0,
+    "approved": 2365,
+    "rejected": 0,
+    "edited": 0
+  },
+  "details": [
+    {
+      "expected": "Cap On Liability",
+      "got": "Uncapped Liability",
+      "ok": false,
+      "similarity": 0.793,
+      "margin": 0.002,
+      "verification": "single_model"
+    },
+    {
+      "expected": "Cap On Liability",
+      "got": "Cap On Liability",
+      "ok": true,
+      "similarity": 0.797,
+      "margin": 0.014,
+      "verification": "single_model"
+    },
+    {
+      "expected": "Uncapped Liability",
+      "got": "Uncapped Liability",
+      "ok": true,
+      "similarity": 0.836,
+      "margin": 0.026,
+      "verification": "single_model"
+    },
+    {
+      "expected": "Uncapped Liability",
+      "got": "Uncapped Liability",
+      "ok": true,
+      "similarity": 0.799,
+      "margin": 0.028,
+      "verification": "single_model"
+    },
+    {
+      "expected": "Termination For Convenience",
+      "got": "Termination For Convenience",
+      "ok": true,
+      "similarity": 0.9,
+      "margin": 0.11,
+      "verification": "single_model"
+    },
+    {
+      "expected": "Termination For Convenience",
+      "got": "Termination For Convenience",
+      "ok": true,
+      "similarity": 0.851,
+      "margin": 0.089,
+      "verification": "single_model"
+    },
+    {
+      "expected": "Non-Compete",
+      "got": "Non-Compete",
+      "ok": true,
+      "similarity": 0.83,
+      "margin": 0.094,
+      "verification": "single_model"
+    },
+    {
+      "expected": "Non-Compete",
+      "got": "Non-Compete",
+      "ok": true,
+      "similarity": 0.818,
+      "margin": 0.038,
+      "verification": "single_model"
+    },
+    {
+      "expected": "Exclusivity",
+      "got": "Exclusivity",
+      "ok": true,
+      "similarity": 0.81,
+      "margin": 0.03,
+      "verification": "single_model"
+    },
+    {
+      "expected": "Exclusivity",
+      "got": "Exclusivity",
+      "ok": true,
+      "similarity": 0.842,
+      "margin": 0.017,
+      "verification": "single_model"
+    },
+    {
+      "expected": "Liquidated Damages",
+      "got": "Liquidated Damages",
+      "ok": true,
+      "similarity": 0.847,
+      "margin": 0.098,
+      "verification": "single_model"
+    },
+    {
+      "expected": "Liquidated Damages",
+      "got": "Liquidated Damages",
+      "ok": true,
+      "similarity": 0.81,
+      "margin": 0.016,
+      "verification": "single_model"
+    }
+  ]
+}

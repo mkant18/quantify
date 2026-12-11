@@ -1,0 +1,40 @@
+{
+ "8": {
+  "status": "pass",
+  "candidate": {
+   "commit": "2db8007",
+   "passed": 983,
+   "failed": 0,
+   "skipped": 0
+  },
+  "baseline": {
+   "commit": "b129dbd",
+   "passed": 857,
+   "failed": 4,
+   "note": "4 stress-harness fixture tests fail only in the /tmp worktree checkout"
+  }
+ },
+ "9": {
+  "status": "pass",
+  "files_hash_checked": 143,
+  "contracts": 510
+ },
+ "10": {
+  "status": "pass",
+  "ok": true,
+  "note": "pipeline.eval validate exit 0"
+ },
+ "11": {
+  "status": "fail",
+  "reason": "not run: no populated dev corpus Postgres on this machine (self_test falls back to SYNTHETIC memory repo)"
+ },
+ "12": {
+  "status": "pass",
+  "check": "verify scripts",
+  "e2e": "npm run test:e2e 18 passed (2db8007)"
+ },
+ "13": {
+  "status": "fail",
+  "reason": "not run: analogy probe needs the dev corpus Postgres, absent on this machine"
+ }
+}

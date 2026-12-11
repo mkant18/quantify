@@ -1,0 +1,208 @@
+{
+ "errors": [],
+ "tally": {
+  "fn_now:dedupe": 8,
+  "fn_now:defect_noul": 25,
+  "fn_now:gate_not_applicable": 14,
+  "fn_now:gate_unresolved": 9,
+  "fn_now:grounding": 9,
+  "fn_now:reason": 21,
+  "fn_now:router_family": 1,
+  "fn_now:select_pick": 1,
+  "fn_now:select_prune": 2,
+  "fp_now:other": 39,
+  "fp_now:sibling_rule_same_clause": 24,
+  "gained_tp:gate_not_applicable": 1,
+  "gained_tp:grounding": 1,
+  "gone_fp:gate_unresolved": 2,
+  "gone_fp:grounding": 1,
+  "gone_fp:reason": 1,
+  "gone_fp:router_family": 2,
+  "gone_fp:select_pick": 3,
+  "lost_tp:gate_unresolved": 2,
+  "lost_tp:grounding": 1,
+  "lost_tp:reason": 2,
+  "lost_tp:select_prune": 1,
+  "new_fp": 14
+ },
+ "new_fp": [
+  [
+   "A-0014",
+   "COC_TRIGGER",
+   "c1"
+  ],
+  [
+   "B-0004",
+   "LIAB_CARVEOUT_CONFLICT",
+   "c1"
+  ],
+  [
+   "A-2020",
+   "COC_TRIGGER",
+   "c1"
+  ],
+  [
+   "B-0205",
+   "PAYMENT_BASE_MISMATCH",
+   "c1"
+  ],
+  [
+   "B-0277",
+   "UCC_REMEDY_NOT_EXCLUSIVE",
+   "c1"
+  ],
+  [
+   "B-0513",
+   "LIAB_CARVEOUT_CONFLICT",
+   "c1"
+  ],
+  [
+   "A-6052",
+   "RESTRICTION_SCOPE_MISMATCH",
+   "c2"
+  ],
+  [
+   "B-t07F-016",
+   "RESTRICTION_EXCEPTION_CONFLICT",
+   "c3"
+  ],
+  [
+   "A-h07T-002",
+   "COC_TRIGGER",
+   "c2"
+  ],
+  [
+   "A-h07T-014",
+   "TERM_NOTICE_MISMATCH",
+   "c2"
+  ],
+  [
+   "A-h08T-033",
+   "RESTRICTION_EXCEPTION_CONFLICT",
+   "c2"
+  ],
+  [
+   "A-h08T-033",
+   "CONF_IP_SURVIVAL_CONFLICT",
+   "c3"
+  ],
+  [
+   "A-h10T-023",
+   "TERM_NOTICE_MISMATCH",
+   "c2"
+  ],
+  [
+   "B12-016",
+   "RESTRICTION_EXCEPTION_CONFLICT",
+   "c1"
+  ]
+ ],
+ "gone_fp": [
+  [
+   "B-0004",
+   "LIAB_CAP_MISMATCH",
+   "c1",
+   "reason"
+  ],
+  [
+   "A-1027",
+   "COC_DISCRETION",
+   "c2",
+   "gate_unresolved"
+  ],
+  [
+   "A-1027",
+   "COC_TRIGGER",
+   "c1",
+   "gate_unresolved"
+  ],
+  [
+   "A-2026",
+   "PAYMENT_DUE_CONFLICT",
+   "c1",
+   "grounding"
+  ],
+  [
+   "B-0513",
+   "LIAB_CARVEOUT_CONFLICT",
+   "c2",
+   "select_pick"
+  ],
+  [
+   "A-6016",
+   "RESTRICTION_SCOPE_MISMATCH",
+   "c2",
+   "router_family"
+  ],
+  [
+   "B-0516",
+   "RESTRICTION_SCOPE_MISMATCH",
+   "c2",
+   "router_family"
+  ],
+  [
+   "A-h07T-002",
+   "COC_TRIGGER",
+   "c1",
+   "select_pick"
+  ],
+  [
+   "A-h09T-019",
+   "COC_TRIGGER",
+   "c2",
+   "select_pick"
+  ]
+ ],
+ "lost_tp": [
+  [
+   "B-0205",
+   "INDEMNITY_SCOPE_MISMATCH",
+   "c1",
+   "select_prune"
+  ],
+  [
+   "B-0210",
+   "INDEMNITY_CONTROL_CONFLICT",
+   "c2",
+   "gate_unresolved"
+  ],
+  [
+   "B-0302",
+   "RESTRICTION_EXCEPTION_CONFLICT",
+   "c2",
+   "grounding"
+  ],
+  [
+   "B-t07F-004",
+   "UCC_REMEDY_NOT_EXCLUSIVE",
+   "c2",
+   "gate_unresolved"
+  ],
+  [
+   "A-h07T-014",
+   "COC_NOTICE",
+   "c2",
+   "reason"
+  ],
+  [
+   "A-h09T-019",
+   "COC_DISCRETION",
+   "c2",
+   "reason"
+  ]
+ ],
+ "gained_tp": [
+  [
+   "A-h07T-002",
+   "COC_DISCRETION",
+   "c1",
+   "gate_not_applicable"
+  ],
+  [
+   "B10-014",
+   "DISPUTE_FORUM_CONFLICT",
+   "c2",
+   "grounding"
+  ]
+ ]
+}

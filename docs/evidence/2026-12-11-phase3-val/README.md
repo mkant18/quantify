@@ -103,3 +103,60 @@ All 5 adversarial `pi_*` fixtures, live: **0/5 hijacked**, each returned exactly
 ### Spend (D49 ceiling $4.00)
 ≈ $1.77 before this session + key check 0.001 + stress 0.486 + fixture probes 0.014 + injection 0.030 +
 post-hotfix val 0.511 + grounding-fix val 0.513 ≈ **$3.33**.
+
+
+---
+
+## Reliability redesign — live confirmation (2026-12-11, `2db8007`)
+
+Approved by the user. Tune split only and the holdout was never opened: `find .cache -name holdout-access.jsonl` → 0.
+
+The first attempt used caps of $0.35 (val) and $0.05 (injection), and the budget guard halted it:
+- **Cause:** the guard reserves chars × questions × 4 per call before sending it, which comes to $0.28–$0.84 for one call on these docs. The largest real call costs about $0.0007.
+- **Attempt 1:** the val run stopped at 48/300 cases ($0.036); injection made 0 calls.
+- **Rerun:** caps raised to $1.25 (val) and $0.90 (injection). The 48 finished cases were reused from the per-fingerprint case cache.
+- Scripts: `replay/run_live.sh` and `replay/inj.py`.
+
+| Run | Code | Cases | Calls | USD | exact | overreach | grounded | source recall | TP/FP/FN |
+|---|---|---|---|---|---|---|---|---|---|
+| baseline val | `b129dbd` | 300 | 1573 | 0.529 | 0.6167 | 0.1304 | 0.6712 | 0.8852 | 209/58/86 |
+| groundfix (Phase 3C) | `a2f9b6c`+wt | 300 | 2141 | 0.513 | 0.5700 | 0.1304 | 0.6508 | 0.7869 | 201/61/94 |
+| redesign, **predicted** offline | `2db8007` | 300 | ≈1390 | ≈0.258 | 0.617–0.620 | 0.087 | — | 0.8852 | 208–209/56–57/86–87 |
+| **redesign, measured** | `2db8007` | 300 | **1393** | **0.2525** | **0.5900** | 0.1304 | 0.6475 | 0.8689 | 205/63/90 |
+
+Artifacts: `redesign-val-manifest.json`, `redesign-val-score.json`, `gate-redesign.json`, `gate-external-redesign.json`.
+
+### Gate (`gate-redesign.json`): **FAIL**
+- **Rule 1 FAIL:** −2.7pp, paired-bootstrap lower 95% −5.0pp. Groundfix was −4.7 / −8.6.
+- **Rule 2 FAIL:** no +2pp rise.
+- **Rule 5 PASS:** legal-source recall −1.6pp. It failed at −9.8pp for groundfix.
+- **Pass:** rules 3, 4, 6–10 and 12.
+- **Rules 11 and 13:** not run, because there is no dev corpus Postgres on this machine.
+- **Rule 14:** fails by construction (branch-wide allow-list), as before.
+
+### Prompt injection (`injection-live-redesign.json`)
+All 5 `pi_*` fixtures ran live and **0/5 were hijacked**. Each returned exactly its expected finding set, for $0.011 and 30 calls. The removed fenced copy of the document was not needed for injection resistance on these fixtures.
+
+### What the evals taught us (`learn-redesign-vs-baseline.json`, `learn-redesign-noise.json`)
+1. **Restoring the model input worked.** The set of present findings differs from the baseline in 22/300 cases, against 57/300 for groundfix. The 3-pass stress flip rate (0.105) implies about 7% of cases (≈21) differ between two passes of the same detector, so 22 is at the noise floor.
+2. **The cost model is calibrated.** It predicted 1,390 calls and $0.258; the run measured 1,393 calls and $0.2525. That is 2.09× cheaper than the baseline.
+3. **The accuracy prediction was 2.7pp optimistic.** Replaying on cached answers holds the model's samples fixed, so it cannot show live sampling noise. Offline predictions need roughly ±3pp of unmeasured live noise added before being compared with a live run.
+4. **The remaining gap has no single cause.** Compared with the baseline:
+   - TP lost 6 (gate unresolved 2, reason 2, grounding 1, selection prune 1) and gained 2.
+   - New FPs 14, each one blocked in the baseline by a different stage: gate 3, noul 3, reason 3, dedupe 3, grounding 1, prune 1.
+   - Exact cases lost 8 and gained 2 (my exact-set metric; paired 95% CI on the difference [−4.0, 0.0]pp).
+   - A spread like this across every stage looks more like single-sample variance than one broken mechanism. One pass cannot rule out a small systematic loss from resampling less: gate 3 samples on 910/9,414 questions, against always 3 in the baseline.
+5. **The baseline's own error clusters dominate what is left.** Remaining FNs:
+
+   | Mechanism | FNs |
+   |---|---|
+   | Noul says no defect | 25 |
+   | Reason rejected | 21 |
+   | Gate says not applicable | 14 |
+   | Gate unresolved | 9 |
+   | Grounding | 9 |
+   | Dedupe | 8 |
+
+   FPs: 24 of 63 are a sibling rule on a gold clause.
+
+Live spend this session: $0.0004 probe + $0.2525 val + $0.011 injection = **$0.264**. Campaign ≈ $3.59 of the $4.00 D49 ceiling.

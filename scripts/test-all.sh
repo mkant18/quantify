@@ -6,8 +6,10 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
+# Resolved lazily: only the Python tiers need it, so the frontend tier runs on a Node-only machine (CI web-unit).
 PYTHON_BIN="${PYTHON:-}"
-if [[ -z "$PYTHON_BIN" ]]; then
+require_python() {
+  [[ -n "$PYTHON_BIN" ]] && return 0
   if [[ -x .venv/bin/python ]]; then
     PYTHON_BIN=".venv/bin/python"
   elif [[ -f .venv/Scripts/python.exe ]]; then
@@ -16,7 +18,7 @@ if [[ -z "$PYTHON_BIN" ]]; then
     echo "error: no Python found. Create .venv (uv sync) or set PYTHON=/path/to/python." >&2
     exit 2
   fi
-fi
+}
 
 ALL_TIERS=(unit integration frontend e2e offline)
 tiers=()
@@ -45,6 +47,7 @@ done
 banner() { printf '\n==================== tier: %s ====================\n' "$1"; }
 
 tier_unit() {
+  require_python
   local out status=0
   out="$(mktemp)"
   "$PYTHON_BIN" -m pytest -q -m "not postgres and not accounting and not legacy_local and not live" 2>&1 | tee "$out" || status=$?
@@ -87,6 +90,7 @@ tier_e2e() {
 }
 
 tier_offline() {
+  require_python
   "$PYTHON_BIN" -m pipeline.eval validate
   "$PYTHON_BIN" -m pipeline.eval.stress --mode offline --output /tmp/quantify-stress-offline.json
 }

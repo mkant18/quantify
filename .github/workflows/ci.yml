@@ -33,6 +33,8 @@ jobs:
           PYTHON: .venv/bin/python
       - name: "Gate - mutation spine (strict: zero survivors)"
         # Spec Phase 1 / section 2.2: a surviving mutant means a weakened invariant test, so this is mandatory.
+        # Runs mutants in parallel scratch copies, ~1-2 min; the step cap is a backstop so a hang fails fast, not at 20.
+        timeout-minutes: 10
         run: .venv/bin/python -m pipeline.improve.mutate --strict
       - name: Tier 5 offline - corpus validate + offline stress
         run: ./scripts/test-all.sh --tier offline

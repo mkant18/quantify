@@ -369,10 +369,10 @@ def test_known_usage_releases_unused_reservation_but_call_cap_remains(tmp_path):
             self.calls += 1
             return {"model": self.model, "usage": {"input_tokens": 10}}
     transport = Transport()
-    budget = BudgetTransport(transport, tmp_path / "ledger.sqlite", .012, max_calls=3)
+    budget = BudgetTransport(transport, tmp_path / "ledger.sqlite", .0008, max_calls=3)
     for _ in range(3):
         budget.post({"state": "short", "questions": {"q": {}}})
-    assert budget.summary()["charged_or_reserved_usd"] < .012 < budget.summary()["reserved_upper_usd"]
+    assert budget.summary()["charged_or_reserved_usd"] < .0008 < budget.summary()["reserved_upper_usd"]
     with pytest.raises(BudgetExceeded):
         budget.post({"state": "short", "questions": {"q": {}}})
     assert transport.calls == 3

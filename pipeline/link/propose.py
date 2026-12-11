@@ -69,10 +69,15 @@ def propose(conn, client, embedder, dispute_ids: list[int], version: int, top: i
             pr = float(a["turns_on"]["noul"])
             if pr < min_noul or a["role"]["choice"] == "none":
                 continue
-            conn.execute("""INSERT INTO attribution (dispute_id, clause_instance_id, role, judge_type, evidence_text, evidence_start,
-                            evidence_end, confidence, created_by, status) VALUES (%s,%s,%s,'model',%s,%s,%s,%s,%s,'proposed')""",
-                         (did, p[3], a["role"]["choice"], w, s, e, pr, client.name))
-            n += 1
+            cur = conn.execute(
+                """INSERT INTO attribution (dispute_id, clause_instance_id, role, judge_type, evidence_grade,
+                   evidence_text, evidence_start, evidence_end, confidence, created_by, status)
+                   VALUES (%s,%s,%s,'model','model_inferred',%s,%s,%s,%s,%s,'proposed')
+                   ON CONFLICT (dispute_id, clause_instance_id, created_by, COALESCE(evidence_start, -1), COALESCE(evidence_end, -1))
+                   DO NOTHING""",
+                (did, p[3], a["role"]["choice"], w, s, e, pr, client.name),
+            )
+            n += cur.rowcount
     return n
 
 

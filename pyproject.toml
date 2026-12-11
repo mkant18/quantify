@@ -40,7 +40,7 @@ stats = ["pymc>=5.16", "arviz>=0.19"]
 api_backends = ["anthropic>=0.40", "openai>=1.50", "voyageai>=0.3", "cohere>=5"]
 
 [dependency-groups]
-dev = ["pytest>=8", "scikit-learn>=1.5"]  # sklearn: pipeline/models/bakeoff.py is imported by unit tests
+dev = ["pytest>=8", "scikit-learn>=1.5", "hypothesis>=6.100"]  # sklearn: pipeline/models/bakeoff.py is imported by unit tests
 
 [build-system]
 requires = ["hatchling"]

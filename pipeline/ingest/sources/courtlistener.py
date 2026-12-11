@@ -46,10 +46,16 @@ KEYWORDS = (
     "limitation of liability",
     "indemnif",
     "termination for convenience",
+    "best efforts",
+    "commercially reasonable efforts",
+    "material adverse effect",
+    "non-compete",
+    "change of control",
 )
 KEEP = {
     "opinions": ["id", "cluster_id", "type", "download_url", "plain_text"],
     "opinion-clusters": ["id", "docket_id", "case_name", "date_filed", "precedential_status"],
+    "dockets": ["id", "court_id", "docket_number", "case_name", "date_filed"],
 }
 CHUNK_ROWS = 200
 PER_SECOND = 1.0
@@ -127,7 +133,7 @@ def stream_records(url: str, family: str, budget: fetch.Budget, max_bytes: int |
             r.raise_for_status()
             text = io.TextIOWrapper(io.BufferedReader(_BzStream(r.iter_bytes(1 << 20), budget)),
                                     encoding="utf-8", errors="replace", newline="")
-            rows = csv.reader(text)
+            rows = csv.reader(text, escapechar="\\")
             try:
                 header = next(rows)
             except StopIteration:
@@ -140,7 +146,10 @@ def stream_records(url: str, family: str, budget: fetch.Budget, max_bytes: int |
             try:
                 for row in rows:
                     if len(row) == len(header):
-                        yield {f: row[idx[f]] for f in want}
+                        rec = {f: row[idx[f]] for f in want}
+                        if "id" in rec and not str(rec["id"]).isdigit():
+                            continue
+                        yield rec
             except csv.Error as e:  # record cut off by the byte cap; anything else must not pass silently
                 print(f"{family}: stopped at a truncated record ({type(e).__name__})", file=sys.stderr, flush=True)
 

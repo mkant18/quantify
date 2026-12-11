@@ -7,10 +7,12 @@ import logging
 import math
 import os
 import threading
+import sqlite3
 import time
 import uuid
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from decimal import Decimal, InvalidOperation
+from pathlib import Path
 from typing import NamedTuple
 
 from pipeline import trace
@@ -450,3 +452,71 @@ def http_attempt(provider: str, model: str, send, *, stage: str = "provider"):
     if attempt:
         r.settle(attempt, _receipt(provider, model, body, response.is_success))
     return response, body
+
+
+DEFECT_LEDGER = ".cache/contract-eval/budget.sqlite"
+
+
+def _env_float(name: str) -> float | None:
+    try:
+        return float(os.getenv(name, ""))
+    except ValueError:
+        return None
+
+
+def sqlite_budget_status(ledger_path: Path | None = None, limit_usd: float | None = None) -> dict:
+    """Read-only view of the defect-engine budget ledger (pipeline/eval/budget.py). Never creates, locks for writing or mutates the
+    file, and never raises: a missing file is 'not_started', an unreadable one 'unavailable'. Defaults come from DEFECT_BUDGET_LEDGER
+    and DEFECT_BUDGET_USD. Completed calls count at their reported tokens, every other call at its reservation."""
+    path = Path(ledger_path if ledger_path is not None else os.getenv("DEFECT_BUDGET_LEDGER", DEFECT_LEDGER))
+    limit = limit_usd if limit_usd is not None else _env_float("DEFECT_BUDGET_USD")
+    configured = bool(limit and math.isfinite(limit) and limit > 0)
+    out = {"configured": configured, "limit_usd": float(limit) if configured else None, "spent_or_reserved_usd": 0.0,
+           "remaining_usd": float(limit) if configured else None, "calls": 0, "uncertain_calls": 0,
+           "status": "ok" if configured else "unconfigured"}
+    if not path.exists():
+        out["status"] = "not_started" if configured else "unconfigured"
+        return out
+    try:
+        from pipeline.eval.budget import PRICE_PER_MILLION
+        with closing(sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True, timeout=1)) as conn:
+            calls, spent = conn.execute(
+                "SELECT count(*), coalesce(sum(CASE WHEN status='completed' THEN coalesce(used_tokens, 0) * ? ELSE reserved_usd END), 0) "
+                "FROM calls", (PRICE_PER_MILLION / 1_000_000,)).fetchone()
+            uncertain = conn.execute("SELECT count(*) FROM calls WHERE status NOT IN ('completed', 'rejected')").fetchone()[0]
+    except sqlite3.OperationalError as exc:
+        # a ledger file whose table is not created yet is an empty ledger; anything else is unreadable
+        empty = "no such table" in str(exc)
+        out["status"] = ("not_started" if configured else "unconfigured") if empty else "unavailable"
+        return out
+    except Exception as exc:
+        _LOG.warning("defect budget ledger unreadable: %s", type(exc).__name__)
+        out["status"] = "unavailable"
+        return out
+    out.update(calls=calls, uncertain_calls=uncertain, spent_or_reserved_usd=float(spent))
+    if configured:
+        out["remaining_usd"] = max(0.0, float(limit) - float(spent))
+    out["status"] = ("unconfigured" if not configured else "uncertain" if uncertain
+                     else "limit_reached" if spent >= limit else "ok")
+    return out
+
+
+def budget_headroom(ledger: Ledger | None = None, *, defect_ledger_path: Path | None = None,
+                    defect_limit_usd: float | None = None) -> dict:
+    """Monthly paid-API headroom (PostgreSQL ledger) beside the defect-engine budget (SQLite ledger), for /health. Never raises
+    and carries no DSN, key or exception text. monthly_status is one of ok, cap_reached, reconciliation_needed, unavailable."""
+    cap = CAP_USD if _cap_enabled() else 0.0
+    spent, status = None, "unavailable"
+    if not _cap_enabled():
+        status = "cap_reached"
+    elif ledger is not None:
+        try:
+            total, stale_pending = ledger._query(_CAP_STATE)
+            spent = float(total)
+            status = ("reconciliation_needed" if stale_pending or ledger.has_unconfirmed()
+                      else "cap_reached" if Decimal(str(total)) >= Decimal(str(CAP_USD)) else "ok")
+        except Exception as exc:
+            _LOG.warning("monthly headroom unavailable: %s", type(exc).__name__)
+    return {"monthly_cap_usd": cap, "monthly_spent_usd": spent,
+            "monthly_remaining_usd": max(0.0, cap - spent) if spent is not None else None, "monthly_status": status,
+            "defect": sqlite_budget_status(defect_ledger_path, defect_limit_usd)}

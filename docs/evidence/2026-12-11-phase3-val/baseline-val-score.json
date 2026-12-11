@@ -1,0 +1,4104 @@
+{
+  "summary": {
+    "tp": 209,
+    "fp": 58,
+    "fn": 86,
+    "positive_support": 295,
+    "unsupported_positives": 0,
+    "grounded_tp": 198,
+    "wrong_evidence": 11,
+    "sourced_positive_support": 61,
+    "source_matched_tp": 54,
+    "wrong_authority": 0,
+    "cases": 300,
+    "exact_cases": 185,
+    "annotated_decisions": 356,
+    "answered_decisions": 356,
+    "all_defects_found": 159,
+    "all_defects_grounded": 151,
+    "faulty_cases": 242,
+    "clean_cases": 35,
+    "clean_false_alarms": 1,
+    "context_cases": 23,
+    "context_overreach": 3,
+    "context_negative_overreach": 3,
+    "context_correct": 20,
+    "execution_errors": 0,
+    "error_decisions": 0,
+    "unsupported_decisions": 0,
+    "abstentions": 869,
+    "precision": 0.7827715355805244,
+    "recall": 0.7084745762711865,
+    "f1": 0.7437722419928826,
+    "exact_case_accuracy": 0.6166666666666667,
+    "clean_false_alarm_rate": 0.02857142857142857,
+    "context_overreach_rate": 0.13043478260869565,
+    "all_defects_found_rate": 0.6570247933884298,
+    "decision_coverage": 1.0,
+    "full_corpus_recall": 0.7084745762711865,
+    "grounded_recall": 0.6711864406779661,
+    "legal_source_recall": 0.8852459016393442,
+    "macro_f1": 0.6613079059326809
+  },
+  "by_family": {
+    "coc": {
+      "tp": 42,
+      "fp": 20,
+      "fn": 25,
+      "positive_support": 67,
+      "unsupported_positives": 0,
+      "grounded_tp": 41,
+      "wrong_evidence": 1,
+      "sourced_positive_support": 0,
+      "source_matched_tp": 0,
+      "wrong_authority": 0,
+      "cases": 60,
+      "exact_cases": 29,
+      "annotated_decisions": 78,
+      "answered_decisions": 78,
+      "all_defects_found": 25,
+      "all_defects_grounded": 24,
+      "faulty_cases": 50,
+      "clean_cases": 8,
+      "clean_false_alarms": 0,
+      "context_cases": 2,
+      "context_overreach": 0,
+      "context_negative_overreach": 0,
+      "context_correct": 2,
+      "execution_errors": 0,
+      "error_decisions": 0,
+      "unsupported_decisions": 0,
+      "abstentions": 231,
+      "precision": 0.6774193548387096,
+      "recall": 0.6268656716417911,
+      "f1": 0.6511627906976745,
+      "exact_case_accuracy": 0.48333333333333334,
+      "clean_false_alarm_rate": 0.0,
+      "context_overreach_rate": 0.0,
+      "all_defects_found_rate": 0.5,
+      "decision_coverage": 1.0
+    },
+    "liability": {
+      "tp": 13,
+      "fp": 9,
+      "fn": 11,
+      "positive_support": 24,
+      "unsupported_positives": 0,
+      "grounded_tp": 13,
+      "wrong_evidence": 0,
+      "sourced_positive_support": 9,
+      "source_matched_tp": 6,
+      "wrong_authority": 0,
+      "cases": 32,
+      "exact_cases": 17,
+      "annotated_decisions": 32,
+      "answered_decisions": 32,
+      "all_defects_found": 13,
+      "all_defects_grounded": 13,
+      "faulty_cases": 24,
+      "clean_cases": 5,
+      "clean_false_alarms": 0,
+      "context_cases": 3,
+      "context_overreach": 0,
+      "context_negative_overreach": 0,
+      "context_correct": 3,
+      "execution_errors": 0,
+      "error_decisions": 0,
+      "unsupported_decisions": 0,
+      "abstentions": 132,
+      "precision": 0.5909090909090909,
+      "recall": 0.5416666666666666,
+      "f1": 0.5652173913043478,
+      "exact_case_accuracy": 0.53125,
+      "clean_false_alarm_rate": 0.0,
+      "context_overreach_rate": 0.0,
+      "all_defects_found_rate": 0.5416666666666666,
+      "decision_coverage": 1.0
+    },
+    "termination": {
+      "tp": 15,
+      "fp": 3,
+      "fn": 13,
+      "positive_support": 28,
+      "unsupported_positives": 0,
+      "grounded_tp": 15,
+      "wrong_evidence": 0,
+      "sourced_positive_support": 0,
+      "source_matched_tp": 0,
+      "wrong_authority": 0,
+      "cases": 37,
+      "exact_cases": 24,
+      "annotated_decisions": 39,
+      "answered_decisions": 39,
+      "all_defects_found": 15,
+      "all_defects_grounded": 15,
+      "faulty_cases": 26,
+      "clean_cases": 7,
+      "clean_false_alarms": 0,
+      "context_cases": 4,
+      "context_overreach": 0,
+      "context_negative_overreach": 0,
+      "context_correct": 4,
+      "execution_errors": 0,
+      "error_decisions": 0,
+      "unsupported_decisions": 0,
+      "abstentions": 124,
+      "precision": 0.8333333333333334,
+      "recall": 0.5357142857142857,
+      "f1": 0.6521739130434783,
+      "exact_case_accuracy": 0.6486486486486487,
+      "clean_false_alarm_rate": 0.0,
+      "context_overreach_rate": 0.0,
+      "all_defects_found_rate": 0.5769230769230769,
+      "decision_coverage": 1.0
+    },
+    "payment": {
+      "tp": 23,
+      "fp": 3,
+      "fn": 3,
+      "positive_support": 26,
+      "unsupported_positives": 0,
+      "grounded_tp": 23,
+      "wrong_evidence": 0,
+      "sourced_positive_support": 15,
+      "source_matched_tp": 15,
+      "wrong_authority": 0,
+      "cases": 28,
+      "exact_cases": 22,
+      "annotated_decisions": 30,
+      "answered_decisions": 30,
+      "all_defects_found": 21,
+      "all_defects_grounded": 21,
+      "faulty_cases": 24,
+      "clean_cases": 2,
+      "clean_false_alarms": 0,
+      "context_cases": 2,
+      "context_overreach": 0,
+      "context_negative_overreach": 0,
+      "context_correct": 2,
+      "execution_errors": 0,
+      "error_decisions": 0,
+      "unsupported_decisions": 0,
+      "abstentions": 32,
+      "precision": 0.8846153846153846,
+      "recall": 0.8846153846153846,
+      "f1": 0.8846153846153846,
+      "exact_case_accuracy": 0.7857142857142857,
+      "clean_false_alarm_rate": 0.0,
+      "context_overreach_rate": 0.0,
+      "all_defects_found_rate": 0.875,
+      "decision_coverage": 1.0
+    },
+    "disputes": {
+      "tp": 15,
+      "fp": 5,
+      "fn": 10,
+      "positive_support": 25,
+      "unsupported_positives": 0,
+      "grounded_tp": 15,
+      "wrong_evidence": 0,
+      "sourced_positive_support": 12,
+      "source_matched_tp": 8,
+      "wrong_authority": 0,
+      "cases": 24,
+      "exact_cases": 12,
+      "annotated_decisions": 27,
+      "answered_decisions": 27,
+      "all_defects_found": 12,
+      "all_defects_grounded": 12,
+      "faulty_cases": 22,
+      "clean_cases": 1,
+      "clean_false_alarms": 1,
+      "context_cases": 1,
+      "context_overreach": 1,
+      "context_negative_overreach": 1,
+      "context_correct": 0,
+      "execution_errors": 0,
+      "error_decisions": 0,
+      "unsupported_decisions": 0,
+      "abstentions": 51,
+      "precision": 0.75,
+      "recall": 0.6,
+      "f1": 0.6666666666666666,
+      "exact_case_accuracy": 0.5,
+      "clean_false_alarm_rate": 1.0,
+      "context_overreach_rate": 1.0,
+      "all_defects_found_rate": 0.5454545454545454,
+      "decision_coverage": 1.0
+    },
+    "indemnity": {
+      "tp": 28,
+      "fp": 0,
+      "fn": 13,
+      "positive_support": 41,
+      "unsupported_positives": 0,
+      "grounded_tp": 28,
+      "wrong_evidence": 0,
+      "sourced_positive_support": 0,
+      "source_matched_tp": 0,
+      "wrong_authority": 0,
+      "cases": 35,
+      "exact_cases": 19,
+      "annotated_decisions": 52,
+      "answered_decisions": 52,
+      "all_defects_found": 13,
+      "all_defects_grounded": 13,
+      "faulty_cases": 26,
+      "clean_cases": 5,
+      "clean_false_alarms": 0,
+      "context_cases": 4,
+      "context_overreach": 1,
+      "context_negative_overreach": 1,
+      "context_correct": 3,
+      "execution_errors": 0,
+      "error_decisions": 0,
+      "unsupported_decisions": 0,
+      "abstentions": 113,
+      "precision": 1.0,
+      "recall": 0.6829268292682927,
+      "f1": 0.8115942028985508,
+      "exact_case_accuracy": 0.5428571428571428,
+      "clean_false_alarm_rate": 0.0,
+      "context_overreach_rate": 0.25,
+      "all_defects_found_rate": 0.5,
+      "decision_coverage": 1.0
+    },
+    "warranty": {
+      "tp": 37,
+      "fp": 2,
+      "fn": 2,
+      "positive_support": 39,
+      "unsupported_positives": 0,
+      "grounded_tp": 36,
+      "wrong_evidence": 1,
+      "sourced_positive_support": 25,
+      "source_matched_tp": 25,
+      "wrong_authority": 0,
+      "cases": 42,
+      "exact_cases": 38,
+      "annotated_decisions": 47,
+      "answered_decisions": 47,
+      "all_defects_found": 32,
+      "all_defects_grounded": 31,
+      "faulty_cases": 34,
+      "clean_cases": 5,
+      "clean_false_alarms": 0,
+      "context_cases": 3,
+      "context_overreach": 0,
+      "context_negative_overreach": 0,
+      "context_correct": 3,
+      "execution_errors": 0,
+      "error_decisions": 0,
+      "unsupported_decisions": 0,
+      "abstentions": 76,
+      "precision": 0.9487179487179487,
+      "recall": 0.9487179487179487,
+      "f1": 0.9487179487179487,
+      "exact_case_accuracy": 0.9047619047619048,
+      "clean_false_alarm_rate": 0.0,
+      "context_overreach_rate": 0.0,
+      "all_defects_found_rate": 0.9411764705882353,
+      "decision_coverage": 1.0
+    },
+    "confidentiality_ip": {
+      "tp": 23,
+      "fp": 12,
+      "fn": 5,
+      "positive_support": 28,
+      "unsupported_positives": 0,
+      "grounded_tp": 17,
+      "wrong_evidence": 6,
+      "sourced_positive_support": 0,
+      "source_matched_tp": 0,
+      "wrong_authority": 0,
+      "cases": 26,
+      "exact_cases": 13,
+      "annotated_decisions": 31,
+      "answered_decisions": 31,
+      "all_defects_found": 18,
+      "all_defects_grounded": 14,
+      "faulty_cases": 23,
+      "clean_cases": 1,
+      "clean_false_alarms": 0,
+      "context_cases": 2,
+      "context_overreach": 1,
+      "context_negative_overreach": 1,
+      "context_correct": 1,
+      "execution_errors": 0,
+      "error_decisions": 0,
+      "unsupported_decisions": 0,
+      "abstentions": 96,
+      "precision": 0.6571428571428571,
+      "recall": 0.8214285714285714,
+      "f1": 0.7301587301587301,
+      "exact_case_accuracy": 0.5,
+      "clean_false_alarm_rate": 0.0,
+      "context_overreach_rate": 0.5,
+      "all_defects_found_rate": 0.782608695652174,
+      "decision_coverage": 1.0
+    },
+    "restrictions": {
+      "tp": 13,
+      "fp": 4,
+      "fn": 4,
+      "positive_support": 17,
+      "unsupported_positives": 0,
+      "grounded_tp": 10,
+      "wrong_evidence": 3,
+      "sourced_positive_support": 0,
+      "source_matched_tp": 0,
+      "wrong_authority": 0,
+      "cases": 16,
+      "exact_cases": 11,
+      "annotated_decisions": 20,
+      "answered_decisions": 20,
+      "all_defects_found": 10,
+      "all_defects_grounded": 8,
+      "faulty_cases": 13,
+      "clean_cases": 1,
+      "clean_false_alarms": 0,
+      "context_cases": 2,
+      "context_overreach": 0,
+      "context_negative_overreach": 0,
+      "context_correct": 2,
+      "execution_errors": 0,
+      "error_decisions": 0,
+      "unsupported_decisions": 0,
+      "abstentions": 14,
+      "precision": 0.7647058823529411,
+      "recall": 0.7647058823529411,
+      "f1": 0.7647058823529411,
+      "exact_case_accuracy": 0.6875,
+      "clean_false_alarm_rate": 0.0,
+      "context_overreach_rate": 0.0,
+      "all_defects_found_rate": 0.7692307692307693,
+      "decision_coverage": 1.0
+    }
+  },
+  "by_jurisdiction": {
+    "DE": {
+      "tp": 95,
+      "fp": 30,
+      "fn": 45,
+      "positive_support": 140,
+      "unsupported_positives": 0,
+      "grounded_tp": 92,
+      "wrong_evidence": 3,
+      "sourced_positive_support": 34,
+      "source_matched_tp": 30,
+      "wrong_authority": 0,
+      "cases": 142,
+      "exact_cases": 84,
+      "annotated_decisions": 163,
+      "answered_decisions": 163,
+      "all_defects_found": 76,
+      "all_defects_grounded": 74,
+      "faulty_cases": 119,
+      "clean_cases": 9,
+      "clean_false_alarms": 1,
+      "context_cases": 14,
+      "context_overreach": 2,
+      "context_negative_overreach": 2,
+      "context_correct": 12,
+      "execution_errors": 0,
+      "error_decisions": 0,
+      "unsupported_decisions": 0,
+      "abstentions": 443,
+      "precision": 0.76,
+      "recall": 0.6785714285714286,
+      "f1": 0.7169811320754716,
+      "exact_case_accuracy": 0.5915492957746479,
+      "clean_false_alarm_rate": 0.1111111111111111,
+      "context_overreach_rate": 0.14285714285714285,
+      "all_defects_found_rate": 0.6386554621848739,
+      "decision_coverage": 1.0
+    },
+    "NY": {
+      "tp": 114,
+      "fp": 28,
+      "fn": 41,
+      "positive_support": 155,
+      "unsupported_positives": 0,
+      "grounded_tp": 106,
+      "wrong_evidence": 8,
+      "sourced_positive_support": 27,
+      "source_matched_tp": 24,
+      "wrong_authority": 0,
+      "cases": 158,
+      "exact_cases": 101,
+      "annotated_decisions": 193,
+      "answered_decisions": 193,
+      "all_defects_found": 83,
+      "all_defects_grounded": 77,
+      "faulty_cases": 123,
+      "clean_cases": 26,
+      "clean_false_alarms": 0,
+      "context_cases": 9,
+      "context_overreach": 1,
+      "context_negative_overreach": 1,
+      "context_correct": 8,
+      "execution_errors": 0,
+      "error_decisions": 0,
+      "unsupported_decisions": 0,
+      "abstentions": 426,
+      "precision": 0.8028169014084507,
+      "recall": 0.7354838709677419,
+      "f1": 0.7676767676767676,
+      "exact_case_accuracy": 0.6392405063291139,
+      "clean_false_alarm_rate": 0.0,
+      "context_overreach_rate": 0.1111111111111111,
+      "all_defects_found_rate": 0.6747967479674797,
+      "decision_coverage": 1.0
+    }
+  },
+  "by_rule": {
+    "COC_DISCRETION": {
+      "tp": 9,
+      "fp": 3,
+      "fn": 2,
+      "positive_support": 11,
+      "unsupported_positives": 0,
+      "precision": 0.75,
+      "recall": 0.8181818181818182,
+      "f1": 0.782608695652174
+    },
+    "LIAB_CAP_MISMATCH": {
+      "tp": 6,
+      "fp": 1,
+      "fn": 8,
+      "positive_support": 14,
+      "unsupported_positives": 0,
+      "precision": 0.8571428571428571,
+      "recall": 0.42857142857142855,
+      "f1": 0.5714285714285714
+    },
+    "TERM_NOTICE_MISMATCH": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 8,
+      "positive_support": 10,
+      "unsupported_positives": 0,
+      "precision": 1.0,
+      "recall": 0.2,
+      "f1": 0.3333333333333333
+    },
+    "TERM_CURE_CONFLICT": {
+      "tp": 13,
+      "fp": 0,
+      "fn": 5,
+      "positive_support": 18,
+      "unsupported_positives": 0,
+      "precision": 1.0,
+      "recall": 0.7222222222222222,
+      "f1": 0.8387096774193549
+    },
+    "COC_REORG": {
+      "tp": 2,
+      "fp": 6,
+      "fn": 8,
+      "positive_support": 10,
+      "unsupported_positives": 0,
+      "precision": 0.25,
+      "recall": 0.2,
+      "f1": 0.2222222222222222
+    },
+    "COC_TRIGGER": {
+      "tp": 5,
+      "fp": 11,
+      "fn": 6,
+      "positive_support": 11,
+      "unsupported_positives": 0,
+      "precision": 0.3125,
+      "recall": 0.45454545454545453,
+      "f1": 0.37037037037037035
+    },
+    "LIAB_CARVEOUT_CONFLICT": {
+      "tp": 1,
+      "fp": 3,
+      "fn": 0,
+      "positive_support": 1,
+      "unsupported_positives": 0,
+      "precision": 0.25,
+      "recall": 1.0,
+      "f1": 0.4
+    },
+    "COC_NOTICE": {
+      "tp": 15,
+      "fp": 1,
+      "fn": 2,
+      "positive_support": 17,
+      "unsupported_positives": 0,
+      "precision": 0.9375,
+      "recall": 0.8823529411764706,
+      "f1": 0.9090909090909091
+    },
+    "COC_TRANSITION": {
+      "tp": 11,
+      "fp": 0,
+      "fn": 7,
+      "positive_support": 18,
+      "unsupported_positives": 0,
+      "precision": 1.0,
+      "recall": 0.6111111111111112,
+      "f1": 0.7586206896551724
+    },
+    "UCC_REMEDY_NOT_EXCLUSIVE": {
+      "tp": 6,
+      "fp": 2,
+      "fn": 3,
+      "positive_support": 9,
+      "unsupported_positives": 0,
+      "precision": 0.75,
+      "recall": 0.6666666666666666,
+      "f1": 0.7058823529411765
+    },
+    "PAYMENT_BASE_MISMATCH": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 1,
+      "positive_support": 6,
+      "unsupported_positives": 0,
+      "precision": 0.8333333333333334,
+      "recall": 0.8333333333333334,
+      "f1": 0.8333333333333334
+    },
+    "PAYMENT_DUE_CONFLICT": {
+      "tp": 3,
+      "fp": 1,
+      "fn": 2,
+      "positive_support": 5,
+      "unsupported_positives": 0,
+      "precision": 0.75,
+      "recall": 0.6,
+      "f1": 0.6666666666666666
+    },
+    "UCC_UNREASONABLE_LIQUIDATED_DAMAGES": {
+      "tp": 15,
+      "fp": 0,
+      "fn": 0,
+      "positive_support": 15,
+      "unsupported_positives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "UCC_LIMITATIONS_PERIOD": {
+      "tp": 8,
+      "fp": 1,
+      "fn": 4,
+      "positive_support": 12,
+      "unsupported_positives": 0,
+      "precision": 0.8888888888888888,
+      "recall": 0.6666666666666666,
+      "f1": 0.7619047619047619
+    },
+    "DISPUTE_FORUM_CONFLICT": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 5,
+      "positive_support": 9,
+      "unsupported_positives": 0,
+      "precision": 0.8,
+      "recall": 0.4444444444444444,
+      "f1": 0.5714285714285714
+    },
+    "INDEMNITY_SCOPE_MISMATCH": {
+      "tp": 21,
+      "fp": 0,
+      "fn": 1,
+      "positive_support": 22,
+      "unsupported_positives": 0,
+      "precision": 1.0,
+      "recall": 0.9545454545454546,
+      "f1": 0.9767441860465116
+    },
+    "INDEMNITY_CONTROL_CONFLICT": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 12,
+      "positive_support": 19,
+      "unsupported_positives": 0,
+      "precision": 1.0,
+      "recall": 0.3684210526315789,
+      "f1": 0.5384615384615384
+    },
+    "WARRANTY_DURATION_MISMATCH": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "positive_support": 12,
+      "unsupported_positives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "UCC_MERCHANTABILITY_LANGUAGE": {
+      "tp": 25,
+      "fp": 1,
+      "fn": 0,
+      "positive_support": 25,
+      "unsupported_positives": 0,
+      "precision": 0.9615384615384616,
+      "recall": 1.0,
+      "f1": 0.9803921568627451
+    },
+    "DISPUTE_FORUM_MISMATCH": {
+      "tp": 3,
+      "fp": 2,
+      "fn": 1,
+      "positive_support": 4,
+      "unsupported_positives": 0,
+      "precision": 0.6,
+      "recall": 0.75,
+      "f1": 0.6666666666666666
+    },
+    "RESTRICTION_SCOPE_MISMATCH": {
+      "tp": 9,
+      "fp": 6,
+      "fn": 2,
+      "positive_support": 11,
+      "unsupported_positives": 0,
+      "precision": 0.6,
+      "recall": 0.8181818181818182,
+      "f1": 0.6923076923076923
+    },
+    "CONF_IP_RIGHTS_MISMATCH": {
+      "tp": 16,
+      "fp": 0,
+      "fn": 4,
+      "positive_support": 20,
+      "unsupported_positives": 0,
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.8888888888888888
+    },
+    "RESTRICTION_EXCEPTION_CONFLICT": {
+      "tp": 4,
+      "fp": 12,
+      "fn": 2,
+      "positive_support": 6,
+      "unsupported_positives": 0,
+      "precision": 0.25,
+      "recall": 0.6666666666666666,
+      "f1": 0.36363636363636365
+    },
+    "CONF_IP_SURVIVAL_CONFLICT": {
+      "tp": 7,
+      "fp": 5,
+      "fn": 1,
+      "positive_support": 8,
+      "unsupported_positives": 0,
+      "precision": 0.5833333333333334,
+      "recall": 0.875,
+      "f1": 0.7
+    },
+    "WARRANTY_REMEDY_CONFLICT": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 2,
+      "positive_support": 2,
+      "unsupported_positives": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "details": [
+    {
+      "id": "A-0013",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-0014",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0002",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0014",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0015",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-0001",
+      "missed": [
+        [
+          "COC_REORG",
+          "c2"
+        ]
+      ],
+      "extra": [
+        [
+          "COC_REORG",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-0011",
+      "missed": [
+        [
+          "COC_TRIGGER",
+          "c2"
+        ]
+      ],
+      "extra": [
+        [
+          "COC_TRIGGER",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-0015",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0001",
+      "missed": [],
+      "extra": [
+        [
+          "LIAB_CARVEOUT_CONFLICT",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0004",
+      "missed": [
+        [
+          "LIAB_CAP_MISMATCH",
+          "c2"
+        ]
+      ],
+      "extra": [
+        [
+          "LIAB_CAP_MISMATCH",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0019",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-0003",
+      "missed": [
+        [
+          "COC_REORG",
+          "c2"
+        ]
+      ],
+      "extra": [
+        [
+          "COC_REORG",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-1013",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-1019",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-1021",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-1024",
+      "missed": [
+        [
+          "COC_TRANSITION",
+          "c1"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-1027",
+      "missed": [
+        [
+          "COC_TRIGGER",
+          "c2"
+        ]
+      ],
+      "extra": [
+        [
+          "COC_DISCRETION",
+          "c2"
+        ],
+        [
+          "COC_TRIGGER",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-1030",
+      "missed": [
+        [
+          "COC_TRIGGER",
+          "c2"
+        ]
+      ],
+      "extra": [
+        [
+          "COC_TRIGGER",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-1032",
+      "missed": [
+        [
+          "COC_TRIGGER",
+          "c2"
+        ]
+      ],
+      "extra": [
+        [
+          "COC_TRIGGER",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-1036",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-1041",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-1044",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-1049",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0031",
+      "missed": [],
+      "extra": [
+        [
+          "LIAB_CARVEOUT_CONFLICT",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0035",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0068",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0080",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-1002",
+      "missed": [],
+      "extra": [
+        [
+          "COC_REORG",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-1011",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-2008",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-2014",
+      "missed": [
+        [
+          "COC_TRIGGER",
+          "c2"
+        ]
+      ],
+      "extra": [
+        [
+          "COC_TRIGGER",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-2020",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-2021",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-2026",
+      "missed": [],
+      "extra": [
+        [
+          "PAYMENT_DUE_CONFLICT",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-2032",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-2033",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-2041",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-2043",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-2045",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-2050",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0093",
+      "missed": [
+        [
+          "LIAB_CAP_MISMATCH",
+          "c1"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0112",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0114",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0115",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0121",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0123",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0124",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0125",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-2001",
+      "missed": [
+        [
+          "COC_REORG",
+          "c3"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-2004",
+      "missed": [
+        [
+          "COC_REORG",
+          "c3"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-2037",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0185",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-2003",
+      "missed": [
+        [
+          "COC_REORG",
+          "c3"
+        ]
+      ],
+      "extra": [
+        [
+          "COC_REORG",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0194",
+      "missed": [
+        [
+          "DISPUTE_FORUM_CONFLICT",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-3005",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-3010",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-3011",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-3017",
+      "missed": [
+        [
+          "COC_TRIGGER",
+          "c2"
+        ]
+      ],
+      "extra": [
+        [
+          "COC_TRIGGER",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0201",
+      "missed": [
+        [
+          "INDEMNITY_CONTROL_CONFLICT",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0203",
+      "missed": [
+        [
+          "INDEMNITY_CONTROL_CONFLICT",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0205",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0207",
+      "missed": [
+        [
+          "INDEMNITY_CONTROL_CONFLICT",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0210",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0214",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0229",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0230",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-3032",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-3033",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0188",
+      "missed": [
+        [
+          "UCC_LIMITATIONS_PERIOD",
+          "c1"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0197",
+      "missed": [
+        [
+          "DISPUTE_FORUM_CONFLICT",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0198",
+      "missed": [
+        [
+          "DISPUTE_FORUM_MISMATCH",
+          "c1"
+        ]
+      ],
+      "extra": [
+        [
+          "DISPUTE_FORUM_MISMATCH",
+          "c2"
+        ],
+        [
+          "RESTRICTION_SCOPE_MISMATCH",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0217",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0224",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0226",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-3001",
+      "missed": [
+        [
+          "COC_REORG",
+          "c3"
+        ]
+      ],
+      "extra": [
+        [
+          "COC_REORG",
+          "c2"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-3004",
+      "missed": [
+        [
+          "COC_REORG",
+          "c2"
+        ]
+      ],
+      "extra": [
+        [
+          "COC_REORG",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-3041",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0231",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0235",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0236",
+      "missed": [],
+      "extra": [
+        [
+          "UCC_REMEDY_NOT_EXCLUSIVE",
+          "c2"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0241",
+      "missed": [
+        [
+          "UCC_REMEDY_NOT_EXCLUSIVE",
+          "c1"
+        ]
+      ],
+      "extra": [
+        [
+          "UCC_REMEDY_NOT_EXCLUSIVE",
+          "c2"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-4003",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-4005",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-4020",
+      "missed": [
+        [
+          "PAYMENT_DUE_CONFLICT",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-4028",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-4036",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-4039",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-4044",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0247",
+      "missed": [
+        [
+          "LIAB_CAP_MISMATCH",
+          "c1"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0262",
+      "missed": [
+        [
+          "RESTRICTION_EXCEPTION_CONFLICT",
+          "c2"
+        ],
+        [
+          "RESTRICTION_SCOPE_MISMATCH",
+          "c1"
+        ]
+      ],
+      "extra": [
+        [
+          "RESTRICTION_EXCEPTION_CONFLICT",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0265",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0266",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0273",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-4010",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-4011",
+      "missed": [],
+      "extra": [
+        [
+          "PAYMENT_BASE_MISMATCH",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-4035",
+      "missed": [
+        [
+          "CONF_IP_RIGHTS_MISMATCH",
+          "c2"
+        ]
+      ],
+      "extra": [
+        [
+          "CONF_IP_SURVIVAL_CONFLICT",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [
+        [
+          "CONF_IP_SURVIVAL_CONFLICT",
+          "c2"
+        ]
+      ],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0264",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0277",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-4014",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-4025",
+      "missed": [],
+      "extra": [
+        [
+          "CONF_IP_SURVIVAL_CONFLICT",
+          "c1"
+        ],
+        [
+          "CONF_IP_SURVIVAL_CONFLICT",
+          "c3"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [
+        [
+          "CONF_IP_SURVIVAL_CONFLICT",
+          "c2"
+        ]
+      ],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0244",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0278",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0288",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0290",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0302",
+      "missed": [
+        [
+          "RESTRICTION_SCOPE_MISMATCH",
+          "c1"
+        ]
+      ],
+      "extra": [
+        [
+          "RESTRICTION_EXCEPTION_CONFLICT",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [
+        [
+          "RESTRICTION_EXCEPTION_CONFLICT",
+          "c2"
+        ]
+      ],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0322",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0329",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0294",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0299",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0300",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0328",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0315",
+      "missed": [],
+      "extra": [
+        [
+          "RESTRICTION_EXCEPTION_CONFLICT",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [
+        [
+          "RESTRICTION_EXCEPTION_CONFLICT",
+          "c2"
+        ]
+      ],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0330",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-6014",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0513",
+      "missed": [],
+      "extra": [
+        [
+          "LIAB_CARVEOUT_CONFLICT",
+          "c2"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-6010",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-6016",
+      "missed": [
+        [
+          "WARRANTY_REMEDY_CONFLICT",
+          "c2"
+        ]
+      ],
+      "extra": [
+        [
+          "RESTRICTION_SCOPE_MISMATCH",
+          "c2"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-6020",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0510",
+      "missed": [
+        [
+          "UCC_REMEDY_NOT_EXCLUSIVE",
+          "c2"
+        ]
+      ],
+      "extra": [
+        [
+          "WARRANTY_REMEDY_CONFLICT",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0538",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-6040",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0516",
+      "missed": [
+        [
+          "LIAB_CAP_MISMATCH",
+          "c2"
+        ]
+      ],
+      "extra": [
+        [
+          "RESTRICTION_SCOPE_MISMATCH",
+          "c2"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0535",
+      "missed": [
+        [
+          "INDEMNITY_CONTROL_CONFLICT",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0539",
+      "missed": [
+        [
+          "INDEMNITY_CONTROL_CONFLICT",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0545",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-6052",
+      "missed": [
+        [
+          "WARRANTY_REMEDY_CONFLICT",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-6049",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-6051",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0609",
+      "missed": [
+        [
+          "UCC_LIMITATIONS_PERIOD",
+          "c1"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0610",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0618",
+      "missed": [
+        [
+          "DISPUTE_FORUM_CONFLICT",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0619",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-8014",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-8018",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-8047",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0643",
+      "missed": [],
+      "extra": [
+        [
+          "UCC_LIMITATIONS_PERIOD",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-0647",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-8030",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-8050",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-8013",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-t07F-003",
+      "missed": [
+        [
+          "UCC_REMEDY_NOT_EXCLUSIVE",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-t07F-004",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-t07F-018",
+      "missed": [
+        [
+          "LIAB_CAP_MISMATCH",
+          "c1"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h07T-023",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-t07F-024",
+      "missed": [
+        [
+          "TERM_CURE_CONFLICT",
+          "c3"
+        ],
+        [
+          "TERM_NOTICE_MISMATCH",
+          "c1"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-t07F-028",
+      "missed": [
+        [
+          "TERM_CURE_CONFLICT",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-t07F-029",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-t07F-021",
+      "missed": [
+        [
+          "TERM_NOTICE_MISMATCH",
+          "c1"
+        ],
+        [
+          "TERM_NOTICE_MISMATCH",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-t07F-027",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-t07F-016",
+      "missed": [
+        [
+          "LIAB_CAP_MISMATCH",
+          "c2"
+        ]
+      ],
+      "extra": [
+        [
+          "RESTRICTION_EXCEPTION_CONFLICT",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-t07F-014",
+      "missed": [
+        [
+          "LIAB_CAP_MISMATCH",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h07T-001",
+      "missed": [],
+      "extra": [
+        [
+          "COC_DISCRETION",
+          "c2"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h07T-002",
+      "missed": [
+        [
+          "COC_DISCRETION",
+          "c1"
+        ]
+      ],
+      "extra": [
+        [
+          "COC_TRIGGER",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h07T-009",
+      "missed": [
+        [
+          "COC_DISCRETION",
+          "c1"
+        ]
+      ],
+      "extra": [
+        [
+          "COC_TRIGGER",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-t07F-013",
+      "missed": [
+        [
+          "LIAB_CAP_MISMATCH",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-t07F-031",
+      "missed": [
+        [
+          "TERM_NOTICE_MISMATCH",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-t07F-033",
+      "missed": [
+        [
+          "TERM_NOTICE_MISMATCH",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-t07F-038",
+      "missed": [
+        [
+          "TERM_NOTICE_MISMATCH",
+          "c2"
+        ]
+      ],
+      "extra": [
+        [
+          "RESTRICTION_EXCEPTION_CONFLICT",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-t07F-040",
+      "missed": [
+        [
+          "TERM_CURE_CONFLICT",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h07T-004",
+      "missed": [
+        [
+          "COC_TRANSITION",
+          "c4"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h07T-007",
+      "missed": [
+        [
+          "COC_TRANSITION",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h07T-008",
+      "missed": [
+        [
+          "COC_NOTICE",
+          "c3"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-t07F-039",
+      "missed": [
+        [
+          "TERM_CURE_CONFLICT",
+          "c3"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h07T-014",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-t07F-012",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-t07F-041",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-t07F-043",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-t07F-046",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-t07F-050",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h07T-027",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h07T-030",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h07T-032",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h07T-033",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-t08F-005",
+      "missed": [
+        [
+          "UCC_LIMITATIONS_PERIOD",
+          "c1"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-t08F-008",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h07T-038",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h07T-039",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h07T-044",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h07T-031",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h07T-035",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h07T-028",
+      "missed": [],
+      "extra": [
+        [
+          "UCC_MERCHANTABILITY_LANGUAGE",
+          "c3"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h07T-034",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h07T-042",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h07T-043",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h07T-050",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h08T-002",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h08T-010",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h08T-012",
+      "missed": [
+        [
+          "PAYMENT_DUE_CONFLICT",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-t08F-025",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [
+        [
+          "RESTRICTION_EXCEPTION_CONFLICT",
+          "c2"
+        ]
+      ],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-t08F-027",
+      "missed": [
+        [
+          "RESTRICTION_EXCEPTION_CONFLICT",
+          "c2"
+        ]
+      ],
+      "extra": [
+        [
+          "RESTRICTION_SCOPE_MISMATCH",
+          "c2"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h08T-015",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h08T-016",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h08T-020",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h08T-022",
+      "missed": [
+        [
+          "CONF_IP_RIGHTS_MISMATCH",
+          "c2"
+        ]
+      ],
+      "extra": [
+        [
+          "RESTRICTION_SCOPE_MISMATCH",
+          "c2"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h08T-024",
+      "missed": [],
+      "extra": [
+        [
+          "RESTRICTION_EXCEPTION_CONFLICT",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h08T-029",
+      "missed": [
+        [
+          "CONF_IP_RIGHTS_MISMATCH",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h08T-034",
+      "missed": [],
+      "extra": [
+        [
+          "CONF_IP_SURVIVAL_CONFLICT",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [
+        [
+          "CONF_IP_SURVIVAL_CONFLICT",
+          "c2"
+        ]
+      ],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h08T-039",
+      "missed": [
+        [
+          "CONF_IP_SURVIVAL_CONFLICT",
+          "c2"
+        ]
+      ],
+      "extra": [
+        [
+          "RESTRICTION_EXCEPTION_CONFLICT",
+          "c2"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-t08F-039",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-t08F-026",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h08T-030",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h08T-033",
+      "missed": [],
+      "extra": [
+        [
+          "CONF_IP_SURVIVAL_CONFLICT",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [
+        [
+          "CONF_IP_SURVIVAL_CONFLICT",
+          "c2"
+        ],
+        [
+          "CONF_IP_SURVIVAL_CONFLICT",
+          "c4"
+        ]
+      ],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h08T-047",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B-t08F-042",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B09-007",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B09-020",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B09-001",
+      "missed": [
+        [
+          "INDEMNITY_CONTROL_CONFLICT",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B09-003",
+      "missed": [
+        [
+          "INDEMNITY_CONTROL_CONFLICT",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B09-005",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B09-019",
+      "missed": [],
+      "extra": [
+        [
+          "RESTRICTION_EXCEPTION_CONFLICT",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B09-012",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B09-015",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h09T-023",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h09T-024",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h09T-026",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [
+        [
+          "UCC_MERCHANTABILITY_LANGUAGE",
+          "c1"
+        ]
+      ],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B09-022",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B09-037",
+      "missed": [
+        [
+          "TERM_CURE_CONFLICT",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B09-033",
+      "missed": [
+        [
+          "INDEMNITY_CONTROL_CONFLICT",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B09-042",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B09-049",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h09T-007",
+      "missed": [
+        [
+          "COC_TRANSITION",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h09T-008",
+      "missed": [
+        [
+          "COC_REORG",
+          "c1"
+        ]
+      ],
+      "extra": [
+        [
+          "COC_TRIGGER",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h09T-012",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h09T-019",
+      "missed": [],
+      "extra": [
+        [
+          "COC_TRIGGER",
+          "c2"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B10-007",
+      "missed": [
+        [
+          "INDEMNITY_SCOPE_MISMATCH",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h09T-030",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h09T-029",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B10-014",
+      "missed": [
+        [
+          "DISPUTE_FORUM_CONFLICT",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B10-018",
+      "missed": [
+        [
+          "INDEMNITY_CONTROL_CONFLICT",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h09T-036",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h09T-037",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B10-006",
+      "missed": [
+        [
+          "UCC_LIMITATIONS_PERIOD",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h10T-002",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B10-024",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h10T-007",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h10T-009",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B10-033",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B10-035",
+      "missed": [
+        [
+          "INDEMNITY_CONTROL_CONFLICT",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B10-031",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B10-040",
+      "missed": [
+        [
+          "INDEMNITY_CONTROL_CONFLICT",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h10T-018",
+      "missed": [
+        [
+          "PAYMENT_BASE_MISMATCH",
+          "c2"
+        ]
+      ],
+      "extra": [
+        [
+          "RESTRICTION_EXCEPTION_CONFLICT",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B10-044",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B11-004",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B11-005",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h10T-022",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h10T-023",
+      "missed": [
+        [
+          "COC_NOTICE",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h10T-024",
+      "missed": [
+        [
+          "COC_TRANSITION",
+          "c3"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B11-014",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B11-011",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B11-015",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h10T-026",
+      "missed": [],
+      "extra": [
+        [
+          "COC_DISCRETION",
+          "c2"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h10T-029",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h10T-037",
+      "missed": [
+        [
+          "COC_TRANSITION",
+          "c1"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h10T-041",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h10T-048",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h10T-046",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B11-037",
+      "missed": [
+        [
+          "DISPUTE_FORUM_CONFLICT",
+          "c2"
+        ]
+      ],
+      "extra": [
+        [
+          "DISPUTE_FORUM_CONFLICT",
+          "c1"
+        ],
+        [
+          "DISPUTE_FORUM_MISMATCH",
+          "c2"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B11-038",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B11-049",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h11T-003",
+      "missed": [
+        [
+          "COC_TRANSITION",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B11-047",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h11T-010",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B12-001",
+      "missed": [
+        [
+          "TERM_NOTICE_MISMATCH",
+          "c2"
+        ]
+      ],
+      "extra": [
+        [
+          "COC_NOTICE",
+          "c2"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B12-016",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h11T-007",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [
+        [
+          "COC_REORG",
+          "c1"
+        ]
+      ],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B12-023",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h11T-013",
+      "missed": [],
+      "extra": [
+        [
+          "COC_TRIGGER",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B12-025",
+      "missed": [
+        [
+          "TERM_NOTICE_MISMATCH",
+          "c1"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B12-041",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h11T-024",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h11T-032",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h11T-030",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B12-047",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B12-049",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B12-043",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B12-050",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B13-001",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B13-008",
+      "missed": [
+        [
+          "INDEMNITY_CONTROL_CONFLICT",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h11T-044",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h11T-050",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h11T-041",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h11T-043",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B13-009",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h11T-040",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h12T-001",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h12T-003",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h12T-004",
+      "missed": [
+        [
+          "CONF_IP_RIGHTS_MISMATCH",
+          "c2"
+        ]
+      ],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h12T-005",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B13-010",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h12T-015",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h12T-012",
+      "missed": [],
+      "extra": [
+        [
+          "RESTRICTION_SCOPE_MISMATCH",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h12T-013",
+      "missed": [],
+      "extra": [
+        [
+          "RESTRICTION_EXCEPTION_CONFLICT",
+          "c1"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h12T-017",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h12T-022",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B13-018",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B13-022",
+      "missed": [],
+      "extra": [
+        [
+          "RESTRICTION_EXCEPTION_CONFLICT",
+          "c1"
+        ],
+        [
+          "RESTRICTION_EXCEPTION_CONFLICT",
+          "c2"
+        ]
+      ],
+      "unsupported": [],
+      "wrong_evidence": [
+        [
+          "CONF_IP_SURVIVAL_CONFLICT",
+          "c2"
+        ]
+      ],
+      "execution_status": "completed"
+    },
+    {
+      "id": "B13-028",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h13T-001",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h13T-007",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    },
+    {
+      "id": "A-h13T-004",
+      "missed": [],
+      "extra": [],
+      "unsupported": [],
+      "wrong_evidence": [],
+      "execution_status": "completed"
+    }
+  ],
+  "by_primary_basis": {
+    "brief": {
+      "tp": 109,
+      "fp": 32,
+      "fn": 51,
+      "positive_support": 160,
+      "unsupported_positives": 0,
+      "grounded_tp": 108,
+      "wrong_evidence": 1,
+      "sourced_positive_support": 0,
+      "source_matched_tp": 0,
+      "wrong_authority": 0,
+      "cases": 160,
+      "exact_cases": 98,
+      "annotated_decisions": 198,
+      "answered_decisions": 198,
+      "all_defects_found": 77,
+      "all_defects_grounded": 77,
+      "faulty_cases": 125,
+      "clean_cases": 21,
+      "clean_false_alarms": 0,
+      "context_cases": 14,
+      "context_overreach": 1,
+      "context_negative_overreach": 1,
+      "context_correct": 13,
+      "execution_errors": 0,
+      "error_decisions": 0,
+      "unsupported_decisions": 0,
+      "abstentions": 532,
+      "precision": 0.7730496453900709,
+      "recall": 0.68125,
+      "f1": 0.7242524916943521,
+      "exact_case_accuracy": 0.6125,
+      "clean_false_alarm_rate": 0.0,
+      "context_overreach_rate": 0.07142857142857142,
+      "all_defects_found_rate": 0.616,
+      "decision_coverage": 1.0
+    },
+    "drafting": {
+      "tp": 40,
+      "fp": 20,
+      "fn": 27,
+      "positive_support": 67,
+      "unsupported_positives": 0,
+      "grounded_tp": 31,
+      "wrong_evidence": 9,
+      "sourced_positive_support": 0,
+      "source_matched_tp": 0,
+      "wrong_authority": 0,
+      "cases": 74,
+      "exact_cases": 35,
+      "annotated_decisions": 85,
+      "answered_decisions": 85,
+      "all_defects_found": 29,
+      "all_defects_grounded": 22,
+      "faulty_cases": 56,
+      "clean_cases": 12,
+      "clean_false_alarms": 0,
+      "context_cases": 6,
+      "context_overreach": 1,
+      "context_negative_overreach": 1,
+      "context_correct": 5,
+      "execution_errors": 0,
+      "error_decisions": 0,
+      "unsupported_decisions": 0,
+      "abstentions": 252,
+      "precision": 0.6666666666666666,
+      "recall": 0.5970149253731343,
+      "f1": 0.6299212598425197,
+      "exact_case_accuracy": 0.47297297297297297,
+      "clean_false_alarm_rate": 0.0,
+      "context_overreach_rate": 0.16666666666666666,
+      "all_defects_found_rate": 0.5178571428571429,
+      "decision_coverage": 1.0
+    },
+    "legal": {
+      "tp": 60,
+      "fp": 6,
+      "fn": 8,
+      "positive_support": 68,
+      "unsupported_positives": 0,
+      "grounded_tp": 59,
+      "wrong_evidence": 1,
+      "sourced_positive_support": 61,
+      "source_matched_tp": 54,
+      "wrong_authority": 0,
+      "cases": 66,
+      "exact_cases": 52,
+      "annotated_decisions": 73,
+      "answered_decisions": 73,
+      "all_defects_found": 53,
+      "all_defects_grounded": 52,
+      "faulty_cases": 61,
+      "clean_cases": 2,
+      "clean_false_alarms": 1,
+      "context_cases": 3,
+      "context_overreach": 1,
+      "context_negative_overreach": 1,
+      "context_correct": 2,
+      "execution_errors": 0,
+      "error_decisions": 0,
+      "unsupported_decisions": 0,
+      "abstentions": 85,
+      "precision": 0.9090909090909091,
+      "recall": 0.8823529411764706,
+      "f1": 0.8955223880597015,
+      "exact_case_accuracy": 0.7878787878787878,
+      "clean_false_alarm_rate": 0.5,
+      "context_overreach_rate": 0.3333333333333333,
+      "all_defects_found_rate": 0.8688524590163934,
+      "decision_coverage": 1.0
+    }
+  },
+  "repaired_pairs": {
+    "pairs": 14,
+    "correct": 4,
+    "accuracy": 0.2857142857142857,
+    "details": [
+      {
+        "faulty_ids": [
+          "B-0112",
+          "B-0288"
+        ],
+        "clean_id": "B-0322",
+        "correct": true
+      },
+      {
+        "faulty_ids": [
+          "B-0201",
+          "B09-001"
+        ],
+        "clean_id": "B-0224",
+        "correct": false
+      },
+      {
+        "faulty_ids": [
+          "B-0203",
+          "B09-003"
+        ],
+        "clean_id": "B-0226",
+        "correct": false
+      },
+      {
+        "faulty_ids": [
+          "A-3001",
+          "A-h11T-007"
+        ],
+        "clean_id": "A-3041",
+        "correct": false
+      },
+      {
+        "faulty_ids": [
+          "B-0265",
+          "B-t08F-026"
+        ],
+        "clean_id": "B-t08F-042",
+        "correct": true
+      },
+      {
+        "faulty_ids": [
+          "B-0290",
+          "B09-037"
+        ],
+        "clean_id": "B09-042",
+        "correct": false
+      },
+      {
+        "faulty_ids": [
+          "B-0539",
+          "B10-018"
+        ],
+        "clean_id": "B-0545",
+        "correct": false
+      },
+      {
+        "faulty_ids": [
+          "B-0609",
+          "B-0610"
+        ],
+        "clean_id": "B-0643",
+        "correct": false
+      },
+      {
+        "faulty_ids": [
+          "B-t07F-018"
+        ],
+        "clean_id": "B-t07F-041",
+        "correct": false
+      },
+      {
+        "faulty_ids": [
+          "B-t07F-028"
+        ],
+        "clean_id": "B-t07F-043",
+        "correct": false
+      },
+      {
+        "faulty_ids": [
+          "A-h07T-009",
+          "A-h10T-022"
+        ],
+        "clean_id": "A-h10T-041",
+        "correct": false
+      },
+      {
+        "faulty_ids": [
+          "A-h07T-007",
+          "A-h10T-037"
+        ],
+        "clean_id": "A-h10T-046",
+        "correct": false
+      },
+      {
+        "faulty_ids": [
+          "A-h07T-038"
+        ],
+        "clean_id": "A-h07T-042",
+        "correct": true
+      },
+      {
+        "faulty_ids": [
+          "A-h07T-039"
+        ],
+        "clean_id": "A-h07T-043",
+        "correct": true
+      }
+    ]
+  },
+  "classification": "Not scored as defect detection",
+  "legal_application": "See legal rule IDs; source-backed synthetic labels, not lawyer certification"
+}

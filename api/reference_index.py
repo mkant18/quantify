@@ -173,6 +173,9 @@ class IndexCache:
         if not path or len(expected_digest or "") != 64:
             raise ValueError("reference_index_unconfigured")
         identity = (path, expected_digest, source)
+        # The lock guards only the cheap hit check and the final swap; the slow file read, digest, np.load and
+        # validation run unlocked so a cold load never blocks concurrent hits. Two racing cold loads of the same
+        # identity both validate the same bytes, so the duplicate work is harmless and the last store wins.
         with self.lock:
             if identity in self.slots:
                 self.slots.move_to_end(identity)

@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "floor_sim": 0.4,
+  "min_sim": 0.6,
+  "calibration_source": "decision-19-and-39-baseline",
+  "notes": "Baseline wording-family cosine similarity thresholds loaded by pipeline/link/patterns.py."
+}

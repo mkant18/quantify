@@ -3,21 +3,31 @@ import functools
 import hashlib
 import hmac
 import logging
+import json
 import os
+import queue
+import re
+import threading
 import traceback
+import types
 import uuid
+from pathlib import PurePath
 from typing import Literal
 
+import psycopg
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
-from fastapi.responses import JSONResponse, PlainTextResponse
+from fastapi.responses import JSONResponse, PlainTextResponse, StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, model_validator
+from starlette.concurrency import run_in_threadpool
 
-from pipeline import spend, trace
+from pipeline import config, spend, trace
+from pipeline.models.embed import OPENROUTER_EMBED_MODEL
 from pipeline.defects import DefectDetector, DefectInput
 
-from . import plain
-from .repo import AnalyzeAdmissionError, ModelUnavailable, _format_flag, _reference_result, get_repo, meaningful_segment, openrouter_embed_model
+from . import plain, review_orchestrator
+from .repo import (AnalyzeAdmissionError, ModelUnavailable, _format_flag, _reference_result, failure_reason, get_repo,
+                   meaningful_segment)
 
 _extra_origins = [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()]
 app = FastAPI(title="Quantify demo API")
@@ -68,6 +78,26 @@ def _model_unavailable(request: Request, exc: ModelUnavailable):
     content = {"detail": "A clause-type model is unavailable, so no type was guessed. Please try again later."}
     content.update({k: getattr(exc, k) for k in ("run_id", "plain", "spend", "retrieval_status") if hasattr(exc, k)})
     return JSONResponse(status_code=503, content=content)
+
+
+_DB_ERRORS = (psycopg.OperationalError, psycopg.InterfaceError)
+
+
+@app.exception_handler(psycopg.OperationalError)
+@app.exception_handler(psycopg.InterfaceError)
+def _db_offline(request: Request, exc: Exception):
+    """A Postgres connection lost mid-request: a structured 503 naming the reason, never a DSN, credential or traceback."""
+    run_id = getattr(exc, "quantify_run_id", None)
+    logging.getLogger(__name__).warning("database unavailable (%s) on %s (run %s)", type(exc).__name__, request.url.path, run_id)
+    content = {"detail": "The database is temporarily unavailable.", "reason": "db_offline", "run_id": run_id,
+               "plain": plain.render_diagnostic({"reason": "db_offline"})}
+    for key in ("spend", "trace"):
+        value = getattr(exc, f"quantify_{key}", None)
+        if value is not None:
+            content[key] = value
+    return JSONResponse(status_code=503, content=content, headers={"X-Run-Id": run_id} if run_id else None)
+
+
 _repo = None
 _defect_detector = None
 
@@ -143,18 +173,48 @@ class EditIn(BaseModel):
         return self
 
 
+def _db_health(r) -> dict:
+    """Database status for /health: never raises, never carries a DSN or exception text."""
+    out = {"connected": False, "repo": r.name, "counts": {}}
+    conn = getattr(r, "conn", None)
+    if conn is None:
+        return out
+    try:
+        conn.execute("SELECT 1").fetchone()
+        out["connected"] = True
+        stats = (r._corpus_stats().get("counts") or {})
+        patterns, traces = conn.execute("SELECT (SELECT count(*) FROM clause_pattern WHERE version = %s), (SELECT count(*) FROM run_trace)",
+                                        (r.version,)).fetchone()
+        out["counts"] = {"contracts": stats.get("contracts"), "clauses": stats.get("clauses"), "disputes": stats.get("disputes"),
+                         "patterns": patterns, "run_traces": traces}
+    except psycopg.Error as exc:
+        logging.getLogger(__name__).warning("health database check failed: %s", type(exc).__name__)
+        out["error"] = "db_offline" if not out["connected"] else "counts_unavailable"
+    return out
+
+
 @app.get("/health")
 def health():
     from pipeline.link import patterns
+    r = repo()
     embed_api = bool(os.getenv("EMBED_API_URL"))
-    hosted = openrouter_embed_model()
-    declared = os.getenv("EMBED_MODEL", "alibaba/qwen3-embedding-0.6b") if embed_api else hosted
-    embeddings = f"hosted ({declared})" if declared else "local or keyword fallback"
+    hosted = bool(embed_api or config.key("OPENROUTER_API_KEY"))
+    or_model = os.getenv("OPENROUTER_EMBED_MODEL") or OPENROUTER_EMBED_MODEL
+    declared = os.getenv("EMBED_MODEL", "alibaba/qwen3-embedding-0.6b") if embed_api else (or_model if hosted else None)
+    embeddings = f"hosted ({declared})" if hosted and declared else "hosted" if hosted else "local or keyword fallback"
     if declared and not patterns.corpus_compatible_model(declared):
         embeddings += f"; not compatible with the stored vectors ({patterns.corpus_model()})"
-    return {"status": "ok", "repo": repo().name, "write_gated": bool(os.getenv("REVIEW_WRITE_TOKEN") or os.getenv("VERCEL")),
+    return {"status": "ok", "repo": r.name, "write_gated": bool(os.getenv("REVIEW_WRITE_TOKEN") or os.getenv("VERCEL")),
             "type_model": _type_model_check(),
-            "embeddings": embeddings}
+            "embeddings": embeddings,
+            "runtime_mode": review_orchestrator.RUNTIME_MODE,
+            "roadmap": dict(review_orchestrator.ROADMAP),
+            "providers": {
+                "openrouter": {"configured": bool(config.key("OPENROUTER_API_KEY")), "embed_model": or_model,
+                               "rerank_model": "cohere/rerank-5-fast"},
+                "typesafe": {"configured": bool(config.key("TYPESAFE_API_KEY")), "model": os.getenv("JEV_MODEL", "jev-1.14.0")}},
+            "db": _db_health(r),
+            "spend": spend.budget_headroom(getattr(r, "spend_ledger", None))}
 
 
 _CANARY = "In no event shall either party's aggregate liability exceed the fees paid in the twelve months preceding the claim."
@@ -200,27 +260,60 @@ def _render(record) -> dict:
         return {"run": None, "clauses": []}
 
 
-def _metered(route: str, fn, body: ScoreIn):
-    """Run fn inside a spend run, log its paid calls and its trace (even when fn fails) and attach cost, trace and plain text."""
+class _DefectRunLedger(spend.Ledger):
+    """Run-level pass-through ledger for `/defects` and `/review` when Postgres accounting is absent.
+
+    Paid defect calls remain hard-capped by BudgetTransport's persistent SQLite ledger; any non-defect
+    paid call is still refused cleanly without a Postgres ledger."""
+
+    def __init__(self):
+        super().__init__(connect=lambda: None)
+
+    def over_limit(self) -> bool:
+        return False
+
+    def has_unconfirmed(self) -> bool:
+        return False
+
+    def reserve(self, attempt: spend.Attempt) -> bool:
+        return attempt.stage in ("jev", "kev", "kev-local")
+
+    def settle(self, attempt: spend.Attempt, receipt: spend.Receipt) -> spend.Receipt:
+        return receipt
+
+
+def _metered(route: str, fn, body):
+    """Run fn inside a spend run, log its paid calls and its trace (even when fn fails) and attach cost, trace and plain text.
+
+    The finished trace goes to the repo (`run_trace`) and always to the in-memory `RECENT_RUNS`, so `/runs/{id}` finds it for
+    every outcome. A lost database is recorded as a `db_offline` diagnostic and its run id, spend and trace travel on the
+    exception to the 503 handler; an unconfigured defect backend becomes a structured 503 here."""
     r = repo()
     record = None
     summary = None
     model_unavailable = None
+    db_error = None
     rejection = None
+    unavailable = None
     outcome = "ok"
-    with spend.run(route, ledger=getattr(r, "spend_ledger", None)) as run:
+    ledger = getattr(r, "spend_ledger", None)
+    if ledger is None and route in ("/defects", "/review", "/review/stream"):
+        ledger = _DefectRunLedger()
+    with spend.run(route, ledger=ledger) as run:
         try:
             try:
                 ctx = r.trace_context()
-            except Exception:  # the trace header must never fail a request
+            except Exception as exc:  # the trace header must never fail a request
+                trace.diagnostic("trace_context", failure_reason(exc)[0], detail_class=type(exc).__name__)
                 ctx = {}
             trace.set_run(input={"chars": len(body.text), "sha256": hashlib.sha256(body.text.encode("utf-8")).hexdigest()},
-                          contract={"id": str(body.contract_id) if body.contract_id else None, "part": body.part, "parts": body.parts}, **ctx)
+                          contract={"id": str(getattr(body, "contract_id", None)) if getattr(body, "contract_id", None) else None,
+                                    "part": getattr(body, "part", None), "parts": getattr(body, "parts", None)}, **ctx)
             out = fn()
             try:
                 trace.set_run(**r.trace_context())  # include models and estimates loaded by this cold run
-            except Exception:
-                pass
+            except Exception as exc:
+                trace.diagnostic("trace_context", failure_reason(exc)[0], detail_class=type(exc).__name__)
         except AnalyzeAdmissionError as exc:
             outcome = "error"
             rejection = {"reason": exc.reason, "meaningful_clauses": exc.count, "limit": exc.limit, "clauses_checked": 0}
@@ -233,6 +326,23 @@ def _metered(route: str, fn, body: ScoreIn):
                 trace.fail("unknown", exc)  # class names only, never the message
             model_unavailable = exc
             raise
+        except _DB_ERRORS as exc:
+            outcome = "error"
+            trace.diagnostic("db", "db_offline", detail_class=type(exc).__name__)
+            if run.trace.error is None:
+                trace.fail("db", exc)
+            exc.quantify_run_id = run.id
+            db_error = exc
+            raise
+        except HTTPException as exc:
+            outcome = "error"
+            if route == "/defects" and exc.status_code == 503:  # defect backend unconfigured: a structured 503 with the run attached
+                code = review_orchestrator.defect_config_reason(str(exc.detail))
+                trace.diagnostic("defects", code, detail_class=type(exc).__name__, status_code=503, recoverable=False)
+                unavailable = (code, exc.detail)
+            else:
+                exc.quantify_run_id = run.id
+                raise
         except BaseException as exc:
             exc.quantify_run_id = run.id
             outcome = "error"
@@ -247,10 +357,16 @@ def _metered(route: str, fn, body: ScoreIn):
                     model_unavailable.retrieval_status = {
                         "result": "none", "coverage": "unavailable", "reasons": ["model_unavailable"],
                     }
+            if db_error is not None:
+                db_error.quantify_spend, db_error.quantify_trace = summary, record
             try:
                 r.log_trace(record)
-            except Exception:  # a repo double without log_trace, or a failed write: the answer still goes out
-                pass
+            except Exception as exc:  # a repo double without log_trace, or a failed write: the answer still goes out
+                logging.getLogger(__name__).warning("trace write failed (run %s): %s", record["run_id"], type(exc).__name__)
+            try:
+                trace.RECENT_RUNS.record(record)  # one entry per run id: PgRepo.log_trace's write recorded it already
+            except Exception as exc:
+                logging.getLogger(__name__).warning("recent-runs record failed (run %s): %s", record["run_id"], type(exc).__name__)
     if rejection is not None:
         return JSONResponse(status_code=413, content={
             "detail": "This request has too many clauses to check.",
@@ -259,6 +375,12 @@ def _metered(route: str, fn, body: ScoreIn):
             "plain": _render(record)["run"],
             "spend": summary,
             "trace": record,
+        })
+    if unavailable is not None:
+        code, detail = unavailable
+        return JSONResponse(status_code=503, headers={"X-Run-Id": record["run_id"]}, content={
+            "detail": detail, "reason": code, "run_id": record["run_id"], "plain": plain.render_diagnostic({"reason": code}),
+            "spend": summary, "trace": record,
         })
     if isinstance(out, dict):
         if route == "/score":
@@ -271,6 +393,8 @@ def _metered(route: str, fn, body: ScoreIn):
         out["spend"] = summary
         rendered = _render(record)
         out["trace"], out["plain_run"] = record, rendered["run"]
+        if route in ("/review", "/review/stream", "/defects"):
+            out["run_id"] = record["run_id"]
         by_pos = {c["position"]: p for c, p in zip(record["clauses"], rendered["clauses"])}
         if route == "/score":
             out["plain"] = rendered["clauses"][0] if rendered["clauses"] else None
@@ -301,7 +425,9 @@ def _score(text: str):
         flag = _format_flag(f) if f else {
             "matched": False, "message": "No known clause pattern matched this text closely enough."}
         if "retrieval_status" not in flag:
-            flag.update(r.search_precedents(text, clause_type=((f or {}).get("encoder_classification") or {}).get("label")))
+            # `match` already typed the clause (a missing label means it abstained): do not run Legal-BERT a second time.
+            flag.update(r.search_precedents(text, clause_type=((f or {}).get("encoder_classification") or {}).get("label"),
+                                            clause_type_resolved=f is not None))
         return flag
 
 
@@ -320,14 +446,20 @@ def specialists(body: ScoreIn, user=Depends(current_user)):
     return _metered("/specialists", lambda: repo().specialists(body.text), body)
 
 
-@app.post("/defects")
-def defects(body: DefectInput, user=Depends(current_user)):
+def _defects(body: DefectInput) -> dict:
     try:
         result = defect_detector().analyze(body)
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
-    # Raw typed answers remain in evaluation artifacts, not the product response.
-    return {k: v for k, v in result.items() if k != "raw"}
+    review_orchestrator.trace_defect_result(result)  # ids, counts and statuses only: no contract text
+    out = {k: v for k, v in result.items() if k != "raw"}  # raw typed answers remain in evaluation artifacts, not the product response
+    out["defect_budget"] = spend.sqlite_budget_status()
+    return out
+
+
+@app.post("/defects")
+def defects(body: DefectInput, user=Depends(current_user)):
+    return _metered("/defects", lambda: _defects(body), body)
 
 
 @app.get("/patterns")
@@ -343,6 +475,177 @@ def pattern_detail(pattern_id: str, user=Depends(current_user)):
     return detail
 
 
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024
+_MULTIPART_OVERHEAD = 64 * 1024  # boundaries and part headers around the file
+
+
+class ParseJsonIn(BaseModel):
+    text: str
+    filename: str | None = None
+
+
+class ReviewIn(BaseModel):
+    text: str = Field(min_length=1, max_length=200_000)
+    filename: str | None = None
+    brief: str = ""
+    client_side: Literal["buyer", "seller", "customer", "vendor", "licensor", "licensee", "neutral"] | str = "buyer"
+    jurisdiction: str = "NY"
+    facts: dict = Field(default_factory=dict)
+    include_synthetic_risk: bool = False  # Decision 47: invented outcome statistics are opt-in
+    include_precedents: bool = True
+    include_defects: bool = True
+
+
+async def _read_capped(request: Request, limit: int) -> bytes:
+    declared = request.headers.get("content-length")
+    if declared and declared.isdigit() and int(declared) > limit:
+        raise HTTPException(413, "File exceeds 10 MiB limit")
+    chunks, size = [], 0
+    async for chunk in request.stream():
+        size += len(chunk)
+        if size > limit:
+            raise HTTPException(413, "File exceeds 10 MiB limit")
+        chunks.append(chunk)
+    return b"".join(chunks)
+
+
+def _multipart_file(body: bytes, content_type: str) -> tuple[str, bytes] | None:
+    """The `file` part of a multipart/form-data body as (filename, bytes); None when absent. python-multipart is not installed."""
+    m = re.search(r'boundary=(?:"([^"]+)"|([^;\s]+))', content_type, re.I)
+    if not m:
+        raise HTTPException(422, "multipart body has no boundary")
+    delimiter = b"--" + (m.group(1) or m.group(2)).encode("latin-1")
+    for part in body.split(delimiter)[1:]:
+        if part.startswith(b"--"):
+            break  # closing delimiter
+        head, sep, payload = part.lstrip(b"\r\n").partition(b"\r\n\r\n")
+        if not sep:
+            continue
+        headers = head.decode("utf-8", "replace")
+        name = re.search(r'\bname="([^"]*)"', headers)
+        if not name or name.group(1) != "file":
+            continue
+        filename = re.search(r'\bfilename="([^"]*)"', headers)
+        return PurePath((filename.group(1) if filename else "").replace("\\", "/")).name, payload.removesuffix(b"\r\n")
+    return None
+
+
+@app.post("/parse")
+async def parse_document(request: Request, user=Depends(current_user)):
+    """Parse a contract (.docx, .pdf, .txt, .md, .html) into text, clauses and definitions. Multipart `file` or JSON {text, filename}."""
+    from pipeline.extract.parse import SUPPORTED_EXTENSIONS, parse_bytes
+    content_type = request.headers.get("content-type", "")
+    body = await _read_capped(request, MAX_UPLOAD_BYTES + _MULTIPART_OVERHEAD)
+    if content_type.lower().startswith("multipart/form-data"):
+        found = _multipart_file(body, content_type)
+        if found is None:
+            raise HTTPException(422, "multipart body needs a `file` part")
+        filename, data = found
+    elif content_type.lower().startswith("application/json"):
+        try:
+            payload = ParseJsonIn.model_validate(json.loads(body or b"null"))
+        except (ValueError, UnicodeDecodeError) as exc:
+            raise HTTPException(422, "JSON body needs {\"text\": str, \"filename\": str?}") from exc
+        filename, data = payload.filename or "document.txt", payload.text.encode("utf-8")
+    else:
+        raise HTTPException(415, "Unsupported content type: send multipart/form-data with a file, or JSON {text, filename}")
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise HTTPException(413, "File exceeds 10 MiB limit")
+    if PurePath(filename).suffix.lower() not in SUPPORTED_EXTENSIONS:
+        raise HTTPException(415, "Unsupported file extension")
+    try:
+        parsed = await run_in_threadpool(parse_bytes, data, filename)
+    except Exception as exc:  # unreadable or corrupt file: class name only, never document text
+        raise HTTPException(422, f"Could not read document ({type(exc).__name__})") from exc
+    if not parsed["text"].strip() or not parsed["clauses"]:
+        raise HTTPException(422, "Document contains no text")
+    return {**{k: parsed[k] for k in ("text", "clauses", "definitions", "parser", "warnings")}, "clause_count": len(parsed["clauses"])}
+
+
+def _review_meter(body: ReviewIn):
+    return types.SimpleNamespace(text=body.text, contract_id=None, part=None, parts=None)
+
+
+@app.post("/review")
+def review_document(body: ReviewIn, user=Depends(current_user)):
+    """Deterministic one-shot review: clauses, wording diagnostics, precedents and (when configured) defects."""
+    if not body.text.strip():
+        raise HTTPException(422, "Document contains no text")
+    return _metered("/review", lambda: review_orchestrator.run_review(body, repo(), defect_detector), _review_meter(body))
+
+
+def _sse(event: str, data) -> str:
+    return f"event: {event}\ndata: {json.dumps(data, separators=(',', ':'), default=str)}\n\n"
+
+
+_STREAM_ERRORS = {ModelUnavailable: "A clause-type model is unavailable, so no type was guessed. Please try again later.",
+                  psycopg.OperationalError: "The database is temporarily unavailable.",
+                  psycopg.InterfaceError: "The database is temporarily unavailable."}
+
+
+def _stream_error(exc: BaseException) -> dict:
+    """The `error` event for a failure inside the stream: a reason code, a fixed message and run facts, never text from the exception."""
+    reason, _ = failure_reason(exc)
+    if isinstance(exc, _DB_ERRORS):
+        reason = "db_offline"
+    elif isinstance(exc, ValueError):
+        pass
+    else:
+        logging.getLogger(__name__).error("Unhandled %s in review stream\n%s", type(exc).__name__, "".join(traceback.format_tb(exc.__traceback__)))
+    detail = next((msg for cls, msg in _STREAM_ERRORS.items() if isinstance(exc, cls)),
+                  "Document contains no text" if isinstance(exc, ValueError) else "The review could not be completed.")
+    run_id = getattr(exc, "quantify_run_id", None) or getattr(exc, "run_id", None)
+    return {"reason": reason, "detail": detail, "run_id": run_id, "plain": plain.render_diagnostic({"reason": reason}),
+            "spend": getattr(exc, "quantify_spend", None) or getattr(exc, "spend", None)}
+
+
+@app.post("/review/stream")
+def review_stream(body: ReviewIn, user=Depends(current_user)):
+    """The same review as `POST /review`, as server-sent events: `stage` per transition, `warning` per new warning, then `complete`
+    (the review result plus run_id, spend, trace and plain_run) or `error`. The review runs in one worker thread inside `_metered`,
+    which closes the run and stores the trace in a `finally`, so `GET /runs/{id}` finds the run whether it finished or failed and
+    even when the client has gone away. The generator only drains a queue (each `next()` of a sync generator may run in a different
+    thread context, so the spend run cannot live there)."""
+    if not body.text.strip():
+        raise HTTPException(422, "Document contains no text")
+    events: queue.Queue = queue.Queue()
+
+    def work():
+        try:
+            out = _metered("/review/stream", lambda: review_orchestrator.run_review(
+                body, repo(), defect_detector, on_stage=lambda event: events.put(("stage", event))), _review_meter(body))
+            if isinstance(out, JSONResponse):  # admission rejection: a structured answer, not a result
+                events.put(("error", {**json.loads(out.body), "status": out.status_code}))
+            else:
+                events.put(("complete", out))
+        except BaseException as exc:  # reported as an error event; the run itself is already finalized by _metered
+            events.put(("error", _stream_error(exc)))
+        finally:
+            events.put(None)
+
+    threading.Thread(target=work, name="review-stream", daemon=True).start()
+
+    def frames():
+        sent = 0
+        while True:
+            try:
+                item = events.get(timeout=15)
+            except queue.Empty:
+                yield ": keepalive\n\n"  # keeps proxies from closing a quiet connection during a slow stage
+                continue
+            if item is None:
+                return
+            kind, data = item
+            warnings = (data.get("warnings") if isinstance(data, dict) else None) or []
+            for message in warnings[sent:]:
+                yield _sse("warning", {"stage": data.get("stage") if kind == "stage" else "complete", "message": message})
+            sent = max(sent, len(warnings))
+            yield _sse(kind, data)
+
+    return StreamingResponse(frames(), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
 @app.get("/review")
 def review(
     status: Literal["proposed", "approved", "rejected", "edited", "all"] = Query("proposed"),
@@ -354,6 +657,37 @@ def review(
 @app.get("/review/summary")
 def review_summary(user=Depends(current_user)):
     return repo().review_summary()
+
+
+@app.get("/runs")
+def runs(limit: int = Query(50, ge=1, le=50), user=Depends(current_user)):
+    """Newest finished runs (compact rows, no contract text): stored traces merged with this instance's recent runs."""
+    r = repo()
+    recent = trace.RECENT_RUNS.list_recent(limit)
+    stored, source = [], "memory"
+    if hasattr(r, "conn"):
+        try:
+            stored, source = trace.read_recent(r.conn, limit), "postgres"
+        except psycopg.Error as exc:  # offline or no run_trace table: the in-memory runs still answer
+            logging.getLogger(__name__).warning("run history unavailable: %s", type(exc).__name__)
+    merged = {row["run_id"]: row for row in [*recent, *stored]}  # stored rows win: they carry the database timestamp
+    rows = sorted(merged.values(), key=lambda row: row.get("timestamp") or "", reverse=True)[:limit]
+    return {"runs": rows, "source": source, "count": len(rows)}
+
+
+@app.get("/runs/{run_id}")
+def run_detail(run_id: str, user=Depends(current_user)):
+    r = repo()
+    rec = None
+    if hasattr(r, "conn"):
+        try:
+            rec = trace.read_run(r.conn, run_id)
+        except psycopg.Error as exc:
+            logging.getLogger(__name__).warning("run lookup unavailable: %s", type(exc).__name__)
+    rec = rec or trace.RECENT_RUNS.get(run_id)
+    if rec is None:
+        raise HTTPException(404, "run not found")
+    return {"run_id": run_id, "trace": rec, "plain": _render(rec), "spend": rec.get("spend"), "diagnostics": rec.get("diagnostics") or []}
 
 
 def _act(id: int, status: str, edit: dict | None = None):

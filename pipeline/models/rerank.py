@@ -1,4 +1,6 @@
-"""Cross-encoder rerankers. score(query, docs) -> np.ndarray, higher = more relevant. Missing weights/key -> BackendUnavailable."""
+"""Rerankers. score(query, docs) -> np.ndarray, higher = more relevant. Missing weights/key -> BackendUnavailable.
+Production path is hosted (OpenRouter cohere/rerank-5-fast, 32K context); the local cross-encoders import torch/transformers lazily
+inside their constructors (Decision 48: roadmap Local-Only Edition), never at module import."""
 from __future__ import annotations
 
 import os
@@ -6,13 +8,14 @@ import os
 import numpy as np
 
 from pipeline import config
-from pipeline.models.embed import _cached
+from pipeline.models.embed import ProviderRequestError, UnknownBackend, _cached, _indexed, openrouter_post
 from pipeline.models.interfaces import BackendUnavailable
 from pipeline.models.qwen_reranker_config import BODY, INSTRUCTION, PREFIX as _PREFIX, REPO as QWEN, SUFFIX as _SUFFIX
 
 BGE = "BAAI/bge-reranker-v2-m3"
 OPENROUTER_RERANK_URL = "https://openrouter.ai/api/v1/rerank"
-OPENROUTER_RERANK_MODEL_DEFAULT = "cohere/rerank-5-fast"  # override with OPENROUTER_RERANK_MODEL in .env
+OPENROUTER_RERANK_MODEL = "cohere/rerank-5-fast"  # override with OPENROUTER_RERANK_MODEL in .env
+OPENROUTER_RERANK_MODEL_DEFAULT = OPENROUTER_RERANK_MODEL  # the name the retrieval layer and its tests use
 # api.reference_index.RERANKER_REMOTE_WAIT_S stops waiting for this call after 20 s. httpx's timeout is
 # per operation (connect/read/write/pool) and a read timeout restarts on every chunk, so this bounds no wall
 # clock: the wait, not this value, is what bounds the caller. A test pins this budget at or below the wait.
@@ -27,17 +30,6 @@ def p_yes(yes: np.ndarray, no: np.ndarray) -> np.ndarray:
     """softmax over the (no, yes) logits, as the card does. tanh form of the sigmoid: never overflows np.exp."""
     diff = np.asarray(yes, dtype=np.float64) - np.asarray(no, dtype=np.float64)
     return 0.5 * (1.0 + np.tanh(0.5 * diff))
-
-
-def _aligned_by_index(results, n: int, what: str) -> np.ndarray:
-    """Scores ordered by document position, validating strict 0..n-1 index coverage."""
-    idx = [e["index"] for e in results]
-    if sorted(idx) != list(range(n)):
-        raise ValueError(f"{what}: response indices must cover 0..{n - 1} exactly, got {idx}")
-    out = np.zeros(n, dtype=np.float32)
-    for e in results:
-        out[e["index"]] = e["relevance_score"]
-    return out
 
 
 def _need(repo: str):
@@ -138,45 +130,6 @@ def _check_yes_no(tok, yes, no):
         raise BackendUnavailable("Qwen yes and no must be distinct single tokens")
 
 
-class OpenRouterReranker:
-    """OpenRouter rerank endpoint ({"results": [{"index", "relevance_score"}]}); needs OPENROUTER_API_KEY."""
-
-    def __init__(self, name: str = "openrouter", *, model: str | None = None):
-        self.key = config.key("OPENROUTER_API_KEY")
-        if not self.key:
-            raise BackendUnavailable("OPENROUTER_API_KEY not set in .env")
-        self.name = name
-        self.model = model or os.getenv("OPENROUTER_RERANK_MODEL") or OPENROUTER_RERANK_MODEL_DEFAULT
-
-    def _scores(self, query, docs):
-        import httpx
-        from pipeline import spend
-        docs = list(docs)
-        payload = {"model": self.model, "query": query, "documents": docs}
-        try:  # http_attempt admits against the monthly cap and settles the receipt, like every other paid backend
-            r, body = spend.http_attempt("openrouter", self.model,
-                                         lambda: httpx.post(OPENROUTER_RERANK_URL,
-                                                            headers={"Authorization": f"Bearer {self.key}"},
-                                                            json=payload, timeout=OPENROUTER_RERANK_TIMEOUT_S),
-                                         stage="reference_reranker")
-        except httpx.HTTPError as e:
-            raise BackendUnavailable(f"openrouter rerank request failed: {e}") from e
-        if r.status_code != 200:  # 402 (credits), 404 (unknown model), 429 (rate limit): skip this backend
-            err = BackendUnavailable(f"openrouter rerank HTTP {r.status_code}: {r.text[:200]}")
-            err.status_code = r.status_code
-            raise err
-        if not isinstance(body, dict) or not isinstance(body.get("results"), list):
-            raise BackendUnavailable("openrouter rerank: response has no results list")
-        return _aligned_by_index(body["results"], len(docs), "openrouter rerank")
-
-    def score(self, query, docs):
-        return self._scores(query, docs)
-
-    def logits(self, query, docs):
-        """OpenRouter returns relevance only; no raw logits are exposed, so the same aligned scores serve both."""
-        return self._scores(query, docs)
-
-
 def qwen_last_token_margins(model, encoded, yes: int, no: int):
     import torch
 
@@ -192,9 +145,52 @@ class Kanon:
         raise BackendUnavailable("kanon-2-reranker HTTP call not implemented")
 
 
+
+
+class OpenRouterReranker:
+    """cohere/rerank-5-fast through OpenRouter. Scores are aligned 1:1 with the docs passed in; the response must cover 0..n-1 exactly."""
+
+    def __init__(self, name: str = "openrouter", *, model: str | None = None, timeout: float = OPENROUTER_RERANK_TIMEOUT_S):
+        k = config.key("OPENROUTER_API_KEY")
+        if not k:
+            raise BackendUnavailable("OPENROUTER_API_KEY not set in .env")
+        self.name, self.timeout, self.k = name, timeout, k
+        self.model = model or os.getenv("OPENROUTER_RERANK_MODEL") or OPENROUTER_RERANK_MODEL
+        self.last_meta: dict = {}
+
+    def score_with_meta(self, query, docs) -> dict:
+        docs = list(docs)
+        if not docs:
+            self.last_meta = {"scores": np.zeros((0,), dtype=np.float32), "margin": None, "model": self.model, "latency_ms": 0.0, "usage": {}}
+            return self.last_meta
+        body, latency = openrouter_post(OPENROUTER_RERANK_URL, {"model": self.model, "query": query, "documents": docs, "top_n": len(docs)},
+                                        self.k, timeout=self.timeout, what="openrouter rerank", stage="rerank")
+        items = _indexed(body.get("results"), len(docs), "openrouter rerank", "relevance_score")
+        raw = [it["relevance_score"] for it in items]
+        if any(isinstance(x, bool) or not isinstance(x, (int, float)) for x in raw):
+            raise ProviderRequestError("malformed_response", None, "openrouter rerank: relevance_score is not numeric")
+        scores = np.asarray(raw, dtype=np.float64)
+        if not np.all(np.isfinite(scores)):
+            raise ProviderRequestError("non_finite", None, "openrouter rerank: relevance_score has NaN/Inf")
+        top = np.sort(scores)[::-1]
+        usage = body.get("usage") if isinstance(body.get("usage"), dict) else {}
+        self.last_meta = {"scores": scores.astype(np.float32), "margin": float(top[0] - top[1]) if len(top) >= 2 else None,
+                          "model": self.model, "latency_ms": latency, "usage": dict(usage)}
+        return self.last_meta
+
+    def score(self, query, docs):
+        return self.score_with_meta(query, docs)["scores"]
+
+    def logits(self, query, docs):
+        """OpenRouter returns relevance only; no raw logits are exposed, so the same aligned scores serve both."""
+        return self.score(query, docs)
+
+
 REGISTRY = {"bge-reranker-v2-m3": BGEReranker, "qwen3-reranker-0.6b": QwenReranker, "kanon-2-reranker": Kanon,
-            "openrouter": OpenRouterReranker}
+            "openrouter": OpenRouterReranker, OPENROUTER_RERANK_MODEL: OpenRouterReranker}
 
 
 def get_reranker(name: str):
+    if name not in REGISTRY:
+        raise UnknownBackend(f"unknown reranker {name!r}; registered: {', '.join(sorted(REGISTRY))}")
     return REGISTRY[name](name)

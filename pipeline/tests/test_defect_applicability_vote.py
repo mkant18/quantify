@@ -1,4 +1,5 @@
-"""The applicability gate is asked APPLICABILITY_SAMPLES times and pooled, so one stray answer cannot flip a finding."""
+"""The applicability gate is asked once when confident and, when borderline, pooled with two extra samples in one
+call, so one stray answer cannot flip a finding."""
 import json
 import os
 import subprocess
@@ -8,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from pipeline import defects
-from pipeline.defects import DefectDetector, DefectInput, pooled
+from pipeline.defects import DefectDetector, DefectInput, gate_decision, mean_answer, pool
 
 LABELS = {"not_applicable", "insufficient_context", "assessable"}
 
@@ -27,25 +28,28 @@ def answer(pick, p=1.0):
     return {"choice": pick, "probabilities": {label: (p if label == pick else rest) for label in LABELS}}
 
 
+def gate(choice, na, ic, asm):
+    return {"choice": choice, "probabilities": {"not_applicable": na, "insufficient_context": ic, "assessable": asm}}
+
+
 class Client:
-    """Gives the applicability answers in `gate_script` in turn (one per applicability call); later stages say no defect."""
+    """Gate sample i is gate_script[i]: the first call's key 'q0' is sample 0 and a resample's 'q0#i' is sample i.
+    Defect questions answer 'no defect'. Records the key set of every client call in self.calls."""
     name = "fixture"
 
     def __init__(self, gate_script):
-        self.gate_script, self.gate_calls, self.calls = list(gate_script), 0, 0
+        self.gate_script, self.calls = list(gate_script), []
 
     def ask(self, state, questions):
-        self.calls += 1
+        self.calls.append(set(questions))
         out = {}
         for key, q in questions.items():
             if q["type"] == "noul":
                 out[key] = {"noul": .1}
             elif "assessable" in q["criteria"]:
-                out[key] = self.gate_script[self.gate_calls]
+                out[key] = self.gate_script[int(key.partition("#")[2] or 0)]
             else:
                 out[key] = answer(next(iter(q["criteria"])))
-        if any("assessable" in q.get("criteria", {}) for q in questions.values()):
-            self.gate_calls += 1
         return out
 
 
@@ -56,93 +60,68 @@ def run(registry, script):
     return client, result
 
 
-def test_gate_is_asked_once_per_sample(registry):
-    client, result = run(registry, [answer("not_applicable")] * defects.APPLICABILITY_SAMPLES)
-    assert client.gate_calls == defects.APPLICABILITY_SAMPLES
+def test_confident_gate_is_asked_once(registry):
+    client, result = run(registry, [answer("not_applicable")])
+    assert client.calls == [{"q0"}]
     stage = result["raw"][0]
-    assert stage["stage"] == "applicability" and len(stage["samples"]) == defects.APPLICABILITY_SAMPLES
-    assert result["applicability_samples"] == defects.APPLICABILITY_SAMPLES
+    assert len(stage["samples"]) == 1 and stage["answers"]["q0"]["samples_used"] == 1
+    assert result["applicability_samples"] == defects.APPLICABILITY_SAMPLES == 3
+    assert result["findings"][0]["status"] == "absent"
+
+
+def test_borderline_gate_gets_exactly_one_extra_call_and_the_pooled_decision(registry):
+    script = [gate("not_applicable", .55, .225, .225), gate("not_applicable", .9, .05, .05), gate("not_applicable", .9, .05, .05)]
+    client, result = run(registry, script)
+    assert client.calls == [{"q0"}, {"q0#1", "q0#2"}]
+    expected = gate_decision(mean_answer(script))
+    assert expected == "absent"
+    assert result["raw"][0]["answers"]["q0"]["decision"] == expected
     assert result["findings"][0]["status"] == "absent"
 
 
 def test_one_stray_sample_is_outvoted(registry):
-    # Two confident not_applicable answers and one insufficient_context: the finding stays absent.
-    script = [answer("not_applicable", .9), answer("insufficient_context", .9), answer("not_applicable", .9)]
+    # First sample is borderline (0.55); the resample brings one confident insufficient_context and one confident
+    # not_applicable. Mean P(not_applicable) is about 0.52, so the finding stays absent.
+    script = [gate("not_applicable", .55, .225, .225), gate("insufficient_context", .1, .8, .1), gate("not_applicable", .9, .05, .05)]
     _, result = run(registry, script)
+    gate_answer = result["raw"][0]["answers"]["q0"]
+    assert gate_answer["choice"] == "not_applicable" and gate_answer["decision"] == "absent"
     assert result["findings"][0]["status"] == "absent"
-    pooled_gate = result["raw"][0]["answers"]["q0"]
-    assert pooled_gate["choice"] == "not_applicable" and pooled_gate["votes"]["not_applicable"] == 2
 
 
 def test_pooled_probability_must_still_clear_the_threshold(registry):
-    # Split three ways: not_applicable wins on the mean but at 0.4, below 0.5, so the status is insufficient_context.
-    script = [answer("not_applicable", .6), answer("assessable", .6), answer("insufficient_context", .6)]
-    script[1]["probabilities"] = {"not_applicable": .3, "insufficient_context": .1, "assessable": .6}
-    script[2]["probabilities"] = {"not_applicable": .3, "insufficient_context": .6, "assessable": .1}
+    # Mean P(not_applicable) is 0.4 and is the top label, but it is below 0.5, so the status is insufficient_context.
+    script = [gate("not_applicable", .55, .225, .225), gate("assessable", .3, .1, .6), gate("insufficient_context", .35, .6, .05)]
     _, result = run(registry, script)
-    gate = result["raw"][0]["answers"]["q0"]
-    assert gate["choice"] == "not_applicable" and gate["probabilities"]["not_applicable"] == pytest.approx(.4)
+    gate_answer = result["raw"][0]["answers"]["q0"]
+    assert gate_answer["choice"] == "not_applicable"
+    assert gate_answer["probabilities"]["not_applicable"] == pytest.approx(.4)
     assert result["findings"][0]["status"] == "insufficient_context"
 
 
-def test_exact_tie_breaks_toward_insufficient_context():
-    a = {"choice": "not_applicable", "probabilities": {"not_applicable": .5, "insufficient_context": .5, "assessable": 0}}
-    b = {"choice": "insufficient_context", "probabilities": {"not_applicable": .5, "insufficient_context": .5, "assessable": 0}}
-    assert pooled([a, b], LABELS)["choice"] == "insufficient_context"
+def test_pool_decides_the_mean_of_a_majority(registry):
+    samples = [gate("not_applicable", .9, .05, .05), gate("not_applicable", .9, .05, .05), gate("insufficient_context", .05, .9, .05)]
+    out = pool(samples, gate_decision, "insufficient_context")
+    assert out.decision == "absent" and out.samples_used == 3
+    assert pool(list(reversed(samples)), gate_decision, "insufficient_context") == out
 
 
-def test_majority_breaks_a_tie_in_mean_probability():
-    a = answer("not_applicable", .5)
-    a["probabilities"] = {"not_applicable": .5, "insufficient_context": .5, "assessable": 0}
-    b = dict(a, choice="not_applicable")
-    c = {"choice": "insufficient_context", "probabilities": dict(a["probabilities"])}
-    assert pooled([a, b, c], LABELS)["choice"] == "not_applicable"
+def test_exact_tie_does_not_silence_the_finding():
+    a = gate("not_applicable", .5, .5, 0)
+    b = gate("insufficient_context", .5, .5, 0)
+    assert pool([a, b], gate_decision, "insufficient_context").decision == "insufficient_context"
 
 
-def test_pooled_rejects_a_surplus_probability_key():
-    # The extra key keeps the total at 1.0, so only the key-set check can reject this sample.
-    sample = {"choice": "assessable", "probabilities": {**answer("assessable", .6)["probabilities"], "maybe": 0.0}}
-    assert sum(sample["probabilities"].values()) == pytest.approx(1)
-    with pytest.raises(ValueError, match="probability keys"):
-        pooled([sample], LABELS)
-
-
-def test_pooled_output_keys_are_sorted_and_hash_seed_independent():
-    out = pooled([answer("assessable", .6)], LABELS)
-    assert list(out["probabilities"]) == sorted(LABELS)
-    assert list(out["votes"]) == sorted(LABELS)
-    # A fresh interpreter per seed makes the check independent of this process's hash order.
-    script = '''
-import json
-from pipeline.defects import pooled
-
-labels = {"not_applicable", "insufficient_context", "assessable"}
-sample = {"choice": "assessable", "probabilities": {"not_applicable": 0.2, "insufficient_context": 0.2, "assessable": 0.6}}
-out = pooled([sample], labels)
-print(json.dumps([list(out["probabilities"]), list(out["votes"])]))
-'''
-    root = Path(__file__).resolve().parents[2]
-    for seed in ("0", "1", "2", "3"):
-        done = subprocess.run([sys.executable, "-B", "-c", script], capture_output=True, text=True, check=False, timeout=60,
-                              cwd=root, env={**os.environ, "PYTHONHASHSEED": seed})
-        assert done.returncode == 0, done.stderr
-        assert json.loads(done.stdout) == [sorted(LABELS), sorted(LABELS)]
-
-
-def test_raw_samples_keep_each_original_answer(registry):
-    script = [answer("not_applicable", .9), answer("insufficient_context", .6), answer("assessable", .8)]
+def test_borderline_raw_samples_keep_each_original_answer(registry):
+    script = [gate("not_applicable", .55, .225, .225), gate("insufficient_context", .2, .6, .2), gate("assessable", .1, .1, .8)]
     _, result = run(registry, script)
-    stage = result["raw"][0]
-    assert [sample["q0"] for sample in stage["samples"]] == script
-    assert stage["samples"][2]["q0"]["probabilities"]["assessable"] == .8
-    assert all(stage["answers"]["q0"] is not sample["q0"] for sample in stage["samples"])
+    samples = result["raw"][0]["samples"]
+    assert samples == [{"q0": script[0]}, {"q0#1": script[1], "q0#2": script[2]}]
 
 
-def test_zero_samples_is_not_treated_as_the_default(registry):
-    det = DefectDetector(Client([]), registry)
+def test_zero_samples_raise():
     with pytest.raises(ValueError, match="no samples to pool"):
-        det.ask_pooled({}, {"q0": {"type": "choice", "criteria": list(LABELS)}}, samples=0)
-    assert det.client.calls == 0
+        pool([], gate_decision, "insufficient_context")
 
 
 @pytest.mark.parametrize("bad", [
@@ -151,9 +130,37 @@ def test_zero_samples_is_not_treated_as_the_default(registry):
     {"choice": "assessable", "probabilities": {"not_applicable": .9, "insufficient_context": .9, "assessable": .9}},
 ])
 def test_any_invalid_sample_fails_the_case(registry, bad):
-    client = Client([answer("assessable"), bad, answer("assessable")])
-    result = DefectDetector(client, registry).analyze(DefectInput(text="A clause", jurisdiction="NY"))
+    script = [gate("not_applicable", .55, .225, .225), bad, answer("assessable")]
+    result = DefectDetector(Client(script), registry).analyze(DefectInput(text="A clause", jurisdiction="NY"))
     assert result["status"] == "error" and result["findings"][0]["status"] == "error"
+
+
+def test_surplus_probability_key_is_rejected():
+    # The extra key keeps the total at 1.0, so only the key-set check can reject this sample.
+    sample = {"choice": "assessable", "probabilities": {**answer("assessable", .6)["probabilities"], "maybe": 0.0}}
+    assert sum(sample["probabilities"].values()) == pytest.approx(1)
+    with pytest.raises(ValueError, match="probability keys"):
+        pool([sample], gate_decision, "insufficient_context")
+
+
+def test_pooled_output_keys_are_sorted_and_hash_seed_independent():
+    sample = gate("assessable", .2, .2, .6)
+    assert list(pool([sample], gate_decision, "insufficient_context").answer["probabilities"]) == sorted(LABELS)
+    # A fresh interpreter per seed makes the check independent of this process's hash order.
+    script = '''
+import json
+from pipeline.defects import gate_decision, pool
+
+sample = {"choice": "assessable", "probabilities": {"not_applicable": 0.2, "insufficient_context": 0.2, "assessable": 0.6}}
+out = pool([sample], gate_decision, "insufficient_context")
+print(json.dumps([list(out.answer["probabilities"]), out.decision]))
+'''
+    root = Path(__file__).resolve().parents[2]
+    for seed in ("0", "1", "2", "3"):
+        done = subprocess.run([sys.executable, "-B", "-c", script], capture_output=True, text=True, check=False, timeout=60,
+                              cwd=root, env={**os.environ, "PYTHONHASHSEED": seed})
+        assert done.returncode == 0, done.stderr
+        assert json.loads(done.stdout) == [sorted(LABELS), "assessable"]
 
 
 def test_sample_count_is_part_of_the_fingerprint(registry, monkeypatch):

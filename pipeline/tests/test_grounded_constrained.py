@@ -124,6 +124,7 @@ def test_native_and_teacher_take_same_chunks_at_the_same_branches():
     assert chunks(False) == chunks(True)
 
 
+@pytest.mark.legacy_local  # needs torch / local model runtime (D48); runs on GPU dev boxes, not in hosted CI
 def test_ragged_cache_preserves_true_prefix_positions_and_finished_row(monkeypatch):
     from types import SimpleNamespace
     import torch
@@ -248,6 +249,7 @@ def test_whole_union_is_one_native_batch_without_padding_rows(size):
     assert all(row["problem"] is None for _, row in output)
 
 
+@pytest.mark.legacy_local  # needs torch / local model runtime (D48); runs on GPU dev boxes, not in hosted CI
 @pytest.mark.parametrize("valid_cache", [True, False])
 def test_footprint_prefill_checks_all_twelve_original_masks_and_native_cache(monkeypatch, valid_cache):
     from types import SimpleNamespace

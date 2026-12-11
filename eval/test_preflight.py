@@ -144,6 +144,7 @@ def test_grounded_snapshot_binds_prompt_tokenizer_and_bounds(tmp_path, monkeypat
         cfg.snapshot_identity(directory)
 
 
+@pytest.mark.legacy_local  # needs psutil + local ONNX grounded assets (D48)
 def test_grounded_freeze_accepts_only_named_byte_bound_untracked_onnx_assets(tmp_path, monkeypatch):
     import subprocess
 

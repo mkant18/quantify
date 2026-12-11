@@ -108,45 +108,43 @@ def _excerpt(decision_text: str | None, evidence_text: str | None, radius: int =
 def openrouter_embed_model() -> str | None:
     """The hosted OpenRouter embedder's model id when that backend is selected, else None.
 
-    Mirrors PgRepo._get_embedder: EMBED_API_URL (the AI Gateway / worker client) wins, then either
+    Mirrors PgRepo._get_embedder: EMBED_API_URL (the AI Gateway / worker client) wins, then an OPENROUTER_API_KEY,
     LOCAL_EMBED_MODEL=openrouter or an OPENROUTER_EMBED_MODEL override selects the paid hosted embedder."""
     if os.getenv("EMBED_API_URL"):
         return None
-    from pipeline.models.embed import OPENROUTER_EMBED_MODEL_DEFAULT
-    if os.getenv("LOCAL_EMBED_MODEL") == "openrouter" or os.getenv("OPENROUTER_EMBED_MODEL"):
-        return os.getenv("OPENROUTER_EMBED_MODEL") or OPENROUTER_EMBED_MODEL_DEFAULT
+    from pipeline.models.embed import OPENROUTER_EMBED_MODEL
+    if (config.key("OPENROUTER_API_KEY") or os.getenv("LOCAL_EMBED_MODEL") == "openrouter"
+            or os.getenv("OPENROUTER_EMBED_MODEL")):
+        return os.getenv("OPENROUTER_EMBED_MODEL") or OPENROUTER_EMBED_MODEL
     return None
 
 
 def _model_inventory() -> list[dict]:
-    from pipeline.models.embed import _cached
+    """Hosted models are the production runtime (Decision 48); local-weight models are roadmap for the Local-Only Edition."""
     cuad_bert = config.DATA_DIR / "derived" / "models" / "legal-bert-base-cuad"
-    cuad_rob = config.DATA_DIR / "derived" / "models" / "roberta-large-cuad"
-    laya_dir = config.DATA_DIR / "hf_cache" / "hub" / "models--convaiinnovations--laya"
     embed_api = bool(os.getenv("EMBED_API_URL"))
-    hosted = openrouter_embed_model()
-    if embed_api:
-        qwen_kind, qwen_status = "hosted (EMBED_API_URL)", "active (remote)"
-    elif hosted:
-        qwen_kind = "hosted (OpenRouter)"
-        qwen_status = "active" if config.key("OPENROUTER_API_KEY") else "missing key"
-    else:
-        qwen_kind = "local"
-        qwen_status = "active" if _cached("Qwen/Qwen3-Embedding-0.6B") else "keyword fallback"
+    has_or = bool(config.key("OPENROUTER_API_KEY"))
     from pipeline.link import patterns
-    declared = os.getenv("EMBED_MODEL", "alibaba/qwen3-embedding-0.6b") if embed_api else hosted
-    if (embed_api or hosted) and not patterns.corpus_compatible_model(declared):
-        qwen_status = f"not compatible with the stored vectors ({patterns.corpus_model()})"
+    from pipeline.models.embed import OPENROUTER_EMBED_MODEL
+    if embed_api:
+        embed_name, embed_kind, embed_status = os.getenv("EMBED_MODEL", "alibaba/qwen3-embedding-0.6b"), "hosted (EMBED_API_URL)", "active (remote)"
+    else:
+        embed_name, embed_kind = openrouter_embed_model() or OPENROUTER_EMBED_MODEL, "hosted (OPENROUTER_API_KEY)"
+        embed_status = "active (remote)" if has_or else "missing key"
+    if not patterns.corpus_compatible_model(embed_name):
+        embed_status = f"not compatible with the stored vectors ({patterns.corpus_model()})"
+    key_status = "active" if has_or else "missing key"
     return [
-        {"id": "qwen3-embed", "name": declared or os.getenv("LOCAL_EMBED_MODEL", "Qwen/Qwen3-Embedding-0.6B"), "role": "Clause embedding & pattern matching", "kind": qwen_kind, "status": qwen_status},
+        {"id": "qwen3-embed", "name": embed_name, "role": "Clause embedding & pattern matching", "kind": embed_kind, "status": embed_status},
+        {"id": "cohere-rerank", "name": "cohere/rerank-5-fast (OpenRouter)", "role": "Hosted precedent reranking (32K context)", "kind": "hosted (OPENROUTER_API_KEY)", "status": key_status},
         {"id": "legal-bert-cuad", "name": "legal-bert-base-cuad (fine-tuned)", "role": "CUAD clause-type classifier (decides the type)",
          "kind": "local" if cuad_bert.exists() else "int8 ONNX in the API", "status": "active" if cuad_bert.exists() or (_ONNX_DIR / "model.onnx").exists() else "missing"},
-        {"id": "roberta-cuad", "name": "roberta-large-cuad (fine-tuned)", "role": "CUAD clause-type classifier", "kind": "local", "status": "active" if cuad_rob.exists() else "missing"},
         {"id": "jev", "name": f"jev:{os.getenv('JEV_MODEL', 'jev-1.14.0')} (TypeSafe)", "role": "Typed decisions, linking & severity", "kind": "keyed (TYPESAFE_API_KEY)", "status": "active" if config.key("TYPESAFE_API_KEY") else "missing key"},
-        {"id": "scaledown-classify", "name": "scaledown/classify-1 (OpenRouter)", "role": "Hosted typed clause classification", "kind": "keyed (OPENROUTER_API_KEY)", "status": "active" if config.key("OPENROUTER_API_KEY") else "missing key"},
-        {"id": "scaledown-extract", "name": "scaledown/extract (OpenRouter)", "role": "Hosted structured fact extraction", "kind": "keyed (OPENROUTER_API_KEY)", "status": "active" if config.key("OPENROUTER_API_KEY") else "missing key"},
-        {"id": "laya", "name": "laya-typed-decisions", "role": "Local typed-decision fallback", "kind": "local", "status": "active" if laya_dir.exists() else "missing"},
-        {"id": "gliner2", "name": "fastino/gliner2-base-v1", "role": "Local entity extraction (parties/dates)", "kind": "local", "status": "active" if _cached("fastino/gliner2-base-v1") else "missing"},
+        {"id": "scaledown-classify", "name": "scaledown/classify-1 (OpenRouter)", "role": "Hosted typed clause classification", "kind": "keyed (OPENROUTER_API_KEY)", "status": key_status},
+        {"id": "scaledown-extract", "name": "scaledown/extract (OpenRouter)", "role": "Hosted structured fact extraction", "kind": "keyed (OPENROUTER_API_KEY)", "status": key_status},
+        {"id": "roberta-cuad", "name": "roberta-large-cuad (fine-tuned)", "role": "CUAD clause-type classifier", "kind": "local-only", "status": _LOCAL_ONLY_ROADMAP},
+        {"id": "laya", "name": "laya-typed-decisions", "role": "Local typed-decision fallback", "kind": "local-only", "status": _LOCAL_ONLY_ROADMAP},
+        {"id": "gliner2", "name": "fastino/gliner2-base-v1", "role": "Local entity extraction (parties/dates)", "kind": "local-only", "status": _LOCAL_ONLY_ROADMAP},
     ]
 
 
@@ -191,6 +189,18 @@ class RemoteEmbedder:
         return arr / np.clip(np.linalg.norm(arr, axis=1, keepdims=True), 1e-12, None)
 
 
+def _is_hosted_embedder(emb) -> bool:
+    """Hosted embedders spend money, so the monthly spend cap applies to them (never to injected test doubles/protocols)."""
+    if isinstance(emb, RemoteEmbedder):
+        return True
+    from pipeline.models.embed import OpenRouterEmbed
+    return isinstance(OpenRouterEmbed, type) and isinstance(emb, OpenRouterEmbed)  # a missing class never crashes the repo
+
+
+_LOCAL_ONLY_ROADMAP = "roadmap (local-only edition)"
+_POLICIES = ("openrouter", "disabled")
+_RETIRED_POLICIES = frozenset({"simple", "bge", "qwen_pair", "qwen_joint", "grounded", "span_relation", "grounded_constrained"})
+_RERANK_MAX_CANDIDATES = 20
 _MAX_CROSSCHECKS = 40
 _MIN_WORDS = 6  # segments under this are headings or section numbers
 _MAX_ANALYZE_CLAUSES = 32
@@ -217,10 +227,80 @@ def _trace_weak(m: dict | None) -> bool:
     return rejected
 
 
+def failure_reason(exc: BaseException) -> tuple[str, int | None]:
+    """(reason code from `trace.REASON_CODES`, HTTP status or None) for a failure. Looks at the exception and its causes for a
+    provider slug, a status, a timeout, a lost database or a missing key; the message is never read, so no key or text can leak."""
+    import httpx
+    import psycopg
+    status, e = None, exc
+    for _ in range(5):
+        if e is None:
+            break
+        s = getattr(e, "status_code", None)
+        if s is None:
+            s = getattr(getattr(e, "response", None), "status_code", None)
+        if status is None and isinstance(s, int) and not isinstance(s, bool):
+            status = s
+        slug = getattr(e, "reason", None)
+        if isinstance(slug, str):
+            if slug in trace.REASON_CODES:
+                return slug, status
+            if "timeout" in slug:
+                return "timeout", status
+            if slug == "malformed_response" or slug.startswith(("bad_", "non_finite")):
+                return "malformed_response", status
+        if isinstance(e, (TimeoutError, httpx.TimeoutException)):
+            return "timeout", status
+        if isinstance(e, (psycopg.OperationalError, psycopg.InterfaceError)):
+            return "db_offline", status
+        if isinstance(e, EmbeddingCreditOut):
+            return "credit_out_402", status or 402
+        if isinstance(e, spend.AdmissionClosed) and "cap" in str(e).lower():
+            return "spend_cap", status
+        if type(e).__name__ in {"BackendUnavailable", "UnknownBackend"} or (isinstance(e, KeyError) and "API_KEY" in str(e)):
+            return "missing_key", status
+        e = e.__cause__
+    by_status = {402: "credit_out_402", 404: "model_unavailable_404", 429: "rate_limit_429", 408: "timeout", 504: "timeout"}
+    return by_status.get(status, "backend_error"), status
+
+
+def _diag(stage: str, reason: str, *, detail_class=None, status_code: int | None = None, recoverable: bool = True, **extra) -> None:
+    """`trace.diagnostic`, once per (stage, reason, class, clause) per run so a fault repeated by 40 clauses is not 40 records."""
+    run = spend._RUN.get()
+    if run is None:
+        return
+    cls = detail_class if isinstance(detail_class, str) or detail_class is None else type(detail_class).__name__
+    key = (stage, reason, cls, trace._CLAUSE.get())
+    with run._condition:
+        seen = run.__dict__.setdefault("_diag_seen", set())
+        if key in seen:
+            return
+        seen.add(key)
+    trace.diagnostic(stage, reason, detail_class=cls, status_code=status_code, recoverable=recoverable, **extra)
+
+
+def _diag_exc(stage: str, exc: BaseException, **kw) -> None:
+    """A typed diagnostic for a caught exception: its class name and mapped reason, never its message."""
+    reason, status = failure_reason(exc)
+    _diag(stage, reason, detail_class=type(exc).__name__, status_code=status, **kw)
+
+
+def _diag_reason(stage: str, reason: str | None, **kw) -> None:
+    """A diagnostic for a skip slug when it is (or maps to) a reason code; other slugs stay in the step trail only."""
+    code = {"no_embedder": "missing_key", "rate_limit": "rate_limit_429", "local_qwen3_embedder_required": "hosted_only_no_local_fallback"}.get(
+        reason, reason)
+    if code in trace.REASON_CODES:
+        _diag(stage, code, **kw)
+
+
 def _unavailable(stage: str, msg: str, cause: BaseException | None = None) -> "ModelUnavailable":
     err = ModelUnavailable(msg)
     err.__cause__ = cause
     trace.fail(stage, err)
+    if cause is not None:
+        _diag_exc(stage, cause, recoverable=False)
+    else:
+        _diag(stage, "backend_error", detail_class="ModelUnavailable", recoverable=False)
     return err
 
 
@@ -318,11 +398,11 @@ class MemoryRepo:
         trace.step("keyword_match", result="abstain", why="no_keyword")
         return None
 
-    def analyze(self, text: str) -> dict:
+    def analyze(self, text: str, *, include_precedents: bool = True) -> dict:
         clauses, meaningful = _segment_analysis(text)
-        return self._analyze_memory(clauses, meaningful)
+        return self._analyze_memory(clauses, meaningful, include_precedents)
 
-    def _analyze_memory(self, clauses: list[dict], meaningful: list[bool]) -> dict:
+    def _analyze_memory(self, clauses: list[dict], meaningful: list[bool], include_precedents: bool = True) -> dict:
         out = []
         flagged = 0
         for i, (c, ok) in enumerate(zip(clauses, meaningful)):
@@ -336,7 +416,9 @@ class MemoryRepo:
             else:
                 flag = {"matched": False, "message": "No known clause pattern matched this text closely enough."}
             with trace.clause(i):
-                if not ok:
+                if not include_precedents:  # the caller opted out: no retrieval, no database or provider call
+                    search = _reference_result([], "not_requested")
+                elif not ok:
                     search = _reference_result([], "not_checked", ["too_short"])
                 else:
                     search = self.search_precedents(c["text"])
@@ -468,7 +550,7 @@ class MemoryRepo:
                 return r
         return None
 
-    def search_precedents(self, text, vec=None, clause_type=None, min_sim=0.72, limit=3):
+    def search_precedents(self, text, vec=None, clause_type=None, min_sim=0.72, limit=3, clause_type_resolved=False):
         return _reference_result([], "unavailable", ["reference_store_unavailable"])
 
     def retrieve_precedents(self, text: str, vec=None, clause_type: str | None = None,
@@ -494,58 +576,39 @@ class PgRepo(MemoryRepo):
     _REVIEWED_MECHANISM_MIN_SIM = 0.60
     _REVIEWED_MECHANISM_MIN_MARGIN = 0.03
 
-    def __init__(self, conn, embedder=None, spend_ledger=None):
+    def __init__(self, conn, embedder=None, spend_ledger=None, reranker=None):
         super().__init__()
-        self.conn, self._embedder = conn, embedder
+        self.conn, self._embedder, self._reranker = conn, embedder, reranker
         self._embedder_reason = None  # why a configured embedder was refused (never a silent substitution)
         self.spend_ledger = spend_ledger
         self.version = int(os.getenv("PATTERN_VERSION", "1"))
         self._est, self._est_at, self._lookups = None, 0.0, {}
         self._analogies, self._analogies_at = None, 0.0
-        self._reference_policy = os.getenv("QUANTIFY_RETRIEVAL_POLICY", "frozen")
-        if self._reference_policy not in {"frozen", "simple", "bge", "qwen_pair", "qwen_joint", "grounded",
-                                         "span_relation", "grounded_constrained", "openrouter"}:
-            raise ValueError("Unknown reference retrieval policy")
-        self._reference_index = None
-        self._reference_reranker = None
-        self._grounded_assessor = None
-        self._grounded_diagnostics = None
-        self._span_relation_assessor = None
-        self._span_relation_diagnostics = None
-        self._grounded_constrained_assessor = None
-        self._grounded_constrained_diagnostics = None
-        if self._reference_policy != "frozen":
-            from .reference_index import IndexCache, QWEN_JOINT_RERANKER, QWEN_PAIR_RERANKER, ReferenceReranker
-            self._reference_index = IndexCache()
-            if self._reference_policy == "bge":
-                self._reference_reranker = ReferenceReranker()
-            elif self._reference_policy == "qwen_pair":
-                self._reference_reranker = QWEN_PAIR_RERANKER
-            elif self._reference_policy == "qwen_joint":
-                self._reference_reranker = QWEN_JOINT_RERANKER
-            elif self._reference_policy == "grounded":
-                from pipeline.models.grounded_reference import GROUNDED_ASSESSOR
-                self._grounded_assessor = GROUNDED_ASSESSOR
-            elif self._reference_policy == "span_relation":
-                from pipeline.models.span_relation import SPAN_RELATION_ASSESSOR
-                self._span_relation_assessor = SPAN_RELATION_ASSESSOR
-            elif self._reference_policy == "grounded_constrained":
-                from pipeline.models.grounded_constrained import ASSESSOR
-                self._grounded_constrained_assessor = ASSESSOR
-            elif self._reference_policy == "openrouter":
-                self._reference_reranker = ReferenceReranker("openrouter", spend_check=self.spend_cap_reached)
+        self._reference_policy = self._resolve_policy(reranker)
+        self._reference_index = None  # a prebuilt local-embedding index is a local-only-edition feature (Decision 48)
         self._encoder = None
-        self._roberta_encoder = None
-        self._gliner = None
-        self._laya = None
 
-    def _local_device_options(self):
-        return {"device": "cpu"} if self._reference_policy in {"span_relation", "grounded_constrained"} else {}
+    @staticmethod
+    def _resolve_policy(reranker=None) -> str:
+        """Hosted-API-only runtime (Decision 48): `openrouter` (hosted rerank) or `disabled` (`frozen` is the old name).
+        Unset: `openrouter` when a key (or an injected reranker) exists, else `disabled`."""
+        raw = (os.getenv("QUANTIFY_RETRIEVAL_POLICY") or "").strip().lower()
+        if not raw:
+            return "openrouter" if reranker not in (None, False) or config.key("OPENROUTER_API_KEY") else "disabled"
+        if raw == "frozen":
+            return "disabled"
+        if raw in _POLICIES:
+            return raw
+        if raw in _RETIRED_POLICIES:
+            raise ValueError(f"Hosted-API-only runtime (Decision 48): retired local retrieval policy {raw!r}; "
+                             "use 'openrouter' or 'disabled'. Local-Only Edition is on the roadmap.")
+        raise ValueError("Unknown reference retrieval policy")
 
     def _get_embedder(self):
+        """Injected embedder, else the hosted embedding service (EMBED_API_URL), else OpenRouter, else None.
+        Never falls back to local weights: no embedder means the labelled type-only path."""
         if self._embedder is None:
             embed_url = os.getenv("EMBED_API_URL")
-            model = os.getenv("LOCAL_EMBED_MODEL", "qwen3-0.6b")
             openrouter_model = os.getenv("OPENROUTER_EMBED_MODEL")
             if embed_url:
                 self._embedder = RemoteEmbedder(embed_url, os.getenv("EMBED_API_TOKEN"))
@@ -555,14 +618,11 @@ class PgRepo(MemoryRepo):
                 try:
                     from pipeline.models.embed import OpenRouterEmbed
                     self._embedder = OpenRouterEmbed("openrouter", model=openrouter_model or None)
-                except Exception:
+                except Exception as e:  # an unbuildable hosted embedder means the labelled type-only path; say why
+                    _diag_exc("embedding", e, recoverable=False)
                     self._embedder = False
             else:
-                try:
-                    from pipeline.models.embed import get_embedder
-                    self._embedder = get_embedder(model, **self._local_device_options())
-                except Exception:
-                    self._embedder = False
+                self._embedder = False
             if self._embedder:
                 # The stored pattern centroids and clause vectors were built with one Qwen3-Embedding size. A
                 # different size is a different space, so a cosine against it is meaningless: refuse it and
@@ -573,10 +633,19 @@ class PgRepo(MemoryRepo):
                     self._embedder, self._embedder_reason = False, "embed_model_mismatch"
         return self._embedder or None
 
-    @staticmethod
-    def _is_paid_remote(emb) -> bool:
-        """Embedders whose calls cost money: the hosted /embeddings client or the OpenRouter embedder."""
-        return isinstance(emb, RemoteEmbedder) or getattr(emb, "name", None) == "openrouter"
+    def _get_reranker(self):
+        """Injected reranker, else hosted `cohere/rerank-5-fast` when OPENROUTER_API_KEY is set, else None."""
+        if self._reranker is None:
+            if config.key("OPENROUTER_API_KEY"):
+                try:
+                    from pipeline.models.rerank import OpenRouterReranker
+                    self._reranker = OpenRouterReranker()
+                except Exception as e:
+                    _diag_exc("rerank", e, recoverable=False)
+                    self._reranker = False
+            else:
+                self._reranker = False
+        return self._reranker or None
 
     def _get_encoder(self):
         """Fine-tuned Legal-BERT: full precision when the local weights exist, else the int8 ONNX copy bundled with the API
@@ -585,7 +654,7 @@ class PgRepo(MemoryRepo):
             d = config.DATA_DIR / "derived" / "models" / "legal-bert-base-cuad"
             if d.exists():
                 from pipeline.models.encoder_cls import EncoderClassifier
-                self._encoder = EncoderClassifier(d, **self._local_device_options())
+                self._encoder = EncoderClassifier(d)
             elif (_ONNX_DIR / "model.onnx").exists():
                 try:
                     from pipeline.models.encoder_onnx import OnnxEncoderClassifier
@@ -624,15 +693,17 @@ class PgRepo(MemoryRepo):
                 cache[key] = (True, value)
             return value
         except Exception as e:
-            # A hosted embedder answers 402 when prepaid credit or a budget runs out: drop to the labelled type-only
-            # path, never 503. httpx carries the status on .response; OpenRouterEmbed attaches it to its error.
-            status = getattr(getattr(e, "response", None), "status_code", None) or getattr(e, "status_code", None)
-            if status == 402:
-                error = EmbeddingCreditOut(str(e))
+            # 402 (AI Gateway or OpenRouter) means prepaid credit or a budget ran out: drop to the labelled type-only path, never 503.
+            if (getattr(getattr(e, "response", None), "status_code", None) == 402 or getattr(e, "status_code", None) == 402
+                    or getattr(e, "reason", None) == "credit_out_402"):
+                error = EmbeddingCreditOut(f"embedding credit exhausted ({getattr(e, 'reason', None) or 'http_402'})")
+                _diag("embedding", "credit_out_402", detail_class=type(e).__name__, status_code=402)
                 if cache is not None:
                     cache[key] = (False, error)
                 raise error from e
-            error = _unavailable("embedding", f"embedding service failed: {e}", e)
+            reason = getattr(e, "reason", None)  # ProviderRequestError slug only: the message may echo provider text
+            detail = f"embedding service failed: {reason}" if reason else f"embedding service failed: {e}"
+            error = _unavailable("embedding", detail, e)
             if cache is not None:
                 cache[key] = (False, error)
             raise error from e
@@ -648,9 +719,11 @@ class PgRepo(MemoryRepo):
         from concurrent.futures import wait
         from pipeline.models.systemone import SystemOneClassifier, get_client
         if self.spend_cap_reached():
+            _diag("crosscheck", "spend_cap")
             return {"status": "single_model", "votes": {}, "reason": "spend_cap", "summary": f"Legal-BERT typed this {label}. Cross-check skipped: monthly spend cap reached."}
         labels, body = self._type_labels(), self._strip_heading(text)
         if not _paid_call_allowed():
+            _diag("crosscheck", "rate_limit_429", detail_class="LocalRateLimit")
             return {"status": "single_model", "votes": {}, "reason": "rate_limit", "summary": f"Legal-BERT typed this {label}. Cross-check skipped: rate limit reached."}
         pool = ThreadPoolExecutor(max_workers=1)
         stage = None
@@ -663,6 +736,7 @@ class PgRepo(MemoryRepo):
             vote = fut.result()["label"]
         except Exception as e:
             logging.getLogger(__name__).warning("jev corroboration failed: %s (run %s)", type(e).__name__, getattr(spend._RUN.get(), "id", None))
+            _diag_exc("crosscheck", e)
             return {"status": "single_model", "votes": {}, "reason": "no_answer", "summary": f"Legal-BERT typed this {label}. Cross-check incomplete (Jev did not answer)."}
         finally:
             if stage is not None:
@@ -681,37 +755,9 @@ class PgRepo(MemoryRepo):
         _trace_crosscheck(v, int((time.perf_counter() - t0) * 1000))
         return v
 
-    def _get_roberta_encoder(self):
-        if self._roberta_encoder is None:
-            d = config.DATA_DIR / "derived" / "models" / "roberta-large-cuad"
-            if d.exists():
-                from pipeline.models.encoder_cls import EncoderClassifier
-                self._roberta_encoder = EncoderClassifier(d, **self._local_device_options())
-            else:
-                self._roberta_encoder = False
-        return self._roberta_encoder or None
-
-    def _get_gliner(self):
-        if self._gliner is None:
-            try:
-                from pipeline.models.extract_local import GLiNER2Extractor
-                self._gliner = GLiNER2Extractor(**self._local_device_options())
-            except Exception:
-                self._gliner = False
-        return self._gliner or None
-
-    def _get_laya(self):
-        if self._laya is None:
-            try:
-                from pipeline.models.systemone import get_client
-                self._laya = get_client("laya", **self._local_device_options())
-            except Exception:
-                self._laya = False
-        return self._laya or None
-
     def _published_analogies(self) -> list[dict]:
         from .litigation import load_published_analogies
-        if self._reference_policy != "frozen":
+        if self._reference_policy == "openrouter":
             run = spend._RUN.get()
             if run is None:
                 return load_published_analogies(self.conn)
@@ -753,162 +799,120 @@ class PgRepo(MemoryRepo):
             result["clause_similarity"] = round(clause_similarity, 3)
         return result
 
-    def search_precedents(self, text, vec=None, clause_type=None, min_sim=0.72, limit=3):
-        """Search independently of the family outcome. Legacy callers can request just the list."""
+    def search_precedents(self, text, vec=None, clause_type=None, min_sim=0.72, limit=3, clause_type_resolved=False):
+        """Search independently of the family outcome. Legacy callers can request just the list.
+        `clause_type_resolved=True` says the caller already typed the clause (None = the encoder abstained), so no second
+        Legal-BERT pass runs here."""
         with trace.timed("precedent_retrieval", policy=self._reference_policy) as timing:
             run = spend._RUN.get()
             fallback = run.trace.fallback_reason if run else None
             if vec is None and fallback in {"no_embedder", "spend_cap", "credit_out_402"}:
                 trace.step("precedents", result="skipped", why=fallback)
+                _diag_reason("precedents", fallback)
                 timing["result"] = "empty"
                 return _reference_result([], "unavailable", [fallback])
             items = self._published_analogies()
-            vetted = self._grounded_assessor or self._span_relation_assessor or self._grounded_constrained_assessor
-            if items and clause_type is None:
+            if items and clause_type is None and not clause_type_resolved:
                 enc_cls = self._classify_encoder(text)
                 clause_type = enc_cls["label"] if enc_cls else None
-            if vetted:
-                # An assessor policy keeps only accepted candidates (_retrieve_candidate discards legacy hits),
-                # so skip the legacy retrievals instead of paying embeddings for hits that are thrown away.
-                results, searched, problems = [], True, []
-            else:
-                results, searched, problems = self._retrieve_precedents(text, vec, clause_type, min_sim, limit, items)
-                if not results and items and limit > 0:
-                    results, completed, missing = self._retrieve_reviewed_mechanisms(text, vec, clause_type, items)
-                    searched = searched or completed
-                    problems.extend(missing)
-            if self._reference_policy != "frozen" and items and limit > 0:
-                results, completed, missing = self._retrieve_candidate(text, vec, items, results, limit, clause_type)
-                searched = completed if vetted else searched or completed
-                problems.extend(missing)
+            results, searched, problems = [], False, []
+            if self._reference_policy == "openrouter" and items and limit > 0:
+                results, searched, problems = self._rerank_precedents(text, vec, clause_type, items, limit)
+            if not searched:  # `disabled`, or hosted reranking was unavailable: deterministic cosine retrieval, reasons kept
+                legacy, legacy_searched, legacy_problems = self._retrieve_precedents(text, vec, clause_type, min_sim, limit, items)
+                if not legacy and items and limit > 0:
+                    legacy, completed, missing = self._retrieve_reviewed_mechanisms(text, vec, clause_type, items)
+                    legacy_searched = legacy_searched or completed
+                    legacy_problems.extend(missing)
+                results, searched = legacy, legacy_searched
+                problems = [*problems, *legacy_problems]
             timing["result"] = "found" if results else "empty"
             coverage = "partial" if problems and searched else "unavailable" if problems else "complete"
             return _reference_result(results, coverage, problems)
 
-    def _retrieve_candidate(self, text, vec, items, previous, limit, clause_type):
-        from . import reference_index as ri
-        from pipeline.models.embed import Local
-        from pipeline.link.patterns import normalise
+    def _rerank_precedents(self, text, vec, clause_type, items, limit):
+        """Hosted reranking (`cohere/rerank-5-fast`, 32K context, no 512-token truncation) of reviewed reference clauses.
+        Returns (results, searched, problems); `searched=False` means reranking did not run and the caller falls back
+        explicitly. Candidates are the compatible-type references: all of them when there are at most
+        `_RERANK_MAX_CANDIDATES`, else the cosine top ones (never an arbitrary slice)."""
+        import numpy as np
+        from pipeline.models.embed import ProviderRequestError
 
-        run = spend._RUN.get()
-        assessor = self._grounded_assessor or self._span_relation_assessor or self._grounded_constrained_assessor
-        # Only a non-assessor policy carries legacy hits in (`search_precedents` stops computing them for an
-        # assessor, which keeps only what it assesses), so there is nothing left to report as omitted.
-        try:
-            rows, identity, allowed = ri.request_inventory(items, run)
-        except ValueError as exc:
-            return [], False, [str(exc) if str(exc) in {"reference_identity_conflict", "reference_inventory_over_limit"}
-                                else "reference_inventory_invalid"]
-        legacy = [] if assessor else [r for r in previous if (r["case_key"], r["clause_id"]) in allowed]
-        problems = ["incomplete_reviewed_metadata"] if len(rows) != len(items) else []
-        # The same-type lane in ri.rank needs each reference row's stored clause vector. Legacy retrieval
-        # backfilled a missing one with a paid embed batch; with that lane skipped under an assessor policy
-        # the backfill no longer runs, so the recall limit is reported instead of failing silently.
-        if clause_type is not None and any(item.get("clause_type") == clause_type and item.get("embedding") is None
-                                           for _, _, item in rows):
-            problems.append("reference_embeddings_missing")
-        if not rows:
-            return legacy, False, problems or ["no_eligible_references"]
-        emb = self._paid_embedder()
-        if not isinstance(emb, Local) or getattr(emb, "name", None) != "qwen3-0.6b":
-            return legacy, False, problems + ["local_qwen3_embedder_required"]
-        maximum = ri.RERANKER_MAX_CLAUSES if self._reference_reranker else ri.MAX_CLAUSES
-        if self._grounded_assessor:
-            from pipeline.models import grounded_reference_config as gc
-            assessor_config = gc
-        elif self._span_relation_assessor:
-            from pipeline.models import span_relation_config as sc
-            assessor_config = sc
-        elif self._grounded_constrained_assessor:
-            from pipeline.models import grounded_constrained as cc
-            assessor_config = cc
-        if assessor:
-            maximum = assessor_config.MAX_CLAUSES
-        # A remote reranker charges the run's clause admission itself (see ReferenceReranker._assess_remote);
-        # admitting here too would bill every clause twice.
-        remote_reranker = bool(self._reference_reranker) and getattr(self._reference_reranker, "is_remote", False)
-        if not remote_reranker and not ri.admit_clause(run, maximum):
-            return legacy, False, problems + ["reference_budget_exhausted"]
-        try:
-            index = self._reference_index.get(os.getenv("QUANTIFY_REFERENCE_INDEX"),
-                                              os.getenv("QUANTIFY_REFERENCE_INDEX_SHA256"), rows, identity)
-        except (OSError, KeyError, ValueError) as exc:
-            reason = str(exc)
-            known = {"reference_index_unconfigured", "reference_index_digest_mismatch",
-                     "reference_index_identity_mismatch", "reference_model_unavailable", "reference_vectors_invalid"}
-            return legacy, False, problems + [reason if reason in known else "reference_index_unavailable"]
-        if vec is None:
-            vec = self._embed(emb, [normalise(text)])[0]
-        try:
-            candidates, ranking = ri.rank(rows, index, vec, clause_type)
-        except (ValueError, TypeError) as exc:
-            raise _unavailable("embedding", "reviewed-reference scoring failed", exc) from exc
+        def skipped(reason, exc=None):
+            trace.step("precedent_rerank", result="skipped", why=reason)
+            if exc is not None:
+                _diag_exc("rerank", exc)
+            else:
+                _diag("rerank", reason if reason in trace.REASON_CODES else "backend_error", detail_class=None if reason in trace.REASON_CODES else reason)
+            trace.rerank_step(model=getattr(self._reranker, "model", None) or "cohere/rerank-5-fast",
+                              candidates=len(candidates), accepted=0, reason=reason)
+            return [], False, [reason]
 
-        basis, priority = "reviewed_reference_fields", "support"
-        reranker = self._reference_reranker
-        if assessor:
-            policy = self._reference_policy
-            cfg = assessor_config
-            basis, priority = f"reviewed_reference_{policy}", "composite"
-            for *_, evidence in ranking:
-                evidence["accepted"] = False
-            assessments = [(key, {"Q": item["clause_quote"], "B": item["similarity_basis"],
-                                  "I": item["issue"], "M": item["material_differences"]}, evidence)
-                           for _, key, item, evidence in candidates]
-            diagnostics = getattr(self, f"_{policy}_diagnostics")
-            bounds = {"max_width": cfg.MAX_WIDTH} if self._span_relation_assessor else {"output_tokens": cfg.OUTPUT_TOKENS}
-            with trace.timed(f"reference_{policy}", model=cfg.REPO, device=cfg.DEVICE, dtype=cfg.DTYPE,
-                             context_tokens=cfg.CONTEXT_TOKENS, batch=cfg.BATCH, **bounds) as timing:
-                extra = assessor.assess(text, assessments, request_started=getattr(run, "started", None),
-                                        diagnostics=diagnostics)
-                timing["partial_reasons"] = extra
-                problems.extend(extra)
-        elif reranker:
-            basis, priority = "reviewed_reference_cross_encoder", reranker.support_key
-            for *_, evidence in ranking:
-                evidence["accepted"] = False
+        candidates = [it for it in items if clause_type is None or it.get("clause_type") == clause_type]
+        if not candidates:
+            trace.step("precedents", result="skipped", why="no_compatible_reference_type")
+            return [], True, []
+        reranker = self._get_reranker()
+        if reranker is None:
+            return skipped("missing_key")
+        if self.spend_cap_reached():
+            return skipped("spend_cap")
+        cosines: dict[int, float] = {}
+        if vec is not None:
             try:
-                with trace.timed("reference_reranker", model=reranker.name, max_tokens=reranker.max_tokens,
-                                 device=getattr(reranker, "device", "cpu"), dtype="float32", batch=reranker.batch,
-                                 activation=getattr(reranker, "activation",
-                                                    "yes_minus_no" if reranker.is_qwen else "identity")) as timing:
-                    if reranker.is_joint:
-                        timing["partial_reasons"] = ["reference_reranker_unavailable"]
-                    reranker_problems = reranker.assess(text, candidates, spend._RUN.get(), timing)
-                    if reranker.is_joint:
-                        timing["partial_reasons"] = reranker_problems
-                    problems.extend(reranker_problems)
-            except (RuntimeError, ImportError, OSError, ValueError, MemoryError) as exc:
-                problems.append("reference_reranker_unavailable")
-                trace.step("reference_reranker_failure", error_class=type(exc).__name__)
-        kept = {r["case_key"] for r in legacy}
-        admitted = sorted((r for r in candidates if r[3]["accepted"]),
-                          key=lambda r: (-r[3][priority], -r[0], r[1]))
-        admitted_hits = []
-        for similarity, (key, _), item, evidence in admitted:
-            if key not in kept:
-                hit = self._precedent_output(item, similarity, basis)
-                if reranker and reranker.is_joint:
-                    hit["reranker_margin"] = evidence[priority]
-                elif reranker:
-                    hit["reranker_logit"] = round(evidence[reranker.support_key], 4)
-                    hit["reranker_evidence_gap"] = round(evidence[reranker.gap_key], 4)
-                admitted_hits.append(hit)
-                kept.add(key)
-        # Vetted candidate hits lead; legacy cosine hits only fill the remainder up to limit.
-        results = (admitted_hits + legacy)[:limit]
-        trace.step("reviewed_reference_candidates", policy=self._reference_policy, index_inventory=identity,
-                   depth_per_lane=ri.DEPTH, candidate_count=len(candidates), reported_depth_per_lane=min(12, len(ranking)),
-                   rows=[{"case_key": key, "clause_id": cid, "rank": position,
-                          "type_agrees": item.get("clause_type") == clause_type if clause_type else None,
-                          **{k: round(v, 6) if isinstance(v, float) and k != ri.QWEN_JOINT_MARGIN else v
-                             for k, v in evidence.items()}}
-                         for position, (_, (key, cid), item, evidence) in enumerate(ranking, start=1)
-                         if position <= 12 or (evidence["typed_rank"] or 13) <= 12])
-        completed = not (self._span_relation_assessor or self._grounded_constrained_assessor) or any(
-            "decision" in evidence.get(self._reference_policy, {}) for _, _, _, evidence in candidates
-        )
-        return results, completed or not problems, problems
+                q = np.asarray(vec, dtype=np.float32)
+                for n, it in enumerate(candidates):
+                    raw = it.get("embedding")
+                    if raw is None:
+                        continue
+                    pv = np.asarray(raw.to_numpy() if hasattr(raw, "to_numpy") else raw, dtype=np.float32)
+                    if q.ndim == 1 and pv.shape == q.shape and np.isfinite(pv).all() and np.isfinite(q).all():
+                        cosines[n] = float(q @ pv)
+            except (TypeError, ValueError, OverflowError):
+                cosines = {}
+        if len(candidates) > _RERANK_MAX_CANDIDATES:
+            if len(cosines) < len(candidates):
+                return skipped("candidate_prefilter_unavailable")
+            keep = sorted(range(len(candidates)), key=lambda n: cosines[n], reverse=True)[:_RERANK_MAX_CANDIDATES]
+            candidates = [candidates[n] for n in sorted(keep)]
+            cosines = {new: cosines[old] for new, old in enumerate(sorted(keep))}
+        docs = [it["text"] for it in candidates]
+        t_rerank = time.perf_counter()
+        try:
+            with trace.timed("precedent_rerank", candidates=len(docs)) as d:
+                scorer = getattr(reranker, "score_with_meta", None)
+                if scorer:
+                    meta = scorer(text, docs)
+                    scores, margin = np.asarray(meta["scores"], dtype=np.float64), meta.get("margin")
+                else:
+                    scores, margin = np.asarray(reranker.score(text, docs), dtype=np.float64), None
+                if scores.shape != (len(docs),) or not np.isfinite(scores).all():
+                    raise ValueError("reranker returned scores not aligned with the candidates")
+                d.update(result="pass", model=getattr(reranker, "model", None))
+        except ProviderRequestError as exc:
+            return skipped(exc.reason, exc)
+        except Exception as exc:
+            logging.getLogger(__name__).warning("precedent rerank failed: %s (run %s)", type(exc).__name__, getattr(spend._RUN.get(), "id", None))
+            return skipped("rerank_failed", exc)
+        order = sorted(range(len(docs)), key=lambda n: float(scores[n]), reverse=True)
+        results, seen = [], set()
+        for n in order:
+            it = candidates[n]
+            if it["case_key"] in seen:
+                continue
+            seen.add(it["case_key"])
+            hit = self._precedent_output(it, float(scores[n]), "openrouter_rerank", clause_similarity=cosines.get(n))
+            hit["reranker_score"] = round(float(scores[n]), 4)
+            hit["reranker_margin"] = None if margin is None else round(float(margin), 4)
+            results.append(hit)
+            if len(results) >= limit:
+                break
+        if not results:
+            trace.step("precedents", result="empty", why="no_compatible_reference_above_threshold")
+        trace.rerank_step(model=getattr(reranker, "model", None) or "cohere/rerank-5-fast", candidates=len(docs), accepted=len(results),
+                          top_score=float(scores[order[0]]) if order else None, margin=None if margin is None else float(margin),
+                          ms=int((time.perf_counter() - t_rerank) * 1000))
+        return results, True, []
 
     def _retrieve_reviewed_mechanisms(self, text, vec, clause_type, items):
         """Search reviewed mechanism documents only after clause-text retrieval abstains."""
@@ -919,6 +923,8 @@ class PgRepo(MemoryRepo):
 
         def skipped(reason, **details):
             trace.step("reviewed_mechanism_retrieval", result="skipped", why=reason, **details)
+            if reason in {"local_qwen3_embedder_required", "credit_out_402"}:
+                _diag_reason("reviewed_mechanisms", reason)
             unavailable = {"clause_type_unavailable", "local_qwen3_embedder_required",
                            "reviewed_mechanism_metadata_unavailable", "credit_out_402"}
             return [], False, [reason] if reason in unavailable else []
@@ -971,8 +977,8 @@ class PgRepo(MemoryRepo):
                 rows, source, _ = ri.request_inventory(items, spend._RUN.get())
                 index = self._reference_index.get(os.getenv("QUANTIFY_REFERENCE_INDEX"),
                                                   os.getenv("QUANTIFY_REFERENCE_INDEX_SHA256"), rows, source)
-            except (OSError, KeyError, ValueError):
-                pass  # The candidate lane records the unavailable/stale index in the final outcome.
+            except (OSError, KeyError, ValueError) as exc:
+                _diag_exc("reference_index", exc)  # The candidate lane records the unavailable/stale index in the final outcome.
             else:
                 for (_, _, item), vector in zip(rows, index.vectors[:, 0]):
                     item["_reviewed_mechanism_embedder"] = emb
@@ -1093,6 +1099,7 @@ class PgRepo(MemoryRepo):
 
         def skipped(reason):
             trace.step("precedents", result="skipped", why=reason)
+            _diag_reason("precedents", reason)
             completed = reason == "no_compatible_reference_type"
             return [], completed, [] if completed else [reason]
 
@@ -1130,6 +1137,7 @@ class PgRepo(MemoryRepo):
                         it["embedding"] = mv
                 except EmbeddingCreditOut:
                     trace.step("precedent_embedding", result="skipped", why="credit_out_402")
+                    _diag("precedents", "credit_out_402", detail_class="EmbeddingCreditOut", status_code=402)
                 except (TypeError, ValueError, OverflowError) as exc:
                     raise _unavailable("embedding", "embedding service returned an invalid batch", exc) from exc
             else:
@@ -1243,6 +1251,16 @@ class PgRepo(MemoryRepo):
         enc = self._get_encoder()
         if not enc:
             return None
+        run = spend._RUN.get()
+        memo = run.__dict__.setdefault("_type_memo", {}) if run is not None else None
+        if memo is not None and text in memo:  # one type-model call per distinct clause per request, whichever stage asks first
+            return dict(memo[text]) if memo[text] else None
+        out = self._classify_encoder_uncached(enc, text)
+        if memo is not None:
+            memo[text] = out
+        return out
+
+    def _classify_encoder_uncached(self, enc, text: str) -> dict | None:
         with trace.timed("type_model") as d:
             try:
                 res = enc.classify(self._strip_heading(text))  # all CUAD labels, including out-of-scope types
@@ -1264,39 +1282,32 @@ class PgRepo(MemoryRepo):
             return "waiver_boilerplate_guard"
         return None
 
-    def _match_vec(self, text: str, vec, corroborate: bool = True, family: dict | None = None,
-                   enc_out: list | None = None) -> dict | None:
-        """`family` is an analyze prefilter result: a same-type family match at FLOOR_SIM is reused instead of
-        re-querying. `enc_out`, when given, receives the encoder classification (possibly None) so the caller can
-        hand the type to precedent search instead of running Legal-BERT a second time."""
+    def _match_vec(self, text: str, vec, corroborate: bool = True, prefilter_match: dict | None = None) -> dict | None:
+        """`prefilter_match` is the caller's floor-level nearest-pattern lookup (`patterns.match(..., min_sim=FLOOR_SIM)`, any type).
+        It is reused instead of a second SQL query when it already is the answer: no encoder (same query, cut at `typical`), or
+        the nearest family already has the encoder's type. Only a differing type needs a typed lookup."""
         from pipeline.link import patterns
         from pipeline.models.explain import TemplateExplainer
         typical = float(os.getenv("MATCH_MIN_SIM", patterns.MIN_SIM))
         enc_cls = self._classify_encoder(text)
-        if enc_out is not None:
-            enc_out.append(enc_cls)
         if enc_cls and enc_cls["score"] < _MIN_ENC_SCORE:
             trace.step("gate_encoder_confidence", result="abstain", why="low_encoder_confidence", score=enc_cls["score"])
             return None
         with trace.timed("family_match") as d:
-            # The prefilter already ran `vec` against every family at FLOOR_SIM, so a same-type hit is reusable:
-            # it is the global nearest, itself in the encoder's type, hence also the nearest of that type.
-            reused = bool(enc_cls) and family is not None and family.get("clause_type") == enc_cls["label"]
-            if reused:
-                m = family
-            elif enc_cls:
+            if enc_cls:
                 # The encoder decides the type (decision 39: 0.78 of in-scope held-out clauses right, against 0.49 for the nearest
                 # family); the family only supplies the exemplar and statistics. A type with no families abstains.
-                m = patterns.match(self.conn, vec, self.version, min_sim=patterns.FLOOR_SIM, clause_type=enc_cls["label"])
-            else:  # no encoder weights: nearest family of any type, above the cut
+                if prefilter_match is not None and prefilter_match["clause_type"] == enc_cls["label"]:
+                    m = prefilter_match
+                else:
+                    m = patterns.match(self.conn, vec, self.version, min_sim=patterns.FLOOR_SIM, clause_type=enc_cls["label"])
+            elif prefilter_match is not None:  # no encoder weights: nearest family of any type, above the cut
+                m = prefilter_match if prefilter_match["similarity"] >= typical else None
+            else:
                 m = patterns.match(self.conn, vec, self.version, min_sim=typical)
             if m:
                 mg = m.get("margin")
-                # margin_scope records which runner-up the reported margin was measured against: a reused
-                # prefilter hit reports the nearest family of ANY type (never closer than the same-type one, so
-                # the figure understates distinctness), a restricted query reports the same-type runner-up.
-                d.update(result="pass", pattern_id=m["pattern_id"], similarity=round(m["similarity"], 3),
-                         margin=None if mg is None else float(mg), margin_scope="any_type" if reused else "same_type")
+                d.update(result="pass", pattern_id=m["pattern_id"], similarity=round(m["similarity"], 3), margin=None if mg is None else float(mg))
             else:
                 d.update(result="abstain", why="no_family_of_type_at_floor" if enc_cls else "no_family_above_cut")
         f = m and self._estimates().get(m["pattern_id"])
@@ -1334,7 +1345,8 @@ class PgRepo(MemoryRepo):
                 "summary": "Matched by Qwen3-Embedding-0.6B (local CUAD encoder unavailable for cross-check).",
             }
         if corroborate:
-            out.update(self.search_precedents(text, vec=vec, clause_type=enc_cls["label"] if enc_cls else m["clause_type"]))
+            out.update(self.search_precedents(text, vec=vec, clause_type=enc_cls["label"] if enc_cls else m["clause_type"],
+                                              clause_type_resolved=True))
         return out
 
 
@@ -1418,9 +1430,19 @@ class PgRepo(MemoryRepo):
         return self._match_vec(text, vec)
 
     def _no_embedder_reason(self) -> str:
-        """Why `_paid_embedder` returned None: the corpus-model guard refused it, the spend cap removed it, or none is configured."""
-        emb = self._get_embedder()
-        return self._embedder_reason or ("spend_cap" if self._is_paid_remote(emb) else "no_embedder")
+        """Why `_paid_embedder` returned None: the corpus-model guard refused it, the spend cap removed a hosted embedder, or none is configured."""
+        if self._embedder_reason:  # a configured embedder refused by the stored-vector compatibility guard (never silently substituted)
+            _diag("embedding", self._embedder_reason if self._embedder_reason in trace.REASON_CODES else "backend_error",
+                  detail_class=self._embedder_reason, recoverable=False)
+            return self._embedder_reason
+        if _is_hosted_embedder(self._get_embedder()):
+            _diag("embedding", "spend_cap")
+            return "spend_cap"
+        if not os.getenv("EMBED_API_URL") and not config.key("OPENROUTER_API_KEY"):
+            _diag("embedding", "missing_key", recoverable=False)
+        else:  # configured, but the embedder could not be built (that exception was recorded when it happened)
+            _diag("embedding", "backend_error", detail_class="EmbedderUnavailable", recoverable=False)
+        return "no_embedder"
 
     def trace_context(self) -> dict:
         """Models and thresholds for the trace header, from state already loaded (no model load, no query, no URLs or keys)."""
@@ -1432,34 +1454,37 @@ class PgRepo(MemoryRepo):
         run = next((f.get("model_run") for f in est.values() if isinstance(f, dict) and f.get("model_run")), None)
         try:
             typical = float(os.getenv("MATCH_MIN_SIM", patterns.MIN_SIM))
-        except ValueError:
+        except ValueError as exc:
+            _diag_exc("trace_context", exc)
             typical = None
         return {"models": {"type": f"encoder:{name}" if isinstance(name, str) else None,
-                           "embed": ((getattr(emb, "model", None) or os.getenv("LOCAL_EMBED_MODEL", "qwen3-0.6b"))
-                                     if self._is_paid_remote(emb)
+                           "embed": (getattr(emb, "model", None) if _is_hosted_embedder(emb)
                                      else os.getenv("LOCAL_EMBED_MODEL", "qwen3-0.6b") if emb else None),
                            "crosscheck": os.getenv("JEV_MODEL", "jev-1.14.0"), "pattern_version": self.version,
                            "estimates_run": run, "deployment": dep},
                 "thresholds": {"floor_sim": patterns.FLOOR_SIM, "typical_sim": typical, "min_words": _MIN_WORDS,
                                "max_crosschecks": _MAX_CROSSCHECKS, "crosscheck_wait_s": _JEV_WAIT_S}}
 
-    def analyze(self, text: str) -> dict:
+    def analyze(self, text: str, *, include_precedents: bool = True) -> dict:
         clauses, meaningful = _segment_analysis(text)
         if not self._estimates():
-            return self._analyze_memory(clauses, meaningful)
+            return self._analyze_memory(clauses, meaningful, include_precedents)
         if not clauses:
             return {"total_clauses": 0, "flagged_count": 0, "abstained_count": 0, "clauses": []}
         pool = ThreadPoolExecutor(max_workers=6)
         try:
             with spend.stage_scope("analysis"):
-                return self._analyze(text, clauses, meaningful, pool)
+                return self._analyze(text, clauses, meaningful, pool, include_precedents)
         finally:
             pool.shutdown(wait=False, cancel_futures=True)
 
-    def _analyze(self, text: str, clauses: list[dict], meaningful: list[bool], pool) -> dict:
+    def _analyze(self, text: str, clauses: list[dict], meaningful: list[bool], pool, include_precedents: bool = True) -> dict:
         from concurrent.futures import TimeoutError as FutureTimeout
         from pipeline.link import patterns
-        terms_stage, terms = (None, None) if self.spend_cap_reached() else spend.submit(pool, "key_terms", self._key_terms, text)
+        capped = self.spend_cap_reached()
+        if capped:
+            _diag("key_terms", "spend_cap")
+        terms_stage, terms = (None, None) if capped else spend.submit(pool, "key_terms", self._key_terms, text)
         emb = self._paid_embedder()
         embedding_reason = None if emb else self._no_embedder_reason()
         if embedding_reason:
@@ -1478,7 +1503,6 @@ class PgRepo(MemoryRepo):
                 embedding_reason = "credit_out_402"
                 trace.set_run(fallback_reason=embedding_reason)
                 emb = None
-        enc_cls_by_idx = {}
         if not emb:
             vec_by_idx = {}
             matches = []
@@ -1491,14 +1515,12 @@ class PgRepo(MemoryRepo):
             for i, v in zip(idx, vecs):
                 with trace.clause(i):
                     # Below the floor for every family means below it within any type: abstain without running Legal-BERT.
-                    pref = patterns.match(self.conn, v, self.version, min_sim=patterns.FLOOR_SIM)
-                    if pref is None:
+                    floor_match = patterns.match(self.conn, v, self.version, min_sim=patterns.FLOOR_SIM)
+                    if floor_match is not None:
+                        trace.step("prefilter_floor", result="pass")
+                        matches[i] = self._match_vec(clauses[i]["text"], v, corroborate=False, prefilter_match=floor_match)
+                    else:
                         trace.step("prefilter_floor", result="abstain", why="below_floor_any_type")
-                        continue
-                    trace.step("prefilter_floor", result="pass")
-                    enc_out = []
-                    matches[i] = self._match_vec(clauses[i]["text"], v, corroborate=False, family=pref, enc_out=enc_out)
-                    enc_cls_by_idx[i] = enc_out[0] if enc_out else None
         typed = [(c, m) for c, m in zip(clauses, matches) if m and m.get("encoder_classification")]
         for c, m in typed[_MAX_CROSSCHECKS:]:  # spend guardrail on paid specialist calls per contract
             m["verification"] = {"status": "single_model", "reason": "over_limit", "summary": f"Cross-check skipped: only the first {_MAX_CROSSCHECKS} flagged clauses are cross-checked."}
@@ -1521,17 +1543,15 @@ class PgRepo(MemoryRepo):
             elif _weak_and_rejected(m):
                 unconfirmed[i] = m["matching_method"]
         matches = [None if i in unconfirmed else m for i, m in enumerate(matches)]
-        # Computed after the nulling: a Jev-rejected clause keeps no type and receives no precedents.
-        # An unmatched clause reuses the encoder type from matching, so Legal-BERT does not run twice.
-        reference_types = [((m.get("encoder_classification") or {}).get("label") or m.get("clause_type")) if m
-                           else None if i in unconfirmed else (enc_cls_by_idx.get(i) or {}).get("label")
-                           for i, m in enumerate(matches)]
+        reference_types = [((m.get("encoder_classification") or {}).get("label") or m.get("clause_type"))
+                           if m else None for m in matches]
         try:
             key_terms = terms.result(timeout=_KEY_TERMS_WAIT_S) if terms else {"ok": False, "backend": "scaledown-extract", "parties": [], "dates": [], "amounts": []}
             kt_reason = None if terms else "spend_cap"
         except (FutureTimeout, CancelledError) as exc:
             key_terms = {"ok": False, "backend": "scaledown-extract", "parties": [], "dates": [], "amounts": []}
             kt_reason = "cancelled" if isinstance(exc, CancelledError) else "timeout"
+            _diag("key_terms", "backend_error" if kt_reason == "cancelled" else "timeout", detail_class=type(exc).__name__)
         finally:
             if terms_stage is not None:
                 terms_stage.stop()
@@ -1550,14 +1570,19 @@ class PgRepo(MemoryRepo):
             else:
                 flag = {"matched": False, "message": "No known clause pattern matched this text closely enough."}
             with trace.clause(i):
-                if not meaningful[i]:
+                if not include_precedents:  # the caller opted out: no retrieval, no database or provider call
+                    search = _reference_result([], "not_requested")
+                elif not meaningful[i]:
                     search = _reference_result([], "not_checked", ["too_short"])
                 elif i in unconfirmed:
                     search = _reference_result([], "unavailable", ["crosscheck_rejected"])
                 elif embedding_reason:
                     search = _reference_result([], "unavailable", [embedding_reason])
                 else:
-                    search = self.search_precedents(c["text"], vec=vec_by_idx[i], clause_type=reference_types[i])
+                    # Typed (or Jev-rejected, so deliberately untyped) clauses are resolved; a clause that fell below the
+                    # floor never reached Legal-BERT, so retrieval may type it once (the per-request memo dedupes the rest).
+                    search = self.search_precedents(c["text"], vec=vec_by_idx[i], clause_type=reference_types[i],
+                                                    clause_type_resolved=bool(m) or i in unconfirmed)
             flag.update(search)
             out.append({
                 "position": c["position"],
@@ -1583,6 +1608,7 @@ class PgRepo(MemoryRepo):
             r = ScaleDownExtractor().extract(text[:60000])  # shortcut: first 60k characters only; chunk if contracts run longer
         except Exception as e:
             logging.getLogger(__name__).warning("ScaleDown extract failed: %s (run %s)", type(e).__name__, getattr(spend._RUN.get(), "id", None))
+            _diag_exc("key_terms", e)
             return {"ok": False, "backend": "scaledown-extract", "parties": [], "dates": [], "amounts": []}
         return {"ok": bool(r.get("valid_json")), "backend": r["backend"],
                 "parties": [p for p, ok in zip(r["parties"], r["parties_verbatim"]) if ok],
@@ -1598,10 +1624,11 @@ class PgRepo(MemoryRepo):
 
     def _paid_embedder(self):
         emb = self._get_embedder()
-        return None if self._is_paid_remote(emb) and self.spend_cap_reached() else emb
+        return None if _is_hosted_embedder(emb) and self.spend_cap_reached() else emb
 
     def specialists(self, text: str) -> dict:
-        """Run all available live specialist models (Jev, ScaleDown Classify & Extract, Laya, Legal-BERT, GLiNER2) on `text`."""
+        """Run the hosted specialist models (Jev, ScaleDown Classify & Extract) and the bundled Legal-BERT on `text`.
+        Laya, RoBERTa-CUAD and GLiNER2 are local-only roadmap models and always report unavailable (Decision 48)."""
         from pipeline.link.patterns import DEMO_TYPES
         from pipeline.models.systemone import SystemOneClassifier, get_client
         from pipeline.models.extract_local import ScaleDownExtractor
@@ -1609,20 +1636,30 @@ class PgRepo(MemoryRepo):
         labels = [*DEMO_TYPES, "Other / Unrelated"]
         capped = self.spend_cap_reached()
 
+        def skip(message, reason):
+            err = RuntimeError(message)
+            err.reason = reason  # a slug from trace.REASON_CODES, read by failure_reason
+            return err
+
         def paid(fn):
             def go():
                 if capped:
-                    raise RuntimeError("skipped: monthly spend cap reached")
+                    raise skip("skipped: monthly spend cap reached", "spend_cap")
                 return fn()
             return go
 
-        def run_cls(fn):
+        def failed(model, e, t0):
+            reason, status = failure_reason(e)
+            _diag(f"specialist:{model}", reason, detail_class=type(e).__name__, status_code=status, recoverable=reason != "hosted_only_no_local_fallback")
+            return {"ok": False, "error": type(e).__name__, "reason": reason, "seconds": round(time.time() - t0, 2)}
+
+        def run_cls(fn, model="unknown"):
             t0 = time.time()
             try:
                 r = fn()
                 return {**r, "ok": True, "seconds": round(time.time() - t0, 2)}
             except Exception as e:
-                return {"ok": False, "error": type(e).__name__, "seconds": round(time.time() - t0, 2)}
+                return failed(model, e, t0)
 
         def run_ext(name, fn):
             t0 = time.time()
@@ -1630,7 +1667,7 @@ class PgRepo(MemoryRepo):
                 r = fn()
                 return {**r, "ok": True, "seconds": round(time.time() - t0, 2)}
             except Exception as e:
-                return {"backend": name, "ok": False, "error": type(e).__name__, "seconds": round(time.time() - t0, 2)}
+                return {"backend": name, **failed(name, e, t0)}
 
         def cls_jev():
             return SystemOneClassifier(get_client("jev")).classify(text, labels)
@@ -1639,10 +1676,7 @@ class PgRepo(MemoryRepo):
             return SystemOneClassifier(get_client("scaledown-classify")).classify(text, labels)
 
         def cls_laya():
-            laya = self._get_laya()
-            if not laya:
-                raise RuntimeError("Laya weights not available")
-            return SystemOneClassifier(laya).classify(text, labels)
+            raise skip(_LOCAL_ONLY_ROADMAP, "hosted_only_no_local_fallback")
 
         def cls_enc():
             enc = self._get_encoder()
@@ -1651,55 +1685,53 @@ class PgRepo(MemoryRepo):
             return enc.classify(self._strip_heading(text))
 
         def cls_rob():
-            rob = self._get_roberta_encoder()
-            if not rob:
-                raise RuntimeError("roberta-large-cuad weights not found")
-            return rob.classify(self._strip_heading(text))
+            raise skip(_LOCAL_ONLY_ROADMAP, "hosted_only_no_local_fallback")
 
         def ext_sd():
             return ScaleDownExtractor().extract(text)
 
         def ext_gliner():
-            g = self._get_gliner()
-            if not g:
-                raise RuntimeError("GLiNER2 weights not available")
-            return g.extract(text)
+            raise skip(_LOCAL_ONLY_ROADMAP, "hosted_only_no_local_fallback")
 
         from concurrent.futures import wait
 
         pool = ThreadPoolExecutor(max_workers=4)
         try:
             with spend.stage_scope("specialists"):
-                _, f_jev = spend.submit(pool, "jev", run_cls, paid(cls_jev))
-                _, f_sd_c = spend.submit(pool, "scaledown-classify", run_cls, paid(cls_sd))
+                _, f_jev = spend.submit(pool, "jev", run_cls, paid(cls_jev), "jev")
+                _, f_sd_c = spend.submit(pool, "scaledown-classify", run_cls, paid(cls_sd), "scaledown-classify")
                 _, f_sd_e = spend.submit(pool, "scaledown-extract", run_ext, "scaledown-extract", paid(ext_sd))
-                # Local PyTorch models run sequentially on the main thread to avoid CUDA contention.
-                enc_res = run_cls(cls_enc)
-                rob_res = run_cls(cls_rob)
-                laya_res = run_cls(cls_laya)
+                # Local-only models (roberta, laya, gliner2) are roadmap in the hosted-API runtime and report unavailable.
+                enc_res = run_cls(cls_enc, "legal-bert")
+                rob_res = run_cls(cls_rob, "roberta-cuad")
+                laya_res = run_cls(cls_laya, "laya")
                 gliner_res = run_ext("gliner2", ext_gliner)
                 done, _ = wait([f_jev, f_sd_c, f_sd_e], timeout=_SPECIALISTS_WAIT_S)
         finally:
             pool.shutdown(wait=False, cancel_futures=True)
 
-        def _take(fut, default):
+        def _take(fut, default, name):
             if fut.cancelled():
-                return {**default, "ok": False, "error": "Cancelled", "seconds": 0.0}
+                _diag(f"specialist:{name}", "backend_error", detail_class="CancelledError")
+                return {**default, "ok": False, "error": "Cancelled", "reason": "backend_error", "seconds": 0.0}
             if fut in done:
                 try:
                     return fut.result()
-                except spend.AdmissionClosed:
-                    return {**default, "ok": False, "error": "Cancelled", "seconds": 0.0}
-            return {**default, "ok": False, "error": f"Timed out (>{_SPECIALISTS_WAIT_S:g}s)", "seconds": float(_SPECIALISTS_WAIT_S)}
+                except spend.AdmissionClosed as exc:
+                    _diag_exc(f"specialist:{name}", exc)
+                    return {**default, "ok": False, "error": "Cancelled", "reason": failure_reason(exc)[0], "seconds": 0.0}
+            _diag(f"specialist:{name}", "timeout", detail_class="TimeoutError")
+            return {**default, "ok": False, "error": f"Timed out (>{_SPECIALISTS_WAIT_S:g}s)", "reason": "timeout",
+                    "seconds": float(_SPECIALISTS_WAIT_S)}
 
         classifications = [
-            {"model": "jev:jev-1.14.0", **_take(f_jev, {})},
-            {"model": "scaledown-classify:scaledown/classify-1", **_take(f_sd_c, {})},
+            {"model": "jev:jev-1.14.0", **_take(f_jev, {}, "jev")},
+            {"model": "scaledown-classify:scaledown/classify-1", **_take(f_sd_c, {}, "scaledown-classify")},
             {"model": "encoder:legal-bert-base-cuad", **enc_res},
             {"model": "encoder:roberta-large-cuad", **rob_res},
             {"model": "laya:laya-typed-decisions", **laya_res},
         ]
-        extractions = [_take(f_sd_e, {"backend": "scaledown-extract"}), gliner_res]
+        extractions = [_take(f_sd_e, {"backend": "scaledown-extract"}, "scaledown-extract"), gliner_res]
 
         ok_cls = [c for c in classifications if c.get("ok") and c.get("label")]
         votes: dict[str, int] = {}
@@ -1817,7 +1849,8 @@ class PgRepo(MemoryRepo):
         try:
             rows = self.conn.execute("SELECT key, value FROM corpus_stats").fetchall()
             return {k: v for k, v in rows}
-        except Exception:
+        except Exception as e:  # corpus_stats is optional: counts then come from live queries, but say why
+            _diag_exc("corpus_stats", e)
             return {}
 
     def graph(self) -> dict:

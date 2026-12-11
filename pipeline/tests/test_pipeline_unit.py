@@ -80,6 +80,7 @@ def test_onnx_logits_pads_batch_and_feeds_three_int64_inputs():
     assert f["input_ids"].tolist() == [[1, 2, 3], [1, 0, 0]] and f["attention_mask"].tolist() == [[1, 1, 1], [1, 0, 0]]
 
 
+@pytest.mark.legacy_local
 def test_onnx_init_reads_meta_json_labels(monkeypatch):
     import onnxruntime
     import tokenizers
@@ -93,11 +94,13 @@ def test_onnx_init_reads_meta_json_labels(monkeypatch):
     assert c.sess == ("session", "model.onnx", ["CPUExecutionProvider"])
 
 
+@pytest.mark.legacy_local
 def test_onnx_missing_meta_json_fails_loudly():
     with tempfile.TemporaryDirectory() as d, pytest.raises(FileNotFoundError):
         OnnxEncoderClassifier(d)
 
 
+@pytest.mark.legacy_local
 def test_bundled_model_types_a_liability_cap_clause():
     d = ROOT / "api" / "models" / "legal-bert-cuad-int8"
     if not (d / "model.onnx").exists():

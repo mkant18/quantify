@@ -180,7 +180,7 @@ def test_dedupe_resolves_a_multi_hop_chain_to_its_terminal_clause():
     DefectDetector.dedupe(findings, raw, {("R", "c1"): "c2", ("R", "c2"): "c3", ("R", "c3"): "c3", ("R", "c4"): "c4"})
     assert [f["status"] for f in findings] == ["absent", "absent", "present", "present"]
     assert [f["clause_id"] for f in raw[-1]["dropped"]] == ["c1", "c2"]
-    assert "c2" in findings[0]["reason"]  # each dropped copy names its own immediate evidence pointer
+    assert "c3" in findings[0]["reason"]  # every dropped copy names the terminal clause the chain resolves to
 
 
 def test_dedupe_keeps_everything_on_a_cycle_or_a_chain_that_never_terminates():
@@ -349,9 +349,9 @@ def test_select_rules_drops_nothing_when_the_comparison_is_undecided():
 
     class Undecided:
         def ask(self, state, questions):
-            # Declares a winner whose probability is under CUTS["select"]: the model is not sure enough.
-            weights = {"A": 0.4, "B": 0.55, "several_distinct": 0.05}
-            return {k: {"choice": "A", "probabilities": {c: weights[c] for c in q["criteria"]}}
+            # Declares its own highest-probability label, but under CUTS["select"]: the model is not sure enough.
+            weights = {"A": 0.35, "B": 0.4, "several_distinct": 0.25}
+            return {k: {"choice": "B", "probabilities": {c: weights[c] for c in q["criteria"]}}
                     for k, q in questions.items()}
 
     det.client = Undecided()

@@ -1,0 +1,119 @@
+{
+  "timestamp": "2026-12-11T07:04:38.978035+00:00",
+  "pass": true,
+  "summary": {
+    "source": 1766,
+    "contract": 1932,
+    "clause_instance": 92964,
+    "clause_pattern": 271,
+    "dispute": 2619,
+    "dispute_contract": 979,
+    "attribution": 2365,
+    "outcome": 955,
+    "pattern_denominator": 271
+  },
+  "top_forums": {
+    "CL:unknown": 1200,
+    "ASBCA": 831,
+    "CH:CH_BGer": 250,
+    "CBCA": 200,
+    "UK:ID": 116,
+    "SEC:8-K": 8,
+    "CH:CH_BGE_999": 7,
+    "SEC:10-K": 7
+  },
+  "frozen_trees": {
+    "pass": true,
+    "dirty_frozen_trees": []
+  },
+  "invariants": [
+    {
+      "id": "I1_manifest_completeness",
+      "pass": true,
+      "db_source_kinds": [
+        "acord",
+        "alea",
+        "asbca",
+        "cbca",
+        "courtlistener",
+        "cuad",
+        "edgar_ex10",
+        "edgar_litigation",
+        "icat",
+        "maud",
+        "opinion_excerpt_extractor",
+        "swiss_entscheidsuche",
+        "uk_tna"
+      ],
+      "missing_db_kinds_in_manifest": [],
+      "ok": true,
+      "modules_checked": 17,
+      "specs_declared": 6,
+      "missing_spec": [
+        "acord",
+        "alea",
+        "asbca",
+        "cbca",
+        "contractual_events",
+        "courtlistener",
+        "cuad",
+        "edgar_ex10",
+        "fjc_idb",
+        "icat",
+        "mleb"
+      ],
+      "missing_in_manifest": [],
+      "banned_comments": []
+    },
+    {
+      "id": "I2_byte_exact_provenance",
+      "pass": true,
+      "total_non_none_attributions": 2365,
+      "missing_evidence_text": 0,
+      "missing_clause_instance": 0,
+      "span_mismatches": 0
+    },
+    {
+      "id": "I3_evidence_grade_consistency",
+      "pass": true,
+      "invalid_rows": 0,
+      "by_grade": {
+        "court_finding": 2365
+      }
+    },
+    {
+      "id": "I4_causal_quarantine",
+      "pass": true,
+      "unverified_analogy_leaks": 0
+    },
+    {
+      "id": "I5_denominator_conservation",
+      "pass": true,
+      "patterns_with_denominators": 271,
+      "conservation_violations": 0,
+      "mislabelled_corpus_contracts": 0,
+      "real_non_corpus_contracts": 1927
+    },
+    {
+      "id": "I6_zero_dangling_edges",
+      "pass": true,
+      "counts": {
+        "orphan_clause_instances": 0,
+        "orphan_pattern_members": 0,
+        "orphan_dispute_contracts": 0,
+        "orphan_attributions": 0,
+        "orphan_outcomes": 0
+      }
+    },
+    {
+      "id": "I7_zero_benchmark_leakage",
+      "pass": true,
+      "tune_texts_checked": 5637,
+      "benchmark_tune_files_scanned": 25,
+      "holdout_opened": false,
+      "exact_overlap_count": 0,
+      "near_overlap_count": 0,
+      "jaccard_threshold": 0.85
+    }
+  ]
+}

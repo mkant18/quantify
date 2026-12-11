@@ -1,11 +1,15 @@
-"""Embedders. Local sentence-transformers need no key; API ones raise BackendUnavailable without one."""
+"""Embedders. The production path is hosted (OpenRouter qwen3-embedding-4b); API embedders raise BackendUnavailable without a key.
+Local sentence-transformers (Decision 48: roadmap Local-Only Edition) import torch lazily inside Local.__init__, never at module import."""
 from __future__ import annotations
 
+import math
 import os
+import time
 
+import httpx
 import numpy as np
 
-from pipeline import config
+from pipeline import config, spend
 from pipeline.models.interfaces import BackendUnavailable
 
 LOCAL = {"qwen3-0.6b": "Qwen/Qwen3-Embedding-0.6B", "qwen3-4b": "Qwen/Qwen3-Embedding-4B", "bge-m3": "BAAI/bge-m3"}
@@ -17,9 +21,99 @@ ISAACUS_MODEL = "kanon-2-embedder"
 COHERE_MODEL = "embed-v4.0"  # read Cohere's benchmarking terms first (doc 11)
 OPENAI_EMBED_MODEL = "text-embedding-3-large"
 OPENROUTER_EMBED_URL = "https://openrouter.ai/api/v1/embeddings"
-OPENROUTER_EMBED_MODEL_DEFAULT = "qwen/qwen3-embedding-4b"  # override with OPENROUTER_EMBED_MODEL in .env
-KEYS = {**{n: "VOYAGE_API_KEY" for n in VOYAGE}, "cohere": "COHERE_API_KEY", "isaacus": "ISAACUS_API_KEY",
-        "openai": "OPENAI_API_KEY", "openrouter": "OPENROUTER_API_KEY"}
+OPENROUTER_EMBED_MODEL = "qwen/qwen3-embedding-4b"  # override with OPENROUTER_EMBED_MODEL in .env
+OPENROUTER_EMBED_MODEL_DEFAULT = OPENROUTER_EMBED_MODEL  # the name the retrieval layer and its tests use
+OPENROUTER_EMBED_DIM = 1024  # Matryoshka cut matching the pgvector column; override with OPENROUTER_EMBED_DIMENSIONS in .env
+OPENROUTER_BATCH = 64
+KEYS = {**{n: "VOYAGE_API_KEY" for n in VOYAGE}, "cohere": "COHERE_API_KEY", "isaacus": "ISAACUS_API_KEY", "openai": "OPENAI_API_KEY",
+        "openrouter": "OPENROUTER_API_KEY", OPENROUTER_EMBED_MODEL: "OPENROUTER_API_KEY"}
+
+
+class ProviderRequestError(RuntimeError):
+    """A hosted provider answered badly. `reason` is a stable slug (credit_out_402, model_unavailable_404, rate_limit_429, timeout,
+    network_error, malformed_response, bad_indices, bad_dimension, non_finite, auth_<code>, http_<code>). The message never carries
+    credentials; `response` is the raw httpx response when there was one (kept off repr/str)."""
+
+    def __init__(self, reason: str, status_code: int | None = None, message: str = "", response=None):
+        super().__init__(f"{reason}: {message}" if message else reason)
+        self.reason, self.status_code, self.response = reason, status_code, response
+
+
+class UnknownBackend(BackendUnavailable, KeyError):
+    """An unregistered backend name. Also a KeyError so older `except KeyError` callers keep working."""
+
+    def __str__(self):
+        return RuntimeError.__str__(self)
+
+
+_HTTP_REASONS = {402: "credit_out_402", 404: "model_unavailable_404", 429: "rate_limit_429"}
+
+
+def openrouter_post(url: str, payload: dict, key: str, *, timeout: float, what: str, stage: str = "provider"):
+    """POST JSON to OpenRouter -> (parsed JSON dict, latency_ms). Every failure becomes a ProviderRequestError with no key in it.
+    The request goes through spend.http_attempt, so inside a metered run it is admitted against the cap and its receipt settled."""
+    t0 = time.perf_counter()
+    try:
+        r, _ = spend.http_attempt("openrouter", str(payload.get("model", "")),
+                                  lambda: httpx.post(url, json=payload, headers={"Authorization": f"Bearer {key}"}, timeout=timeout),
+                                  stage=stage)
+    except httpx.TimeoutException:
+        raise ProviderRequestError("timeout", None, f"{what} request timed out after {timeout}s") from None
+    except httpx.HTTPError as e:
+        raise ProviderRequestError("network_error", None, f"{what} request failed ({type(e).__name__})") from None
+    latency = (time.perf_counter() - t0) * 1000
+    code = r.status_code
+    if code >= 400:
+        reason = _HTTP_REASONS.get(code) or (f"auth_{code}" if code in (401, 403) else f"http_{code}")
+        raise ProviderRequestError(reason, code, f"{what} returned HTTP {code}", response=r)
+    try:
+        body = r.json()
+    except ValueError:
+        raise ProviderRequestError("malformed_response", code, f"{what} returned invalid JSON", response=r) from None
+    if not isinstance(body, dict):
+        raise ProviderRequestError("malformed_response", code, f"{what} returned a non-object body", response=r)
+    return body, latency
+
+
+def _indexed(items, n: int, what: str, field: str):
+    """Items must be dicts carrying an int `index`; the indices must be exactly 0..n-1 once each. Returns items in index order."""
+    if not isinstance(items, list):
+        raise ProviderRequestError("malformed_response", None, f"{what}: results are not a list")
+    if len(items) != n:
+        raise ProviderRequestError("bad_indices", None, f"{what}: expected {n} items, got {len(items)}")
+    seen = [None] * n
+    for it in items:
+        i = it.get("index") if isinstance(it, dict) else None
+        if not isinstance(i, int) or isinstance(i, bool) or not 0 <= i < n:
+            raise ProviderRequestError("bad_indices", None, f"{what}: index {i!r} outside 0..{n - 1}")
+        if seen[i] is not None:
+            raise ProviderRequestError("bad_indices", None, f"{what}: duplicate index {i}")
+        if field not in it:
+            raise ProviderRequestError("malformed_response", None, f"{what}: item {i} has no {field!r}")
+        seen[i] = it
+    return seen
+
+
+def _vector(v, dim: int | None, what: str) -> np.ndarray:
+    try:
+        a = np.asarray(v, dtype=np.float64)
+    except (TypeError, ValueError):
+        raise ProviderRequestError("malformed_response", None, f"{what}: embedding is not numeric") from None
+    if a.ndim != 1 or a.size == 0 or (dim is not None and a.size != dim):
+        raise ProviderRequestError("bad_dimension", None, f"{what}: embedding shape {a.shape}, expected ({dim or 'n'},)")
+    if not np.all(np.isfinite(a)):
+        raise ProviderRequestError("non_finite", None, f"{what}: embedding has NaN/Inf")
+    if not np.any(a):
+        raise ProviderRequestError("malformed_response", None, f"{what}: all-zero embedding")
+    return a
+
+
+def _ordered_vectors(items, n: int, what: str, dim: int | None = None) -> list[np.ndarray]:
+    """Strict 0..n-1 index check, then input-order vectors (same dimension, finite)."""
+    vecs = [_vector(it["embedding"], dim, what) for it in _indexed(items, n, what, "embedding")]
+    if len({v.size for v in vecs}) > 1:
+        raise ProviderRequestError("bad_dimension", None, f"{what}: embeddings differ in dimension")
+    return vecs
 
 
 def _unit(a) -> np.ndarray:
@@ -49,14 +143,6 @@ def _need_key(name: str) -> str:
     if not config.key(KEYS[name]):
         raise BackendUnavailable(f"{KEYS[name]} not set in .env")
     return config.key(KEYS[name])
-
-
-def _by_index(items, n: int, what: str):
-    """Order response items by 'index', validating strict 0..n-1 coverage (no gaps, duplicates or out-of-range)."""
-    idx = [e["index"] for e in items]
-    if sorted(idx) != list(range(n)):
-        raise ValueError(f"{what}: response indices must cover 0..{n - 1} exactly, got {idx}")
-    return [e["embedding"] for e in sorted(items, key=lambda e: e["index"])]
 
 
 class Local:
@@ -107,8 +193,6 @@ class Isaacus:
         self.name, self.k = name, _need_key(name)
 
     def embed(self, texts, kind="doc"):
-        import httpx
-        from pipeline import spend
         task = "retrieval/query" if kind == "query" else "retrieval/document"
         out = []
         for b in _batches(texts, 64):
@@ -121,9 +205,41 @@ class Isaacus:
                 stage="embedding",
             )
             r.raise_for_status()
-            if not isinstance(body, dict) or not isinstance(body.get("embeddings"), list):
-                raise ValueError("isaacus embeddings: response has no embeddings list")
-            out += _by_index(body["embeddings"], len(b), "isaacus embeddings")
+            items = body.get("embeddings") if isinstance(body, dict) else None
+            if not isinstance(items, list):
+                raise ProviderRequestError("malformed_response", None, "isaacus: no embeddings in response")
+            out += _ordered_vectors(items, len(b), "isaacus")
+        return _unit(out)
+
+
+class OpenRouterEmbed:
+    """qwen/qwen3-embedding-4b through OpenRouter at 1024 dims. Strict about the response: wrong count/index/dimension/NaN raises
+    ProviderRequestError instead of silently misaligning vectors with texts. `last_usage` holds the latest embed() call's telemetry."""
+
+    def __init__(self, name="openrouter", *, model: str | None = None, timeout: float = 60.0, dimensions: int | None = None):
+        self.name, self.timeout, self.k = name, timeout, _need_key(name)
+        self.model = model or os.getenv("OPENROUTER_EMBED_MODEL") or OPENROUTER_EMBED_MODEL
+        env_dims = os.getenv("OPENROUTER_EMBED_DIMENSIONS")
+        self.dimensions = dimensions or (int(env_dims) if env_dims else OPENROUTER_EMBED_DIM)
+        self.last_usage: dict = {}
+
+    def embed(self, texts, kind="doc"):
+        texts = list(texts)
+        usage = {"prompt_tokens": 0, "total_tokens": 0, "cost": None, "latency_ms": 0.0, "model": self.model}
+        self.last_usage = usage
+        out = []
+        for b in _batches(texts, OPENROUTER_BATCH):
+            body, latency = openrouter_post(OPENROUTER_EMBED_URL, {"model": self.model, "input": b, "dimensions": self.dimensions},
+                                            self.k, timeout=self.timeout, what="openrouter embeddings", stage="embedding")
+            out += _ordered_vectors(body.get("data"), len(b), "openrouter embeddings", self.dimensions)
+            u = body.get("usage") if isinstance(body.get("usage"), dict) else {}
+            usage["latency_ms"] += latency
+            for f in ("prompt_tokens", "total_tokens"):
+                usage[f] += u.get(f) if isinstance(u.get(f), (int, float)) else 0
+            if isinstance(u.get("cost"), (int, float)) and math.isfinite(u["cost"]):
+                usage["cost"] = (usage["cost"] or 0.0) + u["cost"]
+        if not out:
+            return np.zeros((0, self.dimensions), dtype=np.float32)
         return _unit(out)
 
 
@@ -137,53 +253,21 @@ class OpenAIEmbed:
                       for d in self.c.embeddings.create(model=OPENAI_EMBED_MODEL, input=b).data])
 
 
-class OpenRouterEmbed:
-    """OpenRouter embeddings over its OpenAI-compatible endpoint ({"data": [{"index", "embedding"}]}); needs OPENROUTER_API_KEY."""
-
-    def __init__(self, name: str = "openrouter", *, model: str | None = None, dimensions: int | None = 1024):
-        self.name, self.key = name, _need_key(name)
-        self.model = model or os.getenv("OPENROUTER_EMBED_MODEL") or OPENROUTER_EMBED_MODEL_DEFAULT
-        env_dims = os.getenv("OPENROUTER_EMBED_DIMENSIONS")
-        self.dimensions = int(env_dims) if env_dims else dimensions
-
-    def embed(self, texts, kind="doc"):
-        import httpx
-        from pipeline import spend
-        out = []
-        for b in _batches(texts, 64):
-            body = {"model": self.model, "input": b}
-            if self.dimensions:
-                body["dimensions"] = self.dimensions
-            try:  # http_attempt admits against the monthly cap and settles the receipt, like every other paid backend
-                r, data = spend.http_attempt("openrouter", self.model,
-                                             lambda: httpx.post(OPENROUTER_EMBED_URL,
-                                                                headers={"Authorization": f"Bearer {self.key}"},
-                                                                json=body, timeout=120),
-                                             stage="embedding")
-            except httpx.HTTPError as e:
-                raise BackendUnavailable(f"openrouter embeddings request failed: {e}") from e
-            if r.status_code != 200:  # 402 (credits), 404 (model unknown) and friends all mean: skip this backend
-                err = BackendUnavailable(f"openrouter embeddings HTTP {r.status_code}: {r.text[:200]}")
-                err.status_code = r.status_code  # PgRepo._embed reads this: 402 must fall back, never 503
-                raise err
-            if not isinstance(data, dict) or not isinstance(data.get("data"), list):
-                raise BackendUnavailable("openrouter embeddings: response has no data list")
-            out += _by_index(data["data"], len(b), "openrouter embeddings")
-        return _unit(out)
-
-
 class OllamaStub:
     def __init__(self, name="ollama"):
         raise BackendUnavailable("Ollama is not running (OLLAMA_URL in .env); this backend is a stub")
 
 
 REGISTRY = {**{n: Local for n in LOCAL}, **{n: Voyage for n in VOYAGE},
-            "cohere": Cohere, "isaacus": Isaacus, "openai": OpenAIEmbed, "openrouter": OpenRouterEmbed, "ollama": OllamaStub}
+            "cohere": Cohere, "isaacus": Isaacus, "openai": OpenAIEmbed, "ollama": OllamaStub,
+            "openrouter": OpenRouterEmbed, OPENROUTER_EMBED_MODEL: OpenRouterEmbed}
 
 
 def get_embedder(name: str, *, device: str | None = None):
     """Build an embedder or raise BackendUnavailable with the reason."""
     name = {repo: n for n, repo in LOCAL.items()}.get(name, name)  # .env may hold the HF repo id
+    if name not in REGISTRY:
+        raise UnknownBackend(f"unknown embedder {name!r}; registered: {', '.join(sorted(REGISTRY))}")
     if device is not None and name in LOCAL:
         return REGISTRY[name](name, device=device)
     return REGISTRY[name](name)

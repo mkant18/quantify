@@ -1,0 +1,1538 @@
+{
+"baseline-pass1": {
+"A-0014": [
+[
+"COC_DISCRETION",
+"c1"
+]
+],
+"A-1027": [
+[
+"COC_DISCRETION",
+"c1"
+]
+],
+"A-2020": [
+[
+"COC_DISCRETION",
+"c1"
+],
+[
+"COC_TRIGGER",
+"c1"
+]
+],
+"A-2026": [
+[
+"PAYMENT_DUE_CONFLICT",
+"c1"
+]
+],
+"A-6016": [
+[
+"RESTRICTION_SCOPE_MISMATCH",
+"c2"
+]
+],
+"A-6052": [
+[
+"RESTRICTION_SCOPE_MISMATCH",
+"c2"
+],
+[
+"UCC_MERCHANTABILITY_LANGUAGE",
+"c1"
+]
+],
+"A-h07T-002": [
+[
+"COC_TRANSITION",
+"c2"
+],
+[
+"COC_TRIGGER",
+"c1"
+]
+],
+"A-h07T-014": [
+[
+"COC_DISCRETION",
+"c1"
+],
+[
+"COC_NOTICE",
+"c2"
+]
+],
+"A-h08T-033": [
+[
+"CONF_IP_SURVIVAL_CONFLICT",
+"c1"
+],
+[
+"CONF_IP_SURVIVAL_CONFLICT",
+"c2"
+],
+[
+"CONF_IP_SURVIVAL_CONFLICT",
+"c3"
+],
+[
+"CONF_IP_SURVIVAL_CONFLICT",
+"c4"
+]
+],
+"A-h09T-019": [
+[
+"COC_DISCRETION",
+"c2"
+],
+[
+"COC_NOTICE",
+"c2"
+],
+[
+"COC_TRIGGER",
+"c2"
+]
+],
+"A-h10T-023": [
+[
+"COC_DISCRETION",
+"c1"
+],
+[
+"TERM_NOTICE_MISMATCH",
+"c2"
+]
+],
+"B-0004": [
+[
+"RESTRICTION_EXCEPTION_CONFLICT",
+"c1"
+]
+],
+"B-0205": [
+[
+"INDEMNITY_CONTROL_CONFLICT",
+"c2"
+],
+[
+"INDEMNITY_SCOPE_MISMATCH",
+"c1"
+]
+],
+"B-0210": [
+[
+"INDEMNITY_SCOPE_MISMATCH",
+"c1"
+]
+],
+"B-0277": [],
+"B-0302": [
+[
+"RESTRICTION_EXCEPTION_CONFLICT",
+"c1"
+],
+[
+"RESTRICTION_EXCEPTION_CONFLICT",
+"c2"
+]
+],
+"B-0513": [
+[
+"LIAB_CAP_MISMATCH",
+"c2"
+],
+[
+"LIAB_CARVEOUT_CONFLICT",
+"c1"
+]
+],
+"B-0516": [
+[
+"RESTRICTION_SCOPE_MISMATCH",
+"c2"
+]
+],
+"B-t07F-004": [],
+"B-t07F-016": [
+[
+"RESTRICTION_EXCEPTION_CONFLICT",
+"c1"
+],
+[
+"RESTRICTION_EXCEPTION_CONFLICT",
+"c3"
+]
+],
+"B10-014": [
+[
+"DISPUTE_FORUM_CONFLICT",
+"c2"
+]
+],
+"B12-016": [
+[
+"RESTRICTION_EXCEPTION_CONFLICT",
+"c1"
+]
+],
+"B12-001": [
+[
+"COC_NOTICE",
+"c2"
+]
+],
+"A-1021": [
+[
+"COC_TRANSITION",
+"c1"
+]
+],
+"A-h11T-030": [
+[
+"UCC_MERCHANTABILITY_LANGUAGE",
+"c1"
+]
+],
+"A-1041": [],
+"A-2032": [
+[
+"UCC_UNREASONABLE_LIQUIDATED_DAMAGES",
+"c1"
+]
+],
+"B-t07F-012": [
+[
+"UCC_REMEDY_NOT_EXCLUSIVE",
+"c2"
+]
+],
+"B10-018": [],
+"B10-044": [],
+"A-h10T-007": [
+[
+"UCC_UNREASONABLE_LIQUIDATED_DAMAGES",
+"c1"
+]
+],
+"A-h10T-048": [],
+"B-0300": [
+[
+"TERM_CURE_CONFLICT",
+"c2"
+]
+],
+"B-0290": [
+[
+"TERM_CURE_CONFLICT",
+"c2"
+]
+],
+"B-t07F-024": [
+[
+"RESTRICTION_EXCEPTION_CONFLICT",
+"c2"
+]
+],
+"B-0236": [
+[
+"UCC_REMEDY_NOT_EXCLUSIVE",
+"c1"
+],
+[
+"UCC_REMEDY_NOT_EXCLUSIVE",
+"c2"
+]
+],
+"B12-023": [
+[
+"RESTRICTION_SCOPE_MISMATCH",
+"c1"
+]
+],
+"B-0643": [
+[
+"UCC_LIMITATIONS_PERIOD",
+"c1"
+]
+],
+"A-2033": [
+[
+"UCC_UNREASONABLE_LIQUIDATED_DAMAGES",
+"c1"
+]
+],
+"A-h12T-001": [
+[
+"CONF_IP_RIGHTS_MISMATCH",
+"c2"
+]
+],
+"A-6040": [
+[
+"COC_TRIGGER",
+"c1"
+]
+],
+"A-h12T-005": [
+[
+"CONF_IP_RIGHTS_MISMATCH",
+"c2"
+]
+],
+"B-0115": [
+[
+"TERM_CURE_CONFLICT",
+"c2"
+]
+],
+"B-0273": [],
+"B09-020": [
+[
+"TERM_CURE_CONFLICT",
+"c2"
+]
+],
+"B10-035": [
+[
+"INDEMNITY_SCOPE_MISMATCH",
+"c1"
+]
+],
+"A-h11T-003": [
+[
+"COC_NOTICE",
+"c1"
+]
+],
+"A-2021": [
+[
+"PAYMENT_BASE_MISMATCH",
+"c1"
+]
+],
+"B-t08F-026": [
+[
+"RESTRICTION_SCOPE_MISMATCH",
+"c1"
+]
+],
+"A-4044": []
+},
+"baseline-pass2": {
+"A-0014": [
+[
+"COC_DISCRETION",
+"c1"
+],
+[
+"COC_TRIGGER",
+"c1"
+]
+],
+"A-1027": [
+[
+"COC_DISCRETION",
+"c2"
+],
+[
+"COC_TRIGGER",
+"c1"
+]
+],
+"A-2020": [
+[
+"COC_DISCRETION",
+"c1"
+],
+[
+"COC_TRIGGER",
+"c1"
+]
+],
+"A-2026": [
+[
+"PAYMENT_DUE_CONFLICT",
+"c1"
+],
+[
+"PAYMENT_DUE_CONFLICT",
+"c2"
+]
+],
+"A-6016": [
+[
+"RESTRICTION_SCOPE_MISMATCH",
+"c2"
+]
+],
+"A-6052": [
+[
+"UCC_MERCHANTABILITY_LANGUAGE",
+"c1"
+]
+],
+"A-h07T-002": [
+[
+"COC_DISCRETION",
+"c1"
+],
+[
+"COC_TRANSITION",
+"c2"
+]
+],
+"A-h07T-014": [
+[
+"COC_DISCRETION",
+"c1"
+],
+[
+"TERM_NOTICE_MISMATCH",
+"c2"
+]
+],
+"A-h08T-033": [
+[
+"CONF_IP_SURVIVAL_CONFLICT",
+"c1"
+],
+[
+"CONF_IP_SURVIVAL_CONFLICT",
+"c2"
+],
+[
+"CONF_IP_SURVIVAL_CONFLICT",
+"c3"
+],
+[
+"CONF_IP_SURVIVAL_CONFLICT",
+"c4"
+]
+],
+"A-h09T-019": [
+[
+"COC_DISCRETION",
+"c2"
+],
+[
+"COC_NOTICE",
+"c2"
+],
+[
+"COC_TRIGGER",
+"c2"
+]
+],
+"A-h10T-023": [
+[
+"COC_DISCRETION",
+"c1"
+],
+[
+"TERM_NOTICE_MISMATCH",
+"c2"
+]
+],
+"B-0004": [],
+"B-0205": [
+[
+"INDEMNITY_CONTROL_CONFLICT",
+"c2"
+],
+[
+"PAYMENT_BASE_MISMATCH",
+"c1"
+]
+],
+"B-0210": [
+[
+"INDEMNITY_SCOPE_MISMATCH",
+"c1"
+]
+],
+"B-0277": [
+[
+"UCC_REMEDY_NOT_EXCLUSIVE",
+"c1"
+]
+],
+"B-0302": [
+[
+"RESTRICTION_EXCEPTION_CONFLICT",
+"c1"
+]
+],
+"B-0513": [
+[
+"LIAB_CAP_MISMATCH",
+"c2"
+],
+[
+"LIAB_CARVEOUT_CONFLICT",
+"c1"
+]
+],
+"B-0516": [
+[
+"RESTRICTION_SCOPE_MISMATCH",
+"c2"
+]
+],
+"B-t07F-004": [],
+"B-t07F-016": [
+[
+"RESTRICTION_EXCEPTION_CONFLICT",
+"c1"
+],
+[
+"RESTRICTION_EXCEPTION_CONFLICT",
+"c3"
+]
+],
+"B10-014": [
+[
+"DISPUTE_FORUM_CONFLICT",
+"c2"
+]
+],
+"B12-016": [
+[
+"RESTRICTION_EXCEPTION_CONFLICT",
+"c2"
+]
+],
+"B12-001": [
+[
+"COC_NOTICE",
+"c2"
+]
+],
+"A-1021": [
+[
+"COC_TRANSITION",
+"c1"
+]
+],
+"A-h11T-030": [
+[
+"UCC_MERCHANTABILITY_LANGUAGE",
+"c1"
+]
+],
+"A-1041": [],
+"A-2032": [
+[
+"UCC_UNREASONABLE_LIQUIDATED_DAMAGES",
+"c1"
+]
+],
+"B-t07F-012": [
+[
+"UCC_REMEDY_NOT_EXCLUSIVE",
+"c2"
+]
+],
+"B10-018": [],
+"B10-044": [],
+"A-h10T-007": [
+[
+"UCC_UNREASONABLE_LIQUIDATED_DAMAGES",
+"c1"
+]
+],
+"A-h10T-048": [],
+"B-0300": [
+[
+"TERM_CURE_CONFLICT",
+"c2"
+]
+],
+"B-0290": [],
+"B-t07F-024": [],
+"B-0236": [
+[
+"UCC_REMEDY_NOT_EXCLUSIVE",
+"c1"
+],
+[
+"UCC_REMEDY_NOT_EXCLUSIVE",
+"c2"
+]
+],
+"B12-023": [
+[
+"RESTRICTION_SCOPE_MISMATCH",
+"c1"
+]
+],
+"B-0643": [
+[
+"UCC_LIMITATIONS_PERIOD",
+"c1"
+]
+],
+"A-2033": [
+[
+"UCC_UNREASONABLE_LIQUIDATED_DAMAGES",
+"c1"
+]
+],
+"A-h12T-001": [
+[
+"CONF_IP_RIGHTS_MISMATCH",
+"c2"
+]
+],
+"A-6040": [
+[
+"COC_TRIGGER",
+"c1"
+]
+],
+"A-h12T-005": [
+[
+"CONF_IP_RIGHTS_MISMATCH",
+"c2"
+]
+],
+"B-0115": [
+[
+"TERM_CURE_CONFLICT",
+"c2"
+]
+],
+"B-0273": [],
+"B09-020": [
+[
+"TERM_CURE_CONFLICT",
+"c2"
+]
+],
+"B10-035": [
+[
+"INDEMNITY_SCOPE_MISMATCH",
+"c1"
+]
+],
+"A-h11T-003": [
+[
+"COC_NOTICE",
+"c1"
+]
+],
+"A-2021": [
+[
+"PAYMENT_BASE_MISMATCH",
+"c1"
+]
+],
+"B-t08F-026": [
+[
+"RESTRICTION_SCOPE_MISMATCH",
+"c1"
+]
+],
+"A-4044": []
+},
+"redesign-pass1": {
+"A-0014": [
+[
+"COC_DISCRETION",
+"c1"
+],
+[
+"COC_TRIGGER",
+"c1"
+]
+],
+"A-1027": [],
+"A-2020": [
+[
+"COC_DISCRETION",
+"c1"
+],
+[
+"COC_TRIGGER",
+"c1"
+]
+],
+"A-2026": [
+[
+"PAYMENT_DUE_CONFLICT",
+"c1"
+],
+[
+"PAYMENT_DUE_CONFLICT",
+"c2"
+]
+],
+"A-6016": [],
+"A-6052": [
+[
+"RESTRICTION_SCOPE_MISMATCH",
+"c2"
+],
+[
+"UCC_MERCHANTABILITY_LANGUAGE",
+"c1"
+]
+],
+"A-h07T-002": [
+[
+"COC_DISCRETION",
+"c1"
+],
+[
+"COC_TRANSITION",
+"c2"
+]
+],
+"A-h07T-014": [
+[
+"COC_DISCRETION",
+"c1"
+]
+],
+"A-h08T-033": [
+[
+"CONF_IP_SURVIVAL_CONFLICT",
+"c1"
+],
+[
+"CONF_IP_SURVIVAL_CONFLICT",
+"c2"
+],
+[
+"CONF_IP_SURVIVAL_CONFLICT",
+"c3"
+],
+[
+"CONF_IP_SURVIVAL_CONFLICT",
+"c4"
+]
+],
+"A-h09T-019": [
+[
+"COC_DISCRETION",
+"c2"
+],
+[
+"COC_NOTICE",
+"c2"
+],
+[
+"COC_TRIGGER",
+"c2"
+]
+],
+"A-h10T-023": [
+[
+"COC_DISCRETION",
+"c1"
+],
+[
+"TERM_NOTICE_MISMATCH",
+"c2"
+]
+],
+"B-0004": [
+[
+"LIAB_CARVEOUT_CONFLICT",
+"c1"
+]
+],
+"B-0205": [
+[
+"INDEMNITY_CONTROL_CONFLICT",
+"c2"
+],
+[
+"INDEMNITY_SCOPE_MISMATCH",
+"c1"
+]
+],
+"B-0210": [
+[
+"INDEMNITY_SCOPE_MISMATCH",
+"c1"
+]
+],
+"B-0277": [
+[
+"UCC_REMEDY_NOT_EXCLUSIVE",
+"c1"
+]
+],
+"B-0302": [
+[
+"RESTRICTION_EXCEPTION_CONFLICT",
+"c1"
+]
+],
+"B-0513": [
+[
+"LIAB_CAP_MISMATCH",
+"c2"
+],
+[
+"LIAB_CARVEOUT_CONFLICT",
+"c2"
+]
+],
+"B-0516": [],
+"B-t07F-004": [],
+"B-t07F-016": [
+[
+"RESTRICTION_EXCEPTION_CONFLICT",
+"c1"
+],
+[
+"RESTRICTION_EXCEPTION_CONFLICT",
+"c3"
+]
+],
+"B10-014": [],
+"B12-016": [
+[
+"RESTRICTION_EXCEPTION_CONFLICT",
+"c1"
+]
+],
+"B12-001": [
+[
+"COC_NOTICE",
+"c2"
+]
+],
+"A-1021": [
+[
+"COC_TRANSITION",
+"c1"
+]
+],
+"A-h11T-030": [
+[
+"UCC_MERCHANTABILITY_LANGUAGE",
+"c1"
+]
+],
+"A-1041": [],
+"A-2032": [
+[
+"UCC_UNREASONABLE_LIQUIDATED_DAMAGES",
+"c1"
+]
+],
+"B-t07F-012": [
+[
+"UCC_REMEDY_NOT_EXCLUSIVE",
+"c2"
+]
+],
+"B10-018": [],
+"B10-044": [],
+"A-h10T-007": [
+[
+"UCC_UNREASONABLE_LIQUIDATED_DAMAGES",
+"c1"
+]
+],
+"A-h10T-048": [],
+"B-0300": [
+[
+"TERM_CURE_CONFLICT",
+"c2"
+]
+],
+"B-0290": [],
+"B-t07F-024": [],
+"B-0236": [
+[
+"UCC_REMEDY_NOT_EXCLUSIVE",
+"c1"
+],
+[
+"UCC_REMEDY_NOT_EXCLUSIVE",
+"c2"
+]
+],
+"B12-023": [
+[
+"RESTRICTION_SCOPE_MISMATCH",
+"c1"
+]
+],
+"B-0643": [
+[
+"UCC_LIMITATIONS_PERIOD",
+"c1"
+]
+],
+"A-2033": [
+[
+"UCC_UNREASONABLE_LIQUIDATED_DAMAGES",
+"c1"
+]
+],
+"A-h12T-001": [
+[
+"CONF_IP_RIGHTS_MISMATCH",
+"c2"
+]
+],
+"A-6040": [
+[
+"COC_TRIGGER",
+"c1"
+]
+],
+"A-h12T-005": [
+[
+"CONF_IP_RIGHTS_MISMATCH",
+"c2"
+]
+],
+"B-0115": [
+[
+"TERM_CURE_CONFLICT",
+"c2"
+]
+],
+"B-0273": [],
+"B09-020": [
+[
+"TERM_CURE_CONFLICT",
+"c2"
+]
+],
+"B10-035": [
+[
+"INDEMNITY_SCOPE_MISMATCH",
+"c1"
+]
+],
+"A-h11T-003": [
+[
+"COC_NOTICE",
+"c1"
+]
+],
+"A-2021": [
+[
+"PAYMENT_BASE_MISMATCH",
+"c1"
+]
+],
+"B-t08F-026": [
+[
+"RESTRICTION_SCOPE_MISMATCH",
+"c1"
+]
+],
+"A-4044": []
+},
+"redesign-pass2": {
+"A-0014": [
+[
+"COC_DISCRETION",
+"c1"
+],
+[
+"COC_TRIGGER",
+"c1"
+]
+],
+"A-1027": [
+[
+"COC_DISCRETION",
+"c2"
+],
+[
+"COC_TRIGGER",
+"c1"
+]
+],
+"A-2020": [
+[
+"COC_DISCRETION",
+"c1"
+],
+[
+"COC_TRIGGER",
+"c1"
+]
+],
+"A-2026": [
+[
+"PAYMENT_DUE_CONFLICT",
+"c1"
+]
+],
+"A-6016": [],
+"A-6052": [
+[
+"RESTRICTION_SCOPE_MISMATCH",
+"c2"
+],
+[
+"UCC_MERCHANTABILITY_LANGUAGE",
+"c1"
+]
+],
+"A-h07T-002": [
+[
+"COC_DISCRETION",
+"c1"
+],
+[
+"COC_TRANSITION",
+"c2"
+]
+],
+"A-h07T-014": [
+[
+"COC_TRIGGER",
+"c1"
+],
+[
+"TERM_NOTICE_MISMATCH",
+"c2"
+]
+],
+"A-h08T-033": [
+[
+"CONF_IP_SURVIVAL_CONFLICT",
+"c1"
+],
+[
+"CONF_IP_SURVIVAL_CONFLICT",
+"c2"
+],
+[
+"CONF_IP_SURVIVAL_CONFLICT",
+"c3"
+],
+[
+"CONF_IP_SURVIVAL_CONFLICT",
+"c4"
+]
+],
+"A-h09T-019": [
+[
+"COC_DISCRETION",
+"c2"
+],
+[
+"COC_NOTICE",
+"c2"
+],
+[
+"COC_TRIGGER",
+"c2"
+]
+],
+"A-h10T-023": [
+[
+"COC_DISCRETION",
+"c1"
+],
+[
+"TERM_NOTICE_MISMATCH",
+"c2"
+]
+],
+"B-0004": [
+[
+"LIAB_CARVEOUT_CONFLICT",
+"c1"
+]
+],
+"B-0205": [
+[
+"INDEMNITY_CONTROL_CONFLICT",
+"c2"
+],
+[
+"INDEMNITY_SCOPE_MISMATCH",
+"c1"
+]
+],
+"B-0210": [
+[
+"INDEMNITY_SCOPE_MISMATCH",
+"c1"
+]
+],
+"B-0277": [],
+"B-0302": [
+[
+"RESTRICTION_EXCEPTION_CONFLICT",
+"c1"
+]
+],
+"B-0513": [
+[
+"LIAB_CAP_MISMATCH",
+"c2"
+],
+[
+"LIAB_CARVEOUT_CONFLICT",
+"c2"
+]
+],
+"B-0516": [],
+"B-t07F-004": [],
+"B-t07F-016": [
+[
+"RESTRICTION_EXCEPTION_CONFLICT",
+"c1"
+]
+],
+"B10-014": [],
+"B12-016": [
+[
+"RESTRICTION_EXCEPTION_CONFLICT",
+"c1"
+]
+],
+"B12-001": [
+[
+"COC_NOTICE",
+"c2"
+]
+],
+"A-1021": [
+[
+"COC_TRANSITION",
+"c1"
+]
+],
+"A-h11T-030": [
+[
+"UCC_MERCHANTABILITY_LANGUAGE",
+"c1"
+]
+],
+"A-1041": [],
+"A-2032": [
+[
+"UCC_UNREASONABLE_LIQUIDATED_DAMAGES",
+"c1"
+]
+],
+"B-t07F-012": [
+[
+"UCC_REMEDY_NOT_EXCLUSIVE",
+"c2"
+]
+],
+"B10-018": [],
+"B10-044": [],
+"A-h10T-007": [
+[
+"UCC_UNREASONABLE_LIQUIDATED_DAMAGES",
+"c1"
+]
+],
+"A-h10T-048": [],
+"B-0300": [
+[
+"TERM_CURE_CONFLICT",
+"c2"
+]
+],
+"B-0290": [
+[
+"TERM_CURE_CONFLICT",
+"c2"
+]
+],
+"B-t07F-024": [],
+"B-0236": [
+[
+"UCC_REMEDY_NOT_EXCLUSIVE",
+"c1"
+],
+[
+"UCC_REMEDY_NOT_EXCLUSIVE",
+"c2"
+]
+],
+"B12-023": [
+[
+"RESTRICTION_EXCEPTION_CONFLICT",
+"c1"
+]
+],
+"B-0643": [
+[
+"UCC_LIMITATIONS_PERIOD",
+"c1"
+]
+],
+"A-2033": [
+[
+"UCC_UNREASONABLE_LIQUIDATED_DAMAGES",
+"c1"
+]
+],
+"A-h12T-001": [
+[
+"CONF_IP_RIGHTS_MISMATCH",
+"c2"
+]
+],
+"A-6040": [
+[
+"COC_TRIGGER",
+"c1"
+]
+],
+"A-h12T-005": [
+[
+"CONF_IP_RIGHTS_MISMATCH",
+"c2"
+]
+],
+"B-0115": [
+[
+"TERM_CURE_CONFLICT",
+"c2"
+]
+],
+"B-0273": [],
+"B09-020": [
+[
+"TERM_CURE_CONFLICT",
+"c2"
+]
+],
+"B10-035": [
+[
+"INDEMNITY_SCOPE_MISMATCH",
+"c1"
+]
+],
+"A-h11T-003": [
+[
+"COC_NOTICE",
+"c1"
+]
+],
+"A-2021": [
+[
+"PAYMENT_BASE_MISMATCH",
+"c1"
+]
+],
+"B-t08F-026": [
+[
+"RESTRICTION_SCOPE_MISMATCH",
+"c1"
+]
+],
+"A-4044": []
+},
+"redesign-pass3": {
+"A-0014": [
+[
+"COC_DISCRETION",
+"c1"
+]
+],
+"A-1027": [
+[
+"COC_DISCRETION",
+"c2"
+],
+[
+"COC_TRIGGER",
+"c1"
+]
+],
+"A-2020": [
+[
+"COC_DISCRETION",
+"c1"
+],
+[
+"COC_TRIGGER",
+"c1"
+]
+],
+"A-2026": [
+[
+"PAYMENT_DUE_CONFLICT",
+"c1"
+],
+[
+"PAYMENT_DUE_CONFLICT",
+"c2"
+]
+],
+"A-6016": [],
+"A-6052": [
+[
+"UCC_MERCHANTABILITY_LANGUAGE",
+"c1"
+]
+],
+"A-h07T-002": [
+[
+"COC_DISCRETION",
+"c1"
+],
+[
+"COC_TRANSITION",
+"c2"
+],
+[
+"COC_TRIGGER",
+"c2"
+]
+],
+"A-h07T-014": [
+[
+"COC_NOTICE",
+"c2"
+],
+[
+"COC_TRIGGER",
+"c1"
+]
+],
+"A-h08T-033": [
+[
+"CONF_IP_SURVIVAL_CONFLICT",
+"c1"
+],
+[
+"CONF_IP_SURVIVAL_CONFLICT",
+"c2"
+],
+[
+"CONF_IP_SURVIVAL_CONFLICT",
+"c3"
+],
+[
+"CONF_IP_SURVIVAL_CONFLICT",
+"c4"
+]
+],
+"A-h09T-019": [
+[
+"COC_NOTICE",
+"c2"
+]
+],
+"A-h10T-023": [
+[
+"COC_DISCRETION",
+"c1"
+],
+[
+"COC_TRIGGER",
+"c2"
+]
+],
+"B-0004": [
+[
+"RESTRICTION_EXCEPTION_CONFLICT",
+"c1"
+]
+],
+"B-0205": [
+[
+"INDEMNITY_CONTROL_CONFLICT",
+"c2"
+],
+[
+"INDEMNITY_SCOPE_MISMATCH",
+"c1"
+]
+],
+"B-0210": [
+[
+"INDEMNITY_SCOPE_MISMATCH",
+"c1"
+]
+],
+"B-0277": [
+[
+"UCC_REMEDY_NOT_EXCLUSIVE",
+"c1"
+]
+],
+"B-0302": [
+[
+"RESTRICTION_EXCEPTION_CONFLICT",
+"c1"
+]
+],
+"B-0513": [
+[
+"LIAB_CAP_MISMATCH",
+"c2"
+],
+[
+"LIAB_CARVEOUT_CONFLICT",
+"c2"
+]
+],
+"B-0516": [],
+"B-t07F-004": [],
+"B-t07F-016": [
+[
+"RESTRICTION_EXCEPTION_CONFLICT",
+"c1"
+]
+],
+"B10-014": [],
+"B12-016": [
+[
+"RESTRICTION_EXCEPTION_CONFLICT",
+"c1"
+]
+],
+"B12-001": [
+[
+"COC_NOTICE",
+"c2"
+]
+],
+"A-1021": [
+[
+"COC_TRANSITION",
+"c1"
+]
+],
+"A-h11T-030": [
+[
+"UCC_MERCHANTABILITY_LANGUAGE",
+"c1"
+]
+],
+"A-1041": [],
+"A-2032": [
+[
+"UCC_UNREASONABLE_LIQUIDATED_DAMAGES",
+"c1"
+]
+],
+"B-t07F-012": [
+[
+"UCC_REMEDY_NOT_EXCLUSIVE",
+"c2"
+]
+],
+"B10-018": [],
+"B10-044": [],
+"A-h10T-007": [
+[
+"UCC_UNREASONABLE_LIQUIDATED_DAMAGES",
+"c1"
+]
+],
+"A-h10T-048": [],
+"B-0300": [
+[
+"TERM_CURE_CONFLICT",
+"c2"
+]
+],
+"B-0290": [
+[
+"TERM_CURE_CONFLICT",
+"c2"
+]
+],
+"B-t07F-024": [],
+"B-0236": [
+[
+"UCC_REMEDY_NOT_EXCLUSIVE",
+"c1"
+],
+[
+"UCC_REMEDY_NOT_EXCLUSIVE",
+"c2"
+]
+],
+"B12-023": [
+[
+"RESTRICTION_SCOPE_MISMATCH",
+"c1"
+]
+],
+"B-0643": [
+[
+"UCC_LIMITATIONS_PERIOD",
+"c1"
+]
+],
+"A-2033": [
+[
+"UCC_UNREASONABLE_LIQUIDATED_DAMAGES",
+"c1"
+]
+],
+"A-h12T-001": [
+[
+"CONF_IP_RIGHTS_MISMATCH",
+"c2"
+]
+],
+"A-6040": [
+[
+"COC_TRIGGER",
+"c1"
+]
+],
+"A-h12T-005": [
+[
+"CONF_IP_RIGHTS_MISMATCH",
+"c2"
+]
+],
+"B-0115": [
+[
+"TERM_CURE_CONFLICT",
+"c2"
+]
+],
+"B-0273": [],
+"B09-020": [
+[
+"TERM_CURE_CONFLICT",
+"c2"
+]
+],
+"B10-035": [
+[
+"INDEMNITY_SCOPE_MISMATCH",
+"c1"
+]
+],
+"A-h11T-003": [
+[
+"COC_NOTICE",
+"c1"
+]
+],
+"A-2021": [
+[
+"PAYMENT_BASE_MISMATCH",
+"c1"
+]
+],
+"B-t08F-026": [
+[
+"RESTRICTION_SCOPE_MISMATCH",
+"c1"
+]
+],
+"A-4044": []
+}
+}

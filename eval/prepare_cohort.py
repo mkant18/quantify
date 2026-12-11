@@ -39,6 +39,15 @@ def _sha(value):
     return hashlib.sha256(value).hexdigest()
 
 
+def _sha_crlf_canonical(path):
+    """SHA-256 of a text file with CRLF line endings, whatever git autocrlf checked out.
+
+    eval/manifest.json carries no `-text` attribute, so it is LF on Linux and CRLF on
+    Windows, while the ledger recorded the Windows (CRLF) hash. Canonicalising to CRLF
+    keeps one hash on both platforms; any real content change still alters it."""
+    return _sha(path.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+
+
 def _words(text):
     return re.findall(r"[^\W_]+", text.casefold())
 
@@ -189,7 +198,7 @@ def build_cohort():
     active_counts.update(row["split"] for row in new_queries)
     return {
         "version": 2,
-        "historical_manifest_sha256": _sha(MANIFEST_PATH.read_bytes()),
+        "historical_manifest_sha256": _sha_crlf_canonical(MANIFEST_PATH),
         "research_sha256": {name: _sha((RESEARCH_DIR / name).read_bytes()) for name in RESEARCH_FILES},
         "semantic_examples_charged": total,
         "semantic_examples_limit": historical["max_allowed"],

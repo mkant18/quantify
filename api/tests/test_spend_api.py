@@ -36,8 +36,6 @@ def app_repo(ledger_db, monkeypatch):  # noqa: F811
     repo._encoder = type("StructuralEncoder", (), {"name": "fixture", "labels": ["fixture"]})()
     repo._estimates = lambda: {"fixture": {}}
     repo._match_typed = lambda *a, **k: None
-    for getter in ("_get_roberta_encoder", "_get_laya", "_get_gliner"):
-        monkeypatch.setattr(repo, getter, lambda: False)
     monkeypatch.setattr(main, "_repo", repo)
     monkeypatch.setattr(routes, "_paid_call_allowed", lambda: True)
     monkeypatch.setenv("TYPESAFE_API_KEY", "stub-jev")

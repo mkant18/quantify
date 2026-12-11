@@ -518,7 +518,7 @@ def _analysis_repo(monkeypatch, label="Cap On Liability"):
 
     r._embedder = Emb()
     monkeypatch.setattr(r, "_published_analogies", lambda: [])
-    monkeypatch.setattr(r, "_match_vec", lambda text, v, corroborate=True, **kw: {**_flag(), "encoder_classification": {"label": label, "score": 0.9, "backend": "stub"},
+    monkeypatch.setattr(r, "_match_vec", lambda text, v, corroborate=True, prefilter_match=None: {**_flag(), "encoder_classification": {"label": label, "score": 0.9, "backend": "stub"},
                                                                           "matching_method": "embedding", "unusual_wording": False, "verification": None})
     return r, embedded
 
@@ -555,7 +555,7 @@ def test_analyze_crosschecks_only_the_first_forty_flagged(monkeypatch):
 def test_analyze_drops_clauses_jev_rejects_when_wording_is_weak(monkeypatch):
     r, _ = _analysis_repo(monkeypatch)
     monkeypatch.setattr(r, "_corroborate", lambda text, label: {"status": "divergent", "agree": 0, "summary": "both differ"})
-    monkeypatch.setattr(r, "_match_vec", lambda text, v, corroborate=True, **kw: {**_flag(), "encoder_classification": {"label": "x", "score": 0.9, "backend": "s"},
+    monkeypatch.setattr(r, "_match_vec", lambda text, v, corroborate=True, prefilter_match=None: {**_flag(), "encoder_classification": {"label": "x", "score": 0.9, "backend": "s"},
                                                                           "matching_method": "embedding", "unusual_wording": True, "verification": None})
     a = r.analyze("1. Clause one says liability shall not exceed the fees paid.")
     assert a["flagged_count"] == 0 and "Jev rejected" in a["clauses"][0]["flag"]["message"]

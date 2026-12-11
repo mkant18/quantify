@@ -53,8 +53,8 @@ def _ids_digest(ids: list[str]) -> str:
 
 def _challenge_file_hashes(query_path: Path, overlay_path: Path) -> tuple[str, str]:
     """Hash challenge files without parsing or exposing their contents."""
-    if query_path.resolve().drive.upper() != "M:" or overlay_path.resolve().drive.upper() != "M:":
-        raise ValueError("Challenge files must stay on M:")
+    if os.name == "nt" and (query_path.resolve().drive.upper() != "M:" or overlay_path.resolve().drive.upper() != "M:"):
+        raise ValueError("Challenge files must stay on M:")  # drive letters exist only on Windows; the SHA-256 check below is the portable guard
     query_hash = _sha_bytes(query_path.read_bytes())
     overlay_hash = _sha_bytes(overlay_path.read_bytes())
     if (query_hash != AUTHORIZED_CHALLENGE_QUERIES_SHA256

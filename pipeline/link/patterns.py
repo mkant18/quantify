@@ -7,15 +7,39 @@ CLI:      .venv/Scripts/python -I -m pipeline.link.patterns --types "Cap On Liab
 from __future__ import annotations
 
 import argparse
+import json
+import math
 import os
+from pathlib import Path
 import re
 import threading
 
 import numpy as np
 from pgvector.psycopg import register_vector
 
-FLOOR_SIM = 0.4  # shortcut: below this even a same-type family is not shown; from the held-out sweep (decision 39), not calibrated
-MIN_SIM = 0.6  # shortcut: abstain cut picked by eye on CUAD (decision 19); calibrate on lawyer-labelled pairs
+
+def _load_thresholds(path: Path | None = None) -> tuple[float, float]:
+    """Load and validate (floor_sim, min_sim) from thresholds.json."""
+    target = Path(__file__).with_name("thresholds.json") if path is None else Path(path)
+    try:
+        raw = json.loads(target.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"failed to load thresholds from {target}: {exc}") from exc
+    if not isinstance(raw, dict):
+        raise ValueError(f"thresholds file {target} must contain a JSON object")
+    floor_sim = raw.get("floor_sim")
+    min_sim = raw.get("min_sim")
+    for name, val in (("floor_sim", floor_sim), ("min_sim", min_sim)):
+        if isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(val):
+            raise ValueError(f"invalid {name} in {target}")
+    floor_sim, min_sim = float(floor_sim), float(min_sim)
+    if not (0.0 < floor_sim < min_sim < 1.0):
+        raise ValueError(f"thresholds must satisfy 0 < floor_sim < min_sim < 1, got {floor_sim}, {min_sim}")
+    return floor_sim, min_sim
+
+
+FLOOR_SIM, MIN_SIM = _load_thresholds()
+
 _QWEN3_EMBED = re.compile(r"qwen3(?:[-_ ]?embedding)?[-_ ]?(\d+(?:\.\d+)?)b", re.I)
 
 

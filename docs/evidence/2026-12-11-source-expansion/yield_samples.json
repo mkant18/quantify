@@ -1,0 +1,422 @@
+{
+  "timestamp": "2026-12-11T06:27:07.546393+00:00",
+  "probes": {
+    "courtlistener_s3": {
+      "opinions": {
+        "latest_key": "bulk-data/opinions-2026-09-30.csv.bz2",
+        "size_gb": 51.458
+      },
+      "opinion-clusters": {
+        "latest_key": "bulk-data/opinion-clusters-2026-09-30.csv.bz2",
+        "size_gb": 2.298
+      },
+      "dockets": {
+        "latest_key": "bulk-data/dockets-2026-09-30.csv.bz2",
+        "size_gb": 4.791
+      },
+      "fjc-integrated-database": {
+        "latest_key": "bulk-data/fjc-integrated-database-2026-09-30.csv.bz2",
+        "size_gb": 0.26
+      }
+    },
+    "cap_sample": {
+      "status": "ok",
+      "sampled": 6,
+      "usable_verbatim_and_outcome": 6,
+      "rows": [
+        {
+          "url": "https://static.case.law/f2d/601/cases/0609-01.json",
+          "name": "Bloor v. Falstaff Brewing Corp.",
+          "date": "1979-05-15",
+          "has_contract_term": true,
+          "has_verbatim_quote": true,
+          "has_outcome": true,
+          "has_amount": true,
+          "chars": 24138
+        },
+        {
+          "url": "https://static.case.law/f2d/532/cases/0001-01.json",
+          "name": "Berwind Corp. v. Litton Industries, Inc.",
+          "date": "1976-02-26",
+          "has_contract_term": true,
+          "has_verbatim_quote": true,
+          "has_outcome": true,
+          "has_amount": true,
+          "chars": 29855
+        },
+        {
+          "url": "https://static.case.law/f2d/635/cases/1081-01.json",
+          "name": "Chatlos Systems, Inc. v. National Cash Register Corp.",
+          "date": "1980-11-26",
+          "has_contract_term": true,
+          "has_verbatim_quote": true,
+          "has_outcome": true,
+          "has_amount": true,
+          "chars": 23167
+        },
+        {
+          "url": "https://static.case.law/f3d/88/cases/0087-01.json",
+          "name": "Waltuch v. Conticommodity Services, Inc.",
+          "date": "1996-06-27",
+          "has_contract_term": true,
+          "has_verbatim_quote": true,
+          "has_outcome": true,
+          "has_amount": true,
+          "chars": 42030
+        },
+        {
+          "url": "https://static.case.law/ny-2d/74/cases/0487-01.json",
+          "name": "Hooper Associates Ltd. v. AGS Computers, Inc.",
+          "date": "1989-11-21",
+          "has_contract_term": true,
+          "has_verbatim_quote": true,
+          "has_outcome": true,
+          "has_amount": true,
+          "chars": 11642
+        },
+        {
+          "url": "https://static.case.law/md/405/cases/0435-01.json",
+          "name": "Nova Research, Inc. v. Penske Truck Leasing Co.",
+          "date": "2008-07-25",
+          "has_contract_term": true,
+          "has_verbatim_quote": true,
+          "has_outcome": true,
+          "has_amount": true,
+          "chars": 60100
+        }
+      ]
+    },
+    "swiss_entscheidsuche": {
+      "index_status": 200,
+      "json_indexes_found": 0,
+      "sample_links": []
+    },
+    "uk_tna": {
+      "status": 200,
+      "entries_found": 5,
+      "sample_titles": [
+        "Christopher Mcdermott-Spencer v Jeremy Coller &amp; Anor",
+        "Kevin Mark Matthews v Warwickshire Fire and Rescue Service",
+        "East Berghof Limited v Andrew Frank Pitman Hubbard &amp; Ors",
+        "Wing Commander Claire Webster, R (on the application of) v Secretary of State for Defence",
+        "Getty Images (US) Inc &amp; Ors v Stability AI Limited"
+      ]
+    },
+    "gao": {
+      "status": 200,
+      "robots_allowed": true,
+      "bytes": 88550
+    },
+    "edgar_sample": {
+      "status": "ok",
+      "agent_configured": true,
+      "quarter": "2024QTR1",
+      "total_10k_10q_8k_filings": 23049,
+      "by_form": {
+        "10-Q": 1072,
+        "8-K": 16997,
+        "10-K": 4980
+      }
+    },
+    "legalbench_rag": {
+      "repo_license": "MIT",
+      "readme_status": 404,
+      "dropbox_links_found": 0,
+      "dropbox_links": []
+    },
+    "hf_datasets": {
+      "status": "ok",
+      "count": 57,
+      "top_30": [
+        {
+          "id": "nguha/legalbench",
+          "downloads": 51919,
+          "likes": 187,
+          "lastModified": "2026-03-30T05:17:01.000Z",
+          "licenses": [
+            "cc-by-4.0"
+          ],
+          "gated": false
+        },
+        {
+          "id": "Zellic/smart-contract-fiesta",
+          "downloads": 16907,
+          "likes": 50,
+          "lastModified": "2023-04-23T08:19:14.000Z",
+          "licenses": [],
+          "gated": false
+        },
+        {
+          "id": "theatticusproject/maud",
+          "downloads": 14266,
+          "likes": 5,
+          "lastModified": "2023-01-02T22:50:04.000Z",
+          "licenses": [
+            "cc-by-4.0"
+          ],
+          "gated": false
+        },
+        {
+          "id": "zhwang4ai/OpenAI-Minecraft-Contractor",
+          "downloads": 7415,
+          "likes": 5,
+          "lastModified": "2025-04-16T08:43:32.000Z",
+          "licenses": [
+            "mit"
+          ],
+          "gated": "auto"
+        },
+        {
+          "id": "awinml/legalbench-rag",
+          "downloads": 6608,
+          "likes": 0,
+          "lastModified": "2026-09-28T19:34:11.000Z",
+          "licenses": [
+            "other"
+          ],
+          "gated": false
+        },
+        {
+          "id": "pranay5255/smart-contract-audit-pdfs",
+          "downloads": 5241,
+          "likes": 0,
+          "lastModified": "2026-06-24T16:20:29.000Z",
+          "licenses": [],
+          "gated": false
+        },
+        {
+          "id": "pranay5255/smart-contract-vulnerability-benchmarks",
+          "downloads": 4504,
+          "likes": 0,
+          "lastModified": "2026-06-24T16:10:17.000Z",
+          "licenses": [],
+          "gated": false
+        },
+        {
+          "id": "micro1-inc/ContractBench",
+          "downloads": 3904,
+          "likes": 2,
+          "lastModified": "2026-11-02T07:23:12.000Z",
+          "licenses": [
+            "cc-by-4.0"
+          ],
+          "gated": false
+        },
+        {
+          "id": "chenghao/sec-material-contracts",
+          "downloads": 3768,
+          "likes": 3,
+          "lastModified": "2025-08-14T07:40:22.000Z",
+          "licenses": [
+            "cc-by-sa-4.0"
+          ],
+          "gated": false
+        },
+        {
+          "id": "mteb/legalbench_consumer_contracts_qa",
+          "downloads": 3715,
+          "likes": 1,
+          "lastModified": "2025-05-04T16:10:17.000Z",
+          "licenses": [
+            "cc-by-nc-4.0"
+          ],
+          "gated": false
+        },
+        {
+          "id": "nips26-anon-author/contractbench",
+          "downloads": 3064,
+          "likes": 0,
+          "lastModified": "2026-11-07T03:50:06.000Z",
+          "licenses": [
+            "mit"
+          ],
+          "gated": false
+        },
+        {
+          "id": "forcemultiplier/supreme_court_opinions_corpus_pdfwebAug24",
+          "downloads": 2809,
+          "likes": 0,
+          "lastModified": "2024-10-21T21:45:21.000Z",
+          "licenses": [],
+          "gated": false
+        },
+        {
+          "id": "rmems/api-contract-migration-trajectories",
+          "downloads": 2806,
+          "likes": 0,
+          "lastModified": "2026-09-23T01:30:03.000Z",
+          "licenses": [
+            "apache-2.0"
+          ],
+          "gated": false
+        },
+        {
+          "id": "mteb/legalbench_corporate_lobbying",
+          "downloads": 2430,
+          "likes": 0,
+          "lastModified": "2026-02-24T21:18:59.000Z",
+          "licenses": [
+            "cc-by-4.0"
+          ],
+          "gated": false
+        },
+        {
+          "id": "ZipLime/us-government-contracts",
+          "downloads": 2307,
+          "likes": 1,
+          "lastModified": "2026-12-10T11:17:43.000Z",
+          "licenses": [
+            "apache-2.0"
+          ],
+          "gated": false
+        },
+        {
+          "id": "kiddothe2b/contract-nli",
+          "downloads": 1995,
+          "likes": 19,
+          "lastModified": "2022-07-27T13:07:52.000Z",
+          "licenses": [
+            "cc-by-nc-sa-4.0"
+          ],
+          "gated": false
+        },
+        {
+          "id": "contractor5/custom-test-files",
+          "downloads": 1982,
+          "likes": 1,
+          "lastModified": "2026-08-17T07:46:06.000Z",
+          "licenses": [],
+          "gated": false
+        },
+        {
+          "id": "abigailhaddad/dod-daily-contracts",
+          "downloads": 1895,
+          "likes": 2,
+          "lastModified": "2026-12-10T21:02:00.000Z",
+          "licenses": [
+            "other"
+          ],
+          "gated": false
+        },
+        {
+          "id": "legalbenchmarks/glb",
+          "downloads": 1694,
+          "likes": 3,
+          "lastModified": "2026-12-05T07:34:07.000Z",
+          "licenses": [
+            "cc-by-4.0"
+          ],
+          "gated": false
+        },
+        {
+          "id": "mwritescode/slither-audited-smart-contracts",
+          "downloads": 1469,
+          "likes": 62,
+          "lastModified": "2022-07-14T14:12:44.000Z",
+          "licenses": [
+            "mit"
+          ],
+          "gated": false
+        },
+        {
+          "id": "sarthak-wiz01/legalbench",
+          "downloads": 1139,
+          "likes": 1,
+          "lastModified": "2025-10-06T06:24:18.000Z",
+          "licenses": [
+            "cc-by-4.0"
+          ],
+          "gated": false
+        },
+        {
+          "id": "ginntonicfun/cuad-pdf-contracts",
+          "downloads": 1096,
+          "likes": 0,
+          "lastModified": "2026-05-30T19:27:05.000Z",
+          "licenses": [
+            "cc-by-4.0"
+          ],
+          "gated": false
+        },
+        {
+          "id": "ldasd/legalbench-rag-bilingual_v1_public",
+          "downloads": 994,
+          "likes": 0,
+          "lastModified": "2026-10-08T10:12:11.000Z",
+          "licenses": [
+            "apache-2.0"
+          ],
+          "gated": false
+        },
+        {
+          "id": "nguha/legalbench-staging",
+          "downloads": 959,
+          "likes": 1,
+          "lastModified": "2026-03-30T05:09:56.000Z",
+          "licenses": [
+            "cc-by-4.0"
+          ],
+          "gated": false
+        },
+        {
+          "id": "justatom/legal-benchmark",
+          "downloads": 861,
+          "likes": 0,
+          "lastModified": "2026-11-02T15:17:38.000Z",
+          "licenses": [
+            "cc-by-4.0"
+          ],
+          "gated": false
+        },
+        {
+          "id": "Niazch/maude-explorer-data",
+          "downloads": 699,
+          "likes": 0,
+          "lastModified": "2026-10-18T04:24:46.000Z",
+          "licenses": [
+            "other"
+          ],
+          "gated": false
+        },
+        {
+          "id": "KudoMago/MAUDE",
+          "downloads": 603,
+          "likes": 0,
+          "lastModified": "2023-10-30T01:45:16.000Z",
+          "licenses": [
+            "mit"
+          ],
+          "gated": false
+        },
+        {
+          "id": "zalizedata/us-court-opinions-dockets-judges-dataset",
+          "downloads": 596,
+          "likes": 0,
+          "lastModified": "2026-08-14T00:52:19.000Z",
+          "licenses": [
+            "cc-by-nc-4.0"
+          ],
+          "gated": false
+        },
+        {
+          "id": "mteb/LegalBenchPC",
+          "downloads": 539,
+          "likes": 0,
+          "lastModified": "2025-06-19T19:19:53.000Z",
+          "licenses": [
+            "cc-by-4.0"
+          ],
+          "gated": false
+        },
+        {
+          "id": "BeatrizCanaverde/LegalBench.PT",
+          "downloads": 444,
+          "likes": 1,
+          "lastModified": "2026-11-06T16:29:36.000Z",
+          "licenses": [],
+          "gated": false
+        }
+      ]
+    }
+  }
+}

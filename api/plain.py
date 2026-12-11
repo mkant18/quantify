@@ -1,4 +1,5 @@
-"""Plain-language layer: turns a schema-1 run trace into sentences a lawyer can read. Pure."""
+"""Plain-language layer: turns a run trace (schema 1, or schema 2 which only adds `diagnostics` and `defect_summary`) into sentences a
+lawyer can read. Pure. Schema-2 parts appear in the output only when the trace carries them, so a schema-1 trace renders unchanged."""
 
 NOTICE = ("The dispute and loss figures for this clause are made up: we invented them to show how the "
           "tool will work, and they are not based on real disputes. Do not rely on them for any decision.")
@@ -226,6 +227,115 @@ def _run(t):
     return None
 
 
+_DEFECT_STAGES = {"rule_routed", "applicability_vote", "defect_scored", "reason_confirmed", "evidence_grounded", "rule_selected", "deduped"}
+_GENERIC = "backend_error"
+REASON_DESCRIPTIONS = {  # reason code -> (headline, text, next, recoverable by default)
+    "missing_key": ("A paid check is not set up",
+                    "A key that one of our paid checks needs is not set up on our side, so that check did not run.",
+                    "Tell us, so we can finish the setup.", False),
+    "spend_cap": ("This month's budget is used up",
+                  "This month's budget for paid checks is used up, so those checks were skipped.",
+                  "They will work again when the new month starts.", True),
+    "credit_out_402": ("A paid service has run out of credit",
+                       "The credit that pays for one of our checks has run out, so that check was skipped.",
+                       "Tell us, so we can top it up.", True),
+    "timeout": ("A check took too long",
+                "One of our checks did not answer in time, so it was skipped.",
+                "Please try again.", True),
+    "db_offline": ("Our saved records are not available",
+                   "We could not reach the place where we keep earlier results, so this run may not be saved.",
+                   "Please try again in a few minutes.", True),
+    "hosted_only_no_local_fallback": ("This check needs an online service",
+                                      "This check can only run on an online service and has no backup on this machine, so it was skipped.",
+                                      "Check the online connection and try again.", False),
+    "rate_limit_429": ("The service was busy",
+                       "A service we rely on asked us to slow down, so one check was skipped.",
+                       "Please try again in a minute.", True),
+    "model_unavailable_404": ("A checking service could not be found",
+                              "A service we rely on is no longer available under the name we use for it, so that check was skipped.",
+                              "Tell us, so we can switch it.", False),
+    "malformed_response": ("A service gave an answer we could not read",
+                           "A service we rely on replied in a form we could not read, so nothing was guessed from it.",
+                           "Please try again.", True),
+    "budget_exceeded": ("The budget for these checks was reached",
+                        "These checks have a spending limit of their own, and it was reached, so the rest were skipped.",
+                        "Raise the limit or try a smaller section.", True),
+    _GENERIC: ("Something went wrong on our side",
+               "A check failed on our side, so it was skipped and nothing was guessed.",
+               "Please try again. If it keeps happening, send us the reference below.", True),
+    "missing_budget_or_key": ("A budget or key is missing",
+                              "These checks need a spending limit and a key, and one of them is not set up, so they did not run.",
+                              "Tell us, so we can finish the setup.", False),
+}
+
+
+def render_diagnostic(item) -> dict:
+    """One schema-2 diagnostic as {reason, headline, text, next, recoverable}. An unknown code reads as a generic failure."""
+    item = item if isinstance(item, dict) else {}
+    reason = item.get("reason") if item.get("reason") in REASON_DESCRIPTIONS else _GENERIC
+    headline, text, nxt, recoverable = REASON_DESCRIPTIONS[reason]
+    flag = item.get("recoverable")
+    return {"reason": reason, "headline": headline, "text": text, "next": nxt,
+            "recoverable": flag if isinstance(flag, bool) else recoverable}
+
+
+def _diagnostics(t):
+    items = t.get("diagnostics")
+    out, seen = [], set()
+    for d in items if isinstance(items, list) else []:
+        r = render_diagnostic(d)
+        if r["reason"] not in seen:  # a reason that repeats across clauses is said once
+            seen.add(r["reason"])
+            out.append(r)
+    return out
+
+
+def _count(n, one, many):
+    return f"{n} {one if n == 1 else many}"
+
+
+def _defect_summary(t):
+    steps = [s for s in (t.get("run_steps") or []) if isinstance(s, dict) and s.get("step") in _DEFECT_STAGES]
+    ds = t.get("defect_summary") if isinstance(t.get("defect_summary"), dict) else None
+    if not steps and ds is None:
+        return None
+    ds = ds or {}
+
+    def n(key, fallback=0):
+        v = ds.get(key)
+        return v if isinstance(v, int) and not isinstance(v, bool) and v >= 0 else fallback
+    routed = n("rules_routed", sum(1 for s in steps if s["step"] == "rule_routed"))
+    present, deduct, abstain = n("present"), n("deduct"), n("abstain")
+    head = (f"We applied {_count(routed, 'rule', 'rules')} to this text" if routed else "We ran the problem checks on this text")
+    parts = [f"{present} looked present" if present else "", f"{deduct} " + ("was" if deduct == 1 else "were") + " set aside" if deduct else "",
+             f"{abstain} could not be decided" if abstain else ""]
+    parts = [p for p in parts if p]
+    text = head + ("; " + ", ".join(parts[:-1]) + (" and " if len(parts) > 1 else "") + parts[-1] if parts else "") + "."
+    budget = ds.get("budget_status")
+    if budget == "exceeded":
+        text += " Some checks were cut short because their budget ran out."
+    elif budget == "unavailable":
+        text += " Some checks could not run because a budget or key is missing."
+    return text
+
+
+def _rerank(t):
+    step = next((s for s in reversed(t.get("run_steps") or []) if isinstance(s, dict) and s.get("step") == "precedent_reranked"), None)
+    if step is None:
+        return None
+    c, a = step.get("candidates"), step.get("accepted")
+    if not all(isinstance(x, int) and not isinstance(x, bool) and x >= 0 for x in (c, a)):
+        return "We put the reference clauses in order of how close they are to this text."
+    if a == 0:
+        return f"We put {_count(c, 'reference clause', 'reference clauses')} in order of how close they are to this text, and none were close enough to keep."
+    return (f"We put {_count(c, 'reference clause', 'reference clauses')} in order of how close they are to this text "
+            f"and kept {a}.")
+
+
 def render(trace):
     t = trace if isinstance(trace, dict) else {}
-    return {"run": _run(t), "clauses": [_clause(c) for c in (t.get("clauses") or [])]}
+    out = {"run": _run(t), "clauses": [_clause(c) for c in (t.get("clauses") or [])]}
+    for key, value in (("diagnostics", _diagnostics(t)), ("defect_summary", _defect_summary(t)), ("precedent_rerank", _rerank(t))):
+        if value:  # schema-2 parts show up only when the trace has them
+            out[key] = value
+    return out

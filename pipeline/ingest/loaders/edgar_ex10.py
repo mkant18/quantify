@@ -15,15 +15,22 @@ def external_id(row: dict) -> str:
     return "/".join(p.parts[-3:]) if len(p.parts) >= 3 else str(row["url"])
 
 
+SUPPORTED_SUFFIXES = {".htm", ".html", ".txt", ".pdf", ".docx"}
+
+
 def load(conn) -> int:
     csv = config.raw_dir("edgar_ex10") / "exhibits.csv"
     if not csv.exists():
         return skip("edgar_ex10")
     n = 0
     for r in pd.read_csv(csv, dtype=str).to_dict("records"):
-        if not Path(str(r.get("path"))).exists():
+        p = Path(str(r.get("path") or ""))
+        if not p.exists() or p.suffix.lower() not in SUPPORTED_SUFFIXES:
+            continue
+        ex_type = str(r.get("exhibit_type") or "")
+        if ex_type and not (ex_type == "EX-10" or ex_type.startswith("EX-10.")):
             continue
         sid = upsert_source(conn, "edgar_ex10", r["url"], licence="SEC public filing", reliability="exhibit type from EDGAR index")
         cid = upsert_contract(conn, sid, external_id(r), title=r.get("company"))
-        n += upsert_clauses(conn, cid, parse(r["path"]))
+        n += upsert_clauses(conn, cid, parse(str(p)))
     return n

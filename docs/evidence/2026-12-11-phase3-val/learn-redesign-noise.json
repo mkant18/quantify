@@ -1,0 +1,46 @@
+{
+"exact": {
+"base": 0.65,
+"new": 0.63,
+"groundfix": 0.61
+},
+"cases_gained": 2,
+"cases_lost": 8,
+"diff_ci95": [
+-0.04,
+0.0
+],
+"present_set_differs_cases": {
+"new_vs_base": 22,
+"groundfix_vs_base": 57,
+"new_vs_groundfix": 51
+},
+"new_fp_blocked_in_baseline_by": {
+"gate_unresolved": 3,
+"defect_noul": 3,
+"reason": 3,
+"dedupe": 3,
+"select_prune": 1,
+"grounding": 1
+},
+"new_fp_rules": {
+"COC_TRIGGER": 3,
+"RESTRICTION_EXCEPTION_CONFLICT": 3,
+"TERM_NOTICE_MISMATCH": 2,
+"LIAB_CARVEOUT_CONFLICT": 2,
+"RESTRICTION_SCOPE_MISMATCH": 1,
+"CONF_IP_SURVIVAL_CONFLICT": 1,
+"PAYMENT_BASE_MISMATCH": 1,
+"UCC_REMEDY_NOT_EXCLUSIVE": 1
+},
+"samples_used_by_stage": {
+"applicability:1": 8504,
+"applicability:3": 910,
+"defects:1": 799,
+"defects:3": 185,
+"evidence_and_reason:1": 1339,
+"evidence_and_reason:3": 407,
+"rule_selection:1": 35,
+"rule_selection:3": 15
+}
+}

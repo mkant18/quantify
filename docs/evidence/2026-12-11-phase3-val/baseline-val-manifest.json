@@ -1,0 +1,24 @@
+{
+ "ok": true,
+ "selected": 300,
+ "completed": 300,
+ "split": "tune",
+ "code_commit": "b129dbde5914dfdd46f6a504449ffdade8df1fe4",
+ "fingerprint": "67ff9e8f855834cccbe42f9909287ece9a025a4e767d2daa752d337803dcaf05",
+ "predictions": ".cache/contract-eval/runs/20261211T014834-1a490a92/predictions.jsonl",
+ "budget": {
+  "backend": "jev:jev-1.14.0",
+  "calls": 1573,
+  "reserved_upper_usd": 404.20671211200005,
+  "reported_input_tokens": 12590082,
+  "estimated_usd": 0.528783444,
+  "states": {
+   "completed": 1573
+  },
+  "charged_or_reserved_usd": 0.5287834440000001,
+  "price_source": "https://help.typesafe.ai/articles/5187202169-how-much-does-jev-cost",
+  "price_verified_on": "2026-12-03",
+  "context_bound_source": "https://docs.typesafe.ai/models"
+ },
+ "at": "2026-12-11T01:49:53.723917+00:00"
+}

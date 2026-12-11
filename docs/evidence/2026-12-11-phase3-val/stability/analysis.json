@@ -1,0 +1,32 @@
+{
+ "redesign": {
+  "passes": 3,
+  "pairwise_disagreement": 0.0697,
+  "any_flip": 0.1029,
+  "any_flip_D": 11,
+  "any_flip_R": 2,
+  "exact_mean": 0.6807
+ },
+ "baseline": {
+  "passes": 2,
+  "pairwise_disagreement": 0.1029,
+  "any_flip": 0.1029,
+  "any_flip_D": 11,
+  "any_flip_R": 2,
+  "exact_mean": 0.6918
+ },
+ "exact_diff_redesign_minus_baseline": {
+  "point": -0.0111,
+  "ci95": [
+   -0.0403,
+   0.0115
+  ]
+ },
+ "verdict": "NOISE: parity at lower cost",
+ "redesign_stage_decision_flip_rate": {
+  "applicability": 0.0304,
+  "evidence_and_reason": 0.0569,
+  "defects": 0.0289,
+  "rule_selection": 0.125
+ }
+}

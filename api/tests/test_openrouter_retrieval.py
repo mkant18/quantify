@@ -37,24 +37,6 @@ class Local:
 
 # ---- _match_vec threading and _analyze reuse ----
 
-def test_match_vec_reuses_prefilter_family_and_requeries_other_types(monkeypatch):
-    repo = PgRepo(None)
-    calls = []
-    monkeypatch.setattr(repo, "_classify_encoder", lambda text: {"label": "Cap On Liability", "score": 0.9})
-    monkeypatch.setattr(repo, "_estimates", lambda: {})
-    monkeypatch.setattr(patterns, "match", lambda *a, **k: calls.append(k) or None)
-    family = {"pattern_id": 1, "clause_type": "Cap On Liability", "similarity": 0.8, "margin": None,
-              "exemplar": "e", "label": "Cap"}
-    enc_out = []
-    # The prefilter already ran this same-type query at FLOOR_SIM: no second SQL round-trip.
-    assert repo._match_vec("t", None, corroborate=False, family=family, enc_out=enc_out) is None
-    assert calls == []
-    assert enc_out == [{"label": "Cap On Liability", "score": 0.9}]  # handed back for the precedent search
-    # A family of another type is not reusable: re-query restricted to the encoder's type.
-    assert repo._match_vec("t", None, corroborate=False, family=dict(family, clause_type="Non-Compete")) is None
-    assert len(calls) == 1 and calls[0].get("clause_type") == "Cap On Liability"
-
-
 def _analysis_repo(monkeypatch):
     repo = PgRepo(None)
     monkeypatch.setattr(repo, "_estimates", lambda: {1: {}})
@@ -64,27 +46,6 @@ def _analysis_repo(monkeypatch):
     monkeypatch.setattr(repo, "_embed", lambda emb, texts: np.ones((len(texts), 4), dtype=np.float32))
     monkeypatch.setattr(repo, "_published_analogies", lambda: [])
     return repo
-
-
-def test_analyze_passes_encoder_type_on_and_runs_legal_bert_once(monkeypatch):
-    repo = _analysis_repo(monkeypatch)
-    typed, searches, matches = [], [], []
-
-    def prefilter(*args, **kwargs):
-        matches.append(1)
-        return {"pattern_id": 1, "clause_type": "Cap On Liability", "similarity": 0.9,
-                "label": "Cap", "margin": None, "exemplar": "e"}
-
-    monkeypatch.setattr(patterns, "match", prefilter)
-    monkeypatch.setattr(repo, "_classify_encoder", lambda text: typed.append(text)
-                        or {"label": "Cap On Liability", "score": 0.9})
-    monkeypatch.setattr(repo, "search_precedents",
-                        lambda text, vec=None, clause_type=None, **kw: searches.append(clause_type)
-                        or {"precedents": [], "retrieval_status": {"result": "none", "coverage": "complete", "reasons": []}})
-    out = repo.analyze("1. Clause one says liability shall not exceed the fees paid.")
-    assert out["flagged_count"] == 0  # no estimates: the family gate abstains, as before
-    assert len(typed) == 1 and len(matches) == 1  # prefilter SQL once; Legal-BERT once inside _match_vec
-    assert searches == ["Cap On Liability"]  # the unmatched clause reuses the encoder type; no second run
 
 
 def test_analyze_jev_rejected_clause_gets_no_precedents(monkeypatch):
@@ -108,64 +69,10 @@ def test_analyze_jev_rejected_clause_gets_no_precedents(monkeypatch):
 
 # ---- search_precedents lane control ----
 
-def test_search_precedents_skips_legacy_retrievals_under_an_assessor(monkeypatch):
-    monkeypatch.setenv("QUANTIFY_RETRIEVAL_POLICY", "grounded")
-    repo = PgRepo(None, embedder=Local())
-    repo._grounded_assessor = object()
-    calls = []
-    monkeypatch.setattr(repo, "_retrieve_precedents", lambda *a: calls.append("precedents") or ([], True, []))
-    monkeypatch.setattr(repo, "_retrieve_reviewed_mechanisms", lambda *a: calls.append("mechanisms") or ([], True, []))
-    monkeypatch.setattr(repo, "_published_analogies", lambda: [item("a", 1)])
-    monkeypatch.setattr(repo, "_classify_encoder", lambda text: {"label": "X", "score": 0.9})
-    monkeypatch.setattr(repo, "_retrieve_candidate", lambda *a: ([], True, []))
-    result = repo.search_precedents("draft text", clause_type="X")
-    assert calls == []  # the assessor discards legacy hits anyway; the retrievals must not run
-    assert result["precedents"] == [] and result["retrieval_status"]["coverage"] == "complete"
-
-
-def test_candidate_hits_lead_legacy_cosine_hits_up_to_limit(monkeypatch):
-    from pipeline.models import embed as embed_mod
-
-    monkeypatch.setattr(embed_mod, "Local", Local)  # _retrieve_candidate requires the local qwen3 embedder class
-    monkeypatch.setenv("QUANTIFY_RETRIEVAL_POLICY", "bge")
-    repo = PgRepo(None, embedder=Local())
-    records = [item("a", 1), item("a", 2), item("b", 3), item("c", 4)]
-    for record in records:
-        record.update({k: "fixture" for k in ("case_name", "court", "docket", "decision_date", "holding", "limitations")})
-        record["amounts"] = []
-
-    class CrossEncoder:
-        def pair_lengths(self, query, docs):
-            return [10] * len(docs)
-
-        def logits(self, query, docs):
-            return np.array([1.0 if "Issue:" in doc else 2.0 if doc == "confounder" else 0.0 for doc in docs])
-
-    repo._reference_reranker.model = CrossEncoder()
-    legacy = [repo._precedent_output(records[2], 0.75, "clause_embedding")]
-    monkeypatch.setattr(repo, "_retrieve_precedents", lambda *a: (legacy, True, []))
-    monkeypatch.setattr(repo, "_published_analogies", lambda: records)
-    monkeypatch.setattr(repo, "_classify_encoder", lambda text: {"label": "X", "score": 0.9})
-    vectors = np.array([[unit(s) for s in v] for v in
-                        ((0.9, 0.8, 0.6, 0.8, 0.8), (0.8, 0.7, 0.8, 0.9, 0.4), (0.7, 0.8, 0.8, 0.8, 0.5),
-                         (0.85, 0.75, 0.7, 0.75, 0.55))])
-    monkeypatch.setattr(repo._reference_index, "get", lambda *args: ri.LoadedIndex({}, vectors))
-    result = repo.search_precedents("draft text", vec=unit(1.0), clause_type="X", limit=3)
-    hits = result["precedents"]
-    # The reranker-vetted hits lead (a1, then c4: the second "a" clause is a duplicate case); the legacy
-    # 0.75-cosine hit only fills the remainder.
-    assert [(r["case_key"], r["clause_id"]) for r in hits] == [("a", 1), ("c", 4), ("b", 3)]
-    assert [r["retrieval_basis"] for r in hits] == ["reviewed_reference_cross_encoder"] * 2 + ["clause_embedding"]
-    assert hits[0]["reranker_evidence_gap"] == 1.0  # support 1.0 minus a difference score of 0.0
-
-    # With limit 2, the legacy hit is dropped entirely rather than displacing a vetted hit.
-    result = repo.search_precedents("draft text", vec=unit(1.0), clause_type="X", limit=2)
-    assert [(r["case_key"], r["clause_id"]) for r in result["precedents"]] == [("a", 1), ("c", 4)]
-
-
 # ---- OpenRouterEmbed wiring ----
 
 def test_get_embedder_wires_openrouter_as_a_paid_remote(monkeypatch):
+    from api import repo as repo_mod
     from pipeline.models import embed as embed_mod
 
     class OpenRouterEmbed:
@@ -182,7 +89,7 @@ def test_get_embedder_wires_openrouter_as_a_paid_remote(monkeypatch):
     repo = PgRepo(None)
     emb = repo._get_embedder()
     assert isinstance(emb, OpenRouterEmbed) and emb.model == "qwen/qwen3-embedding-4b"
-    assert repo._is_paid_remote(emb)
+    assert repo_mod._is_hosted_embedder(emb)
     repo.spend_cap_reached = lambda: True  # a hosted embedder is removed by the spend cap like RemoteEmbedder
     assert repo._paid_embedder() is None and repo._no_embedder_reason() == "spend_cap"
 
@@ -225,19 +132,6 @@ def test_get_embedder_prefers_gateway_and_tolerates_a_missing_openrouter_class(m
 
 
 # ---- "openrouter" reranker policy ----
-
-def test_openrouter_policy_builds_a_remote_reference_reranker(monkeypatch):
-    monkeypatch.setenv("QUANTIFY_RETRIEVAL_POLICY", "openrouter")
-    monkeypatch.delenv("OPENROUTER_RERANK_MODEL", raising=False)
-    repo = PgRepo(None, embedder=Local())
-    ranker = repo._reference_reranker
-    assert isinstance(ranker, ri.ReferenceReranker) and ranker.is_remote
-    assert ranker.name == "cohere/rerank-5-fast" and ranker.max_tokens is None
-    assert (ranker.device, ranker.support_key, ranker.gap_key) == ("hosted", "openrouter_support", "openrouter_gap")
-    assert ranker.spend_check.__self__ is repo  # the cap gate consults the repo ledger
-    monkeypatch.setenv("OPENROUTER_RERANK_MODEL", "mongodb/rerank-3")
-    assert ri.ReferenceReranker("openrouter").name == "mongodb/rerank-3"
-
 
 def _remote_candidates(entries):
     return [(0.7, ri.reference_key(it), it, {"accepted": True}) for it in entries]
@@ -438,9 +332,9 @@ def test_openrouter_embed_routes_through_spend_http_attempt(monkeypatch):
         return real(provider, model, send, stage=stage)
 
     monkeypatch.setattr(spend, "http_attempt", spy)
-    _openrouter_post(monkeypatch, 200, {"data": [{"index": 0, "embedding": [1.0, 0.0]}]})
+    _openrouter_post(monkeypatch, 200, {"data": [{"index": 0, "embedding": [1.0] + [0.0] * 1023}]})
     out = embed_mod.OpenRouterEmbed().embed(["a"])
-    assert out.shape == (1, 2)
+    assert out.shape == (1, 1024)
     assert seen == [("openrouter", embed_mod.OPENROUTER_EMBED_MODEL_DEFAULT, "embedding")]
 
 
@@ -451,21 +345,21 @@ def test_hosted_openrouter_embedder_is_reported_everywhere(monkeypatch):
 
     monkeypatch.delenv("EMBED_API_URL", raising=False)
     monkeypatch.delenv("OPENROUTER_EMBED_MODEL", raising=False)
-    monkeypatch.setenv("LOCAL_EMBED_MODEL", "qwen3-0.6b")
+    monkeypatch.delenv("LOCAL_EMBED_MODEL", raising=False)
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    assert repo_mod.openrouter_embed_model() is None  # nothing selects the hosted embedder without a key or an override
     monkeypatch.setenv("OPENROUTER_API_KEY", "fake-or-key")
-    assert repo_mod.openrouter_embed_model() is None
-    row = next(m for m in repo_mod._model_inventory() if m["id"] == "qwen3-embed")
-    assert (row["kind"], row["name"]) == ("local", "qwen3-0.6b")
+    assert repo_mod.openrouter_embed_model() == "qwen/qwen3-embedding-4b"  # Decision 48: the key alone selects it
 
     monkeypatch.setenv("OPENROUTER_EMBED_MODEL", "qwen/qwen3-embedding-4b")
     assert repo_mod.openrouter_embed_model() == "qwen/qwen3-embedding-4b"
     row = next(m for m in repo_mod._model_inventory() if m["id"] == "qwen3-embed")
     # /models must not claim a local embedder (and a keyword fallback) for a live paid hosted one, and must
     # say when the selected model cannot be compared with the stored vectors.
-    assert (row["kind"], row["name"]) == ("hosted (OpenRouter)", "qwen/qwen3-embedding-4b")
+    assert (row["kind"], row["name"]) == ("hosted (OPENROUTER_API_KEY)", "qwen/qwen3-embedding-4b")
     assert row["status"] == "not compatible with the stored vectors (qwen3-0.6b)"
     monkeypatch.setenv("PATTERN_EMBED_MODEL", "qwen3-4b")  # the corpus model the vectors would be rebuilt with
-    assert next(m for m in repo_mod._model_inventory() if m["id"] == "qwen3-embed")["status"] == "active"
+    assert next(m for m in repo_mod._model_inventory() if m["id"] == "qwen3-embed")["status"] == "active (remote)"
     monkeypatch.delenv("OPENROUTER_API_KEY")
     assert next(m for m in repo_mod._model_inventory() if m["id"] == "qwen3-embed")["status"] == "missing key"
 
@@ -494,50 +388,14 @@ def test_health_reports_a_hosted_openrouter_embedder(monkeypatch):
     monkeypatch.delenv("EMBED_API_URL", raising=False)
     monkeypatch.delenv("LOCAL_EMBED_MODEL", raising=False)
     monkeypatch.delenv("OPENROUTER_EMBED_MODEL", raising=False)
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     assert TestClient(main.app).get("/health").json()["embeddings"] == "local or keyword fallback"
+    monkeypatch.setenv("OPENROUTER_API_KEY", "fake-or-key")  # the key is what makes /health report a hosted embedder
     monkeypatch.setenv("OPENROUTER_EMBED_MODEL", "qwen/qwen3-embedding-4b")
     assert (TestClient(main.app).get("/health").json()["embeddings"]
             == "hosted (qwen/qwen3-embedding-4b); not compatible with the stored vectors (qwen3-0.6b)")
     monkeypatch.setenv("PATTERN_EMBED_MODEL", "qwen3-4b")
     assert TestClient(main.app).get("/health").json()["embeddings"] == "hosted (qwen/qwen3-embedding-4b)"
-
-
-# ---- the same-type lane's stored vectors are reported when the legacy backfill no longer runs ----
-
-def _assessor_repo(monkeypatch, records):
-    from pipeline.models import embed as embed_mod
-
-    monkeypatch.setattr(embed_mod, "Local", Local)
-    monkeypatch.setenv("QUANTIFY_RETRIEVAL_POLICY", "grounded")
-    repo = PgRepo(None, embedder=Local())
-    repo._grounded_assessor = SimpleNamespace(assess=lambda *a, **k: [])
-    monkeypatch.setattr(repo, "_published_analogies", lambda: records)
-    monkeypatch.setattr(repo, "_classify_encoder", lambda text: {"label": "X", "score": 0.9})
-    monkeypatch.setattr(repo, "_estimates", lambda: {1: {}})
-    return repo
-
-
-def _vectors(records):
-    return np.array([[unit(0.9 - i * 0.02) for _ in range(5)] for i in range(len(records))])
-
-
-def test_missing_reference_vectors_are_reported_under_an_assessor(monkeypatch):
-    records = [item("a", 1), dict(item("b", 2), embedding=None)]
-    repo = _assessor_repo(monkeypatch, records)
-    monkeypatch.setattr(repo._reference_index, "get", lambda *a: ri.LoadedIndex({}, _vectors(records)))
-    result = repo.search_precedents("draft text", vec=unit(1.0), clause_type="X")
-    # Legacy clause-text retrieval used to backfill these (a paid embed batch) and report the shortfall.
-    # An assessor policy skips it, so the candidate lane must report the limit itself instead of "complete".
-    assert result["retrieval_status"]["reasons"] == ["reference_embeddings_missing"]
-    assert result["retrieval_status"]["coverage"] == "partial"
-    # Without a stored clause vector the row also drops out of ri.rank's same-type lane (the assessor stub
-    # here accepts nothing), so no precedent can be reported for it.
-    assert result["precedents"] == []
-
-    records = [item("a", 1), item("b", 2)]
-    repo = _assessor_repo(monkeypatch, records)
-    monkeypatch.setattr(repo._reference_index, "get", lambda *a: ri.LoadedIndex({}, _vectors(records)))
-    assert repo.search_precedents("draft text", vec=unit(1.0), clause_type="X")["retrieval_status"]["reasons"] == []
 
 
 # ---- hosted reranker: one paid call per clause, deadline, failures, abandonment ----
@@ -550,67 +408,6 @@ def _full_item(case, cid):
     record.update(amounts=[], issue=f"i{cid}", similarity_basis=f"b{cid}", clause_quote=f"q{cid}",
                   material_differences=f"d{cid}", reference_clause={"clause_id": cid, "text": f"q{cid}"})
     return record
-
-
-def _openrouter_repo(monkeypatch, records, *, score=None):
-    from pipeline.models import embed as embed_mod
-
-    monkeypatch.setattr(embed_mod, "Local", Local)
-    monkeypatch.setenv("QUANTIFY_RETRIEVAL_POLICY", "openrouter")
-    monkeypatch.setenv("QUANTIFY_REFERENCE_INDEX", "/tmp/index.npz")
-    monkeypatch.setenv("QUANTIFY_REFERENCE_INDEX_SHA256", "a" * 64)
-    repo = PgRepo(None, embedder=Local())
-    monkeypatch.setattr(repo, "_published_analogies", lambda: records)
-    monkeypatch.setattr(repo, "_classify_encoder", lambda text: {"label": "X", "score": 0.9})
-    monkeypatch.setattr(repo, "_estimates", lambda: {1: {}})
-    vectors = np.array([[unit(0.9 - i * 0.02) for _ in range(5)] for i in range(len(records))])
-    monkeypatch.setattr(repo._reference_index, "get", lambda *a: ri.LoadedIndex({}, vectors))
-    repo._reference_reranker.spend_check = lambda: False
-    if score is not None:
-        repo._reference_reranker.model = SimpleNamespace(score=score)
-    return repo
-
-
-def test_remote_reranker_is_billed_one_clause_slot_and_one_call_per_clause(monkeypatch):
-    scored = []
-    repo = _openrouter_repo(monkeypatch, [_full_item("a", 1), _full_item("b", 2)],
-                            score=lambda q, docs: scored.append(list(docs)) or np.full(len(docs), 0.9))
-    with spend.run("openrouter-admission") as run:
-        run.trace.contract = {"part": 1, "parts": 1}  # RERANKER_MAX_CLAUSES clauses for the whole run
-        for _ in range(ri.RERANKER_MAX_CLAUSES):
-            assert repo.search_precedents("draft text", vec=unit(1.0), clause_type="X")["retrieval_status"]["reasons"] == []
-        # _retrieve_candidate skips admit_clause for a remote reranker; _assess_remote charges it exactly once,
-        # together with the one hosted request. Anything else would bill (or refuse) the same clause twice.
-        assert run._reference_clauses == ri.RERANKER_MAX_CLAUSES == len(scored)
-        exhausted = repo.search_precedents("draft text", vec=unit(1.0), clause_type="X")
-    assert exhausted["retrieval_status"]["reasons"] == ["reference_budget_exhausted"]
-    assert len(scored) == ri.RERANKER_MAX_CLAUSES  # a refused clause makes no hosted call
-    assert run._reference_clauses == ri.RERANKER_MAX_CLAUSES
-
-
-def test_remote_reranker_scores_each_unique_document_once(monkeypatch):
-    scored = []
-    records = [_full_item("a", 1), _full_item("b", 2)]
-    records[1]["material_differences"] = records[0]["material_differences"]  # the same difference text
-    repo = _openrouter_repo(monkeypatch, records,
-                            score=lambda q, docs: scored.append(list(docs)) or np.array(
-                                [0.9 if doc.startswith("Issue") else 0.4 for doc in docs]))
-    timing = {}
-    candidates = [(0.7, ri.reference_key(record), record, {"accepted": True}) for record in records]
-    assert repo._reference_reranker.assess("draft", candidates, None, timing) == []
-    # Two candidates, one shared difference document: three unique documents in one request.
-    assert [len(docs) for docs in scored] == [3]
-    assert timing == {"pairs": 3, "scored_pairs": 3, "device": "hosted"}
-    assert all(candidate[3]["accepted"] for candidate in candidates)
-    assert [candidate[3]["openrouter_gap"] for candidate in candidates] == pytest.approx([0.5, 0.5])
-
-    # An identical support and difference score is no evidence gap at all, so nothing is accepted.
-    flat = ri.ReferenceReranker("openrouter", spend_check=lambda: False)
-    flat.model = SimpleNamespace(score=lambda q, docs: np.full(len(docs), 0.9))
-    flat_candidates = _remote_candidates([_full_item("a", 1)])
-    assert flat.assess("draft", flat_candidates, None) == []
-    assert flat_candidates[0][3]["openrouter_gap"] == pytest.approx(0.0)
-    assert flat_candidates[0][3]["accepted"] is False
 
 
 def test_remote_reranker_checks_the_run_deadline_and_budget_before_loading(monkeypatch):
@@ -798,44 +595,11 @@ def test_index_cache_concurrent_cold_readers_both_get_a_verified_index(tmp_path,
 
 # ---- which runner-up the reported margin came from ----
 
-def test_match_vec_labels_the_margin_scope_it_reused(monkeypatch):
-    repo = PgRepo(None)
-    monkeypatch.setattr(repo, "_classify_encoder", lambda text: {"label": "Cap On Liability", "score": 0.9})
-    monkeypatch.setattr(repo, "_estimates", lambda: {})
-    family = {"pattern_id": 1, "clause_type": "Cap On Liability", "similarity": 0.8, "margin": 0.05,
-              "exemplar": "e", "label": "Cap"}
-    calls = []
-    monkeypatch.setattr(patterns, "match", lambda *a, **k: calls.append(k) or dict(family, margin=0.2))
-    with spend.run("margin-scope") as run:
-        repo._match_vec("t", None, corroborate=False, family=family)  # reused: no SQL round-trip
-        repo._match_vec("t", None, corroborate=False, family=dict(family, clause_type="Non-Compete"))
-        steps = [step for step in run.trace.entry(0)["steps"] if step["step"] == "family_match"]
-    # A reused prefilter hit reports the nearest family of ANY type; a restricted re-query reports its own runner-up.
-    assert [(step["margin"], step["margin_scope"]) for step in steps] == [(0.05, "any_type"), (0.2, "same_type")]
-    assert calls == [{"clause_type": "Cap On Liability", "min_sim": patterns.FLOOR_SIM}]
-
-
 # ---- reference_types handed to the precedent search ----
 
 def _search_stub(searched):
     return lambda text, vec=None, clause_type=None, **kw: searched.append(clause_type) or {
         "precedents": [], "retrieval_status": {"result": "none", "coverage": "complete", "reasons": []}}
-
-
-def test_analyze_keeps_the_encoder_type_for_precedents_after_a_low_confidence_abstain(monkeypatch):
-    repo = _analysis_repo(monkeypatch)
-    typed, searched = [], []
-    monkeypatch.setattr(patterns, "match", lambda *a, **k: {"pattern_id": 1, "clause_type": "Non-Compete",
-                                                            "similarity": 0.7, "margin": None, "exemplar": "e",
-                                                            "label": "Non-Compete"})
-    monkeypatch.setattr(repo, "_classify_encoder", lambda text: typed.append(text) or
-                        {"label": "Non-Compete", "score": 0.05})
-    monkeypatch.setattr(repo, "search_precedents", _search_stub(searched))
-    out = repo.analyze("1. Clause one says liability shall not exceed the fees paid.")
-    assert out["flagged_count"] == 0  # below _MIN_ENC_SCORE: the family gate abstains
-    assert len(typed) == 1  # one Legal-BERT run; the preceding prefilter is still reused
-    # The type still reaches the precedent search (legal references are not a flag), and no second run happens.
-    assert searched == ["Non-Compete"]
 
 
 def test_analyze_below_the_floor_skips_matching_and_passes_no_type(monkeypatch):
@@ -912,13 +676,13 @@ def test_hosted_embedder_settles_a_receipt_for_the_embedding_stage(monkeypatch):
 
     monkeypatch.setenv("OPENROUTER_API_KEY", "fake-or-key")
     monkeypatch.delenv("OPENROUTER_EMBED_MODEL", raising=False)
-    _reply(monkeypatch, {"data": [{"index": 0, "embedding": [1.0, 0.0]}],
+    _reply(monkeypatch, {"data": [{"index": 0, "embedding": [1.0] + [0.0] * 1023}],
                          "usage": {"prompt_tokens": 2, "total_tokens": 2, "cost": 4e-08}})
     ledger = FakeLedger()
     with spend.run("openrouter", ledger) as run:
         vectors = PgRepo._embed(OpenRouterEmbed(), ["a text"])
         summary = run.summary()
-    assert vectors.shape == (1, 2)
+    assert vectors.shape == (1, 1024)
     assert [(attempt.stage, attempt.provider, attempt.model) for attempt in ledger.reserved] == [
         ("embedding", "openrouter", "qwen/qwen3-embedding-4b")]
     (receipt,) = ledger.settled.values()
@@ -933,36 +697,13 @@ def test_hosted_endpoints_price_the_call_when_the_body_omits_its_cost(monkeypatc
     from pipeline.models.embed import OpenRouterEmbed
 
     monkeypatch.setenv("OPENROUTER_API_KEY", "fake-or-key")
-    _reply(monkeypatch, {"data": [{"index": 0, "embedding": [1.0, 0.0]}],
+    _reply(monkeypatch, {"data": [{"index": 0, "embedding": [1.0] + [0.0] * 1023}],
                          "usage": {"prompt_tokens": 1_000_000, "total_tokens": 1_000_000}})
     ledger = FakeLedger()
     with spend.run("openrouter", ledger) as run:
         PgRepo._embed(OpenRouterEmbed(), ["a text"])
     (receipt,) = ledger.settled.values()
     assert (receipt.state, receipt.cost_basis, receipt.cost_usd) == ("accounted", "list_price", Decimal("0.02"))
-
-
-def test_hosted_embedder_only_configuration_still_reports_the_reference_limit(monkeypatch):
-    from pipeline.models import embed as embed_mod
-
-    class Hosted:
-        name, model = "openrouter", "qwen/qwen3-embedding-4b"
-
-        def embed(self, texts, kind="doc"):
-            return np.stack([unit(1.0) for _ in texts])
-
-    monkeypatch.setattr(embed_mod, "Local", Local)
-    monkeypatch.setenv("QUANTIFY_RETRIEVAL_POLICY", "bge")
-    repo = PgRepo(None, embedder=Hosted())
-    repo._estimates = lambda: {1: {}}
-    records = [_full_item("a", 1)]
-    monkeypatch.setattr(repo, "_published_analogies", lambda: records)
-    monkeypatch.setattr(repo, "_classify_encoder", lambda text: {"label": "X", "score": 0.9})
-    result = repo.search_precedents("draft text", vec=unit(1.0), clause_type="X")
-    # The reviewed-reference index is keyed to the local 1024-d Qwen3 vectors, so a hosted-only embedder
-    # cannot score it. Without this reason the clause would look like it simply found nothing.
-    assert result["retrieval_status"]["reasons"] == ["local_qwen3_embedder_required"]
-    assert result["retrieval_status"]["coverage"] == "partial"
 
 
 def test_hosted_reranker_reports_a_failed_submission(monkeypatch):

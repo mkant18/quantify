@@ -69,7 +69,7 @@ def parse_filing_index(html: str) -> list[dict]:
             continue
         ex_type = tds[3].get_text(strip=True)
         link = tds[2].find("a")
-        if ex_type.startswith("EX-10") and link and link.get("href"):
+        if (ex_type == "EX-10" or ex_type.startswith("EX-10.")) and link and link.get("href"):
             out.append({"exhibit_type": ex_type, "href": link["href"]})
     return out
 

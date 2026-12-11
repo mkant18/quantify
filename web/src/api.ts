@@ -432,3 +432,272 @@ export const SAMPLE_US_CONTRACT = `1. Scope of Services. Vendor shall provide en
 3. Indemnification Carve-Out. Nothing in Section 2 shall limit or cap Vendor's liability for third-party intellectual property indemnification, breach of confidentiality, or gross negligence.
 4. Termination for Convenience. Customer may terminate this Agreement or any Order Form at any time without cause upon thirty (30) days' prior written notice to Vendor.
 5. Governing Law. This Agreement shall be governed by and construed in accordance with the laws of the State of Delaware, without regard to its conflict of laws principles.`
+
+// ---- Phase 4: Review Workbench contracts (POST /review, /review/stream, /runs, /health) ----
+
+export type Health = {
+  status: string
+  repo: string
+  write_gated: boolean
+  embeddings: string
+  runtime_mode: string
+  roadmap: Record<string, string>
+  providers: {
+    openrouter: { configured: boolean; embed_model?: string; rerank_model?: string }
+    typesafe: { configured: boolean; model?: string }
+  }
+  db: { connected: boolean; error?: string }
+  type_model?: { bundled?: boolean; canary_ok?: boolean; error?: string }
+  spend?: {
+    monthly_cap_usd?: number
+    monthly_spent_usd?: number | null
+    monthly_remaining_usd?: number | null
+    monthly_status?: string
+    [k: string]: unknown
+  } | null
+}
+
+export type ReviewRequest = {
+  text: string
+  filename?: string
+  brief?: string
+  client_side?: string
+  jurisdiction?: string
+  facts?: Record<string, unknown>
+  include_synthetic_risk?: boolean
+  include_precedents?: boolean
+  include_defects?: boolean
+}
+
+export type StageEvent = {
+  stage: string
+  status: 'started' | 'completed' | 'degraded' | 'skipped'
+  elapsed_ms: number
+  clauses_done?: number | null
+  clauses_total?: number | null
+  active_model?: string | null
+  cost_usd_so_far?: number | null
+  warnings: string[]
+}
+
+export type ReviewDefect = {
+  rule_id: string | null
+  status: string
+  probability?: number | null
+  reason?: string | null
+  reason_code?: string | null
+  evidence_kind?: string | null
+  authority_ids?: string[]
+  evidence: { start: number; end: number; text: string }[]
+  clause_position?: number | null
+  clause_id?: string | null
+}
+
+export type ReviewWordingMatch = {
+  clause_type?: string | null
+  pattern_id?: number | string | null
+  pattern_label?: string | null
+  similarity?: number | null
+  unusual_wording?: boolean
+  exemplar?: string | null
+  explanation?: string | null
+  verification?: { status?: string; summary?: string; votes?: Record<string, string> } | null
+  synthetic_risk_omitted?: boolean
+  synthetic_preview?: boolean
+  rate?: { per_contract_year: number; interval_90: number[]; interval_95?: number[] }
+  severity?: { median: number | null; interval_90: number[] | null }
+  caveats?: string[]
+}
+
+export type ReviewClause = {
+  clause_id: string
+  position: number
+  heading: string | null
+  section_number: string | number | null
+  start: number
+  end: number
+  text: string
+  defects: ReviewDefect[]
+  wording_match: ReviewWordingMatch | null
+  precedents: PrecedentMatch[]
+  retrieval_status: { result: string; coverage: string; reasons: string[] }
+  actionable: boolean
+}
+
+export type ReviewResponse = {
+  schema_version: number
+  runtime_mode: string
+  roadmap: Record<string, string>
+  context: { filename: string | null; client_side: string; jurisdiction: string }
+  summary: {
+    clause_count: number
+    checked_clause_count: number
+    wording_match_count: number
+    unusual_wording_count: number
+    precedent_count: number
+    defect_count: number
+    actionable_clause_count: number
+    defects_checked: boolean
+  }
+  clauses: ReviewClause[]
+  defects: ReviewDefect[]
+  defect_status: { status: string; backend?: string | null; reason?: string; detail?: string; counts?: Record<string, number>; scope?: string | null }
+  key_terms: { ok: boolean; backend: string | null; parties: string[]; dates: { value: string; kind?: string | null }[]; amounts: { value: string; context?: string }[] }
+  definitions: { term: string; definition: string; clause_position: number }[]
+  warnings: string[]
+  synthetic_risk_notice?: string
+  run_id?: string
+  spend?: SpendSnapshot
+  trace?: Trace
+  plain_run?: PlainRun | null
+}
+
+export type RunRow = {
+  run_id: string
+  route?: string | null
+  timestamp?: string | null
+  outcome?: string | null
+  clauses?: number | null
+  flagged?: number | null
+  ms_total?: number | null
+}
+
+export type RunsResponse = { runs: RunRow[]; source: string; count: number }
+
+export type RunDetail = {
+  run_id: string
+  trace: Trace
+  plain?: { run: PlainRun | null; clauses: unknown[] }
+  spend?: SpendSnapshot | null
+  diagnostics?: unknown[]
+}
+
+export class StreamError extends Error {
+  reason: string | null
+  plain?: PlainRun
+  runId?: string
+  spend?: unknown
+  constructor(detail: string, extra: { reason?: string | null; plain?: PlainRun; runId?: string; spend?: unknown } = {}) {
+    super(detail)
+    this.name = 'StreamError'
+    this.reason = extra.reason ?? null
+    this.plain = extra.plain
+    this.runId = extra.runId
+    this.spend = extra.spend
+  }
+}
+
+export type ReviewStreamHandlers = {
+  onStage?: (event: StageEvent) => void
+  onWarning?: (message: string) => void
+  onComplete?: (review: ReviewResponse) => void
+  onError?: (err: unknown) => void
+}
+
+function parseSseFrame(frame: string): { event: string; data: unknown } | null {
+  let event = 'message'
+  const dataLines: string[] = []
+  for (const line of frame.split('\n')) {
+    if (line.startsWith(':')) continue // keepalive comment
+    if (line.startsWith('event:')) event = line.slice(6).trim()
+    else if (line.startsWith('data:')) dataLines.push(line.slice(5).trim())
+  }
+  if (dataLines.length === 0) return null
+  try {
+    return { event, data: JSON.parse(dataLines.join('\n')) }
+  } catch {
+    return { event, data: dataLines.join('\n') }
+  }
+}
+
+// POST /review/stream consumed as server-sent events: `stage` per transition, `warning` per new warning, then `complete` or `error`.
+export async function streamReview(body: ReviewRequest, handlers: ReviewStreamHandlers, signal?: AbortSignal): Promise<void> {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' }
+  const tok = getReviewToken()
+  if (tok) headers['X-Review-Token'] = tok
+  let r: Response
+  try {
+    r = await fetch(API + '/review/stream', { method: 'POST', headers, body: JSON.stringify(body), signal })
+  } catch (e) {
+    handlers.onError?.(e)
+    throw e
+  }
+  if (!r.ok || !r.body) {
+    let extra: { detail?: string; plain?: PlainRun; runId?: string; spend?: unknown } = {}
+    try {
+      const j = await r.json()
+      if (j && typeof j === 'object') {
+        const o = j as Record<string, unknown>
+        extra = {
+          detail: typeof o.detail === 'string' ? o.detail : undefined,
+          plain: o.plain && typeof o.plain === 'object' ? (o.plain as PlainRun) : undefined,
+          runId: typeof o.run_id === 'string' ? o.run_id : undefined,
+          spend: o.spend,
+        }
+      }
+    } catch {
+      // non-JSON body: keep the status line only
+    }
+    const err = new ApiError(r.status, r.statusText, extra)
+    handlers.onError?.(err)
+    throw err
+  }
+  const reader = r.body.getReader()
+  const decoder = new TextDecoder()
+  let buf = ''
+  let completed = false
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    buf += decoder.decode(value, { stream: true })
+    let sep: number
+    while ((sep = buf.indexOf('\n\n')) >= 0) {
+      const frame = buf.slice(0, sep)
+      buf = buf.slice(sep + 2)
+      const parsed = parseSseFrame(frame)
+      if (!parsed) continue
+      if (parsed.event === 'stage') handlers.onStage?.(parsed.data as StageEvent)
+      else if (parsed.event === 'warning') handlers.onWarning?.(String((parsed.data as { message?: string })?.message ?? parsed.data))
+      else if (parsed.event === 'complete') {
+        completed = true
+        handlers.onComplete?.(parsed.data as ReviewResponse)
+      }
+      else if (parsed.event === 'error') {
+        const d = (parsed.data ?? {}) as { reason?: string; detail?: string; run_id?: string; plain?: PlainRun; spend?: unknown }
+        const err = new StreamError(d.detail ?? 'The review could not be completed.', {
+          reason: d.reason, plain: d.plain, runId: d.run_id, spend: d.spend,
+        })
+        handlers.onError?.(err)
+        throw err
+      }
+    }
+  }
+  if (!completed) {
+    // a dropped connection or a dead server ends the body without a terminal event: never let that read as a clean review
+    const err = new StreamError('The review stream ended before completing.', { reason: 'stream_incomplete' })
+    handlers.onError?.(err)
+    throw err
+  }
+}
+
+// POST /parse: server-side extraction for .pdf / .docx (and anything else the parser supports).
+export async function uploadDocument(file: File): Promise<{ text: string; parser?: string; warnings?: string[] }> {
+  const fd = new FormData()
+  fd.append('file', file)
+  const r = await fetch(API + '/parse', { method: 'POST', body: fd })
+  if (!r.ok) {
+    let detail: string | undefined
+    try {
+      const j = await r.json()
+      if (j && typeof j === 'object' && typeof (j as { detail?: unknown }).detail === 'string') detail = (j as { detail: string }).detail
+    } catch {
+      // non-JSON body: keep the status line only
+    }
+    throw new ApiError(r.status, r.statusText, { detail })
+  }
+  return r.json()
+}
+
+export const fetchHealth = (): Promise<Health> => callApi<Health>('/health')
+export const fetchRuns = (): Promise<RunsResponse> => callApi<RunsResponse>('/runs')
+export const fetchRunDetail = (runId: string): Promise<RunDetail> => callApi<RunDetail>(`/runs/${encodeURIComponent(runId)}`)

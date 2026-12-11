@@ -183,8 +183,8 @@ def test_review_flow_on_postgres(db):
     from pipeline.tests.test_patterns import HashEmbedder
 
     did = _setup(db)
-    for _ in range(3):  # three proposed rows to work with
-        propose.propose(db, FakeClient(0.8), HashEmbedder(), [did], version=1, top=1, min_sim=0.0, size=200, stride=100)
+    for size in (200, 250, 300):  # three proposed rows to work with; distinct windows, since re-proposing the same span is idempotent
+        propose.propose(db, FakeClient(0.8), HashEmbedder(), [did], version=1, top=1, min_sim=0.0, size=size, stride=100)
     main._repo = PgRepo(db, embedder=HashEmbedder())
     c = TestClient(main.app)
     q = c.get("/review").json()

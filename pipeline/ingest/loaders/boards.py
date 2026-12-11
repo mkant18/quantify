@@ -46,9 +46,34 @@ def decision_key(d: dict) -> str:
     return f"{d['docket']} [{d['terminated_date'] or 'undated'}]"
 
 
+def _extract_pdf_text(pdf_path) -> str | None:
+    try:
+        import pypdfium2 as pdfium
+        doc = pdfium.PdfDocument(str(pdf_path))
+        parts = []
+        for page in doc:
+            tp = page.get_textpage()
+            parts.append(tp.get_text_range())
+        doc.close()
+        txt = "\n".join(parts).strip()
+        return txt if txt else None
+    except Exception:
+        return None
+
+
 def read_records(d) -> list[dict] | None:
     if (d / "metadata.csv").exists():
-        return pd.read_csv(d / "metadata.csv", dtype=str).to_dict("records")
+        rows = pd.read_csv(d / "metadata.csv", dtype=str).to_dict("records")
+        for r in rows:
+            if not r.get("text"):
+                pdf_name = r.get("pdf") or r.get("file") or r.get("path")
+                if pdf_name:
+                    p = d / str(pdf_name)
+                    if not p.exists():
+                        p = d / "pdfs" / str(pdf_name)
+                    if p.exists() and p.suffix.lower() == ".pdf":
+                        r["text"] = _extract_pdf_text(p)
+        return rows
     files = sorted(d.glob("*.jsonl"))
     if files:
         return [json.loads(line) for f in files for line in f.read_text(encoding="utf-8").splitlines() if line.strip()]

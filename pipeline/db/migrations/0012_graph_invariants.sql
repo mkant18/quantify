@@ -18,9 +18,11 @@ DO $$ BEGIN
   END IF;
 END $$;
 
--- 3. Idempotency unique index on attribution so retrying propose/extract never duplicates edges
+-- 3. Idempotency unique index on attribution so retrying propose/extract never duplicates edges.
+-- role is part of the key: the same evidence span may legitimately carry distinct roles (primary vs contributing).
+DROP INDEX IF EXISTS attribution_idempotent_idx;
 CREATE UNIQUE INDEX IF NOT EXISTS attribution_idempotent_idx
-  ON attribution (dispute_id, clause_instance_id, created_by, COALESCE(evidence_start, -1), COALESCE(evidence_end, -1));
+  ON attribution (dispute_id, clause_instance_id, role, created_by, COALESCE(evidence_start, -1), COALESCE(evidence_end, -1));
 
 -- 4. Contract origin and observation window integrity (Risk 7 denominators)
 ALTER TABLE contract

@@ -196,7 +196,7 @@ def mine_disputes(conn, *, limit: int = 5000) -> dict[str, int]:
                    (dispute_id, clause_instance_id, role, judge_type, evidence_grade,
                     evidence_text, evidence_start, evidence_end, confidence, created_by, status)
                    VALUES (%s,%s,%s,'court','court_finding',%s,%s,%s,%s,'opinion_clauses:v1','approved')
-                   ON CONFLICT (dispute_id, clause_instance_id, created_by, COALESCE(evidence_start, -1), COALESCE(evidence_end, -1))
+                   ON CONFLICT (dispute_id, clause_instance_id, role, created_by, COALESCE(evidence_start, -1), COALESCE(evidence_end, -1))
                    DO NOTHING""",
                 (did, ci_id, ex.role, ex.quote, ex.start, ex.end, ex.confidence),
             )

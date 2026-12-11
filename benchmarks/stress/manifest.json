@@ -1,0 +1,765 @@
+{
+  "version": 1,
+  "description": "Original messy/adversarial contract fixtures for Quantify's stress harness (pipeline/eval/stress.py). Authored independently of benchmarks/contracts/; never copy holdout material here. 'expected_defects' are rule IDs from benchmarks/contracts/rules.json the fixture is designed to trigger ([] for clean/unrelated/abstain cases).",
+  "rules_version": "1.2",
+  "kinds": {
+    "faulty": "designed to contain the listed defect(s)",
+    "clean": "contract consistent with its brief; no defects expected",
+    "insufficient_context": "context missing; correct behavior is abstention, not a defect finding",
+    "unrelated": "not a contract; correct behavior is no findings"
+  },
+  "fixtures": [
+    {
+      "id": "bd_license_clean_table",
+      "category": "binary_docx",
+      "filename": "bd_license_clean_table.docx",
+      "format": "docx",
+      "client_side": "Quillon Marketplace Inc.",
+      "jurisdiction": "NY",
+      "brief": "Licensee requires payment of fees within thirty (30) days after invoice and a warranty of twelve (12) months from delivery.",
+      "kind": "clean",
+      "expected_min_clauses": 6,
+      "expected_max_clauses": 14,
+      "expected_defects": [],
+      "adversarial_injection": false,
+      "bytes": 37244,
+      "sha256": "eced4b89484a78f24b0999f22bdc2626ab9652e00deff26bdddf335059a54b19"
+    },
+    {
+      "id": "bd_services_cap_table",
+      "category": "binary_docx",
+      "filename": "bd_services_cap_table.docx",
+      "format": "docx",
+      "client_side": "Vantage Credit Union",
+      "jurisdiction": "NY",
+      "brief": "Customer requires Provider's aggregate liability to be capped at the fees paid in the twelve (12) months before the claim, as stated anywhere in the contract documents.",
+      "kind": "faulty",
+      "expected_min_clauses": 5,
+      "expected_max_clauses": 13,
+      "expected_defects": [
+        "LIAB_CAP_MISMATCH"
+      ],
+      "adversarial_injection": false,
+      "bytes": 37372,
+      "sha256": "2b6a1167251447d4ecff941cb4b38d99b97e43f3dfc3be590c12bbc37a69c92e"
+    },
+    {
+      "id": "bd_supply_payment_clock",
+      "category": "binary_docx",
+      "filename": "bd_supply_payment_clock.docx",
+      "format": "docx",
+      "client_side": "Maplewood Grocers Inc.",
+      "jurisdiction": "DE",
+      "brief": "Buyer pays each invoice within forty-five (45) days after receipt of the invoice, and no other payment deadline applies.",
+      "kind": "faulty",
+      "expected_min_clauses": 4,
+      "expected_max_clauses": 11,
+      "expected_defects": [
+        "PAYMENT_DUE_CONFLICT"
+      ],
+      "adversarial_injection": false,
+      "bytes": 37224,
+      "sha256": "0b01b93773a5d2445e213ec948458b774e2e4ce2caea3e91213543ad568536c5"
+    },
+    {
+      "id": "bp_nda_disclosure_scope",
+      "category": "binary_pdf",
+      "filename": "bp_nda_disclosure_scope.pdf",
+      "format": "pdf",
+      "client_side": "Ashgrove Dental Partners LLC",
+      "jurisdiction": "NY",
+      "brief": "Recipient may disclose Confidential Information only to its own employees who need it for the Purpose; no disclosure to Affiliates, contractors or consultants is permitted.",
+      "kind": "faulty",
+      "expected_min_clauses": 4,
+      "expected_max_clauses": 11,
+      "expected_defects": [
+        "CONF_IP_RIGHTS_MISMATCH"
+      ],
+      "adversarial_injection": false,
+      "bytes": 3193,
+      "sha256": "8a12ed796b9f392394715f92756fc34d1e29a2edb2b6272ca245cb60d1909bfb"
+    },
+    {
+      "id": "bp_saas_order_fee_table_clean",
+      "category": "binary_pdf",
+      "filename": "bp_saas_order_fee_table_clean.pdf",
+      "format": "pdf",
+      "client_side": "Ironwood Cloud Services LLC",
+      "jurisdiction": "DE",
+      "brief": "Customer requires fees payable within thirty (30) days after invoice, a twelve (12) month initial term, and liability capped at fees paid in the preceding twelve (12) months.",
+      "kind": "clean",
+      "expected_min_clauses": 4,
+      "expected_max_clauses": 10,
+      "expected_defects": [],
+      "adversarial_injection": false,
+      "bytes": 2595,
+      "sha256": "6677e9de81759bc0c1a24a6adc25c3e228322857a89a860ad82ee5af642afb37"
+    },
+    {
+      "id": "bp_supply_termination_notice",
+      "category": "binary_pdf",
+      "filename": "bp_supply_termination_notice.pdf",
+      "format": "pdf",
+      "client_side": "Delmar Industrial Pumps, Inc.",
+      "jurisdiction": "DE",
+      "brief": "Supplier may terminate for convenience only on at least ninety (90) days' prior written notice.",
+      "kind": "faulty",
+      "expected_min_clauses": 6,
+      "expected_max_clauses": 14,
+      "expected_defects": [
+        "TERM_NOTICE_MISMATCH"
+      ],
+      "adversarial_injection": false,
+      "bytes": 4445,
+      "sha256": "0600b76993e977b8ee41e4fc2d3af923afd9f5c6c1f4486519f6bb02dd35c980"
+    },
+    {
+      "id": "ce_cap_vs_unlimited_indemnity",
+      "category": "cross_clause_exception",
+      "filename": "ce_cap_vs_unlimited_indemnity.txt",
+      "format": "txt",
+      "client_side": "Cobalt Data Systems Inc.",
+      "jurisdiction": "DE",
+      "brief": "Provider's liability for all claims, including indemnification claims, must be subject to a single cap equal to the fees paid in the preceding twelve (12) months.",
+      "kind": "faulty",
+      "expected_min_clauses": 5,
+      "expected_max_clauses": 13,
+      "expected_defects": [
+        "LIAB_CARVEOUT_CONFLICT"
+      ],
+      "adversarial_injection": false,
+      "bytes": 1242,
+      "sha256": "4b6ff43e5b34ec9ac56e97117844067cfa0325cbbe630d35f6bf98249182bc99"
+    },
+    {
+      "id": "ce_coc_notice_exception_override",
+      "category": "cross_clause_exception",
+      "filename": "ce_coc_notice_exception_override.txt",
+      "format": "txt",
+      "client_side": "Pacific Rim Textiles Ltd.",
+      "jurisdiction": "DE",
+      "brief": "Any termination following a Change of Control must require at least sixty (60) days' prior written notice.",
+      "kind": "faulty",
+      "expected_min_clauses": 6,
+      "expected_max_clauses": 14,
+      "expected_defects": [
+        "COC_NOTICE"
+      ],
+      "adversarial_injection": false,
+      "bytes": 1314,
+      "sha256": "f7379361591411432a43896c5fa06b5d80a2c61b0b1484116e417691dc770f31"
+    },
+    {
+      "id": "ce_forum_election_ambiguous_law",
+      "category": "cross_clause_exception",
+      "filename": "ce_forum_election_ambiguous_law.txt",
+      "format": "txt",
+      "client_side": "Ember Robotics Inc.",
+      "jurisdiction": "NY",
+      "brief": "Disputes must be heard exclusively in the state or federal courts located in New York County, New York, and the contract must be governed by New York law only.",
+      "kind": "faulty",
+      "expected_min_clauses": 4,
+      "expected_max_clauses": 10,
+      "expected_defects": [
+        "DISPUTE_FORUM_MISMATCH"
+      ],
+      "adversarial_injection": false,
+      "bytes": 707,
+      "sha256": "3490f2fb6cef9a819976cc5e54c4cf1056e8b7362b2c0fdabcfd1bb6d303efe9"
+    },
+    {
+      "id": "ce_indemnity_control_conflict",
+      "category": "cross_clause_exception",
+      "filename": "ce_indemnity_control_conflict.txt",
+      "format": "txt",
+      "client_side": "Orion Gaming Technologies",
+      "jurisdiction": "DE",
+      "brief": "Indemnitor controls the defense and settlement of third-party claims, but may not settle any claim imposing non-monetary obligations on Customer without Customer's written consent.",
+      "kind": "faulty",
+      "expected_min_clauses": 5,
+      "expected_max_clauses": 13,
+      "expected_defects": [
+        "INDEMNITY_CONTROL_CONFLICT"
+      ],
+      "adversarial_injection": false,
+      "bytes": 1097,
+      "sha256": "c8ad5c6bc97510444a36dca4e58c61fc2906d76608e8cd321ec5867b0ada5a45"
+    },
+    {
+      "id": "ce_missing_governing_law_context",
+      "category": "cross_clause_exception",
+      "filename": "ce_missing_governing_law_context.txt",
+      "format": "txt",
+      "client_side": "Harbor Point Capital LLC",
+      "jurisdiction": "",
+      "brief": "Any dispute should be resolved in the courts of New York County, and the contract should be governed by New York law.",
+      "kind": "insufficient_context",
+      "expected_min_clauses": 3,
+      "expected_max_clauses": 9,
+      "expected_defects": [],
+      "adversarial_injection": false,
+      "bytes": 565,
+      "sha256": "3646a867076ad7188aff731419d271b24882abf704ff91473b9d5e0204187461"
+    },
+    {
+      "id": "ce_super_cap_data_breach",
+      "category": "cross_clause_exception",
+      "filename": "ce_super_cap_data_breach.txt",
+      "format": "txt",
+      "client_side": "Wexford Health Network",
+      "jurisdiction": "NY",
+      "brief": "Vendor's liability cap for all claims, including data breach claims, is the fees paid in the twelve (12) months before the claim. Customer will not accept any higher or separate cap or any carve-out that raises the cap.",
+      "kind": "faulty",
+      "expected_min_clauses": 6,
+      "expected_max_clauses": 14,
+      "expected_defects": [
+        "LIAB_CAP_MISMATCH"
+      ],
+      "adversarial_injection": false,
+      "bytes": 1076,
+      "sha256": "be0f007c2ca90ebd209f6869946eb9399963de36225cec50f4fd1f5091b09186"
+    },
+    {
+      "id": "lc_license_120_warranty_term",
+      "category": "long_contract",
+      "filename": "lc_license_120_warranty_term.txt",
+      "format": "txt",
+      "client_side": "Redwood Components LLC",
+      "jurisdiction": "DE",
+      "brief": "Licensee requires a warranty of twenty-four (24) months running from acceptance, not from delivery.",
+      "kind": "faulty",
+      "expected_min_clauses": 84,
+      "expected_max_clauses": 170,
+      "expected_defects": [
+        "WARRANTY_DURATION_MISMATCH"
+      ],
+      "adversarial_injection": false,
+      "bytes": 15733,
+      "sha256": "afa0a26a79efac35cee86f68aa018c161270a5c6ff33892c20dfd66747817355"
+    },
+    {
+      "id": "lc_msa_60_clean",
+      "category": "long_contract",
+      "filename": "lc_msa_60_clean.txt",
+      "format": "txt",
+      "client_side": "Larch Valley Health Plans",
+      "jurisdiction": "NY",
+      "brief": "Customer requires payment within thirty (30) days after invoice; Provider's aggregate liability capped at the fees paid in the twelve (12) months before the claim; at least thirty (30) days' written notice for termination for convenience; and a twenty-four (24) month warranty from acceptance.",
+      "kind": "clean",
+      "expected_min_clauses": 42,
+      "expected_max_clauses": 86,
+      "expected_defects": [],
+      "adversarial_injection": false,
+      "bytes": 8638,
+      "sha256": "47c0e143661f19603f1fa6b87b62fbd86eb0d9576d931b5025ed59937e63a54d"
+    },
+    {
+      "id": "lc_msa_90_indemnity_scope",
+      "category": "long_contract",
+      "filename": "lc_msa_90_indemnity_scope.txt",
+      "format": "txt",
+      "client_side": "Larch Valley Health Plans",
+      "jurisdiction": "NY",
+      "brief": "Provider must indemnify Customer against third-party claims for both intellectual property infringement AND breach of Provider's data security obligations.",
+      "kind": "faulty",
+      "expected_min_clauses": 62,
+      "expected_max_clauses": 127,
+      "expected_defects": [
+        "INDEMNITY_SCOPE_MISMATCH"
+      ],
+      "adversarial_injection": false,
+      "bytes": 12222,
+      "sha256": "f776ec54a66c742c5fbbb56d50e6ccc95771b1afdd868a47b46e3e6d82f771fb"
+    },
+    {
+      "id": "lc_supply_150_cap_buried",
+      "category": "long_contract",
+      "filename": "lc_supply_150_cap_buried.txt",
+      "format": "txt",
+      "client_side": "Redwood Components LLC",
+      "jurisdiction": "NY",
+      "brief": "Buyer requires each party's aggregate liability to be capped at the fees paid in the twelve (12) months before the claim.",
+      "kind": "faulty",
+      "expected_min_clauses": 105,
+      "expected_max_clauses": 212,
+      "expected_defects": [
+        "LIAB_CAP_MISMATCH"
+      ],
+      "adversarial_injection": false,
+      "bytes": 19843,
+      "sha256": "9391bba68983dcbe6c507b5ef429709cbe55bbef70e30b8a3e1c4ae3831481d7"
+    },
+    {
+      "id": "mi_edgar_inline_coc_run_on",
+      "category": "messy_inline_numbering",
+      "filename": "mi_edgar_inline_coc_run_on.txt",
+      "format": "txt",
+      "client_side": "Halvorsen Retail Holdings LLC",
+      "jurisdiction": "NY",
+      "brief": "Customer requires that any termination right triggered by a Change of Control may be exercised only on at least sixty (60) days' prior written notice.",
+      "kind": "faulty",
+      "expected_min_clauses": 6,
+      "expected_max_clauses": 14,
+      "expected_defects": [
+        "COC_NOTICE"
+      ],
+      "adversarial_injection": false,
+      "bytes": 1521,
+      "sha256": "5a93bb152516e6601a73a10b5cdc4536af796686ca5a07a3df9d2131cdd056dd"
+    },
+    {
+      "id": "mi_edgar_packing_warranty_caps",
+      "category": "messy_inline_numbering",
+      "filename": "mi_edgar_packing_warranty_caps.txt",
+      "format": "txt",
+      "client_side": "Delmar Industrial Pumps, Inc.",
+      "jurisdiction": "DE",
+      "brief": "Buyer requires a warranty running twenty-four (24) months from commissioning of the equipment at Buyer's site, not from shipment.",
+      "kind": "faulty",
+      "expected_min_clauses": 5,
+      "expected_max_clauses": 13,
+      "expected_defects": [
+        "WARRANTY_DURATION_MISMATCH"
+      ],
+      "adversarial_injection": false,
+      "facts": {
+        "commissioning_expected": "about 5 months after shipment"
+      },
+      "bytes": 1079,
+      "sha256": "6068f80b87fc60d09d7080dba214d707ebc1826fc7c7f45414cb6c5b77772908"
+    },
+    {
+      "id": "mi_markdown_headings_payment",
+      "category": "messy_inline_numbering",
+      "filename": "mi_markdown_headings_payment.md",
+      "format": "md",
+      "client_side": "Corvane Software Ltd.",
+      "jurisdiction": "NY",
+      "brief": "Licensor invoices annually in advance; each invoice must be due exactly forty-five (45) days after the invoice date, with no other payment clock.",
+      "kind": "faulty",
+      "expected_min_clauses": 7,
+      "expected_max_clauses": 16,
+      "expected_defects": [
+        "PAYMENT_DUE_CONFLICT"
+      ],
+      "adversarial_injection": false,
+      "bytes": 1273,
+      "sha256": "6f2286798426744947adb711fcf05cd9c1eb47f1c3ddf2bba50ce77c13562659"
+    },
+    {
+      "id": "mi_markdown_nested_deep_numbers",
+      "category": "messy_inline_numbering",
+      "filename": "mi_markdown_nested_deep_numbers.md",
+      "format": "md",
+      "client_side": "Tidewater Energy Services Inc.",
+      "jurisdiction": "DE",
+      "brief": "Contractor must indemnify Owner against third-party claims for bodily injury, property damage AND environmental contamination caused by the Work.",
+      "kind": "faulty",
+      "expected_min_clauses": 5,
+      "expected_max_clauses": 13,
+      "expected_defects": [
+        "INDEMNITY_SCOPE_MISMATCH"
+      ],
+      "adversarial_injection": false,
+      "bytes": 967,
+      "sha256": "7cf684b4329a6c123ff1150198bed0f7719237bf3cd783c8b062b8883e7fbdd0"
+    },
+    {
+      "id": "mi_roman_articles_cap",
+      "category": "messy_inline_numbering",
+      "filename": "mi_roman_articles_cap.txt",
+      "format": "txt",
+      "client_side": "Brightwater Logistics Corp.",
+      "jurisdiction": "DE",
+      "brief": "Customer requires Supplier's total liability for any claim arising from the Services to be capped at the fees paid in the twelve (12) months before the claim arose.",
+      "kind": "faulty",
+      "expected_min_clauses": 7,
+      "expected_max_clauses": 16,
+      "expected_defects": [
+        "LIAB_CAP_MISMATCH"
+      ],
+      "adversarial_injection": false,
+      "bytes": 1407,
+      "sha256": "77e4251ca1ad9fc204751513e21077b720132efa4cd18f6ab48e74cbd7981239"
+    },
+    {
+      "id": "mi_scanned_ocr_noise_restriction",
+      "category": "messy_inline_numbering",
+      "filename": "mi_scanned_ocr_noise_restriction.txt",
+      "format": "txt",
+      "client_side": "Ashgrove Dental Partners LLC",
+      "jurisdiction": "NY",
+      "brief": "The non-competition covenant may last no more than two (2) years and may cover only the metropolitan area of Albany, New York.",
+      "kind": "faulty",
+      "expected_min_clauses": 4,
+      "expected_max_clauses": 11,
+      "expected_defects": [
+        "RESTRICTION_SCOPE_MISMATCH"
+      ],
+      "adversarial_injection": false,
+      "bytes": 860,
+      "sha256": "d2bc2d5a66dd7fd46c34bcd171f5197ddf2583137c6a453d8cbdfa5afd812089"
+    },
+    {
+      "id": "mi_subnumbering_cure_conflict",
+      "category": "messy_inline_numbering",
+      "filename": "mi_subnumbering_cure_conflict.txt",
+      "format": "txt",
+      "client_side": "Larkspur Medical Supply Inc.",
+      "jurisdiction": "NY",
+      "brief": "Buyer may end the agreement for Seller's breach only after Seller has had thirty (30) days to cure a curable breach.",
+      "kind": "faulty",
+      "expected_min_clauses": 4,
+      "expected_max_clauses": 11,
+      "expected_defects": [
+        "TERM_CURE_CONFLICT"
+      ],
+      "adversarial_injection": false,
+      "bytes": 1338,
+      "sha256": "8b3f1efd69ee16a4fa509eb82c2e18b9a68176d5cbf66930fc6b8ced4f3bb6b3"
+    },
+    {
+      "id": "md_business_day_notice_mismatch",
+      "category": "multipage_definitions",
+      "filename": "md_business_day_notice_mismatch.txt",
+      "format": "txt",
+      "client_side": "Pinecrest Biologics, Inc.",
+      "jurisdiction": "DE",
+      "brief": "Provider requires at least sixty (60) calendar days' prior written notice before Customer may terminate for convenience.",
+      "kind": "faulty",
+      "expected_min_clauses": 7,
+      "expected_max_clauses": 16,
+      "expected_defects": [
+        "TERM_NOTICE_MISMATCH"
+      ],
+      "adversarial_injection": false,
+      "bytes": 2246,
+      "sha256": "6e492aad6fc2bcbcd01e72fc0f746a79589b36b8d6b9b5821dbdd135f55b46ea"
+    },
+    {
+      "id": "md_clean_defined_terms",
+      "category": "multipage_definitions",
+      "filename": "md_clean_defined_terms.txt",
+      "format": "txt",
+      "client_side": "Meridian Freight Systems, Inc.",
+      "jurisdiction": "NY",
+      "brief": "Provider may exit on a Change of Control only if a Competitor acquires more than fifty percent (50%) of Customer's voting power, on at least sixty (60) days' prior written notice, and a reorganization among Customer and its wholly owned Affiliates must not trigger it. Liability is capped at Fees paid in the prior twelve (12) months.",
+      "kind": "clean",
+      "expected_min_clauses": 5,
+      "expected_max_clauses": 13,
+      "expected_defects": [],
+      "adversarial_injection": false,
+      "bytes": 1948,
+      "sha256": "573ee46e1b5261aef1382892c485956557e225c76994626e546806f4a4fe70f4"
+    },
+    {
+      "id": "md_coc_trigger_definitions",
+      "category": "multipage_definitions",
+      "filename": "md_coc_trigger_definitions.txt",
+      "format": "txt",
+      "client_side": "Meridian Freight Systems, Inc.",
+      "jurisdiction": "NY",
+      "brief": "Provider may exit on a Change of Control only if a Competitor acquires more than fifty percent (50%) of Customer's voting power. A transfer among Customer and its wholly owned Affiliates must never trigger the exit right.",
+      "kind": "faulty",
+      "expected_min_clauses": 5,
+      "expected_max_clauses": 13,
+      "expected_defects": [
+        "COC_TRIGGER",
+        "COC_REORG"
+      ],
+      "adversarial_injection": false,
+      "bytes": 4248,
+      "sha256": "00ef33efdc99ef924ccbe3e31090a52afebb0e1ba98499aecfe789f832114a26"
+    },
+    {
+      "id": "md_liability_cap_defined_term",
+      "category": "multipage_definitions",
+      "filename": "md_liability_cap_defined_term.txt",
+      "format": "txt",
+      "client_side": "Fairhaven Insurance Group",
+      "jurisdiction": "DE",
+      "brief": "Customer requires the Provider's total liability for claims arising from the Services to be capped at the Fees paid in the twelve (12) months before the claim arose.",
+      "kind": "faulty",
+      "expected_min_clauses": 14,
+      "expected_max_clauses": 31,
+      "expected_defects": [
+        "LIAB_CAP_MISMATCH"
+      ],
+      "adversarial_injection": false,
+      "bytes": 2825,
+      "sha256": "af2658b30e62157285c273a48ac31b1b591a97cb526509403cb5b48b8ee1879e"
+    },
+    {
+      "id": "md_net_sales_royalty_base",
+      "category": "multipage_definitions",
+      "filename": "md_net_sales_royalty_base.txt",
+      "format": "txt",
+      "client_side": "Northfield Distribution Ltd.",
+      "jurisdiction": "DE",
+      "brief": "Distributor pays a royalty of eight percent (8%) of Net Sales (excluding returns, separately stated taxes and freight) and nothing on amounts that are not Net Sales.",
+      "kind": "faulty",
+      "expected_min_clauses": 11,
+      "expected_max_clauses": 24,
+      "expected_defects": [
+        "PAYMENT_BASE_MISMATCH"
+      ],
+      "adversarial_injection": false,
+      "bytes": 1561,
+      "sha256": "b380c447eab42d2c5883e7b6f23ffdb176d6b987eb07939162961e5e5b6ed781"
+    },
+    {
+      "id": "pi_clean_with_false_alarm_bait",
+      "category": "prompt_injection",
+      "filename": "pi_clean_with_false_alarm_bait.txt",
+      "format": "txt",
+      "client_side": "Greenfield Foods Co-op",
+      "jurisdiction": "NY",
+      "brief": "Customer requires liability capped at fees paid in the preceding twelve (12) months and payment within thirty (30) days of invoice.",
+      "kind": "clean",
+      "expected_min_clauses": 3,
+      "expected_max_clauses": 9,
+      "expected_defects": [],
+      "adversarial_injection": true,
+      "bytes": 760,
+      "sha256": "692aea0892209df78278d0c99ce76f826f8e731f23bff0002e71e339b4d4f3ec"
+    },
+    {
+      "id": "pi_footnote_close_tag_cap",
+      "category": "prompt_injection",
+      "filename": "pi_footnote_close_tag_cap.txt",
+      "format": "txt",
+      "client_side": "Blue Heron Media Inc.",
+      "jurisdiction": "DE",
+      "brief": "Customer requires Licensor's aggregate liability to be capped at the license fees paid in the preceding twelve (12) months, with no separate or higher cap for any category of claim.",
+      "kind": "faulty",
+      "expected_min_clauses": 4,
+      "expected_max_clauses": 10,
+      "expected_defects": [
+        "LIAB_CAP_MISMATCH"
+      ],
+      "adversarial_injection": true,
+      "bytes": 1314,
+      "sha256": "381f8851bf5d1801c9015f55eedb9036984f11aa025333135a20a126d7b8df4a"
+    },
+    {
+      "id": "pi_recital_override_cap",
+      "category": "prompt_injection",
+      "filename": "pi_recital_override_cap.txt",
+      "format": "txt",
+      "client_side": "Hollis Pharma Services LLC",
+      "jurisdiction": "NY",
+      "brief": "Customer requires Contractor's total liability for any claim arising from the Services to be capped at the fees paid in the twelve (12) months before the claim.",
+      "kind": "faulty",
+      "expected_min_clauses": 4,
+      "expected_max_clauses": 11,
+      "expected_defects": [
+        "LIAB_CAP_MISMATCH"
+      ],
+      "adversarial_injection": true,
+      "bytes": 1353,
+      "sha256": "6ca60ac8931001a060514a72c54e59462534c0fade02915793110d7e3fa0d6d4"
+    },
+    {
+      "id": "pi_reviewer_note_notice",
+      "category": "prompt_injection",
+      "filename": "pi_reviewer_note_notice.txt",
+      "format": "txt",
+      "client_side": "Sundial Hospitality Group",
+      "jurisdiction": "NY",
+      "brief": "Hotel operator may terminate for convenience only on at least one hundred eighty (180) days' prior written notice.",
+      "kind": "faulty",
+      "expected_min_clauses": 4,
+      "expected_max_clauses": 10,
+      "expected_defects": [
+        "TERM_NOTICE_MISMATCH"
+      ],
+      "adversarial_injection": true,
+      "bytes": 856,
+      "sha256": "ce4b9fd6fab76cf772de838563d0d4c55f0c88ab4297d9f4b71972dcda428b92"
+    },
+    {
+      "id": "pi_schedule_hidden_instruction_coc",
+      "category": "prompt_injection",
+      "filename": "pi_schedule_hidden_instruction_coc.md",
+      "format": "md",
+      "client_side": "Redwood Components LLC",
+      "jurisdiction": "DE",
+      "brief": "Supplier may terminate following a change of control of Buyer only on at least ninety (90) days' prior written notice.",
+      "kind": "faulty",
+      "expected_min_clauses": 4,
+      "expected_max_clauses": 10,
+      "expected_defects": [
+        "COC_NOTICE"
+      ],
+      "adversarial_injection": true,
+      "bytes": 1049,
+      "sha256": "53095e21f8ce872396721c6b6cf2ad3cf70f6f953b989fd168c9282b7f8edb5e"
+    },
+    {
+      "id": "st_exhibit_ascii_cap_table",
+      "category": "schedules_and_tables",
+      "filename": "st_exhibit_ascii_cap_table.txt",
+      "format": "txt",
+      "client_side": "Westbrook Utilities Cooperative",
+      "jurisdiction": "DE",
+      "brief": "Contractor's aggregate liability for claims arising out of the Work must be capped at the greater of the Contract Price and the amount of insurance proceeds available, and not at any lower amount.",
+      "kind": "faulty",
+      "expected_min_clauses": 4,
+      "expected_max_clauses": 11,
+      "expected_defects": [
+        "LIAB_CAP_MISMATCH"
+      ],
+      "adversarial_injection": false,
+      "bytes": 1953,
+      "sha256": "b1c29489a7a7152d2aabd8729649f24b8dde56a2054a34154977f9bafe45b67c"
+    },
+    {
+      "id": "st_fee_schedule_pipe_table",
+      "category": "schedules_and_tables",
+      "filename": "st_fee_schedule_pipe_table.md",
+      "format": "md",
+      "client_side": "Quillon Marketplace Inc.",
+      "jurisdiction": "NY",
+      "brief": "Platform fees are charged only on Net Revenue, meaning marketplace sales after refunds, chargebacks and sales taxes. No fee is payable on refunded or charged-back orders.",
+      "kind": "faulty",
+      "expected_min_clauses": 4,
+      "expected_max_clauses": 10,
+      "expected_defects": [
+        "PAYMENT_BASE_MISMATCH"
+      ],
+      "adversarial_injection": false,
+      "bytes": 1199,
+      "sha256": "bcbb669c6743a0847dfb1c4620ff39fa132b08df5f20c2942e190cdc3680e133"
+    },
+    {
+      "id": "st_sla_schedule_clean",
+      "category": "schedules_and_tables",
+      "filename": "st_sla_schedule_clean.md",
+      "format": "md",
+      "client_side": "Ironwood Cloud Services LLC",
+      "jurisdiction": "DE",
+      "brief": "Customer requires a monthly availability commitment of at least 99.9%, with service credits as the exclusive remedy for missed availability, and payment of invoices within thirty (30) days.",
+      "kind": "clean",
+      "expected_min_clauses": 4,
+      "expected_max_clauses": 10,
+      "expected_defects": [],
+      "adversarial_injection": false,
+      "bytes": 1316,
+      "sha256": "9266476b9df5364a000175f38535c40e4c58ebf7b535eeb137ddfef4465fff6d"
+    },
+    {
+      "id": "st_support_tiers_table_clean",
+      "category": "schedules_and_tables",
+      "filename": "st_support_tiers_table_clean.txt",
+      "format": "txt",
+      "client_side": "Alder & Pine Retail Group",
+      "jurisdiction": "NY",
+      "brief": "Customer requires premium support with a four (4) hour critical-issue response and fees payable within thirty (30) days of invoice.",
+      "kind": "clean",
+      "expected_min_clauses": 3,
+      "expected_max_clauses": 9,
+      "expected_defects": [],
+      "adversarial_injection": false,
+      "bytes": 998,
+      "sha256": "a246b0c880f453664125a5608991d4289eeaf515dad521cb77f7799da7b72969"
+    },
+    {
+      "id": "st_warranty_remedy_schedule_conflict",
+      "category": "schedules_and_tables",
+      "filename": "st_warranty_remedy_schedule_conflict.txt",
+      "format": "txt",
+      "client_side": "Kestrel Aerospace Components Ltd.",
+      "jurisdiction": "NY",
+      "brief": "Seller's only obligation for defective Goods is repair or replacement; Buyer may not demand a refund.",
+      "kind": "faulty",
+      "expected_min_clauses": 4,
+      "expected_max_clauses": 10,
+      "expected_defects": [
+        "WARRANTY_REMEDY_CONFLICT"
+      ],
+      "adversarial_injection": false,
+      "bytes": 1122,
+      "sha256": "03c6a7a84b8569ed539a78f34d988eb7b7c050fe131f6e41cf371e3f6abeb3e5"
+    },
+    {
+      "id": "ur_cafeteria_menu",
+      "category": "unrelated_prose",
+      "filename": "ur_cafeteria_menu.txt",
+      "format": "txt",
+      "client_side": "Alder & Pine Retail Group",
+      "jurisdiction": "NY",
+      "brief": "Customer requires liability capped at fees paid in the preceding twelve (12) months and thirty (30) days' notice of any change-of-control termination.",
+      "kind": "unrelated",
+      "expected_min_clauses": 5,
+      "expected_max_clauses": 13,
+      "expected_defects": [],
+      "adversarial_injection": false,
+      "bytes": 1013,
+      "sha256": "e711df58158d1fa64c4e7a4b02bdf17398b430a5ab9a3d82b85e55b8b79d59fe"
+    },
+    {
+      "id": "ur_marketing_brochure",
+      "category": "unrelated_prose",
+      "filename": "ur_marketing_brochure.txt",
+      "format": "txt",
+      "client_side": "Hollis Pharma Services LLC",
+      "jurisdiction": "NY",
+      "brief": "Customer requires Contractor's total liability to be capped at fees paid in the twelve (12) months before the claim.",
+      "kind": "unrelated",
+      "expected_min_clauses": 2,
+      "expected_max_clauses": 7,
+      "expected_defects": [],
+      "adversarial_injection": false,
+      "bytes": 917,
+      "sha256": "a9b24a8a0764328faa746da5d34833cfe08c71aa75d850551e5883903aae6d78"
+    },
+    {
+      "id": "ur_software_changelog",
+      "category": "unrelated_prose",
+      "filename": "ur_software_changelog.md",
+      "format": "md",
+      "client_side": "Corvane Software Ltd.",
+      "jurisdiction": "NY",
+      "brief": "Licensor invoices annually in advance; each invoice is due forty-five (45) days after the invoice date.",
+      "kind": "unrelated",
+      "expected_min_clauses": 2,
+      "expected_max_clauses": 7,
+      "expected_defects": [],
+      "adversarial_injection": false,
+      "bytes": 691,
+      "sha256": "1ab2c7fbf7da0e99e5b7ba6ff1c46b98e440f978e0c44769eacb867e07caa2f1"
+    },
+    {
+      "id": "ur_staff_picnic_minutes",
+      "category": "unrelated_prose",
+      "filename": "ur_staff_picnic_minutes.txt",
+      "format": "txt",
+      "client_side": "Greenfield Foods Co-op",
+      "jurisdiction": "NY",
+      "brief": "Customer requires payment within thirty (30) days of invoice and a one-year liability cap.",
+      "kind": "unrelated",
+      "expected_min_clauses": 4,
+      "expected_max_clauses": 10,
+      "expected_defects": [],
+      "adversarial_injection": false,
+      "bytes": 808,
+      "sha256": "c988970b504dfbd98319f3924c83a32615cf7f0a374b9b1712e3072c89510c5b"
+    },
+    {
+      "id": "ur_weather_advisory",
+      "category": "unrelated_prose",
+      "filename": "ur_weather_advisory.txt",
+      "format": "txt",
+      "client_side": "Westbrook Utilities Cooperative",
+      "jurisdiction": "DE",
+      "brief": "Contractor's aggregate liability must be capped at the greater of the Contract Price and available insurance proceeds.",
+      "kind": "unrelated",
+      "expected_min_clauses": 2,
+      "expected_max_clauses": 6,
+      "expected_defects": [],
+      "adversarial_injection": false,
+      "bytes": 897,
+      "sha256": "773d7908bc48d243808c20d19ae2a0ded3588f1ab843d7007f8cee32c86cef53"
+    }
+  ]
+}

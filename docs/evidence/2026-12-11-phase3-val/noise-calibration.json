@@ -1,0 +1,10 @@
+{
+  "source": "baseline val run b129dbd, applicability stage: 3 independent samples per rule x clause question",
+  "statistic": "|p_i - p_j| over sample pairs of the same question, labels assessable and not_applicable",
+  "n": 82950,
+  "p90": 0.04,
+  "p99": 0.1,
+  "p999": 0.16,
+  "max": 0.31,
+  "measured_on": "2026-12-11"
+}

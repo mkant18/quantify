@@ -1,0 +1,395 @@
+{
+ "lost_tp": [
+  {
+   "id": "B-0080",
+   "rule": "UCC_REMEDY_NOT_EXCLUSIVE",
+   "clause": "c1",
+   "candidate_stage": "gate_not_applicable",
+   "cause": "gate not_applicable/not_applicable/not_applicable(base assessable/assessable/assessable)"
+  },
+  {
+   "id": "A-1002",
+   "rule": "COC_REORG",
+   "clause": "c2",
+   "candidate_stage": "grounding",
+   "cause": "loc [[\"c2\",0.46],[\"c2\",0.52],[\"c2\",0.46]] (base [[\"c2\",0.63]]) SHIFT"
+  },
+  {
+   "id": "A-2026",
+   "rule": "PAYMENT_DUE_CONFLICT",
+   "clause": "c2",
+   "candidate_stage": "grounding",
+   "cause": "loc [[\"missing_protection\",0.44],[\"missing_protection\",0.46],[\"missing_protection\",0.46]] (base [[\"missing_protection\",0.52]]) SHIFT"
+  },
+  {
+   "id": "B-0112",
+   "rule": "TERM_CURE_CONFLICT",
+   "clause": "c2",
+   "candidate_stage": "defect_noul",
+   "cause": "noul 0.33 (base 0.76) SHIFT"
+  },
+  {
+   "id": "A-3010",
+   "rule": "COC_TRANSITION",
+   "clause": "c1",
+   "candidate_stage": "grounding",
+   "cause": "loc [[\"c1\",0.42],[\"c1\",0.46],[\"c1\",0.43]] (base [[\"c1\",0.52]]) SHIFT"
+  },
+  {
+   "id": "B-0205",
+   "rule": "INDEMNITY_SCOPE_MISMATCH",
+   "clause": "c1",
+   "candidate_stage": "select_prune",
+   "cause": "select_prune"
+  },
+  {
+   "id": "A-3033",
+   "rule": "UCC_MERCHANTABILITY_LANGUAGE",
+   "clause": "c1",
+   "candidate_stage": "grounding",
+   "cause": "loc [[\"c1\",0.5],[\"missing_protection\",0.49],[\"missing_protection\",0.61]] (base [[\"missing_protection\",0.69]]) AGG"
+  },
+  {
+   "id": "A-4025",
+   "rule": "CONF_IP_SURVIVAL_CONFLICT",
+   "clause": "c2",
+   "candidate_stage": "grounding",
+   "cause": "loc [[\"c2\",0.4],[\"c2\",0.47],[\"c2\",0.43]] (base [[\"c1\",0.56]]) SHIFT"
+  },
+  {
+   "id": "B-0244",
+   "rule": "LIAB_CARVEOUT_CONFLICT",
+   "clause": "c2",
+   "candidate_stage": "defect_noul",
+   "cause": "noul 0.55,0.43,0.42 (base 0.72) AGG"
+  },
+  {
+   "id": "B-0290",
+   "rule": "TERM_CURE_CONFLICT",
+   "clause": "c2",
+   "candidate_stage": "defect_noul",
+   "cause": "noul 0.48,0.5,0.43 (base 0.53) SHIFT"
+  },
+  {
+   "id": "B-0302",
+   "rule": "RESTRICTION_EXCEPTION_CONFLICT",
+   "clause": "c2",
+   "candidate_stage": "grounding",
+   "cause": "loc [[\"c1\",0.53],[\"c1\",0.47],[\"c1\",0.46]] (base [[\"c1\",0.52]]) AGG"
+  },
+  {
+   "id": "B-t07F-004",
+   "rule": "UCC_REMEDY_NOT_EXCLUSIVE",
+   "clause": "c2",
+   "candidate_stage": "gate_not_applicable",
+   "cause": "gate not_applicable/not_applicable/not_applicable(base not_applicable/assessable/assessable)"
+  },
+  {
+   "id": "B-t07F-012",
+   "rule": "UCC_REMEDY_NOT_EXCLUSIVE",
+   "clause": "c2",
+   "candidate_stage": "gate_unresolved",
+   "cause": "gate not_applicable/not_applicable/not_applicable(base assessable/assessable/assessable)"
+  },
+  {
+   "id": "A-h08T-033",
+   "rule": "CONF_IP_SURVIVAL_CONFLICT",
+   "clause": "c4",
+   "candidate_stage": "gate_not_applicable",
+   "cause": "gate not_applicable/not_applicable/not_applicable(base assessable/assessable/assessable)"
+  },
+  {
+   "id": "B09-005",
+   "rule": "INDEMNITY_SCOPE_MISMATCH",
+   "clause": "c1",
+   "candidate_stage": "select_prune",
+   "cause": "select_prune"
+  },
+  {
+   "id": "A-h09T-037",
+   "rule": "UCC_MERCHANTABILITY_LANGUAGE",
+   "clause": "c2",
+   "candidate_stage": "grounding",
+   "cause": "loc [[\"c2\",0.49],[\"missing_protection\",0.53],[\"c2\",0.61]] (base [[\"missing_protection\",0.77]]) SHIFT"
+  },
+  {
+   "id": "A-h10T-022",
+   "rule": "COC_TRANSITION",
+   "clause": "c2",
+   "candidate_stage": "select_pick",
+   "cause": "select_pick"
+  },
+  {
+   "id": "B11-015",
+   "rule": "UCC_LIMITATIONS_PERIOD",
+   "clause": "c1",
+   "candidate_stage": "reason",
+   "cause": "reason [[\"unsubstantiated\",0.58],[\"rule_reason\",0.59],[\"unsubstantiated\",0.51]] (base [[\"rule_reason\",0.66]]) SHIFT"
+  },
+  {
+   "id": "A-h11T-010",
+   "rule": "COC_TRANSITION",
+   "clause": "c2",
+   "candidate_stage": "grounding",
+   "cause": "loc [[\"c2\",0.46],[\"c2\",0.45],[\"missing_protection\",0.41]] (base [[\"c2\",0.5]]) SHIFT"
+  },
+  {
+   "id": "A-h11T-007",
+   "rule": "COC_REORG",
+   "clause": "c1",
+   "candidate_stage": "defect_noul",
+   "cause": "noul 0.51,0.48,0.49 (base 0.6) AGG"
+  }
+ ],
+ "gained_tp": [
+  {
+   "id": "B-0004",
+   "rule": "LIAB_CAP_MISMATCH",
+   "from": "reason"
+  },
+  {
+   "id": "A-0003",
+   "rule": "COC_REORG",
+   "from": "dedupe"
+  },
+  {
+   "id": "A-h07T-002",
+   "rule": "COC_DISCRETION",
+   "from": "gate_not_applicable"
+  },
+  {
+   "id": "A-h07T-009",
+   "rule": "COC_DISCRETION",
+   "from": "gate_not_applicable"
+  },
+  {
+   "id": "A-h07T-008",
+   "rule": "COC_NOTICE",
+   "from": "reason"
+  },
+  {
+   "id": "A-h08T-012",
+   "rule": "PAYMENT_DUE_CONFLICT",
+   "from": "grounding"
+  },
+  {
+   "id": "B09-033",
+   "rule": "INDEMNITY_CONTROL_CONFLICT",
+   "from": "defect_noul"
+  },
+  {
+   "id": "B10-014",
+   "rule": "DISPUTE_FORUM_CONFLICT",
+   "from": "grounding"
+  },
+  {
+   "id": "A-h10T-023",
+   "rule": "COC_NOTICE",
+   "from": "reason"
+  },
+  {
+   "id": "B11-037",
+   "rule": "DISPUTE_FORUM_CONFLICT",
+   "from": "grounding"
+  },
+  {
+   "id": "A-h11T-003",
+   "rule": "COC_TRANSITION",
+   "from": "reason"
+  },
+  {
+   "id": "A-h12T-004",
+   "rule": "CONF_IP_RIGHTS_MISMATCH",
+   "from": "reason"
+  }
+ ],
+ "new_fp": [
+  {
+   "id": "A-0014",
+   "rule": "COC_TRIGGER",
+   "from": "gate_unresolved"
+  },
+  {
+   "id": "B-0004",
+   "rule": "RESTRICTION_EXCEPTION_CONFLICT",
+   "from": "reason"
+  },
+  {
+   "id": "A-0003",
+   "rule": "RESTRICTION_EXCEPTION_CONFLICT",
+   "from": "gate_not_applicable"
+  },
+  {
+   "id": "A-1027",
+   "rule": "COC_DISCRETION",
+   "from": "select_pick"
+  },
+  {
+   "id": "A-2020",
+   "rule": "COC_TRIGGER",
+   "from": "defect_noul"
+  },
+  {
+   "id": "B-0205",
+   "rule": "PAYMENT_BASE_MISMATCH",
+   "from": "reason"
+  },
+  {
+   "id": "A-4028",
+   "rule": "RESTRICTION_SCOPE_MISMATCH",
+   "from": "defect_noul"
+  },
+  {
+   "id": "B-0247",
+   "rule": "LIAB_CAP_MISMATCH",
+   "from": "grounding"
+  },
+  {
+   "id": "B-0277",
+   "rule": "UCC_REMEDY_NOT_EXCLUSIVE",
+   "from": "gate_unresolved"
+  },
+  {
+   "id": "B-0315",
+   "rule": "RESTRICTION_SCOPE_MISMATCH",
+   "from": "select_pick"
+  },
+  {
+   "id": "A-6052",
+   "rule": "RESTRICTION_SCOPE_MISMATCH",
+   "from": "reason"
+  },
+  {
+   "id": "A-h08T-029",
+   "rule": "RESTRICTION_SCOPE_MISMATCH",
+   "from": "gate_not_applicable"
+  },
+  {
+   "id": "A-h08T-033",
+   "rule": "RESTRICTION_EXCEPTION_CONFLICT",
+   "from": "reason"
+  },
+  {
+   "id": "B09-005",
+   "rule": "PAYMENT_BASE_MISMATCH",
+   "from": "select_pick"
+  },
+  {
+   "id": "B10-031",
+   "rule": "DISPUTE_FORUM_CONFLICT",
+   "from": "dedupe"
+  },
+  {
+   "id": "A-h10T-023",
+   "rule": "COC_TRIGGER",
+   "from": "select_pick"
+  },
+  {
+   "id": "B12-016",
+   "rule": "RESTRICTION_EXCEPTION_CONFLICT",
+   "from": "dedupe"
+  },
+  {
+   "id": "A-h12T-001",
+   "rule": "RESTRICTION_EXCEPTION_CONFLICT",
+   "from": "reason"
+  },
+  {
+   "id": "A-h12T-003",
+   "rule": "RESTRICTION_EXCEPTION_CONFLICT",
+   "from": "reason"
+  },
+  {
+   "id": "A-h12T-012",
+   "rule": "RESTRICTION_EXCEPTION_CONFLICT",
+   "from": "reason"
+  }
+ ],
+ "removed_fp": [
+  {
+   "id": "B-0004",
+   "rule": "LIAB_CAP_MISMATCH",
+   "to": "reason"
+  },
+  {
+   "id": "A-1027",
+   "rule": "COC_TRIGGER",
+   "to": "gate_unresolved"
+  },
+  {
+   "id": "B-0031",
+   "rule": "LIAB_CARVEOUT_CONFLICT",
+   "to": "defect_noul"
+  },
+  {
+   "id": "A-2003",
+   "rule": "COC_REORG",
+   "to": "defect_noul"
+  },
+  {
+   "id": "A-3001",
+   "rule": "COC_REORG",
+   "to": "defect_noul"
+  },
+  {
+   "id": "A-3004",
+   "rule": "COC_REORG",
+   "to": "defect_noul"
+  },
+  {
+   "id": "B-0241",
+   "rule": "UCC_REMEDY_NOT_EXCLUSIVE",
+   "to": "gate_unresolved"
+  },
+  {
+   "id": "B-0315",
+   "rule": "RESTRICTION_EXCEPTION_CONFLICT",
+   "to": "grounding"
+  },
+  {
+   "id": "A-6016",
+   "rule": "RESTRICTION_SCOPE_MISMATCH",
+   "to": "router_family"
+  },
+  {
+   "id": "B-0516",
+   "rule": "RESTRICTION_SCOPE_MISMATCH",
+   "to": "router_family"
+  },
+  {
+   "id": "A-h07T-002",
+   "rule": "COC_TRIGGER",
+   "to": "select_pick"
+  },
+  {
+   "id": "A-h07T-028",
+   "rule": "UCC_MERCHANTABILITY_LANGUAGE",
+   "to": "dedupe"
+  },
+  {
+   "id": "A-h08T-039",
+   "rule": "RESTRICTION_EXCEPTION_CONFLICT",
+   "to": "reason"
+  },
+  {
+   "id": "B09-019",
+   "rule": "RESTRICTION_EXCEPTION_CONFLICT",
+   "to": "select_pick"
+  },
+  {
+   "id": "B11-037",
+   "rule": "DISPUTE_FORUM_CONFLICT",
+   "to": "dedupe"
+  },
+  {
+   "id": "B11-037",
+   "rule": "DISPUTE_FORUM_MISMATCH",
+   "to": "select_pick"
+  },
+  {
+   "id": "B13-022",
+   "rule": "RESTRICTION_EXCEPTION_CONFLICT",
+   "to": "select_pick"
+  }
+ ]
+}

@@ -35,6 +35,7 @@ def test_reference_rank_keeps_alternatives_and_unknown_differences():
         ri.rank(rows, ri.LoadedIndex({}, vectors), np.zeros(1024))
 
 
+@pytest.mark.legacy_local
 def test_reranker_uses_independent_evidence_and_abstains_on_truncation(monkeypatch):
     class Model:
         def pair_lengths(self, query, docs):
@@ -66,6 +67,7 @@ def test_browser_parts_share_bounded_work():
         assert seen == limit
 
 
+@pytest.mark.legacy_local
 def test_qwen_pair_keeps_comparisons_thresholds_and_actual_token_guard():
     class Model:
         device, dtype = "cpu", "float32"
@@ -97,6 +99,7 @@ def test_qwen_pair_keeps_comparisons_thresholds_and_actual_token_guard():
 
 
 
+@pytest.mark.legacy_local
 def test_qwen_joint_uses_one_exact_card_prompt_per_document_and_raw_margin():
     from pipeline.models import qwen_reranker_config as qc
     from pipeline.models.rerank import QwenReranker
@@ -169,112 +172,6 @@ def test_qwen_joint_uses_one_exact_card_prompt_per_document_and_raw_margin():
                       "device": "cpu", "dtype": "float32"}
 
 
-@pytest.mark.parametrize(("failure", "reason"), [
-    (None, None),
-    ("dependency", "reference_reranker_unavailable"),
-    ("nonfinite", "reference_reranker_invalid"),
-    ("deadline", "reference_reranker_time_limit"),
-])
-def test_qwen_joint_real_routes_keep_control_hit_and_fill_remaining_cases(monkeypatch, failure, reason):
-    from fastapi.testclient import TestClient
-    from api import main
-    from api.repo import PgRepo
-    from pipeline import spend
-    from pipeline.link import patterns
-    from pipeline.models import embed
-    from pipeline.models.interfaces import BackendUnavailable
-
-    class Local:
-        name = "qwen3-0.6b"
-
-        def embed(self, texts, kind="doc"):
-            return np.stack([unit(1.0) for _ in texts])
-
-    text = "0 1 2 3 4 5 6"
-    margins = [3e-9, 4e-9, 4e-9, 4e-9, 4e-9, -1.0]
-    loads = []
-
-    class JointModel:
-        device, dtype = "cpu", "float32"
-
-        def pair_inputs(self, query, docs, instruction):
-            assert query == text
-            return [[int(doc.rsplit(": ", 1)[-1])] for doc in docs]
-
-        def pair_logits(self, pairs):
-            ids = [p[0] for p in pairs]
-            if 2 in ids and failure == "dependency":
-                raise BackendUnavailable("structural simulation")
-            if 2 in ids and failure == "nonfinite":
-                return np.array([float("nan")] * len(ids))
-            if 1 in ids and failure == "deadline":
-                spend._RUN.get().started -= ri.RERANKER_DEADLINE_S + 1
-            return np.array([margins[i] for i in ids])
-
-    def load():
-        loads.append(True)
-        return JointModel()
-
-    monkeypatch.setattr(embed, "Local", Local)
-    monkeypatch.delenv("QUANTIFY_RETRIEVAL_POLICY", raising=False)
-    assert PgRepo(None, embedder=Local())._reference_policy == "frozen"
-    monkeypatch.setenv("QUANTIFY_RETRIEVAL_POLICY", "qwen_joint")
-    repo = PgRepo(None, embedder=Local())
-    assert PgRepo(None, embedder=Local())._reference_reranker is repo._reference_reranker
-    monkeypatch.setattr(repo._reference_reranker, "model", None)
-    monkeypatch.setattr(repo._reference_reranker, "_load", load)
-    records = [item(case, cid) for cid, case in enumerate(("a", "b", "b", "b", "c", "z"))]
-    records[-1]["embedding"] = unit(0.98).tolist()
-    for i, record in enumerate(records):
-        record.update({k: "fixture" for k in ("case_name", "court", "docket", "decision_date", "holding", "limitations")})
-        record["amounts"] = []
-        record["material_differences"] = str(i)
-    monkeypatch.setattr(repo, "_published_analogies", lambda: records)
-    monkeypatch.setattr(repo, "_classify_encoder", lambda text: {"label": "X", "score": 0.9})
-    monkeypatch.setattr(repo, "_estimates", lambda: {1: {}})
-    monkeypatch.setattr(repo, "spend_cap_reached", lambda: True)
-    monkeypatch.setattr(repo, "trace_context", lambda: {})
-    monkeypatch.setattr(patterns, "match", lambda *args, **kwargs: None)
-    vectors = np.array([[unit(s) for s in (composite, 0.8, 0.7, 0.7, 0.5)]
-                        for composite in (0.96, 0.85, 0.9, 0.9, 0.9, 0.98)])
-    monkeypatch.setattr(repo._reference_index, "get", lambda *args: ri.LoadedIndex({}, vectors))
-    monkeypatch.setattr(main, "_repo", repo)
-    with TestClient(main.app) as client:
-        for route in ("/score", "/analyze"):
-            response = client.post(route, json={"text": text})
-            assert response.status_code == 200
-            body = response.json()
-            result = body if route == "/score" else body["clauses"][0]
-            assert not result["matched"]
-            hits = result["precedents"]
-            assert hits[0]["retrieval_basis"] == "clause_embedding"
-            assert [(r["case_key"], r["clause_id"]) for r in hits] == (
-                [("z", 5), ("b", 2), ("c", 4)] if reason is None else [("z", 5)]
-            )
-            assert all(r["sources"] == records[r["clause_id"]]["sources"] for r in hits)
-            assert all(r["reference_clause"] == records[r["clause_id"]]["reference_clause"] for r in hits)
-            assert all(r["reranker_margin"] == 4e-9 for r in hits[1:])
-            assert all("reranker_evidence_gap" not in r and "reranker_logit" not in r for r in hits)
-            assert result["retrieval_status"] == {
-                "result": "found", "coverage": "partial" if reason else "complete", "reasons": [reason] if reason else [],
-            }
-            steps = body["trace"]["clauses"][0]["steps"]
-            timing = next(s for s in steps if s["step"] == "reference_reranker")
-            assert timing["activation"] == "yes_minus_no" and timing["ms"] >= 0
-            assert (timing["device"], timing["dtype"], timing["batch"]) == ("cpu", "float32", 2)
-            assert timing["pairs"] == 6 and timing["oversize_pairs"] == 0
-            assert timing["scored_pairs"] == (2 if failure in {"dependency", "nonfinite"} else 6)
-            assert timing["partial_reasons"] == ([reason] if reason else [])
-            candidates = next(s["rows"] for s in steps if s["step"] == "reviewed_reference_candidates")
-            by_id = {r["clause_id"]: r for r in candidates}
-            assert all(r["joint_prompt_tokens"] == 1 for r in candidates)
-            assert by_id[0]["qwen_joint_margin"] == 3e-9 and by_id[5]["qwen_joint_margin"] == -1.0
-            assert by_id[0]["accepted"] is (reason is None) and not by_id[5]["accepted"]
-            assert by_id[0]["support"] == 0.7 and by_id[0]["differences"] == 0.5
-            assert all("qwen_support" not in r and "qwen_gap" not in r for r in candidates)
-    assert loads == [True]
-
-
 def test_index_round_trip_checks_bytes_source_and_order(tmp_path, monkeypatch):
     from pipeline.models import embed
     class Local:
@@ -298,73 +195,6 @@ def test_index_round_trip_checks_bytes_source_and_order(tmp_path, monkeypatch):
         cache.get(path, sha, rows, "stale")
     with pytest.raises(FileExistsError):
         ri.build([a, b], Local(), path)
-
-
-@pytest.mark.parametrize("policy", ["simple", "bge", "qwen_pair"])
-def test_real_routes_return_multiple_reviewed_candidates_even_after_family_abstains(monkeypatch, policy):
-    from fastapi.testclient import TestClient
-    from api import main
-    from api.repo import PgRepo
-    from pipeline.models import embed
-    from pipeline.link import patterns
-
-    class Local:
-        name = "qwen3-0.6b"
-        def embed(self, texts, kind="doc"):
-            return np.stack([unit(1.0) for _ in texts])
-
-    monkeypatch.setattr(embed, "Local", Local)
-    monkeypatch.setenv("QUANTIFY_RETRIEVAL_POLICY", policy)
-    repo = PgRepo(None, embedder=Local())
-    records = [item("a", 1), item("a", 2), item("b", 3)]
-    records[0]["material_differences"] = "confounder"
-    if policy == "bge":
-        class CrossEncoder:
-            def pair_lengths(self, query, docs):
-                return [10] * len(docs)
-
-            def logits(self, query, docs):
-                return np.array([1.0 if "Issue:" in doc else 2.0 if doc == "confounder" else 0.0 for doc in docs])
-        repo._reference_reranker.model = CrossEncoder()
-    if policy == "qwen_pair":
-        class PairModel:
-            device, dtype = "cpu", "float32"
-
-            def pair_inputs(self, query, docs):
-                return [[1 if "Issue:" in doc else 2 if doc == "confounder" else 0] for doc in docs]
-
-            def pair_logits(self, pairs):
-                return np.array([seq[0] for seq in pairs])
-
-        monkeypatch.setattr(repo._reference_reranker, "model", PairModel())
-    for record in records:
-        record.update({k: "fixture" for k in ("case_name", "court", "docket", "decision_date", "holding", "limitations")})
-        record["amounts"] = []
-    monkeypatch.setattr(repo, "_published_analogies", lambda: records)
-    monkeypatch.setattr(repo, "_classify_encoder", lambda text: {"label": "Y", "score": 0.9})
-    monkeypatch.setattr(repo, "_estimates", lambda: {1: {}})
-    monkeypatch.setattr(repo, "spend_cap_reached", lambda: True)
-    monkeypatch.setattr(repo, "trace_context", lambda: {})
-    monkeypatch.setattr(patterns, "match", lambda *args, **kwargs: None)
-    vectors = np.array([[unit(s) for s in v] for v in
-                        ((0.9, 0.8, 0.6, 0.8, 0.8), (0.8, 0.7, 0.8, 0.9, 0.4), (0.7, 0.8, 0.8, 0.8, 0.5))])
-    monkeypatch.setattr(repo._reference_index, "get", lambda *args: ri.LoadedIndex({}, vectors))
-    monkeypatch.setattr(main, "_repo", repo)
-    with TestClient(main.app) as client:
-        for route in ("/score", "/analyze"):
-            response = client.post(route, json={"text": "0 1 2 3 4 5 6"})
-            assert response.status_code == 200
-            body = response.json()
-            result = body if route == "/score" else body["clauses"][0]
-            assert not result["matched"]
-            assert {(r["case_key"], r["clause_id"]) for r in result["precedents"]} == {("a", 2), ("b", 3)}
-            assert result["retrieval_status"] == {"result": "found", "coverage": "complete", "reasons": []}
-            steps = body["trace"]["clauses"][0]["steps"]
-            assert sum(s["step"] == "retrieval_status" for s in steps) == 1
-            if policy == "qwen_pair":
-                timing = next(s for s in steps if s["step"] == "reference_reranker")
-                assert timing["activation"] == "yes_minus_no" and timing["scored_pairs"] == 3
-                assert all(r["reranker_logit"] == 1 and r["reranker_evidence_gap"] == 1 for r in result["precedents"])
 
 
 def test_score_short_segments_skip_match_and_search_up_to_six_word_boundary(monkeypatch):
@@ -394,115 +224,236 @@ def test_score_short_segments_skip_match_and_search_up_to_six_word_boundary(monk
         assert calls == [("match", text), ("search", text)]
 
 
-@pytest.mark.parametrize("legacy", ["primary", "fallback"])
-@pytest.mark.parametrize("index_missing", [False, True])
-@pytest.mark.parametrize("policy", ["grounded", "span_relation"])
-def test_evidence_routes_send_only_vetted_hits(monkeypatch, legacy, index_missing, policy):
-    import json
+# ---- hosted-API-only runtime (Decision 48): policy, hosted precedent reranking, lock-free index cache ----
+def _fixture_records(n=3, cases=("a", "a", "b"), embed_score=0.9):
+    records = [item(cases[i % len(cases)] if n <= len(cases) else f"case{i}", i) for i in range(n)]
+    for i, record in enumerate(records):
+        record.update({k: "fixture" for k in ("case_name", "court", "docket", "decision_date", "holding", "limitations")})
+        record.update(amounts=[], text=f"reference clause {i}", embedding=unit(embed_score).tolist())
+    return records
 
+
+class FakeReranker:
+    model = "fake/rerank"
+
+    def __init__(self, scores=None, error=None):
+        self.scores, self.error, self.calls = scores, error, []
+
+    def score_with_meta(self, query, docs):
+        self.calls.append((query, list(docs)))
+        if self.error:
+            raise self.error
+        values = np.array(self.scores[:len(docs)] if self.scores else [0.1 * (i + 1) for i in range(len(docs))], dtype=np.float32)
+        top = np.sort(values)[::-1]
+        return {"scores": values, "margin": float(top[0] - top[1]) if len(top) > 1 else None}
+
+
+class FakeEmbedder:
+    def embed(self, texts, kind="doc"):
+        return np.stack([unit(1.0) for _ in texts])
+
+
+def test_default_policy_follows_key_and_retired_policies_fail_closed(monkeypatch):
+    from api.repo import PgRepo
+
+    monkeypatch.delenv("QUANTIFY_RETRIEVAL_POLICY", raising=False)
+    assert PgRepo(None)._reference_policy == "disabled"  # no key, no reranker: nothing hosted to call
+    assert PgRepo(None, reranker=FakeReranker())._reference_policy == "openrouter"
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
+    assert PgRepo(None)._reference_policy == "openrouter"
+    for value, expected in (("frozen", "disabled"), ("disabled", "disabled"), ("openrouter", "openrouter")):
+        monkeypatch.setenv("QUANTIFY_RETRIEVAL_POLICY", value)
+        assert PgRepo(None)._reference_policy == expected  # explicit env wins over the key-derived default
+    for retired in ("simple", "bge", "qwen_pair", "qwen_joint", "grounded", "span_relation", "grounded_constrained"):
+        monkeypatch.setenv("QUANTIFY_RETRIEVAL_POLICY", retired)
+        with pytest.raises(ValueError, match="Hosted-API-only runtime .*Decision 48.*Local-Only Edition"):
+            PgRepo(None)
+    monkeypatch.setenv("QUANTIFY_RETRIEVAL_POLICY", "nonsense")
+    with pytest.raises(ValueError, match="Unknown reference retrieval policy"):
+        PgRepo(None)
+
+
+def test_disabled_policy_keeps_deterministic_cosine_retrieval_one_hit_per_case(monkeypatch):
+    from api.repo import PgRepo
+
+    monkeypatch.setenv("QUANTIFY_RETRIEVAL_POLICY", "disabled")
+    reranker = FakeReranker()
+    repo = PgRepo(None, embedder=FakeEmbedder(), reranker=reranker)
+    monkeypatch.setattr(repo, "_published_analogies", lambda: _fixture_records())
+    out = repo.search_precedents("0 1 2 3 4 5 6", vec=unit(1.0), clause_type="X")
+    assert {r["case_key"] for r in out["precedents"]} == {"a", "b"}
+    assert all(r["retrieval_basis"] == "clause_embedding" for r in out["precedents"])
+    assert out["retrieval_status"] == {"result": "found", "coverage": "complete", "reasons": []}
+    assert reranker.calls == []  # disabled never calls the hosted reranker
+
+
+def test_openrouter_policy_reranks_instead_of_running_legacy_retrieval(monkeypatch):
     from fastapi.testclient import TestClient
-
     from api import main
     from api.repo import PgRepo
     from pipeline.link import patterns
-    from pipeline.models import embed, grounded_reference as gr, span_relation as sr
 
-    class Local:
-        name = "qwen3-0.6b"
+    monkeypatch.setenv("QUANTIFY_RETRIEVAL_POLICY", "openrouter")
+    reranker = FakeReranker(scores=[0.2, 0.9, 0.5])
+    repo = PgRepo(None, embedder=FakeEmbedder(), reranker=reranker)
+    monkeypatch.setattr(repo, "_published_analogies", lambda: _fixture_records())
 
-        def embed(self, texts, kind="doc"):
-            return np.stack([unit(1.0) for _ in texts])
+    def forbidden(*args, **kwargs):
+        raise AssertionError("legacy duplicate retrieval ran next to hosted reranking")
 
-    calls = []
-
-    class Model:
-        def reply(self, payload, deadline):
-            # Only supplied evidence fields, with no case IDs or endpoint metadata.
-            assert set(payload) == {"draft", "quote", "basis", "issue", "differences"}
-            assert payload["quote"] == [("Q1", "q")] and payload["issue"] == [("I1", "i")]
-            assert payload["basis"] == [("B1", "b")]
-            fixture = int(payload["differences"][0][1])
-            calls.append(fixture)
-            if fixture == 1:
-                result = [["C", ["D1"], ["Q1"]]] * 5
-            elif fixture == 2:
-                result = [["U"]] * 5
-            else:
-                result = [["S", ["D1"], ["Q1"]]] * 5
-            raw = json.dumps(result)
-            return (raw, raw), 40, None
-
-    class Native:
-        def reset_batch(self):
-            pass
-
-        def inspect(self, text):
-            return {"prompt_tokens": 400}, None
-
-        def extract(self, texts, *, deadline):
-            assert 1 <= len(texts) <= sr.cfg.BATCH
-            rows = []
-            for text in texts:
-                fixture = int(text.split("[M]\n")[1].split("\n[/M]")[0])
-                calls.append(fixture)
-                fields = {"D": "A placeholder draft has enough words for processing.",
-                          "Q": "q", "B": "b", "I": "i", "M": str(fixture)}
-                expected, offsets = sr.serialize(fields)
-                assert text == expected
-                raw = {prompt: [] for prompt in sr.cfg.NATIVE_PROMPTS.values()}
-                if fixture != 2:
-                    link = {}
-                    for side, field in (("head", "draft"), ("tail", "quote")):
-                        start, end = offsets[field]
-                        link[side] = {"start": start, "end": end, "text": text[start:end]}
-                    for facet in sr.cfg.FACETS:
-                        label = f"{'conflicts' if fixture == 1 else 'supports'}_{facet}"
-                        raw[sr.cfg.NATIVE_PROMPTS[label]].append(link)
-                rows.append(raw)
-            return rows
-
-    monkeypatch.setattr(embed, "Local", Local)
-    monkeypatch.setattr(gr, "GROUNDED_ASSESSOR", gr.GroundedAssessor(Model))
-    monkeypatch.setattr(sr, "SPAN_RELATION_ASSESSOR", sr.SpanRelationAssessor(lambda *a, **kw: Native()))
-    monkeypatch.setenv("QUANTIFY_RETRIEVAL_POLICY", policy)
-    repo = PgRepo(None, embedder=Local())
-    records = [item(case, cid) for cid, case in enumerate(("a", "b", "b", "b", "c", "d", "z", "z"))]
-    for i, record in enumerate(records):
-        record.update({k: "placeholder" for k in ("case_name", "court", "docket", "decision_date", "holding", "limitations")})
-        record.update(amounts=[], material_differences=str(i))
-    # Both legacy keys are eligible. One conflicts and the other is outside both lanes of the union.
-    legacy_hits = [repo._precedent_output(records[i], 0.8, "structural") for i in (1, 7)]
-    monkeypatch.setattr(repo, "_retrieve_precedents", lambda *a: (legacy_hits if legacy == "primary" else [], True, []))
-    monkeypatch.setattr(repo, "_retrieve_reviewed_mechanisms", lambda *a: (legacy_hits, True, []))
-    monkeypatch.setattr(repo, "_published_analogies", lambda: records)
-    monkeypatch.setattr(repo, "_classify_encoder", lambda text: {"label": "X", "score": 0.9})
+    monkeypatch.setattr(repo, "_retrieve_precedents", forbidden)
+    monkeypatch.setattr(repo, "_retrieve_reviewed_mechanisms", forbidden)
+    monkeypatch.setattr(repo, "_classify_encoder", lambda text: {"label": "X", "score": 0.9, "backend": "stub"})
     monkeypatch.setattr(repo, "_estimates", lambda: {1: {}})
-    monkeypatch.setattr(repo, "spend_cap_reached", lambda: True)
+    monkeypatch.setattr(repo, "_key_terms", lambda text: {"ok": False, "backend": "stub", "parties": [], "dates": [], "amounts": []})
+    monkeypatch.setattr(repo, "spend_cap_reached", lambda: False)
     monkeypatch.setattr(repo, "trace_context", lambda: {})
     monkeypatch.setattr(patterns, "match", lambda *args, **kwargs: None)
-    vectors = np.array([[unit(s) for s in (0.96 - i * 0.03, 0.8, 0.7, 0.7, 0.5)] for i in range(len(records))])
-
-    def index(*args):
-        if index_missing:
-            raise ValueError("reference_index_unconfigured")
-        return ri.LoadedIndex({}, vectors)
-
-    monkeypatch.setattr(repo._reference_index, "get", index)
     monkeypatch.setattr(main, "_repo", repo)
+    text = "0 1 2 3 4 5 6"
     with TestClient(main.app) as client:
         for route in ("/score", "/analyze"):
-            response = client.post(route, json={"text": "A placeholder draft has enough words for processing."})
+            response = client.post(route, json={"text": text})
             assert response.status_code == 200
-            body = response.json()
-            result = body if route == "/score" else body["clauses"][0]
-            assert not result["matched"]
+            result = response.json()
+            result = result if route == "/score" else result["clauses"][0]
             hits = result["precedents"]
-            assert [(r["case_key"], r["clause_id"]) for r in hits] == ([] if index_missing else [("a", 0), ("b", 3), ("c", 4)])
-            assert all(r["retrieval_basis"] == f"reviewed_reference_{policy}" for r in hits)
-            assert all(r["reference_clause"] == records[r["clause_id"]]["reference_clause"] for r in hits)
-            assert result["retrieval_status"]["coverage"] == ("unavailable" if index_missing else "complete")
-            steps = body["trace"]["clauses"][0]["steps"]
-            omitted = next(s["keys"] for s in steps if s["step"] == f"{policy}_previous_omitted")
-            assert {r["clause_id"] for r in omitted} == ({1, 7} if index_missing else {7})
-            assert "raw_model_output" not in response.text
-    assert calls == ([] if index_missing else list(range(6)) * 2)
+            assert [(h["case_key"], h["clause_id"]) for h in hits] == [("a", 1), ("b", 2)]  # best per case, score descending
+            assert [h["reranker_score"] for h in hits] == [0.9, 0.5]
+            assert hits[0]["reranker_margin"] == pytest.approx(0.4) and hits[0]["retrieval_basis"] == "openrouter_rerank"
+            assert result["retrieval_status"] == {"result": "found", "coverage": "complete", "reasons": []}
+    assert all(query == text and len(docs) == 3 for query, docs in reranker.calls)
+
+
+@pytest.mark.parametrize(("setup", "reason"), [
+    ("missing_key", "missing_key"),
+    ("spend_cap", "spend_cap"),
+    ("credit_out", "credit_out_402"),
+    ("provider_404", "model_unavailable_404"),
+    ("crash", "rerank_failed"),
+])
+def test_openrouter_rerank_unavailable_falls_back_with_explicit_reason(monkeypatch, setup, reason):
+    from api.repo import PgRepo
+    from pipeline.models.embed import ProviderRequestError
+
+    monkeypatch.setenv("QUANTIFY_RETRIEVAL_POLICY", "openrouter")
+    error = {"credit_out": ProviderRequestError("credit_out_402", 402, "no credit"),
+             "provider_404": ProviderRequestError("model_unavailable_404", 404, "gone"),
+             "crash": RuntimeError("sk-or-secret exploded")}.get(setup)
+    reranker = None if setup == "missing_key" else FakeReranker(error=error)
+    repo = PgRepo(None, embedder=FakeEmbedder(), reranker=reranker)
+    monkeypatch.setattr(repo, "_published_analogies", lambda: _fixture_records())
+    monkeypatch.setattr(repo, "spend_cap_reached", lambda: setup == "spend_cap")
+    out = repo.search_precedents("0 1 2 3 4 5 6", vec=unit(1.0), clause_type="X")
+    status = out["retrieval_status"]
+    assert reason in status["reasons"] and status["coverage"] == "partial"  # cosine fallback still searched
+    assert {r["case_key"] for r in out["precedents"]} == {"a", "b"}
+    assert all(r["retrieval_basis"] == "clause_embedding" and "reranker_score" not in r for r in out["precedents"])
+    assert "sk-or-secret" not in str(out)
+
+
+def test_openrouter_rerank_prefilters_large_candidate_sets_by_cosine(monkeypatch):
+    from api.repo import PgRepo, _RERANK_MAX_CANDIDATES
+
+    monkeypatch.setenv("QUANTIFY_RETRIEVAL_POLICY", "openrouter")
+    reranker = FakeReranker()
+    repo = PgRepo(None, embedder=FakeEmbedder(), reranker=reranker)
+    records = _fixture_records(_RERANK_MAX_CANDIDATES + 5)
+    for i, record in enumerate(records):  # the last five are the nearest to the query
+        record["embedding"] = unit(0.5 + i * 0.01).tolist()
+    monkeypatch.setattr(repo, "_published_analogies", lambda: records)
+    monkeypatch.setattr(repo, "spend_cap_reached", lambda: False)
+    out = repo.search_precedents("0 1 2 3 4 5 6", vec=unit(1.0), clause_type="X")
+    (_, docs), = reranker.calls
+    assert len(docs) == _RERANK_MAX_CANDIDATES
+    assert "reference clause 24" in docs and "reference clause 0" not in docs
+    assert out["retrieval_status"]["coverage"] == "complete" and len(out["precedents"]) == 3
+    # no vectors and too many candidates: never an arbitrary slice
+    reranker.calls.clear()
+    out = repo.search_precedents("0 1 2 3 4 5 6", vec=None, clause_type="X")
+    assert "candidate_prefilter_unavailable" in out["retrieval_status"]["reasons"] or reranker.calls
+
+
+def test_embed_maps_openrouter_provider_errors_without_leaking_keys():
+    from api import repo as R
+    from pipeline.models.embed import ProviderRequestError
+
+    class Emb:
+        def __init__(self, error):
+            self.error = error
+
+        def embed(self, texts):
+            raise self.error
+
+    with pytest.raises(R.EmbeddingCreditOut):
+        R.PgRepo._embed(Emb(ProviderRequestError("credit_out_402", 402, "out of credit")), ["a"])
+    with pytest.raises(R.ModelUnavailable, match="embedding service failed: rate_limit_429") as exc:
+        R.PgRepo._embed(Emb(ProviderRequestError("rate_limit_429", 429, "sk-or-secret too fast")), ["a"])
+    assert "sk-or-secret" not in str(exc.value)
+    assert not issubclass(R.EmbeddingCreditOut, R.ModelUnavailable)
+
+
+def test_get_embedder_never_falls_back_to_local_weights(monkeypatch):
+    from api import repo as R
+    from pipeline.models import embed
+
+    monkeypatch.setattr(embed, "get_embedder", lambda *a, **k: (_ for _ in ()).throw(AssertionError("local weights loaded")))
+    assert R.PgRepo(None)._get_embedder() is None
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
+    assert isinstance(R.PgRepo(None)._get_embedder(), embed.OpenRouterEmbed)
+    assert R._is_hosted_embedder(R.PgRepo(None)._get_embedder())  # the monthly spend cap applies to it
+    monkeypatch.setenv("EMBED_API_URL", "https://example.invalid/v1")
+    assert isinstance(R.PgRepo(None)._get_embedder(), R.RemoteEmbedder)  # an explicit hosted service still wins
+    assert R.PgRepo(None, embedder=False)._get_embedder() is None  # `False` pins "no embedder" (spend tests)
+
+
+def test_repo_module_imports_no_local_ml_stacks():
+    import subprocess
+    import sys
+
+    code = ("import sys, api.repo, api.main; bad = [m for m in ('torch', 'transformers', 'sentence_transformers') if m in sys.modules];"
+            "print(bad); sys.exit(1 if bad else 0)")
+    done = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True, cwd=str(__import__("pathlib").Path(__file__).parents[2]))
+    assert done.returncode == 0, done.stdout + done.stderr
+
+
+def test_index_cache_hits_and_loads_do_not_block_each_other(tmp_path, monkeypatch):
+    """The lock guards only the hit check and the final swap: a slow cold load must not stall concurrent cached reads."""
+    import threading
+
+    cache = ri.IndexCache()
+    cached = ri.LoadedIndex({"id": "cached"}, np.zeros((1, 1, 1024), dtype=np.float32))
+    cache.value, cache.identity = cached, ("cached.npz", "a" * 64, "source")
+    slow = tmp_path / "slow.npz"
+    slow.write_bytes(b"not read: digest is intercepted")
+    started, release, outcome = threading.Event(), threading.Event(), {}
+
+    def slow_digest(handle, algorithm):
+        started.set()
+        assert release.wait(10), "test never released the slow load"
+        return SimpleNamespace(hexdigest=lambda: "f" * 64)
+
+    monkeypatch.setattr(ri.hashlib, "file_digest", slow_digest)
+
+    def slow_load():
+        try:
+            cache.get(str(slow), "b" * 64, [], "other-source")
+        except ValueError as exc:
+            outcome["error"] = str(exc)
+
+    loader = threading.Thread(target=slow_load, daemon=True)
+    loader.start()
+    assert started.wait(10), "slow load never started"
+    try:
+        assert cache.lock.acquire(timeout=1), "IndexCache.get is holding its lock during file I/O"
+        cache.lock.release()
+        hit = {}
+        reader = threading.Thread(target=lambda: hit.update(value=cache.get("cached.npz", "a" * 64, [], "source")), daemon=True)
+        reader.start()
+        reader.join(5)
+        assert not reader.is_alive() and hit["value"] is cached  # served while the other identity is still loading
+    finally:
+        release.set()
+        loader.join(10)
+    assert outcome["error"] == "reference_index_digest_mismatch"
+    assert cache.identity == ("cached.npz", "a" * 64, "source")  # a failed load never replaces the resident index

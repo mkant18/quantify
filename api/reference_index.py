@@ -164,22 +164,27 @@ class IndexCache:
         if not path or len(expected_digest or "") != 64:
             raise ValueError("reference_index_unconfigured")
         identity = (path, expected_digest, source)
+        # The lock guards only the cheap hit check and the final swap; the slow file read, digest, np.load and
+        # validation run unlocked so a cold load never blocks concurrent hits. Two racing cold loads of the same
+        # identity both validate the same bytes, so the duplicate work is harmless and the last store wins.
         with self.lock:
             if identity == self.identity:
                 return self.value
-            with Path(path).open("rb") as f:
-                if hashlib.file_digest(f, "sha256").hexdigest() != expected_digest:
-                    raise ValueError("reference_index_digest_mismatch")
-                f.seek(0)
-                with np.load(f, allow_pickle=False) as index:
-                    metadata = json.loads(str(index["metadata"]))
-                    expected = {"schema": SCHEMA, "model": MODEL, "revision": model_revision(),
-                                "inventory": source, "rows": len(rows), "fields": list(FIELDS)}
-                    if metadata != expected:
-                        raise ValueError("reference_index_identity_mismatch")
-                    vectors = validate_vectors(index["vectors"], (len(rows), len(FIELDS), 1024))
-            self.value, self.identity = LoadedIndex(metadata, vectors), identity
-            return self.value
+        with Path(path).open("rb") as f:
+            if hashlib.file_digest(f, "sha256").hexdigest() != expected_digest:
+                raise ValueError("reference_index_digest_mismatch")
+            f.seek(0)
+            with np.load(f, allow_pickle=False) as index:
+                metadata = json.loads(str(index["metadata"]))
+                expected = {"schema": SCHEMA, "model": MODEL, "revision": model_revision(),
+                            "inventory": source, "rows": len(rows), "fields": list(FIELDS)}
+                if metadata != expected:
+                    raise ValueError("reference_index_identity_mismatch")
+                vectors = validate_vectors(index["vectors"], (len(rows), len(FIELDS), 1024))
+        value = LoadedIndex(metadata, vectors)
+        with self.lock:
+            self.value, self.identity = value, identity
+        return value
 
 
 class ReferenceReranker:

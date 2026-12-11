@@ -416,3 +416,147 @@ def test_zero_cap_blocks_transport_even_outside_a_run(monkeypatch):
     monkeypatch.setattr(spend, "CAP_USD", 0)
     with pytest.raises(spend.AdmissionClosed, match="cap reached"):
         spend.http_attempt(*JEV, lambda: pytest.fail("unmetered zero-cap transport dispatched"))
+
+
+# ---- OpenRouter prices, SQLite defect budget, unified headroom ------------------------------------------------------------
+
+def _sqlite_ledger(path, rows):
+    import sqlite3
+    with sqlite3.connect(path) as conn:
+        conn.execute("CREATE TABLE calls (id INTEGER PRIMARY KEY, request_hash TEXT, bound_tokens INTEGER, reserved_usd REAL, "
+                     "status TEXT, used_tokens INTEGER)")
+        conn.executemany("INSERT INTO calls(request_hash, bound_tokens, reserved_usd, status, used_tokens) VALUES ('h', 1, ?, ?, ?)", rows)
+    return path
+
+
+@pytest.mark.parametrize(("model", "usage", "cost"), [
+    ("qwen/qwen3-embedding-4b", {"prompt_tokens": 1_000_000}, "0.02"),
+    ("qwen/qwen3-embedding-4b", {"prompt_tokens": 500_000, "completion_tokens": 0}, "0.01"),
+    ("cohere/rerank-5-fast", {"input_tokens": 1_000_000, "output_tokens": 0}, "0.02"),
+])
+def test_openrouter_hosted_model_list_prices(model, usage, cost):
+    assert spend.PRICES[("openrouter", model)] == (0.02, 0.0)
+    receipt = spend._receipt("openrouter", model, {"usage": usage}, success=True)
+    assert (receipt.state, receipt.cost_basis, receipt.cost_usd) == ("accounted", "list_price", Decimal(cost))
+
+
+def test_openrouter_reported_cost_beats_the_list_price():
+    receipt = spend._receipt("openrouter", "qwen/qwen3-embedding-4b", {"usage": {"prompt_tokens": 1_000_000, "cost": 0.5}}, True)
+    assert (receipt.cost_basis, receipt.cost_usd) == ("reported", Decimal("0.5"))
+
+
+def test_sqlite_budget_status_without_a_file_is_not_started_and_creates_nothing(tmp_path):
+    path = tmp_path / "sub" / "budget.sqlite"
+    got = spend.sqlite_budget_status(path, 2.0)
+    assert got == {"configured": True, "limit_usd": 2.0, "spent_or_reserved_usd": 0.0, "remaining_usd": 2.0, "calls": 0,
+                   "uncertain_calls": 0, "status": "not_started"}
+    assert not path.parent.exists()
+    off = spend.sqlite_budget_status(path, None)
+    assert off["configured"] is False and off["limit_usd"] is None and off["remaining_usd"] is None and off["status"] == "unconfigured"
+    for bad in (0, -1, float("nan")):
+        assert spend.sqlite_budget_status(path, bad)["configured"] is False
+
+
+def test_sqlite_budget_status_reads_the_env_defaults(tmp_path, monkeypatch):
+    monkeypatch.setenv("DEFECT_BUDGET_LEDGER", str(_sqlite_ledger(tmp_path / "b.sqlite", [(0.1, "pending", None)])))
+    monkeypatch.setenv("DEFECT_BUDGET_USD", "1")
+    got = spend.sqlite_budget_status()
+    assert got["configured"] and got["limit_usd"] == 1.0 and got["calls"] == 1 and got["status"] == "uncertain"
+    monkeypatch.setenv("DEFECT_BUDGET_USD", "junk")
+    assert spend.sqlite_budget_status()["configured"] is False
+
+
+def test_sqlite_budget_status_counts_completed_tokens_and_reservations(tmp_path):
+    rows = [(9.0, "completed", 1_000_000), (0.5, "rejected", None), (9.0, "completed", 0)]
+    path = _sqlite_ledger(tmp_path / "b.sqlite", rows)
+    got = spend.sqlite_budget_status(path, 1.0)
+    assert got["calls"] == 3 and got["uncertain_calls"] == 0 and got["status"] == "ok"
+    assert got["spent_or_reserved_usd"] == pytest.approx(0.042 + 0.5)  # completed: tokens x price; rejected: its reservation
+    assert got["remaining_usd"] == pytest.approx(1.0 - 0.542)
+    full = spend.sqlite_budget_status(path, 0.5)
+    assert full["status"] == "limit_reached" and full["remaining_usd"] == 0.0
+
+
+def test_sqlite_budget_status_flags_uncertain_calls_and_never_writes(tmp_path):
+    path = _sqlite_ledger(tmp_path / "b.sqlite", [(0.1, "pending", None), (0.1, "unknown", None), (0.1, "completed", 10)])
+    before = path.read_bytes()
+    got = spend.sqlite_budget_status(path, 5.0)
+    assert got["uncertain_calls"] == 2 and got["status"] == "uncertain"
+    assert path.read_bytes() == before
+    assert not list(tmp_path.glob("*-journal")) and not list(tmp_path.glob("*-wal"))
+
+
+def test_sqlite_budget_status_tolerates_an_empty_or_corrupt_file(tmp_path):
+    import sqlite3
+    empty = tmp_path / "empty.sqlite"
+    sqlite3.connect(empty).close()
+    assert spend.sqlite_budget_status(empty, 1.0)["status"] == "not_started"
+    bad = tmp_path / "bad.sqlite"
+    bad.write_bytes(b"this is not a database" * 50)
+    assert spend.sqlite_budget_status(bad, 1.0)["status"] == "unavailable"
+
+
+def _headroom_ledger(total, stale=False, unconfirmed=False):
+    class L(spend.Ledger):
+        def _query(self, query, params=()):
+            return Decimal(str(total)), stale
+    ledger = L(lambda: None)
+    if unconfirmed:
+        ledger._unconfirmed[spend.Attempt("r", "a", "/x", "s", "p", "m")] = spend.Receipt("unknown", "x")
+    return ledger
+
+
+def test_budget_headroom_without_a_ledger_is_unavailable_and_carries_the_defect_budget(tmp_path, monkeypatch):
+    monkeypatch.setattr(spend, "CAP_USD", 10)
+    out = spend.budget_headroom(None, defect_ledger_path=tmp_path / "none.sqlite", defect_limit_usd=3)
+    assert out["monthly_status"] == "unavailable" and out["monthly_spent_usd"] is None and out["monthly_remaining_usd"] is None
+    assert out["monthly_cap_usd"] == 10 and out["defect"]["status"] == "not_started" and out["defect"]["limit_usd"] == 3.0
+
+
+def test_budget_headroom_never_raises_when_the_database_is_down(tmp_path, monkeypatch, caplog):
+    monkeypatch.setattr(spend, "CAP_USD", 10)
+
+    def down():
+        raise ConnectionError("postgresql://user:hunter2@host/db")
+    out = spend.budget_headroom(spend.Ledger(down), defect_ledger_path=tmp_path / "n.sqlite")
+    assert out["monthly_status"] == "unavailable"
+    assert "hunter2" not in dumps(out) and "hunter2" not in caplog.text
+
+
+@pytest.mark.parametrize(("total", "stale", "unconfirmed", "status", "remaining"), [
+    ("2.5", False, False, "ok", 7.5),
+    ("10", False, False, "cap_reached", 0.0),
+    ("12.5", False, False, "cap_reached", 0.0),
+    ("2.5", True, False, "reconciliation_needed", 7.5),
+    ("2.5", False, True, "reconciliation_needed", 7.5),
+])
+def test_budget_headroom_monthly_states(tmp_path, monkeypatch, total, stale, unconfirmed, status, remaining):
+    monkeypatch.setattr(spend, "CAP_USD", 10)
+    out = spend.budget_headroom(_headroom_ledger(total, stale, unconfirmed), defect_ledger_path=tmp_path / "n.sqlite")
+    assert (out["monthly_status"], out["monthly_remaining_usd"]) == (status, remaining) and out["monthly_spent_usd"] == float(total)
+
+
+def test_budget_headroom_zero_cap_reads_as_cap_reached(tmp_path, monkeypatch):
+    monkeypatch.setattr(spend, "CAP_USD", 0)
+    out = spend.budget_headroom(_headroom_ledger("0"), defect_ledger_path=tmp_path / "n.sqlite")
+    assert out["monthly_status"] == "cap_reached" and out["monthly_cap_usd"] == 0.0
+
+
+def test_budget_headroom_reports_both_ledgers_without_secrets(tmp_path, monkeypatch):
+    monkeypatch.setattr(spend, "CAP_USD", 10)
+    path = _sqlite_ledger(tmp_path / "b.sqlite", [(0.2, "completed", 1_000_000)])
+    out = spend.budget_headroom(_headroom_ledger("1"), defect_ledger_path=path, defect_limit_usd=5)
+    assert out["monthly_status"] == "ok" and out["defect"]["status"] == "ok" and out["defect"]["calls"] == 1
+    assert set(out) == {"monthly_cap_usd", "monthly_spent_usd", "monthly_remaining_usd", "monthly_status", "defect"}
+    assert str(tmp_path) not in dumps(out)
+
+
+def test_budget_headroom_against_a_real_ledger(ledger_db):
+    ledger, _, _, _ = ledger_db
+    assert spend.budget_headroom(ledger)["monthly_status"] == "ok"
+    attempt = spend.Attempt(str(uuid.uuid4()), str(uuid.uuid4()), "/score", "s", "openrouter", "qwen/qwen3-embedding-4b")
+    assert ledger.reserve(attempt)
+    assert spend.budget_headroom(ledger)["monthly_status"] == "ok"  # a fresh pending attempt is not yet stale
+    ledger.settle(attempt, spend.Receipt("accounted", "usage", 1, 0, Decimal("10"), "reported", True))
+    got = spend.budget_headroom(ledger)
+    assert got["monthly_status"] == "cap_reached" and got["monthly_spent_usd"] == 10.0

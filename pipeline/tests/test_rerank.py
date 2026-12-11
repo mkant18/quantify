@@ -19,6 +19,7 @@ def test_p_yes():
     assert out[0] == pytest.approx(0.5) and out[1] < 0.01 and out[2] > 0.99
 
 
+@pytest.mark.legacy_local
 def test_qwen_last_token_projection_matches_full_logits_with_left_padding():
     torch = pytest.importorskip("torch")
     from transformers import Qwen3Config, Qwen3ForCausalLM

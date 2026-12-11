@@ -91,7 +91,7 @@ def test_cli_passes_backend(monkeypatch, tmp_path):
     assert seen["backend"] == "kev"
 
 
-def test_kev_batches_16_questions_jev_32():
+def test_kev_batches_16_questions_jev_64():
     from pipeline.defects import DefectDetector
 
     class T:
@@ -101,10 +101,10 @@ def test_kev_batches_16_questions_jev_32():
         def post(self, body):
             self.sizes.append(len(body["questions"]))
             return {"model": "m", "answers": {k: {} for k in body["questions"]}, "usage": {}}
-    qs = {f"q{i}": {} for i in range(40)}
-    for name, want in (("jev", [32, 8]), ("kev", [16, 16, 8])):
+    for count, name, want in ((40, "jev", [40]), (70, "jev", [64, 6]), (40, "kev", [16, 16, 8])):
+        qs = {f"q{i}": {} for i in range(count)}
         t = T(name)
         d = DefectDetector.__new__(DefectDetector)
         d.client = so.SystemOne(t)
         DefectDetector.ask(d, {"x": 1}, qs)
-        assert t.sizes == want
+        assert t.sizes == want, (count, name)

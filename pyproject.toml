@@ -10,6 +10,8 @@ dependencies = [
   # fetching and parsing
   "httpx>=0.27",
   "beautifulsoup4>=4.12",
+  "python-docx>=1.1",  # .docx parsing (pipeline/extract/parse.py)
+  "pypdfium2>=4.30",  # .pdf parsing (pipeline/extract/parse.py)
   "lxml>=5",
   "python-dotenv>=1",
   "tqdm>=4.66",
@@ -38,7 +40,7 @@ stats = ["pymc>=5.16", "arviz>=0.19"]
 api_backends = ["anthropic>=0.40", "openai>=1.50", "voyageai>=0.3", "cohere>=5"]
 
 [dependency-groups]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "scikit-learn>=1.5"]  # sklearn: pipeline/models/bakeoff.py is imported by unit tests
 
 [build-system]
 requires = ["hatchling"]
@@ -56,5 +58,12 @@ url = "https://download.pytorch.org/whl/cu126"
 explicit = true
 
 [tool.pytest.ini_options]
-testpaths = ["pipeline/tests", "api/tests"]
+testpaths = ["pipeline/tests", "api/tests", "eval"]
 pythonpath = ["."]
+addopts = "--strict-markers"
+markers = [
+  "postgres: requires a live PostgreSQL/pgvector database",
+  "accounting: requires QUANTIFY_TEST_ACCOUNTING_DSN isolated accounting DB",
+  "legacy_local: local ONNX/CUDA/HF-weight models (deferred to future Local-Only Edition per Decision 48)",
+  "live: makes live paid network API calls (excluded from offline unit/integration suites)",
+]

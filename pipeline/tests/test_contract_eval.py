@@ -106,7 +106,9 @@ def test_unsupported_law(registry):
     p = registry / "rules.json"
     data = json.loads(p.read_text())
     data["rules"][0]["basis"] = "legal"
+    data["rules"][0]["authority_ids"] = ["AUTH_NY", "AUTH_DE"]
     p.write_text(json.dumps(data))
+    (registry / "authorities.json").write_text(json.dumps({"version": "1", "authorities": [{"id": "AUTH_NY", "jurisdiction": "NY"}, {"id": "AUTH_DE", "jurisdiction": "DE"}]}))
     r = DefectDetector(Client(), registry).analyze(DefectInput(text="A clause", jurisdiction="CA"))
     assert r["findings"][0]["status"] == "unsupported"
 

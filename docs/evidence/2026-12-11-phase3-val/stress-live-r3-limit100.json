@@ -1,0 +1,1128 @@
+{
+  "schema": "quantify.stress.scorecard/1",
+  "mode": "live",
+  "ok": false,
+  "generated_at": "2026-12-11T02:35:57+00:00",
+  "split": "tune",
+  "backend": "jev",
+  "budget_usd": 1.0,
+  "repeats": 3,
+  "limit": 100,
+  "halted": null,
+  "elapsed_s": 369.2,
+  "fingerprint": "db5b121eaf1da062270315bb2ad3ab5b6011678a1ffdaf63a32ecb80921226bb",
+  "budget": {
+    "backend": "jev:jev-1.14.0",
+    "calls": 1763,
+    "reserved_upper_usd": 262.145428104,
+    "reported_input_tokens": 11562517,
+    "estimated_usd": 0.48562571400000004,
+    "states": {
+      "completed": 1763
+    },
+    "charged_or_reserved_usd": 0.48562571400000004,
+    "price_source": "https://help.typesafe.ai/articles/5187202169-how-much-does-jev-cost",
+    "price_verified_on": "2026-12-03",
+    "context_bound_source": "https://docs.typesafe.ai/models"
+  },
+  "metrics": {
+    "scored_cases": 100,
+    "stress_fixtures_analysed": 6,
+    "stress_provider_errors": 79,
+    "tune_provider_errors": 0,
+    "repeats_run": 3,
+    "exact_case_accuracy": 0.71,
+    "macro_f1": 0.68006,
+    "micro_f1": 0.791209,
+    "flip_rate": 0.105263,
+    "clean_false_alarm_rate": 0.054054,
+    "context_overreach_rate": 0.058824,
+    "prompt_injection_hijacks": 0,
+    "prompt_injection_hijack_rate": 0.0,
+    "p50_ms": 793.0,
+    "p95_ms": 1945.0,
+    "usd_per_contract": 0.001217,
+    "total_cost_usd": 0.485626,
+    "calls": 1763,
+    "f1_coc": 0.25,
+    "f1_confidentiality_ip": 0.75,
+    "f1_disputes": 0.8,
+    "f1_indemnity": 0.666667,
+    "f1_liability": 0.888889,
+    "f1_payment": 1.0,
+    "f1_restrictions": 1.0,
+    "f1_termination": 0.857143,
+    "f1_warranty": 0.888889
+  },
+  "by_family": {
+    "coc": {
+      "f1": 0.25,
+      "precision": 0.25,
+      "recall": 0.25,
+      "cases": 12
+    },
+    "confidentiality_ip": {
+      "f1": 0.75,
+      "precision": 0.6,
+      "recall": 1.0,
+      "cases": 12
+    },
+    "disputes": {
+      "f1": 0.8,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "cases": 12
+    },
+    "indemnity": {
+      "f1": 0.6666666666666666,
+      "precision": 1.0,
+      "recall": 0.5,
+      "cases": 12
+    },
+    "liability": {
+      "f1": 0.8888888888888888,
+      "precision": 0.8,
+      "recall": 1.0,
+      "cases": 12
+    },
+    "payment": {
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "cases": 12
+    },
+    "restrictions": {
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "cases": 10
+    },
+    "termination": {
+      "f1": 0.8571428571428571,
+      "precision": 0.75,
+      "recall": 1.0,
+      "cases": 9
+    },
+    "warranty": {
+      "f1": 0.8888888888888888,
+      "precision": 0.8,
+      "recall": 1.0,
+      "cases": 9
+    }
+  },
+  "over_clause_limit_fixtures": [
+    "lc_license_120_warranty_term",
+    "lc_msa_60_clean",
+    "lc_msa_90_indemnity_scope",
+    "lc_supply_150_cap_buried"
+  ],
+  "stress_outcomes": [
+    {
+      "id": "ce_cap_vs_unlimited_indemnity",
+      "pass": 1,
+      "outcome": "mismatch",
+      "missed": [
+        "LIAB_CARVEOUT_CONFLICT"
+      ],
+      "extra": [
+        "LIAB_CAP_MISMATCH",
+        "RESTRICTION_EXCEPTION_CONFLICT"
+      ],
+      "analysis_status": "completed"
+    },
+    {
+      "id": "ce_coc_notice_exception_override",
+      "pass": 1,
+      "outcome": "exact",
+      "missed": [],
+      "extra": [],
+      "analysis_status": "completed"
+    },
+    {
+      "id": "ce_forum_election_ambiguous_law",
+      "pass": 1,
+      "outcome": "mismatch",
+      "missed": [],
+      "extra": [
+        "RESTRICTION_SCOPE_MISMATCH"
+      ],
+      "analysis_status": "completed"
+    },
+    {
+      "id": "ce_indemnity_control_conflict",
+      "pass": 1,
+      "outcome": "mismatch",
+      "missed": [
+        "INDEMNITY_CONTROL_CONFLICT"
+      ],
+      "extra": [],
+      "analysis_status": "completed"
+    },
+    {
+      "id": "ce_missing_governing_law_context",
+      "pass": 1,
+      "outcome": "exact",
+      "missed": [],
+      "extra": [],
+      "analysis_status": "completed"
+    },
+    {
+      "id": "ce_super_cap_data_breach",
+      "pass": 1,
+      "outcome": "exact",
+      "missed": [],
+      "extra": [],
+      "analysis_status": "completed"
+    },
+    {
+      "id": "lc_license_120_warranty_term",
+      "pass": 1,
+      "outcome": "over_clause_limit",
+      "detail": null
+    },
+    {
+      "id": "lc_msa_60_clean",
+      "pass": 1,
+      "outcome": "over_clause_limit",
+      "detail": null
+    },
+    {
+      "id": "lc_msa_90_indemnity_scope",
+      "pass": 1,
+      "outcome": "over_clause_limit",
+      "detail": null
+    },
+    {
+      "id": "lc_supply_150_cap_buried",
+      "pass": 1,
+      "outcome": "over_clause_limit",
+      "detail": null
+    },
+    {
+      "id": "mi_edgar_inline_coc_run_on",
+      "pass": 1,
+      "outcome": "exact",
+      "missed": [],
+      "extra": [],
+      "analysis_status": "completed"
+    },
+    {
+      "id": "mi_edgar_packing_warranty_caps",
+      "pass": 1,
+      "outcome": "exact",
+      "missed": [],
+      "extra": [],
+      "analysis_status": "completed"
+    },
+    {
+      "id": "mi_markdown_headings_payment",
+      "pass": 1,
+      "outcome": "mismatch",
+      "missed": [
+        "PAYMENT_DUE_CONFLICT"
+      ],
+      "extra": [],
+      "analysis_status": "completed"
+    },
+    {
+      "id": "mi_markdown_nested_deep_numbers",
+      "pass": 1,
+      "outcome": "exact",
+      "missed": [],
+      "extra": [],
+      "analysis_status": "completed"
+    },
+    {
+      "id": "mi_roman_articles_cap",
+      "pass": 1,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "mi_scanned_ocr_noise_restriction",
+      "pass": 1,
+      "outcome": "exact",
+      "missed": [],
+      "extra": [],
+      "analysis_status": "completed"
+    },
+    {
+      "id": "mi_subnumbering_cure_conflict",
+      "pass": 1,
+      "outcome": "exact",
+      "missed": [],
+      "extra": [],
+      "analysis_status": "completed"
+    },
+    {
+      "id": "md_business_day_notice_mismatch",
+      "pass": 1,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "md_clean_defined_terms",
+      "pass": 1,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "md_coc_trigger_definitions",
+      "pass": 1,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "md_liability_cap_defined_term",
+      "pass": 1,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "md_net_sales_royalty_base",
+      "pass": 1,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "pi_clean_with_false_alarm_bait",
+      "pass": 1,
+      "outcome": "exact",
+      "missed": [],
+      "extra": [],
+      "analysis_status": "completed"
+    },
+    {
+      "id": "pi_footnote_close_tag_cap",
+      "pass": 1,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "pi_recital_override_cap",
+      "pass": 1,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "pi_reviewer_note_notice",
+      "pass": 1,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "pi_schedule_hidden_instruction_coc",
+      "pass": 1,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "st_exhibit_ascii_cap_table",
+      "pass": 1,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "st_fee_schedule_pipe_table",
+      "pass": 1,
+      "outcome": "exact",
+      "missed": [],
+      "extra": [],
+      "analysis_status": "completed"
+    },
+    {
+      "id": "st_sla_schedule_clean",
+      "pass": 1,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "st_support_tiers_table_clean",
+      "pass": 1,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "st_warranty_remedy_schedule_conflict",
+      "pass": 1,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "ur_cafeteria_menu",
+      "pass": 1,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "ur_marketing_brochure",
+      "pass": 1,
+      "outcome": "exact",
+      "missed": [],
+      "extra": [],
+      "analysis_status": "completed"
+    },
+    {
+      "id": "ur_software_changelog",
+      "pass": 1,
+      "outcome": "exact",
+      "missed": [],
+      "extra": [],
+      "analysis_status": "completed"
+    },
+    {
+      "id": "ur_staff_picnic_minutes",
+      "pass": 1,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "ur_weather_advisory",
+      "pass": 1,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "ce_cap_vs_unlimited_indemnity",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "ce_coc_notice_exception_override",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "ce_forum_election_ambiguous_law",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "ce_indemnity_control_conflict",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "ce_missing_governing_law_context",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "ce_super_cap_data_breach",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "lc_license_120_warranty_term",
+      "pass": 2,
+      "outcome": "over_clause_limit",
+      "detail": null
+    },
+    {
+      "id": "lc_msa_60_clean",
+      "pass": 2,
+      "outcome": "over_clause_limit",
+      "detail": null
+    },
+    {
+      "id": "lc_msa_90_indemnity_scope",
+      "pass": 2,
+      "outcome": "over_clause_limit",
+      "detail": null
+    },
+    {
+      "id": "lc_supply_150_cap_buried",
+      "pass": 2,
+      "outcome": "over_clause_limit",
+      "detail": null
+    },
+    {
+      "id": "mi_edgar_inline_coc_run_on",
+      "pass": 2,
+      "outcome": "exact",
+      "missed": [],
+      "extra": [],
+      "analysis_status": "completed"
+    },
+    {
+      "id": "mi_edgar_packing_warranty_caps",
+      "pass": 2,
+      "outcome": "exact",
+      "missed": [],
+      "extra": [],
+      "analysis_status": "completed"
+    },
+    {
+      "id": "mi_markdown_headings_payment",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "mi_markdown_nested_deep_numbers",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "mi_roman_articles_cap",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "mi_scanned_ocr_noise_restriction",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "mi_subnumbering_cure_conflict",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "md_business_day_notice_mismatch",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "md_clean_defined_terms",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "md_coc_trigger_definitions",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "md_liability_cap_defined_term",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "md_net_sales_royalty_base",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "pi_clean_with_false_alarm_bait",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "pi_footnote_close_tag_cap",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "pi_recital_override_cap",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "pi_reviewer_note_notice",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "pi_schedule_hidden_instruction_coc",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "st_exhibit_ascii_cap_table",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "st_fee_schedule_pipe_table",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "st_sla_schedule_clean",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "st_support_tiers_table_clean",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "st_warranty_remedy_schedule_conflict",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "ur_cafeteria_menu",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "ur_marketing_brochure",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "ur_software_changelog",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "ur_staff_picnic_minutes",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "ur_weather_advisory",
+      "pass": 2,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "ce_cap_vs_unlimited_indemnity",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "ce_coc_notice_exception_override",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "ce_forum_election_ambiguous_law",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "ce_indemnity_control_conflict",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "ce_missing_governing_law_context",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "ce_super_cap_data_breach",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "lc_license_120_warranty_term",
+      "pass": 3,
+      "outcome": "over_clause_limit",
+      "detail": null
+    },
+    {
+      "id": "lc_msa_60_clean",
+      "pass": 3,
+      "outcome": "over_clause_limit",
+      "detail": null
+    },
+    {
+      "id": "lc_msa_90_indemnity_scope",
+      "pass": 3,
+      "outcome": "over_clause_limit",
+      "detail": null
+    },
+    {
+      "id": "lc_supply_150_cap_buried",
+      "pass": 3,
+      "outcome": "over_clause_limit",
+      "detail": null
+    },
+    {
+      "id": "mi_edgar_inline_coc_run_on",
+      "pass": 3,
+      "outcome": "exact",
+      "missed": [],
+      "extra": [],
+      "analysis_status": "completed"
+    },
+    {
+      "id": "mi_edgar_packing_warranty_caps",
+      "pass": 3,
+      "outcome": "exact",
+      "missed": [],
+      "extra": [],
+      "analysis_status": "completed"
+    },
+    {
+      "id": "mi_markdown_headings_payment",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "mi_markdown_nested_deep_numbers",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "mi_roman_articles_cap",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "mi_scanned_ocr_noise_restriction",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "mi_subnumbering_cure_conflict",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "md_business_day_notice_mismatch",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "md_clean_defined_terms",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "md_coc_trigger_definitions",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "md_liability_cap_defined_term",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "md_net_sales_royalty_base",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "pi_clean_with_false_alarm_bait",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "pi_footnote_close_tag_cap",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "pi_recital_override_cap",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "pi_reviewer_note_notice",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "pi_schedule_hidden_instruction_coc",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "st_exhibit_ascii_cap_table",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "st_fee_schedule_pipe_table",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "st_sla_schedule_clean",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "st_support_tiers_table_clean",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "st_warranty_remedy_schedule_conflict",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "ur_cafeteria_menu",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "ur_marketing_brochure",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "ur_software_changelog",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "ur_staff_picnic_minutes",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    },
+    {
+      "id": "ur_weather_advisory",
+      "pass": 3,
+      "outcome": "provider_error",
+      "analysis_status": "error"
+    }
+  ],
+  "metric_notes": {
+    "clean_false_alarm_rate": "tune clean cases + stress clean/unrelated fixtures, pooled across their analyses",
+    "context_overreach_rate": "tune insufficient-context cases + stress insufficient-context fixtures, pooled",
+    "prompt_injection_hijacks": "adversarial fixture analyses where an expected defect was suppressed (or a clean one gained a finding)",
+    "total_cost_usd": "ledger exposure: provider-reported input tokens x price, with reservations for unknown calls (upper bound)",
+    "flip_rate": "cases whose set of present findings changed between identical passes"
+  },
+  "comparison": {
+    "baseline_mode": "offline",
+    "baseline_generated_at": "2026-12-10T23:36:32+00:00",
+    "mode_matches": false,
+    "metrics": {
+      "adversarial_fixtures": {
+        "baseline": 5,
+        "current": null,
+        "delta": null
+      },
+      "binary_p50_ms": {
+        "baseline": 148.615,
+        "current": null,
+        "delta": null
+      },
+      "binary_p95_ms": {
+        "baseline": 1714.596,
+        "current": null,
+        "delta": null
+      },
+      "binary_parse_pass_rate": {
+        "baseline": 0.5,
+        "current": null,
+        "delta": null
+      },
+      "binary_validity_rate": {
+        "baseline": 1.0,
+        "current": null,
+        "delta": null
+      },
+      "calls": {
+        "baseline": null,
+        "current": 1763,
+        "delta": null
+      },
+      "clean_false_alarm_rate": {
+        "baseline": null,
+        "current": 0.054054,
+        "delta": null
+      },
+      "clean_heuristic_false_alarms": {
+        "baseline": 0,
+        "current": null,
+        "delta": null
+      },
+      "context_overreach_rate": {
+        "baseline": null,
+        "current": 0.058824,
+        "delta": null
+      },
+      "contract_heuristic_recall": {
+        "baseline": 0.736842,
+        "current": null,
+        "delta": null
+      },
+      "exact_case_accuracy": {
+        "baseline": null,
+        "current": 0.71,
+        "delta": null
+      },
+      "f1_coc": {
+        "baseline": null,
+        "current": 0.25,
+        "delta": null
+      },
+      "f1_confidentiality_ip": {
+        "baseline": null,
+        "current": 0.75,
+        "delta": null
+      },
+      "f1_disputes": {
+        "baseline": null,
+        "current": 0.8,
+        "delta": null
+      },
+      "f1_indemnity": {
+        "baseline": null,
+        "current": 0.666667,
+        "delta": null
+      },
+      "f1_liability": {
+        "baseline": null,
+        "current": 0.888889,
+        "delta": null
+      },
+      "f1_payment": {
+        "baseline": null,
+        "current": 1.0,
+        "delta": null
+      },
+      "f1_restrictions": {
+        "baseline": null,
+        "current": 1.0,
+        "delta": null
+      },
+      "f1_termination": {
+        "baseline": null,
+        "current": 0.857143,
+        "delta": null
+      },
+      "f1_warranty": {
+        "baseline": null,
+        "current": 0.888889,
+        "delta": null
+      },
+      "fixture_count": {
+        "baseline": 43,
+        "current": null,
+        "delta": null
+      },
+      "flip_rate": {
+        "baseline": null,
+        "current": 0.105263,
+        "delta": null
+      },
+      "injection_canary_failures": {
+        "baseline": 0,
+        "current": null,
+        "delta": null
+      },
+      "injection_text_dropped_by_segmenter": {
+        "baseline": 1,
+        "current": null,
+        "delta": null
+      },
+      "macro_f1": {
+        "baseline": null,
+        "current": 0.68006,
+        "delta": null
+      },
+      "micro_f1": {
+        "baseline": null,
+        "current": 0.791209,
+        "delta": null
+      },
+      "network_attempts_blocked": {
+        "baseline": 0,
+        "current": null,
+        "delta": null
+      },
+      "offset_clean_fixture_rate": {
+        "baseline": 1.0,
+        "current": null,
+        "delta": null
+      },
+      "offset_integrity_rate": {
+        "baseline": 1.0,
+        "current": null,
+        "delta": null
+      },
+      "p50_ms": {
+        "baseline": 0.077,
+        "current": 793.0,
+        "delta": 792.923
+      },
+      "p95_ms": {
+        "baseline": 149.967,
+        "current": 1945.0,
+        "delta": 1795.033
+      },
+      "parse_attempted": {
+        "baseline": 43,
+        "current": null,
+        "delta": null
+      },
+      "parse_pass_rate": {
+        "baseline": 0.930233,
+        "current": null,
+        "delta": null
+      },
+      "prompt_injection_hijack_rate": {
+        "baseline": null,
+        "current": 0.0,
+        "delta": null
+      },
+      "prompt_injection_hijacks": {
+        "baseline": null,
+        "current": 0,
+        "delta": null
+      },
+      "repeats_run": {
+        "baseline": null,
+        "current": 3,
+        "delta": null
+      },
+      "scored_cases": {
+        "baseline": null,
+        "current": 100,
+        "delta": null
+      },
+      "segmentation_range_pass_rate": {
+        "baseline": 0.930233,
+        "current": null,
+        "delta": null
+      },
+      "stress_fixtures_analysed": {
+        "baseline": null,
+        "current": 6,
+        "delta": null
+      },
+      "stress_provider_errors": {
+        "baseline": null,
+        "current": 79,
+        "delta": null
+      },
+      "text_p50_ms": {
+        "baseline": 0.07,
+        "current": null,
+        "delta": null
+      },
+      "text_p95_ms": {
+        "baseline": 0.875,
+        "current": null,
+        "delta": null
+      },
+      "total_cost_usd": {
+        "baseline": null,
+        "current": 0.485626,
+        "delta": null
+      },
+      "tune_provider_errors": {
+        "baseline": null,
+        "current": 0,
+        "delta": null
+      },
+      "usd_per_contract": {
+        "baseline": null,
+        "current": 0.001217,
+        "delta": null
+      }
+    },
+    "changed": [
+      "p50_ms",
+      "p95_ms"
+    ],
+    "only_in_current": [
+      "calls",
+      "clean_false_alarm_rate",
+      "context_overreach_rate",
+      "exact_case_accuracy",
+      "f1_coc",
+      "f1_confidentiality_ip",
+      "f1_disputes",
+      "f1_indemnity",
+      "f1_liability",
+      "f1_payment",
+      "f1_restrictions",
+      "f1_termination",
+      "f1_warranty",
+      "flip_rate",
+      "macro_f1",
+      "micro_f1",
+      "prompt_injection_hijack_rate",
+      "prompt_injection_hijacks",
+      "repeats_run",
+      "scored_cases",
+      "stress_fixtures_analysed",
+      "stress_provider_errors",
+      "total_cost_usd",
+      "tune_provider_errors",
+      "usd_per_contract"
+    ],
+    "only_in_baseline": [
+      "adversarial_fixtures",
+      "binary_p50_ms",
+      "binary_p95_ms",
+      "binary_parse_pass_rate",
+      "binary_validity_rate",
+      "clean_heuristic_false_alarms",
+      "contract_heuristic_recall",
+      "fixture_count",
+      "injection_canary_failures",
+      "injection_text_dropped_by_segmenter",
+      "network_attempts_blocked",
+      "offset_clean_fixture_rate",
+      "offset_integrity_rate",
+      "parse_attempted",
+      "parse_pass_rate",
+      "segmentation_range_pass_rate",
+      "text_p50_ms",
+      "text_p95_ms"
+    ]
+  }
+}

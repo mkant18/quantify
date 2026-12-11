@@ -101,6 +101,7 @@ def test_assessor_separates_unknown_from_invalid_or_unavailable():
     assert evaluate(no_model)[0] == [gr.UNAVAILABLE]
 
 
+@pytest.mark.legacy_local  # needs torch / local model runtime (D48); runs on GPU dev boxes, not in hosted CI
 def test_oversize_prompt_cannot_reach_model_generation():
     from types import SimpleNamespace
 

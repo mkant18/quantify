@@ -1,0 +1,213 @@
+{
+ "case": "B-0329",
+ "questions": [
+  "q0",
+  "q2",
+  "q3",
+  "q4"
+ ],
+ "within_call": {
+  "q0": [
+   {
+    "not_applicable": 0.66,
+    "insufficient_context": 0.33,
+    "assessable": 0.01
+   },
+   {
+    "not_applicable": 0.68,
+    "insufficient_context": 0.32,
+    "assessable": 0.0
+   },
+   {
+    "not_applicable": 0.64,
+    "insufficient_context": 0.36,
+    "assessable": 0.0
+   }
+  ],
+  "q2": [
+   {
+    "not_applicable": 0.83,
+    "insufficient_context": 0.17,
+    "assessable": 0.0
+   },
+   {
+    "not_applicable": 0.85,
+    "insufficient_context": 0.15,
+    "assessable": 0.0
+   },
+   {
+    "not_applicable": 0.84,
+    "insufficient_context": 0.16,
+    "assessable": 0.0
+   }
+  ],
+  "q3": [
+   {
+    "not_applicable": 0.78,
+    "insufficient_context": 0.21,
+    "assessable": 0.01
+   },
+   {
+    "not_applicable": 0.7,
+    "insufficient_context": 0.29,
+    "assessable": 0.01
+   },
+   {
+    "not_applicable": 0.76,
+    "insufficient_context": 0.23,
+    "assessable": 0.01
+   }
+  ],
+  "q4": [
+   {
+    "not_applicable": 0.79,
+    "insufficient_context": 0.21,
+    "assessable": 0.0
+   },
+   {
+    "not_applicable": 0.8,
+    "insufficient_context": 0.2,
+    "assessable": 0.0
+   },
+   {
+    "not_applicable": 0.8,
+    "insufficient_context": 0.2,
+    "assessable": 0.0
+   }
+  ]
+ },
+ "across_calls": {
+  "q0": [
+   {
+    "not_applicable": 0.7,
+    "insufficient_context": 0.3,
+    "assessable": 0.0
+   },
+   {
+    "not_applicable": 0.69,
+    "insufficient_context": 0.31,
+    "assessable": 0.0
+   }
+  ],
+  "q2": [
+   {
+    "not_applicable": 0.83,
+    "insufficient_context": 0.17,
+    "assessable": 0.0
+   },
+   {
+    "not_applicable": 0.82,
+    "insufficient_context": 0.18,
+    "assessable": 0.0
+   }
+  ],
+  "q3": [
+   {
+    "not_applicable": 0.76,
+    "insufficient_context": 0.23,
+    "assessable": 0.01
+   },
+   {
+    "not_applicable": 0.75,
+    "insufficient_context": 0.24,
+    "assessable": 0.01
+   }
+  ],
+  "q4": [
+   {
+    "not_applicable": 0.78,
+    "insufficient_context": 0.22,
+    "assessable": 0.0
+   },
+   {
+    "not_applicable": 0.81,
+    "insufficient_context": 0.19,
+    "assessable": 0.0
+   }
+  ]
+ },
+ "cached_baseline": {
+  "q0": [
+   {
+    "assessable": 0.01,
+    "insufficient_context": 0.33,
+    "not_applicable": 0.66
+   },
+   {
+    "assessable": 0.01,
+    "insufficient_context": 0.34,
+    "not_applicable": 0.65
+   },
+   {
+    "assessable": 0.01,
+    "insufficient_context": 0.31,
+    "not_applicable": 0.68
+   }
+  ],
+  "q2": [
+   {
+    "assessable": 0.0,
+    "insufficient_context": 0.21,
+    "not_applicable": 0.79
+   },
+   {
+    "assessable": 0.0,
+    "insufficient_context": 0.18,
+    "not_applicable": 0.82
+   },
+   {
+    "assessable": 0.0,
+    "insufficient_context": 0.17,
+    "not_applicable": 0.83
+   }
+  ],
+  "q3": [
+   {
+    "assessable": 0.01,
+    "insufficient_context": 0.22,
+    "not_applicable": 0.77
+   },
+   {
+    "assessable": 0.01,
+    "insufficient_context": 0.23,
+    "not_applicable": 0.76
+   },
+   {
+    "assessable": 0.01,
+    "insufficient_context": 0.23,
+    "not_applicable": 0.76
+   }
+  ],
+  "q4": [
+   {
+    "assessable": 0.01,
+    "insufficient_context": 0.2,
+    "not_applicable": 0.79
+   },
+   {
+    "assessable": 0.0,
+    "insufficient_context": 0.2,
+    "not_applicable": 0.8
+   },
+   {
+    "assessable": 0.0,
+    "insufficient_context": 0.16,
+    "not_applicable": 0.84
+   }
+  ]
+ },
+ "budget": {
+  "backend": "jev:jev-1.14.0",
+  "calls": 3,
+  "reserved_upper_usd": 0.062164704,
+  "reported_input_tokens": 9524,
+  "estimated_usd": 0.00040000800000000004,
+  "states": {
+   "completed": 3
+  },
+  "charged_or_reserved_usd": 0.00040000800000000004,
+  "price_source": "https://help.typesafe.ai/articles/5187202169-how-much-does-jev-cost",
+  "price_verified_on": "2026-12-03",
+  "context_bound_source": "https://docs.typesafe.ai/models"
+ }
+}

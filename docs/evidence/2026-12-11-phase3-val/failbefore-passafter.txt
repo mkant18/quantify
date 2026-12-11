@@ -1,0 +1,11 @@
+pipeline/tests/test_reliability_failbefore.py
+--- on 2d9216c (feat/real-product-workbench, pre-redesign worktree)
+FAILED pipeline/tests/test_reliability_failbefore.py::test_model_sees_only_the_baseline_context
+FAILED pipeline/tests/test_reliability_failbefore.py::test_defect_prompt_carries_no_symbolic_hint_line
+FAILED pipeline/tests/test_reliability_failbefore.py::test_router_absent_fails_closed
+FAILED pipeline/tests/test_reliability_failbefore.py::test_confident_defect_answer_is_not_resampled
+FAILED pipeline/tests/test_reliability_failbefore.py::test_borderline_resamples_in_one_extra_call
+FAILED pipeline/tests/test_reliability_failbefore.py::test_choice_that_is_not_a_top_label_fails_closed
+6 failed, 17 warnings in 0.15s
+--- redesign
+6 passed, 17 warnings in 0.10s

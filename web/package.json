@@ -9,6 +9,7 @@
     "lint": "oxlint",
     "test": "vitest run && node scripts/check-chunk.ts && node scripts/check-chunk-edges.ts && node scripts/check-plain.ts && node scripts/check-admission-live.ts",
     "test:unit": "vitest run",
+    "test:e2e": "playwright test",
     "preview": "vite preview"
   },
   "dependencies": {

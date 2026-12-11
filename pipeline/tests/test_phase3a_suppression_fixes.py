@@ -39,7 +39,7 @@ def _rule(rid, families, basis, *, jurisdictions=None):
             "applicability": f"{rid} applies when its subject matter is engaged.",
             "context_requirements": "Complete clause wording plus the deal brief.",
             "reason": f"{rid} names a defect established by the operative wording.",
-            "authority_ids": [], "jurisdictions": jurisdictions or []}
+            "authority_ids": ["AUTH_NY"] if basis == "legal" else [], "jurisdictions": jurisdictions or []}
 
 
 # Six rules: three that must always reach the model (drafting, coc, liability), two the family gate may skip,
@@ -57,7 +57,8 @@ GATED = {"TERM_GATED", "PAY_GATED"}
 @pytest.fixture
 def router_registry(tmp_path):
     (tmp_path / "rules.json").write_text(json.dumps({"version": "test-1", "rules": ROUTER_RULES}), encoding="utf-8")
-    (tmp_path / "authorities.json").write_text(json.dumps({"version": "test-1", "authorities": []}), encoding="utf-8")
+    (tmp_path / "authorities.json").write_text(json.dumps({"version": "test-1", "authorities": [
+        {"id": "AUTH_NY", "jurisdiction": "NY", "title": "ny"}]}), encoding="utf-8")
     return tmp_path
 
 

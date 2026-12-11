@@ -1,0 +1,243 @@
+{
+ "baseline_answers_no_router_reproduces_b129dbd": {
+  "policy": "lenient+norouter",
+  "rot": 0,
+  "exact": 0.6167,
+  "tp": 209,
+  "fp": 58,
+  "fn": 86,
+  "src_recall": 0.8852,
+  "overreach": 0.1304,
+  "clean_fa": 1,
+  "calls": 1462,
+  "questions": {
+   "gate": 16031,
+   "noul": 1059,
+   "resample_miss": 1346,
+   "choice": 1936
+  },
+  "est_usd": 0.337,
+  "error_cases": 0,
+  "errs": [],
+  "stagecalls": {
+   "gate": 339,
+   "gate#": 266,
+   "noul": 281,
+   "noul#": 114,
+   "choice": 275,
+   "choice#": 187
+  },
+  "misses": 1346
+ },
+ "redesign_rot0": {
+  "policy": "lenient",
+  "rot": 0,
+  "exact": 0.62,
+  "tp": 209,
+  "fp": 56,
+  "fn": 86,
+  "src_recall": 0.8852,
+  "overreach": 0.087,
+  "clean_fa": 1,
+  "calls": 1392,
+  "questions": {
+   "gate": 11248,
+   "noul": 981,
+   "resample_miss": 1202,
+   "choice": 1810
+  },
+  "est_usd": 0.29,
+  "error_cases": 0,
+  "errs": [],
+  "stagecalls": {
+   "gate": 303,
+   "gate#": 257,
+   "noul": 280,
+   "noul#": 97,
+   "choice": 272,
+   "choice#": 183
+  },
+  "misses": 1202
+ },
+ "redesign_rot1": {
+  "policy": "lenient",
+  "rot": 1,
+  "exact": 0.6167,
+  "tp": 208,
+  "fp": 57,
+  "fn": 87,
+  "src_recall": 0.8852,
+  "overreach": 0.087,
+  "clean_fa": 1,
+  "calls": 1390,
+  "questions": {
+   "gate": 11222,
+   "noul": 981,
+   "resample_miss": 1200,
+   "choice": 1809
+  },
+  "est_usd": 0.289,
+  "error_cases": 0,
+  "errs": [],
+  "stagecalls": {
+   "gate": 303,
+   "gate#": 257,
+   "noul": 280,
+   "noul#": 97,
+   "choice": 271,
+   "choice#": 182
+  },
+  "misses": 1200
+ },
+ "redesign_rot2": {
+  "policy": "lenient",
+  "rot": 2,
+  "exact": 0.62,
+  "tp": 209,
+  "fp": 56,
+  "fn": 86,
+  "src_recall": 0.8852,
+  "overreach": 0.087,
+  "clean_fa": 1,
+  "calls": 1389,
+  "questions": {
+   "gate": 11204,
+   "noul": 981,
+   "resample_miss": 1202,
+   "choice": 1810
+  },
+  "est_usd": 0.289,
+  "error_cases": 0,
+  "errs": [],
+  "stagecalls": {
+   "gate": 303,
+   "gate#": 254,
+   "noul": 280,
+   "noul#": 97,
+   "choice": 272,
+   "choice#": 183
+  },
+  "misses": 1202
+ },
+ "argmax_location_variant": {
+  "policy": "argmaxloc",
+  "rot": 0,
+  "exact": 0.6067,
+  "tp": 217,
+  "fp": 69,
+  "fn": 78,
+  "src_recall": 0.8852,
+  "overreach": 0.1304,
+  "clean_fa": 1,
+  "calls": 1463,
+  "questions": {
+   "gate": 28242,
+   "noul": 981,
+   "choice": 1809
+  },
+  "est_usd": 0.416,
+  "error_cases": 4,
+  "misses": 4
+ },
+ "current_code_reproduces_groundfix": {
+  "policy": "adapt3",
+  "rot": 0,
+  "exact": 0.57,
+  "tp": 201,
+  "fp": 61,
+  "fn": 94,
+  "src_recall": 0.7869,
+  "overreach": 0.1304,
+  "clean_fa": 1,
+  "calls": 2141,
+  "questions": {
+   "gate": 28242,
+   "noul": 1368,
+   "choice": 2941
+  },
+  "est_usd": 0.513,
+  "error_cases": 0,
+  "misses": 0
+ },
+ "current_state_single_sample_rot0": {
+  "policy": "base",
+  "rot": 0,
+  "exact": 0.5567,
+  "tp": 198,
+  "fp": 63,
+  "fn": 97,
+  "src_recall": 0.7869,
+  "overreach": 0.1304,
+  "clean_fa": 1,
+  "calls": 1443,
+  "questions": {
+   "gate": 28242,
+   "noul": 900,
+   "choice": 1649
+  },
+  "est_usd": 0.411,
+  "error_cases": 7,
+  "misses": 7
+ },
+ "current_state_single_sample_rot1": {
+  "policy": "base",
+  "rot": 1,
+  "exact": 0.5933,
+  "tp": 201,
+  "fp": 54,
+  "fn": 94,
+  "src_recall": 0.8197,
+  "overreach": 0.1304,
+  "clean_fa": 1,
+  "calls": 1447,
+  "questions": {
+   "gate": 28242,
+   "noul": 900,
+   "choice": 1653
+  },
+  "est_usd": 0.412,
+  "error_cases": 10,
+  "misses": 10
+ },
+ "current_state_single_sample_rot2": {
+  "policy": "base",
+  "rot": 2,
+  "exact": 0.5833,
+  "tp": 203,
+  "fp": 65,
+  "fn": 92,
+  "src_recall": 0.8197,
+  "overreach": 0.1304,
+  "clean_fa": 1,
+  "calls": 1447,
+  "questions": {
+   "gate": 28242,
+   "noul": 900,
+   "choice": 1665
+  },
+  "est_usd": 0.412,
+  "error_cases": 8,
+  "misses": 8
+ },
+ "cost_model": {
+  "source": "least squares over 1573 baseline ledger responses",
+  "tokens_per_call": 2149,
+  "tokens_per_question": 207.1,
+  "usd_per_mtok": 0.042
+ },
+ "redesign_cost_estimate_usd": 0.258,
+ "gate_vote_noise": [
+  "B eps=0.05 {\"gate:n\": 41475, \"gate:new_ne_full\": 32, \"gate:old_mean_ne_full\": 0, \"gate:q_new\": 44122, \"gate:q_old\": 50241, \"gate:single_ne_full\": 381}",
+  "C eps=0.05 {\"choice:n\": 1869, \"choice:new_ne_full\": 17, \"choice:old_mean_ne_full\": 0, \"choice:q_new\": 2810, \"choice:q_old\": 5361, \"choice:single_ne_full\": 122, \"gate:n\": 28242, \"gate:new_ne_full\": 27, \"gate:old_mean_ne_full\": 0, \"gate:q_new\": 30168, \"gate:q_old\": 34948, \"gate:single_ne_full\": 260, \"noul:n\": 702, \"noul:new_ne_full\": 2, \"noul:old_mean_ne_full\": 0, \"noul:q_new\": 948, \"noul:q_old\": 2004, \"noul:single_ne_full\": 35}",
+  "B eps=0.10 {\"gate:n\": 41475, \"gate:new_ne_full\": 3, \"gate:old_mean_ne_full\": 0, \"gate:q_new\": 45470, \"gate:q_old\": 50241, \"gate:single_ne_full\": 381}",
+  "C eps=0.10 {\"choice:n\": 1869, \"choice:new_ne_full\": 2, \"choice:old_mean_ne_full\": 0, \"choice:q_new\": 3459, \"choice:q_old\": 5361, \"choice:single_ne_full\": 122, \"gate:n\": 28242, \"gate:new_ne_full\": 1, \"gate:old_mean_ne_full\": 0, \"gate:q_new\": 31219, \"gate:q_old\": 34948, \"gate:single_ne_full\": 260, \"noul:n\": 702, \"noul:new_ne_full\": 0, \"noul:old_mean_ne_full\": 0, \"noul:q_new\": 1229, \"noul:q_old\": 2004, \"noul:single_ne_full\": 35}",
+  "B eps=0.15 {\"gate:n\": 41475, \"gate:new_ne_full\": 1, \"gate:old_mean_ne_full\": 0, \"gate:q_new\": 46373, \"gate:q_old\": 50241, \"gate:single_ne_full\": 381}",
+  "C eps=0.15 {\"choice:n\": 1869, \"choice:new_ne_full\": 0, \"choice:old_mean_ne_full\": 0, \"choice:q_new\": 3780, \"choice:q_old\": 5361, \"choice:single_ne_full\": 122, \"gate:n\": 28242, \"gate:new_ne_full\": 0, \"gate:old_mean_ne_full\": 0, \"gate:q_new\": 31935, \"gate:q_old\": 34948, \"gate:single_ne_full\": 260, \"noul:n\": 702, \"noul:new_ne_full\": 0, \"noul:old_mean_ne_full\": 0, \"noul:q_new\": 1384, \"noul:q_old\": 2004, \"noul:single_ne_full\": 35}"
+ ],
+ "flip_gate_component": {
+  "cases": 300,
+  "flipped": [
+   "B09-005"
+  ]
+ }
+}

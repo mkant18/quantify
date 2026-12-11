@@ -1,48 +1,53 @@
-"""Location grounding under adaptive voting: majority of per-sample decisions, not a cut on the pooled mean."""
+"""Location grounding: accepted(...) applied to the pooled mean of the samples. Ungrounded or a mean under the cut gives
+None; invalid labels and empty samples raise."""
 import pytest
 
-from pipeline.defects import CUTS, grounded_location
+from pipeline.defects import CUTS, accepted, pool
 
-ALLOWED = {"c1", "c2", "missing_protection", "ungrounded"}
-
-
-def s(choice, **probs):
-    full = {k: 0.0 for k in ALLOWED}
-    full.update(probs)
-    rest = 1 - sum(full.values())
-    full["ungrounded"] += rest  # keep each sample a valid distribution
-    return {"choice": choice, "probabilities": full}
+LABELS = {"c1", "c2", "missing_protection", "ungrounded"}
+CUT = CUTS["location"]
 
 
-def test_single_sample_is_exactly_the_pre_adaptive_rule():
-    assert grounded_location([s("c1", c1=0.6)], ALLOWED, CUTS["location"])[0] == "c1"
-    assert grounded_location([s("c1", c1=0.49, c2=0.3)], ALLOWED, CUTS["location"]) is None
-    assert grounded_location([s("ungrounded", ungrounded=0.9)], ALLOWED, CUTS["location"]) is None
+def decide(sample):
+    return accepted(sample, LABELS, {"ungrounded"}, CUT)
 
 
-def test_unanimous_location_is_grounded_even_when_pooled_mean_is_under_the_cut():
-    # val B-0198 shape: c1 chosen 3/3, mean P(c1) 0.47 -- the old mean cut rejected it
-    samples = [s("c1", c1=0.55, c2=0.25), s("c1", c1=0.52, c2=0.3), s("c1", c1=0.34, c2=0.26, missing_protection=0.25)]
-    loc, mean = grounded_location(samples, ALLOWED, CUTS["location"])
-    assert loc == "c1" and mean < CUTS["location"]
+def loc(**probs):
+    """A valid sample: the argmax label is the choice, unspecified labels get 0. Callers keep the probabilities summing to 1."""
+    return {"choice": max(probs, key=probs.get), "probabilities": {k: probs.get(k, 0.0) for k in LABELS}}
 
 
-def test_needs_a_strict_majority_of_passing_samples():
-    samples = [s("c1", c1=0.6), s("c1", c1=0.45, c2=0.4), s("c2", c2=0.7)]
-    assert grounded_location(samples, ALLOWED, CUTS["location"]) is None  # 1 of 3 passes for c1, 1 of 3 for c2
+def test_single_sample_at_or_above_the_cut_is_grounded():
+    assert pool([loc(c1=.5, c2=.3, ungrounded=.2)], decide, None).decision == "c1"
+    assert pool([loc(c1=.49, c2=.3, ungrounded=.21)], decide, None).decision is None
 
 
-def test_split_between_real_locations_is_not_grounded():
-    assert grounded_location([s("c1", c1=0.6), s("c2", c2=0.6)], ALLOWED, CUTS["location"]) is None
+def test_ungrounded_is_none():
+    assert pool([loc(ungrounded=.9, c1=.1)], decide, None).decision is None
+
+
+def test_decision_is_taken_on_the_pooled_mean_not_per_sample():
+    # Each sample passes alone (c1 at .55, .52, .34 is the choice of each sample where it leads), but the mean P(c1)
+    # is about 0.47, under the cut, so the pooled decision is None.
+    samples = [loc(c1=.55, c2=.25, ungrounded=.2), loc(c1=.52, c2=.3, ungrounded=.18), loc(c1=.34, c2=.26, missing_protection=.25, ungrounded=.15)]
+    assert accepted(samples[0], LABELS, {"ungrounded"}, CUT) == "c1"
+    out = pool(samples, decide, None)
+    assert out.decision is None and out.answer["choice"] == "c1"
+    assert out.answer["probabilities"]["c1"] == pytest.approx(.47)
 
 
 def test_majority_missing_protection_is_grounded():
-    samples = [s("missing_protection", missing_protection=0.8), s("missing_protection", missing_protection=0.7), s("c1", c1=0.6)]
-    assert grounded_location(samples, ALLOWED, CUTS["location"])[0] == "missing_protection"
+    samples = [loc(missing_protection=.9, ungrounded=.1), loc(missing_protection=.8, ungrounded=.2), loc(c1=.6, ungrounded=.4)]
+    assert pool(samples, decide, None).decision == "missing_protection"
 
 
-def test_invalid_sample_raises_instead_of_being_skipped():
+def test_invalid_label_raises():
     with pytest.raises(ValueError):
-        grounded_location([s("c9", c1=0.6)], ALLOWED, CUTS["location"])
+        pool([dict(loc(c1=1.0), choice="c9")], decide, None)
     with pytest.raises(ValueError):
-        grounded_location([], ALLOWED, CUTS["location"])
+        pool([{"choice": "c1", "probabilities": {"c1": 1.0, "c9": 0.0}}], decide, None)
+
+
+def test_empty_samples_raise():
+    with pytest.raises(ValueError, match="no samples to pool"):
+        pool([], decide, None)

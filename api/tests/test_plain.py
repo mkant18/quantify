@@ -367,3 +367,116 @@ def test_gloss_values_are_plain():
 def test_unknown_label_is_bare():
     out = render(trace(clause([], clause_type="Zzz")))["clauses"][0]
     assert "a zzz clause" in out["text"] and "(" not in out["text"]
+
+
+# ---- schema 2: diagnostics, defect summary, precedent rerank ------------------------------------------------------------------
+
+REASONS = ["missing_key", "spend_cap", "credit_out_402", "timeout", "db_offline", "hosted_only_no_local_fallback", "rate_limit_429",
+           "model_unavailable_404", "malformed_response", "budget_exceeded", "backend_error", "missing_budget_or_key"]
+
+
+def test_every_canonical_reason_code_has_a_description():
+    from pipeline.trace import REASON_CODES
+    assert set(REASONS) == set(REASON_CODES) == set(api.plain.REASON_DESCRIPTIONS)
+
+
+@pytest.mark.parametrize("reason", REASONS)
+def test_render_diagnostic_is_plain_for_every_reason(reason):
+    out = api.plain.render_diagnostic({"stage": "embedding", "reason": reason, "recoverable": True, "status_code": 429,
+                                       "detail_class": "HTTPStatusError"})
+    assert set(out) == {"reason", "headline", "text", "next", "recoverable"} and out["reason"] == reason
+    assert all(isinstance(out[k], str) and out[k] for k in ("headline", "text", "next")) and out["recoverable"] is True
+    for s in (out["headline"], out["text"], out["next"]):
+        assert not [w for w in BANNED if w in s.lower()], s
+        assert not re.search(r"\d|None|HTTPStatusError|embedding", s), s  # no status codes, class names or internals
+        assert "  " not in s and "\n" not in s
+    assert sentences(out["text"]) <= 2 and sentences(out["next"]) <= 2
+
+
+def test_render_diagnostic_recoverable_follows_the_record_else_the_default():
+    assert api.plain.render_diagnostic({"reason": "timeout"})["recoverable"] is True
+    assert api.plain.render_diagnostic({"reason": "missing_key"})["recoverable"] is False
+    assert api.plain.render_diagnostic({"reason": "timeout", "recoverable": False})["recoverable"] is False
+    assert api.plain.render_diagnostic({"reason": "missing_key", "recoverable": "yes"})["recoverable"] is False
+
+
+@pytest.mark.parametrize("bad", [None, {}, {"reason": "brand_new"}, {"reason": None}, "timeout", 5, []])
+def test_render_diagnostic_unknown_or_junk_reads_as_a_generic_failure(bad):
+    out = api.plain.render_diagnostic(bad)
+    assert out["reason"] == "backend_error" and out["headline"] == "Something went wrong on our side"
+
+
+def test_render_adds_diagnostics_once_per_reason_and_only_when_present():
+    d = lambda reason, **kw: {"stage": "s", "reason": reason, "detail_class": None, "status_code": None, "recoverable": True,
+                              "at_ms": 1, **kw}
+    t = trace(clause([tm(), fm(), cc()]), schema=2, diagnostics=[d("timeout"), d("rate_limit_429"), d("timeout", stage="t"), "junk"])
+    out = render(t)
+    assert [x["reason"] for x in out["diagnostics"]] == ["timeout", "rate_limit_429", "backend_error"]
+    assert out["clauses"][0]["notice"] == NOTICE  # the fail-closed notice is untouched by diagnostics
+    for plain in (render(trace(clause([]))), render(trace(clause([]), schema=2, diagnostics=[], defect_summary=None)),
+                  render(trace(diagnostics=None)), render(trace(diagnostics="x"))):
+        assert set(plain) == {"run", "clauses"}
+
+
+def test_schema_1_output_is_unchanged_by_schema_2_support():
+    t = trace(*[c[1] for c in CASES], fallback_reason="spend_cap")
+    out = render(t)
+    assert set(out) == {"run", "clauses"} and out["run"]["headline"] == RUN_FEW
+
+
+def _defect_trace(**ds):
+    steps = [{"step": "rule_routed", "rule_id": "r1"}, {"step": "defect_scored", "rule_id": "r1", "status": "present"}]
+    return trace(schema=2, run_steps=steps, defect_summary={"rules_routed": 2, "present": 1, "deduct": 1, "abstain": 0,
+                                                              "budget_status": "ok", **ds})
+
+
+@pytest.mark.parametrize("ds,expected", [
+    ({}, "We applied 2 rules to this text; 1 looked present and 1 was set aside."),
+    ({"rules_routed": 1, "deduct": 0}, "We applied 1 rule to this text; 1 looked present."),
+    ({"deduct": 2, "abstain": 3}, "We applied 2 rules to this text; 1 looked present, 2 were set aside and 3 could not be decided."),
+    ({"present": 0, "deduct": 0}, "We applied 2 rules to this text."),
+    ({"rules_routed": 0, "present": 0, "deduct": 0}, "We ran the problem checks on this text."),
+    ({"budget_status": "exceeded"}, "We applied 2 rules to this text; 1 looked present and 1 was set aside. "
+                                    "Some checks were cut short because their budget ran out."),
+    ({"budget_status": "unavailable"}, "We applied 2 rules to this text; 1 looked present and 1 was set aside. "
+                                       "Some checks could not run because a budget or key is missing."),
+])
+def test_defect_summary_sentence(ds, expected):
+    assert render(_defect_trace(**ds))["defect_summary"] == expected
+
+
+def test_defect_summary_without_the_summary_dict_counts_the_routed_steps():
+    t = trace(run_steps=[{"step": "rule_routed"}, {"step": "rule_routed"}, {"step": "rule_routed"}])
+    assert render(t)["defect_summary"] == "We applied 3 rules to this text."
+    assert "defect_summary" not in render(trace(run_steps=[{"step": "segment"}]))
+
+
+@pytest.mark.parametrize("junk", [{"rules_routed": "x", "present": True, "deduct": -1, "abstain": None},
+                                  {"rules_routed": None}, {}])
+def test_defect_summary_ignores_junk_counts(junk):
+    out = render(trace(schema=2, run_steps=[{"step": "rule_routed"}], defect_summary=junk))["defect_summary"]
+    assert "None" not in out and "True" not in out and "-1" not in out and out.endswith(".")
+
+
+@pytest.mark.parametrize("step,expected", [
+    ({"candidates": 8, "accepted": 3}, "We put 8 reference clauses in order of how close they are to this text and kept 3."),
+    ({"candidates": 1, "accepted": 1}, "We put 1 reference clause in order of how close they are to this text and kept 1."),
+    ({"candidates": 5, "accepted": 0}, "We put 5 reference clauses in order of how close they are to this text, and none were close enough to keep."),
+    ({"candidates": "x"}, "We put the reference clauses in order of how close they are to this text."),
+])
+def test_precedent_rerank_sentence(step, expected):
+    t = trace(run_steps=[{"step": "precedent_reranked", "model": "cohere/rerank-5-fast", **step}])
+    out = render(t)["precedent_rerank"]
+    assert out == expected and "cohere" not in out and "rerank" not in out.lower()
+    assert "precedent_rerank" not in render(trace(run_steps=[]))
+
+
+def test_schema_2_rendering_is_pure_and_robust():
+    t = _defect_trace()
+    t["diagnostics"] = [{"reason": "timeout"}]
+    t["run_steps"].append({"step": "precedent_reranked", "candidates": 2, "accepted": 1})
+    before = copy.deepcopy(t)
+    assert render(t) == render(copy.deepcopy(t)) and t == before
+    for bad in ({"diagnostics": [None, 3, {}]}, {"defect_summary": "x"}, {"run_steps": [None, 3, {"step": "precedent_reranked"}]},
+                {"defect_summary": []}):
+        render(trace(**bad))

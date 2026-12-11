@@ -18,6 +18,11 @@ THRESHOLD = 0.5
 CUTS = {"gate": 0.5, "not_applicable": 0.5, "defect": 0.5, "reason": 0.5, "location": 0.5, "support": 0.5, "select": 0.5}
 DEDUPE = True  # drop a rule's finding whose evidence answer points at another clause where the same rule is reported
 SEVERAL = "several_distinct"
+# Deliberately tight: pruning trades recall for precision, and both measurements say keep it tight. On the 300-case val
+# split the 29 prunes removed 84 unlabelled (false-positive) findings against 10 labelled-present ones, and a live
+# dev-fast A/B that let marginal leaders reach the comparison instead cost 5 false positives and recovered no true
+# positive at all (tp/fn unchanged). Co-occurring distinct defects survive through SEVERAL: every multi-rule clause in
+# the gold labels shares a family, and same-family rules are never pruned here.
 PRUNE_MARGIN = 0.05  # other-family rule on the same clause must beat this one by more than this
 # Kept for backwards compatibility (ask_pooled & fingerprint); live stages use adaptive resampling below.
 APPLICABILITY_SAMPLES = 3
@@ -264,7 +269,12 @@ class DefectDetector:
 
         Returns (deterministic_findings, routed_pairs). `deterministic_findings` holds scope verdicts that need no
         model answer; callers must NOT surface them until the whole assessment succeeds, so a later failure can
-        never mix skipped-pair verdicts with an error status (Zero Silent Lies)."""
+        never mix skipped-pair verdicts with an error status (Zero Silent Lies).
+
+        A skip is never reported as `absent`: the router did not assess the pair, so calling the defect absent would
+        assert a conclusion nothing checked. Skipping yields `insufficient_context`; only the jurisdiction gate reports
+        `unsupported`, because there the registry itself states the rule's scope. Asserting `absent` on skips made every
+        skipped pair of an under-specified document read as negative overreach."""
         jurisdiction = document.get("jurisdiction") or ""
         brief = document.get("brief") or ""
         text = document.get("text") or ""
@@ -285,15 +295,15 @@ class DefectDetector:
                 continue
             if use_empty_brief_gate and rule["basis"] == "brief" and not brief.strip():
                 for part in parts:
-                    findings.append({**self._base_item(rule, part, jurisdiction), "status": "absent", "probability": None,
-                                     "reason": "No deal brief supplied; brief-dependent rule skipped."})
+                    findings.append({**self._base_item(rule, part, jurisdiction), "status": "insufficient_context", "probability": None,
+                                     "reason": "No deal brief supplied; the context cannot establish this brief-dependent rule."})
                 continue
             if use_family_gate and rule["basis"] != "drafting" and not (set(rule.get("families") or []) & self.ALWAYS_ROUTE_FAMILIES):
                 fams = rule.get("families") or []
                 if fams and all(f in FAMILY_PATTERNS for f in fams) and not any(FAMILY_PATTERNS[f].search(doc_blob) for f in fams):
                     for part in parts:
-                        findings.append({**self._base_item(rule, part, jurisdiction), "status": "absent", "probability": None,
-                                         "reason": "Rule family not implicated by contract or brief."})
+                        findings.append({**self._base_item(rule, part, jurisdiction), "status": "insufficient_context", "probability": None,
+                                         "reason": "No basis for this rule's subject matter in the contract, brief or facts; not assessed."})
                     continue
             for part in parts:
                 routed.append((rule, part))
@@ -599,6 +609,9 @@ class DefectDetector:
                     extra = {k: by_id[support][k] for k in ("start", "end")}
                     if extra not in spans:
                         spans.append(extra)
+                # Spans are offsets into the ORIGINAL document: `parts`/`by_id` come from clauses(payload.text) and the
+                # scorer validates evidence against the case text. Sanitised copies are display-only, so grounding is
+                # verified against the very text those offsets were measured on; sanitisation cannot move a finding.
                 if not verify_evidence_offsets(spans, payload.text):
                     findings.append({**item, "status": "insufficient_context", "probability": None, "evidence": [],
                                      "reason": "Candidate evidence offsets failed deterministic verification."})

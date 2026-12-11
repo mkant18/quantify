@@ -206,6 +206,30 @@ def _is_borderline(question: dict, answer: dict) -> bool:
     return ADAPTIVE_NOUL_BAND[0] <= top1 <= ADAPTIVE_NOUL_BAND[1] or (top1 - top2) < ADAPTIVE_CHOICE_MARGIN
 
 
+def grounded_location(samples: list[dict], allowed: set[str], cut: float) -> tuple[str, float] | None:
+    """Majority vote of the single-sample grounding rule: a location is accepted when more than half of the
+    samples, each judged alone, pick that same real location (not `ungrounded`) with probability >= `cut`.
+
+    With one sample this is exactly the pre-adaptive rule. It replaces a cut on the pooled MEAN, which on a
+    many-way location question rejected unanimous answers (val B-0198: c1 chosen 3/3, mean P(c1) 0.47 < 0.5)
+    and cost 14 val true positives vs single-sample grounding (2026-12-11 post-hotfix val diagnosis).
+    Returns (location, mean probability of that location over all samples) or None when nothing is grounded."""
+    if not samples:
+        raise ValueError("no samples to pool")
+    passing = []
+    for s in samples:
+        choice_, p = selected(s, allowed)
+        if choice_ != "ungrounded" and p >= cut:
+            passing.append(choice_)
+    if not passing:
+        return None
+    location = max(sorted(set(passing)), key=passing.count)
+    count = passing.count(location)
+    if count * 2 <= len(samples):
+        return None
+    return location, sum(probability(s["probabilities"][location]) for s in samples) / len(samples)
+
+
 class DefectDetector:
     def __init__(self, client, root: Path = ROOT):
         self.client = client
@@ -597,11 +621,15 @@ class DefectDetector:
                     findings.append({**item, "status": "insufficient_context", "probability": None,
                                      "reason": "The candidate defect reason is not established by the supplied context."})
                     continue
-                location, p = selected(evidence[key], set(by_id) | {"missing_protection", "ungrounded"})
-                if location == "ungrounded" or p < CUTS["location"]:
+                loc_allowed = set(by_id) | {"missing_protection", "ungrounded"}
+                selected(evidence[key], loc_allowed)  # validates the pooled answer's shape
+                grounded = grounded_location([run[key] for run in ev_samples if key in run] or [evidence[key]],
+                                             loc_allowed, CUTS["location"])
+                if grounded is None:
                     findings.append({**item, "status": "insufficient_context", "probability": None,
                                      "reason": "A candidate defect lacked grounded evidence."})
                     continue
+                location = grounded[0]
                 span = part if location == "missing_protection" else by_id[location]
                 spans = [{"start": span["start"], "end": span["end"]}]
                 support, support_p = selected(evidence[key + "_support"], set(by_id) | {"none"})

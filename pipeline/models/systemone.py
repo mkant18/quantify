@@ -1,16 +1,20 @@
 """One client for System One-shaped typed decisions (noul / choice / score):
 Jev over the TypeSafe API, Laya on local weights, ScaleDown classify and Kev over OpenRouter's decisions endpoint,
 and Kev self-hosted (`python -m kev.serve`, github.com/jaredpalmer/kev, which mirrors the System One API).
-All of them take the same request: {"model", "state", "questions"}. Keyed backends raise BackendUnavailable without a key."""
+All of them take the same request: {"model", "state", "questions"}. Keyed backends raise BackendUnavailable without a key.
+`kev` (the hosted `jaredpalmer/kev-4b`) is delisted on OpenRouter: selecting it raises BackendUnavailable at once instead of
+reaching the provider for an opaque 404. `CascadeTransport` routes a batch fast-first and re-asks only the borderline or
+positive questions of a stronger backend."""
 from __future__ import annotations
 
+import inspect
 import json
 import math
 import os
 import threading
 
 from pipeline import config, spend
-from pipeline.models.interfaces import BackendUnavailable
+from pipeline.models.interfaces import BackendUnavailable  # re-exported: callers import it from this module
 
 JEV_MODEL = os.getenv("JEV_MODEL", "jev-1.14.0")  # pinned: the jev-latest alias moves between releases
 # Kev (Apache-2.0, jaredpalmer/kev): open decision models built to mirror Jev. Only kev-4b is hosted (OpenRouter, 8K context);
@@ -18,6 +22,11 @@ JEV_MODEL = os.getenv("JEV_MODEL", "jev-1.14.0")  # pinned: the jev-latest alias
 KEV_MODEL = os.getenv("KEV_MODEL", "jaredpalmer/kev-4b")
 KEV_LOCAL_URL = os.getenv("KEV_LOCAL_URL", "http://127.0.0.1:8009/v1/systemone")
 KEV_LOCAL_MODEL = os.getenv("KEV_LOCAL_MODEL", "kev-latest")
+# Deprecated/delisted backends that stay registered (BYOD pricing, batching and CLI choices still name them) but must
+# never reach the provider: an explicit, actionable failure beats an opaque HTTP 404 from OpenRouter.
+DELISTED_BACKENDS = {
+    "kev": "jaredpalmer/kev-4b is delisted on OpenRouter (HTTP 404); use 'jev' or 'kev-local'",
+}
 BACKENDS = {  # name -> (url, key env var, model)
     "jev": ("https://api.typesafe.ai/v1/systemone", "TYPESAFE_API_KEY", JEV_MODEL),
     "scaledown-classify": ("https://openrouter.ai/api/alpha/decisions", "OPENROUTER_API_KEY", "scaledown/classify-1"),
@@ -57,6 +66,8 @@ class HttpTransport:
         self.key = config.key(key_env)
         if not self.key and name not in _KEY_OPTIONAL:
             raise BackendUnavailable(f"{key_env} not set (run under `doppler run -p quantify -c dev --`)")
+        if name in DELISTED_BACKENDS:  # after the key check, so a keyless run still names the missing key first
+            raise BackendUnavailable(DELISTED_BACKENDS[name])
 
     def post(self, body: dict, tries: int = 5) -> dict:
         import httpx
@@ -113,6 +124,108 @@ class LayaTransport:
         return self.agent.system_one(body["state"], body["questions"])
 
 
+def _accepts_tries(transport) -> bool:
+    """HttpTransport retries on `tries`; BudgetTransport.post(body) reserves once and forwards `tries=1` itself, so the
+    cascade must not pass a second positional argument to it (that would be a TypeError, not a billable call)."""
+    try:
+        params = inspect.signature(transport.post).parameters
+    except (TypeError, ValueError):  # exotic callables: assume the simple one-argument form
+        return False
+    return "tries" in params or any(p.kind is inspect.Parameter.VAR_POSITIONAL for p in params.values())
+
+
+def _escalates(answer, radius: float) -> bool:
+    """True when an answer is borderline or positive, i.e. NOT a high-certainty negative worth keeping on the fast model.
+
+    `noul`: a clear negative is `p <= 0.5 - radius`; a borderline (|p - 0.5| < radius) or positive (p >= 0.5) answer
+    escalates, which the single threshold `p >= 0.5 - radius` states exactly. Choice/probabilities: the exact decision
+    radius `min(|p_top - 0.5|, (p_top - p_second) / 2)` (the cut and argmax boundaries of the stage-adaptive kernel)
+    below `radius` is borderline, and a top label under `0.5 - radius` means no label dominates at all, so the answer is
+    not a clear negative either. Unreadable answers fail open to the strong model.
+    """
+    if not isinstance(answer, dict):
+        return True
+    if "noul" in answer:
+        try:
+            p = float(answer["noul"])
+        except (TypeError, ValueError):
+            return True
+        return not math.isfinite(p) or p >= 0.5 - radius
+    probs = answer.get("probabilities")
+    if isinstance(probs, dict) and probs:
+        try:
+            values = sorted((float(v) for v in probs.values()), reverse=True)
+        except (TypeError, ValueError):
+            return True
+        if not all(math.isfinite(v) for v in values):
+            return True
+        p_top = values[0]
+        p_second = values[1] if len(values) > 1 else None
+        argmax_gap = (p_top - p_second) / 2.0 if p_second is not None else math.inf
+        return min(abs(p_top - 0.5), argmax_gap) < radius or p_top < 0.5 - radius
+    return True  # a score/unknown answer shape carries no negative band: never silently trust it
+
+
+def _sum_usage(*usages) -> dict:
+    """Transparent token aggregation: the cascade answers are served by two models, so their usage adds up."""
+    total: dict = {}
+    for usage in usages:
+        for key, value in (usage or {}).items():
+            if isinstance(value, (int, float)) and not isinstance(value, bool):
+                total[key] = total.get(key, 0) + value
+            else:
+                total.setdefault(key, value)
+    return total
+
+
+class CascadeTransport:
+    """Fast-first routing: high-certainty negatives keep their `fast_transport` answer, every borderline or positive
+    question is re-asked of `strong_transport` in ONE extra batched call.
+
+    INV-1: the escalated request carries the caller's own `body["state"]` object unmodified and only the escalated keys
+    of `body["questions"]`; nothing is rewritten, normalised or augmented. Both legs are separate transports, so nothing
+    is served outside `BudgetTransport` when either (or both) are budget-wrapped: every call still goes through `.post()`.
+    """
+
+    def __init__(self, fast_transport, strong_transport, escalate_radius: float = 0.20):
+        if isinstance(escalate_radius, bool) or not isinstance(escalate_radius, (int, float)) \
+                or not 0.0 <= escalate_radius <= 0.5:
+            raise ValueError("escalate_radius must be a number in [0, 0.5]")
+        self.fast_transport, self.strong_transport = fast_transport, strong_transport
+        self.escalate_radius = float(escalate_radius)
+        self.name = f"cascade:{fast_transport.name}->{strong_transport.name}"
+        self.model = strong_transport.model
+        self._fast_retries = _accepts_tries(fast_transport)
+        self._strong_retries = _accepts_tries(strong_transport)
+
+    @property
+    def max_questions(self) -> int:
+        """The tighter of the two backends, because the escalated batch must fit the strong model too."""
+        return min(MAX_QUESTIONS.get(t.name, 64) for t in (self.fast_transport, self.strong_transport))
+
+    @staticmethod
+    def _post(transport, body: dict, tries: int, retries: bool) -> dict:
+        return transport.post(body, tries) if retries else transport.post(body)
+
+    def post(self, body: dict, tries: int = 3) -> dict:
+        fast = self._post(self.fast_transport, body, tries, self._fast_retries)
+        answers = fast.get("answers") if isinstance(fast, dict) else None
+        questions = body.get("questions") or {}
+        if not isinstance(answers, dict) or not isinstance(questions, dict) or not questions:
+            return fast
+        escalated = {k: q for k, q in questions.items() if _escalates(answers.get(k), self.escalate_radius)}
+        if not escalated:
+            return fast
+        strong = self._post(self.strong_transport, {**body, "questions": escalated}, tries, self._strong_retries)
+        strong_answers = strong.get("answers") if isinstance(strong, dict) else None
+        return {**fast,
+                "answers": {**answers, **(strong_answers if isinstance(strong_answers, dict) else {})},
+                "model": strong.get("model", self.model),
+                "usage": _sum_usage(fast.get("usage"), strong.get("usage")),
+                "cascade": {"fast": self.fast_transport.name, "strong": self.strong_transport.name,
+                            "escalated": sorted(escalated), "kept": sorted(k for k in questions if k not in escalated)}}
+
+
 class SystemOne:
     def __init__(self, transport):
         self.t = transport
@@ -125,6 +238,9 @@ class SystemOne:
 
     @property
     def max_questions(self) -> int:
+        override = getattr(self.t, "max_questions", None)  # a composite transport knows the tightest batch
+        if isinstance(override, int) and not isinstance(override, bool):
+            return override
         return MAX_QUESTIONS.get(self.t.name, 64)
 
     def ask(self, state, questions: dict) -> dict:
@@ -161,5 +277,6 @@ class SystemOneClassifier:
 
 
 def get_client(name: str, *, device=None) -> SystemOne:
-    """'jev', 'kev', 'scaledown-classify' (keyed), 'kev-local' (self-hosted server) or 'laya' (local weights)."""
+    """'jev', 'kev', 'scaledown-classify' (keyed), 'kev-local' (self-hosted server) or 'laya' (local weights).
+    'kev' is delisted and raises BackendUnavailable before any request."""
     return SystemOne(LayaTransport(device=device) if name == "laya" else HttpTransport(name))

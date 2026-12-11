@@ -26,6 +26,7 @@ TESTS = (
     "pipeline/tests/test_budget_calibration.py",
     "pipeline/tests/test_no_rule_id_overfitting.py",
     "pipeline/tests/test_stage_adaptive_kernel.py",
+    "pipeline/tests/test_generalizable_error_clusters.py",
 )
 
 # name -> (relative path, exact original snippet, replacement)

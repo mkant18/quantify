@@ -645,6 +645,7 @@ export async function streamReview(body: ReviewRequest, handlers: ReviewStreamHa
   const reader = r.body.getReader()
   const decoder = new TextDecoder()
   let buf = ''
+  let completed = false
   for (;;) {
     const { done, value } = await reader.read()
     if (done) break
@@ -657,7 +658,10 @@ export async function streamReview(body: ReviewRequest, handlers: ReviewStreamHa
       if (!parsed) continue
       if (parsed.event === 'stage') handlers.onStage?.(parsed.data as StageEvent)
       else if (parsed.event === 'warning') handlers.onWarning?.(String((parsed.data as { message?: string })?.message ?? parsed.data))
-      else if (parsed.event === 'complete') handlers.onComplete?.(parsed.data as ReviewResponse)
+      else if (parsed.event === 'complete') {
+        completed = true
+        handlers.onComplete?.(parsed.data as ReviewResponse)
+      }
       else if (parsed.event === 'error') {
         const d = (parsed.data ?? {}) as { reason?: string; detail?: string; run_id?: string; plain?: PlainRun; spend?: unknown }
         const err = new StreamError(d.detail ?? 'The review could not be completed.', {
@@ -667,6 +671,12 @@ export async function streamReview(body: ReviewRequest, handlers: ReviewStreamHa
         throw err
       }
     }
+  }
+  if (!completed) {
+    // a dropped connection or a dead server ends the body without a terminal event: never let that read as a clean review
+    const err = new StreamError('The review stream ended before completing.', { reason: 'stream_incomplete' })
+    handlers.onError?.(err)
+    throw err
   }
 }
 

@@ -8,7 +8,7 @@ import time
 import httpx
 import numpy as np
 
-from pipeline import config
+from pipeline import config, spend
 from pipeline.models.interfaces import BackendUnavailable
 
 LOCAL = {"qwen3-0.6b": "Qwen/Qwen3-Embedding-0.6B", "qwen3-4b": "Qwen/Qwen3-Embedding-4B", "bge-m3": "BAAI/bge-m3"}
@@ -47,11 +47,14 @@ class UnknownBackend(BackendUnavailable, KeyError):
 _HTTP_REASONS = {402: "credit_out_402", 404: "model_unavailable_404", 429: "rate_limit_429"}
 
 
-def openrouter_post(url: str, payload: dict, key: str, *, timeout: float, what: str):
-    """POST JSON to OpenRouter -> (parsed JSON dict, latency_ms). Every failure becomes a ProviderRequestError with no key in it."""
+def openrouter_post(url: str, payload: dict, key: str, *, timeout: float, what: str, stage: str = "provider"):
+    """POST JSON to OpenRouter -> (parsed JSON dict, latency_ms). Every failure becomes a ProviderRequestError with no key in it.
+    The request goes through spend.http_attempt, so inside a metered run it is admitted against the cap and its receipt settled."""
     t0 = time.perf_counter()
     try:
-        r = httpx.post(url, json=payload, headers={"Authorization": f"Bearer {key}"}, timeout=timeout)
+        r, _ = spend.http_attempt("openrouter", str(payload.get("model", "")),
+                                  lambda: httpx.post(url, json=payload, headers={"Authorization": f"Bearer {key}"}, timeout=timeout),
+                                  stage=stage)
     except httpx.TimeoutException:
         raise ProviderRequestError("timeout", None, f"{what} request timed out after {timeout}s") from None
     except httpx.HTTPError as e:
@@ -217,7 +220,7 @@ class OpenRouterEmbed:
         out = []
         for b in _batches(texts, OPENROUTER_BATCH):
             body, latency = openrouter_post(OPENROUTER_EMBED_URL, {"model": self.model, "input": b, "dimensions": OPENROUTER_EMBED_DIM},
-                                            self.k, timeout=self.timeout, what="openrouter embeddings")
+                                            self.k, timeout=self.timeout, what="openrouter embeddings", stage="embedding")
             out += _ordered_vectors(body.get("data"), len(b), "openrouter embeddings", OPENROUTER_EMBED_DIM)
             u = body.get("usage") if isinstance(body.get("usage"), dict) else {}
             usage["latency_ms"] += latency

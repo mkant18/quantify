@@ -313,3 +313,18 @@ def test_explainer_falls_back_to_concise_wording_difference():
     r = explain("Buyer shall pay the invoice promptly.", "Buyer shall pay the invoice on receipt.")
     assert r["text"].startswith("Wording differs from the baseline:") and r["deltas"]["numeric_changes"] == []
     assert "promptly" in r["text"] and "difflib" not in r["text"] and "became" not in r["text"]
+
+
+def test_openrouter_calls_are_metered_through_spend(post, monkeypatch):
+    """Hosted embed and rerank POSTs go through spend.http_attempt, so a metered run admits and prices them."""
+    seen, real = [], embed.spend.http_attempt
+
+    def spy(provider, model, send, *, stage="provider"):
+        seen.append((provider, model, stage))
+        return real(provider, model, send, stage=stage)
+
+    monkeypatch.setattr(embed.spend, "http_attempt", spy)
+    post.queue += [Resp({"data": [{"index": 0, "embedding": vec(0)}]}), Resp({"results": [{"index": 0, "relevance_score": 0.5}]})]
+    OpenRouterEmbed().embed(["a"])
+    OpenRouterReranker().score("q", ["d"])
+    assert seen == [("openrouter", embed.OPENROUTER_EMBED_MODEL, "embedding"), ("openrouter", rerank.OPENROUTER_RERANK_MODEL, "rerank")]

@@ -27,7 +27,7 @@ REASON_CODES = frozenset({"missing_key", "spend_cap", "credit_out_402", "timeout
                           "rate_limit_429", "model_unavailable_404", "malformed_response", "budget_exceeded", "backend_error",
                           "missing_budget_or_key"})
 DEFECT_STAGES = frozenset({"rule_routed", "applicability_vote", "defect_scored", "reason_confirmed", "evidence_grounded",
-                           "rule_selected", "deduped"})
+                           "rule_selected", "deduped", "finding_absent"})
 _FORBIDDEN_KEYS = frozenset({"text", "clause_text", "document", "raw_text", "content", "prompt", "body", "quote", "excerpt",
                              "clause_quote", "evidence_text"})
 _REDACTED = "[redacted]"

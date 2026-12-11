@@ -151,7 +151,7 @@ class OpenRouterReranker:
             self.last_meta = {"scores": np.zeros((0,), dtype=np.float32), "margin": None, "model": self.model, "latency_ms": 0.0, "usage": {}}
             return self.last_meta
         body, latency = openrouter_post(OPENROUTER_RERANK_URL, {"model": self.model, "query": query, "documents": docs, "top_n": len(docs)},
-                                        self.k, timeout=self.timeout, what="openrouter rerank")
+                                        self.k, timeout=self.timeout, what="openrouter rerank", stage="rerank")
         items = _indexed(body.get("results"), len(docs), "openrouter rerank", "relevance_score")
         raw = [it["relevance_score"] for it in items]
         if any(isinstance(x, bool) or not isinstance(x, (int, float)) for x in raw):

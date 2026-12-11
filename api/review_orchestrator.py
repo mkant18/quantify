@@ -68,7 +68,7 @@ def _configure_defects(factory: Callable[[], Any]):
         status = getattr(exc, "status_code", None)
         trace.diagnostic("defects", code, detail_class=type(exc).__name__, status_code=status, recoverable=False)
         if detail.startswith(_MISSING_CONFIG_PREFIXES) or (
-                detail.startswith("Defect backend unavailable") and not os.getenv("TYPESAFE_API_KEY")):
+                detail.startswith("Defect backend unavailable") and not config.key("TYPESAFE_API_KEY")):
             return None, _defect_unavailable("missing_budget_or_key", detail)
         return None, _defect_unavailable("backend_unavailable", detail)
 

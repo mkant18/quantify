@@ -125,6 +125,7 @@ FAMILY_PATTERNS: dict[str, re.Pattern] = {
 
 
 def absent(finding: dict, reason: str):
+    trace.defect_step("finding_absent", rule_id=finding.get("rule_id"), clause_id=finding.get("clause_id"), status="absent")
     for k in ("evidence_kind", "reason_code"):
         finding.pop(k, None)
     finding.update(status="absent", probability=None, evidence=[], reason=reason)
@@ -660,8 +661,9 @@ class DefectDetector:
             assert_sound(findings, {(i["rule_id"], i["clause_id"]) for _, _, i in pending.values()}, self.rules, parts, payload.text)
             status = "completed"
         except Exception as exc:
-            if isinstance(exc, UnsoundVerdict):
-                findings = []
+            # Any failure discards the model findings gathered so far: they have not been through rule selection, dedupe or
+            # assert_sound, so only errors are reported (Zero Silent Lies).
+            findings = []
             existing = {(x["rule_id"], x["clause_id"]) for x in findings}
             for _, _, item in pending.values():
                 if (item["rule_id"], item["clause_id"]) not in existing:

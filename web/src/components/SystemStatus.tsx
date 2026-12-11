@@ -103,7 +103,8 @@ export function SystemStatus() {
 
           {overview && (
             <>
-              <h3>Corpus (real data)</h3>
+              {/* Fail closed: only the Postgres corpus is real; the no-database fallback is a SYNTHETIC seed. */}
+              <h3>{overview.repo === 'postgres' ? 'Corpus (real data)' : 'Corpus (SYNTHETIC demo seed, no database)'}</h3>
               <p className="muted" style={{ marginTop: 0 }}>
                 {overview.counts.contracts.toLocaleString()} SEC contracts · {overview.counts.clauses.toLocaleString()} clauses ·{' '}
                 {overview.counts.patterns.toLocaleString()} wording families · {overview.counts.disputes.toLocaleString()} US disputes indexed.

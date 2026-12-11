@@ -138,3 +138,6 @@ export function modelLine(health: Health | null): string {
   parts.push(/cohere/i.test(rerank) ? 'Cohere Rerank' : rerank ? 'Reranker' : 'Cohere Rerank')
   return parts.join(' + ')
 }
+
+/** Fail-closed companion to the synthetic notice: synthetic figures are a cross-contract pattern, never causation. */
+export const PATTERN_NOT_CAUSE = 'The figures show a pattern across contracts, not that this clause causes disputes or losses.'

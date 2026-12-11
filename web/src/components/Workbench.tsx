@@ -6,7 +6,7 @@ import {
   fetchHealth, streamReview, uploadDocument,
   type Health, type ReviewClause, type ReviewResponse, type StageEvent,
 } from '../api'
-import { buildFindings, degradedStatus, modelLine, type Finding, type FindingGroup, type ReceiptInfo } from '../workbenchModel'
+import { PATTERN_NOT_CAUSE, buildFindings, degradedStatus, modelLine, type Finding, type FindingGroup, type ReceiptInfo } from '../workbenchModel'
 import { FailureBlock, RunBanner } from './PlainBits'
 import { RunInspector, type RunState } from './RunInspector'
 
@@ -511,7 +511,10 @@ export function Workbench() {
       ))}
 
       {review?.synthetic_risk_notice && (
-        <div className="notice-fake synthetic-banner" role="note">{review.synthetic_risk_notice}</div>
+        <div className="notice-fake synthetic-banner" role="note">
+          {review.synthetic_risk_notice}
+          <p className="pattern-note">{PATTERN_NOT_CAUSE}</p>
+        </div>
       )}
 
       {review && review.defect_status?.status !== 'completed' && review.defect_status?.status !== 'skipped' && (

@@ -29,7 +29,8 @@ test('the Simulated Risk Preview toggle shows the fail-closed synthetic notice',
 
   const banner = page.locator('.synthetic-banner')
   await expect(banner).toBeVisible()
-  await expect(banner).toHaveText(notice)
+  await expect(banner).toContainText(notice)
+  await expect(banner).toContainText('not that this clause causes disputes or losses')
   await expect(banner).toHaveAttribute('role', 'note')
 })
 
@@ -44,6 +45,9 @@ test('the System & Roadmap Status popover states the hosted runtime and roadmap 
   await expect(dialog.getByRole('listitem').filter({ hasText: 'Zero-Egress Local-Only Edition: On Roadmap' })).toBeVisible()
   await expect(dialog.getByRole('listitem').filter({ hasText: 'Word Add-in: On Roadmap' })).toBeVisible()
   await expect(dialog).toContainText('dispute rates and dollar figures are synthetic')
+  // the e2e server has no database: its corpus counts must never be labelled real
+  await expect(dialog.getByRole('heading', { name: 'Corpus (SYNTHETIC demo seed, no database)' })).toBeVisible()
+  await expect(dialog.getByRole('heading', { name: 'Corpus (real data)' })).toHaveCount(0)
 })
 
 test('a backend without keys or a database says so in an explicit degraded pill', async ({ page }) => {

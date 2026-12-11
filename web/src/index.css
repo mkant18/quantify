@@ -944,3 +944,106 @@ blockquote {
 }
 /* Pattern, not cause: one quiet line under the made-up-figures notice */
 .pattern-note { margin: -0.35rem 0 0.75rem; font-size: 0.86rem; color: var(--muted); }
+
+/* ---- Phase 4: two-surface workbench ---- */
+
+/* Header: System & Roadmap Status popover + degraded-mode pill */
+.system-status { position: relative; display: flex; align-items: center; gap: 0.5rem; margin-left: auto; flex-wrap: wrap; }
+.degraded-pill {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text);
+  border-radius: 999px; padding: 0.2rem 0.7rem; font-size: 0.8rem; font-weight: 600;
+}
+.popover {
+  position: absolute; right: 0; top: calc(100% + 0.5rem); z-index: 40;
+  width: min(27rem, 92vw); max-height: 70vh; overflow: auto; text-align: left;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+}
+.status-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.status-table th { text-align: left; color: var(--muted); font-weight: 600; padding: 0.25rem 0.75rem 0.25rem 0; vertical-align: top; white-space: nowrap; }
+.status-table td { padding: 0.25rem 0; }
+.tree-list { margin: 0.25rem 0 0.75rem; padding-left: 1.1rem; font-size: 0.9rem; }
+.tree-list li { margin: 0.15rem 0; }
+
+/* Workbench input header */
+.wb-input .toolbar { flex-wrap: wrap; }
+.synthetic-toggle { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: var(--muted); }
+.dropzone { border: 1.5px dashed var(--border-strong); border-radius: var(--radius); padding: 0.5rem; margin-top: 0.5rem; }
+.dropzone.drag-over { border-color: var(--accent); background: var(--accent-soft); }
+.dropzone textarea { width: 100%; border: none; box-shadow: none; resize: vertical; }
+.deal-brief { margin-top: 0.75rem; }
+.deal-brief summary { cursor: pointer; font-weight: 600; }
+.deal-brief label { font-size: 0.85rem; color: var(--muted); display: inline-flex; flex-direction: column; gap: 0.2rem; }
+.synthetic-banner { margin-top: 0.75rem; }
+
+/* Split pane: annotated document + findings rail */
+.wb-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1rem; margin-top: 1rem; align-items: start; }
+@media (max-width: 960px) { .wb-grid { grid-template-columns: 1fr; } }
+.wb-doc { min-width: 0; }
+.wb-clause {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 0.75rem 1rem; margin: 0.5rem 0; box-shadow: var(--shadow);
+}
+.wb-clause-actionable { border-left: 4px solid var(--warn-border); }
+.wb-clause-head .wb-anchor {
+  font-size: 0.75rem; font-weight: 700; color: var(--navy-soft);
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+.wb-clause-text { margin: 0.35rem 0 0; line-height: 1.7; }
+.wb-gap { color: var(--muted); margin: 0.3rem 0; white-space: pre-wrap; }
+
+mark.hl { padding: 0.05em 0.15em; border-radius: 3px; cursor: pointer; color: inherit; }
+mark.hl-defect, mark.hl-brief_conflict { background: #fee2e2; box-shadow: inset 0 -2px 0 var(--err-border); }
+mark.hl-unusual_wording { background: #fef3c7; box-shadow: inset 0 -2px 0 var(--warn-border); }
+mark.hl-active { outline: 2px solid var(--accent); outline-offset: 1px; }
+@keyframes hl-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(30, 58, 138, 0.55); }
+  100% { box-shadow: 0 0 0 12px rgba(30, 58, 138, 0); }
+}
+mark.hl.pulse { animation: hl-pulse 0.5s ease-out 2; }
+@media (prefers-reduced-motion: reduce) { mark.hl.pulse { animation: none; outline: 2px solid var(--accent); } }
+
+.wb-rail {
+  position: sticky; top: 1rem; max-height: calc(100vh - 7rem); overflow: auto;
+  display: flex; flex-direction: column; gap: 0.4rem; min-width: 0;
+}
+.wb-rail-summary { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+.wb-rail-group h4 { margin: 0.7rem 0 0.35rem; font-size: 0.95rem; }
+.finding-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 0.6rem 0.75rem; cursor: pointer; text-align: left;
+}
+.finding-card:hover { border-color: var(--border-strong); }
+.finding-card.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.finding-title { margin: 0.35rem 0 0.15rem; font-weight: 600; font-size: 0.92rem; }
+.finding-detail { margin: 0; color: var(--muted); font-size: 0.86rem; }
+.clean-pill {
+  align-self: flex-start; margin-top: 0.85rem;
+  border: 1px dashed var(--border-strong); background: var(--surface-alt); color: var(--muted);
+  border-radius: 999px; padding: 0.35rem 0.9rem; cursor: pointer; font-size: 0.85rem;
+}
+.clean-pill:hover { border-color: var(--accent); color: var(--accent); }
+.clean-list { list-style: none; padding: 0; margin: 0.5rem 0 0; display: flex; flex-direction: column; gap: 0.3rem; }
+.wb-kbd-hint { font-size: 0.75rem; margin-top: 0.75rem; }
+
+/* Run inspector: stage strip, receipt, decision tree, history */
+.run-inspector { margin-top: 1rem; }
+.stage-strip { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.stage-chip {
+  border: 1px solid var(--border); border-radius: 999px; padding: 0.15rem 0.6rem;
+  font-size: 0.8rem; background: var(--surface-alt); color: var(--muted); white-space: nowrap;
+}
+.stage-chip.stage-started { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.stage-chip.stage-completed { border-color: var(--ok-border); color: var(--ok-text); background: var(--ok-bg); }
+.stage-chip.stage-degraded { border-color: var(--warn-border); color: var(--warn-text); background: var(--warn-bg); }
+.stage-progress { font-size: 0.85rem; }
+.receipt-line { display: flex; gap: 0.5rem; align-items: center; margin-top: 0.6rem; flex-wrap: wrap; }
+.receipt {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem;
+  background: var(--navy); color: #f8fafc; border: none; border-radius: var(--radius-sm);
+  padding: 0.35rem 0.7rem; cursor: pointer;
+}
+.receipt:hover { background: var(--navy-soft); }
+.decision-tree { margin-top: 0.75rem; border-top: 1px solid var(--border); padding-top: 0.5rem; }
+.decision-tree h4, .decision-tree h5 { margin: 0.7rem 0 0.3rem; }
+.run-history { margin-top: 0.75rem; border-top: 1px solid var(--border); padding-top: 0.5rem; }

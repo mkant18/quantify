@@ -8,8 +8,8 @@ from pathlib import Path
 import pytest
 
 from pipeline import defects
-from pipeline.defects import (CUTS, GATE_LABELS, MAX_SAMPLES, RESAMPLE_RADIUS, DefectDetector, DefectInput, accepted,
-                              decision_radius, defect_decision, gate_decision, mean_answer, pool, selected)
+from pipeline.defects import (CUTS, GATE_LABELS, MAX_SAMPLES, RESAMPLE_RADIUS, THRESHOLD, DefectDetector, DefectInput,
+                              accepted, decision_radius, defect_decision, gate_decision, mean_answer, pool, selected)
 from pipeline.eval.common import canonical, clauses
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -100,9 +100,63 @@ def test_radius_is_sound_for_any_cut():
         checked += 1
 
 
+def _single_label_answer(labels, pick, p):
+    rest = (1 - p) / (len(labels) - 1)
+    return {"choice": pick, "probabilities": {l: (p if l == pick else rest) for l in labels}}
+
+
+class _FixedClient:
+    """Answers every question (and every duplicate resample key) with the same fixed answer."""
+
+    name = "fixed"
+    max_questions = 64
+
+    def __init__(self, answer):
+        self.answer, self.calls = answer, []
+
+    def ask(self, state, questions):
+        self.calls.append(set(questions))
+        return {key: dict(self.answer) for key in questions}
+
+
+STAGE_CUT_CASES = (
+    ("applicability", "gate", GATE_LABELS, "assessable", gate_decision),
+    ("applicability", "not_applicable", GATE_LABELS, "not_applicable", gate_decision),
+    ("defect", "defect", None, None, defect_decision),
+    ("evidence", "location", ("c1", "c2", "c3", "missing_protection", "ungrounded"), "c1",
+     lambda a: accepted(a, {"c1", "c2", "c3", "missing_protection", "ungrounded"}, {"ungrounded"}, CUTS["location"])),
+    ("evidence", "support", ("c1", "c2", "c3", "none"), "c1",
+     lambda a: accepted(a, {"c1", "c2", "c3", "none"}, {"none"}, CUTS["support"])),
+    ("evidence", "reason", ("rule_reason", "unsubstantiated"), "rule_reason",
+     lambda a: accepted(a, {"rule_reason", "unsubstantiated"}, {"unsubstantiated"}, CUTS["reason"])),
+    ("rule-selection", "select", ("r1", "r2", "several_distinct"), "r1",
+     lambda a: accepted(a, {"r1", "r2", "several_distinct"}, {"several_distinct"}, CUTS["select"])),
+)
+
+
 def test_resampling_uses_the_cut_every_stage_decides_at():
-    """ask_voted measures decision_radius at 0.5; a stage cut elsewhere would make its resample trigger unsound."""
-    assert set(CUTS.values()) == {0.5}
+    """ask_voted must resample at exactly the radius its stage's decider uses. A hardcoded 0.5 silently stops
+    resampling (or resamples needlessly) as soon as one stage cut moves away from 0.5."""
+    detector = DefectDetector(None)
+    grid = [x / 20 for x in range(21)]
+    for stage, cut_key, labels, pick, decide in STAGE_CUT_CASES:
+        cut = CUTS[cut_key]
+        for p in grid:
+            if labels is not None and p < 1 / len(labels):
+                continue  # the chosen label must remain a top label, or selected() rightly rejects the sample
+            answer = {"noul": p} if labels is None else _single_label_answer(labels, pick, p)
+            radius = decision_radius(answer, cut)
+            expected = {f"q#{i}" for i in range(1, MAX_SAMPLES)} if radius < RESAMPLE_RADIUS else set()
+            client = _FixedClient(answer)
+            detector.client = client
+            detector.ask_voted({}, {"q": {"type": "fixed"}}, {"q": (decide, None)}, stage)
+            observed = client.calls[1] if len(client.calls) > 1 else set()
+            assert observed == expected, (stage, cut_key, p, cut, radius)
+
+
+def test_defect_threshold_pinned_at_half():
+    """INV-2: score.py parity depends on the defect threshold never moving below 0.5."""
+    assert THRESHOLD == 0.5 and CUTS["defect"] == 0.5
 
 
 def test_noul_radius_is_distance_to_the_cut():

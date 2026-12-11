@@ -31,6 +31,9 @@ jobs:
         run: ./scripts/test-all.sh --tier unit
         env:
           PYTHON: .venv/bin/python
+      - name: "Gate - mutation spine (strict: zero survivors)"
+        # Spec Phase 1 / section 2.2: a surviving mutant means a weakened invariant test, so this is mandatory.
+        run: .venv/bin/python -m pipeline.improve.mutate --strict
       - name: Tier 5 offline - corpus validate + offline stress
         run: ./scripts/test-all.sh --tier offline
         env:
@@ -58,6 +61,14 @@ jobs:
       - run: uv sync --frozen --extra stats
       - name: Tier 2 - Postgres / pgvector / spend ledger (0 skipped enforced)
         run: ./scripts/test-postgres.sh   # reuses the service container on 127.0.0.1:5433
+        env:
+          PYTHON: .venv/bin/python
+          QUANTIFY_TEST_PG_GATE: "0"      # the provenance gate is its own step below
+      - name: Gate Rules 11 & 13 - seeded dev corpus, self_test, analogy probe
+        # scripts/seed-dev-corpus.py --reset seeds every relational + pgvector table, then serves its deterministic
+        # embedder on loopback so the gates use pgvector wording families (never MemoryRepo or the keyword matcher).
+        # The step fails unless null_similarity == 0 and graph_dangling_edges == 0.
+        run: ./scripts/test-postgres.sh --gate-only
         env:
           PYTHON: .venv/bin/python
 

@@ -50,10 +50,11 @@ class BudgetTransport:
         return sqlite3.connect(self.path, timeout=30)
 
     def post(self, body):
-        # Bound each question as if it repeated the entire UTF-8 request, plus a
-        # generous protocol allowance, then a 4x margin. Also reserve at least
-        # the documented maximum long-context request (262k). Output is unbilled.
-        bound = max(262144, (len(canonical(body)) + 4096) * max(1, len(body.get("questions", {}))) * 4)
+        raw_bytes = len(canonical(body))
+        q_count = max(1, len(body.get("questions", {})))
+        # UTF-8 bytes >= tokens on English prose; 2x safety factor + 512 tok/question + 8192 protocol floor.
+        # No artificial upper clamp so 60KB x 64-question payloads never fail used <= bound.
+        bound = max(8192, (raw_bytes + 4096) * 2 + q_count * 512)
         reserved = bound * self.price / 1_000_000
         with self.connect() as conn:
             conn.execute("BEGIN IMMEDIATE")

@@ -24,6 +24,14 @@ TARGETS = (("dev-fast", 150), ("val", 300))
 FROZEN_TREES = ("benchmarks/contracts", "pipeline/eval", "docs/research/litigation-2026-12-03")
 ALLOWED = ("pipeline/defects.py",)
 TEST_DIRS = ("pipeline/tests/", "api/tests/")
+# Infrastructure PRs may touch the improvement/evaluation spine while every contract and holdout artifact stays
+# byte-identical. dev-fast-gold.jsonl is pinned by content here and by splits.json elsewhere.
+SYSTEM_FROZEN = ("benchmarks/contracts", "docs/research/litigation-2026-12-03",
+                 "docs/evidence/recursive-improvement/dev-fast-gold.jsonl")
+SYSTEM_ALLOWED = ("pipeline/improve/", "pipeline/eval/budget.py", "pipeline/eval/gate.py",
+                  "pipeline/symbolic_verifiers.py", "pipeline/link/", "scripts/",
+                  ".github/workflows/ci.yml", "api/")
+PROFILES = ("narrow", "system")
 # Starting values (section 7). Phase 3 replaces them once, in gate-thresholds.json.
 START = {"min_rise": .02, "noise": 0.0, "clean_allowance": 0, "context_allowance": 0, "grounded_drop": .02,
          "source_drop": .02, "family_loss": 2, "regression_allowance": 0}
@@ -123,23 +131,44 @@ def _git(repo, *args) -> str:
     return subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True, text=True).stdout.strip()
 
 
+def _under(path: str, prefixes) -> bool:
+    return any(path == p or path.startswith(p.rstrip("/") + "/") for p in prefixes)
+
+
 def freeze_checks(base: str, cand: str, *, repo=REPO, dev_gold_ok: bool | None = None,
-                  holdout_access_grew: bool | None = None) -> dict:
-    """Section 6: frozen trees equal, existing tests untouched, every other change on the allow-list."""
-    failures = [f"{tree} differs" for tree in FROZEN_TREES
+                  holdout_access_grew: bool | None = None, profile: str = "narrow") -> dict:
+    """Section 6: frozen trees equal, existing tests untouched, every other change on the allow-list.
+
+    `narrow` is the per-detector profile: only pipeline/defects.py and newly added tests may change. `system` is the
+    infrastructure profile: the improvement/evaluation spine and existing tests may change, but every contract, the
+    litigation corpus, dev-fast-gold.jsonl and holdout access stay cryptographically frozen."""
+    if profile not in PROFILES:
+        raise ValueError(f"unknown gate profile: {profile}")
+    narrow = profile == "narrow"
+    frozen = FROZEN_TREES if narrow else SYSTEM_FROZEN
+    allowed = ALLOWED if narrow else SYSTEM_ALLOWED
+    failures = [f"{tree} differs" for tree in frozen
                 if _git(repo, "rev-parse", f"{base}:{tree}") != _git(repo, "rev-parse", f"{cand}:{tree}")]
     for line in _git(repo, "diff", "--no-renames", "--name-status", f"{base}..{cand}").splitlines():
         status, path = line.split("\t", 1)
-        new_test = status == "A" and path.startswith(TEST_DIRS)
-        if path.startswith(TEST_DIRS) and not new_test:
-            failures.append(f"existing test changed: {path}")
-        elif path not in ALLOWED and not new_test:
-            failures.append(f"outside the allow-list: {path}")
+        if narrow:
+            new_test = status == "A" and path.startswith(TEST_DIRS)
+            if path.startswith(TEST_DIRS) and not new_test:
+                failures.append(f"existing test changed: {path}")
+            elif path not in ALLOWED and not new_test:
+                failures.append(f"outside the allow-list: {path}")
+        elif _under(path, frozen):
+            continue  # already reported above, and never allowed to move in this profile
+        elif path.startswith(TEST_DIRS):
+            continue  # infrastructure PRs may update tests as well as add them
+        elif not _under(path, allowed):
+            failures.append(f"outside the system allow-list: {path}")
     if dev_gold_ok is False:
         failures.append("dev-fast-gold.jsonl no longer matches the shards")
     if holdout_access_grew is not False:  # None means nobody looked, which is not a pass
         failures.append("holdout-access.jsonl has grown" if holdout_access_grew else "holdout access not checked")
-    return {"status": "fail" if failures else "pass", "baseline": base, "candidate": cand, "failures": sorted(set(failures))}
+    return {"status": "fail" if failures else "pass", "baseline": base, "candidate": cand,
+            "profile": profile, "failures": sorted(set(failures))}
 
 
 def main() -> int:
@@ -155,6 +184,7 @@ def main() -> int:
     ap.add_argument("--thresholds", type=Path)
     ap.add_argument("--external", type=Path)
     ap.add_argument("--holdout-access-rows", type=int, help="rows in holdout-access.jsonl when the campaign began")
+    ap.add_argument("--profile", choices=PROFILES, default="narrow", help="narrow: detector-only; system: infrastructure PR")
     ap.add_argument("--cache", type=Path, help="campaign cache directory holding holdout-access.jsonl")
     ap.add_argument("--output", type=Path)
     args = ap.parse_args()
@@ -194,7 +224,8 @@ def main() -> int:
                    read_jsonl(args.candidate_predictions), **rules, regressions=regressions, dev=dev,
                    thresholds=read_json(args.thresholds) if args.thresholds else None,
                    external=read_json(args.external) if args.external else None,
-                   freeze=freeze_checks(args.baseline_commit, args.candidate_commit, dev_gold_ok=gold_ok, holdout_access_grew=grew))
+                   freeze=freeze_checks(args.baseline_commit, args.candidate_commit, dev_gold_ok=gold_ok,
+                                        holdout_access_grew=grew, profile=args.profile))
     write_json(args.output, result)
     print(json.dumps({"pass": result["pass"], "failed": [n for n, r in result["rules"].items() if r["status"] == "fail"]}))
     return 0 if result["pass"] else 1

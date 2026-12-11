@@ -488,6 +488,66 @@ class ReviewIn(BaseModel):
     include_defects: bool = True
 
 
+class DefectFeedbackRequest(BaseModel):
+    """A human override of a defect verdict: the Workbench flywheel's write path into `defect_feedback`."""
+    run_id: str | None = None
+    clause_instance_id: int | None = Field(default=None, ge=1)
+    rule_id: str = Field(min_length=1)
+    verdict_before: str = Field(min_length=1)
+    verdict_after: Literal["accepted", "false_positive", "missed_defect", "wrong_span"]
+    reviewer: str = Field(min_length=1)
+    notes: str | None = None
+
+    @model_validator(mode="after")
+    def validate_not_blank(self):
+        for name in ("rule_id", "verdict_before", "reviewer"):
+            if not getattr(self, name).strip():
+                raise ValueError(f"{name} must not be blank")
+        return self
+
+
+# Fallback store used when Postgres (or the `defect_feedback` table) is unavailable; never a claim of durable storage.
+FEEDBACK_MEMORY: list[dict] = []
+_FEEDBACK_LOCK = threading.Lock()
+
+
+def _write_defect_feedback(conn, row: dict) -> int:
+    """Insert one validated override into `defect_feedback` and return its id."""
+    with conn.cursor() as cur:
+        cur.execute("INSERT INTO defect_feedback (run_id, clause_instance_id, rule_id, verdict_before, verdict_after, "
+                    "reviewer, notes) VALUES (%s, %s, %s, %s, %s, %s, %s) RETURNING id",
+                    (row["run_id"], row["clause_instance_id"], row["rule_id"], row["verdict_before"],
+                     row["verdict_after"], row["reviewer"], row["notes"]))
+        return int(cur.fetchone()[0])
+
+
+@app.post("/api/defect-feedback", status_code=201)
+def defect_feedback(body: DefectFeedbackRequest, user=Depends(current_user)):
+    """Record a reviewed defect verdict. `verdict_after` is one of accepted / false_positive / missed_defect / wrong_span;
+    an invalid value is a 422. With Postgres the row goes to `defect_feedback` (`persisted: postgres`); otherwise it is held in
+    memory for this instance (`persisted: memory`), so the endpoint never fails because the database is offline."""
+    row = body.model_dump()
+    r = repo()
+    conn, pool = getattr(r, "conn", None), getattr(r, "pool", None)
+    if conn is not None or pool is not None:
+        try:
+            if conn is not None:
+                new_id = _write_defect_feedback(conn, row)
+            else:
+                with pool.connection() as pooled:  # psycopg_pool-backed repo
+                    new_id = _write_defect_feedback(pooled, row)
+            return {"id": new_id, "rule_id": row["rule_id"], "verdict_after": row["verdict_after"],
+                    "persisted": "postgres"}
+        except psycopg.errors.ForeignKeyViolation as exc:
+            raise HTTPException(422, "clause_instance_id does not exist") from exc
+        except psycopg.Error as exc:  # offline, migration 0012 not applied, write rejected: fall back, never 500
+            logging.getLogger(__name__).warning("defect feedback insert unavailable: %s", type(exc).__name__)
+    with _FEEDBACK_LOCK:
+        FEEDBACK_MEMORY.append(row)
+        new_id = len(FEEDBACK_MEMORY)
+    return {"id": new_id, "rule_id": row["rule_id"], "verdict_after": row["verdict_after"], "persisted": "memory"}
+
+
 async def _read_capped(request: Request, limit: int) -> bytes:
     declared = request.headers.get("content-length")
     if declared and declared.isdigit() and int(declared) > limit:

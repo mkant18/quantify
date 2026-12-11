@@ -439,6 +439,25 @@ class DefectDetector:
     # Cross-clause CoC/liability checks and every drafting rule must always be assessed by the model;
     # the high-recall family gate may only skip other families' rules (plan Phase 3A Stage-0 router).
     ALWAYS_ROUTE_FAMILIES = frozenset({"coc", "liability"})
+    # Stage-0.5 (clause-graph scope screener) only runs on contracts with at least this many clause paragraphs; shorter
+    # contracts keep direct Stage-0 routing, so their behaviour and cost are unchanged.
+    GRAPH_SCREEN_MIN_PARTS = 6
+
+    @staticmethod
+    def _graph_scope(rule: dict, parts: list[dict], graph, context_text: str) -> set[str] | None:
+        """Clause ids a rule may be assessed on: the seed clauses matching its families, closed over the clause graph
+        (definitions, precedence clauses and cross-referenced clauses are always pulled in). None means no scope claim,
+        so every part is routed. Conservative fail-open, stricter than the bare seed rule:
+        * the brief or facts naming the family routes every part, because brief-dependent defects and omissions
+          (a missing protection) often sit in clauses with no family vocabulary of their own;
+        * coc and liability rules are never screened, matching the Stage-0 family gate's ALWAYS_ROUTE_FAMILIES."""
+        fams = rule.get("families") or []
+        if rule["basis"] == "drafting" or not fams or not all(f in FAMILY_PATTERNS for f in fams):
+            return None
+        if set(fams) & DefectDetector.ALWAYS_ROUTE_FAMILIES or any(FAMILY_PATTERNS[f].search(context_text) for f in fams):
+            return None
+        seeds = {p["id"] for p in parts if any(FAMILY_PATTERNS[f].search(p["text"]) for f in fams)}
+        return graph.closure(seeds)
 
     def route_rules(self, document: dict, parts: list[dict]) -> tuple[list[dict], list[tuple[dict, dict]]]:
         """Deterministic pre-LLM router: jurisdiction gate, empty-brief gate (>1 rules), and high-recall family gate (>=5 rules).
@@ -458,6 +477,10 @@ class DefectDetector:
         use_empty_brief_gate = len(self.rules) > 1
         use_family_gate = len(self.rules) >= 5
         doc_blob = (text + "\n" + brief + "\n" + json.dumps(facts, ensure_ascii=False)) if use_family_gate else ""
+        graph = None
+        if len(parts) >= self.GRAPH_SCREEN_MIN_PARTS:
+            graph = symbolic_verifiers.build_clause_graph(parts)
+        context_text = brief + "\n" + json.dumps(facts, ensure_ascii=False)
 
         findings: list[dict] = []
         routed: list[tuple[dict, dict]] = []
@@ -481,8 +504,13 @@ class DefectDetector:
                         findings.append({**self._base_item(rule, part, jurisdiction), "status": "insufficient_context", "probability": None,
                                          "reason": "No basis for this rule's subject matter in the contract, brief or facts; not assessed."})
                     continue
+            scope = self._graph_scope(rule, parts, graph, context_text) if graph is not None else None
             for part in parts:
-                routed.append((rule, part))
+                if scope is None or part["id"] in scope:
+                    routed.append((rule, part))
+                else:
+                    findings.append({**self._base_item(rule, part, jurisdiction), "status": "insufficient_context", "probability": None,
+                                     "reason": "Clause outside rule's graph-closed subject-matter scope; not assessed."})
         return findings, routed
 
     def ask(self, state, questions):

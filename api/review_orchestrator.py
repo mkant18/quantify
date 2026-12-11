@@ -28,6 +28,11 @@ _MISSING_CONFIG_PREFIXES = ("Defect inference requires", "Invalid DEFECT_BUDGET"
 STAGES = ("parse", "key_terms", "wording_match", "defects", "precedents")
 _ASSESSMENT_FAILED = re.compile(r"^Assessment failed: ([A-Za-z_][A-Za-z0-9_.]{0,79})$")
 _MAX_SCORED_STEPS = 100  # present/errored findings recorded one by one on the trace; the rest only as counts
+# Fail-closed provenance (INV-10): Grade D with `synthetic=True` whenever real Postgres provenance is not available.
+PROVENANCE_UNAVAILABLE = {"evidence_grade": "D", "grade_rationale": "provenance_unavailable", "pattern_id": None,
+                          "similarity": None, "verified_disputes": 0, "precedents": [], "synthetic": True}
+_GRADES = ("A", "B", "C", "D")
+_PG_BACKED = ("conn", "pool")  # a repo attribute that can reach Postgres; MemoryRepo has neither
 
 
 def clause_id(position: int) -> str:
@@ -114,6 +119,61 @@ def trace_defect_result(result: dict) -> None:
         trace.diagnostic("defects", _failure_code(cls_name), detail_class=cls_name, recoverable=True)
     if result.get("status", "completed") != "completed" and not failures:
         trace.diagnostic("defects", "backend_error", detail_class="IncompleteAssessment", recoverable=True)
+
+
+def provenance_unavailable() -> dict:
+    """Fresh Grade-D block: fail closed, never claiming verified provenance (INV-10)."""
+    block = dict(PROVENANCE_UNAVAILABLE)
+    block["precedents"] = []
+    return block
+
+
+def _pg_backed(repo) -> bool:
+    return any(getattr(repo, attr, None) is not None for attr in _PG_BACKED)
+
+
+def _accept_provenance(block, repo) -> dict:
+    """A finding's provenance block, or the Grade-D fallback. Grades A/B need a real Postgres-backed repo and must not be
+    flagged synthetic (INV-10): anything else is reported as `provenance_unavailable` rather than overclaimed."""
+    if not isinstance(block, dict) or block.get("evidence_grade") not in _GRADES:
+        return provenance_unavailable()
+    if block["evidence_grade"] in ("A", "B") and (not _pg_backed(repo) or block.get("synthetic")):
+        # an A/B claim with no Postgres behind it is a malformed answer, not a verified one
+        trace.diagnostic("provenance", "malformed_response",
+                         detail_class="UnverifiableGrade" if not _pg_backed(repo) else "Synthetic", recoverable=True)
+        return provenance_unavailable()
+    return block
+
+
+def _provenance_key(finding: dict) -> tuple:
+    """Stable identity for re-found findings when the enricher returns new dicts rather than mutating ours."""
+    return tuple(str(finding.get(k)) for k in ("rule_id", "clause_id", "reason_code"))
+
+
+def enrich_provenance(repo, text: str, defects: list[dict]) -> list[dict]:
+    """Attach causal provenance to each `present` defect, strictly AFTER detection (never fed back into the detector or
+    `model_state()`, INV-1). Postgres provenance is optional: an unavailable database, a missing bridge or any enricher
+    error leaves every finding with fail-closed Grade `D` / `synthetic=True`, so `/review` never crashes and never invents Grades."""
+    if not defects:
+        return defects
+    enriched: list | None = None
+    try:
+        from pipeline.link.provenance_bridge import ProvenanceEnricher
+        enriched = ProvenanceEnricher(repo).enrich_findings(text, defects)
+    except Exception as exc:  # missing module, no pgvector, connection lost, unexpected enricher failure
+        logging.getLogger(__name__).warning("provenance enrichment unavailable: %s", type(exc).__name__)
+        trace.diagnostic("provenance", failure_reason(exc)[0], detail_class=type(exc).__name__, recoverable=True)
+    by_key = {}
+    for f in enriched if isinstance(enriched, list) else []:
+        if isinstance(f, dict):
+            by_key[id(f)] = f
+            by_key.setdefault(_provenance_key(f), f)
+    out = []
+    for f in defects:
+        match = by_key.get(id(f)) or by_key.get(_provenance_key(f))
+        block = _accept_provenance((match or {}).get("provenance", f.get("provenance")), repo)
+        out.append({**f, "provenance": block})
+    return out
 
 
 def _overlap(a_start: int, a_end: int, b_start: int, b_end: int) -> int:
@@ -249,6 +309,7 @@ def run_review(body, repo, defect_factory: Callable[[], Any], on_stage: Callable
         detector, defect_status = _configure_defects(defect_factory)
         if detector is not None:
             defects, defect_status = _run_defects(detector, body, clauses)
+    defects = enrich_provenance(repo, text, defects)  # post-detection only: never an input to the detector (INV-1)
     trace.run_step("defect_check", status=defect_status["status"], reason=defect_status.get("reason"), findings=len(defects))
     if defect_status["status"] in ("unavailable", "error"):
         warnings.append(f"Defect checks were not completed ({defect_status.get('reason')}); segmentation, wording and precedent checks are unaffected.")

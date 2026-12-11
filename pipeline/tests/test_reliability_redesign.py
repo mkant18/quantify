@@ -137,16 +137,21 @@ STAGE_CUT_CASES = (
 def test_resampling_uses_the_cut_every_stage_decides_at():
     """ask_voted must resample at exactly the radius its stage's decider uses. A hardcoded 0.5 silently stops
     resampling (or resamples needlessly) as soon as one stage cut moves away from 0.5."""
+    from pipeline.defects import _stage_config
+
     detector = DefectDetector(None)
     grid = [x / 20 for x in range(21)]
     for stage, cut_key, labels, pick, decide in STAGE_CUT_CASES:
         cut = CUTS[cut_key]
+        cfg = _stage_config(stage)
+        stage_radius = float(cfg["radius"])
+        stage_max = int(cfg["max_samples"])
         for p in grid:
             if labels is not None and p < 1 / len(labels):
                 continue  # the chosen label must remain a top label, or selected() rightly rejects the sample
             answer = {"noul": p} if labels is None else _single_label_answer(labels, pick, p)
             radius = decision_radius(answer, cut)
-            expected = {f"q#{i}" for i in range(1, MAX_SAMPLES)} if radius < RESAMPLE_RADIUS else set()
+            expected = {f"q#{i}" for i in range(1, stage_max)} if radius < stage_radius else set()
             client = _FixedClient(answer)
             detector.client = client
             detector.ask_voted({}, {"q": {"type": "fixed"}}, {"q": (decide, None)}, stage)

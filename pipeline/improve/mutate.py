@@ -25,13 +25,18 @@ TESTS = (
     "pipeline/tests/test_symbolic_verifiers.py",
     "pipeline/tests/test_budget_calibration.py",
     "pipeline/tests/test_no_rule_id_overfitting.py",
+    "pipeline/tests/test_stage_adaptive_kernel.py",
 )
 
 # name -> (relative path, exact original snippet, replacement)
 MUTANTS: dict[str, tuple[str, str, str]] = {
     # --- resampling / voting / soundness (defects.py) ---
     "radius_shrunk": ("pipeline/defects.py",
-                      "RESAMPLE_RADIUS = 0.10", "RESAMPLE_RADIUS = 0.05"),
+                      '"applicability":       {"radius": 0.10, "max_samples": 3, "cut": 0.50},',
+                      '"applicability":       {"radius": 0.05, "max_samples": 3, "cut": 0.50},'),
+    "stage_config_radius_bypassed": ("pipeline/defects.py",
+                                     '"defects":             {"radius": 0.15, "max_samples": 5, "cut": 0.50},',
+                                     '"defects":             {"radius": 0.00, "max_samples": 5, "cut": 0.50},'),
     "gate_absent_lenient": ("pipeline/defects.py",
                             'return "absent" if gate == "not_applicable" and p >= CUTS["not_applicable"] '
                             'else "insufficient_context"',
@@ -44,13 +49,20 @@ MUTANTS: dict[str, tuple[str, str, str]] = {
     "argmax_unchecked": ("pipeline/defects.py",
                          "    if probs[value] < max(probs.values()):", "    if False:"),
     "radius_ignores_margin": ("pipeline/defects.py",
-                              "    return min(abs(ps[0] - cut), (ps[0] - ps[1]) / 2 if len(ps) > 1 else 0.0)",
-                              "    return abs(ps[0] - cut)"),
+                              "    if len(ordered) > 1:\n        distances.append((p_top - ordered[1][1]) / 2.0)",
+                              "    if len(ordered) > 1:\n        pass"),
+    "radius_ignores_ungrounded_gap": (
+        "pipeline/defects.py",
+        "    if reject_label is not None and reject_margin > 0 and top_label != reject_label and reject_label in validated:\n"
+        "        distances.append(abs((p_top - validated[reject_label]) - reject_margin) / 2.0)",
+        "    if False:\n"
+        "        distances.append(abs((p_top - validated[reject_label]) - reject_margin) / 2.0)",
+    ),
     "cut_moved": ("pipeline/defects.py", '"location": 0.5', '"location": 0.4'),
     "resample_separate_calls": ("pipeline/defects.py",
-                                "            extra = self.ask(state, batch)\n",
-                                "            extra = self.ask(state, batch); "
-                                "self.ask(state, {k: questions[k] for k in borderline})\n"),
+                                "            extra = self.client.ask(state, batch)\n",
+                                "            extra = self.client.ask(state, batch); "
+                                "self.client.ask(state, {k: questions[k] for k in targets})\n"),
     "mean_not_order_invariant": ("pipeline/defects.py",
                                  '    return {"choice": max(labels, key=lambda l: (probs[l], l)), '
                                  '"probabilities": probs}',
@@ -65,7 +77,9 @@ MUTANTS: dict[str, tuple[str, str, str]] = {
                            "                if (r, b) not in present:"),
     "dedupe_disabled": ("pipeline/defects.py", "DEDUPE = True", "DEDUPE = False"),
     "prune_margin_changed": ("pipeline/defects.py", "PRUNE_MARGIN = 0.05", "PRUNE_MARGIN = 0.0"),
-    "max_samples_changed": ("pipeline/defects.py", "MAX_SAMPLES = 3", "MAX_SAMPLES = 1"),
+    "max_samples_changed": ("pipeline/defects.py",
+                            '"applicability":       {"radius": 0.10, "max_samples": 3, "cut": 0.50},',
+                            '"applicability":       {"radius": 0.10, "max_samples": 1, "cut": 0.50},'),
     "selected_key_check_removed": ("pipeline/defects.py", "    if set(probs) != allowed:", "    if False:"),
     "selected_sum_check_removed": ("pipeline/defects.py",
                                    "    if abs(sum(probs.values()) - 1) > .05:", "    if False:"),

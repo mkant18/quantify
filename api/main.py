@@ -22,6 +22,7 @@ from pydantic import BaseModel, Field, model_validator
 from starlette.concurrency import run_in_threadpool
 
 from pipeline import config, spend, trace
+from pipeline.models.embed import OPENROUTER_EMBED_MODEL
 from pipeline.defects import DefectDetector, DefectInput
 
 from . import plain, review_orchestrator
@@ -194,15 +195,22 @@ def _db_health(r) -> dict:
 
 @app.get("/health")
 def health():
+    from pipeline.link import patterns
     r = repo()
-    hosted = bool(os.getenv("EMBED_API_URL") or config.key("OPENROUTER_API_KEY"))
+    embed_api = bool(os.getenv("EMBED_API_URL"))
+    hosted = bool(embed_api or config.key("OPENROUTER_API_KEY"))
+    or_model = os.getenv("OPENROUTER_EMBED_MODEL") or OPENROUTER_EMBED_MODEL
+    declared = os.getenv("EMBED_MODEL", "alibaba/qwen3-embedding-0.6b") if embed_api else (or_model if hosted else None)
+    embeddings = f"hosted ({declared})" if hosted and declared else "hosted" if hosted else "local or keyword fallback"
+    if declared and not patterns.corpus_compatible_model(declared):
+        embeddings += f"; not compatible with the stored vectors ({patterns.corpus_model()})"
     return {"status": "ok", "repo": r.name, "write_gated": bool(os.getenv("REVIEW_WRITE_TOKEN") or os.getenv("VERCEL")),
             "type_model": _type_model_check(),
-            "embeddings": "hosted" if hosted else "local or keyword fallback",
+            "embeddings": embeddings,
             "runtime_mode": review_orchestrator.RUNTIME_MODE,
             "roadmap": dict(review_orchestrator.ROADMAP),
             "providers": {
-                "openrouter": {"configured": bool(config.key("OPENROUTER_API_KEY")), "embed_model": "qwen/qwen3-embedding-4b",
+                "openrouter": {"configured": bool(config.key("OPENROUTER_API_KEY")), "embed_model": or_model,
                                "rerank_model": "cohere/rerank-5-fast"},
                 "typesafe": {"configured": bool(config.key("TYPESAFE_API_KEY")), "model": os.getenv("JEV_MODEL", "jev-1.14.0")}},
             "db": _db_health(r),

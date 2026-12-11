@@ -90,6 +90,28 @@ def validate_result(raw, text, origins):
     return findings
 
 
+def elapsed_since(started):
+    """Seconds since a run's start, resolved on whichever clock produced the timestamp.
+
+    Run-level `started` stamps are wall clock (time.time()), while internal deadlines here are
+    monotonic. Elapsed time is clock-invariant, but the two clocks must never be differenced
+    against each other, so the timestamp's own clock is selected before subtracting."""
+    wall, mono = time.time(), time.monotonic()
+    return wall - started if started > mono else mono - started
+
+
+def batch_coverage_ok(processor, texts, starts, ends, prompts):
+    """Every word the splitter sees must match the encoder offsets, with each task prompt present.
+    The splitter runs once per text so repeated coverage checks cannot drift apart."""
+    for text, start, end, prompt in zip(texts, starts, ends, prompts, strict=True):
+        splits = processor.word_splitter(text, lower=True)
+        if ([word_start for _, word_start, _ in splits] != start
+                or [word_end for _, _, word_end in splits] != end
+                or [item[2] for item in prompt] != list(cfg.NATIVE_PROMPTS.values())):
+            return False
+    return True
+
+
 def analyze_tokens(processor, schema_dict, text, context_limit=cfg.CONTEXT_TOKENS):
     """Verify that every model word and all ten described tasks reached the encoder input."""
     record = processor.transform_record(text, schema_dict, max_len=cfg.WORD_CAP)
@@ -146,14 +168,9 @@ class LocalEngine:
             def _extract_from_batch(model, batch, *args, **kwargs):
                 lengths = batch.attention_mask.sum(dim=1).tolist()
                 expected = [self._prepared_stats[t]["prompt_tokens"] for t in batch.original_texts]
-                if lengths != expected or any(
-                    starts != [start for _, start, _ in model.processor.word_splitter(text, lower=True)]
-                    or ends != [end for _, _, end in model.processor.word_splitter(text, lower=True)]
-                    or [item[2] for item in prompts] != list(cfg.NATIVE_PROMPTS.values())
-                    for text, starts, ends, prompts in zip(
-                        batch.original_texts, batch.start_mappings, batch.end_mappings, batch.schema_tokens_list,
-                        strict=True,
-                    )
+                if lengths != expected or not batch_coverage_ok(
+                    model.processor, batch.original_texts, batch.start_mappings, batch.end_mappings,
+                    batch.schema_tokens_list,
                 ):
                     raise ValueError(COVERAGE)
                 self.mask_lengths.append(lengths)
@@ -324,7 +341,7 @@ class SpanRelationAssessor:
             return []
         if len(candidates) > cfg.MAX_CANDIDATES:
             return [INVALID]
-        remaining = cfg.DEADLINE_S if request_started is None else cfg.DEADLINE_S - (time.time() - request_started)
+        remaining = cfg.DEADLINE_S if request_started is None else cfg.DEADLINE_S - elapsed_since(request_started)
         deadline = time.monotonic() + remaining
         if remaining <= 0:
             return [TIME_LIMIT]

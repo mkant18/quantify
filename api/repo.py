@@ -105,16 +105,34 @@ def _excerpt(decision_text: str | None, evidence_text: str | None, radius: int =
     return snippet + ("..." if len(decision_text) > radius * 2 else "")
 
 
+def openrouter_embed_model() -> str | None:
+    """The hosted OpenRouter embedder's model id when that backend is selected, else None.
+
+    Mirrors PgRepo._get_embedder: EMBED_API_URL (the AI Gateway / worker client) wins, then an OPENROUTER_API_KEY,
+    LOCAL_EMBED_MODEL=openrouter or an OPENROUTER_EMBED_MODEL override selects the paid hosted embedder."""
+    if os.getenv("EMBED_API_URL"):
+        return None
+    from pipeline.models.embed import OPENROUTER_EMBED_MODEL
+    if (config.key("OPENROUTER_API_KEY") or os.getenv("LOCAL_EMBED_MODEL") == "openrouter"
+            or os.getenv("OPENROUTER_EMBED_MODEL")):
+        return os.getenv("OPENROUTER_EMBED_MODEL") or OPENROUTER_EMBED_MODEL
+    return None
+
+
 def _model_inventory() -> list[dict]:
     """Hosted models are the production runtime (Decision 48); local-weight models are roadmap for the Local-Only Edition."""
     cuad_bert = config.DATA_DIR / "derived" / "models" / "legal-bert-base-cuad"
     embed_api = bool(os.getenv("EMBED_API_URL"))
     has_or = bool(config.key("OPENROUTER_API_KEY"))
+    from pipeline.link import patterns
+    from pipeline.models.embed import OPENROUTER_EMBED_MODEL
     if embed_api:
         embed_name, embed_kind, embed_status = os.getenv("EMBED_MODEL", "alibaba/qwen3-embedding-0.6b"), "hosted (EMBED_API_URL)", "active (remote)"
     else:
-        embed_name, embed_kind = "qwen/qwen3-embedding-4b", "hosted (OPENROUTER_API_KEY)"
+        embed_name, embed_kind = openrouter_embed_model() or OPENROUTER_EMBED_MODEL, "hosted (OPENROUTER_API_KEY)"
         embed_status = "active (remote)" if has_or else "missing key"
+    if not patterns.corpus_compatible_model(embed_name):
+        embed_status = f"not compatible with the stored vectors ({patterns.corpus_model()})"
     key_status = "active" if has_or else "missing key"
     return [
         {"id": "qwen3-embed", "name": embed_name, "role": "Clause embedding & pattern matching", "kind": embed_kind, "status": embed_status},
@@ -176,7 +194,7 @@ def _is_hosted_embedder(emb) -> bool:
     if isinstance(emb, RemoteEmbedder):
         return True
     from pipeline.models.embed import OpenRouterEmbed
-    return isinstance(emb, OpenRouterEmbed)
+    return isinstance(OpenRouterEmbed, type) and isinstance(emb, OpenRouterEmbed)  # a missing class never crashes the repo
 
 
 _LOCAL_ONLY_ROADMAP = "roadmap (local-only edition)"
@@ -561,6 +579,7 @@ class PgRepo(MemoryRepo):
     def __init__(self, conn, embedder=None, spend_ledger=None, reranker=None):
         super().__init__()
         self.conn, self._embedder, self._reranker = conn, embedder, reranker
+        self._embedder_reason = None  # why a configured embedder was refused (never a silent substitution)
         self.spend_ledger = spend_ledger
         self.version = int(os.getenv("PATTERN_VERSION", "1"))
         self._est, self._est_at, self._lookups = None, 0.0, {}
@@ -590,17 +609,28 @@ class PgRepo(MemoryRepo):
         Never falls back to local weights: no embedder means the labelled type-only path."""
         if self._embedder is None:
             embed_url = os.getenv("EMBED_API_URL")
+            openrouter_model = os.getenv("OPENROUTER_EMBED_MODEL")
             if embed_url:
                 self._embedder = RemoteEmbedder(embed_url, os.getenv("EMBED_API_TOKEN"))
-            elif config.key("OPENROUTER_API_KEY"):
+            elif openrouter_embed_model():
+                # Hosted OpenRouter embedding (default qwen/qwen3-embedding-4b at 1024 dims): a paid remote
+                # embedder like RemoteEmbedder, so the spend cap removes it the same way.
                 try:
                     from pipeline.models.embed import OpenRouterEmbed
-                    self._embedder = OpenRouterEmbed()
+                    self._embedder = OpenRouterEmbed("openrouter", model=openrouter_model or None)
                 except Exception as e:  # an unbuildable hosted embedder means the labelled type-only path; say why
                     _diag_exc("embedding", e, recoverable=False)
                     self._embedder = False
             else:
                 self._embedder = False
+            if self._embedder:
+                # The stored pattern centroids and clause vectors were built with one Qwen3-Embedding size. A
+                # different size is a different space, so a cosine against it is meaningless: refuse it and
+                # report why, instead of silently matching nonsense.
+                from pipeline.link import patterns
+                declared = getattr(self._embedder, "model", None) or getattr(self._embedder, "name", None)
+                if not patterns.corpus_compatible_model(declared):
+                    self._embedder, self._embedder_reason = False, "embed_model_mismatch"
         return self._embedder or None
 
     def _get_reranker(self):
@@ -1400,7 +1430,11 @@ class PgRepo(MemoryRepo):
         return self._match_vec(text, vec)
 
     def _no_embedder_reason(self) -> str:
-        """Why `_paid_embedder` returned None: the spend cap removed a hosted embedder, or none is configured."""
+        """Why `_paid_embedder` returned None: the corpus-model guard refused it, the spend cap removed a hosted embedder, or none is configured."""
+        if self._embedder_reason:  # a configured embedder refused by the stored-vector compatibility guard (never silently substituted)
+            _diag("embedding", self._embedder_reason if self._embedder_reason in trace.REASON_CODES else "backend_error",
+                  detail_class=self._embedder_reason, recoverable=False)
+            return self._embedder_reason
         if _is_hosted_embedder(self._get_embedder()):
             _diag("embedding", "spend_cap")
             return "spend_cap"
@@ -1540,6 +1574,8 @@ class PgRepo(MemoryRepo):
                     search = _reference_result([], "not_requested")
                 elif not meaningful[i]:
                     search = _reference_result([], "not_checked", ["too_short"])
+                elif i in unconfirmed:
+                    search = _reference_result([], "unavailable", ["crosscheck_rejected"])
                 elif embedding_reason:
                     search = _reference_result([], "unavailable", [embedding_reason])
                 else:

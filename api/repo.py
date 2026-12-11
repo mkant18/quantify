@@ -209,10 +209,80 @@ def _trace_weak(m: dict | None) -> bool:
     return rejected
 
 
+def failure_reason(exc: BaseException) -> tuple[str, int | None]:
+    """(reason code from `trace.REASON_CODES`, HTTP status or None) for a failure. Looks at the exception and its causes for a
+    provider slug, a status, a timeout, a lost database or a missing key; the message is never read, so no key or text can leak."""
+    import httpx
+    import psycopg
+    status, e = None, exc
+    for _ in range(5):
+        if e is None:
+            break
+        s = getattr(e, "status_code", None)
+        if s is None:
+            s = getattr(getattr(e, "response", None), "status_code", None)
+        if status is None and isinstance(s, int) and not isinstance(s, bool):
+            status = s
+        slug = getattr(e, "reason", None)
+        if isinstance(slug, str):
+            if slug in trace.REASON_CODES:
+                return slug, status
+            if "timeout" in slug:
+                return "timeout", status
+            if slug == "malformed_response" or slug.startswith(("bad_", "non_finite")):
+                return "malformed_response", status
+        if isinstance(e, (TimeoutError, httpx.TimeoutException)):
+            return "timeout", status
+        if isinstance(e, (psycopg.OperationalError, psycopg.InterfaceError)):
+            return "db_offline", status
+        if isinstance(e, EmbeddingCreditOut):
+            return "credit_out_402", status or 402
+        if isinstance(e, spend.AdmissionClosed) and "cap" in str(e).lower():
+            return "spend_cap", status
+        if type(e).__name__ in {"BackendUnavailable", "UnknownBackend"} or (isinstance(e, KeyError) and "API_KEY" in str(e)):
+            return "missing_key", status
+        e = e.__cause__
+    by_status = {402: "credit_out_402", 404: "model_unavailable_404", 429: "rate_limit_429", 408: "timeout", 504: "timeout"}
+    return by_status.get(status, "backend_error"), status
+
+
+def _diag(stage: str, reason: str, *, detail_class=None, status_code: int | None = None, recoverable: bool = True, **extra) -> None:
+    """`trace.diagnostic`, once per (stage, reason, class, clause) per run so a fault repeated by 40 clauses is not 40 records."""
+    run = spend._RUN.get()
+    if run is None:
+        return
+    cls = detail_class if isinstance(detail_class, str) or detail_class is None else type(detail_class).__name__
+    key = (stage, reason, cls, trace._CLAUSE.get())
+    with run._condition:
+        seen = run.__dict__.setdefault("_diag_seen", set())
+        if key in seen:
+            return
+        seen.add(key)
+    trace.diagnostic(stage, reason, detail_class=cls, status_code=status_code, recoverable=recoverable, **extra)
+
+
+def _diag_exc(stage: str, exc: BaseException, **kw) -> None:
+    """A typed diagnostic for a caught exception: its class name and mapped reason, never its message."""
+    reason, status = failure_reason(exc)
+    _diag(stage, reason, detail_class=type(exc).__name__, status_code=status, **kw)
+
+
+def _diag_reason(stage: str, reason: str | None, **kw) -> None:
+    """A diagnostic for a skip slug when it is (or maps to) a reason code; other slugs stay in the step trail only."""
+    code = {"no_embedder": "missing_key", "rate_limit": "rate_limit_429", "local_qwen3_embedder_required": "hosted_only_no_local_fallback"}.get(
+        reason, reason)
+    if code in trace.REASON_CODES:
+        _diag(stage, code, **kw)
+
+
 def _unavailable(stage: str, msg: str, cause: BaseException | None = None) -> "ModelUnavailable":
     err = ModelUnavailable(msg)
     err.__cause__ = cause
     trace.fail(stage, err)
+    if cause is not None:
+        _diag_exc(stage, cause, recoverable=False)
+    else:
+        _diag(stage, "backend_error", detail_class="ModelUnavailable", recoverable=False)
     return err
 
 
@@ -310,11 +380,11 @@ class MemoryRepo:
         trace.step("keyword_match", result="abstain", why="no_keyword")
         return None
 
-    def analyze(self, text: str) -> dict:
+    def analyze(self, text: str, *, include_precedents: bool = True) -> dict:
         clauses, meaningful = _segment_analysis(text)
-        return self._analyze_memory(clauses, meaningful)
+        return self._analyze_memory(clauses, meaningful, include_precedents)
 
-    def _analyze_memory(self, clauses: list[dict], meaningful: list[bool]) -> dict:
+    def _analyze_memory(self, clauses: list[dict], meaningful: list[bool], include_precedents: bool = True) -> dict:
         out = []
         flagged = 0
         for i, (c, ok) in enumerate(zip(clauses, meaningful)):
@@ -328,7 +398,9 @@ class MemoryRepo:
             else:
                 flag = {"matched": False, "message": "No known clause pattern matched this text closely enough."}
             with trace.clause(i):
-                if not ok:
+                if not include_precedents:  # the caller opted out: no retrieval, no database or provider call
+                    search = _reference_result([], "not_requested")
+                elif not ok:
                     search = _reference_result([], "not_checked", ["too_short"])
                 else:
                     search = self.search_precedents(c["text"])
@@ -524,7 +596,8 @@ class PgRepo(MemoryRepo):
                 try:
                     from pipeline.models.embed import OpenRouterEmbed
                     self._embedder = OpenRouterEmbed()
-                except Exception:
+                except Exception as e:  # an unbuildable hosted embedder means the labelled type-only path; say why
+                    _diag_exc("embedding", e, recoverable=False)
                     self._embedder = False
             else:
                 self._embedder = False
@@ -537,7 +610,8 @@ class PgRepo(MemoryRepo):
                 try:
                     from pipeline.models.rerank import OpenRouterReranker
                     self._reranker = OpenRouterReranker()
-                except Exception:
+                except Exception as e:
+                    _diag_exc("rerank", e, recoverable=False)
                     self._reranker = False
             else:
                 self._reranker = False
@@ -593,6 +667,7 @@ class PgRepo(MemoryRepo):
             if (getattr(getattr(e, "response", None), "status_code", None) == 402 or getattr(e, "status_code", None) == 402
                     or getattr(e, "reason", None) == "credit_out_402"):
                 error = EmbeddingCreditOut(f"embedding credit exhausted ({getattr(e, 'reason', None) or 'http_402'})")
+                _diag("embedding", "credit_out_402", detail_class=type(e).__name__, status_code=402)
                 if cache is not None:
                     cache[key] = (False, error)
                 raise error from e
@@ -614,9 +689,11 @@ class PgRepo(MemoryRepo):
         from concurrent.futures import wait
         from pipeline.models.systemone import SystemOneClassifier, get_client
         if self.spend_cap_reached():
+            _diag("crosscheck", "spend_cap")
             return {"status": "single_model", "votes": {}, "reason": "spend_cap", "summary": f"Legal-BERT typed this {label}. Cross-check skipped: monthly spend cap reached."}
         labels, body = self._type_labels(), self._strip_heading(text)
         if not _paid_call_allowed():
+            _diag("crosscheck", "rate_limit_429", detail_class="LocalRateLimit")
             return {"status": "single_model", "votes": {}, "reason": "rate_limit", "summary": f"Legal-BERT typed this {label}. Cross-check skipped: rate limit reached."}
         pool = ThreadPoolExecutor(max_workers=1)
         stage = None
@@ -629,6 +706,7 @@ class PgRepo(MemoryRepo):
             vote = fut.result()["label"]
         except Exception as e:
             logging.getLogger(__name__).warning("jev corroboration failed: %s (run %s)", type(e).__name__, getattr(spend._RUN.get(), "id", None))
+            _diag_exc("crosscheck", e)
             return {"status": "single_model", "votes": {}, "reason": "no_answer", "summary": f"Legal-BERT typed this {label}. Cross-check incomplete (Jev did not answer)."}
         finally:
             if stage is not None:
@@ -700,6 +778,7 @@ class PgRepo(MemoryRepo):
             fallback = run.trace.fallback_reason if run else None
             if vec is None and fallback in {"no_embedder", "spend_cap", "credit_out_402"}:
                 trace.step("precedents", result="skipped", why=fallback)
+                _diag_reason("precedents", fallback)
                 timing["result"] = "empty"
                 return _reference_result([], "unavailable", [fallback])
             items = self._published_analogies()
@@ -729,8 +808,14 @@ class PgRepo(MemoryRepo):
         import numpy as np
         from pipeline.models.embed import ProviderRequestError
 
-        def skipped(reason):
+        def skipped(reason, exc=None):
             trace.step("precedent_rerank", result="skipped", why=reason)
+            if exc is not None:
+                _diag_exc("rerank", exc)
+            else:
+                _diag("rerank", reason if reason in trace.REASON_CODES else "backend_error", detail_class=None if reason in trace.REASON_CODES else reason)
+            trace.rerank_step(model=getattr(self._reranker, "model", None) or "cohere/rerank-5-fast",
+                              candidates=len(candidates), accepted=0, reason=reason)
             return [], False, [reason]
 
         candidates = [it for it in items if clause_type is None or it.get("clause_type") == clause_type]
@@ -762,6 +847,7 @@ class PgRepo(MemoryRepo):
             candidates = [candidates[n] for n in sorted(keep)]
             cosines = {new: cosines[old] for new, old in enumerate(sorted(keep))}
         docs = [it["text"] for it in candidates]
+        t_rerank = time.perf_counter()
         try:
             with trace.timed("precedent_rerank", candidates=len(docs)) as d:
                 scorer = getattr(reranker, "score_with_meta", None)
@@ -774,10 +860,10 @@ class PgRepo(MemoryRepo):
                     raise ValueError("reranker returned scores not aligned with the candidates")
                 d.update(result="pass", model=getattr(reranker, "model", None))
         except ProviderRequestError as exc:
-            return skipped(exc.reason)
+            return skipped(exc.reason, exc)
         except Exception as exc:
             logging.getLogger(__name__).warning("precedent rerank failed: %s (run %s)", type(exc).__name__, getattr(spend._RUN.get(), "id", None))
-            return skipped("rerank_failed")
+            return skipped("rerank_failed", exc)
         order = sorted(range(len(docs)), key=lambda n: float(scores[n]), reverse=True)
         results, seen = [], set()
         for n in order:
@@ -793,6 +879,9 @@ class PgRepo(MemoryRepo):
                 break
         if not results:
             trace.step("precedents", result="empty", why="no_compatible_reference_above_threshold")
+        trace.rerank_step(model=getattr(reranker, "model", None) or "cohere/rerank-5-fast", candidates=len(docs), accepted=len(results),
+                          top_score=float(scores[order[0]]) if order else None, margin=None if margin is None else float(margin),
+                          ms=int((time.perf_counter() - t_rerank) * 1000))
         return results, True, []
 
     def _retrieve_reviewed_mechanisms(self, text, vec, clause_type, items):
@@ -804,6 +893,8 @@ class PgRepo(MemoryRepo):
 
         def skipped(reason, **details):
             trace.step("reviewed_mechanism_retrieval", result="skipped", why=reason, **details)
+            if reason in {"local_qwen3_embedder_required", "credit_out_402"}:
+                _diag_reason("reviewed_mechanisms", reason)
             unavailable = {"clause_type_unavailable", "local_qwen3_embedder_required",
                            "reviewed_mechanism_metadata_unavailable", "credit_out_402"}
             return [], False, [reason] if reason in unavailable else []
@@ -856,8 +947,8 @@ class PgRepo(MemoryRepo):
                 rows, source, _ = ri.request_inventory(items, spend._RUN.get())
                 index = self._reference_index.get(os.getenv("QUANTIFY_REFERENCE_INDEX"),
                                                   os.getenv("QUANTIFY_REFERENCE_INDEX_SHA256"), rows, source)
-            except (OSError, KeyError, ValueError):
-                pass  # The candidate lane records the unavailable/stale index in the final outcome.
+            except (OSError, KeyError, ValueError) as exc:
+                _diag_exc("reference_index", exc)  # The candidate lane records the unavailable/stale index in the final outcome.
             else:
                 for (_, _, item), vector in zip(rows, index.vectors[:, 0]):
                     item["_reviewed_mechanism_embedder"] = emb
@@ -978,6 +1069,7 @@ class PgRepo(MemoryRepo):
 
         def skipped(reason):
             trace.step("precedents", result="skipped", why=reason)
+            _diag_reason("precedents", reason)
             completed = reason == "no_compatible_reference_type"
             return [], completed, [] if completed else [reason]
 
@@ -1015,6 +1107,7 @@ class PgRepo(MemoryRepo):
                         it["embedding"] = mv
                 except EmbeddingCreditOut:
                     trace.step("precedent_embedding", result="skipped", why="credit_out_402")
+                    _diag("precedents", "credit_out_402", detail_class="EmbeddingCreditOut", status_code=402)
                 except (TypeError, ValueError, OverflowError) as exc:
                     raise _unavailable("embedding", "embedding service returned an invalid batch", exc) from exc
             else:
@@ -1308,7 +1401,14 @@ class PgRepo(MemoryRepo):
 
     def _no_embedder_reason(self) -> str:
         """Why `_paid_embedder` returned None: the spend cap removed a hosted embedder, or none is configured."""
-        return "spend_cap" if _is_hosted_embedder(self._get_embedder()) else "no_embedder"
+        if _is_hosted_embedder(self._get_embedder()):
+            _diag("embedding", "spend_cap")
+            return "spend_cap"
+        if not os.getenv("EMBED_API_URL") and not config.key("OPENROUTER_API_KEY"):
+            _diag("embedding", "missing_key", recoverable=False)
+        else:  # configured, but the embedder could not be built (that exception was recorded when it happened)
+            _diag("embedding", "backend_error", detail_class="EmbedderUnavailable", recoverable=False)
+        return "no_embedder"
 
     def trace_context(self) -> dict:
         """Models and thresholds for the trace header, from state already loaded (no model load, no query, no URLs or keys)."""
@@ -1320,7 +1420,8 @@ class PgRepo(MemoryRepo):
         run = next((f.get("model_run") for f in est.values() if isinstance(f, dict) and f.get("model_run")), None)
         try:
             typical = float(os.getenv("MATCH_MIN_SIM", patterns.MIN_SIM))
-        except ValueError:
+        except ValueError as exc:
+            _diag_exc("trace_context", exc)
             typical = None
         return {"models": {"type": f"encoder:{name}" if isinstance(name, str) else None,
                            "embed": (getattr(emb, "model", None) if _is_hosted_embedder(emb)
@@ -1330,23 +1431,26 @@ class PgRepo(MemoryRepo):
                 "thresholds": {"floor_sim": patterns.FLOOR_SIM, "typical_sim": typical, "min_words": _MIN_WORDS,
                                "max_crosschecks": _MAX_CROSSCHECKS, "crosscheck_wait_s": _JEV_WAIT_S}}
 
-    def analyze(self, text: str) -> dict:
+    def analyze(self, text: str, *, include_precedents: bool = True) -> dict:
         clauses, meaningful = _segment_analysis(text)
         if not self._estimates():
-            return self._analyze_memory(clauses, meaningful)
+            return self._analyze_memory(clauses, meaningful, include_precedents)
         if not clauses:
             return {"total_clauses": 0, "flagged_count": 0, "abstained_count": 0, "clauses": []}
         pool = ThreadPoolExecutor(max_workers=6)
         try:
             with spend.stage_scope("analysis"):
-                return self._analyze(text, clauses, meaningful, pool)
+                return self._analyze(text, clauses, meaningful, pool, include_precedents)
         finally:
             pool.shutdown(wait=False, cancel_futures=True)
 
-    def _analyze(self, text: str, clauses: list[dict], meaningful: list[bool], pool) -> dict:
+    def _analyze(self, text: str, clauses: list[dict], meaningful: list[bool], pool, include_precedents: bool = True) -> dict:
         from concurrent.futures import TimeoutError as FutureTimeout
         from pipeline.link import patterns
-        terms_stage, terms = (None, None) if self.spend_cap_reached() else spend.submit(pool, "key_terms", self._key_terms, text)
+        capped = self.spend_cap_reached()
+        if capped:
+            _diag("key_terms", "spend_cap")
+        terms_stage, terms = (None, None) if capped else spend.submit(pool, "key_terms", self._key_terms, text)
         emb = self._paid_embedder()
         embedding_reason = None if emb else self._no_embedder_reason()
         if embedding_reason:
@@ -1413,6 +1517,7 @@ class PgRepo(MemoryRepo):
         except (FutureTimeout, CancelledError) as exc:
             key_terms = {"ok": False, "backend": "scaledown-extract", "parties": [], "dates": [], "amounts": []}
             kt_reason = "cancelled" if isinstance(exc, CancelledError) else "timeout"
+            _diag("key_terms", "backend_error" if kt_reason == "cancelled" else "timeout", detail_class=type(exc).__name__)
         finally:
             if terms_stage is not None:
                 terms_stage.stop()
@@ -1431,7 +1536,9 @@ class PgRepo(MemoryRepo):
             else:
                 flag = {"matched": False, "message": "No known clause pattern matched this text closely enough."}
             with trace.clause(i):
-                if not meaningful[i]:
+                if not include_precedents:  # the caller opted out: no retrieval, no database or provider call
+                    search = _reference_result([], "not_requested")
+                elif not meaningful[i]:
                     search = _reference_result([], "not_checked", ["too_short"])
                 elif embedding_reason:
                     search = _reference_result([], "unavailable", [embedding_reason])
@@ -1465,6 +1572,7 @@ class PgRepo(MemoryRepo):
             r = ScaleDownExtractor().extract(text[:60000])  # shortcut: first 60k characters only; chunk if contracts run longer
         except Exception as e:
             logging.getLogger(__name__).warning("ScaleDown extract failed: %s (run %s)", type(e).__name__, getattr(spend._RUN.get(), "id", None))
+            _diag_exc("key_terms", e)
             return {"ok": False, "backend": "scaledown-extract", "parties": [], "dates": [], "amounts": []}
         return {"ok": bool(r.get("valid_json")), "backend": r["backend"],
                 "parties": [p for p, ok in zip(r["parties"], r["parties_verbatim"]) if ok],
@@ -1492,20 +1600,30 @@ class PgRepo(MemoryRepo):
         labels = [*DEMO_TYPES, "Other / Unrelated"]
         capped = self.spend_cap_reached()
 
+        def skip(message, reason):
+            err = RuntimeError(message)
+            err.reason = reason  # a slug from trace.REASON_CODES, read by failure_reason
+            return err
+
         def paid(fn):
             def go():
                 if capped:
-                    raise RuntimeError("skipped: monthly spend cap reached")
+                    raise skip("skipped: monthly spend cap reached", "spend_cap")
                 return fn()
             return go
 
-        def run_cls(fn):
+        def failed(model, e, t0):
+            reason, status = failure_reason(e)
+            _diag(f"specialist:{model}", reason, detail_class=type(e).__name__, status_code=status, recoverable=reason != "hosted_only_no_local_fallback")
+            return {"ok": False, "error": type(e).__name__, "reason": reason, "seconds": round(time.time() - t0, 2)}
+
+        def run_cls(fn, model="unknown"):
             t0 = time.time()
             try:
                 r = fn()
                 return {**r, "ok": True, "seconds": round(time.time() - t0, 2)}
             except Exception as e:
-                return {"ok": False, "error": type(e).__name__, "seconds": round(time.time() - t0, 2)}
+                return failed(model, e, t0)
 
         def run_ext(name, fn):
             t0 = time.time()
@@ -1513,7 +1631,7 @@ class PgRepo(MemoryRepo):
                 r = fn()
                 return {**r, "ok": True, "seconds": round(time.time() - t0, 2)}
             except Exception as e:
-                return {"backend": name, "ok": False, "error": type(e).__name__, "seconds": round(time.time() - t0, 2)}
+                return {"backend": name, **failed(name, e, t0)}
 
         def cls_jev():
             return SystemOneClassifier(get_client("jev")).classify(text, labels)
@@ -1522,7 +1640,7 @@ class PgRepo(MemoryRepo):
             return SystemOneClassifier(get_client("scaledown-classify")).classify(text, labels)
 
         def cls_laya():
-            raise RuntimeError(_LOCAL_ONLY_ROADMAP)
+            raise skip(_LOCAL_ONLY_ROADMAP, "hosted_only_no_local_fallback")
 
         def cls_enc():
             enc = self._get_encoder()
@@ -1531,49 +1649,53 @@ class PgRepo(MemoryRepo):
             return enc.classify(self._strip_heading(text))
 
         def cls_rob():
-            raise RuntimeError(_LOCAL_ONLY_ROADMAP)
+            raise skip(_LOCAL_ONLY_ROADMAP, "hosted_only_no_local_fallback")
 
         def ext_sd():
             return ScaleDownExtractor().extract(text)
 
         def ext_gliner():
-            raise RuntimeError(_LOCAL_ONLY_ROADMAP)
+            raise skip(_LOCAL_ONLY_ROADMAP, "hosted_only_no_local_fallback")
 
         from concurrent.futures import wait
 
         pool = ThreadPoolExecutor(max_workers=4)
         try:
             with spend.stage_scope("specialists"):
-                _, f_jev = spend.submit(pool, "jev", run_cls, paid(cls_jev))
-                _, f_sd_c = spend.submit(pool, "scaledown-classify", run_cls, paid(cls_sd))
+                _, f_jev = spend.submit(pool, "jev", run_cls, paid(cls_jev), "jev")
+                _, f_sd_c = spend.submit(pool, "scaledown-classify", run_cls, paid(cls_sd), "scaledown-classify")
                 _, f_sd_e = spend.submit(pool, "scaledown-extract", run_ext, "scaledown-extract", paid(ext_sd))
                 # Local-only models (roberta, laya, gliner2) are roadmap in the hosted-API runtime and report unavailable.
-                enc_res = run_cls(cls_enc)
-                rob_res = run_cls(cls_rob)
-                laya_res = run_cls(cls_laya)
+                enc_res = run_cls(cls_enc, "legal-bert")
+                rob_res = run_cls(cls_rob, "roberta-cuad")
+                laya_res = run_cls(cls_laya, "laya")
                 gliner_res = run_ext("gliner2", ext_gliner)
                 done, _ = wait([f_jev, f_sd_c, f_sd_e], timeout=_SPECIALISTS_WAIT_S)
         finally:
             pool.shutdown(wait=False, cancel_futures=True)
 
-        def _take(fut, default):
+        def _take(fut, default, name):
             if fut.cancelled():
-                return {**default, "ok": False, "error": "Cancelled", "seconds": 0.0}
+                _diag(f"specialist:{name}", "backend_error", detail_class="CancelledError")
+                return {**default, "ok": False, "error": "Cancelled", "reason": "backend_error", "seconds": 0.0}
             if fut in done:
                 try:
                     return fut.result()
-                except spend.AdmissionClosed:
-                    return {**default, "ok": False, "error": "Cancelled", "seconds": 0.0}
-            return {**default, "ok": False, "error": f"Timed out (>{_SPECIALISTS_WAIT_S:g}s)", "seconds": float(_SPECIALISTS_WAIT_S)}
+                except spend.AdmissionClosed as exc:
+                    _diag_exc(f"specialist:{name}", exc)
+                    return {**default, "ok": False, "error": "Cancelled", "reason": failure_reason(exc)[0], "seconds": 0.0}
+            _diag(f"specialist:{name}", "timeout", detail_class="TimeoutError")
+            return {**default, "ok": False, "error": f"Timed out (>{_SPECIALISTS_WAIT_S:g}s)", "reason": "timeout",
+                    "seconds": float(_SPECIALISTS_WAIT_S)}
 
         classifications = [
-            {"model": "jev:jev-1.14.0", **_take(f_jev, {})},
-            {"model": "scaledown-classify:scaledown/classify-1", **_take(f_sd_c, {})},
+            {"model": "jev:jev-1.14.0", **_take(f_jev, {}, "jev")},
+            {"model": "scaledown-classify:scaledown/classify-1", **_take(f_sd_c, {}, "scaledown-classify")},
             {"model": "encoder:legal-bert-base-cuad", **enc_res},
             {"model": "encoder:roberta-large-cuad", **rob_res},
             {"model": "laya:laya-typed-decisions", **laya_res},
         ]
-        extractions = [_take(f_sd_e, {"backend": "scaledown-extract"}), gliner_res]
+        extractions = [_take(f_sd_e, {"backend": "scaledown-extract"}, "scaledown-extract"), gliner_res]
 
         ok_cls = [c for c in classifications if c.get("ok") and c.get("label")]
         votes: dict[str, int] = {}
@@ -1691,7 +1813,8 @@ class PgRepo(MemoryRepo):
         try:
             rows = self.conn.execute("SELECT key, value FROM corpus_stats").fetchall()
             return {k: v for k, v in rows}
-        except Exception:
+        except Exception as e:  # corpus_stats is optional: counts then come from live queries, but say why
+            _diag_exc("corpus_stats", e)
             return {}
 
     def graph(self) -> dict:

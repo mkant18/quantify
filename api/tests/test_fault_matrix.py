@@ -164,12 +164,21 @@ def test_postgres_offline_at_connect_falls_back_to_labelled_memory_repo(client, 
 def test_postgres_offline_mid_request_fails_closed_without_leaks(client, monkeypatch, caplog, method, path, body):
     monkeypatch.setattr(main, "_repo", DbDownRepo())
     r = getattr(client, method)(path, **({"json": body} if body else {}))
-    assert r.status_code == 500
-    assert r.text == "Internal Server Error"  # the quiet middleware's plain body, not the DB error
+    payload = r.json()
+    assert r.status_code == 503  # a structured fail-closed 503, not an opaque plain-text 500
+    assert payload["detail"] == "The database is temporarily unavailable."
+    assert payload["reason"] == "db_offline" and payload["plain"]["reason"] == "db_offline"
+    assert payload["plain"]["recoverable"] is True
     assert_clean(r, caplog)
-    assert "OperationalError" in caplog.text and "Unhandled" in caplog.text
-    if body:  # metered routes still tell the caller which run failed
-        assert r.headers["x-run-id"]
+    assert "database unavailable (OperationalError)" in caplog.text  # the class is logged, the message is not
+    if body:  # metered routes still tell the caller which run failed, and keep its spend and trace findable
+        assert r.headers["x-run-id"] == payload["run_id"]
+        assert payload["trace"]["schema"] == 2 and payload["trace"]["run_id"] == payload["run_id"]
+        assert payload["spend"]["run_id"] == payload["run_id"]
+        assert client.get(f"/runs/{payload['run_id']}").status_code == 200
+    else:  # unmetered reads invent no run id and set no header
+        assert payload["run_id"] is None and "x-run-id" not in r.headers
+        assert not {"spend", "trace"} & payload.keys()
 
 
 def test_health_survives_postgres_offline_and_names_the_repo(client, monkeypatch):
@@ -293,6 +302,7 @@ def test_defects_without_a_valid_budget_is_503_and_not_cached(client, monkeypatc
     posts = provider_posts(monkeypatch, respond(200, json={}))
     r = client.post("/defects", json=DEFECT_BODY)
     assert r.status_code == 503 and needle in r.json()["detail"] and posts == []
+    assert r.json()["reason"] == "missing_budget_or_key" and r.json()["plain"]["reason"] == "missing_budget_or_key"
     assert main._defect_detector is None
     assert_clean(r, caplog)
 
@@ -300,8 +310,13 @@ def test_defects_without_a_valid_budget_is_503_and_not_cached(client, monkeypatc
 def test_defects_without_provider_key_is_503_without_naming_secrets(client, monkeypatch, defect_env, caplog):
     monkeypatch.delenv("TYPESAFE_API_KEY", raising=False)
     r = client.post("/defects", json=DEFECT_BODY)
+    payload = r.json()
     assert r.status_code == 503
-    assert r.json() == {"detail": "Defect backend unavailable: BackendUnavailable"}  # class only, not the doppler hint
+    # the exception class only, never the doppler hint or the key it names
+    assert payload["detail"] == "Defect backend unavailable: BackendUnavailable"
+    assert payload["reason"] == payload["plain"]["reason"] == "missing_key"
+    assert r.headers["x-run-id"] == payload["run_id"]
+    assert payload["plain"] and payload["spend"] and payload["trace"]["schema"] == 2
     assert main._defect_detector is None
     assert_clean(r, caplog)
 
@@ -323,6 +338,7 @@ def test_defects_provider_fault_reports_error_never_a_finding(client, monkeypatc
     r = client.post("/defects", json=DEFECT_BODY)
     payload = r.json()
     assert r.status_code == 200 and payload["status"] == "error" and "raw" not in payload
+    assert payload["run_id"] and payload["spend"]["accounting_status"] == "unknown"
     statuses = {f["status"] for f in payload["findings"]}
     assert "error" in statuses and not statuses & {"present", "absent"}  # an unanswered question is never a verdict
     assert all(f["reason"].startswith("Assessment failed: ") for f in payload["findings"] if f["status"] == "error")

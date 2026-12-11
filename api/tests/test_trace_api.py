@@ -45,7 +45,8 @@ def test_analyze_pg_embedding_trace_and_plain(pgc):
     c, _ = pgc
     a = c.post("/analyze", json={"text": TEXT}).json()
     t = a["trace"]
-    assert t["schema"] == 1 and t["run_id"] == a["spend"]["run_id"] and t["route"] == "/analyze" and t["path"] == "embedding"
+    assert t["schema"] == 2 and t["run_id"] == a["spend"]["run_id"] and t["route"] == "/analyze" and t["path"] == "embedding"
+    assert isinstance(t["diagnostics"], list) and "defect_summary" in t  # schema 2 adds both, additively
     assert t["input"]["chars"] == len(TEXT) and re.fullmatch(r"[0-9a-f]{64}", t["input"]["sha256"])
     assert t["models"]["type"] == "encoder:stub" and t["models"]["pattern_version"] == 1
     assert all(v is not None for v in t["thresholds"].values())

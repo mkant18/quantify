@@ -92,6 +92,28 @@ def test_pattern_with_no_at_risk_full_contract_is_not_rate_eligible():
     assert d.tally([], set(), {})["rate_eligible"] is False
 
 
+def test_full_contracts_with_zero_measured_exposure_are_not_rate_eligible():
+    # Partial-history CUAD contracts: at risk and counted, but no observation window and no term, so zero years observed.
+    undated = d.tally([member(1, window=None), member(2, window=None)], disputed={1}, fingerprints={})
+    assert undated["n_full_contract"] == 2 and undated["disputed_contracts"] == 1
+    assert undated["contract_years_observed"] == 0.0 and undated["rate_eligible"] is False
+
+
+def test_rate_eligible_needs_at_risk_full_contracts_and_positive_years():
+    measured = d.tally([member(1), member(2, window=None)], disputed={1}, fingerprints={})
+    assert measured["contract_years_observed"] > 0 and measured["rate_eligible"] is True
+    imputed = d.tally([member(1, window=None, term=12)], disputed=set(), fingerprints={})
+    assert imputed["years_imputed"] is True and imputed["contract_years_observed"] == 1.0 and imputed["rate_eligible"] is True
+    zero_term = d.tally([member(1, window=None, term=0)], disputed=set(), fingerprints={})
+    assert zero_term["contract_years_observed"] == 0.0 and zero_term["rate_eligible"] is False
+
+
+def test_zero_length_window_is_zero_exposure_and_not_rate_eligible():
+    same_day = d.tally([member(1, window=(date(2021, 6, 1), date(2021, 6, 1)))], disputed=set(), fingerprints={})
+    assert same_day["n_full_contract"] == 1 and same_day["contract_years_observed"] == 0.0
+    assert same_day["rate_eligible"] is False
+
+
 class Result:
     def __init__(self, rows):
         self.rows = rows

@@ -22,13 +22,19 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from pipeline import config
-from pipeline.ingest.sources.legalbench_rag import CLEAN_SUBCORPORA
+from pipeline.ingest.sources.legalbench_rag import CLEAN_SUBCORPORA, _row_allowed
 from pipeline.verify.graph_invariants import _norm, audit_tune_leakage
 
 
 def _is_commercial(row: dict) -> bool:
-    """Only explicitly allowlisted CC BY sub-corpora pass; a missing or unknown subcorpus is not commercial."""
-    return row.get("subcorpus") in CLEAN_SUBCORPORA and "NC" not in str(row.get("licence") or "").upper()
+    """Only rows whose labelled subcorpus AND every file/doc/corpus reference (any depth) are allowlisted CC BY pass.
+
+    Uses the same fail-closed classifier as the ingester: a quarantined marker anywhere in a ref rejects the row,
+    and a row with no identifiable reference is not commercial.
+    """
+    if "NC" in str(row.get("licence") or "").upper():
+        return False
+    return row.get("subcorpus") in CLEAN_SUBCORPORA and _row_allowed(row, CLEAN_SUBCORPORA)[0]
 
 
 def _collect_legalbench_rag() -> tuple[list[dict], int]:

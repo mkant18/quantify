@@ -83,7 +83,8 @@ def check_i1_manifest(conn) -> dict[str, Any]:
 
 
 def check_i2_provenance(conn) -> dict[str, Any]:
-    """I2: 100% of non-none attributions have non-empty verbatim spans matching dispute.decision_text."""
+    """I2: 100% of non-none attributions have non-empty verbatim spans matching dispute.decision_text, and no court-finding
+    span carries residue (footnote bleed, trailing page number, citation fragment, case parenthetical, statute text)."""
     total = conn.execute("SELECT count(*) FROM attribution WHERE role != 'none'").fetchone()[0]
     missing_text = conn.execute(
         "SELECT count(*) FROM attribution WHERE role != 'none' AND (evidence_text IS NULL OR length(btrim(evidence_text)) = 0)"
@@ -117,9 +118,10 @@ def check_i2_provenance(conn) -> dict[str, Any]:
         (QUOTE_NARRATIVE_MARKER,),
     ).fetchone()[0]
     hygiene_violations = leading_junk + narrative_spans
+    residue_spans, residue_by_reason, residue_first_ids = _span_residue(conn)
     ok = (
         total > 0 and missing_text == 0 and missing_clause == 0 and null_spans == 0
-        and span_mismatches == 0 and hygiene_violations == 0
+        and span_mismatches == 0 and hygiene_violations == 0 and residue_spans == 0
     )
     return {
         "id": "I2_byte_exact_provenance",
@@ -132,7 +134,36 @@ def check_i2_provenance(conn) -> dict[str, Any]:
         "missing_clause_instance": missing_clause,
         "null_span_attributions": null_spans,
         "span_mismatches": span_mismatches,
+        "residue_spans": residue_spans,
+        "residue_by_reason": residue_by_reason,
+        "residue_first_attribution_ids": residue_first_ids,
     }
+
+
+RESIDUE_SQL = """SELECT id, evidence_text FROM attribution
+                 WHERE role != 'none' AND evidence_grade = 'court_finding' ORDER BY id"""
+RESIDUE_FETCH = 500
+
+
+def _span_residue(conn) -> tuple[int, dict[str, int], list[int]]:
+    """Run the pure residue rule over every court-finding span: (count, count by reason, first offending ids in id order).
+    Rows are read in fetchmany batches, so the rule never needs the whole table in one Python list at a time."""
+    from pipeline.extract.opinion_clauses import span_residue_reason
+
+    by_reason: dict[str, int] = {}
+    first_ids: list[int] = []
+    spans = 0
+    cursor = conn.execute(RESIDUE_SQL)
+    while batch := cursor.fetchmany(RESIDUE_FETCH):
+        for attribution_id, text in batch:
+            reason = span_residue_reason(text)
+            if reason is None:
+                continue
+            spans += 1
+            by_reason[reason] = by_reason.get(reason, 0) + 1
+            if len(first_ids) < 5:
+                first_ids.append(attribution_id)
+    return spans, dict(sorted(by_reason.items())), first_ids
 
 
 def check_i3_evidence_grades(conn) -> dict[str, Any]:
@@ -174,15 +205,38 @@ def check_i4_causal_quarantine(conn) -> dict[str, Any]:
     }
 
 
+def _differs(stored, expected) -> bool:
+    if isinstance(expected, float):
+        return abs(float(stored) - expected) > 1e-9
+    return stored != expected
+
+
+# (tally key, index in the pattern_denominator SELECT below): every stored column a fresh recount must reproduce.
+STORED_TO_TALLY = (
+    ("disputed_contracts", 2), ("undisputed_contracts", 3), ("total_observed_contracts", 4), ("n_full_contract", 5),
+    ("n_opinion_excerpt", 6), ("n_history_unknown", 7), ("n_history_partial", 8), ("dedup_dropped_contracts", 9),
+    ("contract_years_observed", 10), ("years_imputed", 11), ("rate_eligible", 12),
+)
+
+
 def check_i5_denominators(conn) -> dict[str, Any]:
-    """I5: denominators conserve, the origin buckets partition each pattern's contracts, and is_corpus/origin agree under a CHECK."""
+    """I5: every pattern_denominator row equals a fresh recount by stats.denominators.tally over the verified disputed set
+    (the same definition compute_denominators writes), the origin buckets partition each pattern's contracts, rate_eligible
+    follows the exposure rule (at-risk full contracts AND measured years > 0, so zero exposure never rates), the graph holds
+    real non-corpus contracts, and is_corpus/origin agree under a CHECK."""
+    from pipeline.stats import denominators as d
+
     rows = conn.execute(
         """SELECT pattern_id, pattern_version, disputed_contracts, undisputed_contracts, total_observed_contracts,
-                  n_full_contract, n_opinion_excerpt, n_history_unknown, rate_eligible, dedup_dropped_contracts,
-                  n_history_partial
-           FROM pattern_denominator"""
+                  n_full_contract, n_opinion_excerpt, n_history_unknown, n_history_partial, dedup_dropped_contracts,
+                  contract_years_observed, years_imputed, rate_eligible
+           FROM pattern_denominator ORDER BY pattern_id, pattern_version"""
     ).fetchall()
-    bad_math = [r for r in rows if r[4] != r[2] + r[3] or r[2] < 0 or r[3] < 0 or r[4] != r[5] or not 0 <= r[10] <= r[5]]
+    disputed = {r[0] for r in conn.execute(d.DISPUTED_SQL).fetchall()}
+    fingerprints = dict(conn.execute(d.FINGERPRINT_SQL).fetchall())
+    bad_math = [r for r in rows if r[4] != r[2] + r[3] or r[2] < 0 or r[3] < 0 or r[4] != r[5] or not 0 <= r[8] <= r[5]]
+    rate_rule = [r for r in rows if bool(r[12]) != (r[5] >= 1 and r[10] > 0)]
+    imputed_zero_rate = [r for r in rows if r[12] and r[11] and r[10] == 0]
     members = {
         (r[0], r[1]): r[2]
         for r in conn.execute(
@@ -199,20 +253,15 @@ def check_i5_denominators(conn) -> dict[str, Any]:
            WHERE NOT EXISTS (SELECT 1 FROM clause_pattern_member m
                              WHERE m.pattern_id = p.pattern_id AND m.pattern_version = p.version)"""
     ).fetchone()[0]
-    bad_split = []
-    for pid, ver, _disputed, _undisputed, total, n_full, n_opinion, n_unknown, rate_eligible, dedup_dropped, _partial in rows:
-        partition = n_full + n_opinion + n_unknown
+    recount_mismatch: list[tuple] = []
+    bad_split: list[tuple] = []
+    for row in rows:
+        pid, ver = row[0], row[1]
+        fresh = d.tally(conn.execute(d.MEMBER_SQL, (pid, ver)).fetchall(), disputed, fingerprints)
+        if any(_differs(row[idx], fresh[key]) for key, idx in STORED_TO_TALLY):
+            recount_mismatch.append((pid, ver))
         real = members.get((pid, ver), 0)
-        if real == 0:
-            # A pattern built only from clause-corpus exemplars has no real contracts: its denominator must be all zero
-            # and never rate-eligible (memberless patterns are caught separately above).
-            if partition + dedup_dropped + total != 0 or rate_eligible:
-                bad_split.append((pid, ver))
-        elif (
-            min(n_full, n_opinion, n_unknown) < 0
-            or partition + dedup_dropped != real
-            or rate_eligible != (n_full >= 1)
-        ):
+        if min(row[5], row[6], row[7]) < 0 or row[5] + row[6] + row[7] + row[9] != real:
             bad_split.append((pid, ver))
     corpus_real_contracts = conn.execute(
         "SELECT count(*) FROM contract WHERE is_corpus = false AND contract_origin = 'clause_corpus'"
@@ -225,17 +274,23 @@ def check_i5_denominators(conn) -> dict[str, Any]:
     ).fetchone()[0] > 0
     real_contracts = conn.execute("SELECT count(*) FROM contract WHERE is_corpus = false").fetchone()[0]
     ok = (
-        len(rows) > 0 and memberless_patterns == 0 and not bad_math and not bad_split and corpus_real_contracts == 0
+        len(rows) > 0 and real_contracts > 0 and memberless_patterns == 0 and not bad_math and not bad_split
+        and not recount_mismatch and not rate_rule and not imputed_zero_rate and corpus_real_contracts == 0
         and origin_split_violations == 0 and constraint_present
     )
+    reason = "vacuous" if not rows else ("no_real_contracts" if real_contracts == 0 else None)
     return {
         "id": "I5_denominator_conservation",
         "pass": ok,
-        **_vacuous(len(rows)),
+        **({"reason": reason} if reason else {}),
         "patterns_with_denominators": len(rows),
         "memberless_patterns": memberless_patterns,
         "conservation_violations": len(bad_math),
         "origin_split_violations": len(bad_split),
+        "recount_mismatch_patterns": len(recount_mismatch),
+        "recount_mismatch_first": recount_mismatch[:5],
+        "rate_eligibility_violations": len(rate_rule),
+        "rate_without_exposure_violations": len(imputed_zero_rate),
         "mislabelled_corpus_contracts": corpus_real_contracts,
         "is_corpus_origin_disagreements": origin_split_violations,
         "corpus_origin_check_present": constraint_present,

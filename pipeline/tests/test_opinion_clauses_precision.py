@@ -11,6 +11,7 @@ from pipeline.extract.opinion_clauses import (
     extract_outcome,
     extract_verbatim_clauses,
     quoted_spans,
+    span_residue_reason,
 )
 
 BT = chr(96)
@@ -320,4 +321,96 @@ def test_label_comes_from_the_quotes_own_most_specific_rule(quote, context, expe
     ],
 )
 def test_authority_other_case_and_party_assertions_are_not_contract_quotes(text):
+    assert extract_verbatim_clauses(text) == []
+
+
+# Residue inside a stored span: each reason has a positive case and a near-miss that must stay clean.
+RESIDUE_POSITIVE = [
+    # (a) footnote text glued into a quoted clause after a sentence end or line break
+    ("footnote_bleed", "The Executive shall not compete for one year within the territory.\n        13 Unjust enrichment is an equitable remedy sounding in quasi-contract, and its elements are pleaded."),
+    ("footnote_bleed", "The Seller shall keep the records for seven years. 1 Texas Classic Homes LP is erroneously identified in the contract as the builder."),
+    ("footnote_bleed", "The Executive shall not solicit the Customers during the term\n\n        1\n        Dr. Anapoell styles this case as a class action, but as the district court held."),
+    # (b) a page number at the end of the span
+    ("trailing_page_number", "The Contractor shall maintain the work area in a clean condition at all times.\n                                    14"),
+    ("trailing_page_number", "The Buyer shall take delivery of the goods at the Seller's plant under the terms of this agreement. 17"),
+    # (c) citation text inside the span
+    ("citation_fragment", "The Buyer shall pay the fee within thirty days of invoice. Id. at 2255."),
+    ("citation_fragment", "The Seller shall deliver the goods as ordered. See id. at 31 and J.A. 898 for the terms."),
+    # (d) statutory or constitutional source wording with no contract party named
+    ("statute_text", "Be it enacted by the Legislature of the State of Louisiana, that Constitution of Louisiana art. 14 §14(n) provides that every employee be paid each month."),
+    ("statute_text", "Act No. 32 of 1932, Section 4, provides that every employer of labor shall pay wages in full each month."),
+    # legislative text quoted in a tax case: structural cues only, two or more, no contract party
+    ("statute_text", "Eor a period of sixty (60) days from the date of promulgation of the result of any election held under the provisions of' this section any person in interest shall have the right to contest the legality of such election, the bond issue provided for, or the tax authorized, for any cause; after which time no one shall have any cause or right of action to contest the regularity, formality, or legality of said election"),
+    ("statute_text", "For the purpose of ascertaining the tax hereby imposed, capital stock having no nominal or par value shall be deemed to have such value as is fixed therefor by the said corporation or by the Secretary of State from the information contained in the report filed by said corporation, as herein provided for, and from any other information obtained by the Secretary of State; but in no event shall the value of such stock"),
+    # (e) the court quoting another case or citing an authority inside the quotation
+    ("case_citation_parenthetical", "the Tenant shall keep the premises in good repair at all times (quoting David v. Abergel, 123 F.3d 45, 50)."),
+    ("case_citation_parenthetical", "the Tenant shall keep the premises clean and pay all rent when due (internal quotation marks omitted)."),
+]
+
+RESIDUE_NEAR_MISS = [
+    # numbers inside a genuine clause
+    "The Contractor shall pay $1,000,000 within thirty (30) days after Section 14.2 becomes effective and shall notify the Buyer in writing under Section 5.",
+    "The Seller shall deliver the goods to the Buyer at a price of $1,000,000 and shall comply with the obligations set out in Article 14",
+    "The Seller shall maintain valid insurance coverage for the full term of the contract.",
+    # statute wording that names a contract party is a clause, not a code section
+    "The Buyer shall comply with 41 U.S.C. chapter 71 and pay the Seller within thirty (30) days of invoice.",
+    # the word Act without a statutory citation cue
+    "Under the Act the Seller may terminate this Agreement upon thirty days written notice to the Buyer.",
+    # parenthetical that is an ordinary clause qualifier
+    "the Tenant shall pay rent of $500 (five hundred dollars) monthly under this Lease and keep the premises clean.",
+    # structural statute-like cues that sit inside a genuine contract clause naming its parties
+    "The Seller shall pay the fee under this section of the Agreement, and the fee shall be deemed earned when the Buyer accepts the goods.",
+    "The Buyer shall pay the tax hereby imposed on the Premises.",
+    # a numbered sub-clause inside a clause does not open with a footnote; its sentence starts with a party word
+    "The Seller shall deliver the goods on time.\n        2 Buyer shall inspect the goods within ten days of delivery and notify the Seller.",
+    "(2) Buyer shall pay the Seller within thirty (30) days of invoice, and the Seller shall deliver the goods on time.",
+]
+
+
+@pytest.mark.parametrize(("reason", "span"), RESIDUE_POSITIVE)
+def test_residue_span_is_flagged_with_its_reason(reason, span):
+    assert span_residue_reason(span) == reason
+
+
+@pytest.mark.parametrize("span", RESIDUE_NEAR_MISS)
+def test_clean_clause_with_numbers_or_citation_like_words_is_not_flagged(span):
+    assert span_residue_reason(span) is None
+
+
+def test_residue_check_is_pure_and_empty_input_is_clean():
+    assert span_residue_reason("") is None
+    assert span_residue_reason("   \n  ") is None
+
+
+def test_contaminated_quotes_are_rejected_and_clean_clause_is_kept():
+    clean = (
+        'Section 5 of the agreement provides: "The Contractor shall indemnify the Government and hold it harmless '
+        'from any and all claims arising out of performance."'
+    )
+    contaminated = (
+        'Section 9 of the agreement provides: "The Contractor shall pay liquidated damages of $500 for each day of '
+        "delay in completing the work.\n        13 Unjust enrichment is an equitable remedy sounding in "
+        'quasi-contract, and its elements are pleaded here."'
+    )
+    text = f"{clean}\n\n{contaminated}\n"
+    contaminated_quote = contaminated[contaminated.index('"') + 1:-1]
+    assert span_residue_reason(contaminated_quote) == "footnote_bleed"
+    found = extract_verbatim_clauses(text)
+    assert [c.quote for c in found] == [
+        "The Contractor shall indemnify the Government and hold it harmless from any and all claims arising out of performance."
+    ]
+    assert text[found[0].start:found[0].end] == found[0].quote
+
+
+def test_blockquote_ending_in_a_page_footer_is_rejected():
+    text = (
+        "the contract's forum\nselection clause, which states:\n\n"
+        "      This Agreement will be governed by and construed\n"
+        "      in accordance with the laws of the State of Delaware,\n"
+        "      USA. Jurisdiction and venue of any dispute shall lie\n"
+        "      exclusively in the courts of Delaware.\n"
+        "      14\n\n"
+        "The court agreed."
+    )
+    assert len(blockquote_spans(text)) == 1
     assert extract_verbatim_clauses(text) == []

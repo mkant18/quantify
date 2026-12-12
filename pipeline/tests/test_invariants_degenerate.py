@@ -6,10 +6,22 @@ import json
 import pytest
 
 from pipeline.ingest import load_all
-from pipeline.tests.test_graph_invariants import FakeConn, count
+from pipeline.tests.test_graph_invariants import (
+    CLEAN_SPAN,
+    FOOTNOTE_BLEED,
+    FakeConn,
+    M,
+    count,
+    denom_row,
+    healthy_i5,
+    i2_conn,
+    i5_conn,
+)
 from pipeline.verify import graph_invariants as gi
 
 HEALTHY_KINDS = [("cuad",), ("asbca",), ("opinion_excerpt_extractor",)]
+TRAILING_PAGE = "Customer may terminate this Agreement for convenience upon thirty (30) days prior written notice. 14"
+HEALTHY_MEMBERS = {(1, 1): [M(1), M(2), M(3, history="unknown"), M(4, origin="opinion_excerpt")]}
 
 
 @pytest.fixture
@@ -22,16 +34,12 @@ def manifest(tmp_path, monkeypatch):
     )
 
 
-def i2(*, total=5, missing_text=0, missing_clause=0, null_spans=0, mismatches=0, leading=0, narrative=0):
-    answers = [total, missing_text, missing_clause, null_spans, mismatches, leading, narrative]
-    return gi.check_i2_provenance(FakeConn(*[count(n) for n in answers]))
+def i5(conn):
+    return gi.check_i5_denominators(conn)
 
 
-def i5(rows, members, *, memberless=0):
-    rows = [r + (0,) if len(r) == 10 else r for r in rows]  # n_history_partial defaults to 0
-    return gi.check_i5_denominators(
-        FakeConn(rows, members, count(memberless), count(0), count(0), count(1), count(10))
-    )
+def i2(*, total=5, missing_text=0, missing_clause=0, null_spans=0, mismatches=0, leading=0, narrative=0, residue=()):
+    return gi.check_i2_provenance(i2_conn([total, missing_text, missing_clause, null_spans, mismatches, leading, narrative], residue))
 
 
 def i8(*, clauses=10, centroids=2, scope=10, scope_embedded=10, untagged=0):
@@ -51,13 +59,10 @@ def i9(audit, *, contracts=None, disputes=None, corpus_clauses=None):
     return gi.check_i9_record_accounting(FakeConn([("run-1",)], audit, split, disputes or [], corpus_clauses or []))
 
 
-GOOD_ROW = (1, 1, 2, 3, 5, 5, 4, 3, True, 1)
-
-
 def test_healthy_graph_passes_every_hardened_invariant(manifest, tmp_path):
     assert gi.check_i1_manifest(FakeConn(HEALTHY_KINDS))["pass"] is True
     assert i2()["pass"] is True
-    assert i5([GOOD_ROW], [(1, 1, 13)])["pass"] is True
+    assert i5(healthy_i5(HEALTHY_MEMBERS, disputed=(1,)))["pass"] is True
     assert i8()["pass"] is True
     assert i9(healthy_audit())["pass"] is True
     assert gi.audit_tune_leakage(["a distinct tune clause"], benchmark_root=tmp_path, expected=True)["pass"] is True
@@ -74,17 +79,50 @@ def test_i2_fails_null_span_attribution():
     assert r["pass"] is False and r["null_span_attributions"] == 1
 
 
+def test_i2_fails_on_a_footnote_bleed_span():
+    r = i2(residue=[(7, FOOTNOTE_BLEED)])
+    assert r["pass"] is False
+    assert r["residue_spans"] == 1 and r["residue_by_reason"] == {"footnote_bleed": 1}
+    assert r["residue_first_attribution_ids"] == [7]
+
+
+def test_i2_fails_on_a_trailing_page_number_span():
+    r = i2(residue=[(9, TRAILING_PAGE)])
+    assert r["pass"] is False
+    assert r["residue_spans"] == 1 and r["residue_by_reason"] == {"trailing_page_number": 1}
+    assert r["residue_first_attribution_ids"] == [9]
+
+
+def test_i2_passes_a_clean_span_and_reports_no_residue():
+    r = i2(residue=[(3, CLEAN_SPAN)])
+    assert r["pass"] is True
+    assert r["residue_spans"] == 0 and r["residue_by_reason"] == {} and r["residue_first_attribution_ids"] == []
+
+
+def test_i2_reports_the_first_five_offending_ids_in_id_order():
+    bad = [(i, FOOTNOTE_BLEED if i % 2 else TRAILING_PAGE) for i in range(1, 9)]
+    r = i2(residue=bad)
+    assert r["residue_spans"] == 8 and r["residue_first_attribution_ids"] == [1, 2, 3, 4, 5]
+    assert r["residue_by_reason"] == {"footnote_bleed": 4, "trailing_page_number": 4}
+
+
 def test_i5_fails_memberless_pattern():
-    assert i5([GOOD_ROW], [(1, 1, 13)], memberless=1)["pass"] is False
+    assert i5(healthy_i5(HEALTHY_MEMBERS, disputed=(1,)))["pass"] is True
+    rows = [denom_row(1, HEALTHY_MEMBERS[(1, 1)], disputed=(1,))]
+    assert i5(i5_conn(rows, HEALTHY_MEMBERS, disputed=(1,), memberless=1))["pass"] is False
 
 
 def test_i5_corpus_only_pattern_needs_an_all_zero_non_rate_eligible_row():
-    # Pattern 2 has members, but only clause-corpus exemplars (no real contracts): its denominator must be empty.
-    zero_row = (2, 1, 0, 0, 0, 0, 0, 0, False, 0)
-    assert i5([GOOD_ROW, zero_row], [(1, 1, 13)])["pass"] is True
-    for bad in ((2, 1, 0, 0, 0, 0, 0, 3, False, 0), (2, 1, 0, 0, 0, 0, 0, 0, True, 0), (2, 1, 1, 0, 1, 1, 0, 0, True, 0)):
-        r = i5([GOOD_ROW, bad], [(1, 1, 13)])
-        assert r["pass"] is False and r["origin_split_violations"] == 1
+    # Pattern 2 has no real contracts (clause-corpus exemplars only): its row must be all zero and never rate-eligible.
+    zero_row = (2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0.0, False, False)
+    healthy = [denom_row(1, HEALTHY_MEMBERS[(1, 1)], disputed=(1,)), zero_row]
+    assert i5(i5_conn(healthy, HEALTHY_MEMBERS, disputed=(1,)))["pass"] is True
+    for bad in (
+        (2, 1, 0, 0, 0, 0, 0, 3, 0, 0, 0.0, False, False),  # unknown bucket filled with no members behind it
+        (2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0.0, False, True),  # rate-eligible with no contracts
+        (2, 1, 1, 0, 1, 1, 0, 0, 0, 0, 1.0, False, True),  # disputed contract that does not exist
+    ):
+        assert i5(i5_conn([healthy[0], bad], HEALTHY_MEMBERS, disputed=(1,)))["pass"] is False
 
 
 def test_i8_fails_partial_scope_coverage_and_untagged_centroids():

@@ -14,8 +14,11 @@ A full contract is disputed only through a verified dispute_contract link (contr
 attribution whose evidence grade is not model_inferred.
 
 Conservation: total_observed_contracts == n_full_contract == disputed_contracts + undisputed_contracts.
-`rate_eligible` is true only when the pattern has at-risk full contracts. Exposure comes from the observation window; a contract
-with only term_months contributes that term and one with neither contributes 0.0, and either sets `years_imputed`.
+`rate_eligible` is true only when the pattern has at least one at-risk full contract AND measured exposure
+(`contract_years_observed` > 0). Partial-history contracts make any rate a lower bound: their "undisputed" means only "no public
+match found". A pattern with zero measured exposure has no rate that may be shown, however many contracts it has. Exposure comes
+from the observation window; a contract with only term_months contributes that term (imputed) and one with neither contributes
+0.0, and either sets `years_imputed`.
 
 Note (Overview §7 / Decision 47): Demo UI claims remain descriptive; no real-data rates or dollar
 figures are surfaced in the demo UI.
@@ -83,19 +86,20 @@ def tally(members: list[tuple], disputed: set[int], fingerprints: dict[int, str]
     partial = sum(1 for _, history, *_ in kept.values() if history == "partial")
     at_risk = [v for v in kept.values() if v[1] != "unknown"]
     exposures = [exposure_years(start, end, term) for _, _, start, end, term in at_risk]
+    years_observed = round(sum(y for y, _ in exposures), 3)
     n_disputed = sum(1 for v in at_risk if v[0])
     return {
         "disputed_contracts": n_disputed,
         "undisputed_contracts": len(at_risk) - n_disputed,
         "total_observed_contracts": len(at_risk),
-        "contract_years_observed": round(sum(y for y, _ in exposures), 3),
+        "contract_years_observed": years_observed,
         "dedup_dropped_contracts": dropped,
         "n_full_contract": len(at_risk),
         "n_opinion_excerpt": excerpts,
         "n_history_unknown": unknown,
         "n_history_partial": partial,
         "years_imputed": any(imputed for _, imputed in exposures),
-        "rate_eligible": len(at_risk) > 0,
+        "rate_eligible": len(at_risk) > 0 and years_observed > 0,
     }
 
 

@@ -110,6 +110,52 @@ CITATION_AFTER_RE = re.compile(
     r"[A-Z][\w.'’&, -]{2,60}\sv\.\s|\d+\s+(?:U\.S\.|F\.|S\.|N\.|P\.|A\.|Fed\.|Ct\.|So\.|Cal\.)|\d+\s+[A-Z][\w.]+\s+\d+)",
 )
 
+# Residue that the court's own text leaves inside a quotation (see span_residue_reason). A bare footnote number starts a
+# sentence after a sentence end or a paragraph break, and a capitalised sentence follows it that does not open with a
+# contract-party word (so "2 Buyer shall ..." inside a numbered clause is not footnote text).
+_FOOTNOTE_BLEED_RE = re.compile(
+    r"(?:[.?!][\"”’)\]]?\s+|\n[ \t]*\n\s*)\d{1,2}\s+(?!(?:Buyers?|Sellers?|Licen[sc]ees?|Licen[sc]ors?|Lessees?|Lessors?|"
+    r"Landlords?|Tenants?|Contractors?|Subcontractors?|Owners?|Developers?|Employees?|Employers?|Insureds?|Insurers?|"
+    r"Vendors?|Purchasers?|Borrowers?|Lenders?|Government|Consultants?)\b)"
+    r"[A-Z][\w’'.,-]*(?:\s+[\w’'.,()-]+){2,}"
+)
+# A page number at the very end of a span: after a line break, or after a sentence end and a space
+_TRAILING_PAGE_RE = re.compile(r"(?:\n[ \t]*|[.?!;:”\"’)\]][ \t]+)\d{1,3}[ \t]*\Z")
+_CITATION_FRAGMENT_RE = re.compile(r"\b(?:[Ii]d\.|Ibid\b|Cf\.\s|J\.\s?A\.\s*\d)")
+_CASE_PARENTHETICAL_RE = re.compile(
+    r"\(\s*(?:quoting|citing|internal\s+quotations?\b|emphasis\s+(?:added|omitted|in\s+original)|alteration\s+in\s+original|"
+    r"brackets?\s+omitted|cleaned\s+up)"
+    r"|\b[A-Z][\w.&’'-]*(?:\s+[A-Z][\w.&’'-]*)*\s+v\.\s+[A-Z][\w.&’'-]*"
+)
+# Statutory or constitutional source wording. A single strong cue is enough; structural cues (a statute's own
+# "this section", "hereby imposed", "Secretary of State") need two distinct ones. Either way a span that names a
+# contract party is a clause, not a code section (see span_residue_reason).
+_STATUTE_SOURCE_RE = re.compile(
+    r"\bBe\s+it\s+enacted\b|\bConstitution\s+of\b|\bConstitution\b[^.]{0,30}\bart\.\s*\d|\bArt\.\s*\d+\s*§|\bLa\.\s*Const\b|"
+    r"\bAct\s+No\.\s*\d|\bR\.\s?S\.\s*\d+:\d+|\bU\.\s?S\.\s?C\.|\bC\.\s?F\.\s?R\."
+)
+_STATUTE_STRUCTURE_RES: tuple[re.Pattern[str], ...] = tuple(
+    re.compile(p, re.I) for p in (
+        r"\bthis\s+(?:section|act|chapter)\b", r"\bhereby\s+imposed\b", r"\bas\s+herein\s+provided\b",
+        r"\bSecretary\s+of\s+State\b", r"\bbond\s+issues?\b", r"\bthe\s+tax\b", r"\bperson\s+in\s+interest\b",
+        r"\bshall\s+be\s+deemed\b",
+    )
+)
+_CONTRACT_PARTY_RE = re.compile(
+    r"\b(?:Buyers?|Sellers?|Licen[sc]ees?|Licen[sc]ors?|Lessees?|Lessors?|Landlords?|Tenants?|Contractors?|Subcontractors?|"
+    r"Owners?|Developers?|Employees?|Employers?|Insureds?|Insurers?|Vendors?|Purchasers?|Borrowers?|Lenders?|Government|Consultants?)\b"
+    r"|\b(?:the|this)\s+(?:Agreement|Contract|Lease|Policy)\b"
+    r"|(?i:\bthe\s+parties\b|\bthis\s+(?:agreement|contract|lease|policy|subcontract|order)\b)"
+)
+
+
+def _is_statute_text(span_text: str) -> bool:
+    if _CONTRACT_PARTY_RE.search(span_text):
+        return False
+    if _STATUTE_SOURCE_RE.search(span_text):
+        return True
+    return sum(1 for pat in _STATUTE_STRUCTURE_RES if pat.search(span_text)) >= 2
+
 
 # Canonical clause-type classifiers (ordered most-specific first)
 CLAUSE_TYPE_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
@@ -291,9 +337,33 @@ def blockquote_spans(text: str) -> list[tuple[int, int]]:
     return spans
 
 
+def span_residue_reason(span_text: str) -> str | None:
+    """Why a quoted span is not a clean contract clause, or None when it is clean.
+
+    Pure text rule (no DB or I/O) so that stored evidence_text can be audited with the same rules. Reasons:
+    footnote_bleed, trailing_page_number, citation_fragment, case_citation_parenthetical, statute_text.
+    A span that shows any reason is rejected whole; spans are never trimmed, because offsets must stay byte-exact.
+    """
+    if not span_text or not span_text.strip():
+        return None
+    if _FOOTNOTE_BLEED_RE.search(span_text):
+        return "footnote_bleed"
+    if _TRAILING_PAGE_RE.search(span_text):
+        return "trailing_page_number"
+    if _CITATION_FRAGMENT_RE.search(span_text):
+        return "citation_fragment"
+    if _CASE_PARENTHETICAL_RE.search(span_text):
+        return "case_citation_parenthetical"
+    if _is_statute_text(span_text):
+        return "statute_text"
+    return None
+
+
 def _is_clause_span(text: str, start: int, end: int, *, allow_paragraphs: bool = False) -> bool:
     raw = text[start:end]
     if not MIN_QUOTE_CHARS <= len(raw.strip()) <= MAX_QUOTE_CHARS or _LEADING_JUNK_RE.match(raw):
+        return False
+    if span_residue_reason(raw) is not None:
         return False
     words = raw.split()
     if len(words) < MIN_QUOTE_WORDS or raw.isupper() or sum(w[0].isupper() for w in words) > 0.8 * len(words):
@@ -412,6 +482,60 @@ def extract_outcome(decision_text: str) -> tuple[str, float | None, str, str | N
     return mode, None, "unknown", None
 
 
+_CREATED_BY = "opinion_clauses:v2"
+
+
+def _reconcile_stale(conn, dispute_id: int, contract_id: int | None, desired: set[tuple[int, str, int, int]]) -> dict[str, int]:
+    """Drop what an earlier extractor pass wrote for this dispute that the current pass no longer emits.
+
+    `desired` is {(clause position, role, evidence_start, evidence_end)} for every span the current extractor
+    produced. Mining is otherwise append-only, so a tightened extractor would leave its old, now-rejected spans in
+    the graph and in every pattern and denominator built from them.
+    Only this extractor's own rows go: attributions with created_by=_CREATED_BY that are not re-emitted, then
+    clause_instances past the last kept position that have no attribution and no analyst feedback, then the
+    opinion_excerpt contract itself once it has no clauses and nothing else references it.
+    """
+    out = {"stale_attributions_removed": 0, "stale_clauses_removed": 0, "stale_contracts_removed": 0}
+    if contract_id is None:
+        return out
+    rows = conn.execute(
+        """SELECT a.id, ci.position, a.role, a.evidence_start, a.evidence_end
+           FROM attribution a JOIN clause_instance ci ON ci.id = a.clause_instance_id
+           WHERE a.dispute_id = %s AND ci.contract_id = %s AND a.created_by = %s""",
+        (dispute_id, contract_id, _CREATED_BY),
+    ).fetchall()
+    stale = [r[0] for r in rows if (r[1], r[2], r[3], r[4]) not in desired]
+    if stale:
+        conn.execute("DELETE FROM attribution WHERE id = ANY(%s)", (stale,))
+        out["stale_attributions_removed"] = len(stale)
+
+    n_keep = len({d[0] for d in desired})
+    ids = [r[0] for r in conn.execute(
+        """SELECT ci.id FROM clause_instance ci
+           WHERE ci.contract_id = %s AND ci.position >= %s
+             AND NOT EXISTS (SELECT 1 FROM attribution a WHERE a.clause_instance_id = ci.id)
+             AND NOT EXISTS (SELECT 1 FROM defect_feedback f WHERE f.clause_instance_id = ci.id)""",
+        (contract_id, n_keep),
+    ).fetchall()]
+    if ids:
+        conn.execute("DELETE FROM clause_pattern_member WHERE clause_instance_id = ANY(%s)", (ids,))
+        conn.execute("DELETE FROM analogous_litigation_evidence WHERE clause_id = ANY(%s)", (ids,))
+        conn.execute("DELETE FROM clause_instance WHERE id = ANY(%s)", (ids,))
+        out["stale_clauses_removed"] = len(ids)
+
+    if not desired and conn.execute(
+        "SELECT 1 FROM clause_instance WHERE contract_id = %s LIMIT 1", (contract_id,)
+    ).fetchone() is None:
+        conn.execute("DELETE FROM dispute_contract WHERE dispute_id = %s AND contract_id = %s", (dispute_id, contract_id))
+        try:
+            with conn.transaction():
+                conn.execute("DELETE FROM contract WHERE id = %s AND contract_origin = 'opinion_excerpt'", (contract_id,))
+            out["stale_contracts_removed"] = 1
+        except Exception:  # still referenced elsewhere: leave the clause-less contract rather than force it
+            pass
+    return out
+
+
 def mine_disputes(conn, *, limit: int = 5000, max_per_dispute: int = 8) -> dict[str, int]:
     """Mine all disputes with decision_text and write idempotent provenance-verified links.
 
@@ -432,10 +556,18 @@ def mine_disputes(conn, *, limit: int = 5000, max_per_dispute: int = 8) -> dict[
         licence="Derived from public-domain / open-licence court & board decisions",
     )
     stats = {"disputes_scanned": len(rows), "disputes_with_quotes": 0, "clauses_extracted": 0, "attributions_written": 0,
-             "disputes_with_outcomes": 0, "outcomes_written": 0}
+             "disputes_with_outcomes": 0, "outcomes_written": 0,
+             "stale_attributions_removed": 0, "stale_clauses_removed": 0, "stale_contracts_removed": 0}
 
     for did, forum, docket, filed_date, term_date, text in rows:
         extracted = extract_verbatim_clauses(text, max_per_dispute=max_per_dispute)
+        if not extracted:
+            old = conn.execute(
+                "SELECT id FROM contract WHERE source_id = %s AND external_id = %s",
+                (sid, f"opinion-excerpt:{forum}:{docket}"),
+            ).fetchone()
+            for k, v in _reconcile_stale(conn, did, old[0] if old else None, set()).items():
+                stats[k] += v
         if extracted:
             stats["disputes_with_quotes"] += 1
             ext_id = f"opinion-excerpt:{forum}:{docket}"
@@ -465,16 +597,19 @@ def mine_disputes(conn, *, limit: int = 5000, max_per_dispute: int = 8) -> dict[
             ci_rows = dict(
                 conn.execute("SELECT position, id FROM clause_instance WHERE contract_id = %s", (cid,)).fetchall()
             )
+            desired = {(i, ex.role, ex.start, ex.end) for i, ex in enumerate(extracted)}
+            for k, v in _reconcile_stale(conn, did, cid, desired).items():
+                stats[k] += v
             for i, ex in enumerate(extracted):
                 ci_id = ci_rows[i]
                 cur = conn.execute(
                     """INSERT INTO attribution
                        (dispute_id, clause_instance_id, role, judge_type, evidence_grade,
                         evidence_text, evidence_start, evidence_end, confidence, created_by, status)
-                       VALUES (%s,%s,%s,'court','court_finding',%s,%s,%s,%s,'opinion_clauses:v2','approved')
+                       VALUES (%s,%s,%s,'court','court_finding',%s,%s,%s,%s,%s,'approved')
                        ON CONFLICT (dispute_id, clause_instance_id, role, created_by, COALESCE(evidence_start, -1), COALESCE(evidence_end, -1))
                        DO NOTHING""",
-                    (did, ci_id, ex.role, ex.quote, ex.start, ex.end, ex.confidence),
+                    (did, ci_id, ex.role, ex.quote, ex.start, ex.end, ex.confidence, _CREATED_BY),
                 )
                 stats["attributions_written"] += cur.rowcount
 

@@ -241,10 +241,12 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(estimate, indent=2))
             return 0 if estimate["under_cap"] else 1
 
-        from pipeline.ingest.migrate import migrate
+        from pipeline.ingest.migrate import migrate, missing_indexes
 
         migrate(conn)  # the snapshot reads columns that a pending migration may add
         conn.commit()
+        if missing := missing_indexes(conn):  # fail in seconds, not at the first ON CONFLICT that needs the index
+            raise SystemExit(f"schema drift: indexes declared by applied migrations are missing: {missing}; recreate them first")
         report: dict[str, Any] = {"run_id": run_id, "snapshot_before": snapshot(conn)}
         with metered_run() as embedder_for:
             report["first_run"] = run_once(conn, args, run_id, embedder_for(conn, args.cap_usd),

@@ -214,6 +214,7 @@ def patch_main(monkeypatch, *, runs, snaps, tmp_path):
     """Replace the DB and the pipeline stages; snaps is the sequence of snapshots main() will see."""
     monkeypatch.setattr("pipeline.db.connect", lambda *a, **k: Ctx(SimpleNamespace(commit=lambda: None)))
     monkeypatch.setattr("pipeline.ingest.migrate.migrate", lambda conn: [])
+    monkeypatch.setattr("pipeline.ingest.migrate.missing_indexes", lambda conn: [])
     stages = iter(runs)
     monkeypatch.setattr(rb, "run_once", lambda conn, args, run_id, embedder, reviewer=None: next(stages))
     monkeypatch.setattr(rb.spend.Ledger, "postgres", classmethod(lambda cls, dsn: None))
@@ -265,6 +266,7 @@ def test_every_pass_runs_inside_one_spend_run_with_a_fresh_capped_embedder_per_p
     seen, built = [], []
     monkeypatch.setattr("pipeline.db.connect", lambda *a, **k: Ctx(SimpleNamespace(commit=lambda: None)))
     monkeypatch.setattr("pipeline.ingest.migrate.migrate", lambda conn: [])
+    monkeypatch.setattr("pipeline.ingest.migrate.missing_indexes", lambda conn: [])
     monkeypatch.setattr(rb.spend.Ledger, "postgres", classmethod(lambda cls, dsn: "ledger"))
     monkeypatch.setattr("pipeline.models.embed_gateway.GatewayEmbedder",
                         lambda conn, cap_usd=None: built.append(cap_usd) or SimpleNamespace(stats={"paid_calls": 0}))
@@ -279,3 +281,13 @@ def test_every_pass_runs_inside_one_spend_run_with_a_fresh_capped_embedder_per_p
     assert built == [2.5, 2.5] and len(seen) == 2
     assert all(run is not None and run.ledger == "ledger" for run, _ in seen)
     assert seen[0][1] is not seen[1][1]
+
+
+def test_rebuild_refuses_to_start_when_a_migration_index_is_missing(monkeypatch, tmp_path):
+    """A recorded migration whose index has since vanished (schema drift) must stop the rebuild before any stage runs,
+    not 20 minutes in at the first ON CONFLICT that needs it."""
+    report = patch_main(monkeypatch, runs=[], snaps=[], tmp_path=tmp_path)
+    monkeypatch.setattr("pipeline.ingest.migrate.missing_indexes", lambda conn: ["attribution_idempotent_idx"])
+    monkeypatch.setattr(rb, "run_once", lambda *a, **k: pytest.fail("no stage may run on a drifted schema"))
+    with pytest.raises(SystemExit, match="attribution_idempotent_idx"):
+        rb.main(["--check-idempotent", "--run-id", "r", "--report", str(report)])

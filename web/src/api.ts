@@ -443,7 +443,7 @@ export type Health = {
   runtime_mode: string
   roadmap: Record<string, string>
   providers: {
-    openrouter: { configured: boolean; embed_model?: string; rerank_model?: string }
+    openrouter: { configured: boolean; embed_model?: string | null; rerank_model?: string }
     typesafe: { configured: boolean; model?: string }
   }
   db: { connected: boolean; error?: string }

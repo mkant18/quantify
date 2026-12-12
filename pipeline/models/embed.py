@@ -1,4 +1,4 @@
-"""Embedders. The production path is hosted (OpenRouter qwen3-embedding-4b); API embedders raise BackendUnavailable without a key.
+"""Embedders. The production path is the hosted 0.6B (AI Gateway, EMBED_API_URL); OpenRouter qwen3-embedding-4b is an explicit opt-in (Decision 51); API embedders raise BackendUnavailable without a key.
 Local sentence-transformers (Decision 48: roadmap Local-Only Edition) import torch lazily inside Local.__init__, never at module import."""
 from __future__ import annotations
 

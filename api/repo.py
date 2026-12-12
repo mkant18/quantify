@@ -106,15 +106,17 @@ def _excerpt(decision_text: str | None, evidence_text: str | None, radius: int =
 
 
 def openrouter_embed_model() -> str | None:
-    """The hosted OpenRouter embedder's model id when that backend is selected, else None.
+    """The hosted OpenRouter embedder's model id when it is explicitly selected, else None.
 
-    Mirrors PgRepo._get_embedder: EMBED_API_URL (the AI Gateway / worker client) wins, then an OPENROUTER_API_KEY,
-    LOCAL_EMBED_MODEL=openrouter or an OPENROUTER_EMBED_MODEL override selects the paid hosted embedder."""
+    Decision 51: the stored clause vectors and pattern centroids are Qwen3-Embedding-0.6B, and OpenRouter does not list
+    a 0.6B embedder, so OPENROUTER_API_KEY alone no longer selects an OpenRouter embedder (its default is the 4B, a
+    different vector space). The hosted 0.6B is the AI Gateway client (EMBED_API_URL, which wins here too). OpenRouter
+    embeddings are opt-in: LOCAL_EMBED_MODEL=openrouter or an OPENROUTER_EMBED_MODEL override, plus the key. Until the
+    stored vectors are rebuilt with that model (PATTERN_EMBED_MODEL), the corpus guard keeps refusing it."""
     if os.getenv("EMBED_API_URL"):
         return None
     from pipeline.models.embed import OPENROUTER_EMBED_MODEL
-    if (config.key("OPENROUTER_API_KEY") or os.getenv("LOCAL_EMBED_MODEL") == "openrouter"
-            or os.getenv("OPENROUTER_EMBED_MODEL")):
+    if os.getenv("LOCAL_EMBED_MODEL") == "openrouter" or os.getenv("OPENROUTER_EMBED_MODEL"):
         return os.getenv("OPENROUTER_EMBED_MODEL") or OPENROUTER_EMBED_MODEL
     return None
 
@@ -129,8 +131,12 @@ def _model_inventory() -> list[dict]:
     if embed_api:
         embed_name, embed_kind, embed_status = os.getenv("EMBED_MODEL", "alibaba/qwen3-embedding-0.6b"), "hosted (EMBED_API_URL)", "active (remote)"
     else:
-        embed_name, embed_kind = openrouter_embed_model() or OPENROUTER_EMBED_MODEL, "hosted (OPENROUTER_API_KEY)"
-        embed_status = "active (remote)" if has_or else "missing key"
+        selected = openrouter_embed_model()
+        if selected:
+            embed_name, embed_kind = selected, "hosted (OPENROUTER_API_KEY)"
+            embed_status = "active (remote)" if has_or else "missing key"
+        else:  # Decision 51: nothing selects an embedder, so matching is the labelled type-only path
+            embed_name, embed_kind, embed_status = "alibaba/qwen3-embedding-0.6b", "hosted (EMBED_API_URL)", "not configured (set EMBED_API_URL)"
     if not patterns.corpus_compatible_model(embed_name):
         embed_status = f"not compatible with the stored vectors ({patterns.corpus_model()})"
     key_status = "active" if has_or else "missing key"
@@ -161,7 +167,8 @@ class RemoteEmbedder:
         import httpx
         import numpy as np
 
-        token = self.token or os.getenv("AI_GATEWAY_API_KEY") or os.getenv("VERCEL_OIDC_TOKEN")
+        token = (self.token or os.getenv("AI_GATEWAY_API_KEY") or os.getenv("VERCEL_API_GATEWAY_KEY")  # the Doppler name for the same key
+                 or os.getenv("VERCEL_OIDC_TOKEN"))
         headers = {"Authorization": f"Bearer {token}"} if token else {}
         endpoint = httpx.URL(self.url)
         if (endpoint.scheme not in {"http", "https"} or not endpoint.host or endpoint.userinfo
@@ -613,8 +620,8 @@ class PgRepo(MemoryRepo):
             if embed_url:
                 self._embedder = RemoteEmbedder(embed_url, os.getenv("EMBED_API_TOKEN"))
             elif openrouter_embed_model():
-                # Hosted OpenRouter embedding (default qwen/qwen3-embedding-4b at 1024 dims): a paid remote
-                # embedder like RemoteEmbedder, so the spend cap removes it the same way.
+                # Opt-in hosted OpenRouter embedding (default model qwen/qwen3-embedding-4b at 1024 dims): a paid
+                # remote embedder like RemoteEmbedder, so the spend cap removes it the same way.
                 try:
                     from pipeline.models.embed import OpenRouterEmbed
                     self._embedder = OpenRouterEmbed("openrouter", model=openrouter_model or None)

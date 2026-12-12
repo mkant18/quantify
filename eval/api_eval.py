@@ -25,7 +25,7 @@ APPLICATION_PATHS = ("api", "pipeline", "web/src", "pyproject.toml", "uv.lock", 
 LOCK_FIELDS = ("tag", "source_root", "head", "source_sha256", "configuration", "index", "models",
                "runner_sha256", "evaluator_sha256", "application_modules", "split", "modes",
                "example_ids_sha256", "request_plan_sha256", "example_count")
-SECRETS = ("OPENROUTER_API_KEY", "TYPESAFE_API_KEY", "AI_GATEWAY_API_KEY", "VERCEL_OIDC_TOKEN",
+SECRETS = ("OPENROUTER_API_KEY", "TYPESAFE_API_KEY", "AI_GATEWAY_API_KEY", "VERCEL_API_GATEWAY_KEY", "VERCEL_OIDC_TOKEN",
            "ANTHROPIC_API_KEY", "OPENAI_API_KEY", "VOYAGE_API_KEY", "COHERE_API_KEY", "ISAACUS_API_KEY",
            "EMBED_API_URL", "EMBED_API_TOKEN")
 SETTINGS = {"HF_HOME": "M:/Coding_Projects/quantify/data/hf_cache",

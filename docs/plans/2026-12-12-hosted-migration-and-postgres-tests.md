@@ -9,8 +9,9 @@ with every step proven on a real Postgres before it touches the hosted database.
 
 ## Invariants
 
-1. Nothing writes to the hosted database without the user's explicit go **and** `SUPABASE_POOLER_URL` supplied by the user
-   (`export_supabase --execute --i-have-explicit-go` is the only write path).
+1. Nothing writes to the hosted database without the user's explicit go **and** `SUPABASE_POOLER_URL` in Doppler
+   (`export_supabase --execute --i-have-explicit-go` is the only write path). The URL is never written to a file, a `.env`
+   or a log: it is injected into one command at a time from Doppler.
 2. Provenance survives the export: every exported attribution's evidence is byte-exact against the exported `decision_text` (I2),
    and no model-judged attribution is approved.
 3. Every hosted public table has row-level security enabled.
@@ -36,19 +37,23 @@ Reversible only through the backup taken in step 2. Everything before step 3 is 
    ./scripts/test-postgres.sh                                   # Postgres tier green
    uv run python -m pipeline.db.export_supabase --dry-run       # within_budget: true
    ```
-1. **User supplies the URL:** put `SUPABASE_POOLER_URL` (session pooler, port 5432) in `.env.supabase`. That file is gitignored.
+1. **User supplies the URL in Doppler:** the secret `SUPABASE_POOLER_URL` (session pooler, port 5432) goes in Doppler project
+   `quantify`, config `dev`. No `.env` file is edited. Inject only this one secret per command, never a blanket `doppler run`:
+   ```
+   pooler() { doppler secrets get SUPABASE_POOLER_URL --plain -p quantify -c dev; }
+   ```
 2. **Back up hosted (read-only on hosted):**
    ```
-   pg_dump "$SUPABASE_POOLER_URL" -Fc -f data/backups/hosted-pre-0014-$(date +%F).dump
-   psql "$SUPABASE_POOLER_URL" -Atc "SELECT max(name) FROM schema_migrations"   # expect 0013_unified_graph_invariants.sql
+   pg_dump "$(pooler)" -Fc -f data/backups/hosted-pre-0014-$(date +%F).dump
+   psql "$(pooler)" -Atc "SELECT max(name) FROM schema_migrations"   # expect 0013_unified_graph_invariants.sql
    ```
    Stop if hosted is not at 0013. The rehearsal assumed that starting state.
 3. **Migrate and load (the write):**
    ```
-   uv run python -m pipeline.db.export_supabase --execute --i-have-explicit-go
+   SUPABASE_POOLER_URL="$(pooler)" uv run python -m pipeline.db.export_supabase --execute --i-have-explicit-go
    ```
    Expect `Applied migrations: ['0014_denominator_partial_history.sql']` and the row counts in the rehearsal evidence.
-4. **Verification gate (on hosted). Run the queries below, and every value must equal the rehearsal column:**
+4. **Verification gate (on hosted). Run the queries below with `psql "$(pooler)"`, and every value must equal the rehearsal column:**
 
    | check | query | expected |
    |---|---|---|
@@ -61,7 +66,7 @@ Reversible only through the backup taken in step 2. Everything before step 3 is 
    | RLS | public tables with `NOT relrowsecurity` | none |
 
 5. **Rollback** if any check fails:
-   `pg_restore --clean --if-exists -d "$SUPABASE_POOLER_URL" data/backups/hosted-pre-0014-<date>.dump`.
+   `pg_restore --clean --if-exists -d "$(pooler)" data/backups/hosted-pre-0014-<date>.dump`.
    Then rerun the step-4 queries against the pre-migration values.
 
 ## Open

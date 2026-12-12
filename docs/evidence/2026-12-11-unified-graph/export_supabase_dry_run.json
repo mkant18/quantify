@@ -13,7 +13,8 @@
     "0011_spend_attempt.sql",
     "0012_defect_feedback.sql",
     "0012_graph_invariants.sql",
-    "0013_unified_graph_invariants.sql"
+    "0013_unified_graph_invariants.sql",
+    "0014_denominator_partial_history.sql"
   ],
   "tables": {
     "source": {
@@ -31,38 +32,38 @@
     "clause_instance": {
       "rows": 11185,
       "row_bytes": 54464589,
-      "index_ratio": 1.952,
-      "estimated_bytes": 106336571
+      "index_ratio": 1.907,
+      "estimated_bytes": 103886787
     },
     "clause_pattern": {
       "rows": 266,
       "row_bytes": 1124398,
-      "index_ratio": 1.03,
-      "estimated_bytes": 1157631
+      "index_ratio": 1.016,
+      "estimated_bytes": 1141921
     },
     "clause_pattern_member": {
       "rows": 10133,
       "row_bytes": 445852,
-      "index_ratio": 2.232,
-      "estimated_bytes": 995089
+      "index_ratio": 1.634,
+      "estimated_bytes": 728668
     },
     "pattern_denominator": {
       "rows": 266,
-      "row_bytes": 19681,
-      "index_ratio": 1.25,
-      "estimated_bytes": 24601
+      "row_bytes": 20745,
+      "index_ratio": 1.364,
+      "estimated_bytes": 28288
     },
     "estimate": {
       "rows": 798,
       "row_bytes": 473662,
-      "index_ratio": 1.179,
-      "estimated_bytes": 558496
+      "index_ratio": 1.094,
+      "estimated_bytes": 518067
     },
     "dispute": {
       "rows": 21590,
-      "row_bytes": 373059698,
+      "row_bytes": 35574534,
       "index_ratio": 1.156,
-      "estimated_bytes": 431437904
+      "estimated_bytes": 41140577
     },
     "dispute_contract": {
       "rows": 1609,
@@ -71,32 +72,34 @@
       "estimated_bytes": 108916
     },
     "attribution": {
-      "rows": 1978,
-      "row_bytes": 1055101,
+      "rows": 1969,
+      "row_bytes": 1043046,
       "index_ratio": 1.239,
-      "estimated_bytes": 1307407
+      "estimated_bytes": 1292470
     },
     "outcome": {
       "rows": 17879,
       "row_bytes": 1228060,
       "index_ratio": 1.724,
-      "estimated_bytes": 2117713
+      "estimated_bytes": 2117408
     },
     "dispute_severity": {
       "rows": 0,
       "row_bytes": 0,
-      "index_ratio": 3,
+      "index_ratio": 3.0,
       "estimated_bytes": 0
     },
     "ingest_audit": {
-      "rows": 26,
-      "row_bytes": 2813,
-      "index_ratio": 3,
-      "estimated_bytes": 8439
+      "rows": 39,
+      "row_bytes": 4285,
+      "index_ratio": 3.0,
+      "estimated_bytes": 12855
     }
   },
   "excluded_fjc_disputes": 1261506,
-  "total_estimated_bytes": 551235813,
+  "disputes_with_full_text": 1598,
+  "disputes_metadata_and_url_only": 19981,
+  "total_estimated_bytes": 158159003,
   "max_bytes": 524288000,
-  "within_budget": false
+  "within_budget": true
 }

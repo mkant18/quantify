@@ -1,6 +1,8 @@
 """Offline tests for the Supabase export: dry-run default, explicit-go gating, size budget, migration coverage."""
 from __future__ import annotations
 
+import re
+
 import pytest
 
 from pipeline.db import export_supabase as ex
@@ -70,8 +72,11 @@ def test_dispute_filter_excludes_fjc_rows_but_keeps_attributed_ones():
 def test_full_text_travels_only_for_disputes_graph_evidence_points_into():
     select = ex.COPY_SPECS[[s[0] for s in ex.COPY_SPECS].index("dispute")][1]
     assert f"CASE WHEN d.id IN ({ex.TEXT_KEPT_DISPUTE_IDS}) THEN d.decision_text END" in select
-    for table in ("attribution", "dispute_contract", "contract_litigation_evidence"):
+    exported = {s[0] for s in ex.COPY_SPECS}
+    for table in ("attribution", "dispute_contract"):
         assert f"SELECT dispute_id FROM {table}" in ex.TEXT_KEPT_DISPUTE_IDS
+    # Text is kept only for evidence that is itself exported: every table the rule reads must travel too.
+    assert set(re.findall(r"FROM (\w+)", ex.TEXT_KEPT_DISPUTE_IDS)) <= exported
     assert "n_history_partial" in ex.COPY_SPECS[[s[0] for s in ex.COPY_SPECS].index("pattern_denominator")][1]
     assert "embed_cache" in ex.RLS_TABLES
 

@@ -52,6 +52,20 @@ def test_identical_whole_contracts_collapse_to_the_lowest_id_and_keep_disputed_s
     assert t["contract_years_observed"] == pytest.approx(round(731 / 365.25 + 1.0, 3))
 
 
+def test_duplicates_take_the_best_known_history_so_a_researched_dispute_counts():
+    # Lowest id is unresearched ('unknown'); its researched duplicate is 'partial' and disputed: the group is at risk and disputed.
+    rows = [member(1, history="unknown"), member(2, history="partial")]
+    t = d.tally(rows, disputed={2}, fingerprints={1: "same", 2: "same"})
+    assert (t["n_full_contract"], t["n_history_unknown"], t["n_history_partial"]) == (1, 0, 1)
+    assert t["disputed_contracts"] == 1 and t["dedup_dropped_contracts"] == 1
+
+
+def test_a_fully_known_duplicate_outranks_partial_history():
+    rows = [member(1, history="partial"), member(2, history="no")]
+    t = d.tally(rows, disputed=set(), fingerprints={1: "same", 2: "same"})
+    assert (t["n_full_contract"], t["n_history_partial"], t["n_history_unknown"]) == (1, 0, 0)
+
+
 def test_tally_is_independent_of_row_order():
     rows = [member(i, window=WINDOW if i % 2 else None, term=None if i % 2 else 6) for i in range(1, 9)]
     fp = {1: "x", 2: "x", 3: "y", 4: "y", 5: "z", 6: "w", 7: "w", 8: "v"}

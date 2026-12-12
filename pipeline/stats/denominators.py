@@ -57,6 +57,11 @@ def exposure_years(start: date | None, end: date | None, term_months: int | None
     return 0.0, True
 
 
+# How much of a contract's dispute history is known. Duplicates of one whole contract share its history, so a group takes the
+# best-known history among its copies: a researched copy ('partial') or a known one must not be hidden by an unresearched copy.
+HISTORY_RANK = {"unknown": 0, "partial": 1, "no": 2, "yes": 2}
+
+
 def tally(members: list[tuple], disputed: set[int], fingerprints: dict[int, str]) -> dict:
     """Count one pattern's members. `members` are (contract_id, contract_origin, history_known, observation_start,
     observation_end, term_months) rows, one per contract and ordered by contract id so the kept duplicate is deterministic."""
@@ -70,6 +75,8 @@ def tally(members: list[tuple], disputed: set[int], fingerprints: dict[int, str]
         if identity in kept:
             dropped += 1
             kept[identity][0] = kept[identity][0] or cid in disputed
+            if HISTORY_RANK.get(history, 0) > HISTORY_RANK.get(kept[identity][1], 0):
+                kept[identity][1] = history
             continue
         kept[identity] = [cid in disputed, history, start, end, term]
     unknown = sum(1 for _, history, *_ in kept.values() if history == "unknown")

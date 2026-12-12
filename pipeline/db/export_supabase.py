@@ -1,11 +1,11 @@
-"""Migrate Quantify schema (0001-0013) and the unified graph from local Postgres to Supabase Postgres.
+"""Migrate Quantify schema (0001-0014) and the unified graph from local Postgres to Supabase Postgres.
 
 Fits inside Supabase's 500 MB free tier by copying every real contract, the wording-family patterns, centroids and
 denominators, pattern-member and attributed clauses, estimates, non-FJC disputes (bulk FJC IDB rows are excluded and
 their counts live in `corpus_stats`), outcomes, severity bands and ingest_audit.
 
-Full decision text travels only for disputes the graph's evidence points into: an attribution, a dispute_contract edge (the
-opinion-excerpt clauses' spans index into it) or verified contract litigation evidence. Every other dispute keeps its metadata
+Full decision text travels only for disputes the exported graph's evidence points into: an attribution or a dispute_contract
+edge (the opinion-excerpt clauses' spans index into it). contract_litigation_evidence is not exported, so it keeps no text. Every other dispute keeps its metadata
 and its source URL (source.ref), with decision_text NULL; the local graph keeps the full text. Truncating text is never done:
 it would break byte-exact provenance.
 
@@ -37,11 +37,8 @@ DISPUTE_FILTER = (
     " OR d.id IN (SELECT dispute_id FROM attribution)"
 )
 COPIED_DISPUTE_IDS = f"SELECT d.id FROM dispute d WHERE {DISPUTE_FILTER}"
-# Disputes whose full decision_text travels: every one that graph evidence spans index into.
-TEXT_KEPT_DISPUTE_IDS = (
-    "SELECT dispute_id FROM attribution UNION SELECT dispute_id FROM dispute_contract"
-    " UNION SELECT dispute_id FROM contract_litigation_evidence"
-)
+# Disputes whose full decision_text travels: every one that exported graph evidence spans index into.
+TEXT_KEPT_DISPUTE_IDS = "SELECT dispute_id FROM attribution UNION SELECT dispute_id FROM dispute_contract"
 
 # (table, select, insert, json column indexes), in foreign-key order.
 COPY_SPECS: tuple[tuple[str, str, str, tuple[int, ...]], ...] = (
@@ -174,7 +171,7 @@ def migration_files() -> list[Path]:
 
 
 def check_migrations_cover(names: list[str]) -> None:
-    """Raise unless migrations 0001..0013 are all present."""
+    """Raise unless migrations 0001..0014 are all present."""
     prefixes = {int(m.group(1)) for n in names if (m := re.match(r"(\d{4})_", n))}
     missing = [n for n in REQUIRED_MIGRATIONS if n not in prefixes]
     if missing:

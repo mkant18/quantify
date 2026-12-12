@@ -78,7 +78,7 @@ def test_full_text_travels_only_for_disputes_graph_evidence_points_into():
     # Text is kept only for evidence that is itself exported: every table the rule reads must travel too.
     assert set(re.findall(r"FROM (\w+)", ex.TEXT_KEPT_DISPUTE_IDS)) <= exported
     assert "n_history_partial" in ex.COPY_SPECS[[s[0] for s in ex.COPY_SPECS].index("pattern_denominator")][1]
-    assert "embed_cache" in ex.RLS_TABLES
+    assert {"embed_cache", "defect_feedback"} <= set(ex.RLS_TABLES)
 
 
 def test_check_migrations_cover_requires_0001_through_0014():

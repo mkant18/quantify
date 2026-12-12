@@ -162,7 +162,7 @@ RLS_TABLES = (
     "source", "contract", "contract_relation", "clause_instance", "clause_pattern",
     "clause_pattern_member", "dispute", "dispute_contract", "attribution", "outcome",
     "estimate", "flag", "jobs", "dispute_severity", "corpus_stats", "schema_migrations",
-    "pattern_denominator", "ingest_audit", "embed_cache",
+    "pattern_denominator", "ingest_audit", "embed_cache", "defect_feedback",
 )
 
 

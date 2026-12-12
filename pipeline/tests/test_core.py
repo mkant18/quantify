@@ -148,7 +148,7 @@ def test_corpora_cuad_load_idempotent(db, raw):
     with zipfile.ZipFile(raw / "cuad" / "data.zip", "w") as z:
         z.writestr("CUADv1.json", (FIX / "cuad_mini.json").read_text())
     first = tuple(r.loaded_count for r in (corpora.load_alea(db), corpora.load_acord(db), cuad.load(db)))
-    assert first[1] == 2 and first[2] == 2
+    assert first[1] == 2 and first[2] == 1  # loaded_count counts records: 2 ACORD rows, 1 CUAD contract
     assert tuple(r.loaded_count for r in (corpora.load_alea(db), corpora.load_acord(db), cuad.load(db))) == first
     assert _count(db, "contract") == 3
 

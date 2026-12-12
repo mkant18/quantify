@@ -49,6 +49,8 @@ def isolate(monkeypatch):
     for name in ("DEFECT_BUDGET_USD", "DEFECT_BUDGET_LEDGER", "REVIEW_WRITE_TOKEN", "VERCEL", "EMBED_API_URL"):
         monkeypatch.delenv(name, raising=False)
     monkeypatch.setattr(main, "_type_model_check", lambda: {"bundled": False})  # /health would load a ~110 MB ONNX model
+    # "No Postgres" must hold even when a local database is running: point the API at a port nothing listens on.
+    monkeypatch.setattr("pipeline.config.DATABASE_URL", "postgresql://quantify:x@127.0.0.1:9/quantify")
 
 
 @pytest.fixture

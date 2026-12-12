@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import logging
 import math
 import os
 
@@ -34,6 +35,15 @@ BATCH_SIZE = 64
 MAX_TOKENS = 8192
 PROVIDER = "vercel-ai-gateway"
 TIMEOUT_S = 60.0
+MAX_ATTEMPTS = 6  # transient gateway failures (429, 5xx, timeout) back off 2, 4, 8, 16, 32 s before giving up
+BACKOFF_S = 2.0
+
+log = logging.getLogger(__name__)
+
+
+def _as_array(v) -> np.ndarray:
+    """A stored vector as float32: pgvector returns a Vector (binary protocol), a numpy array or a list depending on the cursor."""
+    return np.asarray(v.to_numpy() if hasattr(v, "to_numpy") else v, dtype=np.float32)
 CHUNK_ROWS = 1024
 TOKEN_ENV_NAMES = ("AI_GATEWAY_API_KEY", "VERCEL_API_GATEWAY_KEY", "VERCEL_OIDC_TOKEN")
 
@@ -94,7 +104,7 @@ class GatewayEmbedder:
             return {}
         rows = self.conn.execute("SELECT text_hash, embedding FROM embed_cache WHERE embed_model = %s AND text_hash = ANY(%s)",
                                  (self.name, keys)).fetchall()
-        return {h: np.asarray(v, dtype=np.float32) for h, v in rows}
+        return {h: _as_array(v) for h, v in rows}
 
     def _store(self, rows: list[tuple[str, np.ndarray, int]]) -> None:
         if self.conn is None:
@@ -106,6 +116,21 @@ class GatewayEmbedder:
         self.conn.commit()  # a batch that is paid for is kept even if a later batch halts the run
 
     def _request(self, batch: list[str]) -> tuple[list[np.ndarray], int, float]:
+        """One batch, retried with exponential backoff on transient failures (429, 5xx, timeout, network); every attempt is
+        metered and cap-checked. Permanent failures (auth, 4xx, malformed responses) raise at once."""
+        for attempt in range(1, MAX_ATTEMPTS + 1):
+            try:
+                return self._attempt(batch)
+            except ProviderRequestError as e:
+                retryable = e.reason in ("timeout", "network_error") or (e.status_code is not None and (e.status_code == 429 or e.status_code >= 500))
+                if not retryable or attempt == MAX_ATTEMPTS:
+                    raise
+                log.warning("gateway embeddings %s (attempt %d/%d); retrying", e.reason, attempt, MAX_ATTEMPTS)
+                if not spend.retry_wait(BACKOFF_S * 2 ** (attempt - 1)):
+                    raise
+        raise AssertionError("unreachable")
+
+    def _attempt(self, batch: list[str]) -> tuple[list[np.ndarray], int, float]:
         projected = sum(estimate_tokens(t) for t in batch)
         if self.stats["usd"] >= self.cap_usd:
             raise spend.AdmissionClosed(f"embedding cap ${self.cap_usd:.2f} reached: settled cost ${self.stats['usd']:.4f}")

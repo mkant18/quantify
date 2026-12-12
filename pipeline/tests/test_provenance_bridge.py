@@ -214,8 +214,8 @@ def bridge(db):  # noqa: F811
 
 
 def _add_case(conn, source, *, judge_type, status, is_corpus=False):
-    cid = conn.execute("INSERT INTO contract (source_id, external_id, is_corpus) VALUES (%s,%s,%s) RETURNING id",
-                       (source, f"c-{uuid.uuid4().hex[:8]}", is_corpus)).fetchone()[0]
+    cid = conn.execute("INSERT INTO contract (source_id, external_id, is_corpus, contract_origin) VALUES (%s,%s,%s,%s) RETURNING id",
+                       (source, f"c-{uuid.uuid4().hex[:8]}", is_corpus, "clause_corpus" if is_corpus else "full_contract")).fetchone()[0]
     clause = conn.execute(
         "INSERT INTO clause_instance (contract_id, position, text, text_hash, clause_type) "
         "VALUES (%s, 0, %s, %s, 'Cap On Liability') RETURNING id",

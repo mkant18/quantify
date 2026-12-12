@@ -12,6 +12,12 @@ from pipeline.models.embed import ProviderRequestError
 from pipeline.models.interfaces import BackendUnavailable
 
 
+
+@pytest.fixture(autouse=True)
+def _instant_backoff(monkeypatch):
+    """Transient-failure retries back off for real in production; tests skip the wait."""
+    monkeypatch.setattr("pipeline.spend.retry_wait", lambda seconds: True)
+
 @pytest.fixture(autouse=True)
 def gateway_env(monkeypatch):
     monkeypatch.setenv("EMBED_API_URL", "https://gateway.invalid/v1")
@@ -282,3 +288,70 @@ def test_scope_query_allowlists_source_kinds_so_an_unknown_kind_is_excluded():
         assert f"'{kind}'" in sql
     for kind in (*QUARANTINED_SOURCES, "analogous_litigation_research", "mystery_kind"):
         assert f"'{kind}'" not in sql
+
+
+def test_transient_503_is_retried_and_metered_then_succeeds(monkeypatch):
+    from pipeline.models import embed_gateway as eg
+    monkeypatch.setattr(eg.spend, "retry_wait", lambda s: True)
+    calls = []
+
+    class R:
+        def __init__(self, code, body=None):
+            self.status_code, self._body = code, body
+
+        def json(self):
+            return self._body
+
+    def transport(url, json, headers, timeout):
+        calls.append(1)
+        if len(calls) < 3:
+            return R(503)
+        n = len(json["input"])
+        return R(200, {"data": [{"index": i, "embedding": [1.0] + [0.0] * (eg.EMBED_DIM - 1)} for i in range(n)],
+                       "usage": {"prompt_tokens": 10}})
+
+    monkeypatch.setenv("EMBED_API_URL", "https://example.invalid/v1")
+    monkeypatch.setenv("AI_GATEWAY_API_KEY", "test")
+    e = eg.GatewayEmbedder(conn=None, transport=transport, cap_usd=1.0)
+    out = e.embed(["alpha clause"])
+    assert out.shape == (1, eg.EMBED_DIM) and len(calls) == 3 and e.stats["paid_calls"] == 3
+
+
+def test_permanent_401_is_not_retried(monkeypatch):
+    import pytest
+    from pipeline.models import embed_gateway as eg
+    monkeypatch.setattr(eg.spend, "retry_wait", lambda s: True)
+    calls = []
+
+    class R:
+        status_code = 401
+
+        def json(self):
+            return None
+
+    def transport(url, json, headers, timeout):
+        calls.append(1)
+        return R()
+
+    monkeypatch.setenv("EMBED_API_URL", "https://example.invalid/v1")
+    monkeypatch.setenv("AI_GATEWAY_API_KEY", "test")
+    with pytest.raises(eg.ProviderRequestError):
+        eg.GatewayEmbedder(conn=None, transport=transport, cap_usd=1.0).embed(["alpha clause"])
+    assert len(calls) == 1
+
+
+def test_cached_vectors_accept_pgvector_vector_objects():
+    from pgvector import Vector
+    from pipeline.models import embed_gateway as eg
+
+    class Conn:
+        def execute(self, *a, **k):
+            return self
+
+        def fetchall(self):
+            return [("h1", Vector([1.0] + [0.0] * (eg.EMBED_DIM - 1)))]
+
+    e = eg.GatewayEmbedder(conn=None)
+    e.conn = Conn()
+    got = e._cached(["h1"])
+    assert got["h1"].dtype == np.float32 and got["h1"].shape == (eg.EMBED_DIM,) and got["h1"][0] == 1.0

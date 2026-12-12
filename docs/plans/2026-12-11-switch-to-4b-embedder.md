@@ -1,6 +1,6 @@
 # Future work: switch the embedder to Qwen3-Embedding-4B
 
-**Status: deferred (Decision 51).** The shipped embedder is the hosted Qwen3-Embedding-0.6B, matching the stored
+**Status: deferred (Decision 51). On the back burner: revisit only AFTER the pilot is fully done (Michael, 2026-12-11).** The shipped embedder is the hosted Qwen3-Embedding-0.6B, matching the stored
 vectors. Nothing here changes production until the gate below passes. The detailed build plan already exists:
 `docs/implementation/2026-12-10/embed-4b-parallel/PLAN.md` (Gate 0, then Phase 1 v2 corpus, Phase 2 live shadow).
 

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Beta tester? Start here
+    url: https://github.com/mkant18/quantify/blob/main/beta-testers/README.md
+    about: A five-minute guide to reporting a problem with the help of your own AI assistant (ChatGPT, Claude, and others). No technical knowledge needed.

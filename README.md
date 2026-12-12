@@ -4,6 +4,10 @@ Flags contract clauses that resemble wordings that led to disputes, with provena
 
 Everything runs locally. Nothing is deployed and no paid service is needed; API backends switch on only when their key is in `.env`.
 
+## Beta testers
+
+Something broke or confused you? You do not need to be technical: your own AI assistant (ChatGPT, Claude, Claude Code and others) can walk you through writing a report we can act on. Start at [beta-testers/](beta-testers/README.md).
+
 ## Layout
 
 ```

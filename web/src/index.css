@@ -1047,3 +1047,16 @@ mark.hl.pulse { animation: hl-pulse 0.5s ease-out 2; }
 .decision-tree { margin-top: 0.75rem; border-top: 1px solid var(--border); padding-top: 0.5rem; }
 .decision-tree h4, .decision-tree h5 { margin: 0.7rem 0 0.3rem; }
 .run-history { margin-top: 0.75rem; border-top: 1px solid var(--border); padding-top: 0.5rem; }
+
+.report-problem {
+  max-width: 68rem;
+  margin: 2rem auto 1.5rem;
+  padding: 0 1.5rem;
+  font-size: 0.8125rem;
+  color: var(--muted, #5b6472);
+}
+
+.report-problem a {
+  color: var(--navy);
+  font-weight: 600;
+}

@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-12",
+  "what": "Hosted Supabase (quantify-demo) data load from the unified-graph rebuild, as a non-owner login after the owner ran the DDL via supabase db push",
+  "rebuild": {
+    "report": "rebuild_report.json",
+    "run_id": "rebuild-20261212T222714Z",
+    "pass": true,
+    "idempotency_diffs": 0,
+    "second_run_paid_calls": 0
+  },
+  "analogous_litigation_fix": {
+    "problem": "the rebuild renumbers contracts/clauses; the 20 reviewed analogy links in docs/research/litigation-2026-12-03/analogous keep the old ids, so the rebuild dropped them and the importer refused to re-add them (clause identity/text mismatch)",
+    "fix": "pipeline/ingest/analogous_litigation.py resolve_clause: keep the recorded id while it still carries the reviewed identity, else accept exactly one non-corpus clause with the same contract external id, clause type and exact quote; anything else fails closed",
+    "local_import": {
+      "cases": 17,
+      "clause_links": 20,
+      "second_run_changes": 0
+    }
+  },
+  "gate": {
+    "command": "uv run python -m pipeline.verify.graph_invariants --require-postgres --output docs/evidence/2026-12-11-unified-graph/gate_report.json",
+    "exit": 0
+  },
+  "rehearsal": {
+    "target": "local quantify_hosted_rehearsal restored from the pre-migration hosted backup, supabase migration applied with psql -1, export run as a non-owner BYPASSRLS login",
+    "seconds": 17,
+    "result": "same row counts as hosted load below"
+  },
+  "hosted_backup_before_load": "/home/micha/backups/quantify/hosted-public-pre-dataload-20261212T232023.dump (26 tables)",
+  "hosted_load": {
+    "command": "SUPABASE_POOLER_URL=<doppler> uv run python -m pipeline.db.export_supabase --execute --i-have-explicit-go",
+    "exit": 0,
+    "seconds": 65,
+    "db_size": "219 MB",
+    "row_counts": {
+      "source": 21547,
+      "contract": 3480,
+      "contract_litigation_research": 509,
+      "clause_instance": 11098,
+      "clause_pattern": 261,
+      "clause_pattern_member": 10075,
+      "pattern_denominator": 261,
+      "estimate": 783,
+      "dispute": 21607,
+      "dispute_contract": 1541,
+      "contract_litigation_evidence": 14,
+      "analogous_litigation_evidence": 20,
+      "attribution": 1877,
+      "outcome": 17879,
+      "ingest_audit": 78
+    }
+  },
+  "hosted_verification": {
+    "row_by_row_vs_local": "every exported row matched by primary key and compared column by column",
+    "identical_tables": [
+      "source",
+      "contract",
+      "contract_litigation_research",
+      "clause_instance",
+      "clause_pattern",
+      "clause_pattern_member (float4send bytes identical; text form differs only because the pooler session uses extra_float_digits=0)",
+      "estimate",
+      "dispute_contract",
+      "contract_litigation_evidence",
+      "analogous_litigation_evidence",
+      "attribution",
+      "outcome"
+    ],
+    "expected_differences": {
+      "dispute": "decision_text only: slim export keeps text for 1547 cited disputes, nulls 20060",
+      "pattern_denominator": "computed_at only",
+      "ingest_audit": "ids renumbered; contents identical (md5 of rows without id equal)",
+      "corpus_stats": "recomputed for the slim graph",
+      "run_trace, spend_event": "hosted-only rows, untouched"
+    },
+    "I2_evidence_spans": "1877 checked, 0 mismatched",
+    "attributions_on_null_text_disputes": 0,
+    "migrations": "15 | 0014_denominator_partial_history.sql",
+    "tables_without_rls": "(none)",
+    "pattern_denominator_partial_check": 1,
+    "attribution_idempotent_idx": 1,
+    "api_enrich_graph": {
+      "analogous_cases": 17,
+      "analogous_clause_links": 20,
+      "actual_contract_links": 14,
+      "dangling_edges": 0
+    }
+  },
+  "migration_replay_safety": "GRANTs to quantify_migrator wrapped in an IF EXISTS role guard; replayed on fresh restores with and without the role: exit 0 both"
+}

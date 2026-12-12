@@ -20,6 +20,22 @@ def record_hash(record):
     return hashlib.sha256(json.dumps(record, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
+def resolve_clause(conn, link):
+    """Ids in a reviewed case file go stale when the graph is rebuilt; the reviewed identity
+    (non-corpus contract external id, clause type, exact quote) does not. Keep the recorded id while it
+    still carries that identity, else accept exactly one clause that does; anything else fails closed."""
+    identity = (link['contract_external_id'], link['clause_type'], link['clause_quote'])
+    rows = conn.execute(
+        'SELECT c.id,c.contract_id,c.id=%s FROM clause_instance c JOIN contract t ON t.id=c.contract_id '
+        'WHERE t.external_id=%s AND c.clause_type=%s AND c.text=%s AND NOT t.is_corpus',
+        (link['clause_id'], *identity)).fetchall()
+    same = [r for r in rows if r[2] and r[1] == link['contract_id']]
+    match = same or (rows if len(rows) == 1 else [])
+    if not match:
+        raise ValueError(f"clause identity/text mismatch: {link['clause_id']}")
+    return {'clause_id': match[0][0], 'contract_id': match[0][1]}
+
+
 def ingest(conn, cases, reviews, directory=Path('.')):
     """Caller owns the transaction; unreviewed proposals do not enter the graph."""
     checked = {r['case_key']: r for r in reviews}
@@ -57,13 +73,10 @@ def ingest(conn, cases, reviews, directory=Path('.')):
         links = case['links']
         if not links or len({l['clause_id'] for l in links}) != len(links):
             raise ValueError('distinct concrete clause links required')
+        links = [{**link, **resolve_clause(conn, link)} for link in links]
+        if len({l['clause_id'] for l in links}) != len(links):
+            raise ValueError('distinct concrete clause links required')
         for link in links:
-            actual = conn.execute(
-                'SELECT c.contract_id,c.clause_type,c.text,t.external_id,t.is_corpus FROM clause_instance c '
-                'JOIN contract t ON t.id=c.contract_id WHERE c.id=%s', (link['clause_id'],)).fetchone()
-            expected = (link['contract_id'], link['clause_type'], link['clause_quote'], link['contract_external_id'], False)
-            if actual != expected:
-                raise ValueError(f"clause identity/text mismatch: {link['clause_id']}")
             if not link.get('similarity_basis') or not link.get('material_differences'):
                 raise ValueError('specific analogy and material differences required')
         text = None

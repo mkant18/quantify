@@ -239,6 +239,12 @@ ALTER TABLE ingest_audit ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE pattern_denominator ENABLE ROW LEVEL SECURITY;
 
-GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE ON ALL TABLES IN SCHEMA public TO quantify_migrator;
-
-GRANT USAGE, SELECT, UPDATE ON ALL SEQUENCES IN SCHEMA public TO quantify_migrator;
+-- The one-off data-load login existed only on hosted during the 2026-12-12 load (dropped afterwards):
+-- grant only where it exists, so this migration replays on a fresh database (db reset, branches).
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'quantify_migrator') THEN
+    GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE ON ALL TABLES IN SCHEMA public TO quantify_migrator;
+    GRANT USAGE, SELECT, UPDATE ON ALL SEQUENCES IN SCHEMA public TO quantify_migrator;
+  END IF;
+END $$;

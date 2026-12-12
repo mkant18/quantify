@@ -12,8 +12,10 @@ Real formats (checked 2026-12-02):
   every section is cut at the first chat token and stripped of its closing fence.
 - acord: ACORD zip, member '.../corpus.jsonl' with {_id, text}.
 Record accounting: one ALEA record is one parquet row, one ACORD record is one corpus line. Rejections: duplicate_group
-(a repeat of a group's passage), no_sections, duplicate_clause (every clause of the row was already loaded), empty_text."""
+(a repeat of a group's passage), no_sections, duplicate_clause (every clause of the row was already loaded), empty_text. A row that still adds clauses stays loaded;
+its repeated clauses are logged as partial_duplicate_clause."""
 import json
+import logging
 import re
 import zipfile
 from collections import Counter
@@ -22,6 +24,8 @@ import pyarrow.parquet as pq
 
 from pipeline import config
 from pipeline.ingest.loaders.common import LoadResult, skip, text_hash, upsert_clauses, upsert_contract, upsert_source
+
+log = logging.getLogger("loader")
 
 SECTION_MARK = re.compile(r"^\[(\d+)\] ", re.M)
 CHAT_RESIDUE = re.compile(r"\s*(?:```|\"\"\")?\s*<\|.*", re.S)
@@ -51,9 +55,11 @@ def prompt_sections(text: str) -> list[str]:
     return out
 
 
-def alea_clauses(rows: list[dict], rejected: Counter | None = None) -> list[dict]:
-    """Deduplicated clauses of ALEA rows; every row that adds none is counted in `rejected` under its reason."""
+def alea_clauses(rows: list[dict], rejected: Counter | None = None, partial: Counter | None = None) -> list[dict]:
+    """Deduplicated clauses of ALEA rows; every row that adds none is counted in `rejected` under its reason, and every
+    clause dropped from a row that still adds others is counted in `partial` as partial_duplicate_clause."""
     rejected = Counter() if rejected is None else rejected
+    partial = Counter() if partial is None else partial
     out, seen, groups = [], set(), set()
     for r in rows:
         gold = json.loads(r["gold"])
@@ -74,6 +80,8 @@ def alea_clauses(rows: list[dict], rejected: Counter | None = None) -> list[dict
         fresh = [(t, ctype) for t, ctype in items if text_hash(t) not in seen]
         if not fresh:
             rejected["duplicate_clause"] += 1
+        else:
+            partial["partial_duplicate_clause"] += len(items) - len(fresh)
         for t, ctype in fresh:
             seen.add(text_hash(t))
             out.append({"position": len(out), "text": t, "clause_type": ctype})
@@ -92,17 +100,18 @@ def load_alea(conn) -> LoadResult:
     files = sorted(config.raw_dir("alea").glob("*/data/*.parquet"))
     if not files:
         return skip("alea")
-    raw, loaded, rejected = 0, 0, Counter()
+    raw, loaded, rejected, partial = 0, 0, Counter(), Counter()
     for f in files:
         name = f.parents[1].name
         sid = upsert_source(conn, "alea", name, licence="CC BY 4.0", reliability="labels from drafters' headings")
         cid = upsert_contract(conn, sid, f"{name}/{f.name}", title=f"ALEA corpus {name}", contract_origin="clause_corpus")
         rows = pq.read_table(f, columns=["text", "gold", "group_id"]).to_pylist()
         file_rejected = Counter()
-        upsert_clauses(conn, cid, alea_clauses(rows, file_rejected))
+        upsert_clauses(conn, cid, alea_clauses(rows, file_rejected, partial))
         raw += len(rows)
         loaded += len(rows) - sum(file_rejected.values())
         rejected += file_rejected
+    log.info("alea: %d clauses dropped from rows that still add others (partial_duplicate_clause)", partial["partial_duplicate_clause"])
     return LoadResult.checked("alea", raw, loaded, rejected)
 
 

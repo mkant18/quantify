@@ -20,6 +20,8 @@ US_SOURCES = ("fjc_idb", "asbca", "cbca", "cap_caselaw", "courtlistener", "contr
 QUARANTINED_SOURCES = {"uk_tna": "non-US; Open Justice Licence v2.0 excludes computational analysis",
                        "swiss_entscheidsuche": "non-US; mixed rcds/swiss_rulings and entscheidsuche.ch provenance",
                        "icat": "non-US (Indian contract clauses in adjudicated judgments)"}
+# US sources whose upstream file is legitimately empty; I9 accepts raw_count == 0 only for these.
+EMPTY_ALLOWED = {"cap_caselaw": "upstream file is 0 bytes (see data/MANIFEST.md)"}
 JURISDICTIONS = {"US": US_SOURCES}
 
 

@@ -165,6 +165,24 @@ def test_cap_refuses_before_any_request_and_keeps_paid_batches():
     assert emb.stats["paid_calls"] == 1 and len(conn.cache) == 64
 
 
+def test_a_provider_over_reporting_tokens_runs_at_most_one_batch_past_the_cap():
+    conn, texts = FakeConn(), [f"clause {i}" for i in range(64 * 3)]
+    gw = FakeGateway(tokens_per_text=10_000)  # settled cost of one batch is far above the cap
+    emb = eg.GatewayEmbedder(conn, cap_usd=eg._usd(64 * 4) * 1.01, transport=gw)
+    with pytest.raises(spend.AdmissionClosed, match="settled cost"):
+        emb.embed(texts)
+    assert emb.stats["paid_calls"] == 1 and len(gw.calls) == 1 and emb.stats["usd"] >= emb.cap_usd
+
+
+def test_two_stages_sharing_one_embedder_share_one_cap():
+    conn = FakeConn()
+    emb = eg.GatewayEmbedder(conn, cap_usd=eg._usd(64 * 4) * 1.01, transport=FakeGateway(tokens_per_text=4))
+    emb.embed([f"stage one {i}" for i in range(64)])
+    with pytest.raises(spend.AdmissionClosed):
+        emb.embed([f"stage two {i}" for i in range(64)])
+    assert emb.stats["paid_calls"] == 1 and len(conn.cache) == 64
+
+
 def test_cap_defaults_to_spend_cap_usd(monkeypatch):
     monkeypatch.setattr(spend, "CAP_USD", 1.0)
     assert eg.GatewayEmbedder().cap_usd == 1.0
@@ -254,5 +272,13 @@ def test_dry_run_cost_counts_only_uncached_pending_text_and_never_calls_the_netw
 def test_scope_query_covers_us_non_corpus_and_typed_alea_only():
     sql = eg.scope_b_plus_query()
     assert "NOT c.is_corpus" in sql and "s.kind = 'alea' AND ci.clause_type IS NOT NULL" in sql
-    for kind in ("acord", "icat", "uk_tna", "swiss_entscheidsuche"):
+    assert " IN (" in sql and "NOT IN" not in sql
+
+
+def test_scope_query_allowlists_source_kinds_so_an_unknown_kind_is_excluded():
+    from pipeline.ingest.load_all import US_SOURCES, QUARANTINED_SOURCES
+    sql = eg.scope_b_plus_query()
+    for kind in (*US_SOURCES, "opinion_excerpt_extractor", "contract_litigation_research"):
         assert f"'{kind}'" in sql
+    for kind in (*QUARANTINED_SOURCES, "analogous_litigation_research", "mystery_kind"):
+        assert f"'{kind}'" not in sql

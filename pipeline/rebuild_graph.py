@@ -19,11 +19,12 @@ import logging
 import re
 import subprocess
 import sys
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from pipeline import config
+from pipeline import config, spend
 from pipeline.verify.graph_invariants import QUOTE_LEADING_JUNK, QUOTE_NARRATIVE_MARKER
 
 log = logging.getLogger(__name__)
@@ -160,13 +161,14 @@ def merge_old_attributions(conn, rows: list[dict[str, Any]]) -> dict[str, Any]:
     return report
 
 
-def run_once(conn, args: argparse.Namespace, run_id: str) -> dict[str, Any]:
-    """One full pass of the pipeline; every stage commits so a halted run resumes from the DB and the embed cache."""
+def run_once(conn, args: argparse.Namespace, run_id: str, embedder) -> dict[str, Any]:
+    """One full pass of the pipeline; every stage commits so a halted run resumes from the DB and the embed cache.
+    `embedder` is shared by the embed and pattern stages, so one cap and one paid-call count cover both."""
     from pipeline.extract.opinion_clauses import mine_disputes
     from pipeline.ingest import load_all
     from pipeline.ingest.migrate import migrate
-    from pipeline.link import build_patterns_offline
-    from pipeline.models.embed_gateway import GatewayEmbedder, embed_clauses
+    from pipeline.link.build_patterns_offline import build_all
+    from pipeline.models.embed_gateway import embed_clauses
 
     stages: dict[str, Any] = {}
     stages["migrate"] = migrate(conn)
@@ -182,15 +184,23 @@ def run_once(conn, args: argparse.Namespace, run_id: str) -> dict[str, Any]:
         [sys.executable, "-m", "pipeline.ingest.litigation_research", "--directory", str(args.research_dir), "--remap-by-external-id"],
         cwd=config.REPO_ROOT, check=True,
     )
-    embedder = GatewayEmbedder(conn, cap_usd=args.cap_usd)
     stages["embed"] = embed_clauses(conn, embedder)
     conn.commit()
+    stages["patterns"] = build_all(conn, embedder, version=PATTERN_VERSION)
     stages["embedder_stats"] = dict(embedder.stats)
-    if build_patterns_offline.main(["--embedder", "gateway", "--version", str(PATTERN_VERSION)]) != 0:
-        raise RuntimeError("pattern build failed")
     stages["old_attributions"] = merge_old_attributions(conn, load_old_attributions(args.old_attributions))
     conn.commit()
     return stages
+
+
+@contextmanager
+def metered_run():
+    """Run inside spend.run with the Postgres ledger, so every http_attempt reserves against the monthly cap. Yields a factory
+    for the run's embedder; each pass gets its own, capped at cap_usd (default SPEND_CAP_USD)."""
+    from pipeline.models.embed_gateway import GatewayEmbedder
+
+    with spend.run("rebuild_graph", spend.Ledger.postgres(config.DATABASE_URL)):
+        yield lambda conn, cap_usd: GatewayEmbedder(conn, cap_usd=cap_usd)
 
 
 def default_run_id() -> str:
@@ -225,15 +235,16 @@ def main(argv: list[str] | None = None) -> int:
             return 0 if estimate["under_cap"] else 1
 
         report: dict[str, Any] = {"run_id": run_id, "snapshot_before": snapshot(conn)}
-        report["first_run"] = run_once(conn, args, run_id)
-        report["snapshot_after"] = snapshot(conn)
-        ok = True
-        if args.check_idempotent:
-            report["second_run"] = run_once(conn, args, run_id)
-            report["snapshot_after_second"] = snapshot(conn)
-            report["idempotency_diffs"] = diff_snapshots(report["snapshot_after"], report["snapshot_after_second"])
-            report["second_run_paid_calls"] = report["second_run"]["embedder_stats"]["paid_calls"]
-            ok = not report["idempotency_diffs"] and report["second_run_paid_calls"] == 0
+        with metered_run() as embedder_for:
+            report["first_run"] = run_once(conn, args, run_id, embedder_for(conn, args.cap_usd))
+            report["snapshot_after"] = snapshot(conn)
+            ok = True
+            if args.check_idempotent:
+                report["second_run"] = run_once(conn, args, run_id, embedder_for(conn, args.cap_usd))
+                report["snapshot_after_second"] = snapshot(conn)
+                report["idempotency_diffs"] = diff_snapshots(report["snapshot_after"], report["snapshot_after_second"])
+                report["second_run_paid_calls"] = report["second_run"]["embedder_stats"]["paid_calls"]
+                ok = not report["idempotency_diffs"] and report["second_run_paid_calls"] == 0
         report["pass"] = ok
 
     text = json.dumps(report, indent=2, default=str)

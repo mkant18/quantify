@@ -36,6 +36,24 @@ def test_fjc_prepare_rejects_missing_district_docket_and_exact_repeats():
     assert rejected == {"duplicate_docket_key": 1, "no_docket_number": 1, "no_district": 1}
 
 
+def test_fjc_repeated_key_keeps_the_latest_most_complete_snapshot_regardless_of_file_order():
+    key = ("1", "1:20-cv-0001", "NYSD", "190", "", "2020-01-02")
+    open_first = (*key, None, None, None)
+    closed = (*key, "2021-05-06", "13", "5")
+    closed_later_no_amount = (*key, "2022-01-01", "13", None)
+    closed_later_amount = (*key, "2022-01-01", "13", "9")
+    for order in ([open_first, closed], [closed, open_first]):
+        clean, rejected = fjc_idb.prepare(_fjc(order))
+        assert list(clean["termdate"]) == [date(2021, 5, 6)] and rejected == {"duplicate_docket_key": 1}
+    clean, _ = fjc_idb.prepare(_fjc([closed, closed_later_no_amount, closed_later_amount, open_first]))
+    assert list(clean["termdate"]) == [date(2022, 1, 1)] and list(clean["amtrec"]) == ["9"]
+    twin = (*key, "2021-05-06", "13", "5")
+    clean, _ = fjc_idb.prepare(_fjc([(*key, "2021-05-06", None, "5"), twin]))
+    assert list(clean["disp"]) == ["13"]
+    clean, _ = fjc_idb.prepare(_fjc([twin, twin]))
+    assert list(clean.index) == [0]
+
+
 def test_fjc_csv_read_keeps_rows_with_backslash_escaped_quotes(tmp_path):
     header = ",".join(["office", "docket_number", "district_id", "nature_of_suit", "nature_of_offense", "date_filed", "date_terminated",
                        "disposition", "amount_received", "extra"])
@@ -106,6 +124,15 @@ def test_alea_typed_untyped_and_duplicate_rows():
     assert rejected == {"no_sections": 1, "duplicate_clause": 1, "duplicate_group": 1}
 
 
+def test_alea_counts_clauses_dropped_from_rows_that_still_add_others():
+    rejected, partial = Counter(), Counter()
+    rows = [_alea_row("[1] Alpha.\n[2] Beta.", "g1", window_labels=[[], []]),
+            _alea_row("[1] Alpha.\n[2] Gamma.\n[3] Beta.", "g2", window_labels=[[], [], []])]
+    clauses = corpora.alea_clauses(rows, rejected, partial)
+    assert [c["text"] for c in clauses] == ["Alpha.", "Beta.", "Gamma."]
+    assert rejected == {} and partial == {"partial_duplicate_clause": 2}
+
+
 @pytest.mark.parametrize("heading,text,expected", [
     ("7. Governing Law", "This Agreement shall be governed by the laws of Delaware.", "Governing Law"),
     ("Section 9.2 Indemnification", "The Company shall indemnify the Purchaser.", "Indemnification"),
@@ -135,6 +162,15 @@ def test_asbca_recovers_docket_from_file_name_and_keeps_secondary_dockets_as_ali
     _, d = boards.build_row("asbca", {"file_name": "60300, 60302 Acme.pdf", "text": "t"})
     assert (d["docket"], d["aliases"]) == ("ASBCA 60300", ["ASBCA 60302"])
     assert boards.build_row("asbca", {"file_name": "Acme decision.pdf", "text": "t"}) is None
+
+
+def test_asbca_unreadable_pdf_is_pdf_error_not_empty_text(raw):
+    (raw / "asbca").mkdir()
+    (raw / "asbca" / "bad.pdf").write_bytes(b"not a pdf")
+    pd.DataFrame([{"file_name": "57817 Acme.pdf", "pdf": "bad.pdf", "text": ""}, {"file_name": "57667 Empty.pdf", "text": ""}]) \
+        .to_csv(raw / "asbca" / "metadata.csv", index=False)
+    r = boards.load_asbca(RecordingConn())
+    assert (r.raw_count, r.loaded_count, r.rejected_reasons) == (2, 0, {"empty_text": 1, "pdf_error": 1})
 
 
 def test_asbca_loader_rejects_empty_text_and_no_docket(raw):

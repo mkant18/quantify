@@ -65,6 +65,58 @@ def test_criminal_prosecution_captions(caption, expected):
     assert source.classify(**case(case_name=caption)) == expected
 
 
+def with_signals(phrase: str, times: int) -> str:
+    return CONTRACT_TEXT + " " + " ".join([phrase] * times)
+
+
+@pytest.mark.parametrize("phrase,times", [
+    ("The inmate sued the prison under 42 U.S.C. § 1983.", 6),
+    ("The Tax Court sustained the notice of deficiency.", 5),
+    ("They lived together and sought palimony after the divorce.", 4),
+    ("The defendant was convicted and sentenced; the indictment was proper.", 5),
+    ("The zoning board denied the land use variance.", 6),
+    ("She sued under Title VII for a hostile work environment.", 5),
+    ("The riparian water rights were disputed.", 4),
+    ("The ERISA plan administrator denied the claim.", 5),
+])
+def test_a_non_contract_domain_that_dominates_the_whole_opinion_is_excluded(phrase, times):
+    assert source.classify(**case(text=with_signals(phrase, times))) == "filtered_non_contract"
+
+
+def test_a_domain_mentioned_alongside_a_contract_dispute_is_kept():
+    breaches = " ".join(["The buyer breached the contract."] * 6)
+    assert source.classify(**case(text=with_signals("The ERISA plan administrator denied the claim.", 5) + " " + breaches)) is None
+    assert source.classify(**case(text=with_signals("The ERISA plan administrator denied the claim.", 1))) is None
+
+
+def test_domain_hits_must_be_dense_not_just_numerous_in_a_long_opinion():
+    long_contract = CONTRACT_TEXT + (" The parties performed." * 4000) + " The inmate sued." * 5
+    assert source.classify(**case(text=long_contract)) is None
+
+
+@pytest.mark.parametrize("caption,text,expected", [
+    ("United States v. Vederman", CONTRACT_TEXT, "filtered_non_contract"),
+    ("Perry v. State", CONTRACT_TEXT, "filtered_non_contract"),
+    ("Smith v. Commonwealth", CONTRACT_TEXT, "filtered_non_contract"),
+    ("Hayutin v. Commissioner", CONTRACT_TEXT, "filtered_non_contract"),
+    ("United States v. EER Systems Corp.", CONTRACT_TEXT + " Contract Disputes Act; the contracting officer denied the claim.", None),
+    ("Acme v. State", CONTRACT_TEXT + " The Tucker Act and the Miller Act apply to this government contract.", None),
+    ("Acme v. State Farm", CONTRACT_TEXT, None),
+])
+def test_criminal_and_tax_captions_need_strong_contract_evidence(caption, text, expected):
+    assert source.classify(**case(case_name=caption, text=text)) == expected
+
+
+def test_restat_rewrites_the_stats_with_the_stricter_filter(tmp_path):
+    kept = {**raw_record(1), "text": CONTRACT_TEXT}
+    dropped = {**raw_record(2), "text": with_signals("The inmate sued the prison under 42 U.S.C. § 1983.", 6)}
+    (tmp_path / "part-00000.jsonl").write_text("\n".join(json.dumps(r) for r in (kept, dropped)) + "\n", encoding="utf-8")
+    (tmp_path / "part-00000.stats.json").write_text(json.dumps({"shard": "part-00000", "scanned": 9, "kept": 2, "non_us": 7}), encoding="utf-8")
+    (stats,) = source.restat(tmp_path)
+    assert stats == {"shard": "part-00000", "scanned": 9, "kept": 1, "non_us": 7, "kept_at_pull": 2, "refiltered": {"prison": 1}}
+    assert source.restat(tmp_path) == [stats]
+
+
 def test_opinion_text_joins_non_empty_opinions_in_order():
     opinions = [{"opinion_text": " lead "}, {"opinion_text": None}, {"opinion_text": ""}, {"opinion_text": "dissent"}]
     assert source.opinion_text(opinions) == "lead\n\ndissent"
@@ -100,15 +152,15 @@ def test_filter_shard_writes_kept_cases_with_provenance_and_counts_the_rest(tmp_
     assert json.loads((tmp_path / "part-00007.stats.json").read_text(encoding="utf-8")) == stats
 
 
-def raw(case_id, **over):
+def raw_record(case_id, **over):
     return {"shard": "part-00000", "id": case_id, "court": "Ninth Circuit", "court_type": "F", "date_filed": "1999-05-06",
             "url": f"https://www.courtlistener.com/opinion/{case_id}/x/", "case_name": "Acme v. Beta",
             "nature_of_suit": None, "text": CONTRACT_TEXT + f" Case {case_id}.", **over}
 
 
 def test_loader_rows_and_rejection_reasons():
-    records = [raw(1), raw(2, court_type="TRS"), raw(3, text=""), raw(4, text="Nothing relevant."), raw(1),
-               raw(5, text=raw(1)["text"])]
+    records = [raw_record(1), raw_record(2, court_type="TRS"), raw_record(3, text=""), raw_record(4, text="Nothing relevant."), raw_record(1),
+               raw_record(5, text=raw_record(1)["text"])]
     rows, rejected = loader.build_rows(records)
     assert [r["docket"] for r in rows] == ["cold:1"]
     assert rows[0]["forum"] == "COLD:Ninth Circuit" and str(rows[0]["filed_date"]) == "1999-05-06"
@@ -126,7 +178,7 @@ class FakeConn:
 
 def test_load_accounts_for_every_raw_record(tmp_path, monkeypatch):
     monkeypatch.setattr(loader.config, "raw_dir", lambda name: tmp_path)
-    records = [raw(1), raw(2), raw(3, court_type="I"), raw(2)]
+    records = [raw_record(1), raw_record(2), raw_record(3, court_type="I"), raw_record(2)]
     (tmp_path / "part-00000.jsonl").write_text("\n".join(json.dumps(r) for r in records) + "\n", encoding="utf-8")
     conn = FakeConn()
     result = loader.load(conn)

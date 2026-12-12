@@ -171,7 +171,9 @@ def patch_main(monkeypatch, *, runs, snaps, tmp_path):
     """Replace the DB and the pipeline stages; snaps is the sequence of snapshots main() will see."""
     monkeypatch.setattr("pipeline.db.connect", lambda *a, **k: Ctx(SimpleNamespace(commit=lambda: None)))
     stages = iter(runs)
-    monkeypatch.setattr(rb, "run_once", lambda conn, args, run_id: next(stages))
+    monkeypatch.setattr(rb, "run_once", lambda conn, args, run_id, embedder: next(stages))
+    monkeypatch.setattr(rb.spend.Ledger, "postgres", classmethod(lambda cls, dsn: None))
+    monkeypatch.setattr("pipeline.models.embed_gateway.GatewayEmbedder", lambda conn, cap_usd=None: SimpleNamespace(stats={}))
     snapshots = iter(snaps)
     monkeypatch.setattr(rb, "snapshot", lambda conn: next(snapshots))
     return tmp_path / "report.json"
@@ -206,8 +208,27 @@ def test_dry_run_cost_delegates_to_embed_gateway_and_runs_no_pipeline(monkeypatc
     monkeypatch.setattr("pipeline.ingest.migrate.migrate", lambda conn: [])
     estimate = {"clauses": 3, "uncached": 3, "tokens": 30, "usd": 0.0, "batches": 1, "cap_usd": 1.0, "under_cap": True}
     monkeypatch.setitem(sys.modules, "pipeline.models.embed_gateway", SimpleNamespace(dry_run_cost=lambda conn: estimate))
-    monkeypatch.setattr(rb, "run_once", lambda *a: pytest.fail("dry-run-cost must not run the pipeline"))
+    monkeypatch.setattr(rb, "run_once", lambda *a, **k: pytest.fail("dry-run-cost must not run the pipeline"))
     assert rb.main(["--dry-run-cost"]) == 0
     assert json.loads(capsys.readouterr().out) == estimate
     monkeypatch.setitem(sys.modules, "pipeline.models.embed_gateway", SimpleNamespace(dry_run_cost=lambda conn: {**estimate, "under_cap": False}))
     assert rb.main(["--dry-run-cost"]) == 1
+
+
+def test_every_pass_runs_inside_one_spend_run_with_a_fresh_capped_embedder_per_pass(monkeypatch, tmp_path):
+    seen, built = [], []
+    monkeypatch.setattr("pipeline.db.connect", lambda *a, **k: Ctx(SimpleNamespace(commit=lambda: None)))
+    monkeypatch.setattr(rb.spend.Ledger, "postgres", classmethod(lambda cls, dsn: "ledger"))
+    monkeypatch.setattr("pipeline.models.embed_gateway.GatewayEmbedder",
+                        lambda conn, cap_usd=None: built.append(cap_usd) or SimpleNamespace(stats={"paid_calls": 0}))
+
+    def run_once(conn, args, run_id, embedder):
+        seen.append((rb.spend._RUN.get(), embedder))
+        return stage(0)
+
+    monkeypatch.setattr(rb, "run_once", run_once)
+    monkeypatch.setattr(rb, "snapshot", lambda conn: SNAP)
+    assert rb.main(["--check-idempotent", "--cap-usd", "2.5", "--run-id", "r", "--report", str(tmp_path / "r.json")]) == 0
+    assert built == [2.5, 2.5] and len(seen) == 2
+    assert all(run is not None and run.ledger == "ledger" for run, _ in seen)
+    assert seen[0][1] is not seen[1][1]

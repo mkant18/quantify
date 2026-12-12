@@ -22,33 +22,39 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from pipeline import config
-from pipeline.ingest.sources.legalbench_rag import QUARANTINED_SUBCORPORA
+from pipeline.ingest.sources.legalbench_rag import CLEAN_SUBCORPORA
 from pipeline.verify.graph_invariants import _norm, audit_tune_leakage
 
 
 def _is_commercial(row: dict) -> bool:
-    return row.get("subcorpus") not in QUARANTINED_SUBCORPORA and "NC" not in str(row.get("licence") or "").upper()
+    """Only explicitly allowlisted CC BY sub-corpora pass; a missing or unknown subcorpus is not commercial."""
+    return row.get("subcorpus") in CLEAN_SUBCORPORA and "NC" not in str(row.get("licence") or "").upper()
 
 
-def _collect_legalbench_rag() -> list[dict]:
+def _collect_legalbench_rag() -> tuple[list[dict], int]:
+    """Commercial LegalBench-RAG queries, and the number of rows dropped as non-commercial or unlabelled."""
     p = config.RAW_DIR / "legalbench_rag" / "legalbench_rag_clean.jsonl"
     if not p.exists():
-        return []
-    out = []
+        return [], 0
+    out, dropped = [], 0
     for line in p.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
         r = json.loads(line)
         q = str(r.get("query") or "").strip()
-        if q and _is_commercial(r):
-            out.append({
-                "source": "legalbench_rag",
-                "subcorpus": r.get("subcorpus", "cuad"),
-                "licence": r.get("licence", "CC-BY-4.0"),
-                "task": "clause_retrieval",
-                "text": q,
-            })
-    return out
+        if not q:
+            continue
+        if not _is_commercial(r):
+            dropped += 1
+            continue
+        out.append({
+            "source": "legalbench_rag",
+            "subcorpus": r["subcorpus"],
+            "licence": r.get("licence", "CC-BY-4.0"),
+            "task": "clause_retrieval",
+            "text": q,
+        })
+    return out, dropped
 
 
 def _collect_maud(max_rows: int = 4000) -> list[dict]:
@@ -102,7 +108,8 @@ def _collect_mleb() -> list[dict]:
 def build_package(out_dir: Path | None = None) -> dict:
     dest = out_dir or (config.DATA_DIR / "derived" / "tune_only")
     dest.mkdir(parents=True, exist_ok=True)
-    raw_items = _collect_legalbench_rag() + _collect_maud() + _collect_mleb()
+    legalbench, legalbench_dropped = _collect_legalbench_rag()
+    raw_items = legalbench + _collect_maud() + _collect_mleb()
 
     # Exact SHA-256 deduplication across overlapping sources (e.g., LegalBench-RAG CUAD vs MAUD)
     seen: set[str] = set()
@@ -134,6 +141,7 @@ def build_package(out_dir: Path | None = None) -> dict:
         "corpus_path": str(corpus_path),
         "raw_total": len(raw_items),
         "dedup_dropped": dup_dropped,
+        "legalbench_rag_dropped_noncommercial": legalbench_dropped,
         "packaged_total": len(deduped),
         "by_source": by_source,
         "leakage_audit": audit,

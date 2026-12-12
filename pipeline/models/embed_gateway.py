@@ -24,7 +24,7 @@ import numpy as np
 from pgvector.psycopg import register_vector
 
 from pipeline import spend
-from pipeline.link.patterns import NON_US_SOURCE_KINDS, normalise
+from pipeline.link.patterns import normalise, us_source_kinds
 from pipeline.models.embed import _HTTP_REASONS, ProviderRequestError, _ordered_vectors, _unit
 from pipeline.models.interfaces import BackendUnavailable
 
@@ -36,8 +36,6 @@ PROVIDER = "vercel-ai-gateway"
 TIMEOUT_S = 60.0
 CHUNK_ROWS = 1024
 TOKEN_ENV_NAMES = ("AI_GATEWAY_API_KEY", "VERCEL_API_GATEWAY_KEY", "VERCEL_OIDC_TOKEN")
-# Corpora outside Scope b+: untyped corpus rows add no pilot signal, and these hold no US corporate clauses.
-OUT_OF_SCOPE_KINDS = ("acord", "icat", *NON_US_SOURCE_KINDS)
 
 
 def estimate_tokens(text: str) -> int:
@@ -109,6 +107,8 @@ class GatewayEmbedder:
 
     def _request(self, batch: list[str]) -> tuple[list[np.ndarray], int, float]:
         projected = sum(estimate_tokens(t) for t in batch)
+        if self.stats["usd"] >= self.cap_usd:
+            raise spend.AdmissionClosed(f"embedding cap ${self.cap_usd:.2f} reached: settled cost ${self.stats['usd']:.4f}")
         if self.stats["usd"] + _usd(projected) > self.cap_usd:
             raise spend.AdmissionClosed(
                 f"embedding cap ${self.cap_usd:.2f} would be exceeded: ${self.stats['usd']:.4f} spent, "
@@ -167,14 +167,15 @@ class GatewayEmbedder:
 
 
 def scope_b_plus_query() -> str:
-    """(id, text, text_hash) of the clause_instance rows in Scope b+: every clause of a non-corpus contract from a US source,
-    plus ALEA clauses that carry a canonical clause_type. Untyped ALEA, ACORD, ICAT, UK and Swiss rows are out."""
-    kinds = ", ".join(f"'{k}'" for k in OUT_OF_SCOPE_KINDS)
+    """(id, text, text_hash) of the clause_instance rows in Scope b+: every clause of a non-corpus contract from an allowlisted
+    US source kind (`patterns.us_source_kinds`), plus ALEA clauses that carry a canonical clause_type. A source kind that is not
+    on the allowlist (UK, Swiss, ICAT, anything new) is out, as are untyped ALEA rows and the ACORD corpus."""
+    kinds = ", ".join(f"'{k}'" for k in us_source_kinds())
     return f"""SELECT ci.id, ci.text, ci.text_hash
                FROM clause_instance ci
                JOIN contract c ON c.id = ci.contract_id
                JOIN source s ON s.id = c.source_id
-               WHERE ci.text IS NOT NULL AND btrim(ci.text) <> '' AND s.kind NOT IN ({kinds})
+               WHERE ci.text IS NOT NULL AND btrim(ci.text) <> '' AND s.kind IN ({kinds})
                  AND (NOT c.is_corpus OR (s.kind = 'alea' AND ci.clause_type IS NOT NULL))"""
 
 

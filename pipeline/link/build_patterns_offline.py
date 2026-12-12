@@ -92,41 +92,21 @@ def seed_synthetic_estimates(conn, *, version: int = 1, model_run: str = "SYNTHE
     return estimates.write(conn, flags, version, model_run)
 
 
-def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--version", type=int, default=1)
-    ap.add_argument("--threshold", type=float, default=0.50)
-    ap.add_argument("--min-size", type=int, default=3)
-    ap.add_argument("--embedder", choices=["gateway"], default="gateway", help="the hosted embedder is the only one that may write")
-    ap.add_argument("--min-disputes", type=int, default=3, help="a type needs this many US disputes with an attributed clause")
-    ap.add_argument("--min-contracts", type=int, default=5, help="and this many full contracts that carry it")
-    ap.add_argument("--reembed", action="store_true", help="clear existing embeddings on target types before embedding")
-    args = ap.parse_args(argv)
-
-    with connect() as conn:
-        emb = GatewayEmbedder(conn)
-        types = patterns.select_types(conn, min_disputes=args.min_disputes, min_contracts=args.min_contracts)
-
-        if args.reembed:
-            conn.execute("UPDATE clause_instance SET embedding = NULL, embed_model = NULL WHERE clause_type = ANY(%s)", (types,))
-            conn.commit()
-
-        conn.execute("DELETE FROM pattern_denominator WHERE pattern_version = %s", (args.version,))
-        conn.execute("DELETE FROM estimate WHERE pattern_version = %s", (args.version,))
-        conn.commit()
-
-        pat_summary = {}
-        for ctype in types:
-            part = patterns.build(conn, emb, [ctype], args.threshold, args.version, min_size=args.min_size)
-            pat_summary.update(part)
-            conn.commit()
-        est_count = seed_synthetic_estimates(conn, version=args.version)
-        denom_rows = compute_denominators(conn, version=args.version)
-        conn.commit()
-
-    print(json.dumps({
-        "embedder": emb.name,
-        "embedder_stats": emb.stats,
+def build_all(conn, embedder, *, version: int = 1, threshold: float = 0.50, min_size: int = 3, min_disputes: int = 3,
+              min_contracts: int = 5, reembed: bool = False) -> dict:
+    """Select the two-sided types, rebuild every pattern of `version` with the given embedder, then write the placeholder
+    estimates and the real denominators. The embedder is the caller's: its cap and paid-call count are shared with every other
+    stage that uses it."""
+    types = patterns.select_types(conn, min_disputes=min_disputes, min_contracts=min_contracts)
+    if reembed:
+        conn.execute("UPDATE clause_instance SET embedding = NULL, embed_model = NULL WHERE clause_type = ANY(%s)", (types,))
+    pat_summary = patterns.build(conn, embedder, types, threshold, version, min_size=min_size)
+    conn.commit()
+    est_count = seed_synthetic_estimates(conn, version=version)
+    denom_rows = compute_denominators(conn, version=version)
+    conn.commit()
+    return {
+        "embedder": embedder.name,
         "types_clustered": len(types),
         "patterns_built": sum(v["patterns"] for v in pat_summary.values()),
         "estimates_written": est_count,
@@ -135,7 +115,35 @@ def main(argv: list[str] | None = None) -> int:
         "sum_disputed_contracts": sum(r["disputed_contracts"] for r in denom_rows),
         "sum_undisputed_contracts": sum(r["undisputed_contracts"] for r in denom_rows),
         "sum_total_observed_contracts": sum(r["total_observed_contracts"] for r in denom_rows),
-    }, indent=2))
+    }
+
+
+def main(argv: list[str] | None = None, *, conn=None, embedder=None) -> int:
+    """CLI entry. A caller that already holds a connection and a capped embedder passes both; the CLI otherwise builds one
+    embedder capped at --cap-usd (default SPEND_CAP_USD)."""
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--version", type=int, default=1)
+    ap.add_argument("--threshold", type=float, default=0.50)
+    ap.add_argument("--min-size", type=int, default=3)
+    ap.add_argument("--embedder", choices=["gateway"], default="gateway", help="the hosted embedder is the only one that may write")
+    ap.add_argument("--min-disputes", type=int, default=3, help="a type needs this many US disputes with an attributed clause")
+    ap.add_argument("--min-contracts", type=int, default=5, help="and this many full contracts that carry it")
+    ap.add_argument("--cap-usd", type=float, default=None, help="embedding spend cap (default: SPEND_CAP_USD)")
+    ap.add_argument("--reembed", action="store_true", help="clear existing embeddings on target types before embedding")
+    args = ap.parse_args(argv)
+
+    def run(c) -> dict:
+        emb = embedder or GatewayEmbedder(c, cap_usd=args.cap_usd)
+        out = build_all(c, emb, version=args.version, threshold=args.threshold, min_size=args.min_size,
+                        min_disputes=args.min_disputes, min_contracts=args.min_contracts, reembed=args.reembed)
+        return {**out, "embedder_stats": dict(emb.stats)}
+
+    if conn is None:
+        with connect() as c:
+            summary = run(c)
+    else:
+        summary = run(conn)
+    print(json.dumps(summary, indent=2))
     return 0
 
 

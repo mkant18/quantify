@@ -23,12 +23,16 @@ from pipeline.ingest.loaders.common import text_hash, upsert_clauses, upsert_con
 # What a quotation is introduced as: the instrument noun nearest the opening mark must be a contract document, not a
 # speaker (letter, testimony, an earlier opinion) or a legal authority.
 INSTRUMENT_RE = re.compile(
-    r"\b(?:clauses?|sections?|articles?|paragraphs?|provisions?|agreements?|contracts?|subcontracts?|leases?|indentures?|"
-    r"specifications?|solicitations?|schedules?|exhibits?|addend(?:um|a)|amendments?|modifications?|warrant(?:y|ies)|"
-    r"policy|licen[sc]es?|terms?|conditions?|CLINs?|PWS|SOW|bylaws|charter|covenants?|dfars?|far)\b"
-    r"|\b(?:52|252)\.\d{3}-\d{1,4}\b",
+    r"\b(?:the|this|that|its|their|such|said|his|her|[A-Za-z]+[’']s)\s+(?:[\w-]+\s+){0,3}"
+    r"(?:contracts?|agreements?|subcontracts?|leases?|indentures?|polic(?:y|ies)|clauses?|provisions?|warrant(?:y|ies)|"
+    r"task\s+orders?|modifications?|specifications?|solicitation|purchase\s+orders?|terms|covenants?|bylaws|charter|"
+    r"licen[sc]es?|addend(?:um|a)|amendments?|exhibits?|schedules?|PWS|SOW|CLINs?)\b"
+    r"|\b(?:sections?|articles?|paragraphs?|clauses?|subparagraphs?)\s+[\w.()-]+(?:\s+of\b|\s+(?:provides?|states?|reads?)\b)"
+    r"|\b(?:dfars?|far)\s+(?:clause\s+)?\d|\b(?:52|252)\.\d{3}-\d{1,4}\b",
     re.I,
 )
+# A quotation that comes from a named decision ("In Winstar, for example, ...") is not this dispute's contract
+OTHER_CASE_INTRO_RE = re.compile(r"\b(?:In|in|See|see)\s+(?!(?:Section|Article|Paragraph|Exhibit|Schedule|Clause|Addendum)\b)[A-Z][\w.&-]*(?:\s+[A-Z][\w.&-]*)*,")
 # Introducing words that must close the sentence tail for an inline quotation to read as contract text
 INTRODUCER_RE = re.compile(
     r"(?:must|shall|explain(?:s|ed)|grant(?:s|ed)|gives?|allow(?:s|ed)|reserv(?:es|ed)|call(?:s|ed)\s+for|provid(?:es|ed|ing)|stat(?:es|ed|ing)|reads?|say|says|requir(?:es|ed|ing)|specif(?:ies|ied|ying)|defin(?:es|ed)|"
@@ -40,7 +44,7 @@ INTRODUCER_RE = re.compile(
 DOCUMENT_SPEAKER_RE = re.compile(
     r"\b(?:e-?mails?|letters?|correspondence|testif\w+|testimony|memorand\w+|memo|complaint|brief|petition|counsel|court|"
     r"opinion|witness|declaration|affidavit|invoice|manual|handbook|wrote|said|found|notified|informed|paraphras\w+|"
-    r"stating|noting|alleging|asserting|arguing|explaining|Commission|Board)\b",
+    r"stating|noting|alleging|asserting|arguing|explaining|argu\w+|contend\w+|assert\w+|alleg\w+|maintain\w*|urg(?:es|ed)|Commission|Board)\b",
     re.I,
 )
 STATUTE_RE = re.compile(r"\bstatutes?\b|U\.S\.C|C\.F\.R", re.I)
@@ -58,7 +62,7 @@ CASE_CITE_RE = re.compile(
     r"\((?:Fed\.\s?Cir|Ct\.\s?Cl|[A-Z][a-z]+\.\s?\d{4})|\bASBCA\s+No|\bWL\b|\bslip\s+op\b|\bA\.?D\.?\dd\b|\bN\.Y\.\dd\b|\(D\.\s?[A-Z][a-z]+\.|\bat\s+\*\d"
 )
 AUTHORITY_RE = re.compile(
-    r"\b(?:FAR|DFARS)\s+(?!52\.|252\.)\d|U\.S\.C|C\.F\.R|§|\b(?:Code|Annotated|Act|Rules?|Restatement)\b|\b(?:[Ss]tatutes?|regulations?|Regulations|Fed\.\s?Reg\.|Title\s+\d+)\b|\b(?:FAR|DFARS)\s+(?:Subpart|Part)\b|\bthe\s+FAR\s+(?!clause|52\.)"
+    r"\b(?:FAR|DFARS)\s+(?!52\.|252\.)\d|U\.S\.C|C\.F\.R|§|\b(?:Code|Annotated|Act|Rules?|Restatement|U\.?C\.?C\.?|FAA)\b|\b(?:model|sample|suggested|standard\s+form)\s+(?:clause|language|provision)|\bguide(?:lines?|book)?\b|\b(?:[Ss]tatutes?|regulations?|Regulations|Fed\.\s?Reg\.|Title\s+\d+)\b|\b(?:FAR|DFARS)\s+(?:Subpart|Part)\b|\bthe\s+FAR\s+(?!clause|52\.)"
 )
 # Words that make a quotation read as contract language rather than description
 CONTRACT_LANGUAGE_RE = re.compile(
@@ -91,6 +95,7 @@ NARRATIVE_RE = re.compile(
     r"we\s+(?:find|found|conclude|hold|held|agree|disagree|note|reject|decline)|"
     r"(?:argues?|argued|contends?|contended|asserts?|asserted|alleges?|alleged)\b)",
 )
+ORDER_TEXT_RE = re.compile(r"\b(?:AFFIRMED|REMANDED|REVERSED|VACATED)\b|IT\s+IS\s+(?:HEREBY\s+)?ORDERED|petition\s+for\s+(?:panel\s+)?rehearing")
 EVENT_DATE_RE = re.compile(
     r"\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|"
     r"Dec(?:ember)?)\.?\s+\d{1,2},\s+\d{4}\b|\b\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|"
@@ -108,25 +113,34 @@ CITATION_AFTER_RE = re.compile(
 
 # Canonical clause-type classifiers (ordered most-specific first)
 CLAUSE_TYPE_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
-    ("Uncapped Liability", re.compile(r"\b(?:nothing\s+in\s+this\s+agreement\s+shall\s+limit|shall\s+not\s+(?:limit|apply\s+to)|uncapped|unlimited\s+liability|gross\s+negligence|willful\s+misconduct)\b", re.I)),
-    ("Cap On Liability", re.compile(r"\b(?:limitation\s+of\s+liability|in\s+no\s+event\s+shall|aggregate\s+liability|shall\s+not\s+exceed|consequential\s+damages|haftungsbeschränkung|limited\s+to\s+the\s+(?:fees|amount|price))\b", re.I)),
+    ("Disputes", re.compile(r"\b(?:disputes\s+clause|(?:any\s+)?disputes?\s+concerning\s+a\s+question\s+of\s+fact|contract\s+disputes\s+act|(?:claims?|disputes?)\s+arising\s+(?:under|from|out\s+of)\s+(?:or\s+relating\s+to\s+)?th(?:is|e)\s+contract|contracting\s+officer['’]?s?\s+(?:final\s+)?decision\s+(?:shall|is)\s+final|reduce\s+his/her\s+decision\s+to\s+writing|pending\s+final\s+resolution\s+of\s+(?:a|any)\s+request\s+for\s+relief)\b", re.I)),
+    ("Non-Compete", re.compile(r"\b(?:non-?compet\w*|restrictive\s+covenant|covenant\s+not\s+to\s+(?:compete|solicit)|non-?solicit\w*|(?:shall|will|agrees?)\s+not[^.]{0,120}\bcompet(?:e|ing)\b|not\s+(?:directly\s+or\s+indirectly\s+)?engage\s+in\s+any\s+competing|konkurrenzverbot)\b", re.I)),
+    ("Arbitration", re.compile(r"\b(?:agree\w*\s+to\s+arbitrat\w*|(?:settled|resolved|decided|determined|submitted)\s+(?:\w+\s+){0,3}(?:by|to)\s+(?:binding\s+)?arbitrat\w*|arbitration\s+(?:clause|agreement|provision)|american\s+arbitration|icc\s+rules|binding\s+arbitration|arbitrators?)\b", re.I)),
+    ("Governing Law", re.compile(r"\b(?:governed\s+by\s+(?:the\s+)?laws?\s+of|choice\s+of\s+law|jurisdiction\s+and\s+venue|exclusive\s+jurisdiction|gerichtsstand)\b", re.I)),
+    ("Changes", re.compile(r"\b(?:changes\s+clause|make\s+changes\s+within\s+the\s+general\s+scope|by\s+written\s+order[^.]{0,80}changes?|constructive\s+change)\b", re.I)),
+    ("Default", re.compile(r"\b(?:default\s+clause|events?\s+of\s+default|terminat\w*(?:\s+\w+){0,4}\s+for\s+default|fails?\s+(?:in\s+any\s+respect\s+)?to\s+(?:make\s+delivery|perform\s+the\s+services|deliver|prosecute)|show[-\s]cause\s+notice|cure\s+notice)\b", re.I)),
+    ("Termination For Convenience", re.compile(r"\b(?:reserves\s+the\s+right\s+to\s+terminate|for\s+its\s+sole\s+convenience|terminat\w*(?:\s+\w+){0,4}\s+(?:for\s+(?:the\s+)?convenience|without\s+cause|at\s+any\s+time)|kündigung|résiliation)\b", re.I)),
     ("Liquidated Damages", re.compile(r"\b(?:liquidated\s+damages|not\s+as\s+a\s+penalty|pre-?estimate\s+of\s+damages|konventionalstrafe|clause\s+pénale)\b", re.I)),
-    ("Default", re.compile(r"\b(?:default\s+clause|terminat\w*(?:\s+\w+){0,4}\s+for\s+default|fails?\s+to\s+(?:make\s+delivery|perform\s+the\s+services|deliver)|show[-\s]cause\s+notice|cure\s+notice)\b", re.I)),
-    ("Termination For Convenience", re.compile(r"\b(?:terminat\w*(?:\s+\w+){0,4}\s+(?:for\s+(?:the\s+)?convenience|without\s+cause|at\s+any\s+time)|kündigung|résiliation)\b", re.I)),
-    ("Non-Compete", re.compile(r"\b(?:non-?compet\w*|not\s+(?:directly\s+or\s+indirectly\s+)?engage\s+in\s+any\s+competing|covenant\s+not\s+to\s+compete|konkurrenzverbot)\b", re.I)),
-    ("Exclusivity", re.compile(r"\b(?:exclusiv(?:e|ity)|sole\s+(?:supplier|distributor|provider|remedy)|purchase\s+exclusively)\b", re.I)),
-    ("Change Of Control", re.compile(r"\b(?:change\s+(?:of|in)\s+control|merger|consolidation|acquisition\s+of\s+(?:substantially\s+all|voting))\b", re.I)),
+    ("Force Majeure", re.compile(r"\b(?:force\s+majeure|act\s+of\s+god|beyond\s+(?:the\s+)?reasonable\s+control|excusable\s+delay)\b", re.I)),
+    ("Exclusivity", re.compile(r"\b(?:exclusivity|exclusive\s+(?:right|license|dealer|supplier|distributor|remedy)|sole\s+(?:supplier|distributor|provider|remedy)|purchase\s+exclusively)\b", re.I)),
+    ("Anti-Assignment", re.compile(r"\b(?:assign(?:ment|able)?\b[^.]{0,80}\bwritten\s+consent|anti-?assignment|may\s+not\s+assign|novat\w*)\b", re.I)),
+    ("Confidentiality", re.compile(r"\b(?:confidential(?:ity)?|non-?disclosure|proprietary\s+information|trade\s+secret)\b", re.I)),
+    ("Change Of Control", re.compile(r"\b(?:change\s+(?:of|in)\s+control|acquisition\s+of\s+(?:substantially\s+all|voting))\b", re.I)),
+    ("Cap On Liability", re.compile(r"\b(?:limitation\s+(?:of|on)\s+liability|in\s+no\s+event[^.]{0,80}\b(?:liable|liability)|aggregate\s+liability|(?:liab\w+|damages)[^.]{0,80}shall\s+not\s+exceed|shall\s+not\s+exceed[^.]{0,80}(?:liab\w+|damages)|(?:total|aggregate|maximum)\s+\w+(?:\(s\))?[^.]{0,60}shall\s+not\s+exceed|(?:no|not\s+be)\s+liab\w+[^.]{0,40}(?:indirect|special|consequential|incidental)|consequential\s+damages|haftungsbeschränkung|limited\s+to\s+the\s+(?:fees|amount|price))\b", re.I)),
+    ("Uncapped Liability", re.compile(r"\b(?:nothing\s+in\s+this\s+agreement\s+shall\s+limit|uncapped|unlimited\s+liability|gross\s+negligence|willful\s+misconduct)\b", re.I)),
     ("Indemnification", re.compile(r"\b(?:indemnif\w*|hold\s+harmless|defend\s+and\s+indemnify|reimburse\w*\s+(?:counsel|attorney|legal)\s+fees)\b", re.I)),
     ("Best Efforts", re.compile(r"\b(?:best\s+efforts|commercially\s+reasonable\s+efforts|reasonable\s+best\s+efforts|good\s+faith\s+efforts)\b", re.I)),
-    ("Force Majeure", re.compile(r"\b(?:force\s+majeure|act\s+of\s+god|beyond\s+(?:the\s+)?reasonable\s+control|excusable\s+delay|unforeseeable)\b", re.I)),
-    ("Warranty", re.compile(r"\b(?:warrant(?:y|ies|s)|merchantab\w*|fitness\s+for\s+a\s+particular\s+purpose|as[-\s]is|defect\w*\s+workmanship)\b", re.I)),
-    ("Arbitration", re.compile(r"\b(?:arbitrat\w*|dispute\s+resolution|american\s+arbitration|icc\s+rules|binding\s+arbitration)\b", re.I)),
-    ("Governing Law", re.compile(r"\b(?:governed\s+by\s+(?:the\s+)?laws?\s+of|choice\s+of\s+law|jurisdiction\s+and\s+venue|exclusive\s+jurisdiction|gerichtsstand)\b", re.I)),
-    ("Confidentiality", re.compile(r"\b(?:confidential(?:ity)?|non-?disclosure|proprietary\s+information|trade\s+secret)\b", re.I)),
-    ("Anti-Assignment", re.compile(r"\b(?:assign(?:ment|able)?\s+(?:without\s+)?(?:prior\s+)?written\s+consent|anti-?assignment|may\s+not\s+assign|novat\w*)\b", re.I)),
-    ("Disputes", re.compile(r"\b(?:disputes\s+clause|contract\s+disputes\s+act|(?:claims?|disputes?)\s+arising\s+(?:under|from|out\s+of)\s+(?:or\s+relating\s+to\s+)?th(?:is|e)\s+contract|contracting\s+officer['’]?s?\s+(?:final\s+)?decision\s+(?:shall|is)\s+final|pending\s+final\s+resolution\s+of\s+(?:a|any)\s+request\s+for\s+relief)\b", re.I)),
-    ("Changes", re.compile(r"\b(?:changes\s+clause|make\s+changes\s+within\s+the\s+general\s+scope|by\s+written\s+order[^.]{0,80}changes?|change\s+order|constructive\s+change)\b", re.I)),
-    ("Payment Terms", re.compile(r"\b(?:equitable\s+adjustment|contract\s+price|invoice|net\s+\d+|payment\s+within|schadenersatz|kaufpreis|vergütung)\b", re.I)),
+    ("Warranty", re.compile(r"\b(?:makes?\s+no\s+warrant\w*|(?:express|implied|limited|full)\s+warrant\w*|warrants?\s+(?:that|to)\b|warranty\s+(?:of|for|against|period|clause|provision)|parts\s+and\s+labor\s+warranty|(?:this|the)\s+warranty\s+shall|merchantab\w*|fitness\s+for\s+a\s+particular\s+purpose)\b", re.I)),
+    ("Payment Terms", re.compile(r"\b(?:payment\s+(?:within|shall\s+be\s+made|will\s+be\s+made)|(?:submit\w*|prepare\w*|verify\w*)\W+(?:\w+\W+){0,3}invoices?|net\s+\d+\s+days|progress\s+payments?|prompt\s+payment|schadenersatz|kaufpreis|vergütung)\b", re.I)),
+)
+
+
+# Vocabulary that marks a quotation as clause text even when no rule above names its type; such a quote stays unlabelled.
+CLAUSE_SUBJECT_RE = re.compile(
+    r"\b(?:arbitrat\w*|dispute\s+resolution|change\s+order|contract\s+price|invoice\w*|equitable\s+adjustment|merger|consolidation|"
+    r"exclusiv\w*|warrant\w*|unforeseeable|as[-\s]is|shall\s+not\s+apply\s+to|prior\s+to\s+the\s+date\s+of\s+termination|"
+    r"confidential\w*)\b",
+    re.I,
 )
 
 
@@ -146,6 +160,7 @@ FAR_CLAUSE_TYPES: dict[str, str] = {
     "52.232-1": "Payment Terms",
     "52.232-25": "Payment Terms",
 }
+FAR_CONTEXT_CHARS = 120
 FAR_CITE_RE = re.compile(r"\b((?:52|252)\.\d{3}-\d{1,4})\b")
 
 # Outcomes are read only from the dispositive part of a decision (see dispositive_text).
@@ -197,7 +212,7 @@ _AMOUNT_SCALE = {"thousand": 1e3, "million": 1e6, "billion": 1e9}
 
 @dataclass(frozen=True, slots=True)
 class ExtractedClause:
-    clause_type: str
+    clause_type: str | None
     quote: str
     start: int
     end: int
@@ -210,18 +225,9 @@ def _far_clause_type(text: str) -> str | None:
 
 
 def classify_quote(quote: str, context: str = "") -> str | None:
-    if label := _far_clause_type(quote):
+    if label := _far_clause_type(quote) or _far_clause_type(context[-FAR_CONTEXT_CHARS:]):
         return label
-    for label, pat in CLAUSE_TYPE_RULES:
-        if pat.search(quote):
-            return label
-    if label := _far_clause_type(context):
-        return label
-    combined = f"{context}\n{quote}"
-    for label, pat in CLAUSE_TYPE_RULES:
-        if pat.search(combined):
-            return label
-    return None
+    return next((label for label, pat in CLAUSE_TYPE_RULES if pat.search(quote)), None)
 
 
 def _mark_role(text: str, m: re.Match[str], inside_quote: bool) -> str | None:
@@ -294,7 +300,7 @@ def _is_clause_span(text: str, start: int, end: int, *, allow_paragraphs: bool =
         return False
     if not allow_paragraphs and _PARAGRAPH_BREAK_RE.search(raw):
         return False
-    if NARRATIVE_RE.search(raw) or RECORD_CITE_RE.search(raw) or EVENT_DATE_RE.search(raw):
+    if NARRATIVE_RE.search(raw) or RECORD_CITE_RE.search(raw) or EVENT_DATE_RE.search(raw) or ORDER_TEXT_RE.search(raw) or "§" in raw:
         return False
     return not (CITATION_AFTER_RE.match(text[end:end + 90]) or CASE_CITE_RE.search(text[end:end + 100]))
 
@@ -316,7 +322,7 @@ def _has_contract_context(text: str, start: int, quote: str, *, block: bool = Fa
     intro = _sentence_tail(text[max(0, start - INTRO_WINDOW_CHARS):start])
     if STATUTE_RE.search(text[max(0, start - 2 * INTRO_WINDOW_CHARS):start]):
         return False
-    if CASE_CITE_RE.search(intro) or AUTHORITY_RE.search(intro) or _PARENTHETICAL_OPENER_RE.search(intro):
+    if OTHER_CASE_INTRO_RE.search(intro) or CASE_CITE_RE.search(intro) or AUTHORITY_RE.search(intro) or _PARENTHETICAL_OPENER_RE.search(intro):
         return False
     if not block and (DOCUMENT_SPEAKER_RE.search(intro) or _QUOTE_MARK_RE.search(intro.rstrip("\"“'` \t\r\n")) or not INTRODUCER_RE.search(intro)):
         return False
@@ -347,8 +353,9 @@ def extract_verbatim_clauses(decision_text: str, *, max_per_dispute: int = 8) ->
         quote = decision_text[start:end]
         if not _has_contract_context(decision_text, start, quote, block=(start, end) in block_spans):
             continue
-        ctype = classify_quote(quote, decision_text[max(0, start - 260):start])
-        if not ctype:
+        context = decision_text[max(0, start - FAR_CONTEXT_CHARS):start]
+        ctype = classify_quote(quote, context)
+        if not ctype and not CLAUSE_SUBJECT_RE.search(f"{context}\n{quote}"):
             continue
         qh = text_hash(quote)
         if qh in seen_hashes:
@@ -448,7 +455,7 @@ def mine_disputes(conn, *, limit: int = 5000, max_per_dispute: int = 8) -> dict[
                 (did, cid),
             )
             clause_dicts = [
-                {"position": i, "heading": f"Quoted {ex.clause_type}", "text": ex.quote,
+                {"position": i, "heading": f"Quoted {ex.clause_type or 'clause'}", "text": ex.quote,
                  "start": ex.start, "end": ex.end, "clause_type": ex.clause_type}
                 for i, ex in enumerate(extracted)
             ]

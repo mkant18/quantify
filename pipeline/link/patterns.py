@@ -94,15 +94,22 @@ def nearest(vec: np.ndarray, centroids: np.ndarray, min_sim: float = -1.0):
 DEMO_TYPES = ["Cap On Liability", "Uncapped Liability", "Termination For Convenience", "Non-Compete", "Exclusivity", "Liquidated Damages",
               "Change Of Control"]
 
-NON_US_SOURCE_KINDS = ("uk_tna", "swiss_entscheidsuche", "swiss_rulings")
+DERIVED_US_SOURCE_KINDS = ("opinion_excerpt_extractor", "contract_litigation_research")
 METADATA_TYPES = ("Document Name", "Parties", "Agreement Date", "Effective Date", "Expiration Date")
+
+
+def us_source_kinds() -> tuple[str, ...]:
+    """The allowlist of source kinds that may reach patterns and embeddings: the US loaders plus the US-derived kinds written by
+    the opinion extractor and the litigation-research import. A kind in neither list is excluded, never assumed US."""
+    from pipeline.ingest.load_all import US_SOURCES
+    return (*US_SOURCES, *DERIVED_US_SOURCE_KINDS)
 
 
 def select_types(conn, *, min_disputes: int, min_contracts: int) -> list[str]:
     """Clause types present on both sides of the graph, most two-sided first.
 
-    A type qualifies with at least min_disputes US disputes that have a non-rejected attribution to a clause of the type
-    and at least min_contracts full contracts that carry it. Document metadata types never qualify. The rank is the smaller
+    A type qualifies with at least min_disputes disputes, and at least min_contracts full contracts, from allowlisted US source
+    kinds (`us_source_kinds`); the disputes have a non-rejected attribution to a clause of the type and the contracts carry it. Document metadata types never qualify. The rank is the smaller
     of the two counts, so a type with 400 contracts and 2 disputes sorts below one with 40 of each; ties break by name."""
     rows = conn.execute(
         """WITH disputes AS (
@@ -111,19 +118,20 @@ def select_types(conn, *, min_disputes: int, min_contracts: int) -> list[str]:
              JOIN clause_instance ci ON ci.id = a.clause_instance_id
              JOIN dispute d ON d.id = a.dispute_id
              JOIN source s ON s.id = d.source_id
-             WHERE a.role <> 'none' AND a.status <> 'rejected' AND s.kind <> ALL(%(non_us)s) AND ci.clause_type IS NOT NULL
+             WHERE a.role <> 'none' AND a.status <> 'rejected' AND s.kind = ANY(%(us_kinds)s) AND ci.clause_type IS NOT NULL
              GROUP BY ci.clause_type
            ), contracts AS (
              SELECT ci.clause_type, count(DISTINCT c.id) AS n
              FROM clause_instance ci
              JOIN contract c ON c.id = ci.contract_id
-             WHERE c.contract_origin = 'full_contract' AND NOT c.is_corpus AND ci.clause_type IS NOT NULL
+             JOIN source s ON s.id = c.source_id
+             WHERE c.contract_origin = 'full_contract' AND NOT c.is_corpus AND s.kind = ANY(%(us_kinds)s) AND ci.clause_type IS NOT NULL
              GROUP BY ci.clause_type
            )
            SELECT d.clause_type FROM disputes d JOIN contracts c USING (clause_type)
            WHERE d.n >= %(min_disputes)s AND c.n >= %(min_contracts)s AND d.clause_type <> ALL(%(metadata)s)
            ORDER BY LEAST(d.n, c.n) DESC, d.clause_type""",
-        {"non_us": list(NON_US_SOURCE_KINDS), "min_disputes": min_disputes, "min_contracts": min_contracts,
+        {"us_kinds": list(us_source_kinds()), "min_disputes": min_disputes, "min_contracts": min_contracts,
          "metadata": list(METADATA_TYPES)}).fetchall()
     return [r[0] for r in rows]
 
@@ -139,17 +147,20 @@ def _embed_model(embedder) -> str:
 
 
 def build(conn, embedder, types: list[str], threshold: float, version: int, min_size: int = 3) -> dict:
-    """Writes one pattern per cluster with at least min_size members. Smaller clusters stay unassigned (counted, not dropped).
-    Clauses whose stored vector came from another embedder are re-embedded, so every pattern is built in one vector space."""
+    """Rebuilds the whole pattern set of `version` from `types`: one pattern per cluster with at least min_size members, smaller
+    clusters stay unassigned (counted, not dropped). Everything of that version (patterns, members, estimates and denominators)
+    is deleted first and saved flags are detached from it. Ids are then assigned from 1 in sorted clause_type order and, within
+    a type, by each cluster's lowest clause id, so rebuilding the same graph reproduces the same ids. Clauses whose stored vector came from another embedder are
+    re-embedded, so every pattern is built in one vector space."""
     model = _embed_model(embedder)
     register_vector(conn)
-    # Only the requested types are rebuilt, so adding a type leaves other families (and their estimate rows) alone.
-    conn.execute("""DELETE FROM clause_pattern_member WHERE pattern_version = %s AND pattern_id IN
-                    (SELECT pattern_id FROM clause_pattern WHERE version = %s AND clause_type = ANY(%s))""", (version, version, types))
-    conn.execute("DELETE FROM clause_pattern WHERE version = %s AND clause_type = ANY(%s)", (version, types))
-    next_id = conn.execute("SELECT coalesce(max(pattern_id), 0) + 1 FROM clause_pattern").fetchone()[0]
+    conn.execute("UPDATE flag SET pattern_id = NULL, pattern_version = NULL, estimate_id = NULL WHERE pattern_version = %s", (version,))
+    for table in ("estimate", "pattern_denominator", "clause_pattern_member"):
+        conn.execute(f"DELETE FROM {table} WHERE pattern_version = %s", (version,))
+    conn.execute("DELETE FROM clause_pattern WHERE version = %s", (version,))
+    next_id = 1
     summary = {}
-    for ctype in types:
+    for ctype in sorted(set(types)):
         todo = conn.execute("""SELECT id, text FROM clause_instance WHERE clause_type = %s AND text <> ''
                                AND (embedding IS NULL OR embed_model IS DISTINCT FROM %s) ORDER BY id""", (ctype, model)).fetchall()
         for i in range(0, len(todo), 256):
@@ -162,7 +173,7 @@ def build(conn, embedder, types: list[str], threshold: float, version: int, min_
                                WHERE clause_type = %s AND embedding IS NOT NULL AND embed_model = %s ORDER BY id""", (ctype, model)).fetchall()
         ids, vecs = [r[0] for r in rows], np.array([np.asarray(getattr(r[1], "to_numpy", lambda: r[1])(), dtype=np.float32) for r in rows])
         labels, n_pat, unassigned = cluster(vecs, threshold), 0, 0
-        for c in sorted(set(labels.tolist())):
+        for c in sorted(set(labels.tolist())):  # cluster ids are ordered by first appearance, i.e. by lowest clause id
             members = np.flatnonzero(labels == c)
             if len(members) < min_size:
                 unassigned += len(members)

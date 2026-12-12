@@ -1,0 +1,17 @@
+{
+  "captured_at": "2026-12-12T04:37:28.592Z",
+  "project": "quantify-demo (read-only SELECT counts)",
+  "counts": {
+    "source": 1171,
+    "contract": 515,
+    "clause_instance": 1548,
+    "clause_embedded": 1534,
+    "clause_pattern": 166,
+    "clause_pattern_member": 1534,
+    "dispute": 1512,
+    "dispute_contract": 14,
+    "attribution": 18,
+    "outcome": 0,
+    "estimate": 957
+  }
+}

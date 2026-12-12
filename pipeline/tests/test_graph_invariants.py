@@ -34,7 +34,7 @@ def test_opinion_mining_is_idempotent_and_satisfies_invariants():
         migrate(conn)
         sid = upsert_source(conn, "asbca", "test://asbca/idempotency-1", licence="17 U.S.C. 105")
         decision_text = (
-            'The Board reviews Section 12 of the Supply Agreement, which provides: '
+            'Section 12 of the Supply Agreement provides: '
             '"Each party\'s total aggregate liability under this Agreement shall not exceed $500,000 in fees paid." '
             'The appeal is sustained and the Board awards $250,000 in damages.'
         )
@@ -144,18 +144,18 @@ def count(n):
 
 
 def test_i2_fails_vacuously_on_empty_graph():
-    r = check_i2_provenance(FakeConn(count(0), count(0), count(0), count(0), count(0), count(0)))
+    r = check_i2_provenance(FakeConn(count(0), count(0), count(0), count(0), count(0), count(0), count(0)))
     assert r["pass"] is False and r["reason"] == "vacuous"
 
 
 def test_i2_passes_clean_attributions():
-    r = check_i2_provenance(FakeConn(count(5), count(0), count(0), count(0), count(0), count(0)))
+    r = check_i2_provenance(FakeConn(count(5), count(0), count(0), count(0), count(0), count(0), count(0)))
     assert r["pass"] is True and "reason" not in r
 
 
 @pytest.mark.parametrize("leading, narrative", [(1, 0), (0, 2)])
 def test_i2_fails_quote_pairing_hygiene(leading, narrative):
-    conn = FakeConn(count(5), count(0), count(0), count(0), count(leading), count(narrative))
+    conn = FakeConn(count(5), count(0), count(0), count(0), count(0), count(leading), count(narrative))
     r = check_i2_provenance(conn)
     assert r["pass"] is False
     assert r["leading_punctuation_spans"] == leading and r["narrative_marker_spans"] == narrative
@@ -170,8 +170,8 @@ def test_i3_fails_vacuously_and_passes_when_graded():
     assert bad["pass"] is False
 
 
-def i5_conn(rows, members, *, corpus_real=0, disagree=0, constraint=1, real=10):
-    return FakeConn(rows, members, count(corpus_real), count(disagree), count(constraint), count(real))
+def i5_conn(rows, members, *, memberless=0, corpus_real=0, disagree=0, constraint=1, real=10):
+    return FakeConn(rows, members, count(memberless), count(corpus_real), count(disagree), count(constraint), count(real))
 
 
 # (pattern_id, version, disputed, undisputed, total, n_full, n_opinion, n_unknown, rate_eligible, dedup_dropped)
@@ -215,20 +215,24 @@ def test_i5_fails_on_is_corpus_origin_disagreement():
     assert check_i5_denominators(i5_conn([GOOD_ROW], GOOD_MEMBERS, corpus_real=1))["pass"] is False
 
 
+def I8_ANSWERS(clauses, centroids, foreign_c=0, foreign_p=0, scope=0, scope_embedded=0, untagged=0):
+    return [count(clauses), count(centroids), count(foreign_c), count(foreign_p), count(scope), count(scope_embedded), count(untagged)]
+
+
 def test_i8_fails_vacuously_when_nothing_is_embedded():
-    r = check_i8_single_vector_space(FakeConn(count(0), count(0), count(0), count(0)))
+    r = check_i8_single_vector_space(FakeConn(*I8_ANSWERS(0, 0)))
     assert r["pass"] is False and r["reason"] == "vacuous"
 
 
 def test_i8_passes_single_model_and_fails_foreign_or_untagged_vectors():
-    assert check_i8_single_vector_space(FakeConn(count(10), count(2), count(0), count(0)))["pass"] is True
-    assert check_i8_single_vector_space(FakeConn(count(10), count(2), count(1), count(0)))["pass"] is False
-    assert check_i8_single_vector_space(FakeConn(count(10), count(2), count(0), count(2)))["pass"] is False
+    assert check_i8_single_vector_space(FakeConn(*I8_ANSWERS(10, 2, scope=10, scope_embedded=10)))["pass"] is True
+    assert check_i8_single_vector_space(FakeConn(*I8_ANSWERS(10, 2, 1, 0, 10, 10)))["pass"] is False
+    assert check_i8_single_vector_space(FakeConn(*I8_ANSWERS(10, 2, 0, 2, 10, 10)))["pass"] is False
 
 
 @pytest.fixture
 def us_sources(monkeypatch):
-    monkeypatch.setitem(sys.modules, "pipeline.ingest.load_all", SimpleNamespace(US_SOURCES=("cuad", "asbca")))
+    monkeypatch.setitem(sys.modules, "pipeline.ingest.load_all", SimpleNamespace(US_SOURCES=("cuad", "asbca"), EMPTY_ALLOWED={}))
 
 
 def test_i9_fails_vacuously_on_empty_audit(us_sources):
@@ -238,13 +242,13 @@ def test_i9_fails_vacuously_on_empty_audit(us_sources):
 
 def test_i9_passes_balanced_reasoned_audit(us_sources):
     audit = [("cuad", 10, 10, 0, {}), ("asbca", 10, 7, 3, {"empty_text": 2, "exact_duplicate": 1})]
-    assert check_i9_record_accounting(FakeConn([("run-1",)], audit))["pass"] is True
+    assert check_i9_record_accounting(FakeConn([("run-1",)], audit, [("cuad", 10)], [("asbca", 7)]))["pass"] is True
 
 
 def test_i9_fails_missing_source_unbalanced_and_unreasoned_rejections(us_sources):
-    missing = check_i9_record_accounting(FakeConn([("run-1",)], [("cuad", 10, 10, 0, {})]))
+    missing = check_i9_record_accounting(FakeConn([("run-1",)], [("cuad", 10, 10, 0, {})], [("cuad", 10)], []))
     assert missing["pass"] is False and missing["missing_us_sources"] == ["asbca"]
-    unbalanced = check_i9_record_accounting(FakeConn([("run-1",)], [("cuad", 10, 9, 0, {}), ("asbca", 1, 1, 0, {})]))
+    unbalanced = check_i9_record_accounting(FakeConn([("run-1",)], [("cuad", 10, 9, 0, {}), ("asbca", 1, 1, 0, {})], [("cuad", 9)], [("asbca", 1)]))
     assert unbalanced["unbalanced_sources"] == ["cuad"]
-    unreasoned = check_i9_record_accounting(FakeConn([("run-1",)], [("cuad", 10, 8, 2, {"empty_text": 1}), ("asbca", 1, 1, 0, {})]))
+    unreasoned = check_i9_record_accounting(FakeConn([("run-1",)], [("cuad", 10, 8, 2, {"empty_text": 1}), ("asbca", 1, 1, 0, {})], [("cuad", 8)], [("asbca", 1)]))
     assert unreasoned["unreasoned_rejections"] == ["cuad"]

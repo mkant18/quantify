@@ -66,32 +66,31 @@ def decision_key(d: dict) -> str:
 
 
 def _extract_pdf_text(pdf_path) -> str | None:
+    """The text of a PDF, None when it has none; raises when the file cannot be read."""
+    import pypdfium2 as pdfium
+    doc = pdfium.PdfDocument(str(pdf_path))
     try:
-        import pypdfium2 as pdfium
-        doc = pdfium.PdfDocument(str(pdf_path))
-        parts = []
-        for page in doc:
-            tp = page.get_textpage()
-            parts.append(tp.get_text_range())
+        txt = "\n".join(page.get_textpage().get_text_range() for page in doc).strip()
+    finally:
         doc.close()
-        txt = "\n".join(parts).strip()
-        return txt if txt else None
-    except Exception:
-        return None
+    return txt or None
 
 
 def read_records(d) -> list[dict] | None:
     if (d / "metadata.csv").exists():
         rows = pd.read_csv(d / "metadata.csv", dtype=str).to_dict("records")
         for r in rows:
-            if not r.get("text"):
+            if not str(r.get("text") or "").strip() or pd.isna(r.get("text")):
                 pdf_name = r.get("pdf") or r.get("file") or r.get("path")
                 if pdf_name:
                     p = d / str(pdf_name)
                     if not p.exists():
                         p = d / "pdfs" / str(pdf_name)
                     if p.exists() and p.suffix.lower() == ".pdf":
-                        r["text"] = _extract_pdf_text(p)
+                        try:
+                            r["text"] = _extract_pdf_text(p)
+                        except Exception:
+                            r["pdf_error"] = True
         return rows
     files = sorted(d.glob("*.jsonl"))
     if files:
@@ -107,7 +106,9 @@ def make_loader(board: str):
         rejected, built = Counter(), []
         for r in records:
             b = build_row(board, r)
-            if b is None:
+            if r.get("pdf_error"):
+                rejected["pdf_error"] += 1
+            elif b is None:
                 rejected["no_docket"] += 1
             elif b[1]["decision_text"] is None:
                 rejected["empty_text"] += 1

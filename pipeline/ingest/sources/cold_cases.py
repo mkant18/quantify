@@ -11,6 +11,7 @@ counts go to data/raw/cold_cases/<shard>.stats.json. The shard parquet files sta
   uv run python -I -m pipeline.ingest.sources.cold_cases --dry-run
   uv run python -I -m pipeline.ingest.sources.cold_cases --self-test
   uv run python -I -m pipeline.ingest.sources.cold_cases
+  uv run python -I -m pipeline.ingest.sources.cold_cases --restat   # re-apply a changed filter to the pulled shards
 """
 from __future__ import annotations
 
@@ -84,24 +85,70 @@ NON_CONTRACT_DOMAINS: tuple[re.Pattern[str], ...] = tuple(
 )
 NON_CONTRACT_CAPTION = re.compile(
     r"^(?:the )?(?:people|state|commonwealth)(?: of [a-z.' ]+?)? v\.|^(?:in re|matter of) (?:the )?(?:marriage|custody|adoption)\b", re.I)
+CRIMINAL_CAPTION = re.compile(r"^\s*United States v\.|\bv\. (?:the )?(?:State|People|Commonwealth)(?: of [\w .']+)?\s*$", re.I)
+TAX_CAPTION = re.compile(r"\bv\. Commissioner\b", re.I)
+BREACH = re.compile(
+    r"breach(?:ed|es)? of (?:the |a |an |their |its )?(?:\w+ ){0,2}(?:contract|agreement|lease|warrant)|\bbreach of contract\b"
+    r"|\bbreached (?:the |a |an |their |its )?(?:\w+ ){0,2}(?:contract|agreement|lease)", re.I)
+GOVERNMENT_CONTRACT = re.compile(
+    r"\bTucker Act\b|\bContract Disputes Act\b|\bMiller Act\b|\bFederal Acquisition Regulation\b|\bcontracting officer\b"
+    r"|\bgovernment contract\w*|\bArmed Services Board\b", re.I)
+# Domains scanned over the whole opinion: (pattern, minimum hits, minimum hits per 10,000 characters). A domain excludes
+# the opinion only when its hits also outnumber twice the breach-of-contract hits, i.e. the dispute is not centrally contractual.
+DOMAIN_SIGNALS: dict[str, tuple[re.Pattern[str], int, int]] = {
+    name: (re.compile(p, re.I), hits, density) for name, (p, hits, density) in {
+        "criminal": (r"\bindict(?:ed|ment)s?\b|\bconvicted\b|\bsentenc(?:e|ed|ing)\b|\bguilty (?:plea|verdict)|\bpleaded guilty\b|\bhabeas corpus\b"
+                     r"|\bpenal code\b|\bcriminal (?:defendant|case|appeal|prosecution|conviction|trial|charges?)\b|\bmotion to suppress\b", 4, 3),
+        "tax": (r"\bTax Court\b|\bCommissioner of Internal Revenue\b|\bnotice of deficiency\b|\bInternal Revenue Code\b|\bI\.R\.C\.|\bIRS\b"
+                r"|\bincome tax deficienc", 4, 3),
+        "prison": (r"\b42 U\.?S\.?C\.? ?§? ?1983\b|\bsection 1983\b|\bEighth Amendment\b|\b(?:inmates?|prisoners?)\b|\bprison conditions\b"
+                   r"|\bdepartment of corrections\b", 5, 3),
+        "family": (r"\bpalimony\b|\bdivorce\b|\bdissolution of (?:the )?marriage\b|\bchild custody\b|\bcustody of\b|\balimony\b"
+                   r"|\bmarital (?:property|relationship|home)\b|\bmeretricious\b|\bchild support\b|\bcohabit\w*", 3, 2),
+        "land_use": (r"\bzoning\b|\brent control\b|\bland[- ]use\b|\bplanning commission\b", 5, 3),
+        "discrimination": (r"\bTitle VII\b|\b(?:42 U\.?S\.?C\.? ?§? ?|section )1981\b|\bEqual Employment Opportunity Commission\b|\bEEOC\b"
+                           r"|\bAge Discrimination in Employment\b|\bdisparate (?:treatment|impact)\b|\bhostile work environment\b", 4, 3),
+        "water_rights": (r"\bwater rights?\b|\briparian\b|\bprior appropriation\b", 3, 2),
+        "erisa": (r"\bERISA\b|\bEmployee Retirement Income Security Act\b|\bplan administrator\b", 4, 3),
+    }.items()
+}
 
 
 def classify(*, court_type: str | None, case_name: str | None, nature_of_suit: str | None, text: str | None) -> str | None:
     """Why an opinion is rejected, or None when it is a US civil/commercial contract opinion.
 
-    Reasons: non_us (court type outside US_COURT_TYPES), empty_text, filtered_non_contract (a clear
-    non-contract domain in the caption or the first HEAD_CHARS characters, or fewer than
-    MIN_CONTRACT_TERMS distinct contract/commercial terms in the text).
+    Reasons: non_us (court type outside US_COURT_TYPES), empty_text, filtered_non_contract (see `exclusion`).
     """
     if court_type not in US_COURT_TYPES:
         return "non_us"
     if not (text or "").strip():
         return "empty_text"
-    head = f"{case_name or ''}\n{nature_of_suit or ''}\n{text[:HEAD_CHARS]}"
-    if NON_CONTRACT_CAPTION.search((case_name or "").strip()) or any(p.search(head) for p in NON_CONTRACT_DOMAINS):
-        return "filtered_non_contract"
+    return "filtered_non_contract" if exclusion(case_name=case_name, nature_of_suit=nature_of_suit, text=text) else None
+
+
+def exclusion(*, case_name: str | None, nature_of_suit: str | None, text: str) -> str | None:
+    """The non-contract domain of a US opinion, or None when it is a civil/commercial contract opinion.
+
+    Domains: a criminal or tax caption ("United States v.", "v. State/People/Commonwealth", "v. Commissioner") unless the text
+    shows government-contract or a clearly contractual dispute; a clear domain in the caption or the first HEAD_CHARS
+    characters; a DOMAIN_SIGNALS domain dominating the whole opinion; fewer than MIN_CONTRACT_TERMS contract terms ("no_contract_terms").
+    """
+    name = (case_name or "").strip()
+    head = f"{name}\n{nature_of_suit or ''}\n{text[:HEAD_CHARS]}"
+    if NON_CONTRACT_CAPTION.search(name) or any(p.search(head) for p in NON_CONTRACT_DOMAINS):
+        return "head"
     if sum(1 for p in CONTRACT_TERMS if p.search(text)) < MIN_CONTRACT_TERMS:
-        return "filtered_non_contract"
+        return "no_contract_terms"
+    breach = len(BREACH.findall(text))
+    hits = {d: len(p.findall(text)) for d, (p, _, _) in DOMAIN_SIGNALS.items()}
+    if TAX_CAPTION.search(name):
+        return "tax"
+    if CRIMINAL_CAPTION.search(name) and len(GOVERNMENT_CONTRACT.findall(text)) < 2 and not (breach >= 5 and hits["criminal"] < breach):
+        return "criminal"
+    for domain, (_, min_hits, min_density) in DOMAIN_SIGNALS.items():
+        n = hits[domain]
+        if n >= min_hits and n * 10_000 >= min_density * len(text) and n > 2 * breach:
+            return domain
     return None
 
 
@@ -161,6 +208,26 @@ def filter_shard(parquet: Path, out_dir: Path, batch_rows: int = 500) -> dict:
     return stats
 
 
+def restat(out_dir: Path) -> list[dict]:
+    """Re-apply the current filter to the kept cases of every shard and record the outcome in <shard>.stats.json:
+    "kept" is what still passes, "refiltered" counts the cases the stricter filter removed, by domain."""
+    result = []
+    for path in sorted(out_dir.glob("part-*.jsonl")):
+        stats_path = path.with_suffix(".stats.json")
+        stats = json.loads(stats_path.read_text(encoding="utf-8"))
+        stats["kept"] = stats.get("kept_at_pull", stats["kept"])
+        refiltered: Counter = Counter()
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                r = json.loads(line)
+                if classify(court_type=r["court_type"], case_name=r["case_name"], nature_of_suit=r["nature_of_suit"], text=r["text"]):
+                    refiltered[exclusion(case_name=r["case_name"], nature_of_suit=r["nature_of_suit"], text=r["text"]) or "other"] += 1
+        stats.update(kept_at_pull=stats["kept"], kept=stats["kept"] - sum(refiltered.values()), refiltered=dict(sorted(refiltered.items())))
+        stats_path.write_text(json.dumps(stats, indent=1), encoding="utf-8")
+        result.append(stats)
+    return result
+
+
 def pull() -> list[dict]:
     out = config.raw_dir(SOURCE)
     shards_dir = out / "_shards"
@@ -187,7 +254,12 @@ def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--self-test", action="store_true")
+    ap.add_argument("--restat", action="store_true", help="re-apply the filter to the pulled shards and rewrite their stats")
     args = ap.parse_args(argv)
+    if args.restat:
+        for s in restat(config.raw_dir(SOURCE)):
+            print(f"cold_cases: {s}")
+        return
     if args.self_test:
         self_test()
         return

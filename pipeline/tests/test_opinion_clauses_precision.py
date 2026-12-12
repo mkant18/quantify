@@ -38,7 +38,7 @@ REAL_CLAUSE_QUOTES = [
         "that \"the Contracting Officer shall \nhave the right to designate a contracting officers \nrepresentative (COR) "
         ".... COR may \nnot approve any work that would add cost to the original contract price or change the \nterms "
         "of the contract.\"",
-        "Payment Terms", "COR may",
+        None, "COR may",
     ),
     (
         "Regulation Supplement (DFARS) 252.233-7001, CHOICE OF LAW (OVERSEAS) \n(JUNE 1997), which explained that the "
@@ -252,3 +252,72 @@ def test_outcome_without_any_quoted_clause_is_still_reported():
     text = "The appeal is sustained and the Board awards $48,000 to appellant for the delay costs. " * 3
     assert extract_verbatim_clauses(text) == []
     assert extract_outcome(text) == ("award", 48000.0, "disclosed", "USD")
+
+
+DISPUTES_TEXT = (
+    "any dispute concerning a question of fact arising under or related to this Contract which is not disposed of by "
+    "agreement shall be decided by the Contracting Officer, who shall reduce the decision to writing, and shall be final "
+    "unless the Contractor appeals; liquidated damages continue to accrue pending appeal"
+)
+
+
+WEAK_MATCH_QUOTES = [
+    ("promptly notify the Contracting Officer of all matters relating to taxes or duties that reasonably may be expected to result in an increase in the contract price.", "FAR 52.229-6(j) requires the contractor to"),
+    ("The words Insured Contract, whenever used in this Policy, shall mean any written or oral contract or agreement entered into by the Insured.", "The Policies define Insured Contract as follows:"),
+    ("It is agreed this policy shall not apply to any claim of liability for property damage caused by the subsidence of land.", "The subsidence of earth exclusion reads:"),
+    ("In no event shall the owners of all or a portion of the Residential Land be entitled to act or enforce their rights other than through the Designated Representative.", "relies on section 13.2 of the Agreement:"),
+    ("In respect of the perils hereby insured against, this Policy is subject to the same warranties, terms and conditions as are contained in the Primary Policy.", "the Incorporating Clause, which provides:"),
+    ("All royalties shall be determined and paid to Owners after deducting the following costs, which shall not exceed the Marketing Costs of Producer.", "Section 7(b) of the Agreement provides as follows:"),
+    ("Builder will provide to Developer complete and accurate information related to the contract amount and draw status to verify the amounts due.", "Paragraph 11 of the contract provides:"),
+    ("The Trustees shall devise a policy to govern the settlement of claims against a Hospital for Coverage Losses.", "section 6.21 of that agreement, which states in relevant part:"),
+]
+
+
+@pytest.mark.parametrize(("quote", "context"), WEAK_MATCH_QUOTES)
+def test_weak_matches_abstain_instead_of_guessing_a_label(quote, context):
+    assert classify_quote(quote, context) is None
+
+
+def test_payment_subparagraph_is_not_labelled_from_a_nearby_termination_mention():
+    quote = "Payment shall be made for items accepted by the Government that have been delivered to the destinations set forth in the contract."
+    assert classify_quote(quote, "terminations for convenience. The FAR 52.212-4 payments subparagraph states that") == "Payment Terms"
+
+
+@pytest.mark.parametrize(
+    ("quote", "context", "expected"),
+    [
+        (DISPUTES_TEXT, "", "Disputes"),
+        (
+            "3.05 Restrictive Covenant: Upon termination of this Agreement EMPLOYEE agrees that he will not, for two years, "
+            "engage in the practice of medicine within 25 miles; the parties agree that liquidated damages of $5,000 apply.",
+            "", "Non-Compete",
+        ),
+        (
+            "(e) Failure to agree to any adjustment shall be a dispute under the Disputes clause, and the Contractor shall "
+            "proceed with the work as changed.",
+            "The contract contained FAR 52.243-1, CHANGES-FIXED-PRICE (AUG 1987), which stated in relevant part: ", "Changes",
+        ),
+        (
+            "Diversified could not assign or delegate its General Agency rights hereunder without the written consent of CRM, "
+            "and shall keep all information confidential.",
+            "The Agreement kept all information confidential. ", "Anti-Assignment",
+        ),
+    ],
+)
+def test_label_comes_from_the_quotes_own_most_specific_rule(quote, context, expected):
+    assert classify_quote(quote, context) == expected
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        'The model clause in the AAA guide reads: "Any controversy arising out of or relating to this contract shall be settled by arbitration."',
+        'Colorado\'s stacking statute, section 10-4-609, provides that "Any policy shall be construed so that coverage shall not be reduced by the insurer."',
+        'In Winstar, for example, a Supervisory Assistance Agreement provided: "This Agreement constitutes the entire agreement between the parties."',
+        'The plaintiff argues that the contract provides that "the Contractor shall be paid for all work performed under this agreement."',
+        'On rehearing the court amended its opinion to state that "the judgment is AFFIRMED in part and REMANDED in part with instructions."',
+        'The relevant rule, 48 C.F.R. § 49.603, states that "the contracting officer shall issue a notice of termination to the contractor."',
+    ],
+)
+def test_authority_other_case_and_party_assertions_are_not_contract_quotes(text):
+    assert extract_verbatim_clauses(text) == []

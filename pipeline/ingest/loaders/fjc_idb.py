@@ -44,10 +44,25 @@ def prepare(df: pd.DataFrame) -> tuple[pd.DataFrame, Counter]:
     df["docket"] = docket + "@" + df["filedate"].map(lambda d: "" if d is None or pd.isna(d) else str(d))
     district = df["district"].fillna("").astype(str).str.strip() if "district" in df else pd.Series("", index=df.index)
     no_district = ~no_docket & district.str.lower().isin(["", "nan", "none"])
-    repeat = ~no_docket & ~no_district & pd.Series(list(zip(district, df["docket"])), index=df.index).duplicated()
+    repeat = _superseded(df, district, ~no_docket & ~no_district)
     rejected = Counter({"no_docket_number": int(no_docket.sum()), "no_district": int(no_district.sum()),
                         "duplicate_docket_key": int(repeat.sum())})
     return df[~(no_docket | no_district | repeat)], +rejected
+
+
+def _superseded(df: pd.DataFrame, district: pd.Series, candidate: pd.Series) -> pd.Series:
+    """Rows that repeat the (district, docket key) of a better snapshot: the latest date_terminated (open last), then a
+    recorded disposition, then the largest amount_received; ties keep the earliest row of the file."""
+    order = pd.DataFrame({"termdate": pd.to_datetime(df["termdate"], errors="coerce"),
+                          "has_disp": pd.to_numeric(df.get("disp"), errors="coerce").notna(),
+                          "amount": pd.to_numeric(df.get("amtrec"), errors="coerce"),
+                          "position": range(len(df))}, index=df.index)[candidate]
+    best = order.sort_values(["termdate", "has_disp", "amount", "position"], ascending=[False, False, False, True],
+                             na_position="last")
+    key = pd.Series(list(zip(district[best.index], df["docket"][best.index])), index=best.index)
+    repeat = pd.Series(False, index=df.index)
+    repeat[best.index] = key.duplicated().to_numpy()
+    return repeat
 
 
 def build_rows(df: pd.DataFrame) -> list[tuple[dict, dict]]:

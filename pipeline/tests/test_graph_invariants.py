@@ -1,6 +1,7 @@
 """Tests for Formal Graph Invariants I1–I9: offline fake-connection logic tests, then Postgres integration tests."""
 from __future__ import annotations
 
+import contextlib
 import sys
 from types import SimpleNamespace
 
@@ -11,6 +12,7 @@ from pipeline.extract.opinion_clauses import mine_disputes
 from pipeline.ingest.loaders.common import upsert_clauses, upsert_contract, upsert_source
 from pipeline.ingest.migrate import migrate
 from pipeline.stats.denominators import compute_denominators
+from pipeline.tests.test_core import db  # noqa: F401
 from pipeline.verify.graph_invariants import (
     check_i2_provenance,
     check_i3_evidence_grades,
@@ -23,15 +25,14 @@ from pipeline.verify.graph_invariants import (
 
 
 @pytest.mark.postgres
-def test_opinion_mining_is_idempotent_and_satisfies_invariants():
+def test_opinion_mining_is_idempotent_and_satisfies_invariants(db):  # noqa: F811 - scratch schema, never the real graph
     """Fail-before/pass-after style proof:
     - Mining a dispute once extracts verbatim clauses with byte-exact spans & court_finding grades.
     - Re-running mining (retry) produces 0 duplicate attributions/contracts/clauses (I8).
     - Adding a new dispute batch ingests cleanly.
     - All invariants I2, I3, I4, I5, I6 pass on the resulting graph.
     """
-    with connect(register=False) as conn:
-        migrate(conn)
+    with contextlib.nullcontext(db) as conn:
         sid = upsert_source(conn, "asbca", "test://asbca/idempotency-1", licence="17 U.S.C. 105")
         decision_text = (
             'Section 12 of the Supply Agreement provides: '
@@ -81,10 +82,9 @@ def test_opinion_mining_is_idempotent_and_satisfies_invariants():
 
 
 @pytest.mark.postgres
-def test_denominator_conservation_and_dedup():
+def test_denominator_conservation_and_dedup(db):  # noqa: F811 - scratch schema, never the real graph
     """Verify I5: total_observed_contracts == disputed + undisputed with dedup across overlapping sources."""
-    with connect(register=False) as conn:
-        migrate(conn)
+    with contextlib.nullcontext(db) as conn:
         sid = upsert_source(conn, "cuad", "test://cuad/denom", licence="CC BY 4.0")
         c1 = upsert_contract(conn, sid, "denom-c1", title="Contract 1", history_known="yes")
         c2 = upsert_contract(conn, sid, "denom-c2", title="Contract 2 (dup clause)", history_known="yes")
@@ -171,10 +171,11 @@ def test_i3_fails_vacuously_and_passes_when_graded():
 
 
 def i5_conn(rows, members, *, memberless=0, corpus_real=0, disagree=0, constraint=1, real=10):
+    rows = [r + (0,) if len(r) == 10 else r for r in rows]  # n_history_partial defaults to 0
     return FakeConn(rows, members, count(memberless), count(corpus_real), count(disagree), count(constraint), count(real))
 
 
-# (pattern_id, version, disputed, undisputed, total, n_full, n_opinion, n_unknown, rate_eligible, dedup_dropped)
+# (pattern_id, version, disputed, undisputed, total, n_full, n_opinion, n_unknown, rate_eligible, dedup_dropped[, n_partial])
 GOOD_ROW = (1, 1, 2, 3, 5, 5, 4, 3, True, 1)
 GOOD_MEMBERS = [(1, 1, 13)]
 
@@ -208,6 +209,12 @@ def test_i5_fails_inconsistent_rate_eligibility():
     none_full = (1, 1, 0, 0, 0, 0, 4, 3, True, 0)
     assert check_i5_denominators(i5_conn([none_full], [(1, 1, 7)]))["pass"] is False
     assert check_i5_denominators(i5_conn([none_full[:8] + (False, 0)], [(1, 1, 7)]))["pass"] is True
+
+
+def test_i5_partial_history_is_a_subset_of_full_contracts():
+    assert check_i5_denominators(i5_conn([GOOD_ROW + (5,)], GOOD_MEMBERS))["pass"] is True
+    assert check_i5_denominators(i5_conn([GOOD_ROW + (6,)], GOOD_MEMBERS))["pass"] is False
+    assert check_i5_denominators(i5_conn([GOOD_ROW + (-1,)], GOOD_MEMBERS))["pass"] is False
 
 
 def test_i5_fails_on_is_corpus_origin_disagreement():

@@ -178,10 +178,11 @@ def check_i5_denominators(conn) -> dict[str, Any]:
     """I5: denominators conserve, the origin buckets partition each pattern's contracts, and is_corpus/origin agree under a CHECK."""
     rows = conn.execute(
         """SELECT pattern_id, pattern_version, disputed_contracts, undisputed_contracts, total_observed_contracts,
-                  n_full_contract, n_opinion_excerpt, n_history_unknown, rate_eligible, dedup_dropped_contracts
+                  n_full_contract, n_opinion_excerpt, n_history_unknown, rate_eligible, dedup_dropped_contracts,
+                  n_history_partial
            FROM pattern_denominator"""
     ).fetchall()
-    bad_math = [r for r in rows if r[4] != r[2] + r[3] or r[2] < 0 or r[3] < 0 or r[4] != r[5]]
+    bad_math = [r for r in rows if r[4] != r[2] + r[3] or r[2] < 0 or r[3] < 0 or r[4] != r[5] or not 0 <= r[10] <= r[5]]
     members = {
         (r[0], r[1]): r[2]
         for r in conn.execute(
@@ -199,7 +200,7 @@ def check_i5_denominators(conn) -> dict[str, Any]:
                              WHERE m.pattern_id = p.pattern_id AND m.pattern_version = p.version)"""
     ).fetchone()[0]
     bad_split = []
-    for pid, ver, _disputed, _undisputed, total, n_full, n_opinion, n_unknown, rate_eligible, dedup_dropped in rows:
+    for pid, ver, _disputed, _undisputed, total, n_full, n_opinion, n_unknown, rate_eligible, dedup_dropped, _partial in rows:
         partition = n_full + n_opinion + n_unknown
         real = members.get((pid, ver), 0)
         if real == 0:

@@ -4,6 +4,11 @@ Fits inside Supabase's 500 MB free tier by copying every real contract, the word
 denominators, pattern-member and attributed clauses, estimates, non-FJC disputes (bulk FJC IDB rows are excluded and
 their counts live in `corpus_stats`), outcomes, severity bands and ingest_audit.
 
+Full decision text travels only for disputes the graph's evidence points into: an attribution, a dispute_contract edge (the
+opinion-excerpt clauses' spans index into it) or verified contract litigation evidence. Every other dispute keeps its metadata
+and its source URL (source.ref), with decision_text NULL; the local graph keeps the full text. Truncating text is never done:
+it would break byte-exact provenance.
+
 The default is a dry run: it reads only the local source database, estimates the bytes each table would add to the
 destination, and asserts the total is under 500 MB. It never connects to the hosted destination. A real write needs
 both --execute and --i-have-explicit-go.
@@ -24,7 +29,7 @@ from psycopg.types.json import Jsonb
 MIGRATIONS_DIR = Path(__file__).resolve().parent / "migrations"
 DEFAULT_SOURCE = os.getenv("DATABASE_URL", "postgresql://quantify:quantify@localhost:5432/quantify")
 MAX_EXPORT_BYTES = 500 * 1024 * 1024
-REQUIRED_MIGRATIONS = tuple(range(1, 14))
+REQUIRED_MIGRATIONS = tuple(range(1, 15))
 
 # Disputes that travel: everything except bulk FJC IDB rows, but never a dispute an attribution points at.
 DISPUTE_FILTER = (
@@ -32,6 +37,11 @@ DISPUTE_FILTER = (
     " OR d.id IN (SELECT dispute_id FROM attribution)"
 )
 COPIED_DISPUTE_IDS = f"SELECT d.id FROM dispute d WHERE {DISPUTE_FILTER}"
+# Disputes whose full decision_text travels: every one that graph evidence spans index into.
+TEXT_KEPT_DISPUTE_IDS = (
+    "SELECT dispute_id FROM attribution UNION SELECT dispute_id FROM dispute_contract"
+    " UNION SELECT dispute_id FROM contract_litigation_evidence"
+)
 
 # (table, select, insert, json column indexes), in foreign-key order.
 COPY_SPECS: tuple[tuple[str, str, str, tuple[int, ...]], ...] = (
@@ -85,12 +95,12 @@ COPY_SPECS: tuple[tuple[str, str, str, tuple[int, ...]], ...] = (
         "pattern_denominator",
         """SELECT pattern_id, pattern_version, disputed_contracts, undisputed_contracts, total_observed_contracts,
                   contract_years_observed, dedup_dropped_contracts, n_full_contract, n_opinion_excerpt,
-                  n_history_unknown, years_imputed, rate_eligible
+                  n_history_unknown, n_history_partial, years_imputed, rate_eligible
            FROM pattern_denominator ORDER BY pattern_id, pattern_version""",
         """INSERT INTO pattern_denominator (pattern_id, pattern_version, disputed_contracts, undisputed_contracts,
                   total_observed_contracts, contract_years_observed, dedup_dropped_contracts, n_full_contract,
-                  n_opinion_excerpt, n_history_unknown, years_imputed, rate_eligible)
-           VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
+                  n_opinion_excerpt, n_history_unknown, n_history_partial, years_imputed, rate_eligible)
+           VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
         (),
     ),
     (
@@ -106,7 +116,7 @@ COPY_SPECS: tuple[tuple[str, str, str, tuple[int, ...]], ...] = (
     (
         "dispute",
         f"""SELECT d.id, d.source_id, d.forum, d.docket, d.filed_date, d.terminated_date, d.nature_of_suit,
-                   d.decision_text, d.docket_aliases
+                   CASE WHEN d.id IN ({TEXT_KEPT_DISPUTE_IDS}) THEN d.decision_text END, d.docket_aliases
             FROM dispute d WHERE {DISPUTE_FILTER} ORDER BY d.id""",
         """INSERT INTO dispute (id, source_id, forum, docket, filed_date, terminated_date, nature_of_suit,
                   decision_text, docket_aliases)
@@ -155,7 +165,7 @@ RLS_TABLES = (
     "source", "contract", "contract_relation", "clause_instance", "clause_pattern",
     "clause_pattern_member", "dispute", "dispute_contract", "attribution", "outcome",
     "estimate", "flag", "jobs", "dispute_severity", "corpus_stats", "schema_migrations",
-    "pattern_denominator", "ingest_audit",
+    "pattern_denominator", "ingest_audit", "embed_cache",
 )
 
 
@@ -168,7 +178,7 @@ def check_migrations_cover(names: list[str]) -> None:
     prefixes = {int(m.group(1)) for n in names if (m := re.match(r"(\d{4})_", n))}
     missing = [n for n in REQUIRED_MIGRATIONS if n not in prefixes]
     if missing:
-        raise SystemExit(f"export must include migrations 0001..0013; missing prefixes: {missing}")
+        raise SystemExit(f"export must include migrations 0001..{REQUIRED_MIGRATIONS[-1]:04d}; missing prefixes: {missing}")
 
 
 def apply_migrations(dst: psycopg.Connection) -> list[str]:
@@ -203,11 +213,17 @@ def plan_export(src: psycopg.Connection) -> dict:
         ratio = max(total_size / table_size, 1.0) if table_size else 1.0
         tables[table] = {"rows": int(rows), "row_bytes": int(row_bytes), "index_ratio": round(ratio, 3), "estimated_bytes": int(row_bytes * ratio)}
     excluded_fjc = src.execute(f"SELECT count(*) FROM dispute d WHERE NOT ({DISPUTE_FILTER})").fetchone()[0]
+    text_kept, text_dropped = src.execute(
+        f"""SELECT count(*) FILTER (WHERE d.id IN ({TEXT_KEPT_DISPUTE_IDS}) AND d.decision_text IS NOT NULL),
+                   count(*) FILTER (WHERE d.id NOT IN ({TEXT_KEPT_DISPUTE_IDS}) AND d.decision_text IS NOT NULL)
+            FROM dispute d WHERE {DISPUTE_FILTER}""").fetchone()
     total = sum(t["estimated_bytes"] for t in tables.values())
     return {
         "migrations": names,
         "tables": tables,
         "excluded_fjc_disputes": int(excluded_fjc),
+        "disputes_with_full_text": int(text_kept),
+        "disputes_metadata_and_url_only": int(text_dropped),
         "total_estimated_bytes": total,
         "max_bytes": MAX_EXPORT_BYTES,
         "within_budget": total < MAX_EXPORT_BYTES,

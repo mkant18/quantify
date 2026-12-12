@@ -197,3 +197,21 @@ def test_remap_refuses_to_drop_a_verified_contract():
 def test_remap_rejects_a_contract_the_package_never_identified():
     with pytest.raises(ValueError, match="contract 99 has no entry"):
         remap_by_external_id(FakeConn({}), IDENTITIES, [{"contract_id": 99}], [])
+
+
+def test_searched_contracts_become_partial_history_and_blocked_or_known_ones_do_not(db):
+    ids = {s: setup_contract(db, f"hist-{s}") for s in ("candidate_match", "no_public_match_found", "access_blocked", "known")}
+    db.execute("UPDATE contract SET history_known = 'unknown' WHERE id = ANY(%s)", (list(ids.values()),))
+    db.execute("UPDATE contract SET history_known = 'yes' WHERE id = %s", (ids["known"],))
+    records = []
+    for status, cid in ids.items():
+        r = observation(cid, "no_public_match_found" if status == "known" else status)
+        r["cases"] = []
+        records.append(r)
+    counts = ingest(db, records, [], "hist-test")
+    history = dict(db.execute("SELECT id, history_known FROM contract WHERE id = ANY(%s)", (list(ids.values()),)).fetchall())
+    assert history[ids["candidate_match"]] == "partial" and history[ids["no_public_match_found"]] == "partial"
+    assert history[ids["access_blocked"]] == "unknown"  # a blocked search observed nothing
+    assert history[ids["known"]] == "yes"  # never downgraded
+    assert counts["history_partial"] == 2
+    assert ingest(db, records, [], "hist-test")["history_partial"] == 0  # idempotent

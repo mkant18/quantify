@@ -25,6 +25,7 @@ def test_unknown_history_is_counted_separately_and_is_not_at_risk():
     rows = [member(1, history="no"), member(2, history="unknown"), member(3, history="partial"), member(4, history="unknown")]
     t = d.tally(rows, disputed={2}, fingerprints={})
     assert t["n_history_unknown"] == 2 and t["n_full_contract"] == 2 and t["total_observed_contracts"] == 2
+    assert t["n_history_partial"] == 1 and t["rate_eligible"] is True  # partial is at risk and counted, and flagged
     assert t["disputed_contracts"] == 0 and t["rate_eligible"] is True
 
 

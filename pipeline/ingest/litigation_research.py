@@ -122,7 +122,23 @@ def ingest(conn, records, verifications, run_id, directory=Path('.')):
             # Evidence is retained verbatim in JSONB; causal attribution requires the existing review workflow.
             # No worker-proposed attribution is silently approved, and no event overwrites existing outcome rows.
             counts["published_links"] += 1
+    counts["history_partial"] = mark_partial_history(conn, [r["contract_id"] for r in records if r["status"] in SEARCHED])
     return counts
+
+
+# A completed public-record search (match or not) makes a contract's dispute history partially known: what the public
+# record shows is observed, private arbitrations and confidential settlements are not. access_blocked stays unknown.
+SEARCHED = ("verified_match", "candidate_match", "no_public_match_found")
+
+
+def mark_partial_history(conn, contract_ids) -> int:
+    """Set history_known = 'partial' on researched full contracts whose history was 'unknown'; never downgrades 'yes'/'no'."""
+    if not contract_ids:
+        return 0
+    return conn.execute(
+        """UPDATE contract SET history_known = 'partial'
+           WHERE id = ANY(%s) AND contract_origin = 'full_contract' AND history_known = 'unknown'""",
+        (list(contract_ids),)).rowcount
 
 
 def remap_by_external_id(conn, identities, records, verifications, source_kind="cuad"):

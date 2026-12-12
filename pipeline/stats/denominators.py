@@ -3,6 +3,9 @@
 A pattern's membership is split by what each contract can honestly tell us:
   n_full_contract       full contracts with a known dispute history: the at-risk census (disputed + undisputed)
   n_history_unknown     full contracts whose history is unknown: counted, but neither disputed nor undisputed
+  n_history_partial     the part of n_full_contract whose history is 'partial' (a public-record litigation search was done):
+                        at risk and counted, but "undisputed" there means only "no public match found", so any rate over
+                        them is a lower bound on the true dispute rate
   n_opinion_excerpt     clauses quoted in a court opinion: every one is disputed by construction, so they are a case-control
                         numerator and never enter the denominator
 Corpus holders (`is_corpus`) are not contracts and are never counted. Full contracts are deduplicated by contract identity
@@ -70,6 +73,7 @@ def tally(members: list[tuple], disputed: set[int], fingerprints: dict[int, str]
             continue
         kept[identity] = [cid in disputed, history, start, end, term]
     unknown = sum(1 for _, history, *_ in kept.values() if history == "unknown")
+    partial = sum(1 for _, history, *_ in kept.values() if history == "partial")
     at_risk = [v for v in kept.values() if v[1] != "unknown"]
     exposures = [exposure_years(start, end, term) for _, _, start, end, term in at_risk]
     n_disputed = sum(1 for v in at_risk if v[0])
@@ -82,6 +86,7 @@ def tally(members: list[tuple], disputed: set[int], fingerprints: dict[int, str]
         "n_full_contract": len(at_risk),
         "n_opinion_excerpt": excerpts,
         "n_history_unknown": unknown,
+        "n_history_partial": partial,
         "years_imputed": any(imputed for _, imputed in exposures),
         "rate_eligible": len(at_risk) > 0,
     }
@@ -104,10 +109,10 @@ def compute_denominators(conn, *, version: int = 1) -> list[dict]:
             """INSERT INTO pattern_denominator
                (pattern_id, pattern_version, disputed_contracts, undisputed_contracts, total_observed_contracts,
                 contract_years_observed, dedup_dropped_contracts, n_full_contract, n_opinion_excerpt, n_history_unknown,
-                years_imputed, rate_eligible, computed_at)
+                n_history_partial, years_imputed, rate_eligible, computed_at)
                VALUES (%(pid)s,%(version)s,%(disputed_contracts)s,%(undisputed_contracts)s,%(total_observed_contracts)s,
                        %(contract_years_observed)s,%(dedup_dropped_contracts)s,%(n_full_contract)s,%(n_opinion_excerpt)s,
-                       %(n_history_unknown)s,%(years_imputed)s,%(rate_eligible)s,now())
+                       %(n_history_unknown)s,%(n_history_partial)s,%(years_imputed)s,%(rate_eligible)s,now())
                ON CONFLICT (pattern_id, pattern_version) DO UPDATE SET
                  disputed_contracts = EXCLUDED.disputed_contracts,
                  undisputed_contracts = EXCLUDED.undisputed_contracts,
@@ -117,6 +122,7 @@ def compute_denominators(conn, *, version: int = 1) -> list[dict]:
                  n_full_contract = EXCLUDED.n_full_contract,
                  n_opinion_excerpt = EXCLUDED.n_opinion_excerpt,
                  n_history_unknown = EXCLUDED.n_history_unknown,
+                 n_history_partial = EXCLUDED.n_history_partial,
                  years_imputed = EXCLUDED.years_imputed,
                  rate_eligible = EXCLUDED.rate_eligible,
                  computed_at = now()""",
@@ -143,6 +149,7 @@ def main(argv: list[str] | None = None) -> int:
         "sum_dedup_dropped": sum(r["dedup_dropped_contracts"] for r in rows),
         "sum_opinion_excerpt": sum(r["n_opinion_excerpt"] for r in rows),
         "sum_history_unknown": sum(r["n_history_unknown"] for r in rows),
+        "sum_history_partial": sum(r["n_history_partial"] for r in rows),
         "rate_eligible_patterns": sum(r["rate_eligible"] for r in rows),
     }
     print(json.dumps(summary, indent=2))

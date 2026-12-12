@@ -19,6 +19,8 @@ class SrcConn:
             row = (10, 10 * self.row_bytes)
         elif "count(*) FROM dispute d WHERE NOT" in sql:
             row = (self.excluded,)
+        elif "FILTER (WHERE d.id IN" in sql:
+            row = (3, 5)
         else:
             raise AssertionError(sql)
         return type("C", (), {"fetchone": lambda s: row})()
@@ -49,8 +51,9 @@ def test_plan_export_sizes_every_table_and_excludes_fjc():
     assert plan["tables"]["dispute"] == {"rows": 10, "row_bytes": 10_000, "index_ratio": 2.0, "estimated_bytes": 20_000}
     assert plan["total_estimated_bytes"] == 20_000 * len(ex.COPY_SPECS)
     assert plan["excluded_fjc_disputes"] == 7
+    assert plan["disputes_with_full_text"] == 3 and plan["disputes_metadata_and_url_only"] == 5
     assert plan["within_budget"] is True
-    assert {"0001_init.sql", "0013_unified_graph_invariants.sql"} <= set(plan["migrations"])
+    assert {"0001_init.sql", "0013_unified_graph_invariants.sql", "0014_denominator_partial_history.sql"} <= set(plan["migrations"])
 
 
 def test_plan_export_flags_over_budget():
@@ -64,10 +67,19 @@ def test_dispute_filter_excludes_fjc_rows_but_keeps_attributed_ones():
     assert ex.COPY_SPECS[[s[0] for s in ex.COPY_SPECS].index("dispute")][1].count(ex.DISPUTE_FILTER) == 1
 
 
-def test_check_migrations_cover_requires_0001_through_0013():
-    names = [f"{n:04d}_x.sql" for n in range(1, 14)]
+def test_full_text_travels_only_for_disputes_graph_evidence_points_into():
+    select = ex.COPY_SPECS[[s[0] for s in ex.COPY_SPECS].index("dispute")][1]
+    assert f"CASE WHEN d.id IN ({ex.TEXT_KEPT_DISPUTE_IDS}) THEN d.decision_text END" in select
+    for table in ("attribution", "dispute_contract", "contract_litigation_evidence"):
+        assert f"SELECT dispute_id FROM {table}" in ex.TEXT_KEPT_DISPUTE_IDS
+    assert "n_history_partial" in ex.COPY_SPECS[[s[0] for s in ex.COPY_SPECS].index("pattern_denominator")][1]
+    assert "embed_cache" in ex.RLS_TABLES
+
+
+def test_check_migrations_cover_requires_0001_through_0014():
+    names = [f"{n:04d}_x.sql" for n in range(1, 15)]
     ex.check_migrations_cover(names)
-    with pytest.raises(SystemExit, match="13"):
+    with pytest.raises(SystemExit, match="14"):
         ex.check_migrations_cover(names[:-1])
 
 

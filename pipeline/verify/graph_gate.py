@@ -157,7 +157,8 @@ def collect_counts(conn) -> dict[str, Any]:
     denom = conn.execute(
         """SELECT count(*), coalesce(sum(disputed_contracts), 0), coalesce(sum(undisputed_contracts), 0),
                   coalesce(sum(total_observed_contracts), 0), coalesce(sum(n_full_contract), 0),
-                  coalesce(sum(n_opinion_excerpt), 0), coalesce(sum(n_history_unknown), 0)
+                  coalesce(sum(n_opinion_excerpt), 0), coalesce(sum(n_history_unknown), 0),
+                  coalesce(sum(n_history_partial), 0), count(*) FILTER (WHERE rate_eligible)
            FROM pattern_denominator"""
     ).fetchone()
     audit = conn.execute(
@@ -170,7 +171,8 @@ def collect_counts(conn) -> dict[str, Any]:
         "edges": {t: count(t) for t in EDGE_TABLES},
         "graded_links": dict(conn.execute("SELECT evidence_grade, count(*) FROM attribution GROUP BY evidence_grade ORDER BY 1").fetchall()),
         "pattern_denominator": dict(zip(
-            ("patterns", "disputed", "undisputed", "total_observed", "n_full_contract", "n_opinion_excerpt", "n_history_unknown"),
+            ("patterns", "disputed", "undisputed", "total_observed", "n_full_contract", "n_opinion_excerpt", "n_history_unknown",
+             "n_history_partial", "rate_eligible_patterns"),
             (int(v) for v in denom),
         )),
         "ingest_audit": {k: {"raw": r, "loaded": l, "rejected": x} for k, r, l, x in audit},

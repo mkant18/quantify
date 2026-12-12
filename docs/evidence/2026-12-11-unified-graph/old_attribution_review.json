@@ -1,0 +1,382 @@
+{
+  "reviewer": "anthropic/claude-sonnet-5.5",
+  "prompt_version": "old-attribution-review-v1",
+  "cross_check": "anthropic/claude-opus-5.5 (10 rows reviewed before the gateway refused the model with 429 'no access')",
+  "policy": "merged only if deterministically resolvable, quote-hygienic and approved by the reviewer; then judge_type model, model_inferred, proposed",
+  "rows": [
+    {
+      "attribution_id": 6,
+      "dispute_ref": "asbca:ASBCA 61932 [2019-05-08]",
+      "clause_type": "Termination For Convenience",
+      "proposed_role": "primary",
+      "review": {
+        "confidence": 0.85,
+        "evidence_supports_link": false,
+        "model": "anthropic/claude-sonnet-5.5",
+        "prompt_version": "old-attribution-review-v1",
+        "reason": "The decision turns on a standard FAR 52.249-2 termination for convenience clause (government, fixed-price) read into a ratified contract under the Christian Doctrine. The CLAUSE is a Bank of America maintenance-services termination clause from a different contract. The kind is the same but the operative wording and context differ, and the decision never interprets or applies this clause.",
+        "role": "none",
+        "verdict": "reject"
+      },
+      "cross_check": {
+        "confidence": 0.7,
+        "evidence_supports_link": true,
+        "model": "anthropic/claude-opus-5.5",
+        "prompt_version": "old-attribution-review-v1",
+        "reason": "The Board read the FAR 52.249-2 termination-for-convenience clause into the ratified contract under the Christian Doctrine. It held that the government's stop-work directions constructively terminated the contract for convenience, and that holding drives the damages award. The FAR clause grants the same kind of unilateral at-will convenience termination right as CLAUSE.",
+        "role": "primary",
+        "verdict": "approve"
+      }
+    },
+    {
+      "attribution_id": 7,
+      "dispute_ref": "asbca:ASBCA 60647 [2018-09-04]",
+      "clause_type": "Liquidated Damages",
+      "proposed_role": "primary",
+      "review": {
+        "confidence": 0.97,
+        "evidence_supports_link": false,
+        "model": "anthropic/claude-sonnet-5.5",
+        "prompt_version": "old-attribution-review-v1",
+        "reason": "The decision concerns a FAR 52.211-12 liquidated damages clause in a government construction contract's default termination. The CLAUSE is a franchise-style post-termination liquidated damages formula based on Monthly Royalty Fees, which is a different kind of clause with different operative wording.",
+        "role": "none",
+        "verdict": "reject"
+      },
+      "cross_check": {
+        "confidence": 0.9,
+        "evidence_supports_link": false,
+        "model": "anthropic/claude-opus-5.5",
+        "prompt_version": "old-attribution-review-v1",
+        "reason": "The decision cites the FAR 52.211-12 construction-delay liquidated damages clause only to show that default termination and delay damages can coexist, and the appeal turns on the default termination. The CLAUSE is a franchise early-termination liquidated damages formula based on royalty fees, which is a different kind of clause with different wording.",
+        "role": "none",
+        "verdict": "reject"
+      }
+    },
+    {
+      "attribution_id": 8,
+      "dispute_ref": "asbca:ASBCA 62938 [2023-06-15]",
+      "clause_type": "Cap On Liability",
+      "proposed_role": "primary",
+      "review": {
+        "confidence": 0.85,
+        "evidence_supports_link": false,
+        "model": "anthropic/claude-sonnet-5.5",
+        "prompt_version": "old-attribution-review-v1",
+        "reason": "The decision concerns a motion for reconsideration of a statute-of-limitations (claim accrual under FAR 33.201) ruling. The evidence does not show a contractual two-year suit limitation clause, and a limitations clause is not a cap on liability. The link is not supported.",
+        "role": "none",
+        "verdict": "reject"
+      },
+      "cross_check": {
+        "confidence": 0.88,
+        "evidence_supports_link": false,
+        "model": "anthropic/claude-opus-5.5",
+        "prompt_version": "old-attribution-review-v1",
+        "reason": "The decision applies the statutory Contract Disputes Act limitations period, with accrual under FAR 33.201, to APL's claims. It does not interpret or apply any contractual clause requiring claims to be commenced within two years.",
+        "role": "none",
+        "verdict": "reject"
+      }
+    },
+    {
+      "attribution_id": 9,
+      "dispute_ref": "asbca:ASBCA 60641 [2019-01-29]",
+      "clause_type": "Termination For Convenience",
+      "proposed_role": "primary",
+      "review": {
+        "confidence": 0.8,
+        "evidence_supports_link": false,
+        "model": "anthropic/claude-sonnet-5.5",
+        "prompt_version": "old-attribution-review-v1",
+        "reason": "The decision concerns a government termination for convenience and the damages claimed, but the evidence never quotes or interprets a clause giving either party the right to terminate on 30 days' written notice. It only mentions the option year and the conclusion, so it does not show a clause of that kind and wording.",
+        "role": "none",
+        "verdict": "reject"
+      },
+      "cross_check": {
+        "confidence": 0.85,
+        "evidence_supports_link": false,
+        "model": "anthropic/claude-opus-5.5",
+        "prompt_version": "old-attribution-review-v1",
+        "reason": "The evidence mentions a government termination for convenience only in passing, while declining to rule on option-year damages after granting summary judgment on consequential damages. It does not interpret or apply a mutual 'either party may terminate on 30 days written notice' clause, and a government-only convenience termination is a different kind of clause with different wording.",
+        "role": "none",
+        "verdict": "reject"
+      }
+    },
+    {
+      "attribution_id": 10,
+      "dispute_ref": "asbca:ASBCA 63605 [2024-04-03]",
+      "clause_type": "Liquidated Damages",
+      "proposed_role": "contributing",
+      "review": {
+        "confidence": 0.96,
+        "evidence_supports_link": false,
+        "model": "anthropic/claude-sonnet-5.5",
+        "prompt_version": "old-attribution-review-v1",
+        "reason": "The decision is a federal procurement dispute at the ASBCA about COFD appeal timing. It mentions only a government-contract Liquidated Damages clause, which concerns performance deadlines. The CLAUSE is a franchise royalty-based liquidated damages provision, which is a different kind of clause with different wording, and nothing in the evidence interprets or applies it.",
+        "role": "none",
+        "verdict": "reject"
+      },
+      "cross_check": {
+        "confidence": 0.95,
+        "evidence_supports_link": false,
+        "model": "anthropic/claude-opus-5.5",
+        "prompt_version": "old-attribution-review-v1",
+        "reason": "The decision is an ASBCA timeliness dispute over a government construction contract. The evidence only notes that the contracting officer cited a FAR-style Liquidated Damages clause for delay. That clause is not a franchise early-termination formula based on royalty fees, and the dispute turns on appeal deadlines, not on such a clause.",
+        "role": "none",
+        "verdict": "reject"
+      }
+    },
+    {
+      "attribution_id": 11,
+      "dispute_ref": "asbca:ASBCA 61525 [2021-10-18]",
+      "clause_type": "Termination For Convenience",
+      "proposed_role": "contributing",
+      "review": {
+        "confidence": 0.96,
+        "evidence_supports_link": false,
+        "model": "anthropic/claude-sonnet-5.5",
+        "prompt_version": "old-attribution-review-v1",
+        "reason": "The decision is an ASBCA denial of reconsideration about waiver of a prior material breach defense to a default termination. A contractor's request for a no-cost termination for convenience is cited only as a factual example, and no clause like Bank of America's Maintenance Services termination-for-convenience provision is interpreted or applied.",
+        "role": "none",
+        "verdict": "reject"
+      },
+      "cross_check": {
+        "confidence": 0.85,
+        "evidence_supports_link": false,
+        "model": "anthropic/claude-opus-5.5",
+        "prompt_version": "old-attribution-review-v1",
+        "reason": "This reconsideration decision is about default termination, prior material breach and waiver by reservation of rights. ACI's request for a no-cost termination for convenience appears only as factual evidence bearing on waiver. The Board does not interpret or apply any termination-for-convenience clause.",
+        "role": "mentioned",
+        "verdict": "reject"
+      }
+    },
+    {
+      "attribution_id": 12,
+      "dispute_ref": "asbca:ASBCA 58198 [2014-01-15]",
+      "clause_type": "Cap On Liability",
+      "proposed_role": "primary",
+      "review": {
+        "confidence": 0.96,
+        "evidence_supports_link": false,
+        "model": "anthropic/claude-sonnet-5.5",
+        "prompt_version": "old-attribution-review-v1",
+        "reason": "The decision concerns when a claim accrued under the Contract Disputes Act's six-year limitations period for a government contract. It never interprets or applies a contractual two-year suit-limitation clause, so it has no link to this clause.",
+        "role": "none",
+        "verdict": "reject"
+      },
+      "cross_check": {
+        "confidence": 0.9,
+        "evidence_supports_link": false,
+        "model": "anthropic/claude-opus-5.5",
+        "prompt_version": "old-attribution-review-v1",
+        "reason": "The decision applies the statutory six-year Contract Disputes Act limitations period to a government contract claim. It does not interpret or apply a contractual two-year limitation-on-claims clause.",
+        "role": "none",
+        "verdict": "reject"
+      }
+    },
+    {
+      "attribution_id": 13,
+      "dispute_ref": "asbca:ASBCA 62876 [2023-11-17]",
+      "clause_type": "Liquidated Damages",
+      "proposed_role": "primary",
+      "review": {
+        "confidence": 0.97,
+        "evidence_supports_link": false,
+        "model": "anthropic/claude-sonnet-5.5",
+        "prompt_version": "old-attribution-review-v1",
+        "reason": "The clause is a franchise-style liquidated damages provision based on royalty fees after termination. The ASBCA decision concerns a government construction contract's delay-based liquidated damages clause and a jurisdictional dispute over a bid protest delay claim. It never interprets or applies a clause of the same kind or wording.",
+        "role": "none",
+        "verdict": "reject"
+      },
+      "cross_check": {
+        "confidence": 0.9,
+        "evidence_supports_link": false,
+        "model": "anthropic/claude-opus-5.5",
+        "prompt_version": "old-attribution-review-v1",
+        "reason": "The CLAUSE is a franchise early-termination liquidated damages formula based on royalty fees. The decision concerns a government construction contract's delay liquidated damages, where the Board resolves only a jurisdictional question about unsubmitted bid-protest delay claims and does not interpret a clause of that kind or wording.",
+        "role": "none",
+        "verdict": "reject"
+      }
+    },
+    {
+      "attribution_id": 14,
+      "dispute_ref": "asbca:ASBCA 62782 [2021-09-02]",
+      "clause_type": "Termination For Convenience",
+      "proposed_role": "primary",
+      "review": {
+        "confidence": 0.96,
+        "evidence_supports_link": false,
+        "model": "anthropic/claude-sonnet-5.5",
+        "prompt_version": "old-attribution-review-v1",
+        "reason": "The decision concerns a government BPA that could be cancelled on 30 days' notice and was held not to be a binding contract, so the Board lacked jurisdiction. It does not involve Bank of America's termination for convenience of Maintenance Services, and it does not interpret a clause of that kind.",
+        "role": "none",
+        "verdict": "reject"
+      },
+      "cross_check": {
+        "confidence": 0.7,
+        "evidence_supports_link": false,
+        "model": "anthropic/claude-opus-5.5",
+        "prompt_version": "old-attribution-review-v1",
+        "reason": "The decision turns on whether a BPA lacks mutual obligations and is therefore not a contract, a jurisdictional question. It cites a BPA provision allowing cancellation on 30 days' notice only to illustrate that non-obligatory nature, which is not a termination-for-convenience clause of substantially the same wording being interpreted to decide the dispute.",
+        "role": "mentioned",
+        "verdict": "reject"
+      }
+    },
+    {
+      "attribution_id": 15,
+      "dispute_ref": "asbca:ASBCA 58852 [2008-04-21]",
+      "clause_type": "Termination For Convenience",
+      "proposed_role": "primary",
+      "review": {
+        "confidence": 0.93,
+        "evidence_supports_link": false,
+        "model": "anthropic/claude-sonnet-5.5",
+        "prompt_version": "old-attribution-review-v1",
+        "reason": "The decision involves a federal government contract (DISA/ESCgov) terminated for convenience under FAR 52.212-4(l), not a Bank of America maintenance services clause. The termination for convenience is a different contract's clause, and the evidence does not show the same operative wording.",
+        "role": "none",
+        "verdict": "reject"
+      },
+      "cross_check": {
+        "confidence": 0.6,
+        "evidence_supports_link": true,
+        "model": "anthropic/claude-opus-5.5",
+        "prompt_version": "old-attribution-review-v1",
+        "reason": "The evidence shows the government terminated ESCgov's contract for convenience under FAR 52.212-4(l), a right-to-terminate-at-any-time-for-convenience clause of the same kind as CLAUSE, and the dispute that follows concerns the termination settlement. The main issues appear to be settlement costs and intellectual property, not the meaning of the convenience-termination right itself, so its role is contributing rather than primary.",
+        "role": "contributing",
+        "verdict": "approve"
+      }
+    },
+    {
+      "attribution_id": 16,
+      "dispute_ref": "asbca:ASBCA 62319 [2020-06-16]",
+      "clause_type": "Cap On Liability",
+      "proposed_role": "primary",
+      "review": {
+        "confidence": 0.96,
+        "evidence_supports_link": false,
+        "model": "anthropic/claude-sonnet-5.5",
+        "prompt_version": "old-attribution-review-v1",
+        "reason": "The ASBCA decision concerns a motion to dismiss for failure to state a claim, a settlement release, and the six-year statute of limitations. It never mentions a clause waiving buyer claims unless made in writing within 150 days of delivery, so it does not turn on that kind of clause.",
+        "role": "none",
+        "verdict": "reject"
+      },
+      "cross_check": null
+    },
+    {
+      "attribution_id": 17,
+      "dispute_ref": "asbca:ASBCA 62067 [2023-03-01]",
+      "clause_type": "Termination For Convenience",
+      "proposed_role": "primary",
+      "review": {
+        "confidence": 0.8,
+        "evidence_supports_link": false,
+        "model": "anthropic/claude-sonnet-5.5",
+        "prompt_version": "old-attribution-review-v1",
+        "reason": "The decision involves a government contract that terminated for convenience under FAR 52.212-4(l), not a Bank of America maintenance services agreement. The clause is a different contract's clause with different wording, and the evidence does not show the dispute turning on a clause of substantially the same operative wording.",
+        "role": "none",
+        "verdict": "reject"
+      },
+      "cross_check": null
+    },
+    {
+      "attribution_id": 18,
+      "dispute_ref": "asbca:ASBCA 60776 [2019-07-03]",
+      "clause_type": "Cap On Liability",
+      "proposed_role": "primary",
+      "review": {
+        "confidence": 0.95,
+        "evidence_supports_link": false,
+        "model": "anthropic/claude-sonnet-5.5",
+        "prompt_version": "old-attribution-review-v1",
+        "reason": "The decision applies the Contract Disputes Act's 6-year statutory limitations period to the government's claim. It does not interpret or rely on a contractual two-year claim-commencement clause, and that clause is a limitations provision rather than a liability cap.",
+        "role": "none",
+        "verdict": "reject"
+      },
+      "cross_check": null
+    },
+    {
+      "attribution_id": 19,
+      "dispute_ref": "asbca:ASBCA 56105 [2021-09-13]",
+      "clause_type": "Termination For Convenience",
+      "proposed_role": "primary",
+      "review": {
+        "confidence": 0.96,
+        "evidence_supports_link": false,
+        "model": "anthropic/claude-sonnet-5.5",
+        "prompt_version": "old-attribution-review-v1",
+        "reason": "The decision is an ASBCA ruling on a motion for reconsideration about a government construction contract terminated for default. The Bank of America maintenance-services termination-for-convenience clause is a different contract, and the decision does not interpret or apply any such clause.",
+        "role": "none",
+        "verdict": "reject"
+      },
+      "cross_check": null
+    },
+    {
+      "attribution_id": 20,
+      "dispute_ref": "asbca:ASBCA 64036 [2025-07-15]",
+      "clause_type": "Termination For Convenience",
+      "proposed_role": "contributing",
+      "review": {
+        "confidence": 0.9,
+        "evidence_supports_link": false,
+        "model": "anthropic/claude-sonnet-5.5",
+        "prompt_version": "old-attribution-review-v1",
+        "reason": "The decision concerns a government termination for convenience of a FAR 52.212-4 commercial contract, but it turns on a release in Mod 2, accord and satisfaction, and CDA jurisdiction. The evidence does not show the tribunal interpreting or applying a mutual 30-day-notice termination clause like the one proposed.",
+        "role": "none",
+        "verdict": "reject"
+      },
+      "cross_check": null
+    },
+    {
+      "attribution_id": 21,
+      "dispute_ref": "asbca:ASBCA 63051 [2024-06-13]",
+      "clause_type": "Liquidated Damages",
+      "proposed_role": "primary",
+      "review": {
+        "confidence": 0.96,
+        "evidence_supports_link": false,
+        "model": "anthropic/claude-sonnet-5.5",
+        "prompt_version": "old-attribution-review-v1",
+        "reason": "The ASBCA decision concerns CDA jurisdiction and a motion to strike for a government insurance-billing contract incorporating FAR 52.212-4. Nothing in the evidence shows a liquidated damages clause providing 0.5% per day on late payment, so the proposed link is unsupported.",
+        "role": "none",
+        "verdict": "reject"
+      },
+      "cross_check": null
+    },
+    {
+      "attribution_id": 22,
+      "dispute_ref": "asbca:ASBCA 63900 [2025-04-10]",
+      "clause_type": "Liquidated Damages",
+      "proposed_role": "contributing",
+      "review": {
+        "confidence": 0.97,
+        "evidence_supports_link": false,
+        "model": "anthropic/claude-sonnet-5.5",
+        "prompt_version": "old-attribution-review-v1",
+        "reason": "The clause is a franchise-style liquidated damages provision based on royalty fees. The ASBCA decision concerns a federal construction contract, where USACE assessed delay-based liquidated damages and the Board addresses CDA jurisdiction under Maropakis. It does not interpret or apply a clause of the same kind or with similar wording.",
+        "role": "none",
+        "verdict": "reject"
+      },
+      "cross_check": null
+    },
+    {
+      "attribution_id": 23,
+      "dispute_ref": "asbca:ASBCA 62957 [2023-08-25]",
+      "clause_type": "Termination For Convenience",
+      "proposed_role": "contributing",
+      "review": {
+        "confidence": 0.9,
+        "evidence_supports_link": false,
+        "model": "anthropic/claude-sonnet-5.5",
+        "prompt_version": "old-attribution-review-v1",
+        "reason": "The decision involves a government partial termination for convenience under FAR 52.249-2, which is a different clause from a mutual \"either party may terminate with 30 days written notice\" provision. The passage only recites facts about the termination and settlement proposal, and it does not interpret or apply a clause with substantially the same wording.",
+        "role": "mentioned",
+        "verdict": "reject"
+      },
+      "cross_check": null
+    }
+  ],
+  "summary": {
+    "reviewed": 18,
+    "approved": 0,
+    "cross_checked": 10,
+    "cross_check_agreement": 8
+  }
+}

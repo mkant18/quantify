@@ -28,6 +28,7 @@ def i2(*, total=5, missing_text=0, missing_clause=0, null_spans=0, mismatches=0,
 
 
 def i5(rows, members, *, memberless=0):
+    rows = [r + (0,) if len(r) == 10 else r for r in rows]  # n_history_partial defaults to 0
     return gi.check_i5_denominators(
         FakeConn(rows, members, count(memberless), count(0), count(0), count(1), count(10))
     )

@@ -20,6 +20,8 @@ from pipeline import trace
 # USD per million tokens. None means the output price is unknown.
 PRICES = {
     ("vercel-ai-gateway", "alibaba/qwen3-embedding-0.6b"): (0.01, 0.0),  # vercel.com/ai-gateway/models/qwen3-embedding-0.6b
+    ("vercel-ai-gateway", "anthropic/claude-opus-5.5"): (4.0, 20.0),  # gateway /v1/models pricing, read 2026-12-12
+    ("vercel-ai-gateway", "anthropic/claude-sonnet-5.5"): (2.0, 10.0),  # gateway /v1/models pricing, read 2026-12-12
     ("typesafe", "jev-1.14.0"): (0.042, 0.0),  # output free: docs/setup/decisions.md row 20
     ("openrouter", "scaledown/classify-1"): (0.04, None),  # input price from the 2026-12-02 bake-off; output price not stated
     ("openrouter", "scaledown/extract"): (0.04, 0.0),  # output free: docs/setup/decisions.md row 33

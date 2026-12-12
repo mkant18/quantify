@@ -1,7 +1,8 @@
 """Idempotent end-to-end rebuild of the unified US corporate graph.
 
-migrate -> load_all.run(US) -> opinion clauses -> litigation research import -> embed (hosted 0.6B, cache-first)
--> patterns, denominators, estimates -> merge old-graph attributions -> report.
+migrate -> load_all.run(US) -> opinion clauses -> litigation research import (researched contracts -> history 'partial')
+-> embed (hosted 0.6B, cache-first) -> patterns, denominators, estimates -> model review of old-graph attributions (cached)
+-> merge the approved ones -> report.
 
 Every run snapshots per-table row counts and content checksums before and after. --check-idempotent runs the whole
 pipeline twice and fails unless the second run changed 0 rows and made 0 paid embedding calls.
@@ -25,6 +26,7 @@ from pathlib import Path
 from typing import Any
 
 from pipeline import config, spend
+from pipeline.link.review_old_attributions import REVIEWS_PATH, GatewayReviewer
 from pipeline.verify.graph_invariants import QUOTE_LEADING_JUNK, QUOTE_NARRATIVE_MARKER
 
 log = logging.getLogger(__name__)
@@ -48,7 +50,7 @@ SNAPSHOT_TABLES: dict[str, str] = {
     "pattern_denominator": (
         "(pattern_id, pattern_version, disputed_contracts, undisputed_contracts, total_observed_contracts, "
         "contract_years_observed, dedup_dropped_contracts, n_full_contract, n_opinion_excerpt, n_history_unknown, "
-        "years_imputed, rate_eligible)"
+        "n_history_partial, years_imputed, rate_eligible)"
     ),
     "ingest_audit": "(run_id, source_kind, raw_count, loaded_count, rejected_count, rejection_reasons::text)",
     "embed_cache": "(embed_model, text_hash, dim)",
@@ -97,77 +99,77 @@ def _unmatched(row: dict[str, Any], reason: str) -> dict[str, Any]:
     return {"attribution_id": row.get("attribution_id"), "dispute_ref": row.get("dispute_ref"), "reason": reason}
 
 
-def merge_old_attributions(conn, rows: list[dict[str, Any]]) -> dict[str, Any]:
+def merge_old_attributions(conn, rows: list[dict[str, Any]], reviews: dict[str, dict[str, Any]] | None = None) -> dict[str, Any]:
     """Re-attach exported old-graph attributions to the rebuilt graph; every row ends up inserted, present or reported.
 
-    A dispute is matched by (source.kind, docket), a clause by text_hash, and the evidence must equal the rebuilt
-    decision_text span byte for byte. Status and evidence_grade are copied, never promoted, and no dispute_contract
-    link is created (I4)."""
+    A row is merged only if it resolves deterministically (review_old_attributions.resolve: dispute by (source.kind, docket),
+    clause by text_hash, evidence equal to the rebuilt decision_text span byte for byte), passes quote hygiene, AND a review
+    model approved it (`reviews`, keyed by content hash). It is inserted with the reviewer's role as judge_type 'model',
+    evidence_grade 'model_inferred', status 'proposed' (never promoted), created_by '<original>+review:<model>:<prompt>', and no
+    dispute_contract link is created (I4). Earlier merges of these rows that the current reviews do not approve are removed."""
+    from pipeline.link.review_old_attributions import PROMPT_VERSION, approved, resolve
+
+    reviews = reviews or {}
     seen: set[str] = set()
-    report: dict[str, Any] = {"input": len(rows), "duplicates_in_file": 0, "inserted": 0, "already_present": 0, "unmatched": []}
+    report: dict[str, Any] = {"input": len(rows), "duplicates_in_file": 0, "inserted": 0, "already_present": 0,
+                              "removed_stale": 0, "unmatched": []}
+    keep: set[tuple] = set()
+    origins = sorted({row["created_by"] for row in rows})
     for row in rows:
         digest = attribution_content_hash(row["dispute_ref"], row["clause_text_hash"], row["role"], row["evidence_text"])
         if digest in seen:
             report["duplicates_in_file"] += 1
             continue
         seen.add(digest)
-        kind, _, docket = row["dispute_ref"].partition(":")
-        if not docket:
-            report["unmatched"].append(_unmatched(row, "malformed_dispute_ref"))
+        res = resolve(conn, row)
+        if not res["ok"]:
+            report["unmatched"].append(_unmatched(row, res["reason"]))
             continue
-        disputes = conn.execute(
-            """SELECT d.id, d.decision_text FROM dispute d JOIN source s ON s.id = d.source_id
-               WHERE s.kind = %s AND (d.docket = %s OR %s = ANY(d.docket_aliases))
-                 AND (%s::text IS NULL OR d.forum = %s)""",
-            (kind, docket, docket, row.get("forum"), row.get("forum")),
-        ).fetchall()
-        if len(disputes) != 1:
-            report["unmatched"].append(_unmatched(row, "dispute_not_found" if not disputes else "ambiguous_dispute"))
-            continue
-        dispute_id, decision_text = disputes[0]
-        clauses = conn.execute(
-            """SELECT ci.id, ci.clause_type FROM clause_instance ci JOIN contract c ON c.id = ci.contract_id
-               WHERE ci.text_hash = %s AND NOT c.is_corpus ORDER BY ci.id""",
-            (row["clause_text_hash"],),
-        ).fetchall()
-        if row.get("clause_type") and len(clauses) > 1:
-            clauses = [c for c in clauses if c[1] == row["clause_type"]] or clauses
-        if len(clauses) != 1:
-            report["unmatched"].append(_unmatched(row, "clause_not_found" if not clauses else "ambiguous_clause"))
-            continue
-        clause_id = clauses[0][0]
-        start, end, text = row.get("evidence_start"), row.get("evidence_end"), row["evidence_text"]
-        if decision_text is None or start is None or end is None or decision_text[start:end] != text:
-            report["unmatched"].append(_unmatched(row, "evidence_span_mismatch"))
-            continue
+        text = row["evidence_text"]
         if re.search(QUOTE_LEADING_JUNK, text) or QUOTE_NARRATIVE_MARKER in text:
             report["unmatched"].append(_unmatched(row, "fails_quote_hygiene"))
             continue
-        present = conn.execute(
-            "SELECT 1 FROM attribution WHERE dispute_id = %s AND clause_instance_id = %s AND role = %s AND evidence_text = %s",
-            (dispute_id, clause_id, row["role"], text),
-        ).fetchone()
-        if present:
-            report["already_present"] += 1
+        review = reviews.get(digest)
+        if review is None:
+            report["unmatched"].append(_unmatched(row, "pending_model_review"))
             continue
+        if not approved(review):
+            report["unmatched"].append(_unmatched(row, "model_rejected"))
+            continue
+        created_by = f"{row['created_by']}+review:{review['model']}:{PROMPT_VERSION}"
+        key = (res["dispute_id"], res["clause_id"], review["role"], row["evidence_start"], row["evidence_end"], created_by)
+        keep.add(key)
         cur = conn.execute(
             """INSERT INTO attribution (dispute_id, clause_instance_id, role, judge_type, evidence_text, evidence_start,
                                       evidence_end, confidence, created_by, status, evidence_grade)
-               VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING""",
-            (dispute_id, clause_id, row["role"], row["judge_type"], text, start, end, row.get("confidence"),
-             row["created_by"], row["status"], row["evidence_grade"]),
+               VALUES (%s,%s,%s,'model',%s,%s,%s,%s,%s,'proposed','model_inferred') ON CONFLICT DO NOTHING""",
+            (res["dispute_id"], res["clause_id"], review["role"], text, row["evidence_start"], row["evidence_end"],
+             review["confidence"], created_by),
         )
         report["inserted" if cur.rowcount else "already_present"] += 1
+    # Remove unreviewed merges (created_by exactly an original tag) and reviewed merges the current verdicts no longer approve.
+    for origin in origins:
+        stale = conn.execute(
+            """SELECT id, dispute_id, clause_instance_id, role, evidence_start, evidence_end, created_by FROM attribution
+               WHERE judge_type = 'model' AND (created_by = %s OR created_by LIKE %s)""",
+            (origin, origin.replace("%", r"\%").replace("_", r"\_") + "+review:%"),
+        ).fetchall()
+        drop = [r[0] for r in stale if tuple(r[1:]) not in keep]
+        if drop:
+            conn.execute("DELETE FROM attribution WHERE id = ANY(%s)", (drop,))
+            report["removed_stale"] += len(drop)
     return report
 
 
-def run_once(conn, args: argparse.Namespace, run_id: str, embedder) -> dict[str, Any]:
+def run_once(conn, args: argparse.Namespace, run_id: str, embedder, reviewer=None) -> dict[str, Any]:
     """One full pass of the pipeline; every stage commits so a halted run resumes from the DB and the embed cache.
-    `embedder` is shared by the embed and pattern stages, so one cap and one paid-call count cover both."""
+    `embedder` is shared by the embed and pattern stages, so one cap and one paid-call count cover both. `reviewer` reviews
+    old-graph attributions not yet in the review cache (None: cached verdicts only, unreviewed rows stay out)."""
     from pipeline.extract.opinion_clauses import mine_disputes
     from pipeline.ingest import load_all
     from pipeline.ingest.migrate import migrate
     from pipeline.link.build_patterns_offline import build_all
+    from pipeline.link.review_old_attributions import review_old_attributions
     from pipeline.models.embed_gateway import embed_clauses
 
     stages: dict[str, Any] = {}
@@ -188,7 +190,10 @@ def run_once(conn, args: argparse.Namespace, run_id: str, embedder) -> dict[str,
     conn.commit()
     stages["patterns"] = build_all(conn, embedder, version=PATTERN_VERSION)
     stages["embedder_stats"] = dict(embedder.stats)
-    stages["old_attributions"] = merge_old_attributions(conn, load_old_attributions(args.old_attributions))
+    old_rows = load_old_attributions(args.old_attributions)
+    review = review_old_attributions(conn, old_rows, reviewer=reviewer, cache_path=args.review_cache)
+    stages["old_attribution_review"] = {k: review[k] for k in ("model", "prompt_version", "counts", "paid_calls", "usd", "rows")}
+    stages["old_attributions"] = merge_old_attributions(conn, old_rows, review["verdicts"])
     conn.commit()
     return stages
 
@@ -217,6 +222,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--mine-limit", type=int, default=1_000_000)
     ap.add_argument("--research-dir", type=Path, default=LITIGATION_RESEARCH_DIR)
     ap.add_argument("--old-attributions", type=Path, default=OLD_ATTRIBUTIONS_PATH)
+    ap.add_argument("--review-cache", type=Path, default=REVIEWS_PATH)
+    ap.add_argument("--review-cap-usd", type=float, default=0.75, help="spend cap for the old-attribution review model")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(message)s")
 
@@ -234,16 +241,23 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(estimate, indent=2))
             return 0 if estimate["under_cap"] else 1
 
+        from pipeline.ingest.migrate import migrate
+
+        migrate(conn)  # the snapshot reads columns that a pending migration may add
+        conn.commit()
         report: dict[str, Any] = {"run_id": run_id, "snapshot_before": snapshot(conn)}
         with metered_run() as embedder_for:
-            report["first_run"] = run_once(conn, args, run_id, embedder_for(conn, args.cap_usd))
+            report["first_run"] = run_once(conn, args, run_id, embedder_for(conn, args.cap_usd),
+                                           GatewayReviewer(cap_usd=args.review_cap_usd))
             report["snapshot_after"] = snapshot(conn)
             ok = True
             if args.check_idempotent:
-                report["second_run"] = run_once(conn, args, run_id, embedder_for(conn, args.cap_usd))
+                report["second_run"] = run_once(conn, args, run_id, embedder_for(conn, args.cap_usd),
+                                                GatewayReviewer(cap_usd=args.review_cap_usd))
                 report["snapshot_after_second"] = snapshot(conn)
                 report["idempotency_diffs"] = diff_snapshots(report["snapshot_after"], report["snapshot_after_second"])
-                report["second_run_paid_calls"] = report["second_run"]["embedder_stats"]["paid_calls"]
+                report["second_run_paid_calls"] = (report["second_run"]["embedder_stats"]["paid_calls"]
+                                                   + report["second_run"]["old_attribution_review"]["paid_calls"])
                 ok = not report["idempotency_diffs"] and report["second_run_paid_calls"] == 0
         report["pass"] = ok
 

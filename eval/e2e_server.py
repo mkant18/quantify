@@ -27,7 +27,7 @@ sys.path.insert(0, str(REPO_ROOT))
 E2E_REVIEW_TOKEN = "e2e-review-token"  # test-only write gate for the Review Queue; not a secret
 EMBED_URL = "https://ai-gateway.vercel.sh/v1"  # the hosted embedder the fault path pretends to call; never reached
 PROVIDER_ENV = (
-    "OPENROUTER_API_KEY", "TYPESAFE_API_KEY", "AI_GATEWAY_API_KEY", "VERCEL_OIDC_TOKEN", "ANTHROPIC_API_KEY",
+    "OPENROUTER_API_KEY", "TYPESAFE_API_KEY", "AI_GATEWAY_API_KEY", "VERCEL_API_GATEWAY_KEY", "VERCEL_OIDC_TOKEN", "ANTHROPIC_API_KEY",
     "OPENAI_API_KEY", "VOYAGE_API_KEY", "COHERE_API_KEY", "ISAACUS_API_KEY", "EMBED_API_URL", "EMBED_API_TOKEN",
     "DATABASE_URL", "DEFECT_BUDGET_USD", "VERCEL", "REVIEW_WRITE_TOKEN",
 )

@@ -167,7 +167,8 @@ class RemoteEmbedder:
         import httpx
         import numpy as np
 
-        token = self.token or os.getenv("AI_GATEWAY_API_KEY") or os.getenv("VERCEL_OIDC_TOKEN")
+        token = (self.token or os.getenv("AI_GATEWAY_API_KEY") or os.getenv("VERCEL_API_GATEWAY_KEY")  # the Doppler name for the same key
+                 or os.getenv("VERCEL_OIDC_TOKEN"))
         headers = {"Authorization": f"Bearer {token}"} if token else {}
         endpoint = httpx.URL(self.url)
         if (endpoint.scheme not in {"http", "https"} or not endpoint.host or endpoint.userinfo

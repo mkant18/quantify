@@ -315,6 +315,10 @@ def test_remote_embedder_token_precedence(monkeypatch):
     R.RemoteEmbedder("https://h/v1").embed(["a"])
     assert sent["headers"] == {"Authorization": "Bearer gw"}
     monkeypatch.delenv("AI_GATEWAY_API_KEY")
+    monkeypatch.setenv("VERCEL_API_GATEWAY_KEY", "doppler")  # the Doppler name for the gateway key
+    R.RemoteEmbedder("https://h/v1").embed(["a"])
+    assert sent["headers"] == {"Authorization": "Bearer doppler"}
+    monkeypatch.delenv("VERCEL_API_GATEWAY_KEY")
     R.RemoteEmbedder("https://h/v1").embed(["a"])
     assert sent["headers"] == {"Authorization": "Bearer oidc"}
     monkeypatch.delenv("VERCEL_OIDC_TOKEN")

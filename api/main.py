@@ -198,9 +198,11 @@ def health():
     from pipeline.link import patterns
     r = repo()
     embed_api = bool(os.getenv("EMBED_API_URL"))
-    hosted = bool(embed_api or config.key("OPENROUTER_API_KEY"))
+    from .repo import openrouter_embed_model  # Decision 51: the key alone does not select the OpenRouter embedder
     or_model = os.getenv("OPENROUTER_EMBED_MODEL") or OPENROUTER_EMBED_MODEL
-    declared = os.getenv("EMBED_MODEL", "alibaba/qwen3-embedding-0.6b") if embed_api else (or_model if hosted else None)
+    selected = openrouter_embed_model()
+    hosted = bool(embed_api or (selected and config.key("OPENROUTER_API_KEY")))
+    declared = os.getenv("EMBED_MODEL", "alibaba/qwen3-embedding-0.6b") if embed_api else (selected if hosted else None)
     embeddings = f"hosted ({declared})" if hosted and declared else "hosted" if hosted else "local or keyword fallback"
     if declared and not patterns.corpus_compatible_model(declared):
         embeddings += f"; not compatible with the stored vectors ({patterns.corpus_model()})"

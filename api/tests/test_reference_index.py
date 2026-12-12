@@ -400,14 +400,18 @@ def test_get_embedder_never_falls_back_to_local_weights(monkeypatch):
     monkeypatch.setattr(embed, "get_embedder", lambda *a, **k: (_ for _ in ()).throw(AssertionError("local weights loaded")))
     assert R.PgRepo(None)._get_embedder() is None
     monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
-    # The hosted default is Qwen3-Embedding-4B; the stored vectors are 0.6B unless the corpus was rebuilt, so a
-    # keyed repo refuses it (embed_model_mismatch) until PATTERN_EMBED_MODEL declares the 4B rebuild.
+    # Decision 51: the key alone selects no embedder (OpenRouter has no 0.6B and its default 4B is a different
+    # vector space than the stored 0.6B vectors), so a keyed repo takes the labelled type-only path.
+    assert R.PgRepo(None)._get_embedder() is None
+    # OpenRouter embeddings are an explicit opt-in. Until the corpus is rebuilt with that model, the guard refuses it.
+    monkeypatch.setenv("OPENROUTER_EMBED_MODEL", "qwen/qwen3-embedding-4b")
     refused = R.PgRepo(None)
     assert refused._get_embedder() is None and refused._embedder_reason == "embed_model_mismatch"
     monkeypatch.setenv("PATTERN_EMBED_MODEL", "qwen3-4b")
     assert isinstance(R.PgRepo(None)._get_embedder(), embed.OpenRouterEmbed)
     assert R._is_hosted_embedder(R.PgRepo(None)._get_embedder())  # the monthly spend cap applies to it
     monkeypatch.delenv("PATTERN_EMBED_MODEL")  # back to the 0.6B corpus: the hosted 0.6B worker is compatible
+    monkeypatch.delenv("OPENROUTER_EMBED_MODEL")
     monkeypatch.setenv("EMBED_API_URL", "https://example.invalid/v1")
     assert isinstance(R.PgRepo(None)._get_embedder(), R.RemoteEmbedder)  # an explicit hosted service still wins
     assert R.PgRepo(None, embedder=False)._get_embedder() is None  # `False` pins "no embedder" (spend tests)

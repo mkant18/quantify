@@ -347,9 +347,14 @@ def test_hosted_openrouter_embedder_is_reported_everywhere(monkeypatch):
     monkeypatch.delenv("OPENROUTER_EMBED_MODEL", raising=False)
     monkeypatch.delenv("LOCAL_EMBED_MODEL", raising=False)
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
-    assert repo_mod.openrouter_embed_model() is None  # nothing selects the hosted embedder without a key or an override
+    assert repo_mod.openrouter_embed_model() is None  # nothing selects the hosted embedder without an override
     monkeypatch.setenv("OPENROUTER_API_KEY", "fake-or-key")
-    assert repo_mod.openrouter_embed_model() == "qwen/qwen3-embedding-4b"  # Decision 48: the key alone selects it
+    assert repo_mod.openrouter_embed_model() is None  # Decision 51: the key alone no longer selects the 4B
+    row = next(m for m in repo_mod._model_inventory() if m["id"] == "qwen3-embed")
+    assert row["status"] == "not configured (set EMBED_API_URL)" and row["name"] == "alibaba/qwen3-embedding-0.6b"
+    monkeypatch.setenv("LOCAL_EMBED_MODEL", "openrouter")  # the explicit opt-in selects the default OpenRouter model
+    assert repo_mod.openrouter_embed_model() == "qwen/qwen3-embedding-4b"
+    monkeypatch.delenv("LOCAL_EMBED_MODEL")
 
     monkeypatch.setenv("OPENROUTER_EMBED_MODEL", "qwen/qwen3-embedding-4b")
     assert repo_mod.openrouter_embed_model() == "qwen/qwen3-embedding-4b"
@@ -390,8 +395,9 @@ def test_health_reports_a_hosted_openrouter_embedder(monkeypatch):
     monkeypatch.delenv("OPENROUTER_EMBED_MODEL", raising=False)
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     assert TestClient(main.app).get("/health").json()["embeddings"] == "local or keyword fallback"
-    monkeypatch.setenv("OPENROUTER_API_KEY", "fake-or-key")  # the key is what makes /health report a hosted embedder
-    monkeypatch.setenv("OPENROUTER_EMBED_MODEL", "qwen/qwen3-embedding-4b")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "fake-or-key")
+    assert TestClient(main.app).get("/health").json()["embeddings"] == "local or keyword fallback"  # Decision 51: key alone selects nothing
+    monkeypatch.setenv("OPENROUTER_EMBED_MODEL", "qwen/qwen3-embedding-4b")  # the explicit opt-in is what reports a hosted OpenRouter embedder
     assert (TestClient(main.app).get("/health").json()["embeddings"]
             == "hosted (qwen/qwen3-embedding-4b); not compatible with the stored vectors (qwen3-0.6b)")
     monkeypatch.setenv("PATTERN_EMBED_MODEL", "qwen3-4b")

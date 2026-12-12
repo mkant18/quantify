@@ -1,0 +1,488 @@
+{
+  "run_id": "rebuild-20261212",
+  "snapshot_before": {
+    "source": {
+      "rows": 21530,
+      "md5": "e1da803f3183cf15d219721d8a5e56f9"
+    },
+    "contract": {
+      "rows": 3548,
+      "md5": "c3e1c5e8604ad203ddbeaf5516c42cb8"
+    },
+    "clause_instance": {
+      "rows": 149637,
+      "md5": "fae557bedea8ae26954eab0fe397bbfd"
+    },
+    "clause_pattern": {
+      "rows": 266,
+      "md5": "99ce1ee4eea00ded3a8a63c5042f89ca"
+    },
+    "clause_pattern_member": {
+      "rows": 10133,
+      "md5": "591fd8ca9edd33726433bf19c89e02cf"
+    },
+    "dispute": {
+      "rows": 1283096,
+      "md5": "af8da5e450f28278840a898fb18d8bce"
+    },
+    "dispute_contract": {
+      "rows": 1609,
+      "md5": "280225fd212b01a8aa5052bf7a6cae3c"
+    },
+    "attribution": {
+      "rows": 1978,
+      "md5": "9be33c27a06dd8f43df645c916ac40b5"
+    },
+    "outcome": {
+      "rows": 1279385,
+      "md5": "1ffac0d457e200d2ea1e3fd7dabab380"
+    },
+    "estimate": {
+      "rows": 798,
+      "md5": "717bec611d34db3d2f527a7792f2a892"
+    },
+    "pattern_denominator": {
+      "rows": 266,
+      "md5": "9b66308dba3fe1623b642693c52307d6"
+    },
+    "ingest_audit": {
+      "rows": 26,
+      "md5": "f6d6b7526fecf75a1354c06bcec6c182"
+    },
+    "embed_cache": {
+      "rows": 102848,
+      "md5": "bad4b07a45c7a64a77175120c70ecefb"
+    }
+  },
+  "first_run": {
+    "migrate": [],
+    "load": {
+      "fjc_idb": {
+        "raw": 1262745,
+        "loaded": 1261506,
+        "rejected": 1239
+      },
+      "asbca": {
+        "raw": 836,
+        "loaded": 834,
+        "rejected": 2
+      },
+      "cbca": {
+        "raw": 300,
+        "loaded": 300,
+        "rejected": 0
+      },
+      "cap_caselaw": {
+        "raw": 0,
+        "loaded": 0,
+        "rejected": 0
+      },
+      "courtlistener": {
+        "raw": 1200,
+        "loaded": 1200,
+        "rejected": 0
+      },
+      "contractual_events": {
+        "raw": 207,
+        "loaded": 207,
+        "rejected": 0
+      },
+      "edgar_litigation": {
+        "raw": 89,
+        "loaded": 89,
+        "rejected": 0
+      },
+      "cold_cases": {
+        "raw": 19881,
+        "loaded": 18946,
+        "rejected": 935
+      },
+      "cuad": {
+        "raw": 510,
+        "loaded": 509,
+        "rejected": 1
+      },
+      "edgar_ex10": {
+        "raw": 1564,
+        "loaded": 1340,
+        "rejected": 224
+      },
+      "maud": {
+        "raw": 100,
+        "loaded": 100,
+        "rejected": 0
+      },
+      "alea": {
+        "raw": 58816,
+        "loaded": 20047,
+        "rejected": 38769
+      },
+      "acord": {
+        "raw": 3931,
+        "loaded": 3931,
+        "rejected": 0
+      }
+    },
+    "opinion_clauses": {
+      "disputes_scanned": 21574,
+      "disputes_with_quotes": 1595,
+      "clauses_extracted": 1969,
+      "attributions_written": 0,
+      "disputes_with_outcomes": 17879,
+      "outcomes_written": 17879
+    },
+    "embed": {
+      "clauses": 121203,
+      "embedded": 0,
+      "cache_hits": 0,
+      "cache_misses": 0,
+      "paid_calls": 0,
+      "tokens": 0,
+      "usd": 0.0,
+      "truncated": 0
+    },
+    "patterns": {
+      "embedder": "alibaba/qwen3-embedding-0.6b",
+      "types_clustered": 16,
+      "patterns_built": 266,
+      "estimates_written": 798,
+      "denominators_computed": 266,
+      "rate_eligible_patterns": 0,
+      "sum_disputed_contracts": 0,
+      "sum_undisputed_contracts": 0,
+      "sum_total_observed_contracts": 0
+    },
+    "embedder_stats": {
+      "cache_hits": 0,
+      "cache_misses": 0,
+      "paid_calls": 0,
+      "tokens": 0,
+      "usd": 0.0,
+      "truncated": 0
+    },
+    "old_attributions": {
+      "input": 18,
+      "duplicates_in_file": 0,
+      "inserted": 0,
+      "already_present": 9,
+      "unmatched": [
+        {
+          "attribution_id": 6,
+          "dispute_ref": "asbca:ASBCA 61932 [2019-05-08]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 8,
+          "dispute_ref": "asbca:ASBCA 62938 [2023-06-15]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 9,
+          "dispute_ref": "asbca:ASBCA 60641 [2019-01-29]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 15,
+          "dispute_ref": "asbca:ASBCA 58852 [2008-04-21]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 16,
+          "dispute_ref": "asbca:ASBCA 62319 [2020-06-16]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 17,
+          "dispute_ref": "asbca:ASBCA 62067 [2023-03-01]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 19,
+          "dispute_ref": "asbca:ASBCA 56105 [2021-09-13]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 21,
+          "dispute_ref": "asbca:ASBCA 63051 [2024-06-13]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 23,
+          "dispute_ref": "asbca:ASBCA 62957 [2023-08-25]",
+          "reason": "fails_quote_hygiene"
+        }
+      ]
+    }
+  },
+  "snapshot_after": {
+    "source": {
+      "rows": 21530,
+      "md5": "e1da803f3183cf15d219721d8a5e56f9"
+    },
+    "contract": {
+      "rows": 3548,
+      "md5": "c3e1c5e8604ad203ddbeaf5516c42cb8"
+    },
+    "clause_instance": {
+      "rows": 149637,
+      "md5": "fae557bedea8ae26954eab0fe397bbfd"
+    },
+    "clause_pattern": {
+      "rows": 266,
+      "md5": "99ce1ee4eea00ded3a8a63c5042f89ca"
+    },
+    "clause_pattern_member": {
+      "rows": 10133,
+      "md5": "591fd8ca9edd33726433bf19c89e02cf"
+    },
+    "dispute": {
+      "rows": 1283096,
+      "md5": "af8da5e450f28278840a898fb18d8bce"
+    },
+    "dispute_contract": {
+      "rows": 1609,
+      "md5": "280225fd212b01a8aa5052bf7a6cae3c"
+    },
+    "attribution": {
+      "rows": 1978,
+      "md5": "9be33c27a06dd8f43df645c916ac40b5"
+    },
+    "outcome": {
+      "rows": 1279385,
+      "md5": "1ffac0d457e200d2ea1e3fd7dabab380"
+    },
+    "estimate": {
+      "rows": 798,
+      "md5": "717bec611d34db3d2f527a7792f2a892"
+    },
+    "pattern_denominator": {
+      "rows": 266,
+      "md5": "9b66308dba3fe1623b642693c52307d6"
+    },
+    "ingest_audit": {
+      "rows": 26,
+      "md5": "f6d6b7526fecf75a1354c06bcec6c182"
+    },
+    "embed_cache": {
+      "rows": 102848,
+      "md5": "bad4b07a45c7a64a77175120c70ecefb"
+    }
+  },
+  "second_run": {
+    "migrate": [],
+    "load": {
+      "fjc_idb": {
+        "raw": 1262745,
+        "loaded": 1261506,
+        "rejected": 1239
+      },
+      "asbca": {
+        "raw": 836,
+        "loaded": 834,
+        "rejected": 2
+      },
+      "cbca": {
+        "raw": 300,
+        "loaded": 300,
+        "rejected": 0
+      },
+      "cap_caselaw": {
+        "raw": 0,
+        "loaded": 0,
+        "rejected": 0
+      },
+      "courtlistener": {
+        "raw": 1200,
+        "loaded": 1200,
+        "rejected": 0
+      },
+      "contractual_events": {
+        "raw": 207,
+        "loaded": 207,
+        "rejected": 0
+      },
+      "edgar_litigation": {
+        "raw": 89,
+        "loaded": 89,
+        "rejected": 0
+      },
+      "cold_cases": {
+        "raw": 19881,
+        "loaded": 18946,
+        "rejected": 935
+      },
+      "cuad": {
+        "raw": 510,
+        "loaded": 509,
+        "rejected": 1
+      },
+      "edgar_ex10": {
+        "raw": 1564,
+        "loaded": 1340,
+        "rejected": 224
+      },
+      "maud": {
+        "raw": 100,
+        "loaded": 100,
+        "rejected": 0
+      },
+      "alea": {
+        "raw": 58816,
+        "loaded": 20047,
+        "rejected": 38769
+      },
+      "acord": {
+        "raw": 3931,
+        "loaded": 3931,
+        "rejected": 0
+      }
+    },
+    "opinion_clauses": {
+      "disputes_scanned": 21574,
+      "disputes_with_quotes": 1595,
+      "clauses_extracted": 1969,
+      "attributions_written": 0,
+      "disputes_with_outcomes": 17879,
+      "outcomes_written": 17879
+    },
+    "embed": {
+      "clauses": 121203,
+      "embedded": 0,
+      "cache_hits": 0,
+      "cache_misses": 0,
+      "paid_calls": 0,
+      "tokens": 0,
+      "usd": 0.0,
+      "truncated": 0
+    },
+    "patterns": {
+      "embedder": "alibaba/qwen3-embedding-0.6b",
+      "types_clustered": 16,
+      "patterns_built": 266,
+      "estimates_written": 798,
+      "denominators_computed": 266,
+      "rate_eligible_patterns": 0,
+      "sum_disputed_contracts": 0,
+      "sum_undisputed_contracts": 0,
+      "sum_total_observed_contracts": 0
+    },
+    "embedder_stats": {
+      "cache_hits": 0,
+      "cache_misses": 0,
+      "paid_calls": 0,
+      "tokens": 0,
+      "usd": 0.0,
+      "truncated": 0
+    },
+    "old_attributions": {
+      "input": 18,
+      "duplicates_in_file": 0,
+      "inserted": 0,
+      "already_present": 9,
+      "unmatched": [
+        {
+          "attribution_id": 6,
+          "dispute_ref": "asbca:ASBCA 61932 [2019-05-08]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 8,
+          "dispute_ref": "asbca:ASBCA 62938 [2023-06-15]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 9,
+          "dispute_ref": "asbca:ASBCA 60641 [2019-01-29]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 15,
+          "dispute_ref": "asbca:ASBCA 58852 [2008-04-21]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 16,
+          "dispute_ref": "asbca:ASBCA 62319 [2020-06-16]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 17,
+          "dispute_ref": "asbca:ASBCA 62067 [2023-03-01]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 19,
+          "dispute_ref": "asbca:ASBCA 56105 [2021-09-13]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 21,
+          "dispute_ref": "asbca:ASBCA 63051 [2024-06-13]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 23,
+          "dispute_ref": "asbca:ASBCA 62957 [2023-08-25]",
+          "reason": "fails_quote_hygiene"
+        }
+      ]
+    }
+  },
+  "snapshot_after_second": {
+    "source": {
+      "rows": 21530,
+      "md5": "e1da803f3183cf15d219721d8a5e56f9"
+    },
+    "contract": {
+      "rows": 3548,
+      "md5": "c3e1c5e8604ad203ddbeaf5516c42cb8"
+    },
+    "clause_instance": {
+      "rows": 149637,
+      "md5": "fae557bedea8ae26954eab0fe397bbfd"
+    },
+    "clause_pattern": {
+      "rows": 266,
+      "md5": "99ce1ee4eea00ded3a8a63c5042f89ca"
+    },
+    "clause_pattern_member": {
+      "rows": 10133,
+      "md5": "591fd8ca9edd33726433bf19c89e02cf"
+    },
+    "dispute": {
+      "rows": 1283096,
+      "md5": "af8da5e450f28278840a898fb18d8bce"
+    },
+    "dispute_contract": {
+      "rows": 1609,
+      "md5": "280225fd212b01a8aa5052bf7a6cae3c"
+    },
+    "attribution": {
+      "rows": 1978,
+      "md5": "9be33c27a06dd8f43df645c916ac40b5"
+    },
+    "outcome": {
+      "rows": 1279385,
+      "md5": "1ffac0d457e200d2ea1e3fd7dabab380"
+    },
+    "estimate": {
+      "rows": 798,
+      "md5": "717bec611d34db3d2f527a7792f2a892"
+    },
+    "pattern_denominator": {
+      "rows": 266,
+      "md5": "9b66308dba3fe1623b642693c52307d6"
+    },
+    "ingest_audit": {
+      "rows": 26,
+      "md5": "f6d6b7526fecf75a1354c06bcec6c182"
+    },
+    "embed_cache": {
+      "rows": 102848,
+      "md5": "bad4b07a45c7a64a77175120c70ecefb"
+    }
+  },
+  "idempotency_diffs": [],
+  "second_run_paid_calls": 0,
+  "pass": true
+}

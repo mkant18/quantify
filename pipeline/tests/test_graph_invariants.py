@@ -242,13 +242,13 @@ def test_i9_fails_vacuously_on_empty_audit(us_sources):
 
 def test_i9_passes_balanced_reasoned_audit(us_sources):
     audit = [("cuad", 10, 10, 0, {}), ("asbca", 10, 7, 3, {"empty_text": 2, "exact_duplicate": 1})]
-    assert check_i9_record_accounting(FakeConn([("run-1",)], audit, [("cuad", 10)], [("asbca", 7)]))["pass"] is True
+    assert check_i9_record_accounting(FakeConn([("run-1",)], audit, [("cuad", 10)], [("asbca", 7)], []))["pass"] is True
 
 
 def test_i9_fails_missing_source_unbalanced_and_unreasoned_rejections(us_sources):
-    missing = check_i9_record_accounting(FakeConn([("run-1",)], [("cuad", 10, 10, 0, {})], [("cuad", 10)], []))
+    missing = check_i9_record_accounting(FakeConn([("run-1",)], [("cuad", 10, 10, 0, {})], [("cuad", 10)], [], []))
     assert missing["pass"] is False and missing["missing_us_sources"] == ["asbca"]
-    unbalanced = check_i9_record_accounting(FakeConn([("run-1",)], [("cuad", 10, 9, 0, {}), ("asbca", 1, 1, 0, {})], [("cuad", 9)], [("asbca", 1)]))
+    unbalanced = check_i9_record_accounting(FakeConn([("run-1",)], [("cuad", 10, 9, 0, {}), ("asbca", 1, 1, 0, {})], [("cuad", 9)], [("asbca", 1)], []))
     assert unbalanced["unbalanced_sources"] == ["cuad"]
-    unreasoned = check_i9_record_accounting(FakeConn([("run-1",)], [("cuad", 10, 8, 2, {"empty_text": 1}), ("asbca", 1, 1, 0, {})], [("cuad", 8)], [("asbca", 1)]))
+    unreasoned = check_i9_record_accounting(FakeConn([("run-1",)], [("cuad", 10, 8, 2, {"empty_text": 1}), ("asbca", 1, 1, 0, {})], [("cuad", 8)], [("asbca", 1)], []))
     assert unreasoned["unreasoned_rejections"] == ["cuad"]

@@ -44,10 +44,10 @@ def healthy_audit():
     ]
 
 
-def i9(audit, *, contracts=None, disputes=None):
+def i9(audit, *, contracts=None, disputes=None, corpus_clauses=None):
     stored = {k: 10 for k, raw, *_ in audit if raw}
     split = contracts if contracts is not None else list(stored.items())
-    return gi.check_i9_record_accounting(FakeConn([("run-1",)], audit, split, disputes or []))
+    return gi.check_i9_record_accounting(FakeConn([("run-1",)], audit, split, disputes or [], corpus_clauses or []))
 
 
 GOOD_ROW = (1, 1, 2, 3, 5, 5, 4, 3, True, 1)
@@ -73,11 +73,17 @@ def test_i2_fails_null_span_attribution():
     assert r["pass"] is False and r["null_span_attributions"] == 1
 
 
-def test_i5_fails_memberless_pattern_and_zero_count_denominator_row():
+def test_i5_fails_memberless_pattern():
     assert i5([GOOD_ROW], [(1, 1, 13)], memberless=1)["pass"] is False
+
+
+def test_i5_corpus_only_pattern_needs_an_all_zero_non_rate_eligible_row():
+    # Pattern 2 has members, but only clause-corpus exemplars (no real contracts): its denominator must be empty.
     zero_row = (2, 1, 0, 0, 0, 0, 0, 0, False, 0)
-    r = i5([GOOD_ROW, zero_row], [(1, 1, 13)])
-    assert r["pass"] is False and r["origin_split_violations"] == 1
+    assert i5([GOOD_ROW, zero_row], [(1, 1, 13)])["pass"] is True
+    for bad in ((2, 1, 0, 0, 0, 0, 0, 3, False, 0), (2, 1, 0, 0, 0, 0, 0, 0, True, 0), (2, 1, 1, 0, 1, 1, 0, 0, True, 0)):
+        r = i5([GOOD_ROW, bad], [(1, 1, 13)])
+        assert r["pass"] is False and r["origin_split_violations"] == 1
 
 
 def test_i8_fails_partial_scope_coverage_and_untagged_centroids():
@@ -91,6 +97,14 @@ def test_i9_fails_loaded_count_not_in_graph():
     contracts = [(k, 10) for k, raw, *_ in audit if raw and k != "cuad"]
     r = i9(audit, contracts=contracts)
     assert r["pass"] is False and r["loaded_count_not_in_graph"] == ["cuad"]
+
+
+def test_i9_ties_clause_corpora_out_at_clause_level():
+    audit = healthy_audit()
+    contracts = [(k, 10) for k, raw, *_ in audit if raw and k not in ("alea", "acord")] + [("alea", 3), ("acord", 1)]
+    assert i9(audit, contracts=contracts, corpus_clauses=[("alea", 55), ("acord", 10)])["pass"] is True
+    r = i9(audit, contracts=contracts, corpus_clauses=[("alea", 9), ("acord", 10)])  # fewer clause rows than loaded records
+    assert r["pass"] is False and r["loaded_count_not_in_graph"] == ["alea"]
 
 
 def test_i9_fails_zero_raw_source_unless_allowed():

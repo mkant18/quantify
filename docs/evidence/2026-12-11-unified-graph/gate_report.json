@@ -1,0 +1,511 @@
+{
+  "pass": true,
+  "steps": [
+    {
+      "name": "unit_tier",
+      "argv": [
+        "uv",
+        "run",
+        "pytest",
+        "-m",
+        "not postgres and not accounting and not legacy_local and not live",
+        "-q",
+        "-rs"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "detail": "passed=1577, deselected=160",
+      "stdout": "........................................................................ [  4%]\n........................................................................ [  9%]\n........................................................................ [ 13%]\n........................................................................ [ 18%]\n........................................................................ [ 22%]\n........................................................................ [ 27%]\n........................................................................ [ 31%]\n........................................................................ [ 36%]\n........................................................................ [ 41%]\n........................................................................ [ 45%]\n........................................................................ [ 50%]\n........................................................................ [ 54%]\n........................................................................ [ 59%]\n........................................................................ [ 63%]\n........................................................................ [ 68%]\n........................................................................ [ 73%]\n........................................................................ [ 77%]\n........................................................................ [ 82%]\n........................................................................ [ 86%]\n........................................................................ [ 91%]\n........................................................................ [ 95%]\n.................................................................        [100%]\n=============================== warnings summary ===============================\n.venv/lib/python3.14/site-packages/langsmith/_internal/_beta_decorator.py:92: 17 warnings\n  /home/micha/dev/quantify/.venv/lib/python3.14/site-packages/langsmith/_internal/_beta_decorator.py:92: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead\n    if asyncio.iscoroutinefunction(func):\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1577 passed, 160 deselected, 17 warnings in 51.84s\n",
+      "stderr": ""
+    },
+    {
+      "name": "graph_invariants",
+      "argv": [
+        "uv",
+        "run",
+        "python",
+        "-m",
+        "pipeline.verify.graph_invariants",
+        "--require-postgres"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "detail": "9 invariants pass",
+      "stdout": "{\n  \"timestamp\": \"2026-12-12T08:15:20.304585+00:00\",\n  \"pass\": true,\n  \"summary\": {\n    \"source\": 21530,\n    \"contract\": 3548,\n    \"clause_instance\": 149637,\n    \"clause_pattern\": 266,\n    \"dispute\": 1283096,\n    \"dispute_contract\": 1609,\n    \"attribution\": 1978,\n    \"outcome\": 1279385,\n    \"pattern_denominator\": 266,\n    \"ingest_audit\": 26\n  },\n  \"top_forums\": {\n    \"D:cacd\": 85998,\n    \"D:nysd\": 71736,\n    \"D:txsd\": 54628,\n    \"D:flsd\": 49571,\n    \"D:njd\": 43121,\n    \"D:paed\": 42064,\n    \"D:mied\": 41870,\n    \"D:ilnd\": 41851,\n    \"D:laed\": 38143,\n    \"D:nyed\": 34524,\n    \"D:cand\": 33761,\n    \"D:flmd\": 32802,\n    \"D:txnd\": 30968,\n    \"D:gand\": 21365,\n    \"D:mad\": 20602,\n    \"D:mdd\": 19875,\n    \"D:scd\": 19098,\n    \"D:txwd\": 18455,\n    \"D:mssd\": 18393,\n    \"D:vaed\": 18093,\n    \"D:ohnd\": 17741,\n    \"D:azd\": 16080,\n    \"D:cod\": 15965,\n    \"D:wawd\": 15461,\n    \"D:mnd\": 14603\n  },\n  \"frozen_trees\": {\n    \"pass\": true,\n    \"dirty_frozen_trees\": []\n  },\n  \"invariants\": [\n    {\n      \"id\": \"I1_manifest_completeness\",\n      \"pass\": true,\n      \"db_source_kinds\": [\n        \"acord\",\n        \"alea\",\n        \"asbca\",\n        \"cbca\",\n        \"cold_cases\",\n        \"contract_litigation_research\",\n        \"contractual_events\",\n        \"courtlistener\",\n        \"cuad\",\n        \"edgar_ex10\",\n        \"edgar_litigation\",\n        \"fjc_idb\",\n        \"maud\",\n        \"opinion_excerpt_extractor\"\n      ],\n      \"missing_db_kinds_in_manifest\": [],\n      \"disallowed_source_kinds\": [],\n      \"ok\": true,\n      \"modules_checked\": 18,\n      \"specs_declared\": 18,\n      \"missing_spec\": [],\n      \"missing_in_manifest\": [],\n      \"banned_comments\": []\n    },\n    {\n      \"id\": \"I2_byte_exact_provenance\",\n      \"pass\": true,\n      \"total_non_none_attributions\": 1978,\n      \"leading_punctuation_spans\": 0,\n      \"narrative_marker_spans\": 0,\n      \"missing_evidence_text\": 0,\n      \"missing_clause_instance\": 0,\n      \"null_span_attributions\": 0,\n      \"span_mismatches\": 0\n    },\n    {\n      \"id\": \"I3_evidence_grade_consistency\",\n      \"pass\": true,\n      \"total_attributions\": 1978,\n      \"invalid_rows\": 0,\n      \"by_grade\": {\n        \"court_finding\": 1969,\n        \"model_inferred\": 9\n      }\n    },\n    {\n      \"id\": \"I4_causal_quarantine\",\n      \"pass\": true,\n      \"unverified_analogy_leaks\": 0\n    },\n    {\n      \"id\": \"I5_denominator_conservation\",\n      \"pass\": true,\n      \"patterns_with_denominators\": 266,\n      \"memberless_patterns\": 0,\n      \"conservation_violations\": 0,\n      \"origin_split_violations\": 0,\n      \"mislabelled_corpus_contracts\": 0,\n      \"is_corpus_origin_disagreements\": 0,\n      \"corpus_origin_check_present\": true,\n      \"real_non_corpus_contracts\": 3544\n    },\n    {\n      \"id\": \"I6_zero_dangling_edges\",\n      \"pass\": true,\n      \"counts\": {\n        \"orphan_clause_instances\": 0,\n        \"orphan_pattern_members\": 0,\n        \"orphan_dispute_contracts\": 0,\n        \"orphan_attributions\": 0,\n        \"orphan_outcomes\": 0\n      }\n    },\n    {\n      \"id\": \"I8_single_vector_space\",\n      \"pass\": true,\n      \"expected_embed_model\": \"alibaba/qwen3-embedding-0.6b\",\n      \"embedded_clauses\": 121203,\n      \"embedded_centroids\": 266,\n      \"foreign_model_clauses\": 0,\n      \"foreign_model_centroids\": 0,\n      \"scope_b_plus_clauses\": 121203,\n      \"scope_b_plus_embedded\": 121203,\n      \"centroids_without_vector_or_model\": 0\n    },\n    {\n      \"id\": \"I9_record_accounting\",\n      \"pass\": true,\n      \"run_id\": \"rebuild-20261212\",\n      \"sources_audited\": 13,\n      \"missing_us_sources\": [],\n      \"unbalanced_sources\": [],\n      \"unreasoned_rejections\": [],\n      \"loaded_count_not_in_graph\": [],\n      \"empty_sources_not_allowed\": []\n    },\n    {\n      \"id\": \"I7_zero_benchmark_leakage\",\n      \"pass\": true,\n      \"tune_texts_checked\": 4660,\n      \"benchmark_tune_files_scanned\": 25,\n      \"holdout_opened\": false,\n      \"exact_overlap_count\": 0,\n      \"near_overlap_count\": 0,\n      \"jaccard_threshold\": 0.85\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "self_test",
+      "argv": [
+        "uv",
+        "run",
+        "python",
+        "-m",
+        "pipeline.link.self_test",
+        "--require-backend",
+        "postgres"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "detail": "backend=postgres, correct=12/12, synthetic_fallback=False",
+      "stdout": "{\n  \"timestamp\": \"2026-12-12T08:15:27.302904+00:00\",\n  \"repo\": \"postgres\",\n  \"positive_total\": 12,\n  \"actual_backend\": \"postgres\",\n  \"synthetic_fallback\": false,\n  \"evaluation_scope\": \"Development regression examples used during refinement; not held-out accuracy. pg metrics are null unless Postgres is actually in use.\",\n  \"classification_top1_correct\": 12,\n  \"classification_top1_accuracy\": 1.0,\n  \"defect_detection\": \"Not assessed by this classification audit; use --suite drafting\",\n  \"pg_top1_correct\": 12,\n  \"pg_top1_accuracy\": 1.0,\n  \"mem_top1_correct\": 12,\n  \"mem_top1_accuracy\": 1.0,\n  \"cross_model_agreed\": 0,\n  \"cross_model_agreement_rate\": 0.0,\n  \"abstain_correct\": 4,\n  \"abstain_total\": 4,\n  \"abstain_rate\": 1.0,\n  \"abstain_failures\": [],\n  \"divergent_cases\": [],\n  \"low_margin_cases\": [\n    {\n      \"expected\": \"Cap On Liability\",\n      \"matched\": \"Cap On Liability\",\n      \"margin\": 0.019,\n      \"text\": \"In no event shall Vendor's maximum liability for all claims arising out of this Agreement \"\n    },\n    {\n      \"expected\": \"Uncapped Liability\",\n      \"matched\": \"Uncapped Liability\",\n      \"margin\": 0.017,\n      \"text\": \"Nothing in this Agreement shall limit or exclude either party's liability for indemnificat\"\n    },\n    {\n      \"expected\": \"Non-Compete\",\n      \"matched\": \"Non-Compete\",\n      \"margin\": 0.005,\n      \"text\": \"Consultant agrees not to compete with the Company's core analytics products for twelve mon\"\n    }\n  ],\n  \"specialists_consensus\": {\n    \"top_label\": null,\n    \"agreement_count\": 0,\n    \"active_models\": 0,\n    \"total_models\": 5,\n    \"amounts_verified\": 0,\n    \"amounts_total\": 0,\n    \"dates_verified\": 0,\n    \"dates_total\": 0\n  },\n  \"graph_summary\": {\n    \"type\": 16,\n    \"family\": 266,\n    \"contract\": 2139,\n    \"dispute\": 821\n  },\n  \"graph_dangling_edges\": 0,\n  \"review_summary\": {\n    \"proposed\": 9,\n    \"approved\": 1969,\n    \"rejected\": 0,\n    \"edited\": 0\n  },\n  \"details\": [\n    {\n      \"expected\": \"Cap On Liability\",\n      \"got\": \"Cap On Liability\",\n      \"ok\": true,\n      \"similarity\": 0.799,\n      \"margin\": 0.052,\n      \"verification\": \"single_model\"\n    },\n    {\n      \"expected\": \"Cap On Liability\",\n      \"got\": \"Cap On Liability\",\n      \"ok\": true,\n      \"similarity\": 0.754,\n      \"margin\": 0.019,\n      \"verification\": \"single_model\"\n    },\n    {\n      \"expected\": \"Uncapped Liability\",\n      \"got\": \"Uncapped Liability\",\n      \"ok\": true,\n      \"similarity\": 0.84,\n      \"margin\": 0.017,\n      \"verification\": \"single_model\"\n    },\n    {\n      \"expected\": \"Uncapped Liability\",\n      \"got\": \"Uncapped Liability\",\n      \"ok\": true,\n      \"similarity\": 0.78,\n      \"margin\": 0.031,\n      \"verification\": \"single_model\"\n    },\n    {\n      \"expected\": \"Termination For Convenience\",\n      \"got\": \"Termination For Convenience\",\n      \"ok\": true,\n      \"similarity\": 0.869,\n      \"margin\": 0.122,\n      \"verification\": \"single_model\"\n    },\n    {\n      \"expected\": \"Termination For Convenience\",\n      \"got\": \"Termination For Convenience\",\n      \"ok\": true,\n      \"similarity\": 0.792,\n      \"margin\": 0.093,\n      \"verification\": \"single_model\"\n    },\n    {\n      \"expected\": \"Non-Compete\",\n      \"got\": \"Non-Compete\",\n      \"ok\": true,\n      \"similarity\": 0.823,\n      \"margin\": 0.03,\n      \"verification\": \"single_model\"\n    },\n    {\n      \"expected\": \"Non-Compete\",\n      \"got\": \"Non-Compete\",\n      \"ok\": true,\n      \"similarity\": 0.713,\n      \"margin\": 0.005,\n      \"verification\": \"single_model\"\n    },\n    {\n      \"expected\": \"Exclusivity\",\n      \"got\": \"Exclusivity\",\n      \"ok\": true,\n      \"similarity\": 0.736,\n      \"margin\": 0.038,\n      \"verification\": \"single_model\"\n    },\n    {\n      \"expected\": \"Exclusivity\",\n      \"got\": \"Exclusivity\",\n      \"ok\": true,\n      \"similarity\": 0.669,\n      \"margin\": 0.033,\n      \"verification\": \"single_model\"\n    },\n    {\n      \"expected\": \"Liquidated Damages\",\n      \"got\": \"Liquidated Damages\",\n      \"ok\": true,\n      \"similarity\": 0.882,\n      \"margin\": 0.163,\n      \"verification\": \"single_model\"\n    },\n    {\n      \"expected\": \"Liquidated Damages\",\n      \"got\": \"Liquidated Damages\",\n      \"ok\": true,\n      \"similarity\": 0.785,\n      \"margin\": 0.065,\n      \"verification\": \"single_model\"\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "analogy_probe",
+      "argv": [
+        "uv",
+        "run",
+        "python",
+        "-m",
+        "pipeline.link.analogy_probe"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "detail": "matched=19/20, null_similarity=0",
+      "stdout": "{\n  \"repo\": \"postgres\",\n  \"links_total\": 20,\n  \"rejected_total\": 6,\n  \"handled_types\": 16,\n  \"links_in_handled_types\": 11,\n  \"links_matched\": 19,\n  \"links_type_agree\": 11,\n  \"links_abstained\": 1,\n  \"rejected_text_found\": 6,\n  \"rejected_matched\": 2,\n  \"rejected_abstained\": 4,\n  \"null_similarity\": 0\n}\n",
+      "stderr": ""
+    }
+  ],
+  "counts": {
+    "nodes": {
+      "source": 21530,
+      "contract": 3548,
+      "clause_instance": 149637,
+      "clause_pattern": 266,
+      "dispute": 1283096,
+      "outcome": 1279385
+    },
+    "edges": {
+      "dispute_contract": 1609,
+      "clause_pattern_member": 10133,
+      "attribution": 1978
+    },
+    "graded_links": {
+      "court_finding": 1969,
+      "model_inferred": 9
+    },
+    "pattern_denominator": {
+      "patterns": 266,
+      "disputed": 0,
+      "undisputed": 0,
+      "total_observed": 0,
+      "n_full_contract": 0,
+      "n_opinion_excerpt": 822,
+      "n_history_unknown": 3698
+    },
+    "ingest_audit": {
+      "acord": {
+        "raw": 3931,
+        "loaded": 3931,
+        "rejected": 0
+      },
+      "alea": {
+        "raw": 58816,
+        "loaded": 20047,
+        "rejected": 38769
+      },
+      "asbca": {
+        "raw": 836,
+        "loaded": 834,
+        "rejected": 2
+      },
+      "cap_caselaw": {
+        "raw": 0,
+        "loaded": 0,
+        "rejected": 0
+      },
+      "cbca": {
+        "raw": 300,
+        "loaded": 300,
+        "rejected": 0
+      },
+      "cold_cases": {
+        "raw": 19881,
+        "loaded": 18946,
+        "rejected": 935
+      },
+      "contractual_events": {
+        "raw": 207,
+        "loaded": 207,
+        "rejected": 0
+      },
+      "courtlistener": {
+        "raw": 1200,
+        "loaded": 1200,
+        "rejected": 0
+      },
+      "cuad": {
+        "raw": 510,
+        "loaded": 509,
+        "rejected": 1
+      },
+      "edgar_ex10": {
+        "raw": 1564,
+        "loaded": 1340,
+        "rejected": 224
+      },
+      "edgar_litigation": {
+        "raw": 89,
+        "loaded": 89,
+        "rejected": 0
+      },
+      "fjc_idb": {
+        "raw": 1262745,
+        "loaded": 1261506,
+        "rejected": 1239
+      },
+      "maud": {
+        "raw": 100,
+        "loaded": 100,
+        "rejected": 0
+      }
+    }
+  },
+  "counts_error": null,
+  "baseline": null,
+  "before_after": [
+    {
+      "metric": "edges.attribution",
+      "before": null,
+      "after": 1978,
+      "delta": null
+    },
+    {
+      "metric": "edges.clause_pattern_member",
+      "before": null,
+      "after": 10133,
+      "delta": null
+    },
+    {
+      "metric": "edges.dispute_contract",
+      "before": null,
+      "after": 1609,
+      "delta": null
+    },
+    {
+      "metric": "graded_links.court_finding",
+      "before": null,
+      "after": 1969,
+      "delta": null
+    },
+    {
+      "metric": "graded_links.model_inferred",
+      "before": null,
+      "after": 9,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.acord.loaded",
+      "before": null,
+      "after": 3931,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.acord.raw",
+      "before": null,
+      "after": 3931,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.acord.rejected",
+      "before": null,
+      "after": 0,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.alea.loaded",
+      "before": null,
+      "after": 20047,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.alea.raw",
+      "before": null,
+      "after": 58816,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.alea.rejected",
+      "before": null,
+      "after": 38769,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.asbca.loaded",
+      "before": null,
+      "after": 834,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.asbca.raw",
+      "before": null,
+      "after": 836,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.asbca.rejected",
+      "before": null,
+      "after": 2,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.cap_caselaw.loaded",
+      "before": null,
+      "after": 0,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.cap_caselaw.raw",
+      "before": null,
+      "after": 0,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.cap_caselaw.rejected",
+      "before": null,
+      "after": 0,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.cbca.loaded",
+      "before": null,
+      "after": 300,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.cbca.raw",
+      "before": null,
+      "after": 300,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.cbca.rejected",
+      "before": null,
+      "after": 0,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.cold_cases.loaded",
+      "before": null,
+      "after": 18946,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.cold_cases.raw",
+      "before": null,
+      "after": 19881,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.cold_cases.rejected",
+      "before": null,
+      "after": 935,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.contractual_events.loaded",
+      "before": null,
+      "after": 207,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.contractual_events.raw",
+      "before": null,
+      "after": 207,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.contractual_events.rejected",
+      "before": null,
+      "after": 0,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.courtlistener.loaded",
+      "before": null,
+      "after": 1200,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.courtlistener.raw",
+      "before": null,
+      "after": 1200,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.courtlistener.rejected",
+      "before": null,
+      "after": 0,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.cuad.loaded",
+      "before": null,
+      "after": 509,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.cuad.raw",
+      "before": null,
+      "after": 510,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.cuad.rejected",
+      "before": null,
+      "after": 1,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.edgar_ex10.loaded",
+      "before": null,
+      "after": 1340,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.edgar_ex10.raw",
+      "before": null,
+      "after": 1564,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.edgar_ex10.rejected",
+      "before": null,
+      "after": 224,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.edgar_litigation.loaded",
+      "before": null,
+      "after": 89,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.edgar_litigation.raw",
+      "before": null,
+      "after": 89,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.edgar_litigation.rejected",
+      "before": null,
+      "after": 0,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.fjc_idb.loaded",
+      "before": null,
+      "after": 1261506,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.fjc_idb.raw",
+      "before": null,
+      "after": 1262745,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.fjc_idb.rejected",
+      "before": null,
+      "after": 1239,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.maud.loaded",
+      "before": null,
+      "after": 100,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.maud.raw",
+      "before": null,
+      "after": 100,
+      "delta": null
+    },
+    {
+      "metric": "ingest_audit.maud.rejected",
+      "before": null,
+      "after": 0,
+      "delta": null
+    },
+    {
+      "metric": "nodes.clause_instance",
+      "before": null,
+      "after": 149637,
+      "delta": null
+    },
+    {
+      "metric": "nodes.clause_pattern",
+      "before": null,
+      "after": 266,
+      "delta": null
+    },
+    {
+      "metric": "nodes.contract",
+      "before": null,
+      "after": 3548,
+      "delta": null
+    },
+    {
+      "metric": "nodes.dispute",
+      "before": null,
+      "after": 1283096,
+      "delta": null
+    },
+    {
+      "metric": "nodes.outcome",
+      "before": null,
+      "after": 1279385,
+      "delta": null
+    },
+    {
+      "metric": "nodes.source",
+      "before": null,
+      "after": 21530,
+      "delta": null
+    },
+    {
+      "metric": "pattern_denominator.disputed",
+      "before": null,
+      "after": 0,
+      "delta": null
+    },
+    {
+      "metric": "pattern_denominator.n_full_contract",
+      "before": null,
+      "after": 0,
+      "delta": null
+    },
+    {
+      "metric": "pattern_denominator.n_history_unknown",
+      "before": null,
+      "after": 3698,
+      "delta": null
+    },
+    {
+      "metric": "pattern_denominator.n_opinion_excerpt",
+      "before": null,
+      "after": 822,
+      "delta": null
+    },
+    {
+      "metric": "pattern_denominator.patterns",
+      "before": null,
+      "after": 266,
+      "delta": null
+    },
+    {
+      "metric": "pattern_denominator.total_observed",
+      "before": null,
+      "after": 0,
+      "delta": null
+    },
+    {
+      "metric": "pattern_denominator.undisputed",
+      "before": null,
+      "after": 0,
+      "delta": null
+    }
+  ]
+}

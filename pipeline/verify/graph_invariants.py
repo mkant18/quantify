@@ -199,12 +199,17 @@ def check_i5_denominators(conn) -> dict[str, Any]:
                              WHERE m.pattern_id = p.pattern_id AND m.pattern_version = p.version)"""
     ).fetchone()[0]
     bad_split = []
-    for pid, ver, _disputed, _undisputed, _total, n_full, n_opinion, n_unknown, rate_eligible, dedup_dropped in rows:
+    for pid, ver, _disputed, _undisputed, total, n_full, n_opinion, n_unknown, rate_eligible, dedup_dropped in rows:
         partition = n_full + n_opinion + n_unknown
-        if (
+        real = members.get((pid, ver), 0)
+        if real == 0:
+            # A pattern built only from clause-corpus exemplars has no real contracts: its denominator must be all zero
+            # and never rate-eligible (memberless patterns are caught separately above).
+            if partition + dedup_dropped + total != 0 or rate_eligible:
+                bad_split.append((pid, ver))
+        elif (
             min(n_full, n_opinion, n_unknown) < 0
-            or members.get((pid, ver), 0) == 0
-            or partition + dedup_dropped != members.get((pid, ver), 0)
+            or partition + dedup_dropped != real
             or rate_eligible != (n_full >= 1)
         ):
             bad_split.append((pid, ver))
@@ -299,7 +304,8 @@ def check_i8_single_vector_space(conn) -> dict[str, Any]:
 def check_i9_record_accounting(conn) -> dict[str, Any]:
     """I9: every US source has an ingest_audit row in the latest run with raw == loaded + rejected, reasoned rejections,
     loaded_count equal to the distinct contracts plus disputes stored under that source.kind (each loader fills one of the
-    two tables, so the sum is its record count), and raw_count > 0 unless load_all.EMPTY_ALLOWED excuses the source."""
+    two tables, so the sum is its record count; clause corpora tie out at clause level instead), and raw_count > 0 unless
+    load_all.EMPTY_ALLOWED excuses the source."""
     from pipeline.ingest.load_all import EMPTY_ALLOWED, US_SOURCES
 
     latest = conn.execute("SELECT run_id FROM ingest_audit ORDER BY recorded_at DESC, id DESC LIMIT 1").fetchone()
@@ -319,8 +325,21 @@ def check_i9_record_accounting(conn) -> dict[str, Any]:
             f"SELECT s.kind, count(DISTINCT t.id) FROM {table} t JOIN source s ON s.id = t.source_id GROUP BY s.kind"
         ).fetchall():
             stored[kind] = stored.get(kind, 0) + n
+    # Clause corpora (ALEA, ACORD) load each record as one or more clause rows under a corpus holder contract, so their
+    # tie-out is at clause level: every loaded record left at least one clause row behind.
+    corpus_clauses = dict(conn.execute(
+        """SELECT s.kind, count(ci.id) FROM source s JOIN contract c ON c.source_id = s.id
+           LEFT JOIN clause_instance ci ON ci.contract_id = c.id
+           GROUP BY s.kind HAVING bool_and(c.contract_origin = 'clause_corpus')"""
+    ).fetchall())
     missing = sorted(set(US_SOURCES) - set(audited))
-    untied = sorted(k for k, (_, loaded, _, _) in audited.items() if k in US_SOURCES and loaded != stored.get(k, 0))
+
+    def tied(kind: str, loaded: int) -> bool:
+        if kind in corpus_clauses:
+            return loaded > 0 and corpus_clauses[kind] >= loaded
+        return loaded == stored.get(kind, 0)
+
+    untied = sorted(k for k, (_, loaded, _, _) in audited.items() if k in US_SOURCES and not tied(k, loaded))
     empty = sorted(k for k, (raw, _, _, _) in audited.items() if k in US_SOURCES and raw == 0 and k not in EMPTY_ALLOWED)
     unbalanced = sorted(k for k, (raw, loaded, rejected, _) in audited.items() if raw != loaded + rejected)
     unreasoned = sorted(

@@ -1,7 +1,7 @@
 """Deterministic verbatim-quoted disputed clause extractor for court opinions & board decisions.
 
 Mines full-text opinions (`dispute.decision_text`) for verbatim-quoted contract clauses
-with byte-exact (start, end) offsets, maps each clause to one of 16 canonical clause types,
+with byte-exact (start, end) offsets, maps each clause to a canonical clause type (incl. FAR/DFARS clause cites),
 extracts procedural outcome & verbatim monetary figures, and writes idempotent graph rows:
   contract (contract_origin='opinion_excerpt') -> clause_instance -> dispute_contract
   + attribution (judge_type='court', evidence_grade='court_finding') + outcome.
@@ -20,49 +20,199 @@ from dataclasses import dataclass
 
 from pipeline.ingest.loaders.common import text_hash, upsert_clauses, upsert_contract, upsert_source
 
-# Double-quoted or smart-quoted verbatim contract passages (50..1800 chars)
-QUOTE_RE = re.compile(r'(?:"([^"\x00]{50,1800})"|“([^”\x00]{50,1800})”)')
-
-# Contract-context signal near a quote (within 260 chars before or inside the quote)
-CONTEXT_RE = re.compile(
-    r"\b(?:section|article|clause|paragraph|provision|agreement|contract|subcontract|lease|indenture|"
-    r"stipulates?|provides?|states?|reads?|terms?|far\s+\d+\.\d+|art\.\s*\d+\s*(?:or|co)|vertrag|klausel)\b",
+# What a quotation is introduced as: the instrument noun nearest the opening mark must be a contract document, not a
+# speaker (letter, testimony, an earlier opinion) or a legal authority.
+INSTRUMENT_RE = re.compile(
+    r"\b(?:the|this|that|its|their|such|said|his|her|[A-Za-z]+[’']s)\s+(?:[\w-]+\s+){0,3}"
+    r"(?:contracts?|agreements?|subcontracts?|leases?|indentures?|polic(?:y|ies)|clauses?|provisions?|warrant(?:y|ies)|"
+    r"task\s+orders?|modifications?|specifications?|solicitation|purchase\s+orders?|terms|covenants?|bylaws|charter|"
+    r"licen[sc]es?|addend(?:um|a)|amendments?|exhibits?|schedules?|PWS|SOW|CLINs?)\b"
+    r"|\b(?:sections?|articles?|paragraphs?|clauses?|subparagraphs?)\s+[\w.()-]+(?:\s+of\b|\s+(?:provides?|states?|reads?)\b)"
+    r"|\b(?:dfars?|far)\s+(?:clause\s+)?\d|\b(?:52|252)\.\d{3}-\d{1,4}\b",
+    re.I,
+)
+# A quotation that comes from a named decision ("In Winstar, for example, ...") is not this dispute's contract
+OTHER_CASE_INTRO_RE = re.compile(r"\b(?:In|in|See|see)\s+(?!(?:Section|Article|Paragraph|Exhibit|Schedule|Clause|Addendum)\b)[A-Z][\w.&-]*(?:\s+[A-Z][\w.&-]*)*,")
+# Introducing words that must close the sentence tail for an inline quotation to read as contract text
+INTRODUCER_RE = re.compile(
+    r"(?:must|shall|explain(?:s|ed)|grant(?:s|ed)|gives?|allow(?:s|ed)|reserv(?:es|ed)|call(?:s|ed)\s+for|provid(?:es|ed|ing)|stat(?:es|ed|ing)|reads?|say|says|requir(?:es|ed|ing)|specif(?:ies|ied|ying)|defin(?:es|ed)|"
+    r"contains?|contained|includ(?:es|ed|ing)|set\s+forth|follow(?:s|ing)|stipulat\w+|prescrib\w+|agree\w*|:),?"
+    r"(?:\s+[\w’'.,()-]+){0,12}(?:,\s+in\s+(?:(?:relevant|pertinent)\s+)?part)?,?\s*[\"“'\x60]*\s*$",
+    re.I,
+)
+# Words that mark the introducing sentence as describing a letter, testimony or another tribunal, wherever they fall in it
+DOCUMENT_SPEAKER_RE = re.compile(
+    r"\b(?:e-?mails?|letters?|correspondence|testif\w+|testimony|memorand\w+|memo|complaint|brief|petition|counsel|court|"
+    r"opinion|witness|declaration|affidavit|invoice|manual|handbook|wrote|said|found|notified|informed|paraphras\w+|"
+    r"stating|noting|alleging|asserting|arguing|explaining|argu\w+|contend\w+|assert\w+|alleg\w+|maintain\w*|urg(?:es|ed)|Commission|Board)\b",
+    re.I,
+)
+STATUTE_RE = re.compile(r"\bstatutes?\b|U\.S\.C|C\.F\.R", re.I)
+_PARENTHETICAL_OPENER_RE = re.compile(r"\(\s*[\"“']?\s*$")
+SPEAKER_RE = re.compile(
+    r"\b(?:Commission|described|tester|explaining|because|noted\s+that|notes\s+that|e-?mails?|letters?|correspondence|testif\w+|testimony|memorand\w+|memo|reports?|audit\w*|response|repl(?:y|ied)|"
+    r"responded|wrote|writes|said|says|told|asked|informed|notified|advised|directed|requested|request\s+for|argu\w+|"
+    r"contend\w+|assert\w+|alleg\w+|claimed|claims?|complaint|brief|petition|submission|counsel|court|opinion|decision|jury|"
+    r"witness|declaration|affidavit|proposal|invoice|manual|handbook|statute|regulation|concluded|observed|held|"
+    r"saying|stating|noting|alleging|asserting|stated\s+that\s+it|Board|Government\s+(?:stated|argued|noted))\b",
+    re.I,
+)
+CASE_CITE_RE = re.compile(
+    r"\bv\.\s|\bId\.|\b\d+\s+(?:U\.S\.|F\.\s?(?:\dd|Supp)|Fed\.\s?Cl\.|S\.\s?Ct\.|Cal\.|N\.E\.|S\.W\.|A\.\dd|P\.\dd|So\.\s?\dd)|"
+    r"\((?:Fed\.\s?Cir|Ct\.\s?Cl|[A-Z][a-z]+\.\s?\d{4})|\bASBCA\s+No|\bWL\b|\bslip\s+op\b|\bA\.?D\.?\dd\b|\bN\.Y\.\dd\b|\(D\.\s?[A-Z][a-z]+\.|\bat\s+\*\d"
+)
+AUTHORITY_RE = re.compile(
+    r"\b(?:FAR|DFARS)\s+(?!52\.|252\.)\d|U\.S\.C|C\.F\.R|§|\b(?:Code|Annotated|Act|Rules?|Restatement|U\.?C\.?C\.?|FAA)\b|\b(?:model|sample|suggested|standard\s+form)\s+(?:clause|language|provision)|\bguide(?:lines?|book)?\b|\b(?:[Ss]tatutes?|regulations?|Regulations|Fed\.\s?Reg\.|Title\s+\d+)\b|\b(?:FAR|DFARS)\s+(?:Subpart|Part)\b|\bthe\s+FAR\s+(?!clause|52\.)"
+)
+# Words that make a quotation read as contract language rather than description
+CONTRACT_LANGUAGE_RE = re.compile(
+    r"\b(?:shall|will|must|may|agrees?|means|entitle\w*|obligat\w*|right|warrant\w*|represent\w*|indemnif\w*|liable|"
+    r"liability|exclusive\w*|entire\s+agreement|provided\s+that|subject\s+to|in\s+the\s+event|notwithstanding|hereby|herein|hereof|"
+    r"hereunder|thereof)\b",
     re.I,
 )
 
-# 16 canonical clause-type classifiers (ordered most-specific first)
+MAX_QUOTE_CHARS = 1800
+INTRO_WINDOW_CHARS = 140
+INLINE_INSTRUMENT_REACH = 120
+BLOCK_INSTRUMENT_REACH = 140
+MIN_QUOTE_CHARS = 50
+MIN_QUOTE_WORDS = 8
+
+_PARAGRAPH_BREAK_RE = re.compile(r"\n[ \t]*\n")
+_QUOTE_MARK_RE = re.compile(r"``|''|[“”\"]")
+_OPENING_PREV = frozenset("([{—–-:;,/=‘'“")
+_CLOSING_NEXT = frozenset(")]}.,;:!?—–-/'’”\"")
+_SENTENCE_END_RE = re.compile(r"[.?!][\"”’']{0,2}\s+(?=[A-Z“\"(])")
+_ABBREVIATIONS = frozenset({"Inc", "Co", "Corp", "No", "Nos", "v", "U.S", "Mr", "Ms", "Dr", "St", "Fed", "Cir", "Cl", "Ct", "Ltd", "Sec"})
+_LEADING_JUNK_RE = re.compile(r"[\s,.;:)\]]")
+_INDENTED_LINE_RE = re.compile(r"[ \t]{4,}\S")
+_BLOCK_INTRO_RE = re.compile(r":[ \t]*\n(?:[ \t]*\n)?(?=[ \t]{4,}\S)")
+
+# Spans that are the Board's or a party's narrative rather than contract text
+NARRATIVE_RE = re.compile(
+    r"\b(?:the\s+Board|this\s+Board|the\s+Court|this\s+Court|appellant|appellee|"
+    r"we\s+(?:find|found|conclude|hold|held|agree|disagree|note|reject|decline)|"
+    r"(?:argues?|argued|contends?|contended|asserts?|asserted|alleges?|alleged)\b)",
+)
+ORDER_TEXT_RE = re.compile(r"\b(?:AFFIRMED|REMANDED|REVERSED|VACATED)\b|IT\s+IS\s+(?:HEREBY\s+)?ORDERED|petition\s+for\s+(?:panel\s+)?rehearing")
+EVENT_DATE_RE = re.compile(
+    r"\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|"
+    r"Dec(?:ember)?)\.?\s+\d{1,2},\s+\d{4}\b|\b\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|"
+    r"November|December)\s+\d{4}\b"
+)
+RECORD_CITE_RE = re.compile(
+    r"\(R4\b|\bR4,\s*tab|\btab\s+\d|\bSOF\b|\bBd\.\s*corr|\bGov['’]t\s+(?:br|ex)\b|\bapp\.\s*br\b|\bAF\s+¶|\bEx\.\s*\d",
+)
+# What follows the closing mark when a court is quoting another court or a statute
+CITATION_AFTER_RE = re.compile(
+    r"^[\s)\]\.,;:\"”'’]{0,6}(?:\(?\s*(?:citing|quoting|internal|emphasis|alteration|see\b|id\b|cf\b)|"
+    r"[A-Z][\w.'’&, -]{2,60}\sv\.\s|\d+\s+(?:U\.S\.|F\.|S\.|N\.|P\.|A\.|Fed\.|Ct\.|So\.|Cal\.)|\d+\s+[A-Z][\w.]+\s+\d+)",
+)
+
+
+# Canonical clause-type classifiers (ordered most-specific first)
 CLAUSE_TYPE_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
-    ("Uncapped Liability", re.compile(r"\b(?:nothing\s+in\s+this\s+agreement\s+shall\s+limit|shall\s+not\s+(?:limit|apply\s+to)|uncapped|unlimited\s+liability|gross\s+negligence|willful\s+misconduct)\b", re.I)),
-    ("Cap On Liability", re.compile(r"\b(?:limitation\s+of\s+liability|in\s+no\s+event\s+shall|aggregate\s+liability|shall\s+not\s+exceed|consequential\s+damages|haftungsbeschränkung|limited\s+to\s+the\s+(?:fees|amount|price))\b", re.I)),
+    ("Disputes", re.compile(r"\b(?:disputes\s+clause|(?:any\s+)?disputes?\s+concerning\s+a\s+question\s+of\s+fact|contract\s+disputes\s+act|(?:claims?|disputes?)\s+arising\s+(?:under|from|out\s+of)\s+(?:or\s+relating\s+to\s+)?th(?:is|e)\s+contract|contracting\s+officer['’]?s?\s+(?:final\s+)?decision\s+(?:shall|is)\s+final|reduce\s+his/her\s+decision\s+to\s+writing|pending\s+final\s+resolution\s+of\s+(?:a|any)\s+request\s+for\s+relief)\b", re.I)),
+    ("Non-Compete", re.compile(r"\b(?:non-?compet\w*|restrictive\s+covenant|covenant\s+not\s+to\s+(?:compete|solicit)|non-?solicit\w*|(?:shall|will|agrees?)\s+not[^.]{0,120}\bcompet(?:e|ing)\b|not\s+(?:directly\s+or\s+indirectly\s+)?engage\s+in\s+any\s+competing|konkurrenzverbot)\b", re.I)),
+    ("Arbitration", re.compile(r"\b(?:agree\w*\s+to\s+arbitrat\w*|(?:settled|resolved|decided|determined|submitted)\s+(?:\w+\s+){0,3}(?:by|to)\s+(?:binding\s+)?arbitrat\w*|arbitration\s+(?:clause|agreement|provision)|american\s+arbitration|icc\s+rules|binding\s+arbitration|arbitrators?)\b", re.I)),
+    ("Governing Law", re.compile(r"\b(?:governed\s+by\s+(?:the\s+)?laws?\s+of|choice\s+of\s+law|jurisdiction\s+and\s+venue|exclusive\s+jurisdiction|gerichtsstand)\b", re.I)),
+    ("Changes", re.compile(r"\b(?:changes\s+clause|make\s+changes\s+within\s+the\s+general\s+scope|by\s+written\s+order[^.]{0,80}changes?|constructive\s+change)\b", re.I)),
+    ("Default", re.compile(r"\b(?:default\s+clause|events?\s+of\s+default|terminat\w*(?:\s+\w+){0,4}\s+for\s+default|fails?\s+(?:in\s+any\s+respect\s+)?to\s+(?:make\s+delivery|perform\s+the\s+services|deliver|prosecute)|show[-\s]cause\s+notice|cure\s+notice)\b", re.I)),
+    ("Termination For Convenience", re.compile(r"\b(?:reserves\s+the\s+right\s+to\s+terminate|for\s+its\s+sole\s+convenience|terminat\w*(?:\s+\w+){0,4}\s+(?:for\s+(?:the\s+)?convenience|without\s+cause|at\s+any\s+time)|kündigung|résiliation)\b", re.I)),
     ("Liquidated Damages", re.compile(r"\b(?:liquidated\s+damages|not\s+as\s+a\s+penalty|pre-?estimate\s+of\s+damages|konventionalstrafe|clause\s+pénale)\b", re.I)),
-    ("Termination For Convenience", re.compile(r"\b(?:terminat\w*(?:\s+\w+){0,4}\s+(?:for\s+convenience|without\s+cause|at\s+any\s+time)|default\s+termination|kündigung|résiliation)\b", re.I)),
-    ("Non-Compete", re.compile(r"\b(?:non-?compet\w*|not\s+(?:directly\s+or\s+indirectly\s+)?engage\s+in\s+any\s+competing|covenant\s+not\s+to\s+compete|konkurrenzverbot)\b", re.I)),
-    ("Exclusivity", re.compile(r"\b(?:exclusiv(?:e|ity)|sole\s+(?:supplier|distributor|provider|remedy)|purchase\s+exclusively)\b", re.I)),
-    ("Change Of Control", re.compile(r"\b(?:change\s+(?:of|in)\s+control|merger|consolidation|acquisition\s+of\s+(?:substantially\s+all|voting))\b", re.I)),
+    ("Force Majeure", re.compile(r"\b(?:force\s+majeure|act\s+of\s+god|beyond\s+(?:the\s+)?reasonable\s+control|excusable\s+delay)\b", re.I)),
+    ("Exclusivity", re.compile(r"\b(?:exclusivity|exclusive\s+(?:right|license|dealer|supplier|distributor|remedy)|sole\s+(?:supplier|distributor|provider|remedy)|purchase\s+exclusively)\b", re.I)),
+    ("Anti-Assignment", re.compile(r"\b(?:assign(?:ment|able)?\b[^.]{0,80}\bwritten\s+consent|anti-?assignment|may\s+not\s+assign|novat\w*)\b", re.I)),
+    ("Confidentiality", re.compile(r"\b(?:confidential(?:ity)?|non-?disclosure|proprietary\s+information|trade\s+secret)\b", re.I)),
+    ("Change Of Control", re.compile(r"\b(?:change\s+(?:of|in)\s+control|acquisition\s+of\s+(?:substantially\s+all|voting))\b", re.I)),
+    ("Cap On Liability", re.compile(r"\b(?:limitation\s+(?:of|on)\s+liability|in\s+no\s+event[^.]{0,80}\b(?:liable|liability)|aggregate\s+liability|(?:liab\w+|damages)[^.]{0,80}shall\s+not\s+exceed|shall\s+not\s+exceed[^.]{0,80}(?:liab\w+|damages)|(?:total|aggregate|maximum)\s+\w+(?:\(s\))?[^.]{0,60}shall\s+not\s+exceed|(?:no|not\s+be)\s+liab\w+[^.]{0,40}(?:indirect|special|consequential|incidental)|consequential\s+damages|haftungsbeschränkung|limited\s+to\s+the\s+(?:fees|amount|price))\b", re.I)),
+    ("Uncapped Liability", re.compile(r"\b(?:nothing\s+in\s+this\s+agreement\s+shall\s+limit|uncapped|unlimited\s+liability|gross\s+negligence|willful\s+misconduct)\b", re.I)),
     ("Indemnification", re.compile(r"\b(?:indemnif\w*|hold\s+harmless|defend\s+and\s+indemnify|reimburse\w*\s+(?:counsel|attorney|legal)\s+fees)\b", re.I)),
     ("Best Efforts", re.compile(r"\b(?:best\s+efforts|commercially\s+reasonable\s+efforts|reasonable\s+best\s+efforts|good\s+faith\s+efforts)\b", re.I)),
-    ("Force Majeure", re.compile(r"\b(?:force\s+majeure|act\s+of\s+god|beyond\s+(?:the\s+)?reasonable\s+control|excusable\s+delay|unforeseeable)\b", re.I)),
-    ("Warranty", re.compile(r"\b(?:warrant(?:y|ies|s)|merchantab\w*|fitness\s+for\s+a\s+particular\s+purpose|as[-\s]is|defect\w*\s+workmanship)\b", re.I)),
-    ("Arbitration", re.compile(r"\b(?:arbitrat\w*|dispute\s+resolution|american\s+arbitration|icc\s+rules|binding\s+arbitration)\b", re.I)),
-    ("Governing Law", re.compile(r"\b(?:governed\s+by\s+(?:the\s+)?laws?\s+of|choice\s+of\s+law|jurisdiction\s+and\s+venue|exclusive\s+jurisdiction|gerichtsstand)\b", re.I)),
-    ("Confidentiality", re.compile(r"\b(?:confidential(?:ity)?|non-?disclosure|proprietary\s+information|trade\s+secret)\b", re.I)),
-    ("Anti-Assignment", re.compile(r"\b(?:assign(?:ment|able)?\s+(?:without\s+)?(?:prior\s+)?written\s+consent|anti-?assignment|may\s+not\s+assign|novat\w*)\b", re.I)),
-    ("Payment Terms", re.compile(r"\b(?:equitable\s+adjustment|contract\s+price|invoice|net\s+\d+|payment\s+within|schadenersatz|kaufpreis|vergütung)\b", re.I)),
+    ("Warranty", re.compile(r"\b(?:makes?\s+no\s+warrant\w*|(?:express|implied|limited|full)\s+warrant\w*|warrants?\s+(?:that|to)\b|warranty\s+(?:of|for|against|period|clause|provision)|parts\s+and\s+labor\s+warranty|(?:this|the)\s+warranty\s+shall|merchantab\w*|fitness\s+for\s+a\s+particular\s+purpose)\b", re.I)),
+    ("Payment Terms", re.compile(r"\b(?:payment\s+(?:within|shall\s+be\s+made|will\s+be\s+made)|(?:submit\w*|prepare\w*|verify\w*)\W+(?:\w+\W+){0,3}invoices?|net\s+\d+\s+days|progress\s+payments?|prompt\s+payment|schadenersatz|kaufpreis|vergütung)\b", re.I)),
+)
+
+
+# Vocabulary that marks a quotation as clause text even when no rule above names its type; such a quote stays unlabelled.
+CLAUSE_SUBJECT_RE = re.compile(
+    r"\b(?:arbitrat\w*|dispute\s+resolution|change\s+order|contract\s+price|invoice\w*|equitable\s+adjustment|merger|consolidation|"
+    r"exclusiv\w*|warrant\w*|unforeseeable|as[-\s]is|shall\s+not\s+apply\s+to|prior\s+to\s+the\s+date\s+of\s+termination|"
+    r"confidential\w*)\b",
+    re.I,
+)
+
+
+FAR_CLAUSE_TYPES: dict[str, str] = {
+    **dict.fromkeys(("52.249-1", "52.249-2", "52.249-3", "52.249-4", "52.249-5", "52.249-6"), "Termination For Convenience"),
+    **dict.fromkeys(("52.249-8", "52.249-9", "52.249-10"), "Default"),
+    "52.249-14": "Force Majeure",
+    **{f"52.243-{n}": "Changes" for n in range(1, 8)},
+    "252.243-7001": "Changes",
+    "252.243-7002": "Changes",
+    "52.233-1": "Disputes",
+    "52.233-3": "Disputes",
+    "252.233-7001": "Governing Law",
+    "52.211-11": "Liquidated Damages",
+    "52.211-12": "Liquidated Damages",
+    **{f"52.246-{n}": "Warranty" for n in range(17, 21)},
+    "52.232-1": "Payment Terms",
+    "52.232-25": "Payment Terms",
+}
+FAR_CONTEXT_CHARS = 120
+FAR_CITE_RE = re.compile(r"\b((?:52|252)\.\d{3}-\d{1,4})\b")
+
+# Outcomes are read only from the dispositive part of a decision (see dispositive_text).
+DISPOSITIVE_TAIL_FRACTION = 0.15
+SHORT_TEXT_CHARS = 4000
+DISPOSITIVE_HEADING_RE = re.compile(
+    r"^[ \t]*(?:conclusions?|decisions?|orders?|ordered|disposition|judgment)[ \t]*[.:]?[ \t]*$", re.I | re.M
+)
+
+# A sustained appeal means the contractor won at least in part; a denied or dismissed one means the Board ruled against it.
+APPEAL_RESULT_RE = re.compile(
+    r"\b(?:the\s+)?(?:appeals?|claims?)\s+(?:is|are)\s+(?:hereby\s+)?(?P<result>sustained|denied|dismissed)"
+    r"|\b(?:we|the\s+board)\s+(?P<verb>sustain|deny|dismiss)\s+the\s+appeal",
+    re.I,
+)
+_APPEAL_RESULT_MODE = {"sustained": "award", "sustain": "award", "denied": "judgment", "deny": "judgment",
+                       "dismissed": "judgment", "dismiss": "judgment"}
+
+SETTLED_RE = re.compile(
+    r"\b(?:parties|appeals?|cases?|matters?|disputes?|claims?|actions?)\b[^.]{0,60}?\b(?:has|have|had|was|were|is|are|been)\s+"
+    r"(?:fully\s+)?settled\b(?!\s+(?:law|principle|rule|doctrine|precedent|authority|that|beyond))"
+    r"|\bstipulat\w*\s+(?:of\s+)?dismissal\b"
+    r"|\bdismiss\w*\b[^.]{0,100}?\bsettle(?:d|ment)\b|\bsettle(?:d|ment)\b[^.]{0,100}?\bdismiss",
+    re.I,
 )
 
 OUTCOME_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
-    ("settled", re.compile(r"\b(?:settled|settlement\s+agreement|stipulated\s+dismissal)\b", re.I)),
-    ("award", re.compile(r"\b(?:appeal\s+is\s+(?:sustained|denied)|entitled\s+to\s+recover|arbitral\s+award|board\s+awards?)\b", re.I)),
-    ("judgment", re.compile(r"\b(?:affirmed|reversed|remanded|summary\s+judgment|judgment\s+(?:is\s+)?(?:entered|for)|motion\s+to\s+dismiss|gutgeheissen|abgewiesen)\b", re.I)),
-    ("withdrawn", re.compile(r"\b(?:withdrawn|voluntarily\s+dismissed)\b", re.I)),
+    ("award", re.compile(r"\b(?:entitled\s+to\s+recover|arbitral\s+award|board\s+awards?|(?:is|are)\s+awarded)\b", re.I)),
+    ("withdrawn", re.compile(
+        r"\b(?:appeal|motion|claim)\s+(?:is|was|has\s+been)\s+(?:hereby\s+)?(?:withdrawn|voluntarily\s+dismissed)\b"
+        r"|\bwithdr[ae]w\s+(?:its|the|his|her|their)\s+appeal\b|\bvoluntarily\s+dismissed\b",
+        re.I)),
+    ("judgment", re.compile(
+        r"\b(?:affirmed|reversed|remanded|summary\s+judgment|judgment\s+(?:is\s+)?(?:entered|for)|motion\s+to\s+dismiss|"
+        r"gutgeheissen|abgewiesen)\b",
+        re.I)),
 )
 
-AMOUNT_RE = re.compile(r"(?:US\$|\$)\s?(\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?\s*(?:million|billion|thousand))", re.I)
+_AMOUNT_NUMBER = r"\d+(?:\.\d{1,2})?\s*(?:million|billion|thousand)|\d{1,3}(?:[,'’]\d{3})+(?:\.\d{1,2})?|\d{4,}(?:\.\d{1,2})?"
+AMOUNT_RE = re.compile(
+    rf"(?P<pre>US\$|USD|\$|£|GBP|€|EUR|CHF|SFr\.|Fr\.)\s?(?P<amount>{_AMOUNT_NUMBER})"
+    rf"|(?P<amount_post>{_AMOUNT_NUMBER})\s?(?P<post>USD|GBP|EUR|CHF)\b",
+    re.I,
+)
+_CURRENCY_BY_MARK = {"us$": "USD", "usd": "USD", "$": "USD", "£": "GBP", "gbp": "GBP", "€": "EUR", "eur": "EUR",
+                     "chf": "CHF", "sfr.": "CHF", "fr.": "CHF"}
+_AMOUNT_SCALE = {"thousand": 1e3, "million": 1e6, "billion": 1e9}
 
 
 @dataclass(frozen=True, slots=True)
 class ExtractedClause:
-    clause_type: str
+    clause_type: str | None
     quote: str
     start: int
     end: int
@@ -70,36 +220,142 @@ class ExtractedClause:
     confidence: float = 0.85
 
 
+def _far_clause_type(text: str) -> str | None:
+    return next((FAR_CLAUSE_TYPES[c] for c in FAR_CITE_RE.findall(text) if c in FAR_CLAUSE_TYPES), None)
+
+
 def classify_quote(quote: str, context: str = "") -> str | None:
-    combined = f"{context}\n{quote}"
-    for label, pat in CLAUSE_TYPE_RULES:
-        if pat.search(quote):
-            return label
-    for label, pat in CLAUSE_TYPE_RULES:
-        if pat.search(combined):
-            return label
-    return None
+    if label := _far_clause_type(quote) or _far_clause_type(context[-FAR_CONTEXT_CHARS:]):
+        return label
+    return next((label for label, pat in CLAUSE_TYPE_RULES if pat.search(quote)), None)
 
 
-def extract_verbatim_clauses(decision_text: str, *, max_per_dispute: int = 4) -> list[ExtractedClause]:
-    """Extract byte-exact verbatim-quoted contract clauses from a court/board opinion."""
+def _mark_role(text: str, m: re.Match[str], inside_quote: bool) -> str | None:
+    """Whether a quotation mark opens or closes a quotation; a closing mark is never read as an opener."""
+    mark = m.group()
+    if mark in ("“", "``"):
+        return "open"
+    if mark in ("”", "''"):
+        return "close"
+    prev = text[m.start() - 1] if m.start() else " "
+    nxt = text[m.end()] if m.end() < len(text) else " "
+    can_open = not nxt.isspace() and (prev.isspace() or prev in _OPENING_PREV)
+    can_close = not prev.isspace() and (nxt.isspace() or nxt in _CLOSING_NEXT)
+    if inside_quote and can_close:
+        return "close"
+    return "open" if can_open else None
+
+
+def quoted_spans(text: str) -> list[tuple[int, int]]:
+    """(start, end) of the text between each opening mark and its own closing mark.
+
+    Handles curly pairs, straight pairs and typewriter pairs (``...'' or "...''). Parity is tracked across the document: a
+    mark that can only close never opens a quotation, and an opening mark met while one is still open restarts it. A
+    quotation is dropped when it crosses a paragraph break or grows beyond MAX_QUOTE_CHARS without a closer.
+    """
+    spans: list[tuple[int, int]] = []
+    open_end: int | None = None
+    for m in _QUOTE_MARK_RE.finditer(text):
+        if open_end is not None and (
+            m.start() - open_end > MAX_QUOTE_CHARS or _PARAGRAPH_BREAK_RE.search(text, open_end, m.start())
+        ):
+            open_end = None
+        role = _mark_role(text, m, open_end is not None)
+        if role == "open":
+            open_end = m.end()
+        elif role == "close" and open_end is not None:
+            spans.append((open_end, m.start()))
+            open_end = None
+    return spans
+
+
+def blockquote_spans(text: str) -> list[tuple[int, int]]:
+    """(start, end) of indented blocks that follow a line ending in a colon (contract language set off from the prose)."""
+    spans: list[tuple[int, int]] = []
+    for intro in _BLOCK_INTRO_RE.finditer(text):
+        cursor = intro.end()
+        first = text[cursor:text.find("\n", cursor) if text.find("\n", cursor) != -1 else len(text)]
+        start = cursor + len(first) - len(first.lstrip())
+        end = None
+        while cursor < len(text):
+            nl = text.find("\n", cursor)
+            line_end = len(text) if nl == -1 else nl
+            line = text[cursor:line_end]
+            if _INDENTED_LINE_RE.match(line):
+                end = cursor + len(line.rstrip())
+            elif line.strip():
+                break
+            cursor = line_end + 1
+        if end is not None:
+            spans.append((start, end))
+    return spans
+
+
+def _is_clause_span(text: str, start: int, end: int, *, allow_paragraphs: bool = False) -> bool:
+    raw = text[start:end]
+    if not MIN_QUOTE_CHARS <= len(raw.strip()) <= MAX_QUOTE_CHARS or _LEADING_JUNK_RE.match(raw):
+        return False
+    words = raw.split()
+    if len(words) < MIN_QUOTE_WORDS or raw.isupper() or sum(w[0].isupper() for w in words) > 0.8 * len(words):
+        return False
+    if not allow_paragraphs and _PARAGRAPH_BREAK_RE.search(raw):
+        return False
+    if NARRATIVE_RE.search(raw) or RECORD_CITE_RE.search(raw) or EVENT_DATE_RE.search(raw) or ORDER_TEXT_RE.search(raw) or "§" in raw:
+        return False
+    return not (CITATION_AFTER_RE.match(text[end:end + 90]) or CASE_CITE_RE.search(text[end:end + 100]))
+
+
+def _sentence_tail(intro: str) -> str:
+    """The part of the introducing text after its last sentence boundary."""
+    cut = 0
+    for m in _SENTENCE_END_RE.finditer(intro):
+        words = intro[:m.start() + 1].split()
+        if not words or words[-1].rstrip(".") not in _ABBREVIATIONS:
+            cut = m.end()
+    return intro[cut:]
+
+
+def _has_contract_context(text: str, start: int, quote: str, *, block: bool = False) -> bool:
+    """True when the sentence introducing the quotation names a contract document nearer to it than any speaker."""
+    if not CONTRACT_LANGUAGE_RE.search(quote):
+        return False
+    intro = _sentence_tail(text[max(0, start - INTRO_WINDOW_CHARS):start])
+    if STATUTE_RE.search(text[max(0, start - 2 * INTRO_WINDOW_CHARS):start]):
+        return False
+    if OTHER_CASE_INTRO_RE.search(intro) or CASE_CITE_RE.search(intro) or AUTHORITY_RE.search(intro) or _PARENTHETICAL_OPENER_RE.search(intro):
+        return False
+    if not block and (DOCUMENT_SPEAKER_RE.search(intro) or _QUOTE_MARK_RE.search(intro.rstrip("\"“'` \t\r\n")) or not INTRODUCER_RE.search(intro)):
+        return False
+    nearest = len(intro) - (BLOCK_INSTRUMENT_REACH if block else INLINE_INSTRUMENT_REACH)
+    instrument = max((m.start() for m in INSTRUMENT_RE.finditer(intro) if m.start() >= nearest), default=-1)
+    speaker = max((m.start() for m in SPEAKER_RE.finditer(intro)), default=-1)
+    return instrument > speaker
+
+
+def extract_verbatim_clauses(decision_text: str, *, max_per_dispute: int = 8) -> list[ExtractedClause]:
+    """Extract byte-exact verbatim-quoted contract clauses from a court/board opinion.
+
+    Candidates are quoted spans (paired by parity, see quoted_spans) and indented blockquotes (blockquote_spans);
+    narrative, record cites and quotations of other opinions are rejected before the contract-context gate.
+    """
     if not decision_text or len(decision_text) < 80:
         return []
+    blocks = [(s, e) for s, e in blockquote_spans(decision_text) if _is_clause_span(decision_text, s, e, allow_paragraphs=True)]
+    block_spans = set(blocks)
+    quotes = []
+    for s, e in quoted_spans(decision_text):
+        e = s + len(decision_text[s:e].rstrip())
+        if not any(bs < e and s < be for bs, be in blocks) and _is_clause_span(decision_text, s, e):
+            quotes.append((s, e))
     found: list[ExtractedClause] = []
     seen_hashes: set[str] = set()
-    for m in QUOTE_RE.finditer(decision_text):
-        grp = 1 if m.group(1) is not None else 2
-        start, end = m.start(grp), m.end(grp)
+    for start, end in sorted(blocks + quotes):
         quote = decision_text[start:end]
-        if not quote.strip():
+        if not _has_contract_context(decision_text, start, quote, block=(start, end) in block_spans):
             continue
-        # Verify exact round-trip invariant
-        assert decision_text[start:end] == quote
-        pre_ctx = decision_text[max(0, start - 260):start]
-        if not CONTEXT_RE.search(pre_ctx) and not CONTEXT_RE.search(quote):
-            continue
-        ctype = classify_quote(quote, pre_ctx)
-        if not ctype:
+        context = decision_text[max(0, start - FAR_CONTEXT_CHARS):start]
+        ctype = classify_quote(quote, context)
+        if not ctype and not CLAUSE_SUBJECT_RE.search(f"{context}\n{quote}"):
             continue
         qh = text_hash(quote)
         if qh in seen_hashes:
@@ -111,36 +367,56 @@ def extract_verbatim_clauses(decision_text: str, *, max_per_dispute: int = 4) ->
     return found
 
 
-def extract_outcome(decision_text: str) -> tuple[str, float | None, str]:
-    """Return (mode, amount_or_None, amount_status)."""
-    mode = "unknown"
+def dispositive_text(decision_text: str) -> str:
+    """The part of a decision that states its disposition: from a CONCLUSION/DECISION/ORDER heading in the second
+    half, or else the final DISPOSITIVE_TAIL_FRACTION of the text (whichever starts earlier). Short texts are kept whole."""
+    n = len(decision_text)
+    if n < SHORT_TEXT_CHARS:
+        return decision_text
+    start = int(n * (1 - DISPOSITIVE_TAIL_FRACTION))
+    heading = DISPOSITIVE_HEADING_RE.search(decision_text, n // 2)
+    return decision_text[min(start, heading.start()) if heading else start:]
+
+
+def _outcome_mode(decision_text: str, zone: str) -> str:
+    if SETTLED_RE.search(zone):
+        return "settled"
+    result = None
+    for result in APPEAL_RESULT_RE.finditer(decision_text):
+        pass
+    if result is not None:
+        return _APPEAL_RESULT_MODE[(result.group("result") or result.group("verb")).lower()]
     for label, pat in OUTCOME_RULES:
-        if pat.search(decision_text):
-            mode = label
-            break
-    amt = None
-    for m in AMOUNT_RE.finditer(decision_text):
-        raw = m.group(1).lower().replace(",", "").strip()
-        try:
-            if "billion" in raw:
-                val = float(raw.replace("billion", "").strip()) * 1e9
-            elif "million" in raw:
-                val = float(raw.replace("million", "").strip()) * 1e6
-            elif "thousand" in raw:
-                val = float(raw.replace("thousand", "").strip()) * 1e3
-            else:
-                val = float(raw)
-            if 100.0 <= val <= 1e11:
-                amt = val
-                break
-        except ValueError:
-            continue
-    status = "disclosed" if amt is not None else "unknown"
-    return mode, amt, status
+        if pat.search(zone):
+            return label
+    return "unknown"
 
 
-def mine_disputes(conn, *, limit: int = 5000) -> dict[str, int]:
-    """Mine all disputes with decision_text and write idempotent provenance-verified links."""
+def _amount_value(raw: str) -> float | None:
+    raw = raw.lower().replace(",", "").replace("'", "").replace("’", "").strip()
+    scale = next((s for word, s in _AMOUNT_SCALE.items() if word in raw), 1.0)
+    try:
+        return float(re.sub(r"[a-z\s]", "", raw)) * scale
+    except ValueError:
+        return None
+
+
+def extract_outcome(decision_text: str) -> tuple[str, float | None, str, str | None]:
+    """Return (mode, amount_or_None, amount_status, currency_or_None), reading only the dispositive part of the text."""
+    zone = dispositive_text(decision_text)
+    mode = _outcome_mode(decision_text, zone)
+    for m in AMOUNT_RE.finditer(zone):
+        val = _amount_value(m.group("amount") or m.group("amount_post"))
+        if val is not None and 100.0 <= val <= 1e11:
+            return mode, val, "disclosed", _CURRENCY_BY_MARK[(m.group("pre") or m.group("post")).lower()]
+    return mode, None, "unknown", None
+
+
+def mine_disputes(conn, *, limit: int = 5000, max_per_dispute: int = 8) -> dict[str, int]:
+    """Mine all disputes with decision_text and write idempotent provenance-verified links.
+
+    Outcomes are written for every dispute whose text states one, whether or not it quotes a contract clause.
+    """
     rows = conn.execute(
         """SELECT id, forum, docket, filed_date, terminated_date, decision_text
            FROM dispute
@@ -152,66 +428,68 @@ def mine_disputes(conn, *, limit: int = 5000) -> dict[str, int]:
     sid = upsert_source(
         conn,
         "opinion_excerpt_extractor",
-        "pipeline:extract.opinion_clauses:v1",
+        "pipeline:extract.opinion_clauses:v2",
         licence="Derived from public-domain / open-licence court & board decisions",
     )
-    stats = {"disputes_scanned": len(rows), "disputes_with_quotes": 0, "clauses_extracted": 0, "attributions_written": 0, "outcomes_written": 0}
+    stats = {"disputes_scanned": len(rows), "disputes_with_quotes": 0, "clauses_extracted": 0, "attributions_written": 0,
+             "disputes_with_outcomes": 0, "outcomes_written": 0}
 
     for did, forum, docket, filed_date, term_date, text in rows:
-        extracted = extract_verbatim_clauses(text)
-        if not extracted:
-            continue
-        stats["disputes_with_quotes"] += 1
-        ext_id = f"opinion-excerpt:{forum}:{docket}"
-        cid = upsert_contract(conn, sid, ext_id, title=f"Disputed Contract ({forum} {docket})", is_corpus=False)
-        obs_date = filed_date or term_date
-        conn.execute(
-            """UPDATE contract
-               SET contract_origin = 'opinion_excerpt',
-                   observation_start = COALESCE(observation_start, %s),
-                   observation_end = COALESCE(observation_end, %s),
-                   history_known = 'yes'
-               WHERE id = %s""",
-            (obs_date, term_date or obs_date, cid),
-        )
-        conn.execute(
-            "INSERT INTO dispute_contract (dispute_id, contract_id) VALUES (%s, %s) ON CONFLICT DO NOTHING",
-            (did, cid),
-        )
-        clause_dicts = [
-            {"position": i, "heading": f"Quoted {ex.clause_type}", "text": ex.quote,
-             "start": ex.start, "end": ex.end, "clause_type": ex.clause_type}
-            for i, ex in enumerate(extracted)
-        ]
-        upsert_clauses(conn, cid, clause_dicts)
-        stats["clauses_extracted"] += len(clause_dicts)
-
-        ci_rows = dict(
-            conn.execute("SELECT position, id FROM clause_instance WHERE contract_id = %s", (cid,)).fetchall()
-        )
-        for i, ex in enumerate(extracted):
-            ci_id = ci_rows[i]
-            cur = conn.execute(
-                """INSERT INTO attribution
-                   (dispute_id, clause_instance_id, role, judge_type, evidence_grade,
-                    evidence_text, evidence_start, evidence_end, confidence, created_by, status)
-                   VALUES (%s,%s,%s,'court','court_finding',%s,%s,%s,%s,'opinion_clauses:v1','approved')
-                   ON CONFLICT (dispute_id, clause_instance_id, role, created_by, COALESCE(evidence_start, -1), COALESCE(evidence_end, -1))
-                   DO NOTHING""",
-                (did, ci_id, ex.role, ex.quote, ex.start, ex.end, ex.confidence),
+        extracted = extract_verbatim_clauses(text, max_per_dispute=max_per_dispute)
+        if extracted:
+            stats["disputes_with_quotes"] += 1
+            ext_id = f"opinion-excerpt:{forum}:{docket}"
+            cid = upsert_contract(conn, sid, ext_id, title=f"Disputed Contract ({forum} {docket})", is_corpus=False)
+            obs_date = filed_date or term_date
+            conn.execute(
+                """UPDATE contract
+                   SET contract_origin = 'opinion_excerpt',
+                       observation_start = COALESCE(observation_start, %s),
+                       observation_end = COALESCE(observation_end, %s),
+                       history_known = 'yes'
+                   WHERE id = %s""",
+                (obs_date, term_date or obs_date, cid),
             )
-            stats["attributions_written"] += cur.rowcount
+            conn.execute(
+                "INSERT INTO dispute_contract (dispute_id, contract_id) VALUES (%s, %s) ON CONFLICT DO NOTHING",
+                (did, cid),
+            )
+            clause_dicts = [
+                {"position": i, "heading": f"Quoted {ex.clause_type or 'clause'}", "text": ex.quote,
+                 "start": ex.start, "end": ex.end, "clause_type": ex.clause_type}
+                for i, ex in enumerate(extracted)
+            ]
+            upsert_clauses(conn, cid, clause_dicts)
+            stats["clauses_extracted"] += len(clause_dicts)
 
-        mode, amt, amt_status = extract_outcome(text)
+            ci_rows = dict(
+                conn.execute("SELECT position, id FROM clause_instance WHERE contract_id = %s", (cid,)).fetchall()
+            )
+            for i, ex in enumerate(extracted):
+                ci_id = ci_rows[i]
+                cur = conn.execute(
+                    """INSERT INTO attribution
+                       (dispute_id, clause_instance_id, role, judge_type, evidence_grade,
+                        evidence_text, evidence_start, evidence_end, confidence, created_by, status)
+                       VALUES (%s,%s,%s,'court','court_finding',%s,%s,%s,%s,'opinion_clauses:v2','approved')
+                       ON CONFLICT (dispute_id, clause_instance_id, role, created_by, COALESCE(evidence_start, -1), COALESCE(evidence_end, -1))
+                       DO NOTHING""",
+                    (did, ci_id, ex.role, ex.quote, ex.start, ex.end, ex.confidence),
+                )
+                stats["attributions_written"] += cur.rowcount
+
+        mode, amt, amt_status, currency = extract_outcome(text)
         if mode != "unknown" or amt is not None:
+            stats["disputes_with_outcomes"] += 1
             cur = conn.execute(
                 """INSERT INTO outcome (dispute_id, mode, amount, amount_status, currency, basis)
                    VALUES (%s,%s,%s,%s,%s,'awarded')
                    ON CONFLICT (dispute_id, basis) DO UPDATE SET
                      mode = EXCLUDED.mode,
                      amount = COALESCE(EXCLUDED.amount, outcome.amount),
-                     amount_status = CASE WHEN EXCLUDED.amount IS NOT NULL THEN 'disclosed' ELSE outcome.amount_status END""",
-                (did, mode, amt, amt_status, "USD" if amt is not None else None),
+                     amount_status = CASE WHEN EXCLUDED.amount IS NOT NULL THEN 'disclosed' ELSE outcome.amount_status END,
+                     currency = CASE WHEN EXCLUDED.amount IS NOT NULL THEN EXCLUDED.currency ELSE outcome.currency END""",
+                (did, mode, amt, amt_status, currency),
             )
             stats["outcomes_written"] += cur.rowcount
 

@@ -1,8 +1,10 @@
 """Wording-family patterns inside each clause type (doc 11: agglomerative, cosine, average linkage, fixed cut).
 
-build():  embed clauses that lack an embedding, cluster per type, write clause_pattern + clause_pattern_member.
+select_types(): clause types with disputes and full contracts on both sides, most two-sided first.
+build():  embed clauses that lack an embedding from this embedder, cluster per type, write clause_pattern + clause_pattern_member,
+          recording embed_model on every clause_instance and clause_pattern it writes.
 match():  nearest pattern centroid for a draft clause (pgvector), with an abstain threshold.
-CLI:      .venv/Scripts/python -I -m pipeline.link.patterns --types "Cap On Liability,..." --threshold 0.25 --version 1
+CLI:      uv run python -m pipeline.link.patterns --types "Cap On Liability,..." --threshold 0.25 --version 1
 """
 from __future__ import annotations
 
@@ -88,28 +90,90 @@ def nearest(vec: np.ndarray, centroids: np.ndarray, min_sim: float = -1.0):
     return None if sims[i] < min_sim else (i, float(sims[i]))
 
 
+# The seven types the demo UI and the type bake-offs show; the rebuild selects its pattern types with select_types().
+DEMO_TYPES = ["Cap On Liability", "Uncapped Liability", "Termination For Convenience", "Non-Compete", "Exclusivity", "Liquidated Damages",
+              "Change Of Control"]
+
+DERIVED_US_SOURCE_KINDS = ("opinion_excerpt_extractor", "contract_litigation_research")
+METADATA_TYPES = ("Document Name", "Parties", "Agreement Date", "Effective Date", "Expiration Date")
+
+
+def us_source_kinds() -> tuple[str, ...]:
+    """The allowlist of source kinds that may reach patterns and embeddings: the US loaders plus the US-derived kinds written by
+    the opinion extractor and the litigation-research import. A kind in neither list is excluded, never assumed US."""
+    from pipeline.ingest.load_all import US_SOURCES
+    return (*US_SOURCES, *DERIVED_US_SOURCE_KINDS)
+
+
+def select_types(conn, *, min_disputes: int, min_contracts: int) -> list[str]:
+    """Clause types present on both sides of the graph, most two-sided first.
+
+    A type qualifies with at least min_disputes disputes, and at least min_contracts full contracts, from allowlisted US source
+    kinds (`us_source_kinds`); the disputes have a non-rejected attribution to a clause of the type and the contracts carry it. Document metadata types never qualify. The rank is the smaller
+    of the two counts, so a type with 400 contracts and 2 disputes sorts below one with 40 of each; ties break by name."""
+    rows = conn.execute(
+        """WITH disputes AS (
+             SELECT ci.clause_type, count(DISTINCT a.dispute_id) AS n
+             FROM attribution a
+             JOIN clause_instance ci ON ci.id = a.clause_instance_id
+             JOIN dispute d ON d.id = a.dispute_id
+             JOIN source s ON s.id = d.source_id
+             WHERE a.role <> 'none' AND a.status <> 'rejected' AND s.kind = ANY(%(us_kinds)s) AND ci.clause_type IS NOT NULL
+             GROUP BY ci.clause_type
+           ), contracts AS (
+             SELECT ci.clause_type, count(DISTINCT c.id) AS n
+             FROM clause_instance ci
+             JOIN contract c ON c.id = ci.contract_id
+             JOIN source s ON s.id = c.source_id
+             WHERE c.contract_origin = 'full_contract' AND NOT c.is_corpus AND s.kind = ANY(%(us_kinds)s) AND ci.clause_type IS NOT NULL
+             GROUP BY ci.clause_type
+           )
+           SELECT d.clause_type FROM disputes d JOIN contracts c USING (clause_type)
+           WHERE d.n >= %(min_disputes)s AND c.n >= %(min_contracts)s AND d.clause_type <> ALL(%(metadata)s)
+           ORDER BY LEAST(d.n, c.n) DESC, d.clause_type""",
+        {"us_kinds": list(us_source_kinds()), "min_disputes": min_disputes, "min_contracts": min_contracts,
+         "metadata": list(METADATA_TYPES)}).fetchall()
+    return [r[0] for r in rows]
+
+
+def _embed_model(embedder) -> str:
+    """The model name to record. An offline-only embedder (feature hashing) never writes to the database."""
+    if getattr(embedder, "offline_only", False):
+        raise ValueError(f"{type(embedder).__name__} is an offline test tool; it must not write vectors or patterns to the database")
+    name = getattr(embedder, "name", None)
+    if not isinstance(name, str) or not name:
+        raise ValueError("embedder has no name to record as embed_model")
+    return name
+
+
 def build(conn, embedder, types: list[str], threshold: float, version: int, min_size: int = 3) -> dict:
-    """Writes one pattern per cluster with at least min_size members. Smaller clusters stay unassigned (counted, not dropped)."""
+    """Rebuilds the whole pattern set of `version` from `types`: one pattern per cluster with at least min_size members, smaller
+    clusters stay unassigned (counted, not dropped). Everything of that version (patterns, members, estimates and denominators)
+    is deleted first and saved flags are detached from it. Ids are then assigned from 1 in sorted clause_type order and, within
+    a type, by each cluster's lowest clause id, so rebuilding the same graph reproduces the same ids. Clauses whose stored vector came from another embedder are
+    re-embedded, so every pattern is built in one vector space."""
+    model = _embed_model(embedder)
     register_vector(conn)
-    # Only the requested types are rebuilt, so adding a type leaves other families (and their estimate rows) alone.
-    conn.execute("""DELETE FROM clause_pattern_member WHERE pattern_version = %s AND pattern_id IN
-                    (SELECT pattern_id FROM clause_pattern WHERE version = %s AND clause_type = ANY(%s))""", (version, version, types))
-    conn.execute("DELETE FROM clause_pattern WHERE version = %s AND clause_type = ANY(%s)", (version, types))
-    next_id = conn.execute("SELECT coalesce(max(pattern_id), 0) + 1 FROM clause_pattern").fetchone()[0]
+    conn.execute("UPDATE flag SET pattern_id = NULL, pattern_version = NULL, estimate_id = NULL WHERE pattern_version = %s", (version,))
+    for table in ("estimate", "pattern_denominator", "clause_pattern_member"):
+        conn.execute(f"DELETE FROM {table} WHERE pattern_version = %s", (version,))
+    conn.execute("DELETE FROM clause_pattern WHERE version = %s", (version,))
+    next_id = 1
     summary = {}
-    for ctype in types:
-        todo = conn.execute("SELECT id, text FROM clause_instance WHERE clause_type = %s AND embedding IS NULL AND text <> ''",
-                            (ctype,)).fetchall()
+    for ctype in sorted(set(types)):
+        todo = conn.execute("""SELECT id, text FROM clause_instance WHERE clause_type = %s AND text <> ''
+                               AND (embedding IS NULL OR embed_model IS DISTINCT FROM %s) ORDER BY id""", (ctype, model)).fetchall()
         for i in range(0, len(todo), 256):
             chunk = todo[i:i + 256]
             vs = embedder.embed([normalise(t) for _, t in chunk])
             with conn.cursor() as cur:
-                cur.executemany("UPDATE clause_instance SET embedding = %s WHERE id = %s", [(v, cid) for (cid, _), v in zip(chunk, vs)])
-        rows = conn.execute("SELECT id, embedding FROM clause_instance WHERE clause_type = %s AND embedding IS NOT NULL ORDER BY id",
-                            (ctype,)).fetchall()
+                cur.executemany("UPDATE clause_instance SET embedding = %s, embed_model = %s WHERE id = %s",
+                                [(v, model, cid) for (cid, _), v in zip(chunk, vs)])
+        rows = conn.execute("""SELECT id, embedding FROM clause_instance
+                               WHERE clause_type = %s AND embedding IS NOT NULL AND embed_model = %s ORDER BY id""", (ctype, model)).fetchall()
         ids, vecs = [r[0] for r in rows], np.array([np.asarray(getattr(r[1], "to_numpy", lambda: r[1])(), dtype=np.float32) for r in rows])
         labels, n_pat, unassigned = cluster(vecs, threshold), 0, 0
-        for c in sorted(set(labels.tolist())):
+        for c in sorted(set(labels.tolist())):  # cluster ids are ordered by first appearance, i.e. by lowest clause id
             members = np.flatnonzero(labels == c)
             if len(members) < min_size:
                 unassigned += len(members)
@@ -117,8 +181,8 @@ def build(conn, embedder, types: list[str], threshold: float, version: int, min_
             cen = vecs[members].mean(0)
             cen /= np.linalg.norm(cen)
             n_pat += 1
-            conn.execute("INSERT INTO clause_pattern (pattern_id, version, label, clause_type, centroid) VALUES (%s,%s,%s,%s,%s)",
-                         (next_id, version, f"{ctype}: wording family {n_pat} ({len(members)} clauses)", ctype, cen))
+            conn.execute("INSERT INTO clause_pattern (pattern_id, version, label, clause_type, centroid, embed_model) VALUES (%s,%s,%s,%s,%s,%s)",
+                         (next_id, version, f"{ctype}: wording family {n_pat} ({len(members)} clauses)", ctype, cen, model))
             with conn.cursor() as cur:
                 cur.executemany("INSERT INTO clause_pattern_member VALUES (%s,%s,%s,%s)",
                                 [(ids[m], next_id, version, float(vecs[m] @ cen)) for m in members])
@@ -163,20 +227,19 @@ def match(conn, vec: np.ndarray, version: int, min_sim: float = -1.0, clause_typ
             "exemplar": ex[0] if ex else None}
 
 
-DEMO_TYPES = ["Cap On Liability", "Uncapped Liability", "Termination For Convenience", "Non-Compete", "Exclusivity", "Liquidated Damages",
-              "Change Of Control"]
-
 if __name__ == "__main__":
     from pipeline.db import connect
-    from pipeline.models.embed import get_embedder
+    from pipeline.models.embed_gateway import GatewayEmbedder
 
     ap = argparse.ArgumentParser()
-    ap.add_argument("--types", default=",".join(DEMO_TYPES))
+    ap.add_argument("--types", help="comma-separated clause types; default: select_types(--min-disputes, --min-contracts)")
+    ap.add_argument("--min-disputes", type=int, default=3)
+    ap.add_argument("--min-contracts", type=int, default=5)
     ap.add_argument("--threshold", type=float, default=0.25)
     ap.add_argument("--version", type=int, default=1)
     ap.add_argument("--min-size", type=int, default=3)
-    ap.add_argument("--embedder", default="qwen3-0.6b")
     a = ap.parse_args()
     with connect() as conn:
-        for t, s in build(conn, get_embedder(a.embedder), a.types.split(","), a.threshold, a.version, a.min_size).items():
+        types = a.types.split(",") if a.types else select_types(conn, min_disputes=a.min_disputes, min_contracts=a.min_contracts)
+        for t, s in build(conn, GatewayEmbedder(conn), types, a.threshold, a.version, a.min_size).items():
             print(f"{t:30} {s}")

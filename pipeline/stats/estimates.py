@@ -1,8 +1,10 @@
 """Per-pattern estimate rows: the stats job writes them, /score reads them.
 
 No public data links a contract clause to a dispute and its outcome (doc 15), so the outcomes fitted here are SYNTHETIC,
-generated per real wording-family pattern by pipeline.stats.synthetic. Every row says so in model_run and caveats.
-CLI: .venv/Scripts/python -I -m pipeline.stats.estimates --version 1
+generated per real wording-family pattern by pipeline.stats.synthetic. Every such row says so in model_run, caveats and
+detail.is_synthetic; placeholder rows (build_patterns_offline.seed_synthetic_estimates) also carry None counts. Demo claims stay
+descriptive: no dollar figure or rate from these rows is real data (Overview §7).
+CLI: uv run python -m pipeline.stats.estimates --version 1
 """
 from __future__ import annotations
 
@@ -16,6 +18,7 @@ RATE, SEV = "dispute_rate_per_contract_year", "severity_median"
 def to_rows(f: dict, run: str) -> list[dict]:
     detail = {k: f[k] for k in ("clause_type", "n_contracts", "n_disputes", "exposure_years", "n_amounts_disclosed",
                                 "n_amounts_missing", "caveats", "sources")}
+    detail["is_synthetic"] = bool(f.get("is_synthetic", False))
     base = {"pattern_id": f["pattern_id"], "model_run": run, "covariates_adjusted": list(f["covariates_adjusted"]), "detail": detail}
     rows = [{**base, "metric": RATE, "mean": f["rate_per_contract_year"], "lo": lo, "hi": hi, "interval_level": lvl}
             for lvl, (lo, hi) in ((0.9, f["rate_interval_90"]), (0.95, f["rate_interval_95"]))]
@@ -69,6 +72,7 @@ def fit_synthetic(conn, version: int, seed: int = 0, **fit_kw) -> list[dict]:
     flags = flags_for(c, d, reference=REFERENCE, **fit_kw)
     for f in flags:
         f["pattern_id"] = int(f["pattern_id"])
+        f["is_synthetic"] = True
         f["caveats"] = ["SYNTHETIC outcomes: no public data links these clauses to disputes yet. The wording family is real (CUAD).",
                         *f["caveats"]]
     return flags

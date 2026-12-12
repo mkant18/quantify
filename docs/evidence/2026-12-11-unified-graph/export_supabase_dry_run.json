@@ -1,0 +1,102 @@
+{
+  "migrations": [
+    "0001_init.sql",
+    "0002_dispute_text.sql",
+    "0003_estimate_detail.sql",
+    "0004_dispute_severity.sql",
+    "0005_corpus_stats.sql",
+    "0006_contract_litigation_research.sql",
+    "0007_analogous_litigation.sql",
+    "0008_spend_event.sql",
+    "0009_run_trace.sql",
+    "0010_litigation_evidence_rls.sql",
+    "0011_spend_attempt.sql",
+    "0012_defect_feedback.sql",
+    "0012_graph_invariants.sql",
+    "0013_unified_graph_invariants.sql"
+  ],
+  "tables": {
+    "source": {
+      "rows": 21530,
+      "row_bytes": 3768562,
+      "index_ratio": 1.644,
+      "estimated_bytes": 6193648
+    },
+    "contract": {
+      "rows": 3548,
+      "row_bytes": 714739,
+      "index_ratio": 1.384,
+      "estimated_bytes": 989398
+    },
+    "clause_instance": {
+      "rows": 11185,
+      "row_bytes": 54464589,
+      "index_ratio": 1.952,
+      "estimated_bytes": 106336571
+    },
+    "clause_pattern": {
+      "rows": 266,
+      "row_bytes": 1124398,
+      "index_ratio": 1.03,
+      "estimated_bytes": 1157631
+    },
+    "clause_pattern_member": {
+      "rows": 10133,
+      "row_bytes": 445852,
+      "index_ratio": 2.232,
+      "estimated_bytes": 995089
+    },
+    "pattern_denominator": {
+      "rows": 266,
+      "row_bytes": 19681,
+      "index_ratio": 1.25,
+      "estimated_bytes": 24601
+    },
+    "estimate": {
+      "rows": 798,
+      "row_bytes": 473662,
+      "index_ratio": 1.179,
+      "estimated_bytes": 558496
+    },
+    "dispute": {
+      "rows": 21590,
+      "row_bytes": 373059698,
+      "index_ratio": 1.156,
+      "estimated_bytes": 431437904
+    },
+    "dispute_contract": {
+      "rows": 1609,
+      "row_bytes": 64360,
+      "index_ratio": 1.692,
+      "estimated_bytes": 108916
+    },
+    "attribution": {
+      "rows": 1978,
+      "row_bytes": 1055101,
+      "index_ratio": 1.239,
+      "estimated_bytes": 1307407
+    },
+    "outcome": {
+      "rows": 17879,
+      "row_bytes": 1228060,
+      "index_ratio": 1.724,
+      "estimated_bytes": 2117713
+    },
+    "dispute_severity": {
+      "rows": 0,
+      "row_bytes": 0,
+      "index_ratio": 3,
+      "estimated_bytes": 0
+    },
+    "ingest_audit": {
+      "rows": 26,
+      "row_bytes": 2813,
+      "index_ratio": 3,
+      "estimated_bytes": 8439
+    }
+  },
+  "excluded_fjc_disputes": 1261506,
+  "total_estimated_bytes": 551235813,
+  "max_bytes": 524288000,
+  "within_budget": false
+}

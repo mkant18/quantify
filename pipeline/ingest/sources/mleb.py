@@ -11,6 +11,7 @@ import argparse
 
 from pipeline import config
 from pipeline.ingest import fetch
+from pipeline.ingest.base import SourceManifestSpec
 
 SOURCE = "mleb"
 REPO = "isaacus/contractual-clause-retrieval"
@@ -18,6 +19,17 @@ BASE = f"https://huggingface.co/datasets/{REPO}/resolve/main/"
 FILES = ["README.md", "corpus.jsonl", "default.jsonl", "queries.jsonl"]
 LICENCE_MARK = "This dataset is licensed under [CC BY 4.0]"
 BUDGET = fetch.Budget(5 << 20)  # 5 MB cap; the four files total under 100 KB
+
+MANIFEST_SPEC = SourceManifestSpec(
+    source_id=SOURCE,
+    folder=SOURCE,
+    licence_excerpt="CC BY 4.0 (card License section): 'allows for both non-commercial and commercial use of this dataset as long as appropriate attribution is made to it.' Only the contractual-clause-retrieval subset is fetched.",
+    licence_url="https://huggingface.co/datasets/isaacus/contractual-clause-retrieval",
+    accessed_date="2026-12-02",
+    commercial_status="pass",
+    byte_budget_bytes=5 << 20,
+    has_verbatim_clauses=True,
+)
 
 
 def main(argv: list[str] | None = None) -> None:

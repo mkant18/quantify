@@ -11,6 +11,7 @@ from pathlib import Path
 
 from pipeline import config
 from pipeline.ingest import fetch
+from pipeline.ingest.base import SourceManifestSpec
 
 SOURCE = "alea"
 # repo -> licence line the card must contain (checked against the card, not an HF tag)
@@ -21,6 +22,17 @@ SETS = {
 }
 PARQUET = "data/train-00000-of-00001.parquet"
 BUDGET = fetch.Budget(60 << 20)  # 60 MB cap; the three parquet files total about 42 MB
+
+MANIFEST_SPEC = SourceManifestSpec(
+    source_id=SOURCE,
+    folder=SOURCE,
+    licence_excerpt="CC BY 4.0 for alea-institute/alea-clause-same-diff, alea-clause-type and alea-clause-presence-yn (dataset card License sections). The card says the underlying filings are public SEC / U.S. records.",
+    licence_url="https://huggingface.co/datasets/alea-institute/alea-clause-type",
+    accessed_date="2026-12-02",
+    commercial_status="pass",
+    byte_budget_bytes=60 << 20,
+    has_verbatim_clauses=True,
+)
 
 
 def dest_dir(repo: str) -> Path:

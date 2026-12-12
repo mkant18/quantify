@@ -63,14 +63,22 @@ def classify_subcorpus(path_or_name: str) -> str:
     return "unknown"
 
 
-def _row_allowed(row: dict, allowed: set[str]) -> tuple[bool, str]:
-    """Return (is_allowed, subcorpus) inspecting all file_path / corpus references in a query row."""
+def allowed_subcorpora(*, allow_noncommercial: bool = False) -> frozenset[str]:
+    """CC BY sub-corpora always; the non-commercial ones (ContractNLI, PrivacyQA) only when explicitly requested."""
+    return (CLEAN_SUBCORPORA | QUARANTINED_SUBCORPORA) if allow_noncommercial else CLEAN_SUBCORPORA
+
+
+def _row_refs(row: dict) -> list[str]:
+    """Every file path, corpus name or source string that identifies the sub-corpus of a query row."""
     refs: list[str] = []
     for k in ("corpus", "subcorpus", "dataset", "file_path", "source"):
         v = row.get(k)
         if isinstance(v, str) and v.strip():
             refs.append(v)
-    for key in ("snippets", "contexts", "relevant_docs", "ground_truth", "gold"):
+    notes = row.get("notes")
+    if isinstance(notes, str) and "sources=" in notes:
+        refs.extend(part.split("@", 1)[0] for part in notes.split("sources=", 1)[1].split(";"))
+    for key in ("relevant_passages", "snippets", "contexts", "relevant_docs", "ground_truth", "gold"):
         val = row.get(key)
         if isinstance(val, list):
             for item in val:
@@ -80,17 +88,23 @@ def _row_allowed(row: dict, allowed: set[str]) -> tuple[bool, str]:
                             refs.append(item[fk])
                 elif isinstance(item, str):
                     refs.append(item)
-    subs = {classify_subcorpus(r) for r in refs} - {"unknown"}
+    return refs
+
+
+def _row_allowed(row: dict, allowed: frozenset[str]) -> tuple[bool, str]:
+    """Return (is_allowed, subcorpus). Allowed only if every sub-corpus the row references is allowed.
+
+    A row that references no known sub-corpus is rejected.
+    """
+    subs = {classify_subcorpus(r) for r in _row_refs(row)} - {"unknown"}
     if not subs:
         return False, "unknown"
-    if subs.issubset(allowed):
-        return True, sorted(subs)[0]
-    return False, sorted(subs)[0]
+    return subs.issubset(allowed), sorted(subs)[0]
 
 
 def extract_clean_benchmark(zip_path: Path, out_dir: Path, *, allow_noncommercial: bool = False) -> dict:
     """Extract LegalBench-RAG zip, segregating commercial-clean vs quarantined sub-corpora."""
-    allowed = set(CLEAN_SUBCORPORA) | (set(QUARANTINED_SUBCORPORA) if allow_noncommercial else set())
+    allowed = allowed_subcorpora(allow_noncommercial=allow_noncommercial)
     out_dir.mkdir(parents=True, exist_ok=True)
     clean_jsonl = out_dir / "legalbench_rag_clean.jsonl"
     counts = {"kept_queries": 0, "skipped_quarantined_queries": 0, "kept_files": 0, "skipped_quarantined_files": 0}
@@ -130,7 +144,7 @@ def extract_clean_benchmark(zip_path: Path, out_dir: Path, *, allow_noncommercia
 
 def pull(allow_noncommercial: bool = False) -> dict:
     dest = config.raw_dir(SOURCE)
-    allowed = set(CLEAN_SUBCORPORA) | (set(QUARANTINED_SUBCORPORA) if allow_noncommercial else set())
+    allowed = allowed_subcorpora(allow_noncommercial=allow_noncommercial)
     patterns = ["README.md", "golden_set/en/contract.legalbench.jsonl", "corpus/en/cuad/*"]
     if allow_noncommercial:
         patterns.append("corpus/en/contractnli/*")
@@ -144,8 +158,6 @@ def pull(allow_noncommercial: bool = False) -> dict:
     clean_jsonl = dest / "legalbench_rag_clean.jsonl"
     cuad_dir = dest / "corpus" / "en" / "cuad"
     cuad_files = sorted(cuad_dir.glob("*.txt")) if cuad_dir.exists() else []
-    # Build a deterministic verifier index of all CC BY 4.0 CUAD corpus texts
-    cuad_blob = "\n".join(f.read_text(encoding="utf-8", errors="replace") for f in cuad_files)
     kept, skipped = 0, 0
     if golden.exists():
         with open(clean_jsonl, "w", encoding="utf-8") as out_fh:
@@ -154,13 +166,6 @@ def pull(allow_noncommercial: bool = False) -> dict:
                     continue
                 row = json.loads(line)
                 ok, sub = _row_allowed(row, allowed)
-                if not ok:
-                    rps = row.get("relevant_passages") or []
-                    texts = [str(p.get("text") or "").strip() for p in rps if isinstance(p, dict) and str(p.get("text") or "").strip()]
-                    if texts and all(t[:120] in cuad_blob for t in texts):
-                        ok, sub = True, "cuad"
-                    elif allow_noncommercial:
-                        ok, sub = True, "contractnli"
                 if not ok:
                     skipped += 1
                     continue

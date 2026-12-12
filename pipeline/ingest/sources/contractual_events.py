@@ -2,7 +2,7 @@
 
 Licence gate: the Zenodo record's metadata licence must be cc-by-4.0 before the zip is fetched.
 The zip is stored, never extracted or executed.
-Run: .venv/Scripts/python -I -m pipeline.ingest.sources.contractual_events [--dry-run | --report]
+Run: uv run python -I -m pipeline.ingest.sources.contractual_events [--dry-run | --report]
 """
 from __future__ import annotations
 
@@ -11,12 +11,24 @@ import zipfile
 
 from pipeline import config
 from pipeline.ingest import fetch
+from pipeline.ingest.base import SourceManifestSpec
 
 SOURCE = "contractual_events"
+MANIFEST_SPEC = SourceManifestSpec(
+    source_id=SOURCE,
+    folder=SOURCE,
+    licence_excerpt="Creative Commons Attribution 4.0 International (CC BY 4.0); Zenodo record 8098312 rights entry cc-by-4.0.",
+    licence_url="https://zenodo.org/records/8098312",
+    accessed_date="2026-12-11",
+    commercial_status="pass",
+    byte_budget_bytes=5 << 20,
+    streamable=False,
+    has_verbatim_clauses=False,
+)
 RECORD = "https://zenodo.org/records/8098312"  # landing page: /api is disallowed by robots.txt
 LICENCE_MARK = '"id": "cc-by-4.0"'  # the record's rights entry, Creative Commons Attribution 4.0 International
-FILE_URL = "https://zenodo.org/api/records/8098312/files/contractual-events-dataset.zip/content"  # /files is allowed
-BUDGET = fetch.Budget(5 << 20)  # 5 MB cap; the zip is about 0.86 MB
+FILE_URL = "https://zenodo.org/records/8098312/files/contractual-events-dataset.zip?download=1"  # robots.txt disallows /api
+BUDGET = fetch.Budget(MANIFEST_SPEC.byte_budget_bytes)  # the zip is about 0.86 MB
 
 
 def main(argv: list[str] | None = None) -> None:

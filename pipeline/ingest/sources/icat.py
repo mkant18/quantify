@@ -13,6 +13,7 @@ from urllib.parse import quote
 
 from pipeline import config
 from pipeline.ingest import fetch
+from pipeline.ingest.base import SourceManifestSpec
 
 SOURCE = "icat"
 REPO = "schematise/ICAT-version1"
@@ -27,6 +28,17 @@ FILES = [
 ]
 LICENCE_MARK = "license: cc-by-sa-4.0"
 BUDGET = fetch.Budget(150 << 20)  # 150 MB cap; PDFs.zip is about 82 MB
+
+MANIFEST_SPEC = SourceManifestSpec(
+    source_id=SOURCE,
+    folder=SOURCE,
+    licence_excerpt="CC BY-SA 4.0 (card licence field cc-by-sa-4.0; the card has no LICENSE file). Share-alike applies to any derived work.",
+    licence_url="https://huggingface.co/datasets/schematise/ICAT-version1",
+    accessed_date="2026-12-02",
+    commercial_status="share_alike",
+    byte_budget_bytes=150 << 20,
+    has_verbatim_clauses=True,
+)
 
 
 def main(argv: list[str] | None = None) -> None:

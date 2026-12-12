@@ -9,6 +9,7 @@ from pathlib import Path
 
 import psycopg
 import pytest
+from psycopg.conninfo import conninfo_to_dict, make_conninfo
 
 from pipeline.db import export_supabase as ex
 
@@ -413,3 +414,79 @@ def test_setval_on_empty_table_gives_next_id_one(export_dbs):
         assert dst.execute("SELECT nextval(pg_get_serial_sequence('flag', 'id'))").fetchone()[0] == 1
         max_contract = dst.execute("SELECT max(id) FROM contract").fetchone()[0]
         assert dst.execute("SELECT nextval(pg_get_serial_sequence('contract', 'id'))").fetchone()[0] == max_contract + 1
+
+
+# ---- a non-owner login (the hosted migration login) can load data once the owner has run the DDL ----
+
+SCRATCH_ROLE = "quantify_scratch_migrator"
+
+
+def _as_role(dsn: str, role: str, password: str) -> str:
+    info = conninfo_to_dict(dsn)
+    info.update(user=role, password=password)
+    return make_conninfo(**info)
+
+
+@pytest.fixture
+def non_owner_dst(export_dbs):
+    """The destination as a login with the hosted migration grants: data privileges and BYPASSRLS, no ownership."""
+    src_dsn, dst_dsn = export_dbs
+    _seed_source(src_dsn)
+    ex.migrate_data(src_dsn, dst_dsn)  # the owner runs migrations and enables RLS
+    with psycopg.connect(dst_dsn, autocommit=True) as dst:
+        if dst.execute("SELECT 1 FROM pg_roles WHERE rolname = %s", (SCRATCH_ROLE,)).fetchone():
+            dst.execute(f"DROP OWNED BY {SCRATCH_ROLE}")
+            dst.execute(f"DROP ROLE {SCRATCH_ROLE}")
+        dst.execute(f"CREATE ROLE {SCRATCH_ROLE} LOGIN BYPASSRLS NOINHERIT PASSWORD 'scratch'")
+        dbname = dst.execute("SELECT current_database()").fetchone()[0]
+        dst.execute(f'GRANT CONNECT ON DATABASE "{dbname}" TO {SCRATCH_ROLE}')
+        dst.execute(f"GRANT USAGE ON SCHEMA public TO {SCRATCH_ROLE}")
+        dst.execute(f"GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE ON ALL TABLES IN SCHEMA public TO {SCRATCH_ROLE}")
+        dst.execute(f"GRANT USAGE, SELECT, UPDATE ON ALL SEQUENCES IN SCHEMA public TO {SCRATCH_ROLE}")
+    yield src_dsn, dst_dsn, _as_role(dst_dsn, SCRATCH_ROLE, "scratch")
+    with psycopg.connect(dst_dsn, autocommit=True) as dst:
+        dst.execute(f"DROP OWNED BY {SCRATCH_ROLE}")
+        dst.execute(f"DROP ROLE {SCRATCH_ROLE}")
+
+
+@pytest.mark.postgres
+def test_non_owner_login_reloads_data_once_owner_ran_the_ddl(non_owner_dst):
+    src_dsn, dst_dsn, login_dsn = non_owner_dst
+    before = _destination_counts(dst_dsn)
+    ex.migrate_data(src_dsn, login_dsn)
+    assert _destination_counts(dst_dsn) == before
+    with psycopg.connect(dst_dsn) as dst:
+        exposed = dst.execute(
+            "SELECT relname FROM pg_class WHERE relnamespace = 'public'::regnamespace AND relkind = 'r' AND NOT relrowsecurity"
+        ).fetchall()
+    assert exposed == []
+
+
+@pytest.mark.postgres
+def test_non_owner_login_fails_closed_when_a_table_still_lacks_rls(non_owner_dst):
+    src_dsn, dst_dsn, login_dsn = non_owner_dst
+    before = _destination_counts(dst_dsn)
+    with psycopg.connect(dst_dsn, autocommit=True) as dst:
+        dst.execute("ALTER TABLE flag DISABLE ROW LEVEL SECURITY")
+    with pytest.raises(psycopg.errors.InsufficientPrivilege, match="must be owner of table flag"):
+        ex.migrate_data(src_dsn, login_dsn)
+    # The whole load is one transaction: nothing was truncated or half-copied.
+    assert _destination_counts(dst_dsn) == before
+
+
+@pytest.mark.postgres
+def test_every_restored_table_with_a_sequence_is_reset_by_setval(export_dbs):
+    _src_dsn, dst_dsn = export_dbs
+    with psycopg.connect(dst_dsn) as dst:
+        ex.apply_migrations(dst)
+        owners = {
+            r[0]
+            for r in dst.execute(
+                """SELECT t.relname FROM pg_depend d
+                   JOIN pg_class s ON s.oid = d.objid AND s.relkind = 'S'
+                   JOIN pg_class t ON t.oid = d.refobjid
+                   WHERE t.relnamespace = 'public'::regnamespace AND d.deptype IN ('a', 'i')"""
+            ).fetchall()
+        }
+    # TRUNCATE runs without RESTART IDENTITY (a non-owner cannot restart sequences), so setval must cover them all.
+    assert owners & set(ex.RESTORED_TABLES) <= set(ex.SEQUENCE_TABLES)

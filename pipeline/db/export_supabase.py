@@ -262,9 +262,9 @@ def refuse_same_database(src_url: str, dst_url: str) -> None:
 
 
 def apply_migrations(dst: psycopg.Connection) -> list[str]:
-    dst.execute(
-        "CREATE TABLE IF NOT EXISTS schema_migrations (name text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())"
-    )
+    # Check before CREATE: even CREATE TABLE IF NOT EXISTS needs CREATE on the schema, which a non-owner login lacks.
+    if dst.execute("SELECT to_regclass('schema_migrations')").fetchone()[0] is None:
+        dst.execute("CREATE TABLE schema_migrations (name text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())")
     applied = {r[0] for r in dst.execute("SELECT name FROM schema_migrations").fetchall()}
     ran = []
     for path in migration_files():
@@ -381,10 +381,11 @@ def migrate_data(src_url: str, dst_url: str) -> dict[str, int]:
             cascade_empty = preflight_destination(dst)
             print(f"Preflight ok; cascade also empties (already empty): {cascade_empty or 'none'}")
 
-            # Clear in reverse FK order for idempotent re-runs
+            # Clear in reverse FK order for idempotent re-runs. No RESTART IDENTITY: it needs sequence ownership, and every
+            # restored table with a sequence is reset by the setval step below.
             for table, *_ in reversed(COPY_SPECS):
-                dst.execute(f"TRUNCATE TABLE {table} RESTART IDENTITY CASCADE")
-            dst.execute("TRUNCATE TABLE corpus_stats RESTART IDENTITY CASCADE")
+                dst.execute(f"TRUNCATE TABLE {table} CASCADE")
+            dst.execute("TRUNCATE TABLE corpus_stats CASCADE")
 
             counts = {table: _copy_rows(src, dst, select, insert, json_cols) for table, select, insert, json_cols in COPY_SPECS}
 
@@ -413,9 +414,12 @@ def migrate_data(src_url: str, dst_url: str) -> dict[str, int]:
                     f"GREATEST((SELECT max(id) FROM {tbl}), 1), (SELECT max(id) FROM {tbl}) IS NOT NULL)"
                 )
 
-            # Lock down PostgREST public exposure via RLS (server connects as postgres role)
+            # Lock down PostgREST public exposure via RLS (server connects as postgres role). ALTER TABLE needs ownership, so
+            # only tables still lacking RLS are altered: a non-owner login (the hosted migration login) passes when the owner
+            # has already enabled it, and fails closed, rolling back the whole load, when a table is still exposed.
             for tbl in RLS_TABLES:
-                dst.execute(f"ALTER TABLE {tbl} ENABLE ROW LEVEL SECURITY")
+                if not dst.execute("SELECT relrowsecurity FROM pg_class WHERE oid = %s::regclass", (tbl,)).fetchone()[0]:
+                    dst.execute(f"ALTER TABLE {tbl} ENABLE ROW LEVEL SECURITY")
 
             dst.commit()
             db_size = dst.execute("SELECT pg_size_pretty(pg_database_size(current_database()))").fetchone()[0]

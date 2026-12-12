@@ -3,6 +3,7 @@ import hashlib
 import re
 
 import numpy as np
+import pytest
 
 from pipeline.link import patterns
 from pipeline.tests.test_core import db  # noqa: F401  (scratch-schema fixture; skips without Postgres)
@@ -113,3 +114,101 @@ def test_corpus_model_guard_only_rejects_another_qwen3_size(monkeypatch):
     monkeypatch.setenv("PATTERN_EMBED_MODEL", "qwen3-4b")  # the switch after a deliberate 4B rebuild
     assert patterns.corpus_compatible_model("qwen/qwen3-embedding-4b")
     assert not patterns.corpus_compatible_model("qwen3-0.6b")
+
+
+class Result:
+    def __init__(self, rows):
+        self.rows = rows
+
+    def fetchall(self):
+        return self.rows
+
+    def fetchone(self):
+        return self.rows[0]
+
+
+class RecordingConn:
+    """Answers build()'s queries from a list of unembedded clauses and records every write."""
+
+    def __init__(self, clauses):
+        self.clauses, self.vectors, self.queries, self.updates, self.patterns, self.members = clauses, {}, [], [], [], []
+        outer = self
+
+        class Cur:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def executemany(self, sql, rows):
+                if sql.startswith("UPDATE clause_instance"):
+                    outer.updates += rows
+                    outer.vectors.update({cid: v for v, _, cid in rows})
+                else:
+                    outer.members += rows
+
+        self.cursor = Cur
+
+    def execute(self, sql, params=()):
+        self.queries.append((sql, params))
+        if "max(pattern_id)" in sql:
+            return Result([(1,)])
+        if "embed_model IS DISTINCT FROM" in sql:
+            return Result([(i, t) for i, t in self.clauses])
+        if "AND embed_model = %s ORDER BY id" in sql:
+            return Result([(i, self.vectors[i]) for i, _ in self.clauses])
+        if sql.startswith("INSERT INTO clause_pattern"):
+            self.patterns.append(params)
+        return Result([])
+
+
+def test_build_records_embed_model_on_every_clause_and_pattern(monkeypatch):
+    monkeypatch.setattr(patterns, "register_vector", lambda conn: None)
+    conn = RecordingConn(list(enumerate(CAP, start=1)))
+    summary = patterns.build(conn, HashEmbedder(), ["Cap On Liability"], threshold=0.5, version=1, min_size=2)
+    assert summary == {"Cap On Liability": {"clauses": 3, "patterns": 1, "unassigned": 0}}
+    assert {m for _, m, _ in conn.updates} == {"hash"} and len(conn.updates) == 3
+    assert [p[-1] for p in conn.patterns] == ["hash"]
+    todo = next(p for s, p in conn.queries if "embed_model IS DISTINCT FROM" in s)
+    assert todo == ("Cap On Liability", "hash")  # a vector from any other model is re-embedded, never mixed in
+
+
+def test_build_refuses_the_hashed_ngram_test_embedder_before_touching_the_database():
+    from pipeline.link.build_patterns_offline import HashedNgramEmbedder
+    conn = RecordingConn([])
+    with pytest.raises(ValueError, match="offline test tool"):
+        patterns.build(conn, HashedNgramEmbedder(), ["Cap On Liability"], threshold=0.5, version=1)
+    assert conn.queries == []
+
+
+def test_build_refuses_an_embedder_without_a_name():
+    class Nameless:
+        def embed(self, texts, kind="doc"):
+            raise AssertionError("must not embed")
+
+    with pytest.raises(ValueError, match="no name"):
+        patterns.build(RecordingConn([]), Nameless(), ["Cap On Liability"], threshold=0.5, version=1)
+
+
+def test_hashed_ngram_embedder_still_clusters_without_a_database():
+    from pipeline.link.build_patterns_offline import HashedNgramEmbedder
+    labels = patterns.cluster(HashedNgramEmbedder().embed(CAP + UNCAPPED), threshold=0.6)
+    assert len(set(labels[:3])) == 1 and labels[0] != labels[3]
+
+
+def test_select_types_passes_both_minimums_and_the_exclusions_to_one_ranked_query():
+    seen = []
+
+    class Conn:
+        def execute(self, sql, params):
+            seen.append((sql, params))
+            return Result([("Cap On Liability",), ("Governing Law",)])
+
+    assert patterns.select_types(Conn(), min_disputes=3, min_contracts=5) == ["Cap On Liability", "Governing Law"]
+    sql, params = seen[0]
+    assert params["min_disputes"] == 3 and params["min_contracts"] == 5
+    assert "Document Name" in params["metadata"] and "uk_tna" in params["non_us"]
+    flat = " ".join(sql.split())
+    assert "ORDER BY LEAST(d.n, c.n) DESC, d.clause_type" in flat
+    assert "c.contract_origin = 'full_contract' AND NOT c.is_corpus" in flat and "a.status <> 'rejected'" in flat

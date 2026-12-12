@@ -7,9 +7,9 @@ The board's own listing is the source; the Hugging Face scrape (CBCA_3P, tagged 
 robots.txt (https://www.cbca.gov/robots.txt) disallows /cbca and /z_cbca only; the listing
 (/decisions/) and the PDFs (/files/decisions/) are allowed. fetch.download checks this per URL.
 
-  .venv/Scripts/python.exe -I -m pipeline.ingest.sources.cbca --dry-run
-  .venv/Scripts/python.exe -I -m pipeline.ingest.sources.cbca --limit 300     # default: 300 most recent
-  .venv/Scripts/python.exe -I -m pipeline.ingest.sources.cbca --full          # every listed CDA decision
+  uv run python -I -m pipeline.ingest.sources.cbca --dry-run
+  uv run python -I -m pipeline.ingest.sources.cbca --limit 300     # default: 300 most recent
+  uv run python -I -m pipeline.ingest.sources.cbca --full          # every listed CDA decision
 """
 from __future__ import annotations
 
@@ -26,10 +26,23 @@ from bs4 import BeautifulSoup
 
 from pipeline import config
 from pipeline.ingest import fetch
+from pipeline.ingest.base import SourceManifestSpec
 
 SOURCE = "cbca"
+MANIFEST_SPEC = SourceManifestSpec(
+    source_id=SOURCE,
+    folder=SOURCE,
+    licence_excerpt="Works of the U.S. Government are outside copyright (17 U.S.C. 105); decisions are re-scraped from cbca.gov, "
+                    "not from the CC BY-NC Hugging Face scrape.",
+    licence_url="https://www.law.cornell.edu/uscode/text/17/105",
+    accessed_date="2026-12-11",
+    commercial_status="pass",
+    byte_budget_bytes=1 << 30,
+    streamable=True,
+    has_verbatim_clauses=False,
+)
 LISTING = "https://www.cbca.gov/decisions/cda-cases.html"
-BUDGET_BYTES = 1 << 30
+BUDGET_BYTES = MANIFEST_SPEC.byte_budget_bytes
 PER_SECOND = 1.0  # fetch.get/download default; kept explicit for the polite-fetch requirement
 
 

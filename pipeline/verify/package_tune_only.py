@@ -22,7 +22,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from pipeline import config
+from pipeline.ingest.sources.legalbench_rag import QUARANTINED_SUBCORPORA
 from pipeline.verify.graph_invariants import _norm, audit_tune_leakage
+
+
+def _is_commercial(row: dict) -> bool:
+    return row.get("subcorpus") not in QUARANTINED_SUBCORPORA and "NC" not in str(row.get("licence") or "").upper()
 
 
 def _collect_legalbench_rag() -> list[dict]:
@@ -35,7 +40,7 @@ def _collect_legalbench_rag() -> list[dict]:
             continue
         r = json.loads(line)
         q = str(r.get("query") or "").strip()
-        if q:
+        if q and _is_commercial(r):
             out.append({
                 "source": "legalbench_rag",
                 "subcorpus": r.get("subcorpus", "cuad"),

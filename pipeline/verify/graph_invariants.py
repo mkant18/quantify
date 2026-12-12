@@ -1,4 +1,4 @@
-"""Executable formal verifier for Quantify's contract-to-dispute graph (Invariants I1–I8).
+"""Executable formal verifier for Quantify's contract-to-dispute graph (Invariants I1–I9).
 
 Run:
     uv run python -m pipeline.verify.graph_invariants --require-postgres
@@ -16,6 +16,11 @@ from typing import Any
 
 from pipeline import config
 from pipeline.ingest.base import MANIFEST_PATH, validate_manifest_contract
+
+EXPECTED_EMBED_MODEL = "alibaba/qwen3-embedding-0.6b"
+QUOTE_LEADING_JUNK = r"^[\s,.;:)\]]"
+QUOTE_NARRATIVE_MARKER = "(R4, tab"
+CORPUS_ORIGIN_CONSTRAINT = "contract_corpus_origin_check"
 
 FROZEN_TREES = ("benchmarks/contracts", "pipeline/eval", "docs/research/litigation-2026-12-03")
 
@@ -40,8 +45,12 @@ def jaccard(a: set[str], b: set[str]) -> float:
     return inter / len(a | b)
 
 
+def _vacuous(n: int) -> dict[str, Any]:
+    return {"reason": "vacuous"} if n == 0 else {}
+
+
 def check_i1_manifest(conn) -> dict[str, Any]:
-    """I1: Every source module and DB source.kind is documented in data/MANIFEST.md."""
+    """I1: Every source module has a valid spec, every DB source.kind is in data/MANIFEST.md, no banned comments."""
     contract = validate_manifest_contract(MANIFEST_PATH)
     manifest_text = MANIFEST_PATH.read_text(encoding="utf-8").lower() if MANIFEST_PATH.exists() else ""
     db_kinds = [r[0] for r in conn.execute("SELECT DISTINCT kind FROM source ORDER BY kind").fetchall()]
@@ -49,7 +58,7 @@ def check_i1_manifest(conn) -> dict[str, Any]:
         k for k in db_kinds
         if k.lower() not in manifest_text and k.lower().replace("_", "-") not in manifest_text
     ]
-    ok = contract["ok"] and not missing_db
+    ok = contract["ok"] and contract["missing_spec"] == [] and not contract["banned_comments"] and not missing_db
     return {
         "id": "I1_manifest_completeness",
         "pass": ok,
@@ -83,11 +92,22 @@ def check_i2_provenance(conn) -> dict[str, Any]:
                   IS DISTINCT FROM a.evidence_text
              )"""
     ).fetchone()[0]
-    ok = missing_text == 0 and missing_clause == 0 and span_mismatches == 0
+    leading_junk = conn.execute(
+        "SELECT count(*) FROM attribution WHERE role != 'none' AND evidence_text ~ %s", (QUOTE_LEADING_JUNK,)
+    ).fetchone()[0]
+    narrative_spans = conn.execute(
+        "SELECT count(*) FROM attribution WHERE role != 'none' AND position(%s in evidence_text) > 0",
+        (QUOTE_NARRATIVE_MARKER,),
+    ).fetchone()[0]
+    hygiene_violations = leading_junk + narrative_spans
+    ok = total > 0 and missing_text == 0 and missing_clause == 0 and span_mismatches == 0 and hygiene_violations == 0
     return {
         "id": "I2_byte_exact_provenance",
         "pass": ok,
+        **_vacuous(total),
         "total_non_none_attributions": total,
+        "leading_punctuation_spans": leading_junk,
+        "narrative_marker_spans": narrative_spans,
         "missing_evidence_text": missing_text,
         "missing_clause_instance": missing_clause,
         "span_mismatches": span_mismatches,
@@ -104,9 +124,12 @@ def check_i3_evidence_grades(conn) -> dict[str, Any]:
     by_grade = dict(
         conn.execute("SELECT evidence_grade, count(*) FROM attribution GROUP BY evidence_grade ORDER BY evidence_grade").fetchall()
     )
+    total = sum(by_grade.values())
     return {
         "id": "I3_evidence_grade_consistency",
-        "pass": invalid == 0,
+        "pass": total > 0 and invalid == 0,
+        **_vacuous(total),
+        "total_attributions": total,
         "invalid_rows": invalid,
         "by_grade": by_grade,
     }
@@ -131,23 +154,57 @@ def check_i4_causal_quarantine(conn) -> dict[str, Any]:
 
 
 def check_i5_denominators(conn) -> dict[str, Any]:
-    """I5: Every pattern_denominator satisfies total == disputed + undisputed with 0 corpus leakage."""
+    """I5: denominators conserve, the origin buckets partition each pattern's contracts, and is_corpus/origin agree under a CHECK."""
     rows = conn.execute(
-        """SELECT pattern_id, pattern_version, disputed_contracts, undisputed_contracts,
-                  total_observed_contracts, dedup_dropped_contracts
+        """SELECT pattern_id, pattern_version, disputed_contracts, undisputed_contracts, total_observed_contracts,
+                  n_full_contract, n_opinion_excerpt, n_history_unknown, rate_eligible, dedup_dropped_contracts
            FROM pattern_denominator"""
     ).fetchall()
-    bad_math = [r for r in rows if r[4] != r[2] + r[3] or r[2] < 0 or r[3] < 0]
+    bad_math = [r for r in rows if r[4] != r[2] + r[3] or r[2] < 0 or r[3] < 0 or r[4] != r[5]]
+    members = {
+        (r[0], r[1]): r[2]
+        for r in conn.execute(
+            """SELECT m.pattern_id, m.pattern_version, count(DISTINCT c.id)
+               FROM clause_pattern_member m
+               JOIN clause_instance ci ON ci.id = m.clause_instance_id
+               JOIN contract c ON c.id = ci.contract_id
+               WHERE c.is_corpus = false
+               GROUP BY m.pattern_id, m.pattern_version"""
+        ).fetchall()
+    }
+    bad_split = []
+    for pid, ver, _disputed, _undisputed, _total, n_full, n_opinion, n_unknown, rate_eligible, dedup_dropped in rows:
+        partition = n_full + n_opinion + n_unknown
+        if (
+            min(n_full, n_opinion, n_unknown) < 0
+            or partition + dedup_dropped != members.get((pid, ver), 0)
+            or rate_eligible != (n_full >= 1)
+        ):
+            bad_split.append((pid, ver))
     corpus_real_contracts = conn.execute(
         "SELECT count(*) FROM contract WHERE is_corpus = false AND contract_origin = 'clause_corpus'"
     ).fetchone()[0]
+    origin_split_violations = conn.execute(
+        "SELECT count(*) FROM contract WHERE is_corpus IS DISTINCT FROM (contract_origin = 'clause_corpus')"
+    ).fetchone()[0]
+    constraint_present = conn.execute(
+        "SELECT count(*) FROM pg_constraint WHERE conname = %s", (CORPUS_ORIGIN_CONSTRAINT,)
+    ).fetchone()[0] > 0
     real_contracts = conn.execute("SELECT count(*) FROM contract WHERE is_corpus = false").fetchone()[0]
+    ok = (
+        len(rows) > 0 and not bad_math and not bad_split and corpus_real_contracts == 0
+        and origin_split_violations == 0 and constraint_present
+    )
     return {
         "id": "I5_denominator_conservation",
-        "pass": len(bad_math) == 0 and corpus_real_contracts == 0,
+        "pass": ok,
+        **_vacuous(len(rows)),
         "patterns_with_denominators": len(rows),
         "conservation_violations": len(bad_math),
+        "origin_split_violations": len(bad_split),
         "mislabelled_corpus_contracts": corpus_real_contracts,
+        "is_corpus_origin_disagreements": origin_split_violations,
+        "corpus_origin_check_present": constraint_present,
         "real_non_corpus_contracts": real_contracts,
     }
 
@@ -166,6 +223,63 @@ def check_i6_dangling_edges(conn) -> dict[str, Any]:
         "id": "I6_zero_dangling_edges",
         "pass": all(v == 0 for v in counts.values()),
         "counts": counts,
+    }
+
+
+def check_i8_single_vector_space(conn) -> dict[str, Any]:
+    """I8: every stored embedding and centroid was produced by the hosted 0.6B embedder, and at least one exists."""
+    embedded_clauses = conn.execute("SELECT count(*) FROM clause_instance WHERE embedding IS NOT NULL").fetchone()[0]
+    embedded_centroids = conn.execute("SELECT count(*) FROM clause_pattern WHERE centroid IS NOT NULL").fetchone()[0]
+    foreign_clauses = conn.execute(
+        "SELECT count(*) FROM clause_instance WHERE embedding IS NOT NULL AND embed_model IS DISTINCT FROM %s",
+        (EXPECTED_EMBED_MODEL,),
+    ).fetchone()[0]
+    foreign_centroids = conn.execute(
+        "SELECT count(*) FROM clause_pattern WHERE centroid IS NOT NULL AND embed_model IS DISTINCT FROM %s",
+        (EXPECTED_EMBED_MODEL,),
+    ).fetchone()[0]
+    embedded = embedded_clauses + embedded_centroids
+    return {
+        "id": "I8_single_vector_space",
+        "pass": embedded > 0 and foreign_clauses == 0 and foreign_centroids == 0,
+        **_vacuous(embedded),
+        "expected_embed_model": EXPECTED_EMBED_MODEL,
+        "embedded_clauses": embedded_clauses,
+        "embedded_centroids": embedded_centroids,
+        "foreign_model_clauses": foreign_clauses,
+        "foreign_model_centroids": foreign_centroids,
+    }
+
+
+def check_i9_record_accounting(conn) -> dict[str, Any]:
+    """I9: every US source has an ingest_audit row in the latest run with raw == loaded + rejected and reasoned rejections."""
+    from pipeline.ingest.load_all import US_SOURCES
+
+    latest = conn.execute("SELECT run_id FROM ingest_audit ORDER BY recorded_at DESC, id DESC LIMIT 1").fetchone()
+    if latest is None:
+        return {"id": "I9_record_accounting", "pass": False, "reason": "vacuous", "run_id": None}
+    run_id = latest[0]
+    audited = {
+        r[0]: r[1:]
+        for r in conn.execute(
+            "SELECT source_kind, raw_count, loaded_count, rejected_count, rejection_reasons FROM ingest_audit WHERE run_id = %s",
+            (run_id,),
+        ).fetchall()
+    }
+    missing = sorted(set(US_SOURCES) - set(audited))
+    unbalanced = sorted(k for k, (raw, loaded, rejected, _) in audited.items() if raw != loaded + rejected)
+    unreasoned = sorted(
+        k for k, (_, _, rejected, reasons) in audited.items()
+        if sum((reasons or {}).values()) != rejected or any(not code for code in (reasons or {}))
+    )
+    return {
+        "id": "I9_record_accounting",
+        "pass": not missing and not unbalanced and not unreasoned,
+        "run_id": run_id,
+        "sources_audited": len(audited),
+        "missing_us_sources": missing,
+        "unbalanced_sources": unbalanced,
+        "unreasoned_rejections": unreasoned,
     }
 
 
@@ -230,7 +344,7 @@ def check_frozen_trees(repo: Path = config.REPO_ROOT) -> dict[str, Any]:
 
 
 def run_all(conn, tune_texts: list[str] | None = None) -> dict[str, Any]:
-    """Run I1–I7 + frozen tree check + graph summary counts."""
+    """Run I1–I9 + frozen tree check + graph summary counts."""
     invariants = [
         check_i1_manifest(conn),
         check_i2_provenance(conn),
@@ -238,12 +352,14 @@ def run_all(conn, tune_texts: list[str] | None = None) -> dict[str, Any]:
         check_i4_causal_quarantine(conn),
         check_i5_denominators(conn),
         check_i6_dangling_edges(conn),
+        check_i8_single_vector_space(conn),
+        check_i9_record_accounting(conn),
         audit_tune_leakage(tune_texts or []),
     ]
     frozen = check_frozen_trees()
     summary = {
         t: conn.execute(f"SELECT count(*) FROM {t}").fetchone()[0]
-        for t in ("source", "contract", "clause_instance", "clause_pattern", "dispute", "dispute_contract", "attribution", "outcome", "pattern_denominator")
+        for t in ("source", "contract", "clause_instance", "clause_pattern", "dispute", "dispute_contract", "attribution", "outcome", "pattern_denominator", "ingest_audit")
     }
     forums = dict(conn.execute("SELECT forum, count(*) FROM dispute GROUP BY forum ORDER BY count(*) DESC LIMIT 25").fetchall())
     all_ok = all(i["pass"] for i in invariants) and frozen["pass"]
@@ -258,7 +374,7 @@ def run_all(conn, tune_texts: list[str] | None = None) -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Verify Quantify graph invariants I1–I8")
+    ap = argparse.ArgumentParser(description="Verify Quantify graph invariants I1–I9")
     ap.add_argument("--require-postgres", action="store_true", help="fail if Postgres cannot be reached")
     ap.add_argument("--tune-jsonl", type=Path, help="optional tune-only JSONL file to audit for benchmark leakage")
     ap.add_argument("--output", type=Path, help="optional JSON report output path")

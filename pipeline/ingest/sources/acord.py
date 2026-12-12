@@ -13,6 +13,7 @@ from urllib.parse import quote
 
 from pipeline import config
 from pipeline.ingest import fetch
+from pipeline.ingest.base import SourceManifestSpec
 
 SOURCE = "acord"
 REPO = "theatticusproject/acord"
@@ -20,6 +21,17 @@ BASE = f"https://huggingface.co/datasets/{REPO}/resolve/main/"
 FILES = ["README.md", "ACORD Dataset & ReadMe.zip"]
 LICENCE_MARK = "ACORD is licensed under Creative Commons Attribution 4.0 (CC BY 4.0)"
 BUDGET = fetch.Budget(10 << 20)  # 10 MB cap; the zip is about 3 MB
+
+MANIFEST_SPEC = SourceManifestSpec(
+    source_id=SOURCE,
+    folder=SOURCE,
+    licence_excerpt="ACORD is licensed under Creative Commons Attribution 4.0 (CC BY 4.0), allowing both commercial and non-commercial use (dataset card LICENSE section).",
+    licence_url="https://huggingface.co/datasets/theatticusproject/acord",
+    accessed_date="2026-12-02",
+    commercial_status="pass",
+    byte_budget_bytes=10 << 20,
+    has_verbatim_clauses=True,
+)
 
 
 def gate(readme: Path) -> None:

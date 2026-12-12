@@ -1,22 +1,60 @@
-"""FJC Integrated Database: raw/fjc_idb/contract_cases.parquet -> dispute + outcome.
-Real file (CourtListener-style names): docket_number, office, district_id, nature_of_suit, date_filed, date_terminated,
-disposition, amount_received (thousands of dollars). Raw IDB names (DOCKET, DISTRICT, NOS, FILEDATE, TERMDATE, DISP, AMTREC) also work."""
+"""FJC Integrated Database: raw/fjc_idb/ -> dispute + outcome.
+Preferred input: the CourtListener bulk copy raw/fjc_idb/fjc-integrated-database-*.csv.bz2, read with escapechar "\\" so
+backslash-escaped quotes do not split rows (a plain read loses 2,683 contract rows and leaves D:nan / D: forums). Fallback:
+raw/fjc_idb/contract_cases.parquet, the contract-only extract made by pipeline.ingest.sources.fjc_idb.
+Columns (CourtListener names): docket_number, office, district_id, nature_of_suit, date_filed, date_terminated,
+disposition, amount_received (thousands of dollars). Raw IDB names (DOCKET, DISTRICT, NOS, FILEDATE, TERMDATE, DISP, AMTREC) also work.
+Docket key: "<office>-<docket_number>@<date_filed>", so a case re-opened under the same docket number is its own dispute."""
+from collections import Counter
+
 import pandas as pd
 
 from pipeline import config
-from pipeline.ingest.loaders.common import skip, upsert_source
+from pipeline.ingest.loaders.common import LoadResult, skip, upsert_dispute, upsert_source
 
+SOURCE_KIND = "fjc_idb"
+CSV_COLUMNS = ["office", "docket_number", "district_id", "nature_of_suit", "nature_of_offense", "date_filed", "date_terminated",
+               "disposition", "amount_received"]
 # IDB DISP codes: 13 settled, 12 voluntary dismissal, 4-9 judgments (default, consent, motion, verdict, trial)
 MODES = {13: "settled", 12: "withdrawn", **{c: "judgment" for c in range(4, 10)}}
 
 
-def build_rows(df: pd.DataFrame) -> list[tuple[dict, dict]]:
+def read_csv_contract_cases(path) -> pd.DataFrame:
+    """Civil contract cases of the full IDB file: a contract nature of suit and no nature_of_offense (criminal field)."""
+    from pipeline.ingest.sources.courtlistener import CONTRACT_CODES
+
+    frames = []
+    for chunk in pd.read_csv(path, dtype=str, keep_default_na=False, usecols=CSV_COLUMNS, escapechar="\\", chunksize=500_000):
+        keep = chunk["nature_of_suit"].str.strip().isin(CONTRACT_CODES) & chunk["nature_of_offense"].str.strip().eq("")
+        frames.append(chunk[keep].drop(columns="nature_of_offense"))
+    return pd.concat(frames, ignore_index=True)
+
+
+def prepare(df: pd.DataFrame) -> tuple[pd.DataFrame, Counter]:
+    """Build the docket key and drop rows that cannot become a dispute (no docket number, no district) and repeats of one key."""
     df = df.rename(columns=str.lower).rename(columns={"docket_number": "docket", "district_id": "district", "nature_of_suit": "nos",
                    "date_filed": "filedate", "date_terminated": "termdate", "disposition": "disp", "amount_received": "amtrec"})
-    if "office" in df.columns:  # docket numbers repeat across offices of one district
-        df["docket"] = df["office"].astype(str) + "-" + df["docket"].astype(str)
     for c in ("filedate", "termdate"):  # vectorised: the real file has 1.26M rows
         df[c] = pd.to_datetime(df[c], errors="coerce").dt.date.astype(object).where(df[c].notna(), None) if c in df else None
+    docket = df["docket"].fillna("").astype(str).str.strip()
+    no_docket = docket.eq("")
+    if "office" in df.columns:  # docket numbers repeat across offices of one district
+        office = df["office"].fillna("").astype(str).str.strip()
+        docket = (office + "-" + docket).where(office != "", docket)
+    df["docket"] = docket + "@" + df["filedate"].map(lambda d: "" if d is None or pd.isna(d) else str(d))
+    district = df["district"].fillna("").astype(str).str.strip() if "district" in df else pd.Series("", index=df.index)
+    no_district = ~no_docket & district.str.lower().isin(["", "nan", "none"])
+    repeat = ~no_docket & ~no_district & pd.Series(list(zip(district, df["docket"])), index=df.index).duplicated()
+    rejected = Counter({"no_docket_number": int(no_docket.sum()), "no_district": int(no_district.sum()),
+                        "duplicate_docket_key": int(repeat.sum())})
+    return df[~(no_docket | no_district | repeat)], +rejected
+
+
+def build_rows(df: pd.DataFrame) -> list[tuple[dict, dict]]:
+    return rows_from(prepare(df)[0])
+
+
+def rows_from(df: pd.DataFrame) -> list[tuple[dict, dict]]:
     disp = pd.to_numeric(df.get("disp"), errors="coerce")
     amt = pd.to_numeric(df.get("amtrec"), errors="coerce")
     out = []
@@ -35,24 +73,24 @@ def build_rows(df: pd.DataFrame) -> list[tuple[dict, dict]]:
     return out
 
 
-def load(conn) -> int:
-    path = config.raw_dir("fjc_idb") / "contract_cases.parquet"
-    if not path.exists():
-        return skip("fjc_idb")
-    sid = upsert_source(conn, "fjc_idb", "contract_cases.parquet", licence="US federal data; no licence stated",
+def load(conn) -> LoadResult:
+    d = config.raw_dir("fjc_idb")
+    csvs = sorted(d.glob("fjc-integrated-database-*.csv.bz2"))
+    parquet = d / "contract_cases.parquet"
+    if not csvs and not parquet.exists():
+        return skip(SOURCE_KIND)
+    raw = read_csv_contract_cases(csvs[-1]) if csvs else pd.read_parquet(parquet)
+    cleaned, rejected = prepare(raw)
+    sid = upsert_source(conn, SOURCE_KIND, "contract_cases.parquet", licence="US federal data; no licence stated",
                         reliability="amounts unchecked")
-    rows = build_rows(pd.read_parquet(path))
-    for d, o in rows:
-        did = conn.execute(
-            """INSERT INTO dispute (source_id, forum, docket, filed_date, terminated_date, nature_of_suit)
-               VALUES (%(sid)s,%(forum)s,%(docket)s,%(filed_date)s,%(terminated_date)s,%(nature_of_suit)s)
-               ON CONFLICT (forum, docket) DO UPDATE SET filed_date = EXCLUDED.filed_date,
-                 terminated_date = EXCLUDED.terminated_date, nature_of_suit = EXCLUDED.nature_of_suit RETURNING id""",
-            {**d, "sid": sid}).fetchone()[0]
+    rows = rows_from(cleaned)
+    for dsp, o in rows:
+        did = upsert_dispute(conn, sid, dsp["forum"], dsp["docket"], filed_date=dsp["filed_date"],
+                             terminated_date=dsp["terminated_date"], nature_of_suit=dsp["nature_of_suit"])
         conn.execute(
             """INSERT INTO outcome (dispute_id, mode, amount, amount_status, currency, amount_date, basis)
                VALUES (%(did)s,%(mode)s,%(amount)s,%(amount_status)s,%(currency)s,%(amount_date)s,%(basis)s)
                ON CONFLICT (dispute_id, basis) DO UPDATE SET mode = EXCLUDED.mode, amount = EXCLUDED.amount,
                  amount_status = EXCLUDED.amount_status, currency = EXCLUDED.currency, amount_date = EXCLUDED.amount_date""",
             {**o, "did": did})
-    return len(rows)
+    return LoadResult.checked(SOURCE_KIND, len(raw), len(rows), rejected)

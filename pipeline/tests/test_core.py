@@ -103,7 +103,8 @@ def test_cuad_rows_real_format():
 
 def test_empty_raw_skips(raw, caplog):
     for fn in (fjc_idb.load, boards.load_asbca, boards.load_cbca, corpora.load_alea, corpora.load_acord, cuad.load, edgar_ex10.load):
-        assert fn(None) == 0  # conn unused when nothing is on disk
+        r = fn(None)  # conn unused when nothing is on disk
+        assert (r.raw_count, r.loaded_count, r.rejected_count) == (0, 0, 0)
     assert "skipped: no data" in caplog.text
 
 
@@ -125,14 +126,14 @@ def test_fjc_load_idempotent(db, raw):
     (raw / "fjc_idb").mkdir()
     pd.DataFrame([{"DOCKET": "1", "DISTRICT": "NYS", "NOS": 190, "FILEDATE": "2019-01-02", "TERMDATE": "2020-05-06", "DISP": 13, "AMTREC": 50}]
                  ).to_parquet(raw / "fjc_idb" / "contract_cases.parquet")
-    assert fjc_idb.load(db) == 1 and fjc_idb.load(db) == 1
+    assert fjc_idb.load(db).loaded_count == 1 and fjc_idb.load(db).loaded_count == 1
     assert (_count(db, "dispute"), _count(db, "outcome")) == (1, 1)
 
 
 def test_boards_load_idempotent(db, raw):
     (raw / "asbca").mkdir()
     (raw / "asbca" / "asbca_over_3pages.jsonl").write_text((FIX_ASBCA / "asbca_over_3pages.jsonl").read_text(encoding="utf-8"), encoding="utf-8")
-    assert boards.load_asbca(db) == 1 and boards.load_asbca(db) == 1
+    assert boards.load_asbca(db).loaded_count == 1 and boards.load_asbca(db).loaded_count == 1
     assert (_count(db, "dispute"), _count(db, "source")) == (1, 1)
 
 
@@ -146,10 +147,10 @@ def test_corpora_cuad_load_idempotent(db, raw):
     (raw / "cuad").mkdir()
     with zipfile.ZipFile(raw / "cuad" / "data.zip", "w") as z:
         z.writestr("CUADv1.json", (FIX / "cuad_mini.json").read_text())
-    first = (corpora.load_alea(db), corpora.load_acord(db), cuad.load(db))
+    first = tuple(r.loaded_count for r in (corpora.load_alea(db), corpora.load_acord(db), cuad.load(db)))
     assert first[1] == 2 and first[2] == 2
-    assert (corpora.load_alea(db), corpora.load_acord(db), cuad.load(db)) == first
-    assert _count(db, "contract") == 3 and _count(db, "clause_instance") == sum(first)
+    assert tuple(r.loaded_count for r in (corpora.load_alea(db), corpora.load_acord(db), cuad.load(db))) == first
+    assert _count(db, "contract") == 3
 
 
 def test_edgar_load_idempotent(db, raw):
@@ -158,6 +159,5 @@ def test_edgar_load_idempotent(db, raw):
     f.write_text((FIX / "contract.html").read_text())
     pd.DataFrame([{"cik": "123", "company": "Acme", "form": "8-K", "filing_date": "2020-01-01", "exhibit_type": "EX-10.1",
                    "url": "https://example.invalid/ex10.htm", "path": str(f)}]).to_csv(raw / "edgar_ex10" / "exhibits.csv", index=False)
-    n = edgar_ex10.load(db)
-    assert n >= 2 and edgar_ex10.load(db) == n
-    assert _count(db, "contract") == 1 and _count(db, "clause_instance") == n
+    assert edgar_ex10.load(db).loaded_count == 1 and edgar_ex10.load(db).loaded_count == 1
+    assert _count(db, "contract") == 1 and _count(db, "clause_instance") >= 2

@@ -1,6 +1,8 @@
 """Retain every search; publish only independently checked exact-agreement matches.
 
 python -m pipeline.ingest.litigation_research --directory data/research/litigation-2026-12-03
+Add --remap-by-external-id on a rebuilt database: the package's contract ids are serial ids of one old build, so
+contract-identities.json (id -> external_id) is used to find each contract by (source kind, external_id) instead.
 The directory's verified-matches.json is a separate evidence review, not worker self-certification.
 No inferred losses, synthetic estimates, claimed amounts or confidential settlements become paid outcomes.
 """
@@ -123,6 +125,32 @@ def ingest(conn, records, verifications, run_id, directory=Path('.')):
     return counts
 
 
+def remap_by_external_id(conn, identities, records, verifications, source_kind="cuad"):
+    """Rewrite package contract ids to this database's ids, matched on (source kind, external_id).
+
+    Returns (records, verifications, unresolved). A contract absent from the database is left out of records and
+    listed in unresolved; one that carries a verification must resolve, or the import would drop a checked link.
+    """
+    external = {item["id"]: item["external_id"] for item in identities}
+    resolved, unresolved = {}, []
+    for old in sorted({r["contract_id"] for r in records} | {v["contract_id"] for v in verifications}):
+        if old not in external:
+            raise ValueError(f"contract {old} has no entry in contract-identities.json")
+        row = conn.execute(
+            """SELECT c.id FROM contract c JOIN source s ON s.id=c.source_id
+               WHERE s.kind=%s AND c.external_id=%s AND NOT c.is_corpus""", (source_kind, external[old])).fetchone()
+        if row:
+            resolved[old] = row[0]
+        else:
+            unresolved.append(old)
+    missing_checked = sorted({v["contract_id"] for v in verifications} & set(unresolved))
+    if missing_checked:
+        raise ValueError(f"verified contracts not found by external_id: {missing_checked}")
+    return ([{**r, "contract_id": resolved[r["contract_id"]]} for r in records if r["contract_id"] in resolved],
+            [{**v, "contract_id": resolved[v["contract_id"]]} for v in verifications],
+            unresolved)
+
+
 def read_results(directory):
     records = [r for path in sorted(directory.glob("results-*.json"))
                for r in json.loads(path.read_text(encoding="utf-8-sig"))]
@@ -190,21 +218,31 @@ def read_results(directory):
     return records
 
 
-if __name__ == "__main__":
+def main(argv=None):
     from pipeline.db import connect
     from pipeline.ingest.migrate import migrate
-    ap = argparse.ArgumentParser(description=__doc__)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--directory", type=Path, required=True)
-    args = ap.parse_args()
+    ap.add_argument("--remap-by-external-id", action="store_true",
+                    help="resolve contracts by (source kind, external_id) instead of the package's serial ids")
+    args = ap.parse_args(argv)
     records = read_results(args.directory)
     verification_file = args.directory / "verified-matches.json"
     verifications = json.loads(verification_file.read_text(encoding="utf-8")) if verification_file.exists() else []
     with connect() as conn:
         migrate(conn)
         identities = args.directory / 'contract-identities.json'
-        if identities.exists():
+        if args.remap_by_external_id:
+            records, verifications, unresolved = remap_by_external_id(
+                conn, json.loads(identities.read_text(encoding='utf-8')), records, verifications)
+            print(json.dumps({"unresolved_contracts": unresolved}))
+        elif identities.exists():
             for item in json.loads(identities.read_text(encoding='utf-8')):
                 actual = conn.execute('SELECT external_id FROM contract WHERE id=%s AND NOT is_corpus', (item['id'],)).fetchone()
                 if actual != (item['external_id'],):
                     raise ValueError(f"contract identity differs from research package: {item['id']}")
         print(json.dumps(ingest(conn, records, verifications, args.directory.name, args.directory)))
+
+
+if __name__ == "__main__":
+    main()

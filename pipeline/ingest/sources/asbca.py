@@ -22,12 +22,24 @@ import sys
 
 from pipeline import config
 from pipeline.ingest import fetch
+from pipeline.ingest.base import SourceManifestSpec
 
 SOURCE = "asbca"
 REPO = "Kmisener/ASBCA_3P"
 FILE = "asbca_over_3pages.jsonl"
 URL = f"https://huggingface.co/datasets/{REPO}/resolve/main/{FILE}"
 BUDGET_BYTES = 200 << 20  # the file is 31.9 MB; the cap is a safety stop
+
+MANIFEST_SPEC = SourceManifestSpec(
+    source_id=SOURCE,
+    folder=SOURCE,
+    licence_excerpt="U.S. Government work, outside copyright under 17 U.S.C. 105. Copy taken from the Hugging Face mirror Kmisener/ASBCA_3P, whose cc-by-4.0 card tag is the uploader's own, not the Board's. Used privately, not redistributed.",
+    licence_url="https://www.law.cornell.edu/uscode/text/17/105",
+    accessed_date="2026-12-02",
+    commercial_status="pass",
+    byte_budget_bytes=200 << 20,
+    has_verbatim_clauses=True,
+)
 
 
 def count_rows(path) -> tuple[int, list[str]]:

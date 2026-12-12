@@ -127,7 +127,7 @@ def validate_manifest_contract(manifest_path: Path = MANIFEST_PATH) -> dict:
                 missing_in_manifest.append(name)
     banned = scan_banned_comments()
     return {
-        "ok": not missing_in_manifest and not banned,
+        "ok": not missing_in_manifest and not missing_spec and not banned,
         "modules_checked": len(modules),
         "specs_declared": len(specs),
         "missing_spec": missing_spec,

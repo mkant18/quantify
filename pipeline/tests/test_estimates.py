@@ -28,3 +28,44 @@ def test_write_then_read_latest(db):  # noqa: F811
     estimates.write(db, [{**FLAG, "rate_per_contract_year": 0.06}], version=1, run="SYNTHETIC-new")
     got = estimates.read(db, version=1)
     assert list(got) == [7] and got[7]["rate_per_contract_year"] == 0.06 and got[7]["model_run"] == "SYNTHETIC-new"
+
+
+def test_detail_flags_synthetic_rows_and_defaults_to_not_synthetic():
+    assert estimates.to_rows(FLAG, run="r")[0]["detail"]["is_synthetic"] is False
+    rows = estimates.to_rows({**FLAG, "is_synthetic": True}, run="SYNTHETIC-r")
+    assert all(r["detail"]["is_synthetic"] is True for r in rows)
+    assert estimates.from_rows(rows)["is_synthetic"] is True
+
+
+def test_seed_synthetic_estimates_writes_flagged_rows_with_null_placeholder_counts():
+    import json
+    from pipeline.link.build_patterns_offline import seed_synthetic_estimates
+
+    class Result:
+        def fetchall(self):
+            return [(3, "Cap On Liability"), (4, "Exclusivity")]
+
+    class Cursor:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+        def executemany(self, sql, rows):
+            written.extend(rows)
+
+    class Conn:
+        def execute(self, sql, params=()):
+            return Result()
+
+        def cursor(self):
+            return Cursor()
+
+    written: list[tuple] = []
+    assert seed_synthetic_estimates(Conn(), version=2, model_run="SYNTHETIC-test") == len(written) == 6
+    for row in written:
+        detail = json.loads(row[-1])
+        assert row[2] == "SYNTHETIC-test" and detail["is_synthetic"] is True
+        assert all(detail[k] is None for k in ("n_contracts", "n_disputes", "exposure_years", "n_amounts_disclosed", "n_amounts_missing"))
+        assert "placeholder" in detail["caveats"][0]

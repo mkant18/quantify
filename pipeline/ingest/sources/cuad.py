@@ -14,12 +14,24 @@ import zipfile
 
 from pipeline import config
 from pipeline.ingest import fetch
+from pipeline.ingest.base import SourceManifestSpec
 
 SOURCE = "cuad"
 GATE_URL = "https://www.atticusprojectai.org/cuad"
 LICENCE_MARK = "CC BY 4.0"
 DATA_URL = "https://raw.githubusercontent.com/TheAtticusProject/cuad/main/data.zip"
 BUDGET = fetch.Budget(40 << 20)  # 40 MB cap; data.zip is about 18 MB
+
+MANIFEST_SPEC = SourceManifestSpec(
+    source_id=SOURCE,
+    folder=SOURCE,
+    licence_excerpt="CC BY 4.0 (CUAD dataset card LICENSE section): free for commercial and non-commercial use. The card makes no representation about the licence status of the underlying EDGAR contracts.",
+    licence_url="https://www.atticusprojectai.org/cuad",
+    accessed_date="2026-12-02",
+    commercial_status="pass",
+    byte_budget_bytes=40 << 20,
+    has_verbatim_clauses=True,
+)
 
 
 def gate() -> None:

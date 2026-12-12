@@ -393,6 +393,7 @@ def test_remote_embedder_openai_shape_and_dimension_check(monkeypatch):
 
     monkeypatch.setattr(httpx, "post", fake_post)
     monkeypatch.delenv("AI_GATEWAY_API_KEY", raising=False)
+    monkeypatch.delenv("VERCEL_API_GATEWAY_KEY", raising=False)
     monkeypatch.setenv("VERCEL_OIDC_TOKEN", "oidc-test")
     e = RemoteEmbedder("https://ai-gateway.vercel.sh/v1/")
     v = e.embed(["a clause", "another"])

@@ -22,12 +22,11 @@ from pydantic import BaseModel, Field, model_validator
 from starlette.concurrency import run_in_threadpool
 
 from pipeline import config, spend, trace
-from pipeline.models.embed import OPENROUTER_EMBED_MODEL
 from pipeline.defects import DefectDetector, DefectInput
 
 from . import plain, review_orchestrator
 from .repo import (AnalyzeAdmissionError, ModelUnavailable, _format_flag, _reference_result, failure_reason, get_repo,
-                   meaningful_segment)
+                   meaningful_segment, openrouter_embed_model)
 
 _extra_origins = [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()]
 app = FastAPI(title="Quantify demo API")
@@ -198,9 +197,7 @@ def health():
     from pipeline.link import patterns
     r = repo()
     embed_api = bool(os.getenv("EMBED_API_URL"))
-    from .repo import openrouter_embed_model  # Decision 51: the key alone does not select the OpenRouter embedder
-    or_model = os.getenv("OPENROUTER_EMBED_MODEL") or OPENROUTER_EMBED_MODEL
-    selected = openrouter_embed_model()
+    selected = openrouter_embed_model()  # Decision 51: the key alone does not select the OpenRouter embedder
     hosted = bool(embed_api or (selected and config.key("OPENROUTER_API_KEY")))
     declared = os.getenv("EMBED_MODEL", "alibaba/qwen3-embedding-0.6b") if embed_api else (selected if hosted else None)
     embeddings = f"hosted ({declared})" if hosted and declared else "hosted" if hosted else "local or keyword fallback"
@@ -212,7 +209,7 @@ def health():
             "runtime_mode": review_orchestrator.RUNTIME_MODE,
             "roadmap": dict(review_orchestrator.ROADMAP),
             "providers": {
-                "openrouter": {"configured": bool(config.key("OPENROUTER_API_KEY")), "embed_model": or_model,
+                "openrouter": {"configured": bool(config.key("OPENROUTER_API_KEY")), "embed_model": selected,
                                "rerank_model": "cohere/rerank-5-fast"},
                 "typesafe": {"configured": bool(config.key("TYPESAFE_API_KEY")), "model": os.getenv("JEV_MODEL", "jev-1.14.0")}},
             "db": _db_health(r),

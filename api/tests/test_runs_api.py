@@ -120,7 +120,7 @@ def test_health_reports_runtime_roadmap_providers_db_and_spend(client):
     assert h["runtime_mode"] == "hosted_api"
     assert h["roadmap"] == {"local_only_edition": "planned", "word_addin": "planned"}
     providers = h["providers"]
-    assert providers["openrouter"]["configured"] is False and providers["openrouter"]["embed_model"]
+    assert providers["openrouter"]["configured"] is False and providers["openrouter"]["embed_model"] is None  # Decision 51: nothing selects it
     assert providers["typesafe"]["configured"] is False and providers["typesafe"]["model"]
     assert h["db"]["connected"] is False  # the in-memory repo has no connection
     assert set(h["spend"]) == set(spend.budget_headroom(None))

@@ -9,7 +9,7 @@ from pipeline.eval.score import score
 HERE = Path(__file__).parent
 split = sys.argv[1]
 tag = sys.argv[2] if len(sys.argv) > 2 else ""  # e.g. "v23-" to score only cand passes named cand-<split>-v23-*
-ids_file = HERE / "devfast-ids.txt" if split == "devfast" else ROOT / "docs/evidence/2026-12-12-val2-ids.txt"
+ids_file = HERE / "devfast-ids.txt" if split == "devfast" else HERE.parent / "2026-12-12-val2-ids.txt"
 IDS = sorted(ids_file.read_text().strip().split(","))
 cases = {c["id"]: c for c in load_rows(ROOT, "inputs", split="tune") if c["id"] in set(IDS)}
 gold = {g["id"]: g for g in load_rows(ROOT, "gold", split="tune") if g["id"] in cases}

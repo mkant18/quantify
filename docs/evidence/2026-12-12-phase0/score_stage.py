@@ -8,6 +8,7 @@ from pipeline.eval.score import score
 
 HERE = Path(__file__).parent
 split = sys.argv[1]
+tag = sys.argv[2] if len(sys.argv) > 2 else ""  # e.g. "v23-" to score only cand passes named cand-<split>-v23-*
 ids_file = HERE / "devfast-ids.txt" if split == "devfast" else ROOT / "docs/evidence/2026-12-12-val2-ids.txt"
 IDS = sorted(ids_file.read_text().strip().split(","))
 cases = {c["id"]: c for c in load_rows(ROOT, "inputs", split="tune") if c["id"] in set(IDS)}
@@ -16,7 +17,8 @@ reg, auth = read_json(ROOT / "rules.json"), read_json(ROOT / "authorities.json")
 rv, rh = reg["version"], digest({"rules": reg, "authorities": auth})
 out, per_case = {}, {}
 for arm in ("cand", "main"):
-    for p in sorted((HERE / "passes").glob(f"{arm}-{split}-*-predictions.jsonl")):
+    pat = f"{arm}-{split}-{tag}*-predictions.jsonl" if arm == "cand" and tag else f"{arm}-{split}-[0-9]*-predictions.jsonl"
+    for p in sorted((HERE / "passes").glob(pat)):
         preds = {r["id"]: r for r in read_jsonl(p)}
         s = score([cases[i] for i in IDS], [gold[i] for i in IDS], [preds[i] for i in IDS], rule_version=rv, rule_hash=rh)
         name = p.name.replace("-predictions.jsonl", "")
@@ -24,7 +26,7 @@ for arm in ("cand", "main"):
         fn = Counter({r: v["fn"] for r, v in s["by_rule"].items() if v.get("fn")})
         per_case[name] = {i: score([cases[i]], [gold[i]], [preds[i]], rule_version=rv, rule_hash=rh)["summary"]["exact_cases"] for i in IDS}
         out[name] = {"summary": s["summary"], "fp_by_rule": dict(fp.most_common()), "fn_by_rule": dict(fn.most_common())}
-json.dump(out, open(HERE / f"stage-{split}-scores.json", "w"), indent=1, default=str)
+json.dump(out, open(HERE / f"stage-{split}{('-' + tag.rstrip('-')) if tag else ''}-scores.json", "w"), indent=1, default=str)
 print(json.dumps({k: v["summary"] for k, v in out.items()}, default=str)[:3000])
 print("FP", {k: {r: v["fp_by_rule"].get(r, 0) for r in ("RESTRICTION_EXCEPTION_CONFLICT", "COC_TRIGGER", "DISPUTE_FORUM_CONFLICT")} for k, v in out.items()})
 print("FPtotal", {k: sum(v["fp_by_rule"].values()) for k, v in out.items()}, "FNtotal", {k: sum(v["fn_by_rule"].values()) for k, v in out.items()})

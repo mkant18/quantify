@@ -12,10 +12,13 @@ from pipeline import symbolic_verifiers, trace
 from pipeline.eval.common import ROOT, clauses, digest, input_hash, read_json
 from pipeline.symbolic_verifiers import sanitize_untrusted_text, verify_evidence_offsets
 
-PROMPT_VERSION = "defects-2.1"
+PROMPT_VERSION = "defects-2.2"  # 2.2: Phase 0 regression fixes (reason prompt, dedupe cycles/margin, select contrast, chunked resample)
 THRESHOLD = 0.5
 # Per-stage cut-offs (iteration 03 tunes these jointly; 0.5 everywhere reproduces iteration 02).
 CUTS = {"gate": 0.5, "not_applicable": 0.5, "defect": 0.5, "reason": 0.5, "location": 0.5, "support": 0.5, "select": 0.5}
+# A chain copy is kept next to its holder only when the copy is stronger by MORE than this (it was 0.0: any deficit, even
+# 0.01, kept both and left a same-rule duplicate false positive). Two-clause cycles ignore it: the stronger clause wins.
+DEDUPE_STRENGTH_MARGIN = 0.15
 DEDUPE = True  # drop a rule's finding whose evidence answer points at another clause where the same rule is reported
 SEVERAL = "several_distinct"
 # Deliberately tight: pruning trades recall for precision, and both measurements say keep it tight. On the 300-case val
@@ -348,9 +351,12 @@ def assert_sound(findings: list[dict], asked: set[tuple[str, str]], rules: list[
 
 
 def schema_contrast(rule: dict) -> str:
-    """A rule's full schema contrast: the option description used in every comparative question (INV-9: schema only)."""
-    return (f"{rule['title']} ({rule.get('basis', '')}): applies when {rule.get('applicability', '')}; "
-            f"defect mechanism: {rule.get('reason', '')}")
+    """A rule's contrast: the option description used in every comparative question (INV-9: schema only).
+
+    Restored to the b129dbd form '<title>: <applicability>'. Appending the basis tag and the defect mechanism made every
+    sibling option read as a near-complete defect statement, so the comparison stopped discriminating by when each rule
+    applies and over-selected the rule whose mechanism text overlapped the clause (RESTRICTION_EXCEPTION_CONFLICT, COC_TRIGGER)."""
+    return f"{rule['title']}: {rule.get('applicability', '')}"
 
 
 def compile_defect_prompt(rule: dict, part: dict) -> str:
@@ -560,8 +566,9 @@ class DefectDetector:
                 targets.append(k)
         if targets and max_samples > 1:
             batch = {f"{k}#{i}": questions[k] for k in targets for i in range(1, max_samples)}
-            # One HTTP call, by contract: the duplicate resample is never chunked into extra round-trips.
-            extra = self.client.ask(state, batch)
+            # One call while the batch fits the client's limit (the common case); a larger batch is split exactly as the
+            # first pass is, via self.ask, so no request ever exceeds max_questions (64 by default).
+            extra = self.ask(state, batch)
             if set(extra) != set(batch):
                 raise ValueError(f"missing or unexpected {stage} answers")
             for k in targets:
@@ -701,14 +708,31 @@ class DefectDetector:
     def dedupe(findings, raw, located, strength=None):
         """One defect, one finding: when rule R is reported on A and B, A's evidence answer points at B and B's at
         itself, the defect belongs to B. Chains are followed transitively (A -> B -> C where C points at itself), so every
-        copy before the final holder is dropped; a cycle or a hop to an unreported clause drops nothing.
-        located maps (rule_id, clause_id) to the evidence answer's choice. With `strength`, a copy is dropped only when
-        its holder is at least as strong; without it (the 3-argument form) every such copy is dropped."""
+        copy before the final holder is dropped.
+
+        A two-clause cycle (A -> B and B -> A) is the same defect seen from both sides; it collapses to ONE canonical
+        holder: the stronger clause, and on an exact tie (or without `strength`) the later clause, since the later
+        clause is the operative exception/override. A chain that runs into a two-clause cycle resolves to that winner.
+        Longer cycles and a hop to an unreported clause drop nothing.
+
+        located maps (rule_id, clause_id) to the evidence answer's choice. With `strength`, a chain copy is kept only when
+        it is stronger than its holder by more than DEDUPE_STRENGTH_MARGIN; without it every such copy is dropped. A dropped
+        copy is never silently lost: its evidence span is appended to the holder as support evidence, and the dropped
+        finding itself stays in the raw "dedupe" record (a pre-mutation snapshot)."""
         present = {(f["rule_id"], f["clause_id"]): f for f in findings if f["status"] == "present"}
+
+        def clause_order(c):
+            return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", str(c))]
+
+        def stronger(r, x, y):
+            """The canonical holder of a two-clause cycle: higher strength, then the later clause."""
+            def rank(c):
+                return (strength.get((r, c), 0.0) if strength is not None else 0.0, clause_order(c))
+            return x if rank(x) > rank(y) else y
 
         def holder(r, a):
             """The reported clause that finally holds rule r's defect when started from a, or None."""
-            seen, cur = {a}, a
+            seen, cur = [a], a
             while True:
                 b = located.get((r, cur))
                 if b in (None, "missing_protection") or (r, cur) not in present:
@@ -716,19 +740,32 @@ class DefectDetector:
                 if b == cur:
                     return cur if cur != a else None
                 if b in seen or (r, b) not in present:  # cycle, or the pointer leaves the reported clauses
-                    return None
-                seen.add(b)
+                    cycle = seen[seen.index(b):] if b in seen else []
+                    if len(cycle) != 2:
+                        return None
+                    winner = stronger(r, *cycle)
+                    return winner if winner != a else None
+                seen.append(b)
                 cur = b
 
         drop = []
         for (r, a) in present:
             t = holder(r, a)
-            if t is None or (strength is not None and strength.get((r, t), 0.0) < strength.get((r, a), 0.0)):
-                continue  # no holder, or the holder is weaker than this copy: keep both
+            if t is None:
+                continue
+            in_cycle = located.get((r, t)) not in (None, t) and located.get((r, located.get((r, t)))) == t
+            if strength is not None and not in_cycle and \
+                    strength.get((r, a), 0.0) - strength.get((r, t), 0.0) > DEDUPE_STRENGTH_MARGIN:
+                continue  # the copy is clearly stronger than its self-locating holder: keep both
             drop.append(((r, a), t))
         if drop:  # recorded only when it changed something, so replays can restore the dropped findings
             raw.append({"stage": "dedupe", "dropped": [dict(present[k]) for k, _ in drop]})
             trace.defect_step("deduped", dropped=len(drop))
+        for (r, a), target in drop:
+            held, copy = present[(r, target)], present[(r, a)]
+            for span in copy.get("evidence", []):
+                if span not in held["evidence"]:
+                    held["evidence"].append(dict(span))  # support evidence: the dropped copy's clause stays on the holder
         for k, target in drop:
             absent(present[k], f"Same defect is located in {target}, which is reported.")
 
@@ -846,10 +883,9 @@ class DefectDetector:
                         "(for example the contradictory cross-reference or exception), or none if the primary clause suffices.",
                         [p["id"] for p in parts] + ["none"])
                     locations[key + "_reason"] = choice(
-                        f"Consistency and mechanism check for candidate defect {rule['id']} on target {part['id']}: does the operative "
-                        f"text support this stated mechanism as the cause of the defect: {rule['reason']}? The defect has already been "
-                        "found, so do not re-litigate whether the rule applies. Select rule_reason when the text is consistent with that "
-                        "mechanism and establishes it; select unsubstantiated when the text contradicts it or fails to establish it.",
+                        f"Confirm the precise reason for candidate defect {rule['id']} on target {part['id']}, "
+                        "using the entire document, brief, facts and authority exceptions. Select rule_reason only when "
+                        "that reason is established; otherwise select unsubstantiated. Do not infer a reason from clause type alone.",
                         ["rule_reason", "unsubstantiated"],
                         {"rule_reason": rule["reason"], "unsubstantiated": "The supplied context does not establish this reason."})
                     ev_rules[key] = (lambda a: accepted_location(a, loc_labels), None)

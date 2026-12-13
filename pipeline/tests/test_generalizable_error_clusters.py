@@ -181,7 +181,9 @@ def test_anti_double_penalty_reason_prompt(tmp_path):
     assert reason_questions, "the Stage-3 reason question was never asked"
     question = next(iter(reason_questions.values()))
     instructions = question["instructions"]
-    assert _has(instructions, ["mechanism", "consisten", "contradict"]), instructions
+    # Phase 0: the baseline wording is an independent verification, not a consistency check on an already-found defect
+    assert _has(instructions, ["reason", "established", "infer"]), instructions
+    assert "already been found" not in instructions and "re-litigate" not in instructions
     assert "rule_reason" in question["criteria"] and "unsubstantiated" in question["criteria"]
     assert target["reason"] in question["criteria"]["rule_reason"]
 
@@ -338,10 +340,7 @@ def test_schema_contrastive_select_rules(tmp_path):
     criteria = select_questions[0]["criteria"]
     for schema in (r1, r2):
         description = criteria[schema["id"]]
-        assert schema["title"] in description
-        assert schema["basis"] in description
-        assert schema["applicability"] in description
-        assert schema["reason"] in description
+        assert description == f"{schema['title']}: {schema['applicability']}"  # Phase 0: restored b129dbd contrast
 
 
 # ---------------------------------------------------------------------------
@@ -456,10 +455,7 @@ def test_consolidate_doc_siblings(tmp_path, pick, loser_present):
     descriptions = comparative[0]["criteria"]
     for rule_id in ("SYNTH_C1", "SYNTH_C2"):
         schema = next(r for r in rules if r["id"] == rule_id)
-        assert schema["title"] in descriptions[rule_id]
-        assert schema["basis"] in descriptions[rule_id]
-        assert schema["applicability"] in descriptions[rule_id]
-        assert schema["reason"] in descriptions[rule_id]
+        assert descriptions[rule_id] == f"{schema['title']}: {schema['applicability']}"  # Phase 0: restored contrast
 
     assert (by_key[("SYNTH_C2", "c2")]["status"] == "present")
     assert (by_key[("SYNTH_C1", "c1")]["status"] == "present") is loser_present
@@ -497,11 +493,11 @@ def test_strength_aware_dedupe_preserves_stronger_holder_and_cycles():
     assert [f["status"] for f in findings] == ["present", "present"]
     assert raw == []
 
-    # (c) Two-clause cycle: neither is dropped and the walk terminates.
+    # (c) Two-clause cycle (Phase 0): collapses to ONE holder; an exact tie keeps the later clause; the walk terminates.
     findings, raw = [present("c1"), present("c2")], []
     DefectDetector.dedupe(findings, raw, {(R, "c1"): "c2", (R, "c2"): "c1"}, {(R, "c1"): 0.9, (R, "c2"): 0.9})
-    assert [f["status"] for f in findings] == ["present", "present"]
-    assert raw == []
+    assert [f["status"] for f in findings] == ["absent", "present"]
+    assert raw and raw[-1]["stage"] == "dedupe"
 
     # (d) Backwards compatibility: with no strength information the historical drop rule still applies.
     findings, raw = [present("c1"), present("c2")], []

@@ -14,6 +14,7 @@ import numpy as np
 from pgvector.psycopg import register_vector
 
 from pipeline.link.patterns import normalise
+from pipeline.link.provenance_bridge import domain_compatible, domain_of
 
 ROLES = {"primary": "The dispute turns mainly on this clause (its meaning or application decides the outcome).",
          "contributing": "The clause matters to the outcome but is not the main issue.",
@@ -43,13 +44,23 @@ def propose(conn, client, embedder, dispute_ids: list[int], version: int, top: i
             min_noul: float = 0.5, size: int = 1200, stride: int = 800) -> int:
     pats, cen = _patterns(conn, version)
     ex_text = dict(conn.execute("SELECT id, text FROM clause_instance WHERE id = ANY(%s)", ([p[3] for p in pats],)).fetchall())
+    # Domain of each pattern = its exemplar clause's contract source; a pattern with no known domain is never proposed.
+    pat_domain = {i: domain_of(None, k) for i, k in conn.execute(
+        """SELECT ci.id, s.kind FROM clause_instance ci JOIN contract ct ON ct.id = ci.contract_id
+           JOIN source s ON s.id = ct.source_id WHERE ci.id = ANY(%s)""", ([p[3] for p in pats],)).fetchall()}
     n = 0
     for did in dispute_ids:
-        text = conn.execute("SELECT decision_text FROM dispute WHERE id = %s", (did,)).fetchone()[0] or ""
-        ws = windows(text, size, stride) if text.strip() else []
+        row = conn.execute("""SELECT d.decision_text, d.forum, s.kind FROM dispute d LEFT JOIN source s ON s.id = d.source_id
+                              WHERE d.id = %s""", (did,)).fetchone()
+        text = row[0] or ""
+        dispute_domain = domain_of(row[1], row[2])
+        # Commercial clauses never link to federal-procurement disputes and vice versa (unknown fails closed).
+        ok = [i for i, p in enumerate(pats) if domain_compatible(dispute_domain, pat_domain.get(p[3], "unknown"))]
+        ws = windows(text, size, stride) if text.strip() and ok else []
         if not ws:
             continue
-        sims = embedder.embed([normalise(w[2]) for w in ws]) @ cen.T
+        sims = np.full((len(ws), len(pats)), -np.inf, dtype=np.float32)
+        sims[:, ok] = embedder.embed([normalise(w[2]) for w in ws]) @ cen[ok].T  # only domain-compatible patterns compete
         best = sims.argmax(1)
         order = [i for i in np.argsort(-sims.max(1)) if sims[i, best[i]] >= min_sim]
         seen = set()

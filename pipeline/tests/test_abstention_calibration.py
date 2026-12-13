@@ -166,7 +166,7 @@ PART = {"id": "c3", "text": "..."}
 
 
 def test_prompt_version_is_bumped():
-    assert defects.PROMPT_VERSION == "defects-2.5"
+    assert defects.PROMPT_VERSION == "defects-2.6"
 
 
 def test_reason_prompt_names_located_and_support_clauses():

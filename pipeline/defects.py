@@ -12,13 +12,19 @@ from pipeline import abstention, context_signals, cross_clause, symbolic_verifie
 from pipeline.eval.common import ROOT, clauses, digest, input_hash, read_json
 from pipeline.symbolic_verifiers import sanitize_untrusted_text, verify_evidence_offsets
 
-PROMPT_VERSION = "defects-2.4"  # 2.2: Phase 0 fixes; 2.3: 2-cycle holder = later clause, main's full select contrast kept; 2.4: Phase 1 support-aware reason check + missing-context routing + calibrated abstention, Phase 2 computed_facts, Phase 3 cross-clause candidate pairs
+PROMPT_VERSION = "defects-2.5"  # 2.2: Phase 0 fixes; 2.3: 2-cycle holder = later clause, main's full select contrast kept; 2.4: Phase 1 support-aware reason check + missing-context routing + calibrated abstention, Phase 2 computed_facts, Phase 3 cross-clause candidate pairs; 2.5: a drafting-basis positive that the cross-clause screen does not support must clear a higher reason cut
 THRESHOLD = 0.5
 # Per-stage cut-offs (iteration 03 tunes these jointly; 0.5 everywhere reproduces iteration 02).
 CUTS = {"gate": 0.5, "not_applicable": 0.5, "defect": 0.5, "reason": 0.5, "location": 0.5, "support": 0.5, "select": 0.5}
 # A chain copy is kept next to its holder only when the copy is stronger by MORE than this (it was 0.0: any deficit, even
 # 0.01, kept both and left a same-rule duplicate false positive). Two-clause cycles ignore it: the later clause wins.
 DEDUPE_STRENGTH_MARGIN = 0.15
+# A drafting-basis rule asserts a conflict between two provisions. When the deterministic screen finds no unresolved conflict
+# candidate in the rule's families anywhere in the document, the model's positive needs a stronger reason answer. The screen only
+# raises the model's own bar (INV-3: it never creates, removes or overrides a verdict). On dev-fast every drafting positive
+# without screen support was a false positive (17/17, 2 passes) and 40/57 of the supported ones were true; on dev-wide the
+# screen supports 95/99 gold drafting defects while only 17/2603 rule x document pairs without a gold drafting defect carry a candidate.
+UNSCREENED_REASON_CUT = 0.90
 CROSS_CLAUSE = True  # deterministic cross-clause conflict candidates: pairwise Stage-2 note for drafting rules and candidate-informed dedupe (pipeline/cross_clause.py)
 DEDUPE = True  # drop a rule's finding whose evidence answer points at another clause where the same rule is reported
 SEVERAL = "several_distinct"
@@ -437,6 +443,19 @@ def cross_clause_note(candidates: list, rule: dict, part: dict, limit: int = 2) 
         return ""
     mine = cross_clause.candidates_for_clause(cross_clause.candidates_for_families(candidates, rule.get("families")), part["id"])
     return " ".join(cross_clause.pair_prompt(c, part["id"], sanitize_untrusted_text) for c in mine[:limit])
+
+
+def screen_supports(candidates: list, rule: dict) -> bool:
+    """False only for a drafting-basis rule whose families have no unresolved cross-clause candidate in this document.
+    Switches on schema fields (basis, families), never a rule ID (INV-9)."""
+    if not CROSS_CLAUSE or rule.get("basis") != "drafting":
+        return True
+    return any(c.precedence_status == "unresolved" for c in cross_clause.candidates_for_families(candidates, rule.get("families")))
+
+
+def reason_cut(candidates: list, rule: dict) -> float:
+    """Cut for the rule_reason answer: CUTS["reason"], raised to UNSCREENED_REASON_CUT when the screen does not support the rule."""
+    return CUTS["reason"] if screen_supports(candidates, rule) else max(CUTS["reason"], UNSCREENED_REASON_CUT)
 
 
 def cross_clause_pairs(candidates: list, rules: list[dict]) -> dict[str, set[tuple[str, str]]]:
@@ -1032,18 +1051,19 @@ class DefectDetector:
                 raise ValueError("missing or unexpected evidence answers")
             # Sequential reason check (defects-2.4): asked only for candidates whose location grounded, and told which clauses
             # the evidence and support answers named, so a two-clause mechanism is judged across both clauses.
-            reasons, reason_radius = {}, {}
+            reasons, reason_radius, reason_cuts = {}, {}, {}
             for key, (rule, part, item) in positives.items():
                 if evidence[key].decision is None:
                     continue
+                reason_cuts[key + "_reason"] = reason_cut(candidates, rule)
                 reasons[key + "_reason"] = choice(
                     compile_reason_prompt(rule, part, evidence[key].decision, evidence[key + "_support"].decision),
                     ["rule_reason", "unsubstantiated"],
                     {"rule_reason": rule["reason"], "unsubstantiated": "The supplied context does not establish this reason."})
-                reason_radius[key + "_reason"] = lambda a: decision_radius_for(a, cut=CUTS["reason"])
+                reason_radius[key + "_reason"] = lambda a, _cut=reason_cuts[key + "_reason"]: decision_radius_for(a, cut=_cut)
             if reasons:
                 reason_answers, reason_samples = self.ask_voted(
-                    state_defect, reasons, {k: (lambda a: accepted(a, {"rule_reason", "unsubstantiated"}, {"unsubstantiated"}, CUTS["reason"]), None)
+                    state_defect, reasons, {k: ((lambda a, _cut=reason_cuts[k]: accepted(a, {"rule_reason", "unsubstantiated"}, {"unsubstantiated"}, _cut)), None)
                                      for k in reasons}, "evidence", radius_fns=reason_radius)
                 evidence.update(reason_answers)
                 # Keep the recorded shape replay relies on: runs[0] holds every first-pass answer, later runs only resamples.

@@ -280,7 +280,9 @@ def oracle(rule, jurisdiction, brief, w):
         return "absent" if gate == "not_applicable" and p >= .5 else "insufficient_context"
     if w.noul < .5:
         return "absent"
-    if not (w.reason[0] == "rule_reason" and w.reason[1] >= .5):
+    # defects-2.5: TEXT holds no cross-clause conflict candidate, so a drafting positive is unscreened and needs the higher reason cut.
+    reason_cut = .5 if rule["basis"] != "drafting" else defects.UNSCREENED_REASON_CUT
+    if not (w.reason[0] == "rule_reason" and w.reason[1] >= reason_cut):
         return "insufficient_context"
     if w.location[0] == "ungrounded" or w.location[1] < .5:
         return "insufficient_context"

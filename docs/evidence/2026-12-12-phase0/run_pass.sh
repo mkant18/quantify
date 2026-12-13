@@ -7,7 +7,7 @@ Q=/home/micha/dev/quantify
 S=/tmp/claude-1000/-home-micha-dev-quantify/97f92792-99b9-47f4-b367-abdc6268906e/scratchpad
 E=$Q/docs/evidence/2026-12-12-phase0
 PY=$Q/.venv/bin/python
-case $SPLIT in devfast) IDS=$E/devfast-ids.txt; CAP=1.05;; val2) IDS=$Q/docs/evidence/2026-12-12-val2-ids.txt; CAP=1.20;; *) exit 2;; esac
+case $SPLIT in devfast) IDS=$E/devfast-ids.txt; CAP=1.05;; val2) IDS=$Q/docs/evidence/2026-12-12-val2-ids.txt; CAP=1.20;; devwide) IDS=$E/devwide-ids.txt; CAP=1.20;; *) exit 2;; esac
 if [ "$ARM" = main ]; then TREE=$S/q-main; test "$(git -C $TREE rev-parse HEAD)" = c1620c53a47d016eff2b42f4ebb8fee7ec640b8d
 else TREE=$Q; test -z "$(git -C $Q status --porcelain -- pipeline)" || { echo "commit pipeline/ changes first"; exit 7; }; fi
 test -z "$(find $Q/.cache $S/passes $TREE/.cache -name holdout-access.jsonl 2>/dev/null)" || { echo "HOLDOUT FILE PRESENT - abort"; exit 9; }

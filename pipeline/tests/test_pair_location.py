@@ -130,12 +130,12 @@ def test_split_location_on_a_conflict_pair_reports_the_later_clause_with_both_sp
 def test_the_same_split_without_a_screen_candidate_stays_ungrounded(registry):
     quiet = "The Initial Term is two years from the Effective Date.\n\nFees are invoiced monthly in arrears and are payable by wire transfer."
     found, _ = run(registry, quiet, {"c1": 0.40, "c2": 0.35, "missing_protection": 0.15, "ungrounded": 0.10})
-    assert found["c2"]["status"] == "insufficient_context" and "grounded" in found["c2"]["reason"]
+    assert found["c2"]["status"] == "absent" and "grounded" in found["c2"]["reason"]
 
 
 def test_weak_pair_mass_stays_ungrounded_end_to_end(registry):
     found, _ = run(registry, CONFLICT, {"c1": 0.20, "c2": 0.25, "missing_protection": 0.35, "ungrounded": 0.20})
-    assert found["c2"]["status"] == "insufficient_context"
+    assert found["c2"]["status"] == "absent"
 
 
 def test_the_pair_note_reaches_the_gate_only_when_the_screen_has_a_candidate(registry):

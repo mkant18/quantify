@@ -99,10 +99,10 @@ def status(registry, text, p_reason):
 
 
 def test_unscreened_drafting_positive_needs_the_higher_reason_cut(registry):
-    assert status(registry, QUIET, 0.80) == "insufficient_context"
+    assert status(registry, QUIET, 0.80) == "absent"
     assert status(registry, QUIET, 0.95) == "present"
 
 
 def test_screened_drafting_positive_keeps_the_ordinary_cut(registry):
     assert status(registry, CONFLICT, 0.80) == "present"
-    assert status(registry, CONFLICT, 0.40) == "insufficient_context"
+    assert status(registry, CONFLICT, 0.40) == "absent"

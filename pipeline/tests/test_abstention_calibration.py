@@ -137,8 +137,8 @@ def test_unsupported_ic_with_assessable_plurality_is_probed_and_clean_resolves_t
 
 
 def test_probe_with_defect_signal_stays_insufficient_context_and_never_becomes_present(registry):
-    finding = analyze(registry, Client(probs(.38, .14, .48), noul=.9))
-    assert finding["status"] == "insufficient_context"
+    finding = analyze(registry, Client(probs(.38, .14, .48), noul=.7))
+    assert finding["status"] == "insufficient_context"  # defects-2.7: only a strong (>= PROBE_PROMOTE_NOUL) probe answer is promoted
 
 
 def test_gate_majority_ic_is_kept(registry):
@@ -166,7 +166,7 @@ PART = {"id": "c3", "text": "..."}
 
 
 def test_prompt_version_is_bumped():
-    assert defects.PROMPT_VERSION == "defects-2.6"
+    assert defects.PROMPT_VERSION == "defects-2.7"
 
 
 def test_reason_prompt_names_located_and_support_clauses():

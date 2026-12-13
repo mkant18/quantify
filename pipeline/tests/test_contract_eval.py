@@ -89,7 +89,7 @@ def test_clean_and_missing_context(registry, mode, status):
 def test_positive_probability_cannot_bypass_typed_reason(registry):
     r = DefectDetector(Client("reason_missing"), registry).analyze(DefectInput(text="A clause", brief="A brief"))
     assert r["status"] == "completed"
-    assert r["findings"][0]["status"] == "insufficient_context"
+    assert r["findings"][0]["status"] == "absent"  # defects-2.7: a rejected reason resolves to REJECT_STATUS
     assert r["findings"][0]["probability"] is None
     assert r["raw"][-1]["answers"]["q0_reason"]["choice"] == "unsubstantiated"
 

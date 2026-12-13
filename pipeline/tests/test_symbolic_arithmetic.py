@@ -286,7 +286,7 @@ def test_prompt_pointer_only_for_relevant_rules():
 
 
 def test_prompt_version_bumped_and_no_rule_ids_in_pointer():
-    assert defects.PROMPT_VERSION == "defects-2.6"
+    assert defects.PROMPT_VERSION == "defects-2.7"
 
 
 # --- INV-3: facts never create or change a verdict -------------------------------------------------------------

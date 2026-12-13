@@ -86,10 +86,10 @@ def statuses(found):
 
 
 # ---------------------------------------------------------------- 1. a skip is not a verdict of absence
-def test_router_skip_reports_insufficient_context_and_never_absence(router_registry):
+def test_router_family_skip_reports_absent_and_other_skips_stay_unresolved(router_registry):
     r, found = assess(router_registry)
     assert r["status"] == "completed"
-    assert statuses(found) == {**{rid: "present" for rid in ALWAYS_ROUTED}, **{rid: "insufficient_context" for rid in GATED}}
+    assert statuses(found) == {**{rid: "present" for rid in ALWAYS_ROUTED}, **{rid: D.ROUTER_FAMILY_SKIP_STATUS for rid in GATED}}
     skipped = [f for f in r["findings"] if f["status"] != "present"]
     assert all(f["probability"] is None and f["evidence"] == [] for f in skipped)
     assert {f["reason"] for f in skipped} == {SKIP_FAMILY_REASON}
@@ -97,11 +97,11 @@ def test_router_skip_reports_insufficient_context_and_never_absence(router_regis
     assert r["raw"][0]["routing"] == {"routed_pairs": len(ALWAYS_ROUTED), "skipped_pairs": len(GATED)}
 
 
-def test_no_skipped_pair_can_drive_negative_overreach(router_registry):
-    """An `absent` on an unassessed pair is what doubled context_overreach_rate on the val split."""
-    for kwargs in ({}, {"brief": ""}, {"jurisdiction": "DE"}, {"jurisdiction": ""}):
+def test_only_the_family_gate_skip_may_read_as_absent(router_registry):
+    """defects-2.7: the family gate's no-vocabulary skip is absent (gold agrees); the brief and jurisdiction gates never are."""
+    for kwargs in ({"brief": ""}, {"jurisdiction": "DE"}, {"jurisdiction": ""}):
         _, found = assess(router_registry, **kwargs)
-        assert not any(f["status"] == "absent" and f["rule_id"] in GATED for f in found.values()), kwargs
+        assert not any(f["status"] == "absent" and f["reason"] != SKIP_FAMILY_REASON for f in found.values()), kwargs
 
 
 def test_missing_brief_skips_brief_dependent_rules_as_unassessed(router_registry):

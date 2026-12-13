@@ -7,9 +7,9 @@ Rate: 10 requests/second to sec.gov. The user agent comes from .env via fetch.re
 which refuses the placeholder: that refusal is expected until EDGAR_USER_AGENT is set to a real contact.
 
 Run:
-  .venv/Scripts/python -I -m pipeline.ingest.sources.edgar_ex10 --dry-run
-  .venv/Scripts/python -I -m pipeline.ingest.sources.edgar_ex10 --self-test   (offline parser checks)
-  .venv/Scripts/python -I -m pipeline.ingest.sources.edgar_ex10              (live; needs real agent)
+  uv run python -I -m pipeline.ingest.sources.edgar_ex10 --dry-run
+  uv run python -I -m pipeline.ingest.sources.edgar_ex10 --self-test   (offline parser checks)
+  uv run python -I -m pipeline.ingest.sources.edgar_ex10              (live; needs real agent)
 """
 from __future__ import annotations
 
@@ -23,14 +23,28 @@ from bs4 import BeautifulSoup
 
 from pipeline import config
 from pipeline.ingest import fetch
+from pipeline.ingest.base import SourceManifestSpec
 
 SOURCE = "edgar_ex10"
+
+MANIFEST_SPEC = SourceManifestSpec(
+    source_id=SOURCE,
+    folder=SOURCE,
+    licence_excerpt="Public U.S. Securities and Exchange Commission EDGAR filings (sec.gov/os/accessing-edgar-data); "
+                    "EX-101.* XBRL attachments are filtered out at pull time.",
+    licence_url="https://www.sec.gov/os/accessing-edgar-data",
+    accessed_date="2026-12-11",
+    commercial_status="pass",
+    byte_budget_bytes=1 << 30,
+    streamable=True,
+    has_verbatim_clauses=True,
+)
 HOST = "https://www.sec.gov/"
 FORMS = {"10-K", "10-Q", "8-K"}
 DEFAULT_QUARTERS = ["2024QTR1"]
 SAMPLE = 2000
 RATE = 10.0  # requests per second, SEC fair-access limit
-BUDGET = fetch.Budget(4 << 30)  # 4 GB cap for index pages and exhibits
+BUDGET = fetch.Budget(MANIFEST_SPEC.byte_budget_bytes)  # index pages and exhibits
 CSV_FIELDS = ["cik", "company", "form", "filing_date", "exhibit_type", "url", "path"]
 
 

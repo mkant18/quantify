@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # Postgres integration tier: runs every `postgres` / `accounting` test against an isolated, disposable
 # pgvector database. It never touches the dev database (`quantify` on :5432); everything lives in
-# `quantify_test` on a dedicated container (`quantify-pg-test`, 127.0.0.1:5433 by default).
+# `quantify_test` on a dedicated container (`quantify-pg-test`, 127.0.0.1:5433 by default). The export
+# fixture (pipeline/tests/test_export_supabase.py) also needs two scratch databases on the same server,
+# `quantify_export_src_scratch` and `quantify_export_dst_scratch`, reached as host `localhost`; they are
+# created idempotently here and never point at `quantify_test` (the fixture drops schema public).
 #
 # Usage: scripts/test-postgres.sh [--gate-only] [extra pytest args...]
 #        --gate-only          skip pytest; only seed the dev corpus and run Gate Rules 11 & 13
@@ -47,6 +50,10 @@ PG_USER="quantify" PG_PASS="quantify" TEST_DB="quantify_test"
 HOST="127.0.0.1"  # test_spend.py insists the accounting DSN host is literally 127.0.0.1 or ::1
 ADMIN_DSN="postgresql://${PG_USER}:${PG_PASS}@${HOST}:${PG_PORT}/postgres"
 TEST_DSN="postgresql://${PG_USER}:${PG_PASS}@${HOST}:${PG_PORT}/${TEST_DB}"
+# The export fixture requires host exactly 'localhost' and a db name containing 'scratch' (see _assert_scratch_loopback).
+EXPORT_SRC_DB="quantify_export_src_scratch" EXPORT_DST_DB="quantify_export_dst_scratch"
+EXPORT_SRC_DSN="postgresql://${PG_USER}:${PG_PASS}@localhost:${PG_PORT}/${EXPORT_SRC_DB}"
+EXPORT_DST_DSN="postgresql://${PG_USER}:${PG_PASS}@localhost:${PG_PORT}/${EXPORT_DST_DB}"
 
 [[ "$PG_PORT" =~ ^[0-9]+$ ]] || { echo "error: QUANTIFY_TEST_PG_PORT must be a number, got '$PG_PORT'" >&2; exit 2; }
 
@@ -119,11 +126,26 @@ with psycopg.connect(test, autocommit=True, connect_timeout=5) as c:
     print(f"database {name} ready, pgvector {got[0]}")
 ' "$ADMIN_DSN" "$TEST_DSN" "$TEST_DB"
 
+# Two scratch databases for the export fixture (same server, created idempotently, no extension: the fixture
+# drops schema public, which would take a pgvector extension with it).
+pg_py '
+import sys, psycopg
+from psycopg import sql
+admin, names = sys.argv[1], sys.argv[2:]
+with psycopg.connect(admin, autocommit=True, connect_timeout=5) as c:
+    for name in names:
+        if not c.execute("SELECT 1 FROM pg_database WHERE datname = %s", (name,)).fetchone():
+            c.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(name)))
+        print(f"scratch database {name} ready")
+' "$ADMIN_DSN" "$EXPORT_SRC_DB" "$EXPORT_DST_DB"
+
 # Both DSNs point at the isolated test DB, never the dev `quantify` DB. Tests create and drop their own
 # scratch schemas (scratch, scratch_spend_*, trace_threads_*), so the pytest tier needs no migrations in public;
 # the Gate Rules 11 & 13 stage below seeds public with scripts/seed-dev-corpus.py (which applies the migrations).
 export DATABASE_URL="$TEST_DSN"
 export QUANTIFY_TEST_ACCOUNTING_DSN="$TEST_DSN"
+export QUANTIFY_TEST_EXPORT_SRC_DSN="$EXPORT_SRC_DSN"
+export QUANTIFY_TEST_EXPORT_DST_DSN="$EXPORT_DST_DSN"
 
 out="$(mktemp)"
 trap 'rm -f "$out"; if [[ -n "$GATE_DIR" ]]; then rm -rf "$GATE_DIR"; fi; cleanup' EXIT

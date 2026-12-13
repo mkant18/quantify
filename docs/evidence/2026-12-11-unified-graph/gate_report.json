@@ -1,0 +1,166 @@
+{
+  "timestamp": "2026-12-12T23:18:31.618079+00:00",
+  "pass": true,
+  "summary": {
+    "source": 21547,
+    "contract": 3480,
+    "clause_instance": 149545,
+    "clause_pattern": 261,
+    "dispute": 1283113,
+    "dispute_contract": 1541,
+    "attribution": 1877,
+    "outcome": 1279385,
+    "pattern_denominator": 261,
+    "ingest_audit": 78
+  },
+  "top_forums": {
+    "D:cacd": 85998,
+    "D:nysd": 71736,
+    "D:txsd": 54628,
+    "D:flsd": 49571,
+    "D:njd": 43121,
+    "D:paed": 42064,
+    "D:mied": 41870,
+    "D:ilnd": 41851,
+    "D:laed": 38143,
+    "D:nyed": 34524,
+    "D:cand": 33761,
+    "D:flmd": 32802,
+    "D:txnd": 30968,
+    "D:gand": 21365,
+    "D:mad": 20602,
+    "D:mdd": 19875,
+    "D:scd": 19098,
+    "D:txwd": 18455,
+    "D:mssd": 18393,
+    "D:vaed": 18093,
+    "D:ohnd": 17741,
+    "D:azd": 16080,
+    "D:cod": 15965,
+    "D:wawd": 15461,
+    "D:mnd": 14603
+  },
+  "frozen_trees": {
+    "pass": true,
+    "dirty_frozen_trees": []
+  },
+  "invariants": [
+    {
+      "id": "I1_manifest_completeness",
+      "pass": true,
+      "db_source_kinds": [
+        "acord",
+        "alea",
+        "analogous_litigation_research",
+        "asbca",
+        "cbca",
+        "cold_cases",
+        "contract_litigation_research",
+        "contractual_events",
+        "courtlistener",
+        "cuad",
+        "edgar_ex10",
+        "edgar_litigation",
+        "fjc_idb",
+        "maud",
+        "opinion_excerpt_extractor"
+      ],
+      "missing_db_kinds_in_manifest": [],
+      "disallowed_source_kinds": [],
+      "ok": true,
+      "modules_checked": 18,
+      "specs_declared": 18,
+      "missing_spec": [],
+      "missing_in_manifest": [],
+      "banned_comments": []
+    },
+    {
+      "id": "I2_byte_exact_provenance",
+      "pass": true,
+      "total_non_none_attributions": 1877,
+      "leading_punctuation_spans": 0,
+      "narrative_marker_spans": 0,
+      "missing_evidence_text": 0,
+      "missing_clause_instance": 0,
+      "null_span_attributions": 0,
+      "span_mismatches": 0,
+      "residue_spans": 0,
+      "residue_by_reason": {},
+      "residue_first_attribution_ids": []
+    },
+    {
+      "id": "I3_evidence_grade_consistency",
+      "pass": true,
+      "total_attributions": 1877,
+      "invalid_rows": 0,
+      "by_grade": {
+        "court_finding": 1877
+      }
+    },
+    {
+      "id": "I4_causal_quarantine",
+      "pass": true,
+      "unverified_analogy_leaks": 0
+    },
+    {
+      "id": "I5_denominator_conservation",
+      "pass": true,
+      "patterns_with_denominators": 261,
+      "memberless_patterns": 0,
+      "conservation_violations": 0,
+      "origin_split_violations": 0,
+      "recount_mismatch_patterns": 0,
+      "recount_mismatch_first": [],
+      "rate_eligibility_violations": 0,
+      "rate_without_exposure_violations": 0,
+      "mislabelled_corpus_contracts": 0,
+      "is_corpus_origin_disagreements": 0,
+      "corpus_origin_check_present": true,
+      "real_non_corpus_contracts": 3476
+    },
+    {
+      "id": "I6_zero_dangling_edges",
+      "pass": true,
+      "counts": {
+        "orphan_clause_instances": 0,
+        "orphan_pattern_members": 0,
+        "orphan_dispute_contracts": 0,
+        "orphan_attributions": 0,
+        "orphan_outcomes": 0
+      }
+    },
+    {
+      "id": "I8_single_vector_space",
+      "pass": true,
+      "expected_embed_model": "alibaba/qwen3-embedding-0.6b",
+      "embedded_clauses": 121111,
+      "embedded_centroids": 261,
+      "foreign_model_clauses": 0,
+      "foreign_model_centroids": 0,
+      "scope_b_plus_clauses": 121111,
+      "scope_b_plus_embedded": 121111,
+      "centroids_without_vector_or_model": 0
+    },
+    {
+      "id": "I9_record_accounting",
+      "pass": true,
+      "run_id": "rebuild-20261212T222714Z",
+      "sources_audited": 13,
+      "missing_us_sources": [],
+      "unbalanced_sources": [],
+      "unreasoned_rejections": [],
+      "loaded_count_not_in_graph": [],
+      "empty_sources_not_allowed": []
+    },
+    {
+      "id": "I7_zero_benchmark_leakage",
+      "pass": true,
+      "tune_texts_checked": 4660,
+      "benchmark_tune_files_scanned": 25,
+      "holdout_opened": false,
+      "exact_overlap_count": 0,
+      "near_overlap_count": 0,
+      "jaccard_threshold": 0.85
+    }
+  ]
+}

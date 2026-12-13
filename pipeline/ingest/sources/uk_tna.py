@@ -27,10 +27,14 @@ BUDGET = fetch.Budget(150 << 20)  # 150 MB cap
 MANIFEST_SPEC = SourceManifestSpec(
     source_id=SOURCE,
     folder=SOURCE,
-    licence_excerpt="UK National Archives Find Case Law: Open Justice Licence (caselaw.nationalarchives.gov.uk/open-justice-licence).",
+    licence_excerpt=(
+        "UK National Archives Find Case Law: Open Justice Licence v2.0. It excludes computational analysis "
+        "without a separate licence from The National Archives. Escalated: contact "
+        "caselawlicence@nationalarchives.gov.uk before any analysis or redistribution."
+    ),
     licence_url="https://caselaw.nationalarchives.gov.uk/open-justice-licence",
     accessed_date="2026-12-11",
-    commercial_status="pass",
+    commercial_status="escalate",
     byte_budget_bytes=150 << 20,
     streamable=True,
     has_verbatim_clauses=True,

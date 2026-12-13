@@ -23,11 +23,14 @@ def test_opinion_clause_extractor_byte_exact_and_crash_free(text: str):
         assert text[ex.start:ex.end] == ex.quote
         assert ex.quote.strip() != ""
         assert ex.clause_type != ""
-    mode, amt, status = extract_outcome(text)
+    mode, amt, status, currency = extract_outcome(text)
     assert mode in {"settled", "award", "judgment", "withdrawn", "unknown"}
     assert status in {"disclosed", "unknown"}
     if amt is not None:
         assert amt >= 100.0
+        assert currency in {"USD", "GBP", "EUR", "CHF"}
+    else:
+        assert currency is None
 
 
 @settings(max_examples=60, deadline=None)

@@ -30,6 +30,7 @@ import pandas as pd
 
 from pipeline import config
 from pipeline.ingest import fetch
+from pipeline.ingest.base import SourceManifestSpec
 from pipeline.ingest.sources import courtlistener as cl
 
 SOURCE = "fjc_idb"
@@ -37,6 +38,17 @@ MIRROR_PREFIX = "bulk-data/fjc-integrated-database-"
 CONTRACT_CODES = cl.CONTRACT_CODES  # JS 44 CONTRACT column, same list as the CourtListener filter
 BUDGET_BYTES = 1 << 30
 OUT = "contract_cases.parquet"
+
+MANIFEST_SPEC = SourceManifestSpec(
+    source_id=SOURCE,
+    folder=SOURCE,
+    licence_excerpt="CourtListener bulk data: 'free of known copyright restrictions' (Public Domain Mark 1.0). FJC page: produced and published at U.S. taxpayer expense. FJC's own download pages are robots-disallowed and are not fetched.",
+    licence_url="https://wiki.free.law/c/courtlistener/help/api/bulk-data/bulk-legal-data",
+    accessed_date="2026-12-02",
+    commercial_status="pass",
+    byte_budget_bytes=1 << 30,
+    has_verbatim_clauses=False,
+)
 
 
 def mirror_url() -> tuple[str, int]:

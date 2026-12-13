@@ -25,6 +25,26 @@ def _try_connect():
         return e
 
 
+def enter_scratch_schema(conn, schema: str) -> None:
+    """Create `schema` and put it first on the search_path for a migrated test graph.
+
+    The search_path keeps public (the pgvector type lives there), so an unqualified `DROP INDEX IF EXISTS name` in a migration
+    would fall through to public's index while the scratch schema has none yet, and a committed scratch schema would drop it
+    from the real graph for good. Every index a migration drops unqualified is therefore pre-created in the scratch schema on
+    a guard table, so the DROP resolves there."""
+    import re as _re
+
+    from pipeline.ingest.migrate import MIGRATIONS
+
+    conn.execute(f'CREATE SCHEMA "{schema}"')
+    conn.execute(f'SET search_path = "{schema}", public')
+    conn.execute(f'CREATE TABLE "{schema}"._migration_guard (x int)')
+    names = {m for f in sorted(MIGRATIONS.glob("*.sql"))
+             for m in _re.findall(r"DROP INDEX IF EXISTS\s+([A-Za-z_][A-Za-z0-9_]*)\s*;", f.read_text(encoding="utf-8"))}
+    for name in sorted(names):
+        conn.execute(f'CREATE INDEX {name} ON "{schema}"._migration_guard (x)')
+
+
 @pytest.fixture
 def db():
     """Scratch schema with the migrations applied; everything rolls back."""
@@ -33,8 +53,7 @@ def db():
     conn = _try_connect()
     if isinstance(conn, Exception):
         pytest.skip(f"no Postgres (start Docker: docker compose -f infra/docker-compose.yml up -d): {type(conn).__name__}")
-    conn.execute("CREATE SCHEMA scratch")
-    conn.execute("SET search_path = scratch, public")
+    enter_scratch_schema(conn, "scratch")
     migrate(conn)
     yield conn
     conn.rollback()
@@ -103,7 +122,8 @@ def test_cuad_rows_real_format():
 
 def test_empty_raw_skips(raw, caplog):
     for fn in (fjc_idb.load, boards.load_asbca, boards.load_cbca, corpora.load_alea, corpora.load_acord, cuad.load, edgar_ex10.load):
-        assert fn(None) == 0  # conn unused when nothing is on disk
+        r = fn(None)  # conn unused when nothing is on disk
+        assert (r.raw_count, r.loaded_count, r.rejected_count) == (0, 0, 0)
     assert "skipped: no data" in caplog.text
 
 
@@ -125,14 +145,14 @@ def test_fjc_load_idempotent(db, raw):
     (raw / "fjc_idb").mkdir()
     pd.DataFrame([{"DOCKET": "1", "DISTRICT": "NYS", "NOS": 190, "FILEDATE": "2019-01-02", "TERMDATE": "2020-05-06", "DISP": 13, "AMTREC": 50}]
                  ).to_parquet(raw / "fjc_idb" / "contract_cases.parquet")
-    assert fjc_idb.load(db) == 1 and fjc_idb.load(db) == 1
+    assert fjc_idb.load(db).loaded_count == 1 and fjc_idb.load(db).loaded_count == 1
     assert (_count(db, "dispute"), _count(db, "outcome")) == (1, 1)
 
 
 def test_boards_load_idempotent(db, raw):
     (raw / "asbca").mkdir()
     (raw / "asbca" / "asbca_over_3pages.jsonl").write_text((FIX_ASBCA / "asbca_over_3pages.jsonl").read_text(encoding="utf-8"), encoding="utf-8")
-    assert boards.load_asbca(db) == 1 and boards.load_asbca(db) == 1
+    assert boards.load_asbca(db).loaded_count == 1 and boards.load_asbca(db).loaded_count == 1
     assert (_count(db, "dispute"), _count(db, "source")) == (1, 1)
 
 
@@ -146,10 +166,10 @@ def test_corpora_cuad_load_idempotent(db, raw):
     (raw / "cuad").mkdir()
     with zipfile.ZipFile(raw / "cuad" / "data.zip", "w") as z:
         z.writestr("CUADv1.json", (FIX / "cuad_mini.json").read_text())
-    first = (corpora.load_alea(db), corpora.load_acord(db), cuad.load(db))
-    assert first[1] == 2 and first[2] == 2
-    assert (corpora.load_alea(db), corpora.load_acord(db), cuad.load(db)) == first
-    assert _count(db, "contract") == 3 and _count(db, "clause_instance") == sum(first)
+    first = tuple(r.loaded_count for r in (corpora.load_alea(db), corpora.load_acord(db), cuad.load(db)))
+    assert first[1] == 2 and first[2] == 1  # loaded_count counts records: 2 ACORD rows, 1 CUAD contract
+    assert tuple(r.loaded_count for r in (corpora.load_alea(db), corpora.load_acord(db), cuad.load(db))) == first
+    assert _count(db, "contract") == 3
 
 
 def test_edgar_load_idempotent(db, raw):
@@ -158,6 +178,32 @@ def test_edgar_load_idempotent(db, raw):
     f.write_text((FIX / "contract.html").read_text())
     pd.DataFrame([{"cik": "123", "company": "Acme", "form": "8-K", "filing_date": "2020-01-01", "exhibit_type": "EX-10.1",
                    "url": "https://example.invalid/ex10.htm", "path": str(f)}]).to_csv(raw / "edgar_ex10" / "exhibits.csv", index=False)
-    n = edgar_ex10.load(db)
-    assert n >= 2 and edgar_ex10.load(db) == n
-    assert _count(db, "contract") == 1 and _count(db, "clause_instance") == n
+    assert edgar_ex10.load(db).loaded_count == 1 and edgar_ex10.load(db).loaded_count == 1
+    assert _count(db, "contract") == 1 and _count(db, "clause_instance") >= 2
+
+
+@pytest.mark.postgres
+def test_scratch_migrations_never_drop_indexes_in_public():
+    """A scratch schema's migrations must leave public's indexes alone (an unqualified DROP INDEX once removed the real
+    graph's attribution_idempotent_idx whenever a test committed its scratch schema)."""
+    from pipeline.ingest.migrate import migrate
+
+    conn = _try_connect()
+    if isinstance(conn, Exception):
+        pytest.skip(f"no Postgres: {type(conn).__name__}")
+    try:
+        has_index = conn.execute(
+            "SELECT 1 FROM pg_indexes WHERE schemaname = 'public' AND indexname = 'attribution_idempotent_idx'").fetchone()
+        if not has_index:  # give public an index of that name to protect (rolled back below)
+            conn.execute("CREATE TABLE public._guard_probe (x int)")
+            conn.execute("CREATE INDEX attribution_idempotent_idx ON public._guard_probe (x)")
+        before = conn.execute("SELECT indexname FROM pg_indexes WHERE schemaname = 'public' ORDER BY 1").fetchall()
+        enter_scratch_schema(conn, "scratch_guard")
+        migrate(conn)
+        after = conn.execute("SELECT indexname FROM pg_indexes WHERE schemaname = 'public' ORDER BY 1").fetchall()
+        assert after == before
+        assert conn.execute("SELECT count(*) FROM pg_indexes WHERE schemaname = 'scratch_guard' AND indexname = 'attribution_idempotent_idx' "
+                            "AND tablename = 'attribution'").fetchone()[0] == 1
+    finally:
+        conn.rollback()
+        conn.close()

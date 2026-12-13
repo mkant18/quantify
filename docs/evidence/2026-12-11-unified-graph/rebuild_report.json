@@ -1,0 +1,1220 @@
+{
+  "run_id": "rebuild-20261212T222714Z",
+  "snapshot_before": {
+    "source": {
+      "rows": 21530,
+      "md5": "e1da803f3183cf15d219721d8a5e56f9"
+    },
+    "contract": {
+      "rows": 3480,
+      "md5": "6159374970bb5d3eecc52ee0b4fa206d"
+    },
+    "clause_instance": {
+      "rows": 149545,
+      "md5": "f4be980683ab8841b79b4dad454d1821"
+    },
+    "clause_pattern": {
+      "rows": 261,
+      "md5": "249b5addefb5ea8a6fa9695a837942d5"
+    },
+    "clause_pattern_member": {
+      "rows": 10075,
+      "md5": "506bad8f8a2edf8c3feb880e7602d4b5"
+    },
+    "dispute": {
+      "rows": 1283096,
+      "md5": "af8da5e450f28278840a898fb18d8bce"
+    },
+    "dispute_contract": {
+      "rows": 1541,
+      "md5": "fc45501b8ab2c41d84d9cf9c28cdf108"
+    },
+    "attribution": {
+      "rows": 1877,
+      "md5": "d7f5881ff8b2e8c0837eea85fc689fa8"
+    },
+    "outcome": {
+      "rows": 1279385,
+      "md5": "1ffac0d457e200d2ea1e3fd7dabab380"
+    },
+    "estimate": {
+      "rows": 783,
+      "md5": "6e5afab8918f89f015fdb0d03353128d"
+    },
+    "pattern_denominator": {
+      "rows": 261,
+      "md5": "c0cb4cbda5e1ef080f624cf1512d9871"
+    },
+    "ingest_audit": {
+      "rows": 65,
+      "md5": "07bc243a017e87e3322882372123f247"
+    },
+    "embed_cache": {
+      "rows": 102848,
+      "md5": "bad4b07a45c7a64a77175120c70ecefb"
+    }
+  },
+  "first_run": {
+    "migrate": [],
+    "load": {
+      "fjc_idb": {
+        "raw": 1262745,
+        "loaded": 1261506,
+        "rejected": 1239
+      },
+      "asbca": {
+        "raw": 836,
+        "loaded": 834,
+        "rejected": 2
+      },
+      "cbca": {
+        "raw": 300,
+        "loaded": 300,
+        "rejected": 0
+      },
+      "cap_caselaw": {
+        "raw": 0,
+        "loaded": 0,
+        "rejected": 0
+      },
+      "courtlistener": {
+        "raw": 1200,
+        "loaded": 1200,
+        "rejected": 0
+      },
+      "contractual_events": {
+        "raw": 207,
+        "loaded": 207,
+        "rejected": 0
+      },
+      "edgar_litigation": {
+        "raw": 89,
+        "loaded": 89,
+        "rejected": 0
+      },
+      "cold_cases": {
+        "raw": 19881,
+        "loaded": 18946,
+        "rejected": 935
+      },
+      "cuad": {
+        "raw": 510,
+        "loaded": 509,
+        "rejected": 1
+      },
+      "edgar_ex10": {
+        "raw": 1564,
+        "loaded": 1340,
+        "rejected": 224
+      },
+      "maud": {
+        "raw": 100,
+        "loaded": 100,
+        "rejected": 0
+      },
+      "alea": {
+        "raw": 58816,
+        "loaded": 20047,
+        "rejected": 38769
+      },
+      "acord": {
+        "raw": 3931,
+        "loaded": 3931,
+        "rejected": 0
+      }
+    },
+    "opinion_clauses": {
+      "disputes_scanned": 21574,
+      "disputes_with_quotes": 1527,
+      "clauses_extracted": 1877,
+      "attributions_written": 0,
+      "disputes_with_outcomes": 17879,
+      "outcomes_written": 17879,
+      "stale_attributions_removed": 0,
+      "stale_clauses_removed": 0,
+      "stale_contracts_removed": 0
+    },
+    "embed": {
+      "clauses": 121111,
+      "embedded": 0,
+      "cache_hits": 0,
+      "cache_misses": 0,
+      "paid_calls": 0,
+      "tokens": 0,
+      "usd": 0.0,
+      "truncated": 0
+    },
+    "patterns": {
+      "embedder": "alibaba/qwen3-embedding-0.6b",
+      "types_clustered": 16,
+      "patterns_built": 261,
+      "estimates_written": 783,
+      "denominators_computed": 261,
+      "rate_eligible_patterns": 0,
+      "sum_disputed_contracts": 60,
+      "sum_undisputed_contracts": 1957,
+      "sum_total_observed_contracts": 2017
+    },
+    "embedder_stats": {
+      "cache_hits": 0,
+      "cache_misses": 0,
+      "paid_calls": 0,
+      "tokens": 0,
+      "usd": 0.0,
+      "truncated": 0
+    },
+    "old_attribution_review": {
+      "model": "anthropic/claude-sonnet-5.5",
+      "prompt_version": "old-attribution-review-v1",
+      "counts": {
+        "model_rejected": 18
+      },
+      "paid_calls": 0,
+      "usd": 0.0,
+      "rows": [
+        {
+          "attribution_id": 6,
+          "dispute_ref": "asbca:ASBCA 61932 [2019-05-08]",
+          "content_hash": "eb1e679a160d0d1f1ab18969c1aba5573c71c6dfa30bf76c4f354e8df926c37d",
+          "proposed_role": "primary",
+          "clause_type": "Termination For Convenience",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.85,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The decision turns on a standard FAR 52.249-2 termination for convenience clause (government, fixed-price) read into a ratified contract under the Christian Doctrine. The CLAUSE is a Bank of America maintenance-services termination clause from a different contract. The kind is the same but the operative wording and context differ, and the decision never interprets or applies this clause.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 7,
+          "dispute_ref": "asbca:ASBCA 60647 [2018-09-04]",
+          "content_hash": "ffd503077890eb84038955eccf48f92d41ff977fae9b72e8c4ed2f2a0311511f",
+          "proposed_role": "primary",
+          "clause_type": "Liquidated Damages",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.97,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The decision concerns a FAR 52.211-12 liquidated damages clause in a government construction contract's default termination. The CLAUSE is a franchise-style post-termination liquidated damages formula based on Monthly Royalty Fees, which is a different kind of clause with different operative wording.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 8,
+          "dispute_ref": "asbca:ASBCA 62938 [2023-06-15]",
+          "content_hash": "b7bcab28329673e44dcb3a72f4976e08f59af41e591c0dcbbc142b1b7873464a",
+          "proposed_role": "primary",
+          "clause_type": "Cap On Liability",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.85,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The decision concerns a motion for reconsideration of a statute-of-limitations (claim accrual under FAR 33.201) ruling. The evidence does not show a contractual two-year suit limitation clause, and a limitations clause is not a cap on liability. The link is not supported.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 9,
+          "dispute_ref": "asbca:ASBCA 60641 [2019-01-29]",
+          "content_hash": "bd0eebcea5727b6a9b1b39bc004ec2de88b35c04cb5cea70c36039fb35119980",
+          "proposed_role": "primary",
+          "clause_type": "Termination For Convenience",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.8,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The decision concerns a government termination for convenience and the damages claimed, but the evidence never quotes or interprets a clause giving either party the right to terminate on 30 days' written notice. It only mentions the option year and the conclusion, so it does not show a clause of that kind and wording.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 10,
+          "dispute_ref": "asbca:ASBCA 63605 [2024-04-03]",
+          "content_hash": "f7f5aa02d902e64d13ad7583c172bc3d2ba36025695a5e41a15f4903e0349dc8",
+          "proposed_role": "contributing",
+          "clause_type": "Liquidated Damages",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.96,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The decision is a federal procurement dispute at the ASBCA about COFD appeal timing. It mentions only a government-contract Liquidated Damages clause, which concerns performance deadlines. The CLAUSE is a franchise royalty-based liquidated damages provision, which is a different kind of clause with different wording, and nothing in the evidence interprets or applies it.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 11,
+          "dispute_ref": "asbca:ASBCA 61525 [2021-10-18]",
+          "content_hash": "d6ccbd6b530ff70a53b858bf92d6563849e1d558cdf1c2ec9e0fa4525cb0e7ac",
+          "proposed_role": "contributing",
+          "clause_type": "Termination For Convenience",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.96,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The decision is an ASBCA denial of reconsideration about waiver of a prior material breach defense to a default termination. A contractor's request for a no-cost termination for convenience is cited only as a factual example, and no clause like Bank of America's Maintenance Services termination-for-convenience provision is interpreted or applied.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 12,
+          "dispute_ref": "asbca:ASBCA 58198 [2014-01-15]",
+          "content_hash": "a69d0399840aa18e138f11f65da1b166a5fe0a7df8102ee0f3f32b6b43ec8978",
+          "proposed_role": "primary",
+          "clause_type": "Cap On Liability",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.96,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The decision concerns when a claim accrued under the Contract Disputes Act's six-year limitations period for a government contract. It never interprets or applies a contractual two-year suit-limitation clause, so it has no link to this clause.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 13,
+          "dispute_ref": "asbca:ASBCA 62876 [2023-11-17]",
+          "content_hash": "c6a7cb58737260e1eef43159e8ab4e43961e0867bfcab0138b6db56f573535cb",
+          "proposed_role": "primary",
+          "clause_type": "Liquidated Damages",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.97,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The clause is a franchise-style liquidated damages provision based on royalty fees after termination. The ASBCA decision concerns a government construction contract's delay-based liquidated damages clause and a jurisdictional dispute over a bid protest delay claim. It never interprets or applies a clause of the same kind or wording.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 14,
+          "dispute_ref": "asbca:ASBCA 62782 [2021-09-02]",
+          "content_hash": "de6eae5976f2f226fd5c3513d6b913c24da13e495017506f43197fa4d6408d88",
+          "proposed_role": "primary",
+          "clause_type": "Termination For Convenience",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.96,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The decision concerns a government BPA that could be cancelled on 30 days' notice and was held not to be a binding contract, so the Board lacked jurisdiction. It does not involve Bank of America's termination for convenience of Maintenance Services, and it does not interpret a clause of that kind.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 15,
+          "dispute_ref": "asbca:ASBCA 58852 [2008-04-21]",
+          "content_hash": "99ffcd0468b1979d762cba50ff2a8cb292e4ccc69bbf5ff1f8378b81a1748e98",
+          "proposed_role": "primary",
+          "clause_type": "Termination For Convenience",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.93,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The decision involves a federal government contract (DISA/ESCgov) terminated for convenience under FAR 52.212-4(l), not a Bank of America maintenance services clause. The termination for convenience is a different contract's clause, and the evidence does not show the same operative wording.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 16,
+          "dispute_ref": "asbca:ASBCA 62319 [2020-06-16]",
+          "content_hash": "fdbeef24ea215325ad6bf4e45cba01ddabd62061baa36202b536ab0b5b6e84ea",
+          "proposed_role": "primary",
+          "clause_type": "Cap On Liability",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.96,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The ASBCA decision concerns a motion to dismiss for failure to state a claim, a settlement release, and the six-year statute of limitations. It never mentions a clause waiving buyer claims unless made in writing within 150 days of delivery, so it does not turn on that kind of clause.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 17,
+          "dispute_ref": "asbca:ASBCA 62067 [2023-03-01]",
+          "content_hash": "3cb4113c62215da578ea9e408c352fd85ffc5383597404d2c395a4ccab221aa3",
+          "proposed_role": "primary",
+          "clause_type": "Termination For Convenience",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.8,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The decision involves a government contract that terminated for convenience under FAR 52.212-4(l), not a Bank of America maintenance services agreement. The clause is a different contract's clause with different wording, and the evidence does not show the dispute turning on a clause of substantially the same operative wording.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 18,
+          "dispute_ref": "asbca:ASBCA 60776 [2019-07-03]",
+          "content_hash": "4f35e9299265bdc9292bcd15d6b4a00ca88c656d9c76440ba3f9cf434f54b797",
+          "proposed_role": "primary",
+          "clause_type": "Cap On Liability",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.95,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The decision applies the Contract Disputes Act's 6-year statutory limitations period to the government's claim. It does not interpret or rely on a contractual two-year claim-commencement clause, and that clause is a limitations provision rather than a liability cap.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 19,
+          "dispute_ref": "asbca:ASBCA 56105 [2021-09-13]",
+          "content_hash": "bb47d62ba5f2188b0a1ccc8ea5142bc02daa2d294c9ed934ce038df2d652ac67",
+          "proposed_role": "primary",
+          "clause_type": "Termination For Convenience",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.96,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The decision is an ASBCA ruling on a motion for reconsideration about a government construction contract terminated for default. The Bank of America maintenance-services termination-for-convenience clause is a different contract, and the decision does not interpret or apply any such clause.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 20,
+          "dispute_ref": "asbca:ASBCA 64036 [2025-07-15]",
+          "content_hash": "f445a4155c8e6cd5803ed4823223bf6e74d54674696a0e1809bdcb7670d89a7e",
+          "proposed_role": "contributing",
+          "clause_type": "Termination For Convenience",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.9,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The decision concerns a government termination for convenience of a FAR 52.212-4 commercial contract, but it turns on a release in Mod 2, accord and satisfaction, and CDA jurisdiction. The evidence does not show the tribunal interpreting or applying a mutual 30-day-notice termination clause like the one proposed.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 21,
+          "dispute_ref": "asbca:ASBCA 63051 [2024-06-13]",
+          "content_hash": "489995685e47ff87456f043dc009dc9394a2a35bec59dba87ceb2491b9ae3260",
+          "proposed_role": "primary",
+          "clause_type": "Liquidated Damages",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.96,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The ASBCA decision concerns CDA jurisdiction and a motion to strike for a government insurance-billing contract incorporating FAR 52.212-4. Nothing in the evidence shows a liquidated damages clause providing 0.5% per day on late payment, so the proposed link is unsupported.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 22,
+          "dispute_ref": "asbca:ASBCA 63900 [2025-04-10]",
+          "content_hash": "ff00a8d3f08bfb01a724d6229bc9ea67f7a41daaa1945b0269021f1148a29298",
+          "proposed_role": "contributing",
+          "clause_type": "Liquidated Damages",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.97,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The clause is a franchise-style liquidated damages provision based on royalty fees. The ASBCA decision concerns a federal construction contract, where USACE assessed delay-based liquidated damages and the Board addresses CDA jurisdiction under Maropakis. It does not interpret or apply a clause of the same kind or with similar wording.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 23,
+          "dispute_ref": "asbca:ASBCA 62957 [2023-08-25]",
+          "content_hash": "fa5d4f3216d14d1717d762210d2b68eb0664c69e3f70bd8432eaef4e510bc538",
+          "proposed_role": "contributing",
+          "clause_type": "Termination For Convenience",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.9,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The decision involves a government partial termination for convenience under FAR 52.249-2, which is a different clause from a mutual \"either party may terminate with 30 days written notice\" provision. The passage only recites facts about the termination and settlement proposal, and it does not interpret or apply a clause with substantially the same wording.",
+            "role": "mentioned",
+            "verdict": "reject"
+          }
+        }
+      ]
+    },
+    "old_attributions": {
+      "input": 18,
+      "duplicates_in_file": 0,
+      "inserted": 0,
+      "already_present": 0,
+      "removed_stale": 0,
+      "unmatched": [
+        {
+          "attribution_id": 6,
+          "dispute_ref": "asbca:ASBCA 61932 [2019-05-08]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 7,
+          "dispute_ref": "asbca:ASBCA 60647 [2018-09-04]",
+          "reason": "model_rejected"
+        },
+        {
+          "attribution_id": 8,
+          "dispute_ref": "asbca:ASBCA 62938 [2023-06-15]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 9,
+          "dispute_ref": "asbca:ASBCA 60641 [2019-01-29]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 10,
+          "dispute_ref": "asbca:ASBCA 63605 [2024-04-03]",
+          "reason": "model_rejected"
+        },
+        {
+          "attribution_id": 11,
+          "dispute_ref": "asbca:ASBCA 61525 [2021-10-18]",
+          "reason": "model_rejected"
+        },
+        {
+          "attribution_id": 12,
+          "dispute_ref": "asbca:ASBCA 58198 [2014-01-15]",
+          "reason": "model_rejected"
+        },
+        {
+          "attribution_id": 13,
+          "dispute_ref": "asbca:ASBCA 62876 [2023-11-17]",
+          "reason": "model_rejected"
+        },
+        {
+          "attribution_id": 14,
+          "dispute_ref": "asbca:ASBCA 62782 [2021-09-02]",
+          "reason": "model_rejected"
+        },
+        {
+          "attribution_id": 15,
+          "dispute_ref": "asbca:ASBCA 58852 [2008-04-21]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 16,
+          "dispute_ref": "asbca:ASBCA 62319 [2020-06-16]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 17,
+          "dispute_ref": "asbca:ASBCA 62067 [2023-03-01]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 18,
+          "dispute_ref": "asbca:ASBCA 60776 [2019-07-03]",
+          "reason": "model_rejected"
+        },
+        {
+          "attribution_id": 19,
+          "dispute_ref": "asbca:ASBCA 56105 [2021-09-13]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 20,
+          "dispute_ref": "asbca:ASBCA 64036 [2025-07-15]",
+          "reason": "model_rejected"
+        },
+        {
+          "attribution_id": 21,
+          "dispute_ref": "asbca:ASBCA 63051 [2024-06-13]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 22,
+          "dispute_ref": "asbca:ASBCA 63900 [2025-04-10]",
+          "reason": "model_rejected"
+        },
+        {
+          "attribution_id": 23,
+          "dispute_ref": "asbca:ASBCA 62957 [2023-08-25]",
+          "reason": "fails_quote_hygiene"
+        }
+      ]
+    }
+  },
+  "snapshot_after": {
+    "source": {
+      "rows": 21530,
+      "md5": "e1da803f3183cf15d219721d8a5e56f9"
+    },
+    "contract": {
+      "rows": 3480,
+      "md5": "6159374970bb5d3eecc52ee0b4fa206d"
+    },
+    "clause_instance": {
+      "rows": 149545,
+      "md5": "f4be980683ab8841b79b4dad454d1821"
+    },
+    "clause_pattern": {
+      "rows": 261,
+      "md5": "249b5addefb5ea8a6fa9695a837942d5"
+    },
+    "clause_pattern_member": {
+      "rows": 10075,
+      "md5": "506bad8f8a2edf8c3feb880e7602d4b5"
+    },
+    "dispute": {
+      "rows": 1283096,
+      "md5": "af8da5e450f28278840a898fb18d8bce"
+    },
+    "dispute_contract": {
+      "rows": 1541,
+      "md5": "fc45501b8ab2c41d84d9cf9c28cdf108"
+    },
+    "attribution": {
+      "rows": 1877,
+      "md5": "d7f5881ff8b2e8c0837eea85fc689fa8"
+    },
+    "outcome": {
+      "rows": 1279385,
+      "md5": "1ffac0d457e200d2ea1e3fd7dabab380"
+    },
+    "estimate": {
+      "rows": 783,
+      "md5": "6e5afab8918f89f015fdb0d03353128d"
+    },
+    "pattern_denominator": {
+      "rows": 261,
+      "md5": "c0cb4cbda5e1ef080f624cf1512d9871"
+    },
+    "ingest_audit": {
+      "rows": 78,
+      "md5": "f1c4ca6f33fa5c8d17309ffa2bdec239"
+    },
+    "embed_cache": {
+      "rows": 102848,
+      "md5": "bad4b07a45c7a64a77175120c70ecefb"
+    }
+  },
+  "second_run": {
+    "migrate": [],
+    "load": {
+      "fjc_idb": {
+        "raw": 1262745,
+        "loaded": 1261506,
+        "rejected": 1239
+      },
+      "asbca": {
+        "raw": 836,
+        "loaded": 834,
+        "rejected": 2
+      },
+      "cbca": {
+        "raw": 300,
+        "loaded": 300,
+        "rejected": 0
+      },
+      "cap_caselaw": {
+        "raw": 0,
+        "loaded": 0,
+        "rejected": 0
+      },
+      "courtlistener": {
+        "raw": 1200,
+        "loaded": 1200,
+        "rejected": 0
+      },
+      "contractual_events": {
+        "raw": 207,
+        "loaded": 207,
+        "rejected": 0
+      },
+      "edgar_litigation": {
+        "raw": 89,
+        "loaded": 89,
+        "rejected": 0
+      },
+      "cold_cases": {
+        "raw": 19881,
+        "loaded": 18946,
+        "rejected": 935
+      },
+      "cuad": {
+        "raw": 510,
+        "loaded": 509,
+        "rejected": 1
+      },
+      "edgar_ex10": {
+        "raw": 1564,
+        "loaded": 1340,
+        "rejected": 224
+      },
+      "maud": {
+        "raw": 100,
+        "loaded": 100,
+        "rejected": 0
+      },
+      "alea": {
+        "raw": 58816,
+        "loaded": 20047,
+        "rejected": 38769
+      },
+      "acord": {
+        "raw": 3931,
+        "loaded": 3931,
+        "rejected": 0
+      }
+    },
+    "opinion_clauses": {
+      "disputes_scanned": 21574,
+      "disputes_with_quotes": 1527,
+      "clauses_extracted": 1877,
+      "attributions_written": 0,
+      "disputes_with_outcomes": 17879,
+      "outcomes_written": 17879,
+      "stale_attributions_removed": 0,
+      "stale_clauses_removed": 0,
+      "stale_contracts_removed": 0
+    },
+    "embed": {
+      "clauses": 121111,
+      "embedded": 0,
+      "cache_hits": 0,
+      "cache_misses": 0,
+      "paid_calls": 0,
+      "tokens": 0,
+      "usd": 0.0,
+      "truncated": 0
+    },
+    "patterns": {
+      "embedder": "alibaba/qwen3-embedding-0.6b",
+      "types_clustered": 16,
+      "patterns_built": 261,
+      "estimates_written": 783,
+      "denominators_computed": 261,
+      "rate_eligible_patterns": 0,
+      "sum_disputed_contracts": 60,
+      "sum_undisputed_contracts": 1957,
+      "sum_total_observed_contracts": 2017
+    },
+    "embedder_stats": {
+      "cache_hits": 0,
+      "cache_misses": 0,
+      "paid_calls": 0,
+      "tokens": 0,
+      "usd": 0.0,
+      "truncated": 0
+    },
+    "old_attribution_review": {
+      "model": "anthropic/claude-sonnet-5.5",
+      "prompt_version": "old-attribution-review-v1",
+      "counts": {
+        "model_rejected": 18
+      },
+      "paid_calls": 0,
+      "usd": 0.0,
+      "rows": [
+        {
+          "attribution_id": 6,
+          "dispute_ref": "asbca:ASBCA 61932 [2019-05-08]",
+          "content_hash": "eb1e679a160d0d1f1ab18969c1aba5573c71c6dfa30bf76c4f354e8df926c37d",
+          "proposed_role": "primary",
+          "clause_type": "Termination For Convenience",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.85,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The decision turns on a standard FAR 52.249-2 termination for convenience clause (government, fixed-price) read into a ratified contract under the Christian Doctrine. The CLAUSE is a Bank of America maintenance-services termination clause from a different contract. The kind is the same but the operative wording and context differ, and the decision never interprets or applies this clause.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 7,
+          "dispute_ref": "asbca:ASBCA 60647 [2018-09-04]",
+          "content_hash": "ffd503077890eb84038955eccf48f92d41ff977fae9b72e8c4ed2f2a0311511f",
+          "proposed_role": "primary",
+          "clause_type": "Liquidated Damages",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.97,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The decision concerns a FAR 52.211-12 liquidated damages clause in a government construction contract's default termination. The CLAUSE is a franchise-style post-termination liquidated damages formula based on Monthly Royalty Fees, which is a different kind of clause with different operative wording.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 8,
+          "dispute_ref": "asbca:ASBCA 62938 [2023-06-15]",
+          "content_hash": "b7bcab28329673e44dcb3a72f4976e08f59af41e591c0dcbbc142b1b7873464a",
+          "proposed_role": "primary",
+          "clause_type": "Cap On Liability",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.85,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The decision concerns a motion for reconsideration of a statute-of-limitations (claim accrual under FAR 33.201) ruling. The evidence does not show a contractual two-year suit limitation clause, and a limitations clause is not a cap on liability. The link is not supported.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 9,
+          "dispute_ref": "asbca:ASBCA 60641 [2019-01-29]",
+          "content_hash": "bd0eebcea5727b6a9b1b39bc004ec2de88b35c04cb5cea70c36039fb35119980",
+          "proposed_role": "primary",
+          "clause_type": "Termination For Convenience",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.8,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The decision concerns a government termination for convenience and the damages claimed, but the evidence never quotes or interprets a clause giving either party the right to terminate on 30 days' written notice. It only mentions the option year and the conclusion, so it does not show a clause of that kind and wording.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 10,
+          "dispute_ref": "asbca:ASBCA 63605 [2024-04-03]",
+          "content_hash": "f7f5aa02d902e64d13ad7583c172bc3d2ba36025695a5e41a15f4903e0349dc8",
+          "proposed_role": "contributing",
+          "clause_type": "Liquidated Damages",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.96,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The decision is a federal procurement dispute at the ASBCA about COFD appeal timing. It mentions only a government-contract Liquidated Damages clause, which concerns performance deadlines. The CLAUSE is a franchise royalty-based liquidated damages provision, which is a different kind of clause with different wording, and nothing in the evidence interprets or applies it.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 11,
+          "dispute_ref": "asbca:ASBCA 61525 [2021-10-18]",
+          "content_hash": "d6ccbd6b530ff70a53b858bf92d6563849e1d558cdf1c2ec9e0fa4525cb0e7ac",
+          "proposed_role": "contributing",
+          "clause_type": "Termination For Convenience",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.96,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The decision is an ASBCA denial of reconsideration about waiver of a prior material breach defense to a default termination. A contractor's request for a no-cost termination for convenience is cited only as a factual example, and no clause like Bank of America's Maintenance Services termination-for-convenience provision is interpreted or applied.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 12,
+          "dispute_ref": "asbca:ASBCA 58198 [2014-01-15]",
+          "content_hash": "a69d0399840aa18e138f11f65da1b166a5fe0a7df8102ee0f3f32b6b43ec8978",
+          "proposed_role": "primary",
+          "clause_type": "Cap On Liability",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.96,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The decision concerns when a claim accrued under the Contract Disputes Act's six-year limitations period for a government contract. It never interprets or applies a contractual two-year suit-limitation clause, so it has no link to this clause.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 13,
+          "dispute_ref": "asbca:ASBCA 62876 [2023-11-17]",
+          "content_hash": "c6a7cb58737260e1eef43159e8ab4e43961e0867bfcab0138b6db56f573535cb",
+          "proposed_role": "primary",
+          "clause_type": "Liquidated Damages",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.97,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The clause is a franchise-style liquidated damages provision based on royalty fees after termination. The ASBCA decision concerns a government construction contract's delay-based liquidated damages clause and a jurisdictional dispute over a bid protest delay claim. It never interprets or applies a clause of the same kind or wording.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 14,
+          "dispute_ref": "asbca:ASBCA 62782 [2021-09-02]",
+          "content_hash": "de6eae5976f2f226fd5c3513d6b913c24da13e495017506f43197fa4d6408d88",
+          "proposed_role": "primary",
+          "clause_type": "Termination For Convenience",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.96,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The decision concerns a government BPA that could be cancelled on 30 days' notice and was held not to be a binding contract, so the Board lacked jurisdiction. It does not involve Bank of America's termination for convenience of Maintenance Services, and it does not interpret a clause of that kind.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 15,
+          "dispute_ref": "asbca:ASBCA 58852 [2008-04-21]",
+          "content_hash": "99ffcd0468b1979d762cba50ff2a8cb292e4ccc69bbf5ff1f8378b81a1748e98",
+          "proposed_role": "primary",
+          "clause_type": "Termination For Convenience",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.93,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The decision involves a federal government contract (DISA/ESCgov) terminated for convenience under FAR 52.212-4(l), not a Bank of America maintenance services clause. The termination for convenience is a different contract's clause, and the evidence does not show the same operative wording.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 16,
+          "dispute_ref": "asbca:ASBCA 62319 [2020-06-16]",
+          "content_hash": "fdbeef24ea215325ad6bf4e45cba01ddabd62061baa36202b536ab0b5b6e84ea",
+          "proposed_role": "primary",
+          "clause_type": "Cap On Liability",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.96,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The ASBCA decision concerns a motion to dismiss for failure to state a claim, a settlement release, and the six-year statute of limitations. It never mentions a clause waiving buyer claims unless made in writing within 150 days of delivery, so it does not turn on that kind of clause.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 17,
+          "dispute_ref": "asbca:ASBCA 62067 [2023-03-01]",
+          "content_hash": "3cb4113c62215da578ea9e408c352fd85ffc5383597404d2c395a4ccab221aa3",
+          "proposed_role": "primary",
+          "clause_type": "Termination For Convenience",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.8,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The decision involves a government contract that terminated for convenience under FAR 52.212-4(l), not a Bank of America maintenance services agreement. The clause is a different contract's clause with different wording, and the evidence does not show the dispute turning on a clause of substantially the same operative wording.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 18,
+          "dispute_ref": "asbca:ASBCA 60776 [2019-07-03]",
+          "content_hash": "4f35e9299265bdc9292bcd15d6b4a00ca88c656d9c76440ba3f9cf434f54b797",
+          "proposed_role": "primary",
+          "clause_type": "Cap On Liability",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.95,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The decision applies the Contract Disputes Act's 6-year statutory limitations period to the government's claim. It does not interpret or rely on a contractual two-year claim-commencement clause, and that clause is a limitations provision rather than a liability cap.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 19,
+          "dispute_ref": "asbca:ASBCA 56105 [2021-09-13]",
+          "content_hash": "bb47d62ba5f2188b0a1ccc8ea5142bc02daa2d294c9ed934ce038df2d652ac67",
+          "proposed_role": "primary",
+          "clause_type": "Termination For Convenience",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.96,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The decision is an ASBCA ruling on a motion for reconsideration about a government construction contract terminated for default. The Bank of America maintenance-services termination-for-convenience clause is a different contract, and the decision does not interpret or apply any such clause.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 20,
+          "dispute_ref": "asbca:ASBCA 64036 [2025-07-15]",
+          "content_hash": "f445a4155c8e6cd5803ed4823223bf6e74d54674696a0e1809bdcb7670d89a7e",
+          "proposed_role": "contributing",
+          "clause_type": "Termination For Convenience",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.9,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The decision concerns a government termination for convenience of a FAR 52.212-4 commercial contract, but it turns on a release in Mod 2, accord and satisfaction, and CDA jurisdiction. The evidence does not show the tribunal interpreting or applying a mutual 30-day-notice termination clause like the one proposed.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 21,
+          "dispute_ref": "asbca:ASBCA 63051 [2024-06-13]",
+          "content_hash": "489995685e47ff87456f043dc009dc9394a2a35bec59dba87ceb2491b9ae3260",
+          "proposed_role": "primary",
+          "clause_type": "Liquidated Damages",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.96,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The ASBCA decision concerns CDA jurisdiction and a motion to strike for a government insurance-billing contract incorporating FAR 52.212-4. Nothing in the evidence shows a liquidated damages clause providing 0.5% per day on late payment, so the proposed link is unsupported.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 22,
+          "dispute_ref": "asbca:ASBCA 63900 [2025-04-10]",
+          "content_hash": "ff00a8d3f08bfb01a724d6229bc9ea67f7a41daaa1945b0269021f1148a29298",
+          "proposed_role": "contributing",
+          "clause_type": "Liquidated Damages",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.97,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The clause is a franchise-style liquidated damages provision based on royalty fees. The ASBCA decision concerns a federal construction contract, where USACE assessed delay-based liquidated damages and the Board addresses CDA jurisdiction under Maropakis. It does not interpret or apply a clause of the same kind or with similar wording.",
+            "role": "none",
+            "verdict": "reject"
+          }
+        },
+        {
+          "attribution_id": 23,
+          "dispute_ref": "asbca:ASBCA 62957 [2023-08-25]",
+          "content_hash": "fa5d4f3216d14d1717d762210d2b68eb0664c69e3f70bd8432eaef4e510bc538",
+          "proposed_role": "contributing",
+          "clause_type": "Termination For Convenience",
+          "outcome": "model_rejected",
+          "review": {
+            "confidence": 0.9,
+            "evidence_supports_link": false,
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt_version": "old-attribution-review-v1",
+            "reason": "The decision involves a government partial termination for convenience under FAR 52.249-2, which is a different clause from a mutual \"either party may terminate with 30 days written notice\" provision. The passage only recites facts about the termination and settlement proposal, and it does not interpret or apply a clause with substantially the same wording.",
+            "role": "mentioned",
+            "verdict": "reject"
+          }
+        }
+      ]
+    },
+    "old_attributions": {
+      "input": 18,
+      "duplicates_in_file": 0,
+      "inserted": 0,
+      "already_present": 0,
+      "removed_stale": 0,
+      "unmatched": [
+        {
+          "attribution_id": 6,
+          "dispute_ref": "asbca:ASBCA 61932 [2019-05-08]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 7,
+          "dispute_ref": "asbca:ASBCA 60647 [2018-09-04]",
+          "reason": "model_rejected"
+        },
+        {
+          "attribution_id": 8,
+          "dispute_ref": "asbca:ASBCA 62938 [2023-06-15]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 9,
+          "dispute_ref": "asbca:ASBCA 60641 [2019-01-29]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 10,
+          "dispute_ref": "asbca:ASBCA 63605 [2024-04-03]",
+          "reason": "model_rejected"
+        },
+        {
+          "attribution_id": 11,
+          "dispute_ref": "asbca:ASBCA 61525 [2021-10-18]",
+          "reason": "model_rejected"
+        },
+        {
+          "attribution_id": 12,
+          "dispute_ref": "asbca:ASBCA 58198 [2014-01-15]",
+          "reason": "model_rejected"
+        },
+        {
+          "attribution_id": 13,
+          "dispute_ref": "asbca:ASBCA 62876 [2023-11-17]",
+          "reason": "model_rejected"
+        },
+        {
+          "attribution_id": 14,
+          "dispute_ref": "asbca:ASBCA 62782 [2021-09-02]",
+          "reason": "model_rejected"
+        },
+        {
+          "attribution_id": 15,
+          "dispute_ref": "asbca:ASBCA 58852 [2008-04-21]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 16,
+          "dispute_ref": "asbca:ASBCA 62319 [2020-06-16]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 17,
+          "dispute_ref": "asbca:ASBCA 62067 [2023-03-01]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 18,
+          "dispute_ref": "asbca:ASBCA 60776 [2019-07-03]",
+          "reason": "model_rejected"
+        },
+        {
+          "attribution_id": 19,
+          "dispute_ref": "asbca:ASBCA 56105 [2021-09-13]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 20,
+          "dispute_ref": "asbca:ASBCA 64036 [2025-07-15]",
+          "reason": "model_rejected"
+        },
+        {
+          "attribution_id": 21,
+          "dispute_ref": "asbca:ASBCA 63051 [2024-06-13]",
+          "reason": "fails_quote_hygiene"
+        },
+        {
+          "attribution_id": 22,
+          "dispute_ref": "asbca:ASBCA 63900 [2025-04-10]",
+          "reason": "model_rejected"
+        },
+        {
+          "attribution_id": 23,
+          "dispute_ref": "asbca:ASBCA 62957 [2023-08-25]",
+          "reason": "fails_quote_hygiene"
+        }
+      ]
+    }
+  },
+  "snapshot_after_second": {
+    "source": {
+      "rows": 21530,
+      "md5": "e1da803f3183cf15d219721d8a5e56f9"
+    },
+    "contract": {
+      "rows": 3480,
+      "md5": "6159374970bb5d3eecc52ee0b4fa206d"
+    },
+    "clause_instance": {
+      "rows": 149545,
+      "md5": "f4be980683ab8841b79b4dad454d1821"
+    },
+    "clause_pattern": {
+      "rows": 261,
+      "md5": "249b5addefb5ea8a6fa9695a837942d5"
+    },
+    "clause_pattern_member": {
+      "rows": 10075,
+      "md5": "506bad8f8a2edf8c3feb880e7602d4b5"
+    },
+    "dispute": {
+      "rows": 1283096,
+      "md5": "af8da5e450f28278840a898fb18d8bce"
+    },
+    "dispute_contract": {
+      "rows": 1541,
+      "md5": "fc45501b8ab2c41d84d9cf9c28cdf108"
+    },
+    "attribution": {
+      "rows": 1877,
+      "md5": "d7f5881ff8b2e8c0837eea85fc689fa8"
+    },
+    "outcome": {
+      "rows": 1279385,
+      "md5": "1ffac0d457e200d2ea1e3fd7dabab380"
+    },
+    "estimate": {
+      "rows": 783,
+      "md5": "6e5afab8918f89f015fdb0d03353128d"
+    },
+    "pattern_denominator": {
+      "rows": 261,
+      "md5": "c0cb4cbda5e1ef080f624cf1512d9871"
+    },
+    "ingest_audit": {
+      "rows": 78,
+      "md5": "f1c4ca6f33fa5c8d17309ffa2bdec239"
+    },
+    "embed_cache": {
+      "rows": 102848,
+      "md5": "bad4b07a45c7a64a77175120c70ecefb"
+    }
+  },
+  "idempotency_diffs": [],
+  "second_run_paid_calls": 0,
+  "pass": true
+}

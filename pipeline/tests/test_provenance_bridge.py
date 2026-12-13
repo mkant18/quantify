@@ -17,7 +17,7 @@ from pipeline.improve.export_regressions import DefectFeedbackRow, export_defect
 from pipeline.ingest.migrate import migrate
 from pipeline.link import patterns
 from pipeline.link.provenance_bridge import ProvenanceEnricher
-from pipeline.tests.test_core import _try_connect, db  # noqa: F401
+from pipeline.tests.test_core import _try_connect, db, enter_scratch_schema  # noqa: F401
 from pipeline.tests.test_patterns import CAP, HashEmbedder
 
 
@@ -190,8 +190,7 @@ def committed_schema():
         pytest.skip(f"no Postgres: {type(conn).__name__}")
     register_vector(conn)
     schema = f"prov_{uuid.uuid4().hex[:10]}"
-    conn.execute(f'CREATE SCHEMA "{schema}"')
-    conn.execute(f'SET search_path = "{schema}", public')
+    enter_scratch_schema(conn, schema)  # an unqualified migration DROP INDEX must never reach public (it is committed)
     migrate(conn)
     conn.commit()
     dsn = psycopg.conninfo.make_conninfo(config.DATABASE_URL, options=f"-c search_path={schema}")
@@ -214,8 +213,8 @@ def bridge(db):  # noqa: F811
 
 
 def _add_case(conn, source, *, judge_type, status, is_corpus=False):
-    cid = conn.execute("INSERT INTO contract (source_id, external_id, is_corpus) VALUES (%s,%s,%s) RETURNING id",
-                       (source, f"c-{uuid.uuid4().hex[:8]}", is_corpus)).fetchone()[0]
+    cid = conn.execute("INSERT INTO contract (source_id, external_id, is_corpus, contract_origin) VALUES (%s,%s,%s,%s) RETURNING id",
+                       (source, f"c-{uuid.uuid4().hex[:8]}", is_corpus, "clause_corpus" if is_corpus else "full_contract")).fetchone()[0]
     clause = conn.execute(
         "INSERT INTO clause_instance (contract_id, position, text, text_hash, clause_type) "
         "VALUES (%s, 0, %s, %s, 'Cap On Liability') RETURNING id",

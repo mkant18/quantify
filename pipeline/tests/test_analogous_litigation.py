@@ -56,11 +56,40 @@ def test_unreviewed_case_is_not_published_and_changed_case_invalidates_review(db
     assert db.execute('SELECT count(*) FROM dispute').fetchone()[0] == 0
 
 
-@pytest.mark.parametrize('field,value', [('contract_external_id', 'other-version'), ('contract_id', -1),
+@pytest.mark.parametrize('field,value', [('contract_external_id', 'other-version'),
                                         ('clause_type', 'Non-Compete'), ('clause_quote', 'Different wording')])
 def test_clause_identity_and_exact_text_fail_closed(db, field, value):
     case = proposal(db)
     case['links'][0][field] = value
+    with pytest.raises(ValueError, match='clause identity/text mismatch'):
+        ingest(db, [case], [review(case)])
+    assert db.execute('SELECT count(*) FROM analogous_litigation_evidence').fetchone()[0] == 0
+
+
+def test_rebuilt_graph_with_new_ids_resolves_links_by_external_id_type_and_exact_text(db):
+    case = proposal(db)
+    link = case['links'][0]
+    # a graph rebuild renumbers contracts and clauses: the reviewed case file keeps the old ids
+    sid = db.execute("SELECT source_id FROM contract WHERE id=%s", (link['contract_id'],)).fetchone()[0]
+    db.execute("DELETE FROM clause_instance WHERE id=%s", (link['clause_id'],))
+    db.execute("DELETE FROM contract WHERE id=%s", (link['contract_id'],))
+    new_cid = db.execute("INSERT INTO contract (source_id,external_id) VALUES (%s,'exact-external-id') RETURNING id", (sid,)).fetchone()[0]
+    new_clause = db.execute("INSERT INTO clause_instance (contract_id,position,text,text_hash,clause_type) "
+                            "VALUES (%s,1,'Liability is capped at fees paid.','hash','Cap On Liability') RETURNING id", (new_cid,)).fetchone()[0]
+    assert ingest(db, [case], [review(case)]) == {'cases': 1, 'clause_links': 1}
+    row = db.execute("SELECT clause_id, record FROM analogous_litigation_evidence").fetchone()
+    assert row[0] == new_clause
+    assert (row[1]['clause_id'], row[1]['contract_id']) == (new_clause, new_cid)
+    graph = enrich_graph(db, {'nodes': [], 'edges': [], 'meta': {}})
+    assert graph['edges'][0]['source'] == f'c:{new_cid}'
+
+
+def test_stale_id_with_two_identical_clauses_fails_closed(db):
+    case = proposal(db)
+    link = case['links'][0]
+    db.execute("INSERT INTO clause_instance (contract_id,position,text,text_hash,clause_type) "
+               "VALUES (%s,2,'Liability is capped at fees paid.','other','Cap On Liability')", (link['contract_id'],))
+    link['clause_id'] = -1
     with pytest.raises(ValueError, match='clause identity/text mismatch'):
         ingest(db, [case], [review(case)])
     assert db.execute('SELECT count(*) FROM analogous_litigation_evidence').fetchone()[0] == 0

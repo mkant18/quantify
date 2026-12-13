@@ -66,4 +66,5 @@ markers = [
   "accounting: requires QUANTIFY_TEST_ACCOUNTING_DSN isolated accounting DB",
   "legacy_local: local ONNX/CUDA/HF-weight models (deferred to future Local-Only Edition per Decision 48)",
   "live: makes live paid network API calls (excluded from offline unit/integration suites)",
+  "local_data: needs gitignored local data under data/ (quarantine, raw corpora); absent on CI runners, excluded from the unit tier",
 ]

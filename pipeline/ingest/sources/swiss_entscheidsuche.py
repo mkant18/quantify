@@ -3,6 +3,10 @@
 Overview §7 dual-jurisdiction mandate (US + Switzerland). Filters for Swiss Obligationenrecht (OR)
 contract disputes containing verbatim contract clauses or dispute holdings.
 
+This is the optional CH track (load_all --jurisdiction CH) and is not part of the default US graph.
+Rows written here carry "provenance": "entscheidsuche.ch". The 250 CH_BGer rows in the Swiss set come
+from the Hugging Face dataset rcds/swiss_rulings, not from this module.
+
 Run:
     uv run python -m pipeline.ingest.sources.swiss_entscheidsuche --dry-run
     uv run python -m pipeline.ingest.sources.swiss_entscheidsuche --self-test
@@ -28,10 +32,14 @@ BUDGET = fetch.Budget(200 << 20)  # 200 MB cap
 MANIFEST_SPEC = SourceManifestSpec(
     source_id=SOURCE,
     folder=SOURCE,
-    licence_excerpt="Open Swiss court rulings published via entscheidsuche.ch (official Swiss federal and cantonal court publications).",
+    licence_excerpt=(
+        "Two provenances. 250 CH_BGer rulings come from the Hugging Face dataset rcds/swiss_rulings, whose "
+        "metadata conflicts (CC-BY-SA-4.0 vs CC-BY-4.0), so share-alike is applied conservatively. 7 CH_BGE "
+        "rulings come from entscheidsuche.ch, official Swiss court publications."
+    ),
     licence_url="https://entscheidsuche.ch/",
     accessed_date="2026-12-11",
-    commercial_status="pass",
+    commercial_status="share_alike",
     byte_budget_bytes=200 << 20,
     streamable=True,
     has_verbatim_clauses=True,
@@ -78,6 +86,7 @@ def parse_entscheid_json(meta: dict, body_html: str | None, url: str) -> dict | 
         "docket": docket,
         "decision_date": date,
         "url": url,
+        "provenance": "entscheidsuche.ch",
         "text": text,
     }
 

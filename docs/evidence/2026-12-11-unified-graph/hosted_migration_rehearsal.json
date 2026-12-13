@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-12",
+  "what": "Postgres-tier tests and a local rehearsal of the hosted Supabase migration (0013 -> 0014 + slim export)",
+  "postgres_tests": {
+    "command": "QUANTIFY_TEST_ACCOUNTING_DSN=postgresql://quantify:quantify@127.0.0.1:5432/quantify_acct_test uv run pytest pipeline/tests -m 'postgres or accounting' -q -rs",
+    "result": "70 passed, 0 skipped"
+  },
+  "full_suite": {
+    "result": "1221 passed, 0 skipped, 4 failed",
+    "failures_are_env_only": [
+      "test_pipeline_unit.py x3: onnxruntime missing / bundled ONNX model missing",
+      "test_rerank.py x1: torch/torchvision CUDA major-version mismatch"
+    ]
+  },
+  "rehearsal": {
+    "target": "local throwaway database quantify_hosted_rehearsal, pre-seeded with migrations 0001..0013 (the hosted state before this PR)",
+    "run1": "Applied migrations: ['0014_denominator_partial_history.sql']; 216 MB",
+    "run2_and_run3": "Applied migrations: none (up to date); identical row counts",
+    "row_counts": {
+      "source": 21530,
+      "contract": 3548,
+      "clause_instance": 11185,
+      "clause_pattern": 266,
+      "clause_pattern_member": 10133,
+      "pattern_denominator": 266,
+      "estimate": 798,
+      "dispute": 21590,
+      "dispute_contract": 1609,
+      "attribution": 1969,
+      "outcome": 17879,
+      "dispute_severity": 0,
+      "ingest_audit": 39
+    },
+    "checks_local_vs_rehearsal": {
+      "constraint": {
+        "local": "pattern_denominator_partial_check",
+        "rehearsal": "pattern_denominator_partial_check"
+      },
+      "partial_sum": {
+        "local": "2022 | 0",
+        "rehearsal": "2022 | 0"
+      },
+      "denom_md5": {
+        "local": "60ea9a69968413a89cdb25da171dd03a",
+        "rehearsal": "14c1524ea473a576146c5ac246c5fa5a"
+      },
+      "attr_md5": {
+        "local": "a31b07bfbf143fad4b0fa42c699683d2",
+        "rehearsal": "a31b07bfbf143fad4b0fa42c699683d2"
+      },
+      "text_kept": {
+        "local": "21579 | 1261517",
+        "rehearsal": "1598 | 19992"
+      },
+      "i2_bytes": {
+        "local": "1969 | 0",
+        "rehearsal": "1969 | 0"
+      },
+      "human_approved_model": {
+        "local": "0",
+        "rehearsal": "0"
+      },
+      "denom_copied_md5": {
+        "local": "013eb40f5d3bc5e8c8ab94b4503228a9",
+        "rehearsal": "013eb40f5d3bc5e8c8ab94b4503228a9"
+      },
+      "rls_missing": "(none)",
+      "migrations": "15 | 0014_denominator_partial_history.sql",
+      "local_after": "1969 | 1283096 | 3548 | 1 | 0014_denominator_partial_history.sql | 0"
+    },
+    "notes": [
+      "denom_md5 differs only by computed_at (default now() at insert); the md5 over every copied column matches",
+      "text_kept: rehearsal keeps decision_text for 1598 disputes, 19992 travel as metadata + source URL",
+      "i2_bytes: all 1969 attributions' evidence is byte-exact against the exported decision_text",
+      "recomputing denominators with the dedup-history fix changes 0 of 266 patterns on current data; n_full 2022 = n_history_partial 2022, so every at-risk contract's history is partial and every rate is a lower bound"
+    ]
+  },
+  "local_graph_untouched": "after all runs: 1969 attributions, 1283096 disputes, 3548 contracts, public.attribution_idempotent_idx present, 0 leftover scratch schemas"
+}

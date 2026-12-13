@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import zipfile
 from pathlib import Path
 
@@ -50,47 +51,97 @@ MANIFEST_SPEC = SourceManifestSpec(
 )
 
 
+_REF_KEYS = frozenset({"corpus", "subcorpus", "dataset", "file_path", "path", "doc_id", "source"})
+_ROW_LIST_KEYS = ("relevant_passages", "snippets", "contexts", "relevant_docs", "ground_truth", "gold")
+
+
+def _squash(s: str) -> str:
+    """Lowercase with every non-alphanumeric removed, so contract_nli / contract-nli / Contract NLI all match one marker."""
+    return re.sub(r"[^a-z0-9]", "", s.lower())
+
+
 def classify_subcorpus(path_or_name: str) -> str:
+    """Fail closed: any quarantined marker anywhere in the ref wins over a clean marker in the same ref.
+
+    Quarantine markers are checked first, on the separator-stripped form, so `contractnli/cuad_nda.txt`
+    and `privacy_qa/cuad.txt` are quarantined, not CUAD. Only then are cuad / maud matched.
+    """
+    squashed = _squash(path_or_name)
+    if "contractnli" in squashed:
+        return "contractnli"
+    if "privacy" in squashed:
+        return "privacy_qa"
     low = path_or_name.lower()
     if "cuad" in low:
         return "cuad"
     if "maud" in low:
         return "maud"
-    if "contractnli" in low or "contract_nli" in low:
-        return "contractnli"
-    if "privacy" in low:
-        return "privacy_qa"
     return "unknown"
 
 
-def _row_allowed(row: dict, allowed: set[str]) -> tuple[bool, str]:
-    """Return (is_allowed, subcorpus) inspecting all file_path / corpus references in a query row."""
+def allowed_subcorpora(*, allow_noncommercial: bool = False) -> frozenset[str]:
+    """CC BY sub-corpora always; the non-commercial ones (ContractNLI, PrivacyQA) only when explicitly requested."""
+    return (CLEAN_SUBCORPORA | QUARANTINED_SUBCORPORA) if allow_noncommercial else CLEAN_SUBCORPORA
+
+
+def _add_ref_value(v: object, refs: list[str]) -> None:
+    if isinstance(v, str) and v.strip():
+        refs.append(v)
+    elif isinstance(v, list):
+        refs.extend(x for x in v if isinstance(x, str) and x.strip())
+
+
+def _collect_refs(node: object, refs: list[str]) -> None:
+    """Walk a nested dict/list at any depth: identifier-keyed strings, and bare strings held in lists."""
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if k in _REF_KEYS:
+                _add_ref_value(v, refs)
+            if isinstance(v, (dict, list)):
+                _collect_refs(v, refs)
+    elif isinstance(node, list):
+        for item in node:
+            if isinstance(item, str):
+                _add_ref_value(item, refs)
+            elif isinstance(item, (dict, list)):
+                _collect_refs(item, refs)
+
+
+def _row_refs(row: dict) -> list[str]:
+    """Every file path, corpus name or source string that identifies the sub-corpus of a query row, at any depth."""
     refs: list[str] = []
-    for k in ("corpus", "subcorpus", "dataset", "file_path", "source"):
-        v = row.get(k)
-        if isinstance(v, str) and v.strip():
-            refs.append(v)
-    for key in ("snippets", "contexts", "relevant_docs", "ground_truth", "gold"):
+    for k in _REF_KEYS:
+        _add_ref_value(row.get(k), refs)
+    notes = row.get("notes")
+    if isinstance(notes, str) and "sources=" in notes:
+        refs.extend(part.split("@", 1)[0] for part in notes.split("sources=", 1)[1].split(";"))
+    for key in _ROW_LIST_KEYS:
         val = row.get(key)
-        if isinstance(val, list):
-            for item in val:
-                if isinstance(item, dict):
-                    for fk in ("file_path", "path", "doc_id", "source", "corpus"):
-                        if isinstance(item.get(fk), str):
-                            refs.append(item[fk])
-                elif isinstance(item, str):
-                    refs.append(item)
-    subs = {classify_subcorpus(r) for r in refs} - {"unknown"}
+        if val is not None:
+            _collect_refs(val, refs)
+    return refs
+
+
+def _row_allowed(row: dict, allowed: frozenset[str]) -> tuple[bool, str]:
+    """Return (is_allowed, subcorpus). Allowed only if every sub-corpus the row references is allowed.
+
+    A row that references no known sub-corpus is rejected.
+    """
+    subs = {classify_subcorpus(r) for r in _row_refs(row)} - {"unknown"}
     if not subs:
         return False, "unknown"
-    if subs.issubset(allowed):
-        return True, sorted(subs)[0]
-    return False, sorted(subs)[0]
+    return subs.issubset(allowed), sorted(subs)[0]
+
+
+def _snippets_allowed(snippets: list, allowed: frozenset[str]) -> bool:
+    """Every ref in the snippets must be an allowed sub-corpus; an unidentifiable snippet is rejected."""
+    subs = {classify_subcorpus(r) for r in _row_refs({"snippets": snippets})}
+    return bool(subs) and subs <= allowed
 
 
 def extract_clean_benchmark(zip_path: Path, out_dir: Path, *, allow_noncommercial: bool = False) -> dict:
     """Extract LegalBench-RAG zip, segregating commercial-clean vs quarantined sub-corpora."""
-    allowed = set(CLEAN_SUBCORPORA) | (set(QUARANTINED_SUBCORPORA) if allow_noncommercial else set())
+    allowed = allowed_subcorpora(allow_noncommercial=allow_noncommercial)
     out_dir.mkdir(parents=True, exist_ok=True)
     clean_jsonl = out_dir / "legalbench_rag_clean.jsonl"
     counts = {"kept_queries": 0, "skipped_quarantined_queries": 0, "kept_files": 0, "skipped_quarantined_files": 0}
@@ -111,7 +162,7 @@ def extract_clean_benchmark(zip_path: Path, out_dir: Path, *, allow_noncommercia
                         continue
                     query = str(t.get("query") or "").strip()
                     snippets = t.get("snippets") or []
-                    if snippets and any(classify_subcorpus(str(s.get("file_path") or "")) not in allowed for s in snippets if isinstance(s, dict)):
+                    if snippets and not _snippets_allowed(snippets, allowed):
                         counts["skipped_quarantined_queries"] += 1
                         continue
                     if not query:
@@ -130,7 +181,7 @@ def extract_clean_benchmark(zip_path: Path, out_dir: Path, *, allow_noncommercia
 
 def pull(allow_noncommercial: bool = False) -> dict:
     dest = config.raw_dir(SOURCE)
-    allowed = set(CLEAN_SUBCORPORA) | (set(QUARANTINED_SUBCORPORA) if allow_noncommercial else set())
+    allowed = allowed_subcorpora(allow_noncommercial=allow_noncommercial)
     patterns = ["README.md", "golden_set/en/contract.legalbench.jsonl", "corpus/en/cuad/*"]
     if allow_noncommercial:
         patterns.append("corpus/en/contractnli/*")
@@ -144,8 +195,6 @@ def pull(allow_noncommercial: bool = False) -> dict:
     clean_jsonl = dest / "legalbench_rag_clean.jsonl"
     cuad_dir = dest / "corpus" / "en" / "cuad"
     cuad_files = sorted(cuad_dir.glob("*.txt")) if cuad_dir.exists() else []
-    # Build a deterministic verifier index of all CC BY 4.0 CUAD corpus texts
-    cuad_blob = "\n".join(f.read_text(encoding="utf-8", errors="replace") for f in cuad_files)
     kept, skipped = 0, 0
     if golden.exists():
         with open(clean_jsonl, "w", encoding="utf-8") as out_fh:
@@ -154,13 +203,6 @@ def pull(allow_noncommercial: bool = False) -> dict:
                     continue
                 row = json.loads(line)
                 ok, sub = _row_allowed(row, allowed)
-                if not ok:
-                    rps = row.get("relevant_passages") or []
-                    texts = [str(p.get("text") or "").strip() for p in rps if isinstance(p, dict) and str(p.get("text") or "").strip()]
-                    if texts and all(t[:120] in cuad_blob for t in texts):
-                        ok, sub = True, "cuad"
-                    elif allow_noncommercial:
-                        ok, sub = True, "contractnli"
                 if not ok:
                     skipped += 1
                     continue

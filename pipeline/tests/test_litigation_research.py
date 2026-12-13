@@ -3,7 +3,7 @@ import copy
 import pytest
 
 from api.litigation import enrich_graph
-from pipeline.ingest.litigation_research import ingest, validate_record
+from pipeline.ingest.litigation_research import ingest, remap_by_external_id, validate_record
 from pipeline.tests.test_core import db  # noqa: F401
 
 
@@ -156,3 +156,62 @@ def test_review_of_one_case_in_filing_cannot_publish_another_case(db):
               "case_name": "Alpha v Beta", "identity_evidence": "Only this case identifies the agreement"}
     ingest(db, [record], [review], "specific-case-review")
     assert db.execute("SELECT docket FROM dispute").fetchall() == [("2020-1",)]
+
+
+class FakeConn:
+    """Answers the (source kind, external_id) lookup from a dict; records what was asked."""
+
+    def __init__(self, contracts):
+        self.contracts, self.asked = contracts, []
+
+    def execute(self, sql, params):
+        self.asked.append(params)
+        found = self.contracts.get(params)
+        return type("Result", (), {"fetchone": lambda _self: None if found is None else (found,)})()
+
+
+IDENTITIES = [{"id": 5, "external_id": "ALPHA-SUPPLY"}, {"id": 6, "external_id": "BETA-LICENSE"},
+              {"id": 7, "external_id": "GAMMA-LEASE"}]
+
+
+def test_remap_by_external_id_rewrites_ids_and_reports_unresolved():
+    conn = FakeConn({("cuad", "ALPHA-SUPPLY"): 901, ("cuad", "BETA-LICENSE"): 902})
+    records = [{"contract_id": 5, "status": "verified_match"}, {"contract_id": 6, "status": "no_public_match_found"},
+               {"contract_id": 7, "status": "no_public_match_found"}]
+    verifications = [{"contract_id": 5, "source_url": "https://court.example/opinion"}]
+    new_records, new_verifications, unresolved = remap_by_external_id(conn, IDENTITIES, records, verifications)
+    assert [r["contract_id"] for r in new_records] == [901, 902]
+    assert new_records[0]["status"] == "verified_match"
+    assert new_verifications == [{"contract_id": 901, "source_url": "https://court.example/opinion"}]
+    assert unresolved == [7]
+    assert records[0]["contract_id"] == 5
+
+
+def test_remap_refuses_to_drop_a_verified_contract():
+    conn = FakeConn({("cuad", "ALPHA-SUPPLY"): 901})
+    with pytest.raises(ValueError, match=r"verified contracts not found by external_id: \[6\]"):
+        remap_by_external_id(conn, IDENTITIES, [{"contract_id": 5}, {"contract_id": 6}],
+                             [{"contract_id": 6, "source_url": "https://court.example/opinion"}])
+
+
+def test_remap_rejects_a_contract_the_package_never_identified():
+    with pytest.raises(ValueError, match="contract 99 has no entry"):
+        remap_by_external_id(FakeConn({}), IDENTITIES, [{"contract_id": 99}], [])
+
+
+def test_searched_contracts_become_partial_history_and_blocked_or_known_ones_do_not(db):
+    ids = {s: setup_contract(db, f"hist-{s}") for s in ("candidate_match", "no_public_match_found", "access_blocked", "known")}
+    db.execute("UPDATE contract SET history_known = 'unknown' WHERE id = ANY(%s)", (list(ids.values()),))
+    db.execute("UPDATE contract SET history_known = 'yes' WHERE id = %s", (ids["known"],))
+    records = []
+    for status, cid in ids.items():
+        r = observation(cid, "no_public_match_found" if status == "known" else status)
+        r["cases"] = []
+        records.append(r)
+    counts = ingest(db, records, [], "hist-test")
+    history = dict(db.execute("SELECT id, history_known FROM contract WHERE id = ANY(%s)", (list(ids.values()),)).fetchall())
+    assert history[ids["candidate_match"]] == "partial" and history[ids["no_public_match_found"]] == "partial"
+    assert history[ids["access_blocked"]] == "unknown"  # a blocked search observed nothing
+    assert history[ids["known"]] == "yes"  # never downgraded
+    assert counts["history_partial"] == 2
+    assert ingest(db, records, [], "hist-test")["history_partial"] == 0  # idempotent

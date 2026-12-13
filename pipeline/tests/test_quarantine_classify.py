@@ -1,6 +1,8 @@
 """Fail-closed sub-corpus classification: quarantined markers (ContractNLI, PrivacyQA) always win over CUAD/MAUD."""
 from __future__ import annotations
 
+import pytest
+
 from pipeline import config
 from pipeline.ingest.sources.legalbench_rag import (
     CLEAN_SUBCORPORA,
@@ -117,6 +119,7 @@ def _quarantine_dir():
     return config.DATA_DIR / "quarantine" / "contractnli"
 
 
+@pytest.mark.local_data  # needs gitignored data/quarantine; CI runners never have it
 def test_every_file_in_quarantine_contractnli_is_classified_quarantined():
     qdir = _quarantine_dir()
     assert qdir.is_dir(), f"quarantine directory missing: {qdir} (the test requires it; it is not skipped)"
@@ -131,6 +134,7 @@ def test_every_file_in_quarantine_contractnli_is_classified_quarantined():
     assert not unclassified, f"{len(unclassified)} quarantined file(s) not classified as quarantined: {unclassified[:20]}"
 
 
+@pytest.mark.local_data  # needs gitignored data/raw/legalbench_rag; CI runners never have it
 def test_no_raw_legalbench_corpus_file_is_classified_quarantined():
     corpus = config.RAW_DIR / "legalbench_rag" / "corpus"
     assert corpus.is_dir(), f"raw LegalBench-RAG corpus directory missing: {corpus} (the test requires it; it is not skipped)"

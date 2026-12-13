@@ -50,7 +50,7 @@ tier_unit() {
   require_python
   local out status=0
   out="$(mktemp)"
-  "$PYTHON_BIN" -m pytest -q -m "not postgres and not accounting and not legacy_local and not live" 2>&1 | tee "$out" || status=$?
+  "$PYTHON_BIN" -m pytest -q -m "not postgres and not accounting and not legacy_local and not live and not local_data" 2>&1 | tee "$out" || status=$?
   if [[ $status -ne 0 ]]; then
     rm -f "$out"
     echo "error: unit tier failed (pytest exit $status)" >&2

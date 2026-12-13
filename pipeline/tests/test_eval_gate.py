@@ -7,6 +7,7 @@ import pytest
 
 from pipeline.eval import gate
 from pipeline.eval.common import ROOT, clauses, digest, read_json, read_jsonl
+from pipeline.link.clause_gold import load_clause_gold, score_clause_links
 
 SPLITS = read_json(gate.EVIDENCE / "splits.json")
 CASES, _ = gate.select(ROOT, SPLITS["ids"]["dev-fast"])
@@ -14,6 +15,9 @@ GOLD = read_jsonl(gate.EVIDENCE / "dev-fast-gold.jsonl")
 TEXT = {c["id"]: c["text"] for c in CASES}
 PASS = {str(n): {"status": "pass"} for n in gate.EXTERNAL}
 OK = {"status": "pass"}
+# identical baseline and candidate clause counts: rule 15 passes without any clause-level change
+CLAUSE_GOLD = load_clause_gold()
+CLAUSE = {side: score_clause_links(CLAUSE_GOLD, []) for side in ("baseline", "candidate")}
 
 
 def prediction(gold_row, flag_everything=False):
@@ -36,7 +40,8 @@ DEGRADED = [{**p, "findings": []} if i % 3 == 0 else p for i, p in enumerate(PER
 
 
 def failed(base, cand, **kw):
-    result = gate.judge(CASES, GOLD, base, cand, rule_version="x", **{"external": PASS, "freeze": OK, **kw})
+    result = gate.judge(CASES, GOLD, base, cand, rule_version="x",
+                        **{"external": PASS, "freeze": OK, "clause_gold": CLAUSE, **kw})
     return result["pass"], {int(n) for n, r in result["rules"].items() if r["status"] == "fail"}
 
 
@@ -59,10 +64,18 @@ def test_small_rise_fails_rule_2_and_noise_raises_the_bar():
 
 
 def test_missing_external_check_or_freeze_fails():
-    result = gate.judge(CASES, GOLD, DEGRADED, PERFECT, rule_version="x",
+    result = gate.judge(CASES, GOLD, DEGRADED, PERFECT, rule_version="x", clause_gold=CLAUSE,
                         external={**PASS, "13": {"status": "not applicable"}, "8": None})
     assert {n for n, r in result["rules"].items() if r["status"] == "fail"} == {"8", "14"}
     assert 9 in failed(DEGRADED, PERFECT, external={**PASS, "9": {"status": "not applicable"}})[1]
+
+
+def test_judge_without_clause_counts_fails_rule_15():
+    result = gate.judge(CASES, GOLD, PERFECT, PERFECT, rule_version="x", external=PASS, freeze=OK, clause_gold=None)
+    assert result["pass"] is False
+    assert result["rules"]["15"]["status"] == "fail"
+    assert result["rules"]["15"]["reason"] == "no clause-level counts given"
+    assert failed(PERFECT, PERFECT, clause_gold=None) == (False, {1, 2, 15})
 
 
 def test_regression_list_needs_a_dev_run_and_exact_cases():
@@ -132,12 +145,14 @@ def test_judge_command_end_to_end(tmp_path, monkeypatch, capsys):
     (tmp_path / "splits.json").write_text(json.dumps({**SPLITS, "ids": {**SPLITS["ids"], "val": SPLITS["ids"]["dev-fast"]}}))
     (tmp_path / "dev-fast-gold.jsonl").write_bytes((gate.EVIDENCE / "dev-fast-gold.jsonl").read_bytes())
     (tmp_path / "external.json").write_text(json.dumps(PASS))
+    (tmp_path / "clause.json").write_text(json.dumps(CLAUSE))
     for name, rows in (("base", DEGRADED), ("cand", PERFECT)):
         (tmp_path / f"{name}.jsonl").write_text("".join(json.dumps({**r, **stamp}) + chr(10) for r in rows))
     monkeypatch.setattr(sys, "argv", ["gate", "judge", "--evidence", str(tmp_path), "--baseline-commit", "HEAD",
                                       "--candidate-commit", "HEAD", "--baseline-predictions", str(tmp_path / "base.jsonl"),
                                       "--candidate-predictions", str(tmp_path / "cand.jsonl"),
                                       "--external", str(tmp_path / "external.json"), "--output", str(tmp_path / "gate.json"),
+                                      "--clause-counts", str(tmp_path / "clause.json"),
                                       "--cache", str(tmp_path), "--holdout-access-rows", "0"])
     assert gate.main() == 0 and json.loads(capsys.readouterr().out) == {"pass": True, "failed": []}
     assert read_json(tmp_path / "gate.json")["rules"]["14"]["status"] == "pass"

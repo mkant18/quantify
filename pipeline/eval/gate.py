@@ -4,7 +4,7 @@ Plan: docs/superpowers/specs/2026-12-04-recursive-improvement-plan.md, sections 
   python -m pipeline.eval.gate cut      writes splits.json and dev-fast-gold.jsonl (once)
   python -m pipeline.eval.gate judge    writes gate.json; exit 0 only if every rule passes
 Rules 8 to 13 are commands the gate runner runs itself; their results come in through --external.
-Rule 15 compares clause-level gold counts (pipeline/link/clause_gold.py); "not applicable" when no counts are given.
+Rule 15 compares clause-level gold counts (pipeline/link/clause_gold.py); it fails when no counts are given.
 """
 from __future__ import annotations
 
@@ -125,7 +125,9 @@ def judge(cases, gold, base_preds, cand_preds, *, rule_version, rule_hash=None, 
         fine = got.get("status") == "pass" or (n in (12, 13) and got.get("status") == "not applicable")
         out[str(n)] = {"check": what, **got, "status": got["status"] if fine else "fail"}
     out["14"] = freeze or {"status": "fail", "reason": "freeze checks not run"}
-    out["15"] = clause_rule(clause_gold, t)
+    # rule 15 is never "not applicable": without counts the candidate cannot be shown to keep its clause matches
+    out["15"] = (clause_rule(clause_gold, t) if clause_gold is not None
+                 else {"status": "fail", "reason": "no clause-level counts given"})
     return {"pass": all(r["status"] != "fail" for r in out.values()), "cases": len(cases), "thresholds": t, "rules": out}
 
 
@@ -211,7 +213,7 @@ def main() -> int:
     ap.add_argument("--dev-predictions", type=Path, help="candidate run on dev-fast, for rule 7")
     ap.add_argument("--thresholds", type=Path)
     ap.add_argument("--external", type=Path)
-    ap.add_argument("--clause-counts", type=Path, help='JSON {"baseline": counts, "candidate": counts} for rule 15')
+    ap.add_argument("--clause-counts", type=Path, help='JSON {"baseline": counts, "candidate": counts} for rule 15; required, judge fails rule 15 without it')
     ap.add_argument("--holdout-access-rows", type=int, help="rows in holdout-access.jsonl when the campaign began")
     ap.add_argument("--profile", choices=PROFILES, default="narrow", help="narrow: detector-only; system: infrastructure PR")
     ap.add_argument("--cache", type=Path, help="campaign cache directory holding holdout-access.jsonl")

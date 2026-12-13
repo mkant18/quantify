@@ -17,7 +17,7 @@ from typing import Any, Callable
 
 from pipeline import config
 
-UNIT_MARKER_EXPR = "not postgres and not accounting and not legacy_local and not live"
+UNIT_MARKER_EXPR = "not postgres and not accounting and not legacy_local and not live and not local_data"
 REQUIRED_INVARIANTS = tuple(f"I{n}_" for n in range(1, 10))
 MIN_SELF_TEST_CORRECT = 11
 MIN_SELF_TEST_TOTAL = 12

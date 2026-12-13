@@ -473,9 +473,10 @@ def write(conn, plan: dict) -> dict:
            [(s["id"], s["kind"], s["ref"], s["retrieved_at"], s["licence"], s["reliability"]) for s in plan["sources"]])
     inserted["source"] = len(plan["sources"])
 
-    insert("""INSERT INTO contract (id, source_id, external_id, title, history_known, is_corpus)
-              VALUES (%s,%s,%s,%s,'unknown',%s)""",
-           [(c["id"], c["source_id"], c["external_id"], c["title"], c["is_corpus"]) for c in plan["contracts"]])
+    insert("""INSERT INTO contract (id, source_id, external_id, title, history_known, is_corpus, contract_origin)
+              VALUES (%s,%s,%s,%s,'unknown',%s,%s)""",
+           [(c["id"], c["source_id"], c["external_id"], c["title"], c["is_corpus"],
+             "clause_corpus" if c["is_corpus"] else "full_contract") for c in plan["contracts"]])
     inserted["contract"] = len(plan["contracts"])
 
     insert("""INSERT INTO clause_instance (id, contract_id, position, heading, text, text_hash, span_start, span_end,

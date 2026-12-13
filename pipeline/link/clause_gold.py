@@ -93,7 +93,8 @@ def score_clause_links(gold: dict, predictions: list[dict]) -> dict:
     for p in predictions:
         if p.get("channel") not in CHANNELS:
             raise ValueError(f"unknown channel: {p.get('channel')!r}")
-        key = (p["channel"], p["litigation"], p["clause_id"])
+        # actual predictions carry no clause id, so the contract is what tells two predictions apart
+        key = (p["channel"], p["litigation"], p["clause_id"], p.get("contract_id") if p["channel"] == "actual" else None)
         if key in seen:
             continue  # the same pair predicted twice is one prediction
         seen.add(key)

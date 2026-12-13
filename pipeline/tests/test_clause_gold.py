@@ -83,3 +83,14 @@ def test_gate_rule_15():
     assert judge(good[:4]) == "fail"  # lost a confirmed match
     assert judge(good + [_pred(GOLD["analogy_positive"][5])]) == "pass"
     assert judge(good[:4], {**t, "clause_confirmed_drop": 1}) == "pass"
+
+
+def test_two_actual_predictions_in_one_litigation_are_order_independent():
+    # clause_id is None for every actual prediction, so the contract must be part of the de-dup key
+    row = GOLD["contract_links"][0]
+    wrong = {"channel": "actual", "litigation": row["litigation"], "clause_id": None, "contract_id": 999999}
+    right = {"channel": "actual", "litigation": row["litigation"], "clause_id": None, "contract_id": row["contract_id"]}
+    forward = score_clause_links(GOLD, [wrong, right])["actual"]
+    backward = score_clause_links(GOLD, [right, wrong])["actual"]
+    assert forward == backward
+    assert (forward["contract_consistent"], forward["contract_inconsistent"]) == (1, 1)

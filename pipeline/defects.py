@@ -12,12 +12,12 @@ from pipeline import symbolic_verifiers, trace
 from pipeline.eval.common import ROOT, clauses, digest, input_hash, read_json
 from pipeline.symbolic_verifiers import sanitize_untrusted_text, verify_evidence_offsets
 
-PROMPT_VERSION = "defects-2.2"  # 2.2: Phase 0 regression fixes (reason prompt, dedupe cycles/margin, select contrast, chunked resample)
+PROMPT_VERSION = "defects-2.3"  # 2.2: Phase 0 fixes; 2.3: 2-cycle holder = later clause, main's full select contrast kept
 THRESHOLD = 0.5
 # Per-stage cut-offs (iteration 03 tunes these jointly; 0.5 everywhere reproduces iteration 02).
 CUTS = {"gate": 0.5, "not_applicable": 0.5, "defect": 0.5, "reason": 0.5, "location": 0.5, "support": 0.5, "select": 0.5}
 # A chain copy is kept next to its holder only when the copy is stronger by MORE than this (it was 0.0: any deficit, even
-# 0.01, kept both and left a same-rule duplicate false positive). Two-clause cycles ignore it: the stronger clause wins.
+# 0.01, kept both and left a same-rule duplicate false positive). Two-clause cycles ignore it: the later clause wins.
 DEDUPE_STRENGTH_MARGIN = 0.15
 DEDUPE = True  # drop a rule's finding whose evidence answer points at another clause where the same rule is reported
 SEVERAL = "several_distinct"
@@ -351,12 +351,11 @@ def assert_sound(findings: list[dict], asked: set[tuple[str, str]], rules: list[
 
 
 def schema_contrast(rule: dict) -> str:
-    """A rule's contrast: the option description used in every comparative question (INV-9: schema only).
-
-    Restored to the b129dbd form '<title>: <applicability>'. Appending the basis tag and the defect mechanism made every
-    sibling option read as a near-complete defect statement, so the comparison stopped discriminating by when each rule
-    applies and over-selected the rule whose mechanism text overlapped the clause (RESTRICTION_EXCEPTION_CONFLICT, COC_TRIGGER)."""
-    return f"{rule['title']}: {rule.get('applicability', '')}"
+    """A rule's full schema contrast: the option description used in every comparative question (INV-9: schema only).
+    Phase 0 (defects-2.3) kept main's full form: the short b129dbd '<title>: <applicability>' form was measured on dev-fast
+    to flip COC_REORG/COC_TRIGGER consolidation picks away from gold (docs/evidence/2026-12-12-phase0/diagnosis.md)."""
+    return (f"{rule['title']} ({rule.get('basis', '')}): applies when {rule.get('applicability', '')}; "
+            f"defect mechanism: {rule.get('reason', '')}")
 
 
 def compile_defect_prompt(rule: dict, part: dict) -> str:
@@ -711,7 +710,7 @@ class DefectDetector:
         copy before the final holder is dropped.
 
         A two-clause cycle (A -> B and B -> A) is the same defect seen from both sides; it collapses to ONE canonical
-        holder: the stronger clause, and on an exact tie (or without `strength`) the later clause, since the later
+        holder: the later clause, whatever the strengths, since the later
         clause is the operative exception/override. A chain that runs into a two-clause cycle resolves to that winner.
         Longer cycles and a hop to an unreported clause drop nothing.
 
@@ -725,10 +724,10 @@ class DefectDetector:
             return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", str(c))]
 
         def stronger(r, x, y):
-            """The canonical holder of a two-clause cycle: higher strength, then the later clause."""
-            def rank(c):
-                return (strength.get((r, c), 0.0) if strength is not None else 0.0, clause_order(c))
-            return x if rank(x) > rank(y) else y
+            """The canonical holder of a two-clause cycle: the later clause (the operative exception/override). Strength is
+            deliberately ignored here: on dev-fast the later clause was the gold anchor in 25/25 one-gold cycles, the
+            stronger clause in 7/25 (docs/evidence/2026-12-12-phase0/diagnosis.md)."""
+            return x if clause_order(x) > clause_order(y) else y
 
         def holder(r, a):
             """The reported clause that finally holds rule r's defect when started from a, or None."""

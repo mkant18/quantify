@@ -26,11 +26,12 @@ def test_two_clause_cycle_with_c2_marginally_stronger_collapses_to_c2():
     assert raw[-1]["dropped"][0]["status"] == "present"  # pre-mutation snapshot
 
 
-def test_two_clause_cycle_is_order_independent_and_the_stronger_clause_wins():
+def test_two_clause_cycle_is_order_independent_and_the_later_clause_wins_even_when_weaker():
+    # defects-2.3: the later (operative) clause holds a 2-cycle regardless of strength (diagnosis.md, dev-fast 25/25).
     for order in (("c1", "c2"), ("c2", "c1")):
         findings = [present(c) for c in order]
         DefectDetector.dedupe(findings, [], {(R, "c1"): "c2", (R, "c2"): "c1"}, {(R, "c1"): .83, (R, "c2"): .82})
-        assert status(findings) == {"c1": "present", "c2": "absent"}, order
+        assert status(findings) == {"c1": "absent", "c2": "present"}, order
 
 
 def test_exact_tie_in_a_cycle_keeps_the_later_clause_deterministically():

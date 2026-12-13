@@ -71,9 +71,9 @@ def test_reason_question_requires_independent_verification_not_a_rubber_stamp(tm
     assert questions[0]["criteria"]["rule_reason"] == REASON
 
 
-def test_select_rules_contrast_is_the_title_and_applicability_pair(tmp_path):
-    """b129dbd offered each rule as '<title>: <applicability>'. The comparative question must discriminate by when each
-    rule applies; the long defect-mechanism text and the basis tag (which blur sibling rules together) are not offered."""
+def test_select_rules_contrast_is_the_full_schema(tmp_path):
+    """defects-2.3 keeps main's full contrast (title, basis, applicability, mechanism): the short b129dbd form was measured
+    on dev-fast to flip COC_REORG/COC_TRIGGER consolidation picks away from gold (docs/evidence/2026-12-12-phase0)."""
     r1 = _rule("SYNTH_R1", title="TITLE_R1", applicability="APPLIC_R1", reason="REASON_R1", basis="drafting")
     r2 = _rule("SYNTH_R2", title="TITLE_R2", applicability="APPLIC_R2", reason="REASON_R2")
     client = Recorder()
@@ -82,13 +82,14 @@ def test_select_rules_contrast_is_the_title_and_applicability_pair(tmp_path):
                            "evidence_kind": "clause", "reason_code": rid, "reason": "x"}
     detector.select_rules({}, [present("SYNTH_R1"), present("SYNTH_R2")], [], {("SYNTH_R1", "c1"): .9, ("SYNTH_R2", "c1"): .9})
     (question,) = [q for _, q in client.asked if set(q.get("criteria", ())) == {"SYNTH_R1", "SYNTH_R2", SEVERAL}]
-    assert question["criteria"]["SYNTH_R1"] == "TITLE_R1: APPLIC_R1"
-    assert question["criteria"]["SYNTH_R2"] == "TITLE_R2: APPLIC_R2"
-    assert "REASON_R" not in json.dumps(question["criteria"])
+    for rid, n in (("SYNTH_R1", "1"), ("SYNTH_R2", "2")):
+        assert all(s in question["criteria"][rid] for s in (f"TITLE_R{n}", f"APPLIC_R{n}", f"REASON_R{n}")), question["criteria"]
+    assert "drafting" in question["criteria"]["SYNTH_R1"]
 
 
 def test_contrast_is_schema_only_no_rule_id_lookup():
     """INV-9: the contrast is a pure function of schema fields; renaming the rule id changes nothing."""
     a = _rule("ANY_ID_ONE", title="T", applicability="A", reason="R")
     b = {**a, "id": "TOTALLY_DIFFERENT_ID"}
-    assert D.schema_contrast(a) == D.schema_contrast(b) == "T: A"
+    assert D.schema_contrast(a) == D.schema_contrast(b)
+    assert "ANY_ID_ONE" not in D.schema_contrast(a)

@@ -340,7 +340,10 @@ def test_schema_contrastive_select_rules(tmp_path):
     criteria = select_questions[0]["criteria"]
     for schema in (r1, r2):
         description = criteria[schema["id"]]
-        assert description == f"{schema['title']}: {schema['applicability']}"  # Phase 0: restored b129dbd contrast
+        assert schema["title"] in description
+        assert schema["basis"] in description
+        assert schema["applicability"] in description
+        assert schema["reason"] in description
 
 
 # ---------------------------------------------------------------------------
@@ -455,7 +458,10 @@ def test_consolidate_doc_siblings(tmp_path, pick, loser_present):
     descriptions = comparative[0]["criteria"]
     for rule_id in ("SYNTH_C1", "SYNTH_C2"):
         schema = next(r for r in rules if r["id"] == rule_id)
-        assert descriptions[rule_id] == f"{schema['title']}: {schema['applicability']}"  # Phase 0: restored contrast
+        assert schema["title"] in descriptions[rule_id]
+        assert schema["basis"] in descriptions[rule_id]
+        assert schema["applicability"] in descriptions[rule_id]
+        assert schema["reason"] in descriptions[rule_id]
 
     assert (by_key[("SYNTH_C2", "c2")]["status"] == "present")
     assert (by_key[("SYNTH_C1", "c1")]["status"] == "present") is loser_present

@@ -20,8 +20,53 @@ from dataclasses import dataclass
 
 from pipeline.ingest.loaders.common import text_hash, upsert_clauses, upsert_contract, upsert_source
 
-# Double-quoted or smart-quoted verbatim contract passages (50..1800 chars)
-QUOTE_RE = re.compile(r'(?:"([^"\x00]{50,1800})"|“([^”\x00]{50,1800})”)')
+# Smart-quoted verbatim contract passages (50..1800 chars). Directional, so a regex pair is safe.
+SMART_QUOTE_RE = re.compile(r"“([^“”\x00]{50,1800})”")
+# Straight quotes are NOT directional: a naive `"..."` regex pairs the CLOSING quote of one quotation
+# with the OPENING quote of the next, capturing the narrative between them as a "clause".
+# Straight quotes are therefore paired by flanking context (see _straight_quote_spans).
+QUOTE_MIN, QUOTE_MAX = 50, 1800
+_OPEN_PREV = frozenset("([{<-\u2013\u2014:;,/=")
+_CLOSE_NEXT = frozenset(".,;:!?)]}>-\u2013\u2014/")
+
+
+def _straight_quote_spans(text: str) -> list[tuple[int, int]]:
+    """Return (start, end) content spans of properly paired straight-quoted passages.
+
+    A quote char is an opener when preceded by start/whitespace/opening punctuation and followed by a
+    non-space char; a closer when preceded by a non-space char and followed by end/whitespace/closing
+    punctuation. Chars that are neither (mid-word, spaced both sides, inch marks) are ignored. A closer
+    with no open quote is ignored; a second opener restarts the pairing (the earlier one is unmatched),
+    so mispairing across quotations cannot happen.
+    """
+    spans: list[tuple[int, int]] = []
+    open_at: int | None = None
+    n = len(text)
+    for i, ch in enumerate(text):
+        if ch != '"':
+            continue
+        prev = text[i - 1] if i > 0 else " "
+        nxt = text[i + 1] if i + 1 < n else " "
+        is_open = (prev.isspace() or prev in _OPEN_PREV) and not nxt.isspace()
+        is_close = not prev.isspace() and (nxt.isspace() or nxt in _CLOSE_NEXT)
+        if is_open and is_close:
+            # e.g. `("` ... `")`: decide by state
+            is_open, is_close = (open_at is None), (open_at is not None)
+        if is_open:
+            open_at = i + 1
+        elif is_close and open_at is not None:
+            body = text[open_at:i]
+            if QUOTE_MIN <= len(body) <= QUOTE_MAX and "\x00" not in body and body == body.strip():
+                spans.append((open_at, i))
+            open_at = None
+    return spans
+
+
+def _quote_spans(text: str) -> list[tuple[int, int]]:
+    spans = _straight_quote_spans(text)
+    spans.extend((m.start(1), m.end(1)) for m in SMART_QUOTE_RE.finditer(text))
+    spans.sort()
+    return spans
 
 # Contract-context signal near a quote (within 260 chars before or inside the quote)
 CONTEXT_RE = re.compile(
@@ -87,11 +132,9 @@ def extract_verbatim_clauses(decision_text: str, *, max_per_dispute: int = 4) ->
         return []
     found: list[ExtractedClause] = []
     seen_hashes: set[str] = set()
-    for m in QUOTE_RE.finditer(decision_text):
-        grp = 1 if m.group(1) is not None else 2
-        start, end = m.start(grp), m.end(grp)
+    for start, end in _quote_spans(decision_text):
         quote = decision_text[start:end]
-        if not quote.strip():
+        if not quote.strip() or '"' in quote:
             continue
         # Verify exact round-trip invariant
         assert decision_text[start:end] == quote

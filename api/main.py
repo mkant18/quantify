@@ -1,4 +1,5 @@
 """Quantify demo API. Starts without a DB (in-memory SYNTHETIC seed); uses Postgres when DATABASE_URL connects."""
+import contextlib
 import functools
 import hashlib
 import hmac
@@ -24,12 +25,18 @@ from starlette.concurrency import run_in_threadpool
 from pipeline import config, spend, trace
 from pipeline.defects import DefectDetector, DefectInput
 
-from . import plain, review_orchestrator
+from . import feedback, plain, review_orchestrator
 from .repo import (AnalyzeAdmissionError, ModelUnavailable, _format_flag, _reference_result, failure_reason, get_repo,
                    meaningful_segment, openrouter_embed_model)
 
 _extra_origins = [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()]
-app = FastAPI(title="Quantify demo API")
+@contextlib.asynccontextmanager
+async def _lifespan(_app):
+    logging.getLogger("uvicorn.error").info(feedback.STARTUP_LINE)  # one visible line in the server console
+    yield
+
+
+app = FastAPI(title="Quantify demo API", description=feedback.DESCRIPTION, lifespan=_lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "https://localhost:3000", *_extra_origins],
@@ -192,6 +199,12 @@ def _db_health(r) -> dict:
     return out
 
 
+@app.get("/feedback")
+def beta_feedback():
+    """Where beta testers report problems (public pointer; nothing is collected here)."""
+    return feedback.feedback_info()
+
+
 @app.get("/health")
 def health():
     from pipeline.link import patterns
@@ -213,7 +226,8 @@ def health():
                                "rerank_model": "cohere/rerank-5-fast"},
                 "typesafe": {"configured": bool(config.key("TYPESAFE_API_KEY")), "model": os.getenv("JEV_MODEL", "jev-1.14.0")}},
             "db": _db_health(r),
-            "spend": spend.budget_headroom(getattr(r, "spend_ledger", None))}
+            "spend": spend.budget_headroom(getattr(r, "spend_ledger", None)),
+            "feedback": feedback.feedback_info()}
 
 
 _CANARY = "In no event shall either party's aggregate liability exceed the fees paid in the twelve months preceding the claim."

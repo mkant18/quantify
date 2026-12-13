@@ -1,0 +1,98 @@
+name: Beta tester report
+description: Something broke, looked wrong, or confused you? Say it in your own words. Your AI assistant can help you fill this in.
+title: "[Beta] "
+labels: ["beta-tester"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for testing Quantify. You do not need to be technical. Plain words are the best words.
+
+        **New to this?** Ask your AI assistant to walk you through it: [how it works](https://github.com/mkant18/quantify/blob/main/beta-testers/README.md).
+
+        **Before you post, please check:** this page is public. Do not paste passwords, API keys, or anything private. Quantify reviews contracts, so **do not paste real or confidential contract text**. Use a made-up sentence or a public example instead.
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened
+      description: In your own words. If you saw an error message, copy it here exactly.
+      placeholder: "I uploaded a contract and the page went blank after about 10 seconds."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected to happen
+      placeholder: "I expected a list of flagged clauses."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps, from the very start
+      description: What did you click or type, in order? It is fine to say "I don't remember" for some steps.
+      placeholder: |
+        1. Opened the web app
+        2. Clicked "Review Workbench"
+        3. Pasted a clause
+        4. Clicked Analyze
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did this happen
+      options:
+        - Web app (the browser screens)
+        - Word add-in
+        - The API / developer endpoints
+        - Installing or starting the program
+        - Documentation or instructions
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: How bad was it
+      options:
+        - I was completely stuck
+        - It gave a wrong or confusing result
+        - It worked, but it was annoying
+        - Just a suggestion
+    validations:
+      required: true
+  - type: dropdown
+    id: how_often
+    attributes:
+      label: How often does it happen
+      options:
+        - Every time
+        - Sometimes
+        - Only once so far
+        - Not sure
+  - type: textarea
+    id: environment
+    attributes:
+      label: Your setup
+      description: Computer (Windows, Mac, Linux), browser, and how you started the program. Your AI assistant can help find this. "Not provided" is fine.
+      placeholder: "Windows 11, Chrome, started with the demo script"
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Anything else that helps
+      description: Exact error text, what a screenshot shows (describe it in words), or anything you tried. Do not include private information.
+  - type: textarea
+    id: assistant_notes
+    attributes:
+      label: Notes from your AI assistant (optional)
+      description: If your assistant has a theory about the cause, it goes here, not above. The sections above should only say what you saw.
+  - type: checkboxes
+    id: human_check
+    attributes:
+      label: Before posting
+      options:
+        - label: I read this report myself and it says what I mean.
+          required: true
+        - label: It contains no passwords, API keys, or private contract text.
+          required: true

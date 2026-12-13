@@ -3,6 +3,7 @@
 // Wording Explorer / Graph / Review Queue tabs, Firm Beta & Graph, How to use this) is collapsed into these.
 import { BrowserRouter, NavLink, Navigate, Route, Routes } from 'react-router-dom'
 import { Corpus } from './components/Corpus'
+import { ReportProblem } from './components/ReportProblem'
 import { SystemStatus } from './components/SystemStatus'
 import { Workbench } from './components/Workbench'
 
@@ -34,6 +35,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
+      <ReportProblem />
     </BrowserRouter>
   )
 }

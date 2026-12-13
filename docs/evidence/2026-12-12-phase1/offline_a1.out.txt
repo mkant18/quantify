@@ -1,0 +1,19 @@
+gold total 135 TP instances main 184 v23 180
+lost (weighted by main-found prob) per two v23 passes ->divide by 2 for per pass
+reason_unsubstantiated 2.5
+location_ungrounded 1.25
+prune_family 0.5
+
+reason_unsubstantiated COC_TRANSITION 2.0
+location_ungrounded PAYMENT_DUE_CONFLICT 0.5
+prune_family COC_NOTICE 0.5
+reason_unsubstantiated TERM_CURE_CONFLICT 0.5
+location_ungrounded CONF_IP_SURVIVAL_CONFLICT 0.5
+location_ungrounded TERM_CURE_CONFLICT 0.25
+gained per pass 2.25
+A-1023 ('COC_TRANSITION', 'c1') v1 2 {'stage': 'reason_unsubstantiated', 'q': 'q2', 'p_assess': 0.77, 'noul': 0.89, 'loc': 'c1', 'loc_choice': 'c1', 'p_loc': 0.82, 'sup': None, 'p_reason': 0.29}
+A-1023 ('COC_TRANSITION', 'c1') v2 2 {'stage': 'reason_unsubstantiated', 'q': 'q2', 'p_assess': 0.74, 'noul': 0.9, 'loc': 'c1', 'loc_choice': 'c1', 'p_loc': 0.81, 'sup': None, 'p_reason': 0.3}
+A-h11T-026 ('COC_TRANSITION', 'c1') v1 2 {'stage': 'reason_unsubstantiated', 'q': 'q2', 'p_assess': 0.91, 'noul': 0.94, 'loc': 'c1', 'loc_choice': 'c1', 'p_loc': 0.65, 'sup': None, 'p_reason': 0.26}
+A-h11T-026 ('COC_TRANSITION', 'c1') v2 2 {'stage': 'reason_unsubstantiated', 'q': 'q2', 'p_assess': 0.9, 'noul': 0.94, 'loc': 'c1', 'loc_choice': 'c1', 'p_loc': 0.67, 'sup': None, 'p_reason': 0.31}
+B-0285 ('TERM_CURE_CONFLICT', 'c2') v1 1 {'stage': 'reason_unsubstantiated', 'q': 'q17', 'p_assess': 0.81, 'noul': 0.85, 'loc': 'c2', 'loc_choice': 'c2', 'p_loc': 0.62, 'sup': 'c1', 'p_reason': 0.41}
+B-0285 ('TERM_CURE_CONFLICT', 'c2') v2 1 {'stage': 'reason_unsubstantiated', 'q': 'q17', 'p_assess': 0.77, 'noul': 0.83, 'loc': 'c2', 'loc_choice': 'c2', 'p_loc': 0.66, 'sup': 'c1', 'p_reason': 0.47}

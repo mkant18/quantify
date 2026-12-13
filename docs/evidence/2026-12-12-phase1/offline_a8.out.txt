@@ -1,0 +1,19 @@
+main1 A-4043 ('CONF_IP_RIGHTS_MISMATCH', 'c1') probe {'assessable': 0.43, 'insufficient_context': 0.15, 'not_applicable': 0.42}
+main1 A-4046 ('CONF_IP_SURVIVAL_CONFLICT', 'c1') absent {'assessable': 0.31, 'insufficient_context': 0.25, 'not_applicable': 0.44}
+main1 A-h07T-046 ('WARRANTY_REMEDY_CONFLICT', 'c1') absent {'assessable': 0.19, 'insufficient_context': 0.42, 'not_applicable': 0.39}
+main1 B-0324 ('RESTRICTION_EXCEPTION_CONFLICT', 'c2') probe {'assessable': 0.49, 'insufficient_context': 0.03, 'not_applicable': 0.48}
+main1 [(('clean', 'absent'), 2), (('clean', 'probe'), 2), (('faulty', 'probe'), 1), (('insufficient_context', 'insufficient_context'), 9), (('nonfocal', 'absent'), 75), (('nonfocal', 'insufficient_context'), 111), (('nonfocal', 'probe'), 55)]
+main2 A-4043 ('CONF_IP_RIGHTS_MISMATCH', 'c1') probe {'assessable': 0.46, 'insufficient_context': 0.15, 'not_applicable': 0.4}
+main2 A-4046 ('CONF_IP_SURVIVAL_CONFLICT', 'c1') absent {'assessable': 0.32, 'insufficient_context': 0.26, 'not_applicable': 0.43}
+main2 A-h07T-046 ('WARRANTY_REMEDY_CONFLICT', 'c1') absent {'assessable': 0.23, 'insufficient_context': 0.36, 'not_applicable': 0.41}
+main2 B-0324 ('RESTRICTION_EXCEPTION_CONFLICT', 'c2') probe {'assessable': 0.49, 'insufficient_context': 0.03, 'not_applicable': 0.48}
+main2 [(('clean', 'absent'), 2), (('clean', 'probe'), 2), (('faulty', 'probe'), 1), (('insufficient_context', 'insufficient_context'), 10), (('nonfocal', 'absent'), 80), (('nonfocal', 'insufficient_context'), 104), (('nonfocal', 'probe'), 43)]
+v1 A-4043 ('CONF_IP_RIGHTS_MISMATCH', 'c1') probe {'assessable': 0.44, 'insufficient_context': 0.14, 'not_applicable': 0.42}
+v1 A-4046 ('CONF_IP_SURVIVAL_CONFLICT', 'c1') absent {'assessable': 0.32, 'insufficient_context': 0.25, 'not_applicable': 0.44}
+v1 A-h07T-046 ('WARRANTY_REMEDY_CONFLICT', 'c1') absent {'assessable': 0.19, 'insufficient_context': 0.42, 'not_applicable': 0.39}
+v1 [(('clean', 'absent'), 2), (('clean', 'probe'), 1), (('faulty', 'probe'), 1), (('insufficient_context', 'insufficient_context'), 10), (('nonfocal', 'absent'), 83), (('nonfocal', 'insufficient_context'), 104), (('nonfocal', 'probe'), 51)]
+v2 A-4043 ('CONF_IP_RIGHTS_MISMATCH', 'c1') probe {'assessable': 0.48, 'insufficient_context': 0.14, 'not_applicable': 0.38}
+v2 A-4046 ('CONF_IP_SURVIVAL_CONFLICT', 'c1') absent {'assessable': 0.35, 'insufficient_context': 0.25, 'not_applicable': 0.4}
+v2 A-h07T-046 ('WARRANTY_REMEDY_CONFLICT', 'c1') absent {'assessable': 0.23, 'insufficient_context': 0.41, 'not_applicable': 0.36}
+v2 B-0324 ('RESTRICTION_EXCEPTION_CONFLICT', 'c2') absent {'assessable': 0.48, 'insufficient_context': 0.03, 'not_applicable': 0.49}
+v2 [(('clean', 'absent'), 3), (('clean', 'probe'), 1), (('faulty', 'probe'), 1), (('insufficient_context', 'insufficient_context'), 10), (('nonfocal', 'absent'), 73), (('nonfocal', 'insufficient_context'), 110), (('nonfocal', 'probe'), 53)]

@@ -96,7 +96,11 @@ def test_pooled_probability_must_still_clear_the_threshold(registry):
     gate_answer = result["raw"][0]["answers"]["q0"]
     assert gate_answer["choice"] == "not_applicable"
     assert gate_answer["probabilities"]["not_applicable"] == pytest.approx(.4)
-    assert result["findings"][0]["status"] == "insufficient_context"
+    # The pooled gate still does not clear the cut (stage decision stays insufficient_context), but defects-2.4 abstention
+    # calibration refuses to turn a fragmented gate (IC mass .33 < .5, no missing-context signal) into an IC claim: the
+    # not_applicable plurality resolves to absent (pipeline/tests/test_abstention_calibration.py).
+    assert gate_answer["decision"] == "insufficient_context"
+    assert result["findings"][0]["status"] == "absent"
 
 
 def test_pool_decides_the_mean_of_a_majority(registry):

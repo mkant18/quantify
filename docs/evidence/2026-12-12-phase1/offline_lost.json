@@ -1,0 +1,314 @@
+[
+ [
+  "A-1023",
+  [
+   "COC_TRANSITION",
+   "c1"
+  ],
+  "v1",
+  "reason_unsubstantiated",
+  2,
+  {
+   "stage": "reason_unsubstantiated",
+   "q": "q2",
+   "p_assess": 0.77,
+   "gate_probs": {
+    "assessable": 0.77,
+    "insufficient_context": 0.22,
+    "not_applicable": 0.01
+   },
+   "noul": 0.89,
+   "loc": "c1",
+   "loc_choice": "c1",
+   "p_loc": 0.82,
+   "sup": null,
+   "p_reason": 0.292
+  }
+ ],
+ [
+  "A-1023",
+  [
+   "COC_TRANSITION",
+   "c1"
+  ],
+  "v2",
+  "reason_unsubstantiated",
+  2,
+  {
+   "stage": "reason_unsubstantiated",
+   "q": "q2",
+   "p_assess": 0.74,
+   "gate_probs": {
+    "assessable": 0.74,
+    "insufficient_context": 0.25,
+    "not_applicable": 0.01
+   },
+   "noul": 0.9,
+   "loc": "c1",
+   "loc_choice": "c1",
+   "p_loc": 0.81,
+   "sup": null,
+   "p_reason": 0.302
+  }
+ ],
+ [
+  "A-4016",
+  [
+   "PAYMENT_DUE_CONFLICT",
+   "c3"
+  ],
+  "v1",
+  "location_ungrounded",
+  1,
+  {
+   "stage": "location_ungrounded",
+   "q": "q29",
+   "p_assess": 0.88,
+   "gate_probs": {
+    "assessable": 0.88,
+    "insufficient_context": 0.11,
+    "not_applicable": 0.01
+   },
+   "noul": 0.92,
+   "loc": null,
+   "loc_choice": "c3",
+   "p_loc": 0.42800000000000005,
+   "sup": "c2",
+   "p_reason": 0.98
+  }
+ ],
+ [
+  "A-4016",
+  [
+   "PAYMENT_DUE_CONFLICT",
+   "c3"
+  ],
+  "v2",
+  "location_ungrounded",
+  1,
+  {
+   "stage": "location_ungrounded",
+   "q": "q29",
+   "p_assess": 0.89,
+   "gate_probs": {
+    "assessable": 0.89,
+    "insufficient_context": 0.1,
+    "not_applicable": 0.01
+   },
+   "noul": 0.93,
+   "loc": null,
+   "loc_choice": "c3",
+   "p_loc": 0.44000000000000006,
+   "sup": "c2",
+   "p_reason": 0.98
+  }
+ ],
+ [
+  "A-6034",
+  [
+   "COC_NOTICE",
+   "c1"
+  ],
+  "v1",
+  "prune_family",
+  1,
+  {
+   "stage": "prune_family",
+   "q": "q1",
+   "p_assess": 0.61,
+   "gate_probs": {
+    "assessable": 0.61,
+    "insufficient_context": 0.06,
+    "not_applicable": 0.33
+   },
+   "noul": 0.52,
+   "loc": "c1",
+   "loc_choice": "c1",
+   "p_loc": 0.87,
+   "sup": null,
+   "p_reason": 0.688
+  }
+ ],
+ [
+  "A-6034",
+  [
+   "COC_NOTICE",
+   "c1"
+  ],
+  "v2",
+  "prune_family",
+  1,
+  {
+   "stage": "prune_family",
+   "q": "q1",
+   "p_assess": 0.6333333333333333,
+   "gate_probs": {
+    "assessable": 0.6333333333333333,
+    "insufficient_context": 0.06333333333333334,
+    "not_applicable": 0.30333333333333334
+   },
+   "noul": 0.518,
+   "loc": "c1",
+   "loc_choice": "c1",
+   "p_loc": 0.87,
+   "sup": null,
+   "p_reason": 0.728
+  }
+ ],
+ [
+  "A-h11T-026",
+  [
+   "COC_TRANSITION",
+   "c1"
+  ],
+  "v1",
+  "reason_unsubstantiated",
+  2,
+  {
+   "stage": "reason_unsubstantiated",
+   "q": "q2",
+   "p_assess": 0.91,
+   "gate_probs": {
+    "assessable": 0.91,
+    "insufficient_context": 0.08,
+    "not_applicable": 0.01
+   },
+   "noul": 0.94,
+   "loc": "c1",
+   "loc_choice": "c1",
+   "p_loc": 0.652,
+   "sup": null,
+   "p_reason": 0.26
+  }
+ ],
+ [
+  "A-h11T-026",
+  [
+   "COC_TRANSITION",
+   "c1"
+  ],
+  "v2",
+  "reason_unsubstantiated",
+  2,
+  {
+   "stage": "reason_unsubstantiated",
+   "q": "q2",
+   "p_assess": 0.9,
+   "gate_probs": {
+    "assessable": 0.9,
+    "insufficient_context": 0.08,
+    "not_applicable": 0.02
+   },
+   "noul": 0.94,
+   "loc": "c1",
+   "loc_choice": "c1",
+   "p_loc": 0.67,
+   "sup": null,
+   "p_reason": 0.308
+  }
+ ],
+ [
+  "B-0016",
+  [
+   "TERM_CURE_CONFLICT",
+   "c2"
+  ],
+  "v2",
+  "location_ungrounded",
+  1,
+  {
+   "stage": "location_ungrounded",
+   "q": "q5",
+   "p_assess": 0.78,
+   "gate_probs": {
+    "assessable": 0.78,
+    "insufficient_context": 0.14,
+    "not_applicable": 0.08
+   },
+   "noul": 0.9339999999999999,
+   "loc": null,
+   "loc_choice": "c2",
+   "p_loc": 0.47000000000000003,
+   "sup": "c1",
+   "p_reason": 0.756
+  }
+ ],
+ [
+  "B-0285",
+  [
+   "TERM_CURE_CONFLICT",
+   "c2"
+  ],
+  "v1",
+  "reason_unsubstantiated",
+  1,
+  {
+   "stage": "reason_unsubstantiated",
+   "q": "q17",
+   "p_assess": 0.81,
+   "gate_probs": {
+    "assessable": 0.81,
+    "insufficient_context": 0.11,
+    "not_applicable": 0.08
+   },
+   "noul": 0.8459999999999999,
+   "loc": "c2",
+   "loc_choice": "c2",
+   "p_loc": 0.62,
+   "sup": "c1",
+   "p_reason": 0.40800000000000003
+  }
+ ],
+ [
+  "B-0285",
+  [
+   "TERM_CURE_CONFLICT",
+   "c2"
+  ],
+  "v2",
+  "reason_unsubstantiated",
+  1,
+  {
+   "stage": "reason_unsubstantiated",
+   "q": "q17",
+   "p_assess": 0.77,
+   "gate_probs": {
+    "assessable": 0.77,
+    "insufficient_context": 0.13,
+    "not_applicable": 0.1
+   },
+   "noul": 0.834,
+   "loc": "c2",
+   "loc_choice": "c2",
+   "p_loc": 0.658,
+   "sup": "c1",
+   "p_reason": 0.46799999999999997
+  }
+ ],
+ [
+  "B13-040",
+  [
+   "CONF_IP_SURVIVAL_CONFLICT",
+   "c2"
+  ],
+  "v2",
+  "location_ungrounded",
+  2,
+  {
+   "stage": "location_ungrounded",
+   "q": "q27",
+   "p_assess": 0.83,
+   "gate_probs": {
+    "assessable": 0.83,
+    "insufficient_context": 0.06,
+    "not_applicable": 0.11
+   },
+   "noul": 0.94,
+   "loc": null,
+   "loc_choice": "c2",
+   "p_loc": 0.49800000000000005,
+   "sup": "c1",
+   "p_reason": 0.82
+  }
+ ]
+]

@@ -4,6 +4,7 @@ Plan: docs/superpowers/specs/2026-12-04-recursive-improvement-plan.md, sections 
   python -m pipeline.eval.gate cut      writes splits.json and dev-fast-gold.jsonl (once)
   python -m pipeline.eval.gate judge    writes gate.json; exit 0 only if every rule passes
 Rules 8 to 13 are commands the gate runner runs itself; their results come in through --external.
+Rule 15 compares clause-level gold counts (pipeline/link/clause_gold.py); "not applicable" when no counts are given.
 """
 from __future__ import annotations
 
@@ -34,7 +35,7 @@ SYSTEM_ALLOWED = ("pipeline/improve/", "pipeline/eval/budget.py", "pipeline/eval
 PROFILES = ("narrow", "system")
 # Starting values (section 7). Phase 3 replaces them once, in gate-thresholds.json.
 START = {"min_rise": .02, "noise": 0.0, "clean_allowance": 0, "context_allowance": 0, "grounded_drop": .02,
-         "source_drop": .02, "family_loss": 2, "regression_allowance": 0}
+         "source_drop": .02, "family_loss": 2, "regression_allowance": 0, "clause_rejected_allowance": 0, "clause_confirmed_drop": 0}
 EXTERNAL = {8: "pytest", 9: "verify-package", 10: "validate", 11: "self_test", 12: "verify scripts", 13: "analogy probe"}
 
 
@@ -86,8 +87,8 @@ def paired_bootstrap(cases, base_exact, cand_exact, *, resamples=2000, seed=0) -
 
 
 def judge(cases, gold, base_preds, cand_preds, *, rule_version, rule_hash=None, thresholds=None, regressions=(),
-          dev=None, external=None, freeze=None) -> dict:
-    """Rules 1 to 14 of section 7. `dev` is (cases, gold, candidate predictions) on dev-fast, needed for rule 7.
+          dev=None, external=None, freeze=None, clause_gold=None) -> dict:
+    """Rules 1 to 14 of section 7, plus rule 15 (clause-level gold). `dev` is (cases, gold, candidate predictions) on dev-fast, needed for rule 7.
     `external` maps rule number to {"status": "pass" | "fail" | "not applicable", ...}; a missing one fails,
     and only rules 12 and 13 may be "not applicable"."""
     t = {**START, **(thresholds or {})}
@@ -124,7 +125,34 @@ def judge(cases, gold, base_preds, cand_preds, *, rule_version, rule_hash=None, 
         fine = got.get("status") == "pass" or (n in (12, 13) and got.get("status") == "not applicable")
         out[str(n)] = {"check": what, **got, "status": got["status"] if fine else "fail"}
     out["14"] = freeze or {"status": "fail", "reason": "freeze checks not run"}
+    out["15"] = clause_rule(clause_gold, t)
     return {"pass": all(r["status"] != "fail" for r in out.values()), "cases": len(cases), "thresholds": t, "rules": out}
+
+
+def clause_confirmed(counts: dict) -> int:
+    """Reviewed-correct clause matches: confirmed analogies plus contract-consistent actual links."""
+    return counts["analogy"]["confirmed"] + counts["actual"]["contract_consistent"]
+
+
+def clause_rule(clause_gold, t) -> dict:
+    """Rule 15: on the clause-level gold, the candidate may not hit more reviewer-rejected (litigation, clause) pairs
+    or inconsistent contracts than the baseline, and may not lose confirmed matches. `clause_gold` is
+    {"baseline": counts, "candidate": counts} from clause_gold.score_clause_links. Counts only, no rates: the gold
+    is tens of links. Analogy and actual-link counts stay separate, so an analogy can never offset an actual
+    link (migration 0007 firewall)."""
+    if clause_gold is None:
+        return {"status": "not applicable", "reason": "no clause-level counts given"}
+    b, c = clause_gold["baseline"], clause_gold["candidate"]
+
+    def bad(x):
+        return (x["analogy"]["rejected_hit"], x["actual"]["contract_inconsistent"])
+
+    drop = {"analogy": b["analogy"]["confirmed"] - c["analogy"]["confirmed"],
+            "actual": b["actual"]["contract_consistent"] - c["actual"]["contract_consistent"]}
+    ok = (all(cb <= bb + t["clause_rejected_allowance"] for cb, bb in zip(bad(c), bad(b)))
+          and max(drop.values()) <= t["clause_confirmed_drop"])
+    return {"status": "pass" if ok else "fail", "baseline_bad": bad(b), "candidate_bad": bad(c),
+            "confirmed_baseline": clause_confirmed(b), "confirmed_candidate": clause_confirmed(c), "confirmed_drop": drop}
 
 
 def _git(repo, *args) -> str:
@@ -183,6 +211,7 @@ def main() -> int:
     ap.add_argument("--dev-predictions", type=Path, help="candidate run on dev-fast, for rule 7")
     ap.add_argument("--thresholds", type=Path)
     ap.add_argument("--external", type=Path)
+    ap.add_argument("--clause-counts", type=Path, help='JSON {"baseline": counts, "candidate": counts} for rule 15')
     ap.add_argument("--holdout-access-rows", type=int, help="rows in holdout-access.jsonl when the campaign began")
     ap.add_argument("--profile", choices=PROFILES, default="narrow", help="narrow: detector-only; system: infrastructure PR")
     ap.add_argument("--cache", type=Path, help="campaign cache directory holding holdout-access.jsonl")
@@ -224,6 +253,7 @@ def main() -> int:
                    read_jsonl(args.candidate_predictions), **rules, regressions=regressions, dev=dev,
                    thresholds=read_json(args.thresholds) if args.thresholds else None,
                    external=read_json(args.external) if args.external else None,
+                   clause_gold=read_json(args.clause_counts) if args.clause_counts else None,
                    freeze=freeze_checks(args.baseline_commit, args.candidate_commit, dev_gold_ok=gold_ok,
                                         holdout_access_grew=grew, profile=args.profile))
     write_json(args.output, result)

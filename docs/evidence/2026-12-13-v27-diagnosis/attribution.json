@@ -1,0 +1,7322 @@
+{
+ "devfast_1": [
+  {
+   "case": "A-1004",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "COC_TRIGGER",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:extra_in_faulty_case",
+     "mech": "extra_in_faulty_case",
+     "margins": {
+      "gate": 0.35,
+      "defect": 0.22,
+      "location": 0.198,
+      "reason": 0.33
+     },
+     "tr": {
+      "p_assess": 0.85,
+      "p_na": 0.03,
+      "p_ic": 0.12,
+      "gate_n": 1,
+      "noul": 0.72,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.6980000000000001,
+      "p_ungrounded": 0.05,
+      "p_target": 0.6980000000000001,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.83,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-1025",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "COC_TRIGGER",
+      "c2"
+     ],
+     "stage": "dedupe",
+     "tag": "FN:anchor_swap(dedupe)",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.81,
+      "p_na": 0.01,
+      "p_ic": 0.18,
+      "gate_n": 1,
+      "noul": 0.83,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.8,
+      "p_ungrounded": 0.01,
+      "p_target": 0.13,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.99,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "COC_TRIGGER",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:anchor_swap",
+     "mech": "anchor_swap",
+     "margins": {
+      "gate": 0.33,
+      "defect": 0.37,
+      "location": 0.45,
+      "reason": 0.49
+     },
+     "tr": {
+      "p_assess": 0.83,
+      "p_na": 0.02,
+      "p_ic": 0.15,
+      "gate_n": 1,
+      "noul": 0.87,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.95,
+      "p_ungrounded": 0.01,
+      "p_target": 0.95,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.99,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-1033",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "COC_TRIGGER",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:sibling_rule_same_clause",
+     "mech": "sibling_rule_same_clause",
+     "margins": {
+      "gate": 0.22,
+      "defect": 0.38,
+      "location": 0.3,
+      "reason": 0.38
+     },
+     "tr": {
+      "p_assess": 0.72,
+      "p_na": 0.01,
+      "p_ic": 0.27,
+      "gate_n": 1,
+      "noul": 0.88,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.8,
+      "p_ungrounded": 0.04,
+      "p_target": 0.8,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.88,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-2009",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "COC_TRANSITION",
+      "c1"
+     ],
+     "stage": "loc_ungrounded",
+     "tag": "FN:loc_ungrounded",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.87,
+      "p_na": 0.01,
+      "p_ic": 0.12,
+      "gate_n": 1,
+      "noul": 0.502,
+      "defect_n": 5,
+      "loc_top": "missing_protection",
+      "loc_ptop": 0.44399999999999995,
+      "p_ungrounded": 0.18,
+      "p_target": 0.376,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": null,
+      "pair_mass": null
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "COC_TRIGGER",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:rule_swap_same_clause",
+     "mech": "rule_swap_same_clause",
+     "margins": {
+      "gate": 0.22,
+      "defect": 0.122,
+      "location": 0.046,
+      "reason": 0.042
+     },
+     "tr": {
+      "p_assess": 0.72,
+      "p_na": 0.01,
+      "p_ic": 0.27,
+      "gate_n": 1,
+      "noul": 0.622,
+      "defect_n": 5,
+      "loc_top": "c1",
+      "loc_ptop": 0.546,
+      "p_ungrounded": 0.132,
+      "p_target": 0.546,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.542,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-2013",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "COC_TRIGGER",
+      "c2"
+     ],
+     "stage": "dedupe",
+     "tag": "FN:anchor_swap(dedupe)",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.76,
+      "p_na": 0.02,
+      "p_ic": 0.22,
+      "gate_n": 1,
+      "noul": 0.82,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.77,
+      "p_ungrounded": 0.01,
+      "p_target": 0.13,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.98,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "COC_DISCRETION",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:rule_swap_same_clause",
+     "mech": "rule_swap_same_clause",
+     "margins": {
+      "gate": -0.037,
+      "defect": 0.454,
+      "location": 0.196,
+      "reason": 0.37
+     },
+     "tr": {
+      "p_assess": 0.4633333333333333,
+      "p_na": 0.43333333333333335,
+      "p_ic": 0.10333333333333333,
+      "gate_n": 3,
+      "abstention": "probe",
+      "noul": 0.954,
+      "defect_n": 5,
+      "loc_top": "c2",
+      "loc_ptop": 0.696,
+      "p_ungrounded": 0.016,
+      "p_target": 0.696,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.87,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "COC_TRIGGER",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:anchor_swap",
+     "mech": "anchor_swap",
+     "margins": {
+      "gate": 0.26,
+      "defect": 0.34,
+      "location": 0.42,
+      "reason": 0.48
+     },
+     "tr": {
+      "p_assess": 0.76,
+      "p_na": 0.02,
+      "p_ic": 0.22,
+      "gate_n": 1,
+      "noul": 0.84,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.92,
+      "p_ungrounded": 0.01,
+      "p_target": 0.92,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.98,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-3002",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "WRONG_EVIDENCE",
+     "key": [
+      "COC_REORG",
+      "c2"
+     ],
+     "stage": "evidence",
+     "tag": "WRONG_EVIDENCE:evidence",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.87,
+      "p_na": 0.03,
+      "p_ic": 0.1,
+      "gate_n": 1,
+      "noul": 0.69,
+      "defect_n": 5,
+      "pair_p": 0.69,
+      "pair_promoted": true,
+      "loc_top": "c1",
+      "loc_ptop": 0.578,
+      "p_ungrounded": 0.144,
+      "p_target": 0.174,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c1",
+      "pair_mass": 0.752,
+      "p_reason": 0.77,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-4043",
+   "kind": "clean",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "RESTRICTION_SCOPE_MISMATCH",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:clean_case_flag",
+     "mech": "clean_case_flag",
+     "margins": {
+      "gate": 0.3,
+      "defect": 0.25,
+      "location": 0.34,
+      "reason": 0.25
+     },
+     "tr": {
+      "p_assess": 0.8,
+      "p_na": 0.11,
+      "p_ic": 0.09,
+      "gate_n": 1,
+      "noul": 0.75,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.84,
+      "p_ungrounded": 0.13,
+      "p_target": 0.84,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.75,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-6034",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "COC_DISCRETION",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:sibling_rule_same_clause",
+     "mech": "sibling_rule_same_clause",
+     "margins": {
+      "gate": 0.033,
+      "defect": 0.35,
+      "location": 0.28,
+      "reason": 0.204
+     },
+     "tr": {
+      "p_assess": 0.5333333333333333,
+      "p_na": 0.3833333333333333,
+      "p_ic": 0.08333333333333333,
+      "gate_n": 3,
+      "noul": 0.85,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.78,
+      "p_ungrounded": 0.07,
+      "p_target": 0.78,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.704,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-8020",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "PAYMENT_BASE_MISMATCH",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:sibling_rule_same_clause",
+     "mech": "sibling_rule_same_clause",
+     "margins": {
+      "gate": 0.31,
+      "defect": 0.47,
+      "location": 0.46,
+      "reason": 0.44
+     },
+     "tr": {
+      "p_assess": 0.81,
+      "p_na": 0.07,
+      "p_ic": 0.12,
+      "gate_n": 1,
+      "noul": 0.97,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.96,
+      "p_ungrounded": 0.01,
+      "p_target": 0.96,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.94,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-h07T-003",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "COC_DISCRETION",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:sibling_rule_same_clause",
+     "mech": "sibling_rule_same_clause",
+     "margins": {
+      "gate": 0.0,
+      "defect": 0.44,
+      "location": 0.165,
+      "reason": 0.32
+     },
+     "tr": {
+      "p_assess": 0.5,
+      "p_na": 0.41,
+      "p_ic": 0.09000000000000001,
+      "gate_n": 3,
+      "noul": 0.94,
+      "defect_n": 1,
+      "loc_top": "c2",
+      "loc_ptop": 0.5820000000000001,
+      "p_ungrounded": 0.016,
+      "p_target": 0.5820000000000001,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.82,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "COC_DISCRETION",
+      "c3"
+     ],
+     "stage": "present",
+     "tag": "FP:extra_in_faulty_case",
+     "mech": "extra_in_faulty_case",
+     "margins": {
+      "gate": 0.077,
+      "defect": 0.47,
+      "location": 0.353,
+      "reason": 0.37
+     },
+     "tr": {
+      "p_assess": 0.5766666666666667,
+      "p_na": 0.37666666666666665,
+      "p_ic": 0.04666666666666667,
+      "gate_n": 3,
+      "noul": 0.97,
+      "defect_n": 1,
+      "loc_top": "c3",
+      "loc_ptop": 0.77,
+      "p_ungrounded": 0.01,
+      "p_target": 0.77,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c3",
+      "pair_mass": null,
+      "p_reason": 0.87,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "COC_TRIGGER",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:sibling_rule_same_clause",
+     "mech": "sibling_rule_same_clause",
+     "margins": {
+      "gate": 0.36,
+      "defect": 0.42,
+      "location": 0.333,
+      "reason": 0.47
+     },
+     "tr": {
+      "p_assess": 0.86,
+      "p_na": 0.05,
+      "p_ic": 0.09,
+      "gate_n": 1,
+      "noul": 0.92,
+      "defect_n": 1,
+      "loc_top": "c2",
+      "loc_ptop": 0.75,
+      "p_ungrounded": 0.0,
+      "p_target": 0.75,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.97,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-h07T-016",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "COC_TRANSITION",
+      "c2"
+     ],
+     "stage": "loc_ungrounded",
+     "tag": "FN:loc_ungrounded",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.88,
+      "p_na": 0.03,
+      "p_ic": 0.09,
+      "gate_n": 1,
+      "noul": 0.9,
+      "defect_n": 1,
+      "loc_top": "c2",
+      "loc_ptop": 0.48,
+      "p_ungrounded": 0.06,
+      "p_target": 0.48,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": null,
+      "pair_mass": null
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-h09T-002",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "COC_REORG",
+      "c1"
+     ],
+     "stage": "dedupe",
+     "tag": "FN:anchor_swap(dedupe)",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.5666666666666667,
+      "p_na": 0.31666666666666665,
+      "p_ic": 0.11666666666666665,
+      "gate_n": 3,
+      "noul": 0.504,
+      "defect_n": 5,
+      "loc_top": "c1",
+      "loc_ptop": 0.74,
+      "p_ungrounded": 0.07,
+      "p_target": 0.74,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": "c1",
+      "pair_mass": 0.74,
+      "p_reason": 0.87,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "COC_REORG",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:anchor_swap",
+     "mech": "anchor_swap",
+     "margins": {
+      "gate": 0.41,
+      "defect": 0.18,
+      "location": 0.078,
+      "reason": 0.36
+     },
+     "tr": {
+      "p_assess": 0.91,
+      "p_na": 0.06,
+      "p_ic": 0.03,
+      "gate_n": 1,
+      "noul": 0.68,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.5780000000000001,
+      "p_ungrounded": 0.136,
+      "p_target": 0.196,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c1",
+      "pair_mass": 0.774,
+      "p_reason": 0.86,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-h09T-010",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "COC_DISCRETION",
+      "c1"
+     ],
+     "stage": "defect_below_cut",
+     "tag": "FN:defect_below_cut",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.51,
+      "p_na": 0.4666666666666666,
+      "p_ic": 0.023333333333333334,
+      "gate_n": 3,
+      "noul": 0.32,
+      "defect_n": 1
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-h10T-025",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "COC_TRANSITION",
+      "c2"
+     ],
+     "stage": "reason_reject",
+     "tag": "FN:reason_reject",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.95,
+      "p_na": 0.01,
+      "p_ic": 0.04,
+      "gate_n": 1,
+      "noul": 0.9,
+      "defect_n": 1,
+      "loc_top": "missing_protection",
+      "loc_ptop": 0.664,
+      "p_ungrounded": 0.05,
+      "p_target": 0.27599999999999997,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "missing_protection",
+      "pair_mass": null,
+      "p_reason": 0.446,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-h10T-027",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "COC_TRIGGER",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:sibling_rule_same_clause",
+     "mech": "sibling_rule_same_clause",
+     "margins": {
+      "gate": 0.41,
+      "defect": 0.44,
+      "location": 0.35,
+      "reason": 0.48
+     },
+     "tr": {
+      "p_assess": 0.91,
+      "p_na": 0.02,
+      "p_ic": 0.07,
+      "gate_n": 1,
+      "noul": 0.94,
+      "defect_n": 1,
+      "loc_top": "c2",
+      "loc_ptop": 0.85,
+      "p_ungrounded": 0.0,
+      "p_target": 0.85,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.98,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-h10T-028",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "COC_DISCRETION",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:extra_in_faulty_case",
+     "mech": "extra_in_faulty_case",
+     "margins": {
+      "gate": 0.17,
+      "defect": 0.48,
+      "location": 0.26,
+      "reason": 0.46
+     },
+     "tr": {
+      "p_assess": 0.67,
+      "p_na": 0.24,
+      "p_ic": 0.09,
+      "gate_n": 1,
+      "noul": 0.98,
+      "defect_n": 1,
+      "loc_top": "c2",
+      "loc_ptop": 0.76,
+      "p_ungrounded": 0.01,
+      "p_target": 0.76,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.96,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-h10T-030",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "COC_TRANSITION",
+      "c2"
+     ],
+     "stage": "reason_reject",
+     "tag": "FN:reason_reject",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.87,
+      "p_na": 0.03,
+      "p_ic": 0.1,
+      "gate_n": 1,
+      "noul": 0.69,
+      "defect_n": 1,
+      "loc_top": "missing_protection",
+      "loc_ptop": 0.608,
+      "p_ungrounded": 0.088,
+      "p_target": 0.292,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "missing_protection",
+      "pair_mass": null,
+      "p_reason": 0.03,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-h11T-004",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "COC_REORG",
+      "c1"
+     ],
+     "stage": "defect_below_cut",
+     "tag": "FN:anchor_swap(defect_below_cut)",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.5433333333333333,
+      "p_na": 0.33666666666666667,
+      "p_ic": 0.12,
+      "gate_n": 3,
+      "noul": 0.22,
+      "defect_n": 1
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "COC_REORG",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:anchor_swap",
+     "mech": "anchor_swap",
+     "margins": {
+      "gate": 0.4,
+      "defect": 0.116,
+      "location": 0.082,
+      "reason": 0.224
+     },
+     "tr": {
+      "p_assess": 0.9,
+      "p_na": 0.05,
+      "p_ic": 0.05,
+      "gate_n": 1,
+      "noul": 0.616,
+      "defect_n": 5,
+      "pair_p": 0.616,
+      "pair_promoted": true,
+      "loc_top": "c1",
+      "loc_ptop": 0.532,
+      "p_ungrounded": 0.128,
+      "p_target": 0.082,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": 0.614,
+      "p_reason": 0.724,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "COC_REORG",
+      "c3"
+     ],
+     "stage": "present",
+     "tag": "FP:anchor_swap",
+     "mech": "anchor_swap",
+     "margins": {
+      "gate": 0.41,
+      "defect": 0.066,
+      "location": 0.002,
+      "reason": 0.24
+     },
+     "tr": {
+      "p_assess": 0.91,
+      "p_na": 0.01,
+      "p_ic": 0.08,
+      "gate_n": 1,
+      "noul": 0.5660000000000001,
+      "defect_n": 5,
+      "loc_top": "c3",
+      "loc_ptop": 0.45199999999999996,
+      "p_ungrounded": 0.078,
+      "p_target": 0.45199999999999996,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c3",
+      "pair_mass": 0.45199999999999996,
+      "p_reason": 0.74,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "COC_TRIGGER",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:rule_swap_same_clause",
+     "mech": "rule_swap_same_clause",
+     "margins": {
+      "gate": 0.36,
+      "defect": 0.11,
+      "location": 0.056,
+      "reason": 0.096
+     },
+     "tr": {
+      "p_assess": 0.86,
+      "p_na": 0.01,
+      "p_ic": 0.13,
+      "gate_n": 1,
+      "noul": 0.61,
+      "defect_n": 5,
+      "loc_top": "c1",
+      "loc_ptop": 0.506,
+      "p_ungrounded": 0.062,
+      "p_target": 0.506,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.596,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-h13T-005",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "WRONG_EVIDENCE",
+     "key": [
+      "WARRANTY_REMEDY_CONFLICT",
+      "c2"
+     ],
+     "stage": "evidence",
+     "tag": "WRONG_EVIDENCE:evidence",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.87,
+      "p_na": 0.02,
+      "p_ic": 0.11,
+      "gate_n": 1,
+      "noul": 0.93,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.6,
+      "p_ungrounded": 0.032,
+      "p_target": 0.32199999999999995,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c1",
+      "pair_mass": 0.9219999999999999,
+      "p_reason": 0.93,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0101",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "TERM_NOTICE_MISMATCH",
+      "c1"
+     ],
+     "stage": "reason_reject",
+     "tag": "FN:reason_reject",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.94,
+      "p_na": 0.01,
+      "p_ic": 0.05,
+      "gate_n": 1,
+      "noul": 0.6,
+      "defect_n": 5,
+      "loc_top": "c1",
+      "loc_ptop": 0.78,
+      "p_ungrounded": 0.06,
+      "p_target": 0.78,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.43600000000000005,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0260",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "WRONG_EVIDENCE",
+     "key": [
+      "RESTRICTION_EXCEPTION_CONFLICT",
+      "c2"
+     ],
+     "stage": "evidence",
+     "tag": "WRONG_EVIDENCE:evidence",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.62,
+      "p_na": 0.09,
+      "p_ic": 0.29,
+      "gate_n": 1,
+      "noul": 0.65,
+      "defect_n": 5,
+      "pair_p": 0.65,
+      "pair_promoted": true,
+      "loc_top": "c1",
+      "loc_ptop": 0.562,
+      "p_ungrounded": 0.184,
+      "p_target": 0.122,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c1",
+      "pair_mass": 0.684,
+      "p_reason": 0.646,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0281",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "TERM_NOTICE_MISMATCH",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:sibling_rule_same_clause",
+     "mech": "sibling_rule_same_clause",
+     "margins": {
+      "gate": 0.37,
+      "defect": 0.322,
+      "location": 0.39,
+      "reason": 0.074
+     },
+     "tr": {
+      "p_assess": 0.87,
+      "p_na": 0.07,
+      "p_ic": 0.06,
+      "gate_n": 1,
+      "noul": 0.8219999999999998,
+      "defect_n": 5,
+      "loc_top": "c2",
+      "loc_ptop": 0.89,
+      "p_ungrounded": 0.02,
+      "p_target": 0.89,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.5740000000000001,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0285",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "TERM_CURE_CONFLICT",
+      "c2"
+     ],
+     "stage": "defect_below_cut",
+     "tag": "FN:defect_below_cut",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.73,
+      "p_na": 0.12,
+      "p_ic": 0.15,
+      "gate_n": 1,
+      "noul": 0.49800000000000005,
+      "defect_n": 5
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "TERM_NOTICE_MISMATCH",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:rule_swap_same_clause",
+     "mech": "rule_swap_same_clause",
+     "margins": {
+      "gate": 0.4,
+      "defect": 0.386,
+      "location": 0.41,
+      "reason": 0.32
+     },
+     "tr": {
+      "p_assess": 0.9,
+      "p_na": 0.06,
+      "p_ic": 0.04,
+      "gate_n": 1,
+      "noul": 0.8859999999999999,
+      "defect_n": 5,
+      "loc_top": "c2",
+      "loc_ptop": 0.91,
+      "p_ungrounded": 0.01,
+      "p_target": 0.91,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.82,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0316",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "RESTRICTION_SCOPE_MISMATCH",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:extra_in_faulty_case",
+     "mech": "extra_in_faulty_case",
+     "margins": {
+      "gate": 0.38,
+      "defect": 0.038,
+      "location": 0.29,
+      "reason": 0.146
+     },
+     "tr": {
+      "p_assess": 0.88,
+      "p_na": 0.06,
+      "p_ic": 0.06,
+      "gate_n": 1,
+      "noul": 0.538,
+      "defect_n": 5,
+      "loc_top": "c1",
+      "loc_ptop": 0.79,
+      "p_ungrounded": 0.1,
+      "p_target": 0.79,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.646,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    },
+    {
+     "kind": "WRONG_EVIDENCE",
+     "key": [
+      "RESTRICTION_EXCEPTION_CONFLICT",
+      "c2"
+     ],
+     "stage": "evidence",
+     "tag": "WRONG_EVIDENCE:evidence",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.75,
+      "p_na": 0.1,
+      "p_ic": 0.15,
+      "gate_n": 1,
+      "noul": 0.512,
+      "defect_n": 5,
+      "loc_top": "c1",
+      "loc_ptop": 0.528,
+      "p_ungrounded": 0.142,
+      "p_target": 0.144,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c1",
+      "pair_mass": 0.672,
+      "p_reason": 0.756,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0502",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "UCC_REMEDY_NOT_EXCLUSIVE",
+      "c2"
+     ],
+     "stage": "gate_na",
+     "tag": "FN:gate_na",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.22,
+      "p_na": 0.66,
+      "p_ic": 0.12,
+      "gate_n": 1
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0503",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "UCC_REMEDY_NOT_EXCLUSIVE",
+      "c2"
+     ],
+     "stage": "gate_na",
+     "tag": "FN:gate_na",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.4266666666666667,
+      "p_na": 0.51,
+      "p_ic": 0.06333333333333334,
+      "gate_n": 3
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0512",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "UCC_REMEDY_NOT_EXCLUSIVE",
+      "c2"
+     ],
+     "stage": "gate_na",
+     "tag": "FN:gate_na",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.23,
+      "p_na": 0.7,
+      "p_ic": 0.07,
+      "gate_n": 1
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0543",
+   "kind": "clean",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "RESTRICTION_SCOPE_MISMATCH",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:clean_case_flag",
+     "mech": "clean_case_flag",
+     "margins": {
+      "gate": -0.027,
+      "defect": 0.354,
+      "location": 0.038,
+      "reason": 0.024
+     },
+     "tr": {
+      "p_assess": 0.47333333333333333,
+      "p_na": 0.43,
+      "p_ic": 0.09666666666666668,
+      "gate_n": 3,
+      "abstention": "probe",
+      "noul": 0.8539999999999999,
+      "defect_n": 5,
+      "loc_top": "c1",
+      "loc_ptop": 0.538,
+      "p_ungrounded": 0.22999999999999998,
+      "p_target": 0.538,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.524,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-t07F-025",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "TERM_CURE_CONFLICT",
+      "c3"
+     ],
+     "stage": "defect_below_cut",
+     "tag": "FN:defect_below_cut",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.61,
+      "p_na": 0.32,
+      "p_ic": 0.07,
+      "gate_n": 1,
+      "noul": 0.194,
+      "defect_n": 5,
+      "pair_p": 0.13
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "TERM_NOTICE_MISMATCH",
+      "c3"
+     ],
+     "stage": "present",
+     "tag": "FP:rule_swap_same_clause",
+     "mech": "rule_swap_same_clause",
+     "margins": {
+      "gate": 0.027,
+      "defect": 0.256,
+      "location": 0.38,
+      "reason": 0.106
+     },
+     "tr": {
+      "p_assess": 0.5266666666666667,
+      "p_na": 0.3433333333333333,
+      "p_ic": 0.13,
+      "gate_n": 3,
+      "noul": 0.756,
+      "defect_n": 5,
+      "loc_top": "c3",
+      "loc_ptop": 0.83,
+      "p_ungrounded": 0.09,
+      "p_target": 0.83,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c3",
+      "pair_mass": null,
+      "p_reason": 0.6060000000000001,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-t08F-032",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "RESTRICTION_SCOPE_MISMATCH",
+      "c1"
+     ],
+     "stage": "reason_reject",
+     "tag": "FN:reason_reject",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.89,
+      "p_na": 0.06,
+      "p_ic": 0.05,
+      "gate_n": 1,
+      "noul": 0.584,
+      "defect_n": 5,
+      "loc_top": "c1",
+      "loc_ptop": 0.528,
+      "p_ungrounded": 0.23399999999999999,
+      "p_target": 0.528,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.48200000000000004,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B09-010",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "TERM_NOTICE_MISMATCH",
+      "c2"
+     ],
+     "stage": "defect_below_cut",
+     "tag": "FN:defect_below_cut",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.88,
+      "p_na": 0.08,
+      "p_ic": 0.04,
+      "gate_n": 1,
+      "noul": 0.48,
+      "defect_n": 5
+     }
+    }
+   ]
+  },
+  {
+   "case": "B09-028",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "TERM_CURE_CONFLICT",
+      "c2"
+     ],
+     "stage": "defect_below_cut",
+     "tag": "FN:defect_below_cut",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.88,
+      "p_na": 0.08,
+      "p_ic": 0.04,
+      "gate_n": 1,
+      "noul": 0.092,
+      "defect_n": 5
+     }
+    }
+   ]
+  },
+  {
+   "case": "B12-034",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "WRONG_EVIDENCE",
+     "key": [
+      "TERM_CURE_CONFLICT",
+      "c2"
+     ],
+     "stage": "evidence",
+     "tag": "WRONG_EVIDENCE:evidence",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.9,
+      "p_na": 0.05,
+      "p_ic": 0.05,
+      "gate_n": 1,
+      "noul": 0.612,
+      "defect_n": 5,
+      "loc_top": "c1",
+      "loc_ptop": 0.558,
+      "p_ungrounded": 0.024,
+      "p_target": 0.386,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c1",
+      "pair_mass": 0.9440000000000001,
+      "p_reason": 0.504,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B13-014",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "INDEMNITY_CONTROL_CONFLICT",
+      "c2"
+     ],
+     "stage": "gate_na",
+     "tag": "FN:gate_na",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.3833333333333333,
+      "p_na": 0.56,
+      "p_ic": 0.056666666666666664,
+      "gate_n": 3
+     }
+    }
+   ]
+  },
+  {
+   "case": "B13-040",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "CONF_IP_RIGHTS_MISMATCH",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:extra_in_faulty_case",
+     "mech": "extra_in_faulty_case",
+     "margins": {
+      "gate": 0.21,
+      "defect": 0.17,
+      "location": 0.11,
+      "reason": 0.194
+     },
+     "tr": {
+      "p_assess": 0.71,
+      "p_na": 0.2,
+      "p_ic": 0.09,
+      "gate_n": 1,
+      "noul": 0.67,
+      "defect_n": 1,
+      "loc_top": "c2",
+      "loc_ptop": 0.61,
+      "p_ungrounded": 0.09,
+      "p_target": 0.21200000000000002,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.694,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  }
+ ],
+ "devfast_2": [
+  {
+   "case": "A-1004",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "COC_TRIGGER",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:extra_in_faulty_case",
+     "mech": "extra_in_faulty_case",
+     "margins": {
+      "gate": 0.35,
+      "defect": 0.25,
+      "location": 0.25,
+      "reason": 0.3
+     },
+     "tr": {
+      "p_assess": 0.85,
+      "p_na": 0.03,
+      "p_ic": 0.12,
+      "gate_n": 1,
+      "noul": 0.75,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.75,
+      "p_ungrounded": 0.04,
+      "p_target": 0.75,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.8,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-1025",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "COC_TRIGGER",
+      "c2"
+     ],
+     "stage": "dedupe",
+     "tag": "FN:anchor_swap(dedupe)",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.81,
+      "p_na": 0.01,
+      "p_ic": 0.18,
+      "gate_n": 1,
+      "noul": 0.83,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.8,
+      "p_ungrounded": 0.01,
+      "p_target": 0.13,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.99,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "COC_TRIGGER",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:anchor_swap",
+     "mech": "anchor_swap",
+     "margins": {
+      "gate": 0.31,
+      "defect": 0.37,
+      "location": 0.45,
+      "reason": 0.48
+     },
+     "tr": {
+      "p_assess": 0.81,
+      "p_na": 0.02,
+      "p_ic": 0.17,
+      "gate_n": 1,
+      "noul": 0.87,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.95,
+      "p_ungrounded": 0.01,
+      "p_target": 0.95,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.98,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-1033",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "COC_TRIGGER",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:sibling_rule_same_clause",
+     "mech": "sibling_rule_same_clause",
+     "margins": {
+      "gate": 0.19,
+      "defect": 0.37,
+      "location": 0.28,
+      "reason": 0.37
+     },
+     "tr": {
+      "p_assess": 0.69,
+      "p_na": 0.01,
+      "p_ic": 0.3,
+      "gate_n": 1,
+      "noul": 0.87,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.78,
+      "p_ungrounded": 0.04,
+      "p_target": 0.78,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.87,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-2009",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "COC_TRANSITION",
+      "c1"
+     ],
+     "stage": "loc_ungrounded",
+     "tag": "FN:loc_ungrounded",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.88,
+      "p_na": 0.01,
+      "p_ic": 0.11,
+      "gate_n": 1,
+      "noul": 0.514,
+      "defect_n": 5,
+      "loc_top": "missing_protection",
+      "loc_ptop": 0.46799999999999997,
+      "p_ungrounded": 0.168,
+      "p_target": 0.364,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": null,
+      "pair_mass": null
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "COC_TRIGGER",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:rule_swap_same_clause",
+     "mech": "rule_swap_same_clause",
+     "margins": {
+      "gate": 0.28,
+      "defect": 0.1,
+      "location": 0.07,
+      "reason": 0.066
+     },
+     "tr": {
+      "p_assess": 0.78,
+      "p_na": 0.01,
+      "p_ic": 0.21,
+      "gate_n": 1,
+      "noul": 0.6,
+      "defect_n": 5,
+      "loc_top": "c1",
+      "loc_ptop": 0.5700000000000001,
+      "p_ungrounded": 0.154,
+      "p_target": 0.5700000000000001,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.5660000000000001,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-2013",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "COC_TRIGGER",
+      "c2"
+     ],
+     "stage": "dedupe",
+     "tag": "FN:anchor_swap(dedupe)",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.74,
+      "p_na": 0.01,
+      "p_ic": 0.25,
+      "gate_n": 1,
+      "noul": 0.81,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.82,
+      "p_ungrounded": 0.01,
+      "p_target": 0.09,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.99,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "COC_DISCRETION",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:rule_swap_same_clause",
+     "mech": "rule_swap_same_clause",
+     "margins": {
+      "gate": -0.027,
+      "defect": 0.444,
+      "location": 0.178,
+      "reason": 0.34
+     },
+     "tr": {
+      "p_assess": 0.47333333333333333,
+      "p_na": 0.4166666666666667,
+      "p_ic": 0.11,
+      "gate_n": 3,
+      "abstention": "probe",
+      "noul": 0.944,
+      "defect_n": 5,
+      "loc_top": "c2",
+      "loc_ptop": 0.678,
+      "p_ungrounded": 0.016,
+      "p_target": 0.678,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.84,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "COC_TRIGGER",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:anchor_swap",
+     "mech": "anchor_swap",
+     "margins": {
+      "gate": 0.22,
+      "defect": 0.34,
+      "location": 0.42,
+      "reason": 0.48
+     },
+     "tr": {
+      "p_assess": 0.72,
+      "p_na": 0.02,
+      "p_ic": 0.26,
+      "gate_n": 1,
+      "noul": 0.84,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.92,
+      "p_ungrounded": 0.01,
+      "p_target": 0.92,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.98,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-3002",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "WRONG_EVIDENCE",
+     "key": [
+      "COC_REORG",
+      "c2"
+     ],
+     "stage": "evidence",
+     "tag": "WRONG_EVIDENCE:evidence",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.87,
+      "p_na": 0.04,
+      "p_ic": 0.09,
+      "gate_n": 1,
+      "noul": 0.69,
+      "defect_n": 5,
+      "pair_p": 0.69,
+      "pair_promoted": true,
+      "loc_top": "c1",
+      "loc_ptop": 0.5640000000000001,
+      "p_ungrounded": 0.152,
+      "p_target": 0.188,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c1",
+      "pair_mass": 0.752,
+      "p_reason": 0.76,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-4043",
+   "kind": "clean",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "RESTRICTION_SCOPE_MISMATCH",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:clean_case_flag",
+     "mech": "clean_case_flag",
+     "margins": {
+      "gate": 0.36,
+      "defect": 0.28,
+      "location": 0.31,
+      "reason": 0.25
+     },
+     "tr": {
+      "p_assess": 0.86,
+      "p_na": 0.06,
+      "p_ic": 0.08,
+      "gate_n": 1,
+      "noul": 0.78,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.81,
+      "p_ungrounded": 0.15,
+      "p_target": 0.81,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.75,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    },
+    {
+     "kind": "STATUS",
+     "key": [
+      "CONF_IP_RIGHTS_MISMATCH",
+      "c1"
+     ],
+     "stage": "gate_probe_ic",
+     "tag": "STATUS:gold_absent_pred_insufficient_context@gate_probe_ic",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.4533333333333333,
+      "p_na": 0.4066666666666667,
+      "p_ic": 0.13999999999999999,
+      "gate_n": 3,
+      "abstention": "probe",
+      "noul": 0.37
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-6034",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "COC_DISCRETION",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:sibling_rule_same_clause",
+     "mech": "sibling_rule_same_clause",
+     "margins": {
+      "gate": 0.027,
+      "defect": 0.34,
+      "location": 0.24,
+      "reason": 0.206
+     },
+     "tr": {
+      "p_assess": 0.5266666666666667,
+      "p_na": 0.3833333333333333,
+      "p_ic": 0.09000000000000001,
+      "gate_n": 3,
+      "noul": 0.84,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.74,
+      "p_ungrounded": 0.088,
+      "p_target": 0.74,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.706,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-8020",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "PAYMENT_BASE_MISMATCH",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:sibling_rule_same_clause",
+     "mech": "sibling_rule_same_clause",
+     "margins": {
+      "gate": 0.31,
+      "defect": 0.47,
+      "location": 0.46,
+      "reason": 0.45
+     },
+     "tr": {
+      "p_assess": 0.81,
+      "p_na": 0.07,
+      "p_ic": 0.12,
+      "gate_n": 1,
+      "noul": 0.97,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.96,
+      "p_ungrounded": 0.01,
+      "p_target": 0.96,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.95,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-8021",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "CONF_IP_RIGHTS_MISMATCH",
+      "c1"
+     ],
+     "stage": "prune_family",
+     "tag": "FN:prune_family",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.59,
+      "p_na": 0.35000000000000003,
+      "p_ic": 0.06,
+      "gate_n": 3,
+      "noul": 0.97,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.88,
+      "p_ungrounded": 0.08,
+      "p_target": 0.88,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.86,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "RESTRICTION_SCOPE_MISMATCH",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:rule_swap_same_clause",
+     "mech": "rule_swap_same_clause",
+     "margins": {
+      "gate": 0.2,
+      "defect": 0.41,
+      "location": 0.36,
+      "reason": 0.46
+     },
+     "tr": {
+      "p_assess": 0.7,
+      "p_na": 0.27,
+      "p_ic": 0.03,
+      "gate_n": 1,
+      "noul": 0.91,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.86,
+      "p_ungrounded": 0.04,
+      "p_target": 0.86,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.96,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-h07T-003",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "COC_DISCRETION",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:sibling_rule_same_clause",
+     "mech": "sibling_rule_same_clause",
+     "margins": {
+      "gate": 0.11,
+      "defect": 0.43,
+      "location": 0.181,
+      "reason": 0.25
+     },
+     "tr": {
+      "p_assess": 0.61,
+      "p_na": 0.31,
+      "p_ic": 0.08,
+      "gate_n": 1,
+      "noul": 0.93,
+      "defect_n": 1,
+      "loc_top": "c2",
+      "loc_ptop": 0.598,
+      "p_ungrounded": 0.02,
+      "p_target": 0.598,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.75,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "COC_DISCRETION",
+      "c3"
+     ],
+     "stage": "present",
+     "tag": "FP:extra_in_faulty_case",
+     "mech": "extra_in_faulty_case",
+     "margins": {
+      "gate": 0.15,
+      "defect": 0.46,
+      "location": 0.353,
+      "reason": 0.38
+     },
+     "tr": {
+      "p_assess": 0.65,
+      "p_na": 0.31,
+      "p_ic": 0.04,
+      "gate_n": 1,
+      "noul": 0.96,
+      "defect_n": 1,
+      "loc_top": "c3",
+      "loc_ptop": 0.77,
+      "p_ungrounded": 0.01,
+      "p_target": 0.77,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c3",
+      "pair_mass": null,
+      "p_reason": 0.88,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "COC_TRIGGER",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:sibling_rule_same_clause",
+     "mech": "sibling_rule_same_clause",
+     "margins": {
+      "gate": 0.38,
+      "defect": 0.41,
+      "location": 0.403,
+      "reason": 0.49
+     },
+     "tr": {
+      "p_assess": 0.88,
+      "p_na": 0.03,
+      "p_ic": 0.09,
+      "gate_n": 1,
+      "noul": 0.91,
+      "defect_n": 1,
+      "loc_top": "c2",
+      "loc_ptop": 0.82,
+      "p_ungrounded": 0.0,
+      "p_target": 0.82,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.99,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-h07T-016",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "COC_TRANSITION",
+      "c2"
+     ],
+     "stage": "loc_ungrounded",
+     "tag": "FN:loc_ungrounded",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.89,
+      "p_na": 0.03,
+      "p_ic": 0.08,
+      "gate_n": 1,
+      "noul": 0.92,
+      "defect_n": 1,
+      "loc_top": "c2",
+      "loc_ptop": 0.49800000000000005,
+      "p_ungrounded": 0.06,
+      "p_target": 0.49800000000000005,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": null,
+      "pair_mass": null
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-h09T-002",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "COC_REORG",
+      "c1"
+     ],
+     "stage": "dedupe",
+     "tag": "FN:anchor_swap(dedupe)",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.5366666666666667,
+      "p_na": 0.37666666666666665,
+      "p_ic": 0.08666666666666667,
+      "gate_n": 3,
+      "noul": 0.532,
+      "defect_n": 5,
+      "loc_top": "c1",
+      "loc_ptop": 0.73,
+      "p_ungrounded": 0.07,
+      "p_target": 0.73,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": "c1",
+      "pair_mass": 0.73,
+      "p_reason": 0.86,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "COC_REORG",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:anchor_swap",
+     "mech": "anchor_swap",
+     "margins": {
+      "gate": 0.41,
+      "defect": 0.23,
+      "location": 0.084,
+      "reason": 0.35
+     },
+     "tr": {
+      "p_assess": 0.91,
+      "p_na": 0.05,
+      "p_ic": 0.04,
+      "gate_n": 1,
+      "noul": 0.73,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.584,
+      "p_ungrounded": 0.13799999999999998,
+      "p_target": 0.192,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c1",
+      "pair_mass": 0.776,
+      "p_reason": 0.85,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "COC_TRIGGER",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:rule_swap_same_clause",
+     "mech": "rule_swap_same_clause",
+     "margins": {
+      "gate": 0.37,
+      "defect": 0.34,
+      "location": 0.36,
+      "reason": 0.34
+     },
+     "tr": {
+      "p_assess": 0.87,
+      "p_na": 0.02,
+      "p_ic": 0.11,
+      "gate_n": 1,
+      "noul": 0.84,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.86,
+      "p_ungrounded": 0.02,
+      "p_target": 0.86,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.84,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-h09T-010",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "COC_DISCRETION",
+      "c1"
+     ],
+     "stage": "defect_below_cut",
+     "tag": "FN:defect_below_cut",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.58,
+      "p_na": 0.39666666666666667,
+      "p_ic": 0.023333333333333334,
+      "gate_n": 3,
+      "noul": 0.32,
+      "defect_n": 1
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-h10T-025",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "COC_TRANSITION",
+      "c2"
+     ],
+     "stage": "reason_reject",
+     "tag": "FN:reason_reject",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.93,
+      "p_na": 0.02,
+      "p_ic": 0.05,
+      "gate_n": 1,
+      "noul": 0.9,
+      "defect_n": 1,
+      "loc_top": "missing_protection",
+      "loc_ptop": 0.63,
+      "p_ungrounded": 0.052000000000000005,
+      "p_target": 0.308,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "missing_protection",
+      "pair_mass": null,
+      "p_reason": 0.422,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-h10T-027",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "COC_TRIGGER",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:sibling_rule_same_clause",
+     "mech": "sibling_rule_same_clause",
+     "margins": {
+      "gate": 0.38,
+      "defect": 0.44,
+      "location": 0.4,
+      "reason": 0.47
+     },
+     "tr": {
+      "p_assess": 0.88,
+      "p_na": 0.02,
+      "p_ic": 0.1,
+      "gate_n": 1,
+      "noul": 0.94,
+      "defect_n": 1,
+      "loc_top": "c2",
+      "loc_ptop": 0.9,
+      "p_ungrounded": 0.0,
+      "p_target": 0.9,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.97,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-h10T-028",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "COC_DISCRETION",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:extra_in_faulty_case",
+     "mech": "extra_in_faulty_case",
+     "margins": {
+      "gate": 0.117,
+      "defect": 0.47,
+      "location": 0.23,
+      "reason": 0.47
+     },
+     "tr": {
+      "p_assess": 0.6166666666666667,
+      "p_na": 0.29000000000000004,
+      "p_ic": 0.09333333333333334,
+      "gate_n": 3,
+      "noul": 0.97,
+      "defect_n": 1,
+      "loc_top": "c2",
+      "loc_ptop": 0.73,
+      "p_ungrounded": 0.01,
+      "p_target": 0.73,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.97,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-h10T-030",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "COC_TRANSITION",
+      "c2"
+     ],
+     "stage": "reason_reject",
+     "tag": "FN:reason_reject",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.87,
+      "p_na": 0.03,
+      "p_ic": 0.1,
+      "gate_n": 1,
+      "noul": 0.65,
+      "defect_n": 1,
+      "loc_top": "missing_protection",
+      "loc_ptop": 0.642,
+      "p_ungrounded": 0.086,
+      "p_target": 0.262,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "missing_protection",
+      "pair_mass": null,
+      "p_reason": 0.03,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-h11T-004",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "COC_REORG",
+      "c1"
+     ],
+     "stage": "defect_below_cut",
+     "tag": "FN:anchor_swap(defect_below_cut)",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.5599999999999999,
+      "p_na": 0.32666666666666666,
+      "p_ic": 0.11333333333333334,
+      "gate_n": 3,
+      "noul": 0.22,
+      "defect_n": 1
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "COC_REORG",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:anchor_swap",
+     "mech": "anchor_swap",
+     "margins": {
+      "gate": 0.4,
+      "defect": 0.106,
+      "location": 0.092,
+      "reason": 0.25
+     },
+     "tr": {
+      "p_assess": 0.9,
+      "p_na": 0.06,
+      "p_ic": 0.04,
+      "gate_n": 1,
+      "noul": 0.606,
+      "defect_n": 5,
+      "pair_p": 0.606,
+      "pair_promoted": true,
+      "loc_top": "c1",
+      "loc_ptop": 0.542,
+      "p_ungrounded": 0.13799999999999998,
+      "p_target": 0.082,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": 0.624,
+      "p_reason": 0.75,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "COC_TRIGGER",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:rule_swap_same_clause",
+     "mech": "rule_swap_same_clause",
+     "margins": {
+      "gate": 0.41,
+      "defect": 0.092,
+      "location": 0.054,
+      "reason": 0.134
+     },
+     "tr": {
+      "p_assess": 0.91,
+      "p_na": 0.01,
+      "p_ic": 0.08,
+      "gate_n": 1,
+      "noul": 0.592,
+      "defect_n": 5,
+      "loc_top": "c1",
+      "loc_ptop": 0.504,
+      "p_ungrounded": 0.05800000000000001,
+      "p_target": 0.504,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.634,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-h13T-005",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "WRONG_EVIDENCE",
+     "key": [
+      "WARRANTY_REMEDY_CONFLICT",
+      "c2"
+     ],
+     "stage": "evidence",
+     "tag": "WRONG_EVIDENCE:evidence",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.86,
+      "p_na": 0.02,
+      "p_ic": 0.12,
+      "gate_n": 1,
+      "noul": 0.93,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.5700000000000001,
+      "p_ungrounded": 0.03,
+      "p_target": 0.352,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c1",
+      "pair_mass": 0.922,
+      "p_reason": 0.93,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0101",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "TERM_NOTICE_MISMATCH",
+      "c1"
+     ],
+     "stage": "reason_reject",
+     "tag": "FN:reason_reject",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.95,
+      "p_na": 0.01,
+      "p_ic": 0.04,
+      "gate_n": 1,
+      "noul": 0.5559999999999999,
+      "defect_n": 5,
+      "loc_top": "c1",
+      "loc_ptop": 0.78,
+      "p_ungrounded": 0.09,
+      "p_target": 0.78,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.404,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0260",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "WRONG_EVIDENCE",
+     "key": [
+      "RESTRICTION_EXCEPTION_CONFLICT",
+      "c2"
+     ],
+     "stage": "evidence",
+     "tag": "WRONG_EVIDENCE:evidence",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.6033333333333334,
+      "p_na": 0.11,
+      "p_ic": 0.2866666666666667,
+      "gate_n": 3,
+      "noul": 0.602,
+      "defect_n": 5,
+      "pair_p": 0.602,
+      "pair_promoted": true,
+      "loc_top": "c1",
+      "loc_ptop": 0.526,
+      "p_ungrounded": 0.2,
+      "p_target": 0.136,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c1",
+      "pair_mass": 0.662,
+      "p_reason": 0.666,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0281",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "TERM_NOTICE_MISMATCH",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:sibling_rule_same_clause",
+     "mech": "sibling_rule_same_clause",
+     "margins": {
+      "gate": 0.39,
+      "defect": 0.358,
+      "location": 0.38,
+      "reason": 0.126
+     },
+     "tr": {
+      "p_assess": 0.89,
+      "p_na": 0.06,
+      "p_ic": 0.05,
+      "gate_n": 1,
+      "noul": 0.858,
+      "defect_n": 5,
+      "loc_top": "c2",
+      "loc_ptop": 0.88,
+      "p_ungrounded": 0.02,
+      "p_target": 0.88,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.626,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0285",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "TERM_CURE_CONFLICT",
+      "c2"
+     ],
+     "stage": "defect_below_cut",
+     "tag": "FN:defect_below_cut",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.71,
+      "p_na": 0.12,
+      "p_ic": 0.17,
+      "gate_n": 1,
+      "noul": 0.496,
+      "defect_n": 5
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "TERM_NOTICE_MISMATCH",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:rule_swap_same_clause",
+     "mech": "rule_swap_same_clause",
+     "margins": {
+      "gate": 0.41,
+      "defect": 0.384,
+      "location": 0.39,
+      "reason": 0.32
+     },
+     "tr": {
+      "p_assess": 0.91,
+      "p_na": 0.05,
+      "p_ic": 0.04,
+      "gate_n": 1,
+      "noul": 0.884,
+      "defect_n": 5,
+      "loc_top": "c2",
+      "loc_ptop": 0.89,
+      "p_ungrounded": 0.02,
+      "p_target": 0.89,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.82,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0305",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "RESTRICTION_SCOPE_MISMATCH",
+      "c1"
+     ],
+     "stage": "select_rules",
+     "tag": "FN:select_rules",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.93,
+      "p_na": 0.03,
+      "p_ic": 0.04,
+      "gate_n": 1,
+      "noul": 0.66,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.86,
+      "p_ungrounded": 0.06,
+      "p_target": 0.86,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.74,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0502",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "UCC_REMEDY_NOT_EXCLUSIVE",
+      "c2"
+     ],
+     "stage": "gate_na",
+     "tag": "FN:gate_na",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.27,
+      "p_na": 0.62,
+      "p_ic": 0.11,
+      "gate_n": 1
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0503",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "UCC_REMEDY_NOT_EXCLUSIVE",
+      "c2"
+     ],
+     "stage": "gate_na",
+     "tag": "FN:gate_na",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.39666666666666667,
+      "p_na": 0.5333333333333333,
+      "p_ic": 0.07,
+      "gate_n": 3
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0512",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "UCC_REMEDY_NOT_EXCLUSIVE",
+      "c2"
+     ],
+     "stage": "gate_na",
+     "tag": "FN:gate_na",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.23,
+      "p_na": 0.68,
+      "p_ic": 0.09,
+      "gate_n": 1
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0524",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "INDEMNITY_CONTROL_CONFLICT",
+      "c2"
+     ],
+     "stage": "loc_ungrounded",
+     "tag": "FN:loc_ungrounded",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.75,
+      "p_na": 0.07,
+      "p_ic": 0.18,
+      "gate_n": 1,
+      "noul": 0.506,
+      "defect_n": 5,
+      "loc_top": "c1",
+      "loc_ptop": 0.348,
+      "p_ungrounded": 0.20800000000000002,
+      "p_target": 0.13799999999999998,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": null,
+      "pair_mass": 0.486
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0616",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "DISPUTE_FORUM_MISMATCH",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:extra_in_faulty_case",
+     "mech": "extra_in_faulty_case",
+     "margins": {
+      "gate": 0.42,
+      "defect": 0.092,
+      "location": 0.08,
+      "reason": 0.094
+     },
+     "tr": {
+      "p_assess": 0.92,
+      "p_na": 0.02,
+      "p_ic": 0.06,
+      "gate_n": 1,
+      "noul": 0.592,
+      "defect_n": 5,
+      "loc_top": "c1",
+      "loc_ptop": 0.58,
+      "p_ungrounded": 0.048,
+      "p_target": 0.58,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.594,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-t07F-025",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "TERM_CURE_CONFLICT",
+      "c3"
+     ],
+     "stage": "defect_below_cut",
+     "tag": "FN:defect_below_cut",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.5866666666666666,
+      "p_na": 0.32,
+      "p_ic": 0.09333333333333334,
+      "gate_n": 3,
+      "noul": 0.196,
+      "defect_n": 5,
+      "pair_p": 0.14
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "TERM_NOTICE_MISMATCH",
+      "c3"
+     ],
+     "stage": "present",
+     "tag": "FP:rule_swap_same_clause",
+     "mech": "rule_swap_same_clause",
+     "margins": {
+      "gate": 0.013,
+      "defect": 0.216,
+      "location": 0.37,
+      "reason": 0.11
+     },
+     "tr": {
+      "p_assess": 0.5133333333333333,
+      "p_na": 0.3466666666666667,
+      "p_ic": 0.14,
+      "gate_n": 3,
+      "noul": 0.716,
+      "defect_n": 5,
+      "loc_top": "c3",
+      "loc_ptop": 0.82,
+      "p_ungrounded": 0.1,
+      "p_target": 0.82,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c3",
+      "pair_mass": null,
+      "p_reason": 0.61,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-t08F-032",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "RESTRICTION_SCOPE_MISMATCH",
+      "c1"
+     ],
+     "stage": "reason_reject",
+     "tag": "FN:reason_reject",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.92,
+      "p_na": 0.04,
+      "p_ic": 0.04,
+      "gate_n": 1,
+      "noul": 0.532,
+      "defect_n": 5,
+      "loc_top": "c1",
+      "loc_ptop": 0.54,
+      "p_ungrounded": 0.238,
+      "p_target": 0.54,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.4,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B09-010",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "TERM_NOTICE_MISMATCH",
+      "c2"
+     ],
+     "stage": "defect_below_cut",
+     "tag": "FN:defect_below_cut",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.9,
+      "p_na": 0.06,
+      "p_ic": 0.04,
+      "gate_n": 1,
+      "noul": 0.434,
+      "defect_n": 5
+     }
+    }
+   ]
+  },
+  {
+   "case": "B09-028",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "TERM_CURE_CONFLICT",
+      "c2"
+     ],
+     "stage": "defect_below_cut",
+     "tag": "FN:defect_below_cut",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.88,
+      "p_na": 0.08,
+      "p_ic": 0.04,
+      "gate_n": 1,
+      "noul": 0.096,
+      "defect_n": 5
+     }
+    }
+   ]
+  },
+  {
+   "case": "B12-034",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "WRONG_EVIDENCE",
+     "key": [
+      "TERM_CURE_CONFLICT",
+      "c2"
+     ],
+     "stage": "evidence",
+     "tag": "WRONG_EVIDENCE:evidence",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.9,
+      "p_na": 0.06,
+      "p_ic": 0.04,
+      "gate_n": 1,
+      "noul": 0.638,
+      "defect_n": 5,
+      "loc_top": "c1",
+      "loc_ptop": 0.58,
+      "p_ungrounded": 0.026000000000000002,
+      "p_target": 0.358,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c1",
+      "pair_mass": 0.938,
+      "p_reason": 0.51,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B13-014",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "INDEMNITY_CONTROL_CONFLICT",
+      "c2"
+     ],
+     "stage": "gate_na",
+     "tag": "FN:gate_na",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.3433333333333333,
+      "p_na": 0.6066666666666666,
+      "p_ic": 0.05000000000000001,
+      "gate_n": 3
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "RESTRICTION_EXCEPTION_CONFLICT",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:rule_swap_same_clause",
+     "mech": "rule_swap_same_clause",
+     "margins": {
+      "gate": 0.34,
+      "defect": 0.47,
+      "location": 0.34,
+      "reason": 0.0
+     },
+     "tr": {
+      "p_assess": 0.84,
+      "p_na": 0.08,
+      "p_ic": 0.08,
+      "gate_n": 1,
+      "noul": 0.97,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.84,
+      "p_ungrounded": 0.03,
+      "p_target": 0.11,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c1",
+      "pair_mass": 0.11,
+      "p_reason": 0.95,
+      "reason_cut": 0.95,
+      "reason_n": 5,
+      "screened": false
+     }
+    }
+   ]
+  },
+  {
+   "case": "B13-040",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "WRONG_EVIDENCE",
+     "key": [
+      "CONF_IP_SURVIVAL_CONFLICT",
+      "c2"
+     ],
+     "stage": "evidence",
+     "tag": "WRONG_EVIDENCE:evidence",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.86,
+      "p_na": 0.1,
+      "p_ic": 0.04,
+      "gate_n": 1,
+      "noul": 0.89,
+      "defect_n": 1,
+      "loc_top": "c2",
+      "loc_ptop": 0.524,
+      "p_ungrounded": 0.064,
+      "p_target": 0.524,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c2",
+      "pair_mass": 0.9259999999999999,
+      "p_reason": 0.81,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  }
+ ],
+ "devwide_1": [
+  {
+   "case": "A-1003",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "COC_REORG",
+      "c2"
+     ],
+     "stage": "defect_below_cut",
+     "tag": "FN:defect_below_cut",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.78,
+      "p_na": 0.05,
+      "p_ic": 0.17,
+      "gate_n": 1,
+      "noul": 0.174,
+      "defect_n": 5,
+      "pair_p": 0.15
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-1006",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "COC_REORG",
+      "c2"
+     ],
+     "stage": "loc_ungrounded",
+     "tag": "FN:loc_ungrounded",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.9,
+      "p_na": 0.06,
+      "p_ic": 0.04,
+      "gate_n": 1,
+      "noul": 0.5,
+      "defect_n": 5,
+      "pair_p": 0.5,
+      "pair_promoted": true,
+      "loc_top": "ungrounded",
+      "loc_ptop": 0.364,
+      "p_ungrounded": 0.364,
+      "p_target": 0.162,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": null,
+      "pair_mass": 0.40800000000000003
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "COC_TRIGGER",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:rule_swap_same_clause",
+     "mech": "rule_swap_same_clause",
+     "margins": {
+      "gate": 0.41,
+      "defect": 0.008,
+      "location": 0.31,
+      "reason": 0.068
+     },
+     "tr": {
+      "p_assess": 0.91,
+      "p_na": 0.02,
+      "p_ic": 0.07,
+      "gate_n": 1,
+      "noul": 0.508,
+      "defect_n": 5,
+      "loc_top": "c2",
+      "loc_ptop": 0.81,
+      "p_ungrounded": 0.05,
+      "p_target": 0.81,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.568,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-1026",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "COC_TRIGGER",
+      "c2"
+     ],
+     "stage": "loc_ungrounded",
+     "tag": "FN:anchor_swap(loc_ungrounded)",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.81,
+      "p_na": 0.01,
+      "p_ic": 0.18,
+      "gate_n": 1,
+      "noul": 0.87,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.46799999999999997,
+      "p_ungrounded": 0.01,
+      "p_target": 0.352,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": null,
+      "pair_mass": null
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "COC_DISCRETION",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:rule_swap_same_clause",
+     "mech": "rule_swap_same_clause",
+     "margins": {
+      "gate": 0.16,
+      "defect": 0.42,
+      "location": 0.094,
+      "reason": 0.222
+     },
+     "tr": {
+      "p_assess": 0.66,
+      "p_na": 0.27,
+      "p_ic": 0.07,
+      "gate_n": 1,
+      "noul": 0.92,
+      "defect_n": 1,
+      "loc_top": "c2",
+      "loc_ptop": 0.594,
+      "p_ungrounded": 0.016,
+      "p_target": 0.594,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.722,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "COC_TRIGGER",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:anchor_swap",
+     "mech": "anchor_swap",
+     "margins": {
+      "gate": 0.29,
+      "defect": 0.38,
+      "location": 0.38,
+      "reason": 0.45
+     },
+     "tr": {
+      "p_assess": 0.79,
+      "p_na": 0.02,
+      "p_ic": 0.19,
+      "gate_n": 1,
+      "noul": 0.88,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.88,
+      "p_ungrounded": 0.01,
+      "p_target": 0.88,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.95,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-1047",
+   "kind": "insufficient_context",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "COC_DISCRETION",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:context_case_flag",
+     "mech": "context_case_flag",
+     "margins": {
+      "gate": 0.063,
+      "defect": 0.17,
+      "location": 0.096,
+      "reason": 0.002
+     },
+     "tr": {
+      "p_assess": 0.5633333333333334,
+      "p_na": 0.01,
+      "p_ic": 0.4266666666666667,
+      "gate_n": 3,
+      "noul": 0.67,
+      "defect_n": 1,
+      "loc_top": "missing_protection",
+      "loc_ptop": 0.596,
+      "p_ungrounded": 0.156,
+      "p_target": 0.248,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "missing_protection",
+      "pair_mass": null,
+      "p_reason": 0.502,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-3013",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "COC_TRIGGER",
+      "c2"
+     ],
+     "stage": "dedupe",
+     "tag": "FN:anchor_swap(dedupe)",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.83,
+      "p_na": 0.01,
+      "p_ic": 0.16,
+      "gate_n": 1,
+      "noul": 0.95,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.83,
+      "p_ungrounded": 0.01,
+      "p_target": 0.12,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.98,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "COC_TRIGGER",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:anchor_swap",
+     "mech": "anchor_swap",
+     "margins": {
+      "gate": 0.3,
+      "defect": 0.45,
+      "location": 0.47,
+      "reason": 0.49
+     },
+     "tr": {
+      "p_assess": 0.8,
+      "p_na": 0.02,
+      "p_ic": 0.18,
+      "gate_n": 1,
+      "noul": 0.95,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.97,
+      "p_ungrounded": 0.0,
+      "p_target": 0.97,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.99,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-3014",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "COC_TRIGGER",
+      "c2"
+     ],
+     "stage": "dedupe",
+     "tag": "FN:anchor_swap(dedupe)",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.88,
+      "p_na": 0.01,
+      "p_ic": 0.11,
+      "gate_n": 1,
+      "noul": 0.92,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.82,
+      "p_ungrounded": 0.01,
+      "p_target": 0.11,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.98,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "COC_TRIGGER",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:anchor_swap",
+     "mech": "anchor_swap",
+     "margins": {
+      "gate": 0.37,
+      "defect": 0.43,
+      "location": 0.45,
+      "reason": 0.48
+     },
+     "tr": {
+      "p_assess": 0.87,
+      "p_na": 0.02,
+      "p_ic": 0.11,
+      "gate_n": 1,
+      "noul": 0.93,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.95,
+      "p_ungrounded": 0.01,
+      "p_target": 0.95,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.98,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-3020",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "COC_TRIGGER",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:sibling_rule_same_clause",
+     "mech": "sibling_rule_same_clause",
+     "margins": {
+      "gate": 0.12,
+      "defect": 0.44,
+      "location": 0.39,
+      "reason": 0.47
+     },
+     "tr": {
+      "p_assess": 0.62,
+      "p_na": 0.01,
+      "p_ic": 0.37,
+      "gate_n": 1,
+      "noul": 0.94,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.89,
+      "p_ungrounded": 0.02,
+      "p_target": 0.89,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.97,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-4007",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "UCC_UNREASONABLE_LIQUIDATED_DAMAGES",
+      "c1"
+     ],
+     "stage": "router_family_gate",
+     "tag": "FN:router_family_gate",
+     "mech": null,
+     "margins": null,
+     "tr": {}
+    }
+   ]
+  },
+  {
+   "case": "A-4009",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "PAYMENT_BASE_MISMATCH",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:sibling_rule_same_clause",
+     "mech": "sibling_rule_same_clause",
+     "margins": {
+      "gate": 0.05,
+      "defect": 0.49,
+      "location": 0.36,
+      "reason": 0.35
+     },
+     "tr": {
+      "p_assess": 0.5499999999999999,
+      "p_na": 0.3333333333333333,
+      "p_ic": 0.11666666666666665,
+      "gate_n": 3,
+      "noul": 0.99,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.86,
+      "p_ungrounded": 0.01,
+      "p_target": 0.86,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.85,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-4029",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "CONF_IP_RIGHTS_MISMATCH",
+      "c1"
+     ],
+     "stage": "gate_na",
+     "tag": "FN:gate_na",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.4066666666666667,
+      "p_na": 0.5166666666666666,
+      "p_ic": 0.07666666666666667,
+      "gate_n": 3
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-4034",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "CONF_IP_SURVIVAL_CONFLICT",
+      "c1"
+     ],
+     "stage": "defect_below_cut",
+     "tag": "FN:defect_below_cut",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.66,
+      "p_na": 0.26,
+      "p_ic": 0.08,
+      "gate_n": 1,
+      "noul": 0.25,
+      "defect_n": 1
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-4045",
+   "kind": "clean",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "RESTRICTION_SCOPE_MISMATCH",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:clean_case_flag",
+     "mech": "clean_case_flag",
+     "margins": {
+      "gate": 0.36,
+      "defect": 0.31,
+      "location": 0.294,
+      "reason": 0.128
+     },
+     "tr": {
+      "p_assess": 0.86,
+      "p_na": 0.06,
+      "p_ic": 0.08,
+      "gate_n": 1,
+      "noul": 0.81,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.794,
+      "p_ungrounded": 0.164,
+      "p_target": 0.794,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.628,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    },
+    {
+     "kind": "STATUS",
+     "key": [
+      "CONF_IP_RIGHTS_MISMATCH",
+      "c1"
+     ],
+     "stage": "gate_probe_ic",
+     "tag": "STATUS:gold_absent_pred_insufficient_context@gate_probe_ic",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.4633333333333333,
+      "p_na": 0.4166666666666667,
+      "p_ic": 0.12,
+      "gate_n": 3,
+      "abstention": "probe",
+      "noul": 0.49
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-6006",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "COC_TRIGGER",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:sibling_rule_same_clause",
+     "mech": "sibling_rule_same_clause",
+     "margins": {
+      "gate": 0.39,
+      "defect": 0.43,
+      "location": 0.43,
+      "reason": 0.45
+     },
+     "tr": {
+      "p_assess": 0.89,
+      "p_na": 0.01,
+      "p_ic": 0.1,
+      "gate_n": 1,
+      "noul": 0.93,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.93,
+      "p_ungrounded": 0.01,
+      "p_target": 0.93,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.95,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-6013",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "UCC_MERCHANTABILITY_LANGUAGE",
+      "c1"
+     ],
+     "stage": "loc_ungrounded",
+     "tag": "FN:loc_ungrounded",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.88,
+      "p_na": 0.03,
+      "p_ic": 0.09,
+      "gate_n": 1,
+      "noul": 0.88,
+      "defect_n": 1,
+      "loc_top": "missing_protection",
+      "loc_ptop": 0.49800000000000005,
+      "p_ungrounded": 0.02,
+      "p_target": 0.48200000000000004,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": null,
+      "pair_mass": null
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-6060",
+   "kind": "insufficient_context",
+   "issues": [
+    {
+     "kind": "STATUS",
+     "key": [
+      "WARRANTY_DURATION_MISMATCH",
+      "c1"
+     ],
+     "stage": "router_family_gate",
+     "tag": "STATUS:gold_insufficient_context_pred_absent@router_family_gate",
+     "mech": null,
+     "margins": null,
+     "tr": {}
+    }
+   ]
+  },
+  {
+   "case": "A-8036",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "CONF_IP_SURVIVAL_CONFLICT",
+      "c2"
+     ],
+     "stage": "defect_below_cut",
+     "tag": "FN:defect_below_cut",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.81,
+      "p_na": 0.09,
+      "p_ic": 0.1,
+      "gate_n": 1,
+      "noul": 0.49000000000000005,
+      "defect_n": 5
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-h07T-026",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "WRONG_EVIDENCE",
+     "key": [
+      "UCC_MERCHANTABILITY_LANGUAGE",
+      "c3"
+     ],
+     "stage": "evidence",
+     "tag": "WRONG_EVIDENCE:evidence",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.95,
+      "p_na": 0.02,
+      "p_ic": 0.03,
+      "gate_n": 1,
+      "noul": 0.97,
+      "defect_n": 1,
+      "loc_top": "missing_protection",
+      "loc_ptop": 0.84,
+      "p_ungrounded": 0.01,
+      "p_target": 0.15,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "missing_protection",
+      "pair_mass": null,
+      "p_reason": 0.92,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-h07T-037",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "WRONG_EVIDENCE",
+     "key": [
+      "WARRANTY_REMEDY_CONFLICT",
+      "c2"
+     ],
+     "stage": "evidence",
+     "tag": "WRONG_EVIDENCE:evidence",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.86,
+      "p_na": 0.07,
+      "p_ic": 0.07,
+      "gate_n": 1,
+      "noul": 0.81,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.588,
+      "p_ungrounded": 0.032,
+      "p_target": 0.352,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c1",
+      "pair_mass": 0.94,
+      "p_reason": 0.86,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-h07T-040",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "WARRANTY_REMEDY_CONFLICT",
+      "c2"
+     ],
+     "stage": "defect_below_cut",
+     "tag": "FN:defect_below_cut",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.8,
+      "p_na": 0.06,
+      "p_ic": 0.14,
+      "gate_n": 1,
+      "noul": 0.392,
+      "defect_n": 5,
+      "pair_p": 0.35
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "RESTRICTION_SCOPE_MISMATCH",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:rule_swap_same_clause",
+     "mech": "rule_swap_same_clause",
+     "margins": {
+      "gate": 0.22,
+      "defect": 0.27,
+      "location": 0.182,
+      "reason": 0.19
+     },
+     "tr": {
+      "p_assess": 0.72,
+      "p_na": 0.17,
+      "p_ic": 0.11,
+      "gate_n": 1,
+      "noul": 0.77,
+      "defect_n": 1,
+      "loc_top": "c2",
+      "loc_ptop": 0.682,
+      "p_ungrounded": 0.144,
+      "p_target": 0.682,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.6900000000000001,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-h08T-032",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "WRONG_EVIDENCE",
+     "key": [
+      "CONF_IP_SURVIVAL_CONFLICT",
+      "c2"
+     ],
+     "stage": "evidence",
+     "tag": "WRONG_EVIDENCE:evidence",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.53,
+      "p_na": 0.4333333333333333,
+      "p_ic": 0.03666666666666667,
+      "gate_n": 3,
+      "noul": 0.95,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.536,
+      "p_ungrounded": 0.044,
+      "p_target": 0.42000000000000004,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c1",
+      "pair_mass": 0.9560000000000001,
+      "p_reason": 0.96,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-h08T-036",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "CONF_IP_SURVIVAL_CONFLICT",
+      "c4"
+     ],
+     "stage": "loc_ungrounded",
+     "tag": "FN:loc_ungrounded",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.73,
+      "p_na": 0.23,
+      "p_ic": 0.04,
+      "gate_n": 1,
+      "noul": 0.74,
+      "defect_n": 1,
+      "loc_top": "ungrounded",
+      "loc_ptop": 0.4,
+      "p_ungrounded": 0.4,
+      "p_target": 0.124,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c3",
+      "loc_decided": null,
+      "pair_mass": 0.514
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-h08T-040",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "CONF_IP_SURVIVAL_CONFLICT",
+      "c2"
+     ],
+     "stage": "gate_na",
+     "tag": "FN:gate_na",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.22,
+      "p_na": 0.74,
+      "p_ic": 0.04,
+      "gate_n": 1
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-h10T-040",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "COC_TRIGGER",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:sibling_rule_same_clause",
+     "mech": "sibling_rule_same_clause",
+     "margins": {
+      "gate": 0.38,
+      "defect": 0.41,
+      "location": 0.42,
+      "reason": 0.24
+     },
+     "tr": {
+      "p_assess": 0.88,
+      "p_na": 0.02,
+      "p_ic": 0.1,
+      "gate_n": 1,
+      "noul": 0.91,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.92,
+      "p_ungrounded": 0.02,
+      "p_target": 0.92,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.74,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-h11T-012",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "COC_TRIGGER",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:sibling_rule_same_clause",
+     "mech": "sibling_rule_same_clause",
+     "margins": {
+      "gate": 0.4,
+      "defect": 0.45,
+      "location": 0.32,
+      "reason": 0.48
+     },
+     "tr": {
+      "p_assess": 0.9,
+      "p_na": 0.02,
+      "p_ic": 0.08,
+      "gate_n": 1,
+      "noul": 0.95,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.82,
+      "p_ungrounded": 0.01,
+      "p_target": 0.82,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.98,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "A-h11T-015",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "COC_REORG",
+      "c1"
+     ],
+     "stage": "gate_abstain_absent",
+     "tag": "FN:gate_abstain_absent",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.43,
+      "p_na": 0.47333333333333333,
+      "p_ic": 0.09666666666666668,
+      "gate_n": 3,
+      "abstention": "absent"
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "COC_TRIGGER",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:rule_swap_same_clause",
+     "mech": "rule_swap_same_clause",
+     "margins": {
+      "gate": 0.47,
+      "defect": 0.45,
+      "location": 0.47,
+      "reason": 0.44
+     },
+     "tr": {
+      "p_assess": 0.97,
+      "p_na": 0.01,
+      "p_ic": 0.02,
+      "gate_n": 1,
+      "noul": 0.95,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.92,
+      "p_ungrounded": 0.0,
+      "p_target": 0.92,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.94,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0196",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "DISPUTE_FORUM_MISMATCH",
+      "c1"
+     ],
+     "stage": "defect_below_cut",
+     "tag": "FN:defect_below_cut",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.67,
+      "p_na": 0.28,
+      "p_ic": 0.05,
+      "gate_n": 1,
+      "noul": 0.32,
+      "defect_n": 1
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0206",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "INDEMNITY_CONTROL_CONFLICT",
+      "c2"
+     ],
+     "stage": "defect_below_cut",
+     "tag": "FN:defect_below_cut",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.73,
+      "p_na": 0.12,
+      "p_ic": 0.15,
+      "gate_n": 1,
+      "noul": 0.49400000000000005,
+      "defect_n": 5
+     }
+    },
+    {
+     "kind": "FN",
+     "key": [
+      "INDEMNITY_SCOPE_MISMATCH",
+      "c1"
+     ],
+     "stage": "prune_family",
+     "tag": "FN:prune_family",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.82,
+      "p_na": 0.03,
+      "p_ic": 0.15,
+      "gate_n": 1,
+      "noul": 0.95,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.98,
+      "p_ungrounded": 0.01,
+      "p_target": 0.98,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.98,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "PAYMENT_BASE_MISMATCH",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:rule_swap_same_clause",
+     "mech": "rule_swap_same_clause",
+     "margins": {
+      "gate": 0.37,
+      "defect": 0.47,
+      "location": 0.41,
+      "reason": 0.36
+     },
+     "tr": {
+      "p_assess": 0.87,
+      "p_na": 0.04,
+      "p_ic": 0.09,
+      "gate_n": 1,
+      "noul": 0.97,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.91,
+      "p_ungrounded": 0.01,
+      "p_target": 0.91,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.86,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0209",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "INDEMNITY_CONTROL_CONFLICT",
+      "c2"
+     ],
+     "stage": "gate_probe_absent",
+     "tag": "FN:gate_probe_absent",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.49,
+      "p_na": 0.2333333333333333,
+      "p_ic": 0.27666666666666667,
+      "gate_n": 3,
+      "abstention": "probe",
+      "noul": 0.07
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0212",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "INDEMNITY_CONTROL_CONFLICT",
+      "c2"
+     ],
+     "stage": "reason_reject",
+     "tag": "FN:reason_reject",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.76,
+      "p_na": 0.08,
+      "p_ic": 0.16,
+      "gate_n": 1,
+      "noul": 0.624,
+      "defect_n": 5,
+      "loc_top": "c2",
+      "loc_ptop": 0.51,
+      "p_ungrounded": 0.304,
+      "p_target": 0.51,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c2",
+      "pair_mass": 0.51,
+      "p_reason": 0.49400000000000005,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0232",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "RESTRICTION_SCOPE_MISMATCH",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:extra_in_faulty_case",
+     "mech": "extra_in_faulty_case",
+     "margins": {
+      "gate": 0.22,
+      "defect": 0.084,
+      "location": 0.13,
+      "reason": 0.064
+     },
+     "tr": {
+      "p_assess": 0.72,
+      "p_na": 0.17,
+      "p_ic": 0.11,
+      "gate_n": 1,
+      "noul": 0.584,
+      "defect_n": 5,
+      "loc_top": "c2",
+      "loc_ptop": 0.63,
+      "p_ungrounded": 0.21400000000000002,
+      "p_target": 0.63,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.564,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0240",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "UCC_REMEDY_NOT_EXCLUSIVE",
+      "c1"
+     ],
+     "stage": "loc_ungrounded",
+     "tag": "FN:loc_ungrounded",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.51,
+      "p_na": 0.3666666666666667,
+      "p_ic": 0.12333333333333334,
+      "gate_n": 3,
+      "noul": 0.87,
+      "defect_n": 1,
+      "loc_top": "missing_protection",
+      "loc_ptop": 0.41200000000000003,
+      "p_ungrounded": 0.033999999999999996,
+      "p_target": 0.384,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": null,
+      "pair_mass": null
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "RESTRICTION_SCOPE_MISMATCH",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:extra_in_faulty_case",
+     "mech": "extra_in_faulty_case",
+     "margins": {
+      "gate": 0.23,
+      "defect": 0.204,
+      "location": 0.25,
+      "reason": 0.26
+     },
+     "tr": {
+      "p_assess": 0.73,
+      "p_na": 0.12,
+      "p_ic": 0.15,
+      "gate_n": 1,
+      "noul": 0.704,
+      "defect_n": 5,
+      "loc_top": "c2",
+      "loc_ptop": 0.75,
+      "p_ungrounded": 0.09,
+      "p_target": 0.75,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.76,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0242",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "UCC_REMEDY_NOT_EXCLUSIVE",
+      "c1"
+     ],
+     "stage": "loc_ungrounded",
+     "tag": "FN:loc_ungrounded",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.63,
+      "p_na": 0.26,
+      "p_ic": 0.11,
+      "gate_n": 1,
+      "noul": 0.76,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.472,
+      "p_ungrounded": 0.064,
+      "p_target": 0.472,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": null,
+      "pair_mass": null
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0245",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "WRONG_EVIDENCE",
+     "key": [
+      "LIAB_CAP_MISMATCH",
+      "c1"
+     ],
+     "stage": "evidence",
+     "tag": "WRONG_EVIDENCE:evidence",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.91,
+      "p_na": 0.04,
+      "p_ic": 0.05,
+      "gate_n": 1,
+      "noul": 0.87,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.93,
+      "p_ungrounded": 0.02,
+      "p_target": 0.93,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.95,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0248",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "LIAB_CARVEOUT_CONFLICT",
+      "c2"
+     ],
+     "stage": "select_rules",
+     "tag": "FN:select_rules",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.86,
+      "p_na": 0.07,
+      "p_ic": 0.07,
+      "gate_n": 1,
+      "noul": 0.84,
+      "defect_n": 1,
+      "loc_top": "c2",
+      "loc_ptop": 0.43200000000000005,
+      "p_ungrounded": 0.138,
+      "p_target": 0.43200000000000005,
+      "loc_n": 5,
+      "pair_grounded": true,
+      "support": "c1",
+      "loc_decided": "c2",
+      "pair_mass": 0.8380000000000001,
+      "p_reason": 0.554,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "LIAB_CAP_MISMATCH",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:rule_swap_same_clause",
+     "mech": "rule_swap_same_clause",
+     "margins": {
+      "gate": 0.34,
+      "defect": 0.102,
+      "location": 0.116,
+      "reason": 0.122
+     },
+     "tr": {
+      "p_assess": 0.84,
+      "p_na": 0.08,
+      "p_ic": 0.08,
+      "gate_n": 1,
+      "noul": 0.602,
+      "defect_n": 5,
+      "loc_top": "c2",
+      "loc_ptop": 0.616,
+      "p_ungrounded": 0.156,
+      "p_target": 0.616,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.622,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0257",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "WRONG_EVIDENCE",
+     "key": [
+      "RESTRICTION_EXCEPTION_CONFLICT",
+      "c2"
+     ],
+     "stage": "evidence",
+     "tag": "WRONG_EVIDENCE:evidence",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.83,
+      "p_na": 0.09,
+      "p_ic": 0.08,
+      "gate_n": 1,
+      "noul": 0.86,
+      "defect_n": 5,
+      "pair_p": 0.86,
+      "pair_promoted": true,
+      "loc_top": "c1",
+      "loc_ptop": 0.638,
+      "p_ungrounded": 0.10800000000000001,
+      "p_target": 0.144,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c1",
+      "pair_mass": 0.782,
+      "p_reason": 0.76,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0261",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "RESTRICTION_SCOPE_MISMATCH",
+      "c1"
+     ],
+     "stage": "select_rules",
+     "tag": "FN:select_rules",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.87,
+      "p_na": 0.08,
+      "p_ic": 0.05,
+      "gate_n": 1,
+      "noul": 0.78,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.88,
+      "p_ungrounded": 0.06,
+      "p_target": 0.88,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.714,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0267",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "RESTRICTION_SCOPE_MISMATCH",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:extra_in_faulty_case",
+     "mech": "extra_in_faulty_case",
+     "margins": {
+      "gate": 0.33,
+      "defect": 0.35,
+      "location": 0.35,
+      "reason": 0.24
+     },
+     "tr": {
+      "p_assess": 0.83,
+      "p_na": 0.11,
+      "p_ic": 0.06,
+      "gate_n": 1,
+      "noul": 0.85,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.85,
+      "p_ungrounded": 0.03,
+      "p_target": 0.85,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.74,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0283",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "TERM_NOTICE_MISMATCH",
+      "c1"
+     ],
+     "stage": "select_rules",
+     "tag": "FN:anchor_swap(select_rules)",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.89,
+      "p_na": 0.05,
+      "p_ic": 0.06,
+      "gate_n": 1,
+      "noul": 0.818,
+      "defect_n": 5,
+      "loc_top": "c1",
+      "loc_ptop": 0.596,
+      "p_ungrounded": 0.022,
+      "p_target": 0.596,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.576,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "TERM_CURE_CONFLICT",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:rule_swap_same_clause",
+     "mech": "rule_swap_same_clause",
+     "margins": {
+      "gate": 0.22,
+      "defect": 0.31,
+      "location": 0.158,
+      "reason": 0.194
+     },
+     "tr": {
+      "p_assess": 0.72,
+      "p_na": 0.14,
+      "p_ic": 0.14,
+      "gate_n": 1,
+      "noul": 0.8099999999999999,
+      "defect_n": 5,
+      "loc_top": "c1",
+      "loc_ptop": 0.658,
+      "p_ungrounded": 0.026000000000000002,
+      "p_target": 0.658,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": "c1",
+      "pair_mass": 0.658,
+      "p_reason": 0.694,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "TERM_NOTICE_MISMATCH",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:anchor_swap",
+     "mech": "anchor_swap",
+     "margins": {
+      "gate": 0.27,
+      "defect": 0.37,
+      "location": 0.3,
+      "reason": 0.044
+     },
+     "tr": {
+      "p_assess": 0.77,
+      "p_na": 0.18,
+      "p_ic": 0.05,
+      "gate_n": 1,
+      "noul": 0.87,
+      "defect_n": 1,
+      "loc_top": "c2",
+      "loc_ptop": 0.8,
+      "p_ungrounded": 0.02,
+      "p_target": 0.8,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.5439999999999999,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0287",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "TERM_NOTICE_MISMATCH",
+      "c2"
+     ],
+     "stage": "reason_reject",
+     "tag": "FN:reason_reject",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.54,
+      "p_na": 0.37666666666666665,
+      "p_ic": 0.08333333333333333,
+      "gate_n": 3,
+      "noul": 0.536,
+      "defect_n": 5,
+      "loc_top": "c2",
+      "loc_ptop": 0.59,
+      "p_ungrounded": 0.20800000000000002,
+      "p_target": 0.59,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.356,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0301",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "RESTRICTION_SCOPE_MISMATCH",
+      "c1"
+     ],
+     "stage": "reason_reject",
+     "tag": "FN:reason_reject",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.9,
+      "p_na": 0.05,
+      "p_ic": 0.05,
+      "gate_n": 1,
+      "noul": 0.596,
+      "defect_n": 5,
+      "loc_top": "c1",
+      "loc_ptop": 0.83,
+      "p_ungrounded": 0.07,
+      "p_target": 0.83,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.492,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    },
+    {
+     "kind": "WRONG_EVIDENCE",
+     "key": [
+      "RESTRICTION_EXCEPTION_CONFLICT",
+      "c2"
+     ],
+     "stage": "evidence",
+     "tag": "WRONG_EVIDENCE:evidence",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.72,
+      "p_na": 0.09,
+      "p_ic": 0.19,
+      "gate_n": 1,
+      "noul": 0.612,
+      "defect_n": 5,
+      "loc_top": "c1",
+      "loc_ptop": 0.544,
+      "p_ungrounded": 0.20600000000000002,
+      "p_target": 0.10200000000000001,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c1",
+      "pair_mass": 0.646,
+      "p_reason": 0.612,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0304",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "RESTRICTION_SCOPE_MISMATCH",
+      "c1"
+     ],
+     "stage": "select_rules",
+     "tag": "FN:select_rules",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.9,
+      "p_na": 0.06,
+      "p_ic": 0.04,
+      "gate_n": 1,
+      "noul": 0.72,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.86,
+      "p_ungrounded": 0.05,
+      "p_target": 0.86,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.6839999999999999,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0313",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "RESTRICTION_SCOPE_MISMATCH",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:duplicate_same_rule_other_clause",
+     "mech": "duplicate_same_rule_other_clause",
+     "margins": {
+      "gate": 0.4,
+      "defect": 0.23,
+      "location": 0.182,
+      "reason": 0.15
+     },
+     "tr": {
+      "p_assess": 0.9,
+      "p_na": 0.05,
+      "p_ic": 0.05,
+      "gate_n": 1,
+      "noul": 0.73,
+      "defect_n": 1,
+      "loc_top": "c2",
+      "loc_ptop": 0.682,
+      "p_ungrounded": 0.082,
+      "p_target": 0.682,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.65,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0505",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "UCC_REMEDY_NOT_EXCLUSIVE",
+      "c2"
+     ],
+     "stage": "gate_na",
+     "tag": "FN:gate_na",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.29,
+      "p_na": 0.61,
+      "p_ic": 0.1,
+      "gate_n": 1
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0506",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "UCC_REMEDY_NOT_EXCLUSIVE",
+      "c1"
+     ],
+     "stage": "gate_abstain_absent",
+     "tag": "FN:gate_abstain_absent",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.35333333333333333,
+      "p_na": 0.4066666666666667,
+      "p_ic": 0.24,
+      "gate_n": 3,
+      "abstention": "absent"
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0508",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "UCC_REMEDY_NOT_EXCLUSIVE",
+      "c2"
+     ],
+     "stage": "gate_na",
+     "tag": "FN:gate_na",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.33,
+      "p_na": 0.5066666666666667,
+      "p_ic": 0.16333333333333333,
+      "gate_n": 3
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0515",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "LIAB_CAP_MISMATCH",
+      "c2"
+     ],
+     "stage": "gate_na",
+     "tag": "FN:gate_na",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.44333333333333336,
+      "p_na": 0.5066666666666667,
+      "p_ic": 0.05000000000000001,
+      "gate_n": 3
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0521",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "INDEMNITY_SCOPE_MISMATCH",
+      "c1"
+     ],
+     "stage": "reason_reject",
+     "tag": "FN:reason_reject",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.8,
+      "p_na": 0.01,
+      "p_ic": 0.19,
+      "gate_n": 1,
+      "noul": 0.73,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.76,
+      "p_ungrounded": 0.15,
+      "p_target": 0.76,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.49800000000000005,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0526",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "INDEMNITY_CONTROL_CONFLICT",
+      "c2"
+     ],
+     "stage": "loc_ungrounded",
+     "tag": "FN:loc_ungrounded",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.78,
+      "p_na": 0.05,
+      "p_ic": 0.17,
+      "gate_n": 1,
+      "noul": 0.602,
+      "defect_n": 5,
+      "loc_top": "c2",
+      "loc_ptop": 0.4,
+      "p_ungrounded": 0.132,
+      "p_target": 0.4,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": null,
+      "pair_mass": 0.4
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0548",
+   "kind": "insufficient_context",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "LIAB_CAP_MISMATCH",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:context_case_flag",
+     "mech": "context_case_flag",
+     "margins": {
+      "gate": 0.24,
+      "defect": 0.27,
+      "location": 0.27,
+      "reason": 0.074
+     },
+     "tr": {
+      "p_assess": 0.74,
+      "p_na": 0.15,
+      "p_ic": 0.11,
+      "gate_n": 1,
+      "noul": 0.77,
+      "defect_n": 1,
+      "loc_top": "c2",
+      "loc_ptop": 0.77,
+      "p_ungrounded": 0.1,
+      "p_target": 0.77,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.5740000000000001,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0602",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "UCC_LIMITATIONS_PERIOD",
+      "c1"
+     ],
+     "stage": "router_family_gate",
+     "tag": "FN:router_family_gate",
+     "mech": null,
+     "margins": null,
+     "tr": {}
+    }
+   ]
+  },
+  {
+   "case": "B-0623",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "RESTRICTION_SCOPE_MISMATCH",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:duplicate_same_rule_other_clause",
+     "mech": "duplicate_same_rule_other_clause",
+     "margins": {
+      "gate": 0.09,
+      "defect": 0.16,
+      "location": 0.156,
+      "reason": 0.248
+     },
+     "tr": {
+      "p_assess": 0.59,
+      "p_na": 0.3,
+      "p_ic": 0.11,
+      "gate_n": 3,
+      "noul": 0.66,
+      "defect_n": 1,
+      "loc_top": "c2",
+      "loc_ptop": 0.656,
+      "p_ungrounded": 0.174,
+      "p_target": 0.656,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.748,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0624",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "RESTRICTION_SCOPE_MISMATCH",
+      "c1"
+     ],
+     "stage": "select_rules",
+     "tag": "FN:select_rules",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.85,
+      "p_na": 0.08,
+      "p_ic": 0.07,
+      "gate_n": 1,
+      "noul": 0.72,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.83,
+      "p_ungrounded": 0.07,
+      "p_target": 0.83,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.73,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0631",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "WRONG_EVIDENCE",
+     "key": [
+      "RESTRICTION_EXCEPTION_CONFLICT",
+      "c2"
+     ],
+     "stage": "evidence",
+     "tag": "WRONG_EVIDENCE:evidence",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.72,
+      "p_na": 0.13,
+      "p_ic": 0.15,
+      "gate_n": 1,
+      "noul": 0.638,
+      "defect_n": 5,
+      "pair_p": 0.638,
+      "pair_promoted": true,
+      "loc_top": "c1",
+      "loc_ptop": 0.524,
+      "p_ungrounded": 0.20600000000000002,
+      "p_target": 0.08399999999999999,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c1",
+      "pair_mass": 0.608,
+      "p_reason": 0.6559999999999999,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0632",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "RESTRICTION_EXCEPTION_CONFLICT",
+      "c2"
+     ],
+     "stage": "defect_below_cut",
+     "tag": "FN:defect_below_cut",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.73,
+      "p_na": 0.19,
+      "p_ic": 0.08,
+      "gate_n": 1,
+      "noul": 0.32,
+      "defect_n": 1,
+      "pair_p": 0.27
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0635",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "RESTRICTION_SCOPE_MISMATCH",
+      "c1"
+     ],
+     "stage": "defect_below_cut",
+     "tag": "FN:defect_below_cut",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.84,
+      "p_na": 0.05,
+      "p_ic": 0.11,
+      "gate_n": 1,
+      "noul": 0.40800000000000003,
+      "defect_n": 5
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0636",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "RESTRICTION_EXCEPTION_CONFLICT",
+      "c2"
+     ],
+     "stage": "defect_below_cut",
+     "tag": "FN:defect_below_cut",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.74,
+      "p_na": 0.15,
+      "p_ic": 0.11,
+      "gate_n": 1,
+      "noul": 0.26,
+      "defect_n": 1,
+      "pair_p": 0.396
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0640",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "RESTRICTION_SCOPE_MISMATCH",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:extra_in_faulty_case",
+     "mech": "extra_in_faulty_case",
+     "margins": {
+      "gate": 0.27,
+      "defect": 0.29,
+      "location": 0.35,
+      "reason": 0.28
+     },
+     "tr": {
+      "p_assess": 0.77,
+      "p_na": 0.07,
+      "p_ic": 0.16,
+      "gate_n": 1,
+      "noul": 0.79,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.85,
+      "p_ungrounded": 0.05,
+      "p_target": 0.85,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.78,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0648",
+   "kind": "insufficient_context",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "DISPUTE_FORUM_MISMATCH",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:context_case_flag",
+     "mech": "context_case_flag",
+     "margins": {
+      "gate": 0.12,
+      "defect": 0.28,
+      "location": 0.39,
+      "reason": 0.044
+     },
+     "tr": {
+      "p_assess": 0.62,
+      "p_na": 0.06,
+      "p_ic": 0.32,
+      "gate_n": 1,
+      "noul": 0.78,
+      "defect_n": 1,
+      "loc_top": "c2",
+      "loc_ptop": 0.89,
+      "p_ungrounded": 0.03,
+      "p_target": 0.89,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.544,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-0650",
+   "kind": "insufficient_context",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "RESTRICTION_SCOPE_MISMATCH",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:context_case_flag",
+     "mech": "context_case_flag",
+     "margins": {
+      "gate": 0.32,
+      "defect": 0.43,
+      "location": 0.43,
+      "reason": 0.42
+     },
+     "tr": {
+      "p_assess": 0.82,
+      "p_na": 0.04,
+      "p_ic": 0.14,
+      "gate_n": 1,
+      "noul": 0.93,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.93,
+      "p_ungrounded": 0.04,
+      "p_target": 0.93,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.92,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-t07F-009",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "UCC_REMEDY_NOT_EXCLUSIVE",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:duplicate_same_rule_other_clause",
+     "mech": "duplicate_same_rule_other_clause",
+     "margins": {
+      "gate": -0.01,
+      "defect": 0.466,
+      "location": 0.31,
+      "reason": 0.4
+     },
+     "tr": {
+      "p_assess": 0.49,
+      "p_na": 0.39666666666666667,
+      "p_ic": 0.11333333333333333,
+      "gate_n": 3,
+      "abstention": "probe",
+      "noul": 0.966,
+      "defect_n": 5,
+      "loc_top": "missing_protection",
+      "loc_ptop": 0.81,
+      "p_ungrounded": 0.0,
+      "p_target": 0.08,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": "missing_protection",
+      "pair_mass": null,
+      "p_reason": 0.9,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-t07F-015",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "LIAB_CAP_MISMATCH",
+      "c2"
+     ],
+     "stage": "select_rules",
+     "tag": "FN:anchor_swap(select_rules)",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.86,
+      "p_na": 0.11,
+      "p_ic": 0.03,
+      "gate_n": 1,
+      "noul": 0.81,
+      "defect_n": 1,
+      "loc_top": "c2",
+      "loc_ptop": 0.86,
+      "p_ungrounded": 0.08,
+      "p_target": 0.86,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.72,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "LIAB_CAP_MISMATCH",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:anchor_swap",
+     "mech": "anchor_swap",
+     "margins": {
+      "gate": 0.36,
+      "defect": 0.23,
+      "location": 0.14,
+      "reason": 0.134
+     },
+     "tr": {
+      "p_assess": 0.86,
+      "p_na": 0.07,
+      "p_ic": 0.07,
+      "gate_n": 1,
+      "noul": 0.73,
+      "defect_n": 1,
+      "loc_top": "c2",
+      "loc_ptop": 0.59,
+      "p_ungrounded": 0.136,
+      "p_target": 0.236,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.634,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "PAYMENT_BASE_MISMATCH",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:rule_swap_same_clause",
+     "mech": "rule_swap_same_clause",
+     "margins": {
+      "gate": 0.22,
+      "defect": 0.41,
+      "location": 0.46,
+      "reason": 0.35
+     },
+     "tr": {
+      "p_assess": 0.72,
+      "p_na": 0.22,
+      "p_ic": 0.06,
+      "gate_n": 1,
+      "noul": 0.91,
+      "defect_n": 1,
+      "loc_top": "c2",
+      "loc_ptop": 0.91,
+      "p_ungrounded": 0.03,
+      "p_target": 0.91,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.85,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-t07F-020",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "LIAB_CAP_MISMATCH",
+      "c2"
+     ],
+     "stage": "prune_family",
+     "tag": "FN:anchor_swap(prune_family)",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.88,
+      "p_na": 0.06,
+      "p_ic": 0.06,
+      "gate_n": 1,
+      "noul": 0.85,
+      "defect_n": 1,
+      "loc_top": "c2",
+      "loc_ptop": 0.74,
+      "p_ungrounded": 0.04,
+      "p_target": 0.74,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.91,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "LIAB_CAP_MISMATCH",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:anchor_swap",
+     "mech": "anchor_swap",
+     "margins": {
+      "gate": 0.26,
+      "defect": 0.25,
+      "location": 0.174,
+      "reason": 0.4
+     },
+     "tr": {
+      "p_assess": 0.76,
+      "p_na": 0.1,
+      "p_ic": 0.14,
+      "gate_n": 1,
+      "noul": 0.75,
+      "defect_n": 1,
+      "loc_top": "c2",
+      "loc_ptop": 0.624,
+      "p_ungrounded": 0.086,
+      "p_target": 0.162,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.9,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "PAYMENT_BASE_MISMATCH",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:rule_swap_same_clause",
+     "mech": "rule_swap_same_clause",
+     "margins": {
+      "gate": 0.36,
+      "defect": 0.45,
+      "location": 0.32,
+      "reason": 0.45
+     },
+     "tr": {
+      "p_assess": 0.86,
+      "p_na": 0.06,
+      "p_ic": 0.08,
+      "gate_n": 1,
+      "noul": 0.95,
+      "defect_n": 1,
+      "loc_top": "c2",
+      "loc_ptop": 0.77,
+      "p_ungrounded": 0.04,
+      "p_target": 0.77,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.95,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-t07F-023",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "TERM_CURE_CONFLICT",
+      "c3"
+     ],
+     "stage": "defect_below_cut",
+     "tag": "FN:defect_below_cut",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.79,
+      "p_na": 0.14,
+      "p_ic": 0.07,
+      "gate_n": 1,
+      "noul": 0.23200000000000004,
+      "defect_n": 5,
+      "pair_p": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-t07F-032",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "TERM_CURE_CONFLICT",
+      "c2"
+     ],
+     "stage": "reason_reject",
+     "tag": "FN:reason_reject",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.82,
+      "p_na": 0.13,
+      "p_ic": 0.05,
+      "gate_n": 1,
+      "noul": 0.58,
+      "defect_n": 5,
+      "pair_p": 0.58,
+      "pair_promoted": true,
+      "loc_top": "c2",
+      "loc_ptop": 0.81,
+      "p_ungrounded": 0.09,
+      "p_target": 0.81,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c2",
+      "pair_mass": 0.8700000000000001,
+      "p_reason": 0.466,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "TERM_NOTICE_MISMATCH",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:rule_swap_same_clause",
+     "mech": "rule_swap_same_clause",
+     "margins": {
+      "gate": 0.31,
+      "defect": 0.208,
+      "location": 0.36,
+      "reason": 0.004
+     },
+     "tr": {
+      "p_assess": 0.81,
+      "p_na": 0.13,
+      "p_ic": 0.06,
+      "gate_n": 1,
+      "noul": 0.708,
+      "defect_n": 5,
+      "loc_top": "c2",
+      "loc_ptop": 0.86,
+      "p_ungrounded": 0.06,
+      "p_target": 0.86,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": null,
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.504,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-t07F-034",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "TERM_CURE_CONFLICT",
+      "c2"
+     ],
+     "stage": "defect_below_cut",
+     "tag": "FN:defect_below_cut",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.85,
+      "p_na": 0.1,
+      "p_ic": 0.05,
+      "gate_n": 1,
+      "noul": 0.164,
+      "defect_n": 5,
+      "pair_p": 0.33
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-t07F-035",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "TERM_CURE_CONFLICT",
+      "c2"
+     ],
+     "stage": "defect_below_cut",
+     "tag": "FN:defect_below_cut",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.83,
+      "p_na": 0.08,
+      "p_ic": 0.09,
+      "gate_n": 1,
+      "noul": 0.382,
+      "defect_n": 5
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-t07F-036",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "TERM_CURE_CONFLICT",
+      "c2"
+     ],
+     "stage": "reason_reject",
+     "tag": "FN:reason_reject",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.69,
+      "p_na": 0.17,
+      "p_ic": 0.14,
+      "gate_n": 1,
+      "noul": 0.5,
+      "defect_n": 5,
+      "loc_top": "c2",
+      "loc_ptop": 0.622,
+      "p_ungrounded": 0.074,
+      "p_target": 0.622,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c2",
+      "pair_mass": 0.622,
+      "p_reason": 0.654,
+      "reason_cut": 0.95,
+      "reason_n": 5,
+      "screened": false
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-t08F-013",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "UCC_LIMITATIONS_PERIOD",
+      "c1"
+     ],
+     "stage": "router_family_gate",
+     "tag": "FN:router_family_gate",
+     "mech": null,
+     "margins": null,
+     "tr": {}
+    }
+   ]
+  },
+  {
+   "case": "B-t08F-021",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "RESTRICTION_EXCEPTION_CONFLICT",
+      "c2"
+     ],
+     "stage": "gate_probe_ic",
+     "tag": "FN:gate_probe_ic",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.49,
+      "p_na": 0.26666666666666666,
+      "p_ic": 0.24333333333333332,
+      "gate_n": 3,
+      "abstention": "probe",
+      "noul": 0.43
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-t08F-024",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "RESTRICTION_EXCEPTION_CONFLICT",
+      "c2"
+     ],
+     "stage": "dedupe",
+     "tag": "FN:anchor_swap(dedupe)",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.65,
+      "p_na": 0.32,
+      "p_ic": 0.03,
+      "gate_n": 1,
+      "noul": 0.71,
+      "defect_n": 1,
+      "loc_top": "c3",
+      "loc_ptop": 0.84,
+      "p_ungrounded": 0.04,
+      "p_target": 0.11,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c3",
+      "loc_decided": "c3",
+      "pair_mass": 0.11,
+      "p_reason": 0.88,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "RESTRICTION_EXCEPTION_CONFLICT",
+      "c3"
+     ],
+     "stage": "present",
+     "tag": "FP:anchor_swap",
+     "mech": "anchor_swap",
+     "margins": {
+      "gate": 0.38,
+      "defect": 0.35,
+      "location": 0.37,
+      "reason": 0.33
+     },
+     "tr": {
+      "p_assess": 0.88,
+      "p_na": 0.07,
+      "p_ic": 0.05,
+      "gate_n": 1,
+      "noul": 0.85,
+      "defect_n": 1,
+      "loc_top": "c2",
+      "loc_ptop": 0.82,
+      "p_ungrounded": 0.07,
+      "p_target": 0.05,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": "c2",
+      "pair_mass": 0.88,
+      "p_reason": 0.83,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-t08F-028",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "RESTRICTION_EXCEPTION_CONFLICT",
+      "c2"
+     ],
+     "stage": "gate_probe_ic",
+     "tag": "FN:gate_probe_ic",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.4533333333333333,
+      "p_na": 0.39666666666666667,
+      "p_ic": 0.15,
+      "gate_n": 3,
+      "abstention": "probe",
+      "noul": 0.5
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "RESTRICTION_SCOPE_MISMATCH",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:rule_swap_same_clause",
+     "mech": "rule_swap_same_clause",
+     "margins": {
+      "gate": 0.16,
+      "defect": 0.18,
+      "location": 0.23,
+      "reason": 0.042
+     },
+     "tr": {
+      "p_assess": 0.66,
+      "p_na": 0.19,
+      "p_ic": 0.15,
+      "gate_n": 1,
+      "noul": 0.68,
+      "defect_n": 1,
+      "loc_top": "c2",
+      "loc_ptop": 0.6799999999999999,
+      "p_ungrounded": 0.242,
+      "p_target": 0.6799999999999999,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c3",
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.542,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B-t08F-029",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "RESTRICTION_EXCEPTION_CONFLICT",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:extra_in_faulty_case",
+     "mech": "extra_in_faulty_case",
+     "margins": {
+      "gate": 0.36,
+      "defect": 0.28,
+      "location": 0.088,
+      "reason": 0.196
+     },
+     "tr": {
+      "p_assess": 0.86,
+      "p_na": 0.09,
+      "p_ic": 0.05,
+      "gate_n": 1,
+      "noul": 0.78,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.588,
+      "p_ungrounded": 0.076,
+      "p_target": 0.094,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c1",
+      "pair_mass": 0.6819999999999999,
+      "p_reason": 0.696,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B09-014",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "INDEMNITY_SCOPE_MISMATCH",
+      "c1"
+     ],
+     "stage": "gate_na",
+     "tag": "FN:gate_na",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.19,
+      "p_na": 0.71,
+      "p_ic": 0.1,
+      "gate_n": 1
+     }
+    }
+   ]
+  },
+  {
+   "case": "B09-016",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "TERM_NOTICE_MISMATCH",
+      "c2"
+     ],
+     "stage": "reason_reject",
+     "tag": "FN:reason_reject",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.87,
+      "p_na": 0.05,
+      "p_ic": 0.08,
+      "gate_n": 1,
+      "noul": 0.502,
+      "defect_n": 5,
+      "loc_top": "c2",
+      "loc_ptop": 0.6599999999999999,
+      "p_ungrounded": 0.198,
+      "p_target": 0.6599999999999999,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.27,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B09-024",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "INDEMNITY_CONTROL_CONFLICT",
+      "c2"
+     ],
+     "stage": "defect_below_cut",
+     "tag": "FN:defect_below_cut",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.88,
+      "p_na": 0.07,
+      "p_ic": 0.05,
+      "gate_n": 1,
+      "noul": 0.45199999999999996,
+      "defect_n": 5
+     }
+    }
+   ]
+  },
+  {
+   "case": "B10-028",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "RESTRICTION_EXCEPTION_CONFLICT",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:extra_in_faulty_case",
+     "mech": "extra_in_faulty_case",
+     "margins": {
+      "gate": 0.22,
+      "defect": 0.44,
+      "location": 0.33,
+      "reason": 0.014
+     },
+     "tr": {
+      "p_assess": 0.72,
+      "p_na": 0.22,
+      "p_ic": 0.06,
+      "gate_n": 1,
+      "noul": 0.94,
+      "defect_n": 1,
+      "loc_top": "c3",
+      "loc_ptop": 0.78,
+      "p_ungrounded": 0.07,
+      "p_target": 0.04,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c3",
+      "loc_decided": "c3",
+      "pair_mass": 0.04,
+      "p_reason": 0.9640000000000001,
+      "reason_cut": 0.95,
+      "reason_n": 5,
+      "screened": false
+     }
+    }
+   ]
+  },
+  {
+   "case": "B11-022",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "UCC_REMEDY_NOT_EXCLUSIVE",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:duplicate_same_rule_other_clause",
+     "mech": "duplicate_same_rule_other_clause",
+     "margins": {
+      "gate": 0.15,
+      "defect": 0.47,
+      "location": 0.106,
+      "reason": 0.25
+     },
+     "tr": {
+      "p_assess": 0.65,
+      "p_na": 0.29,
+      "p_ic": 0.06,
+      "gate_n": 1,
+      "noul": 0.97,
+      "defect_n": 1,
+      "loc_top": "missing_protection",
+      "loc_ptop": 0.6060000000000001,
+      "p_ungrounded": 0.012,
+      "p_target": 0.132,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": "missing_protection",
+      "pair_mass": null,
+      "p_reason": 0.75,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B11-036",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "DISPUTE_FORUM_MISMATCH",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:extra_in_faulty_case",
+     "mech": "extra_in_faulty_case",
+     "margins": {
+      "gate": 0.36,
+      "defect": 0.27,
+      "location": 0.23,
+      "reason": 0.42
+     },
+     "tr": {
+      "p_assess": 0.86,
+      "p_na": 0.05,
+      "p_ic": 0.09,
+      "gate_n": 1,
+      "noul": 0.77,
+      "defect_n": 1,
+      "loc_top": "c2",
+      "loc_ptop": 0.73,
+      "p_ungrounded": 0.04,
+      "p_target": 0.16,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": "c2",
+      "pair_mass": null,
+      "p_reason": 0.92,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B12-028",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "TERM_CURE_CONFLICT",
+      "c2"
+     ],
+     "stage": "reason_reject",
+     "tag": "FN:reason_reject",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.84,
+      "p_na": 0.08,
+      "p_ic": 0.08,
+      "gate_n": 1,
+      "noul": 0.51,
+      "defect_n": 5,
+      "loc_top": "c1",
+      "loc_ptop": 0.512,
+      "p_ungrounded": 0.09,
+      "p_target": 0.38,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c1",
+      "pair_mass": 0.38,
+      "p_reason": 0.502,
+      "reason_cut": 0.95,
+      "reason_n": 5,
+      "screened": false
+     }
+    }
+   ]
+  },
+  {
+   "case": "B13-007",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "INDEMNITY_CONTROL_CONFLICT",
+      "c2"
+     ],
+     "stage": "gate_probe_ic",
+     "tag": "FN:gate_probe_ic",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.4666666666666666,
+      "p_na": 0.46,
+      "p_ic": 0.07333333333333335,
+      "gate_n": 3,
+      "abstention": "probe",
+      "noul": 0.812
+     }
+    }
+   ]
+  },
+  {
+   "case": "B13-019",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FP",
+     "key": [
+      "RESTRICTION_SCOPE_MISMATCH",
+      "c1"
+     ],
+     "stage": "present",
+     "tag": "FP:extra_in_faulty_case",
+     "mech": "extra_in_faulty_case",
+     "margins": {
+      "gate": 0.36,
+      "defect": 0.056,
+      "location": 0.08,
+      "reason": 0.08
+     },
+     "tr": {
+      "p_assess": 0.86,
+      "p_na": 0.1,
+      "p_ic": 0.04,
+      "gate_n": 1,
+      "noul": 0.556,
+      "defect_n": 5,
+      "loc_top": "c1",
+      "loc_ptop": 0.58,
+      "p_ungrounded": 0.154,
+      "p_target": 0.58,
+      "loc_n": 5,
+      "pair_grounded": false,
+      "support": "c2",
+      "loc_decided": "c1",
+      "pair_mass": null,
+      "p_reason": 0.5800000000000001,
+      "reason_cut": 0.5,
+      "reason_n": 5,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B13-027",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "CONF_IP_RIGHTS_MISMATCH",
+      "c1"
+     ],
+     "stage": "gate_abstain_absent",
+     "tag": "FN:gate_abstain_absent",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.42333333333333334,
+      "p_na": 0.49666666666666665,
+      "p_ic": 0.08,
+      "gate_n": 3,
+      "abstention": "absent"
+     }
+    }
+   ]
+  },
+  {
+   "case": "B13-031",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "CONF_IP_SURVIVAL_CONFLICT",
+      "c2"
+     ],
+     "stage": "prune_family",
+     "tag": "FN:prune_family",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.5499999999999999,
+      "p_na": 0.3866666666666667,
+      "p_ic": 0.06333333333333334,
+      "gate_n": 3,
+      "noul": 0.98,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.77,
+      "p_ungrounded": 0.09,
+      "p_target": 0.13,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c1",
+      "pair_mass": 0.9,
+      "p_reason": 0.88,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "RESTRICTION_EXCEPTION_CONFLICT",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:rule_swap_same_clause",
+     "mech": "rule_swap_same_clause",
+     "margins": {
+      "gate": 0.46,
+      "defect": 0.47,
+      "location": 0.36,
+      "reason": 0.38
+     },
+     "tr": {
+      "p_assess": 0.96,
+      "p_na": 0.03,
+      "p_ic": 0.01,
+      "gate_n": 1,
+      "noul": 0.97,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.86,
+      "p_ungrounded": 0.02,
+      "p_target": 0.08,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c1",
+      "pair_mass": 0.94,
+      "p_reason": 0.88,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    }
+   ]
+  },
+  {
+   "case": "B13-036",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "CONF_IP_RIGHTS_MISMATCH",
+      "c1"
+     ],
+     "stage": "gate_na",
+     "tag": "FN:gate_na",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.16,
+      "p_na": 0.77,
+      "p_ic": 0.07,
+      "gate_n": 1
+     }
+    }
+   ]
+  },
+  {
+   "case": "B13-038",
+   "kind": "faulty",
+   "issues": [
+    {
+     "kind": "FN",
+     "key": [
+      "CONF_IP_SURVIVAL_CONFLICT",
+      "c2"
+     ],
+     "stage": "prune_family",
+     "tag": "FN:prune_family",
+     "mech": null,
+     "margins": null,
+     "tr": {
+      "p_assess": 0.77,
+      "p_na": 0.2,
+      "p_ic": 0.03,
+      "gate_n": 1,
+      "noul": 0.92,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.8,
+      "p_ungrounded": 0.05,
+      "p_target": 0.14,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c1",
+      "pair_mass": 0.9400000000000001,
+      "p_reason": 0.94,
+      "reason_cut": 0.5,
+      "reason_n": 1,
+      "screened": true
+     }
+    },
+    {
+     "kind": "FP",
+     "key": [
+      "RESTRICTION_EXCEPTION_CONFLICT",
+      "c2"
+     ],
+     "stage": "present",
+     "tag": "FP:rule_swap_same_clause",
+     "mech": "rule_swap_same_clause",
+     "margins": {
+      "gate": 0.41,
+      "defect": 0.48,
+      "location": 0.43,
+      "reason": 0.024
+     },
+     "tr": {
+      "p_assess": 0.91,
+      "p_na": 0.05,
+      "p_ic": 0.04,
+      "gate_n": 1,
+      "noul": 0.98,
+      "defect_n": 1,
+      "loc_top": "c1",
+      "loc_ptop": 0.93,
+      "p_ungrounded": 0.01,
+      "p_target": 0.04,
+      "loc_n": 1,
+      "pair_grounded": false,
+      "support": "c1",
+      "loc_decided": "c1",
+      "pair_mass": 0.04,
+      "p_reason": 0.974,
+      "reason_cut": 0.95,
+      "reason_n": 5,
+      "screened": false
+     }
+    }
+   ]
+  }
+ ]
+}

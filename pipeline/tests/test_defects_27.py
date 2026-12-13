@@ -74,7 +74,7 @@ def run(tmp_path, client, text=CURE, rules=None):
 
 # ---------------------------------------------------------------- Part A
 def test_prompt_version_and_constants():
-    assert D.PROMPT_VERSION == "defects-2.7"
+    assert D.PROMPT_VERSION.startswith("defects-2.")
     assert D.CONSOLIDATE_DOC_SIBLINGS is False
     assert D.REJECT_STATUS == "absent"
     assert D.ROUTER_FAMILY_SKIP_STATUS == "absent"

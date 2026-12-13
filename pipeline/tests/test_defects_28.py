@@ -15,7 +15,7 @@ SELF = ("Lessor may terminate a lease for unpaid rent only if the rent remains u
 
 
 def test_prompt_version_and_laggard_constants():
-    assert D.PROMPT_VERSION == "defects-2.8"
+    assert D.PROMPT_VERSION == "defects-2.9"
     assert D.SELECT_LAGGARD_RATIO == 0.5
     assert D.SELECT_LAGGARD_FLOOR == 0.20
 

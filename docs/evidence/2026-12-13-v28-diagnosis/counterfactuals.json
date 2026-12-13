@@ -1,0 +1,480 @@
+[
+ {
+  "name": "recorded 2.8 (replay at defaults)",
+  "cfg": {},
+  "devfast": {
+   "per_pass": [
+    {
+     "strict": 115,
+     "oracle": 115,
+     "unknown_cases": 0,
+     "n": 150
+    },
+    {
+     "strict": 113,
+     "oracle": 113,
+     "unknown_cases": 0,
+     "n": 150
+    }
+   ],
+   "strict_pct": 76.0,
+   "oracle_pct": 76.0,
+   "unknown_cases": 0.0
+  },
+  "devwide": {
+   "per_pass": [
+    {
+     "strict": 225,
+     "oracle": 225,
+     "unknown_cases": 0,
+     "n": 300
+    }
+   ],
+   "strict_pct": 75.0,
+   "oracle_pct": 75.0,
+   "unknown_cases": 0.0
+  },
+  "gain_loss": {
+   "devfast": {
+    "gained": 0.0,
+    "lost": 0.0
+   },
+   "devwide": {
+    "gained": 0.0,
+    "lost": 0.0
+   }
+  }
+ },
+ {
+  "name": "keyed clause span in evidence (2.9)",
+  "cfg": {
+   "key_span": "True"
+  },
+  "devfast": {
+   "per_pass": [
+    {
+     "strict": 119,
+     "oracle": 119,
+     "unknown_cases": 0,
+     "n": 150
+    },
+    {
+     "strict": 117,
+     "oracle": 117,
+     "unknown_cases": 0,
+     "n": 150
+    }
+   ],
+   "strict_pct": 78.7,
+   "oracle_pct": 78.7,
+   "unknown_cases": 0.0
+  },
+  "devwide": {
+   "per_pass": [
+    {
+     "strict": 229,
+     "oracle": 229,
+     "unknown_cases": 0,
+     "n": 300
+    }
+   ],
+   "strict_pct": 76.3,
+   "oracle_pct": 76.3,
+   "unknown_cases": 0.0
+  },
+  "gain_loss": {
+   "devfast": {
+    "gained": 4.0,
+    "lost": 0.0
+   },
+   "devwide": {
+    "gained": 4.0,
+    "lost": 0.0
+   }
+  }
+ },
+ {
+  "name": "reason cut .45",
+  "cfg": {
+   "reason_cut": "0.45"
+  },
+  "devfast": {
+   "per_pass": [
+    {
+     "strict": 115,
+     "oracle": 115,
+     "unknown_cases": 0,
+     "n": 150
+    },
+    {
+     "strict": 113,
+     "oracle": 113,
+     "unknown_cases": 0,
+     "n": 150
+    }
+   ],
+   "strict_pct": 76.0,
+   "oracle_pct": 76.0,
+   "unknown_cases": 0.0
+  },
+  "devwide": {
+   "per_pass": [
+    {
+     "strict": 225,
+     "oracle": 225,
+     "unknown_cases": 0,
+     "n": 300
+    }
+   ],
+   "strict_pct": 75.0,
+   "oracle_pct": 75.0,
+   "unknown_cases": 0.0
+  },
+  "gain_loss": {
+   "devfast": {
+    "gained": 0.0,
+    "lost": 0.0
+   },
+   "devwide": {
+    "gained": 0.0,
+    "lost": 0.0
+   }
+  }
+ },
+ {
+  "name": "reason cut .40",
+  "cfg": {
+   "reason_cut": "0.4"
+  },
+  "devfast": {
+   "per_pass": [
+    {
+     "strict": 115,
+     "oracle": 115,
+     "unknown_cases": 0,
+     "n": 150
+    },
+    {
+     "strict": 113,
+     "oracle": 113,
+     "unknown_cases": 0,
+     "n": 150
+    }
+   ],
+   "strict_pct": 76.0,
+   "oracle_pct": 76.0,
+   "unknown_cases": 0.0
+  },
+  "devwide": {
+   "per_pass": [
+    {
+     "strict": 225,
+     "oracle": 225,
+     "unknown_cases": 0,
+     "n": 300
+    }
+   ],
+   "strict_pct": 75.0,
+   "oracle_pct": 75.0,
+   "unknown_cases": 0.0
+  },
+  "gain_loss": {
+   "devfast": {
+    "gained": 0.0,
+    "lost": 0.0
+   },
+   "devwide": {
+    "gained": 0.0,
+    "lost": 0.0
+   }
+  }
+ },
+ {
+  "name": "reason cut .35",
+  "cfg": {
+   "reason_cut": "0.35"
+  },
+  "devfast": {
+   "per_pass": [
+    {
+     "strict": 115,
+     "oracle": 115,
+     "unknown_cases": 0,
+     "n": 150
+    },
+    {
+     "strict": 113,
+     "oracle": 113,
+     "unknown_cases": 0,
+     "n": 150
+    }
+   ],
+   "strict_pct": 76.0,
+   "oracle_pct": 76.0,
+   "unknown_cases": 0.0
+  },
+  "devwide": {
+   "per_pass": [
+    {
+     "strict": 225,
+     "oracle": 225,
+     "unknown_cases": 0,
+     "n": 300
+    }
+   ],
+   "strict_pct": 75.0,
+   "oracle_pct": 75.0,
+   "unknown_cases": 0.0
+  },
+  "gain_loss": {
+   "devfast": {
+    "gained": 0.0,
+    "lost": 0.0
+   },
+   "devwide": {
+    "gained": 0.0,
+    "lost": 0.0
+   }
+  }
+ },
+ {
+  "name": "dedupe policy pair_first",
+  "cfg": {
+   "dedupe_policy": "pair_first"
+  },
+  "devfast": {
+   "per_pass": [
+    {
+     "strict": 115,
+     "oracle": 115,
+     "unknown_cases": 0,
+     "n": 150
+    },
+    {
+     "strict": 113,
+     "oracle": 113,
+     "unknown_cases": 0,
+     "n": 150
+    }
+   ],
+   "strict_pct": 76.0,
+   "oracle_pct": 76.0,
+   "unknown_cases": 0.0
+  },
+  "devwide": {
+   "per_pass": [
+    {
+     "strict": 225,
+     "oracle": 225,
+     "unknown_cases": 0,
+     "n": 300
+    }
+   ],
+   "strict_pct": 75.0,
+   "oracle_pct": 75.0,
+   "unknown_cases": 0.0
+  },
+  "gain_loss": {
+   "devfast": {
+    "gained": 0.0,
+    "lost": 0.0
+   },
+   "devwide": {
+    "gained": 0.0,
+    "lost": 0.0
+   }
+  }
+ },
+ {
+  "name": "dedupe policy earlier",
+  "cfg": {
+   "dedupe_policy": "earlier"
+  },
+  "devfast": {
+   "per_pass": [
+    {
+     "strict": 105,
+     "oracle": 105,
+     "unknown_cases": 0,
+     "n": 150
+    },
+    {
+     "strict": 102,
+     "oracle": 102,
+     "unknown_cases": 0,
+     "n": 150
+    }
+   ],
+   "strict_pct": 69.0,
+   "oracle_pct": 69.0,
+   "unknown_cases": 0.0
+  },
+  "devwide": {
+   "per_pass": [
+    {
+     "strict": 197,
+     "oracle": 197,
+     "unknown_cases": 0,
+     "n": 300
+    }
+   ],
+   "strict_pct": 65.7,
+   "oracle_pct": 65.7,
+   "unknown_cases": 0.0
+  },
+  "gain_loss": {
+   "devfast": {
+    "gained": 0.5,
+    "lost": 11.0
+   },
+   "devwide": {
+    "gained": 1.0,
+    "lost": 29.0
+   }
+  }
+ },
+ {
+  "name": "dedupe margin 0",
+  "cfg": {
+   "dedupe_margin": "0"
+  },
+  "devfast": {
+   "per_pass": [
+    {
+     "strict": 114,
+     "oracle": 114,
+     "unknown_cases": 0,
+     "n": 150
+    },
+    {
+     "strict": 111,
+     "oracle": 111,
+     "unknown_cases": 0,
+     "n": 150
+    }
+   ],
+   "strict_pct": 75.0,
+   "oracle_pct": 75.0,
+   "unknown_cases": 0.0
+  },
+  "devwide": {
+   "per_pass": [
+    {
+     "strict": 225,
+     "oracle": 225,
+     "unknown_cases": 0,
+     "n": 300
+    }
+   ],
+   "strict_pct": 75.0,
+   "oracle_pct": 75.0,
+   "unknown_cases": 0.0
+  },
+  "gain_loss": {
+   "devfast": {
+    "gained": 0.0,
+    "lost": 1.5
+   },
+   "devwide": {
+    "gained": 0.0,
+    "lost": 0.0
+   }
+  }
+ },
+ {
+  "name": "defect cut .45",
+  "cfg": {
+   "defect_cut": "0.45"
+  },
+  "devfast": {
+   "per_pass": [
+    {
+     "strict": 115,
+     "oracle": 115,
+     "unknown_cases": 17,
+     "n": 150
+    },
+    {
+     "strict": 113,
+     "oracle": 113,
+     "unknown_cases": 14,
+     "n": 150
+    }
+   ],
+   "strict_pct": 76.0,
+   "oracle_pct": 76.0,
+   "unknown_cases": 15.5
+  },
+  "devwide": {
+   "per_pass": [
+    {
+     "strict": 225,
+     "oracle": 227,
+     "unknown_cases": 32,
+     "n": 300
+    }
+   ],
+   "strict_pct": 75.0,
+   "oracle_pct": 75.7,
+   "unknown_cases": 32.0
+  },
+  "gain_loss": {
+   "devfast": {
+    "gained": 0.0,
+    "lost": 0.0
+   },
+   "devwide": {
+    "gained": 0.0,
+    "lost": 0.0
+   }
+  }
+ },
+ {
+  "name": "select laggard off",
+  "cfg": {
+   "sev_ratio": "0.0"
+  },
+  "devfast": {
+   "per_pass": [
+    {
+     "strict": 113,
+     "oracle": 113,
+     "unknown_cases": 0,
+     "n": 150
+    },
+    {
+     "strict": 113,
+     "oracle": 113,
+     "unknown_cases": 0,
+     "n": 150
+    }
+   ],
+   "strict_pct": 75.3,
+   "oracle_pct": 75.3,
+   "unknown_cases": 0.0
+  },
+  "devwide": {
+   "per_pass": [
+    {
+     "strict": 221,
+     "oracle": 221,
+     "unknown_cases": 0,
+     "n": 300
+    }
+   ],
+   "strict_pct": 73.7,
+   "oracle_pct": 73.7,
+   "unknown_cases": 0.0
+  },
+  "gain_loss": {
+   "devfast": {
+    "gained": 0.0,
+    "lost": 1.0
+   },
+   "devwide": {
+    "gained": 1.0,
+    "lost": 5.0
+   }
+  }
+ }
+]

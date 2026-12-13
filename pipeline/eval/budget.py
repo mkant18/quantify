@@ -104,6 +104,18 @@ class BudgetTransport:
                 "context_bound_source": self.context_source}
 
 
+def make_escalation_client(limit_usd: float, ledger: Path, max_calls=60, model: str = "jev-1.13.0"):
+    """Second System One client for selective escalation (Phase 4). Every call is reserved and recorded by its own
+    BudgetTransport ledger, so escalated spend is bounded exactly like first-pass spend. Only price-qualified Jev models are
+    accepted; use a ledger path different from the first-pass client's. Raises BackendUnavailable without a key."""
+    from pipeline.models.systemone import HttpTransport, SystemOne
+    if ("jev", model) not in QUALIFIED:
+        raise ValueError(f"escalation model must be price-qualified, one of {sorted(m for b, m in QUALIFIED if b == 'jev')}")
+    transport = HttpTransport("jev")
+    transport.model = model
+    return SystemOne(BudgetTransport(transport, ledger, limit_usd, max_calls))
+
+
 def make_client(limit_usd: float, ledger: Path, max_calls=60, backend: str = "jev"):
     from pipeline.models.systemone import DEFECT_BACKENDS, HttpTransport, SystemOne
     if backend not in DEFECT_BACKENDS:

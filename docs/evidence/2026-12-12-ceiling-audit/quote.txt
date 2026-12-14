@@ -1,0 +1,14 @@
+Tokenizer: chars/4 fallback (tiktoken unavailable offline)
+Prices: USD per 1M tokens (in/out) from https://openrouter.ai/api/v1/models read 2026-12-12: anthropic/claude-sonnet-5.5 2/10; openai/gpt-5.6-terra-pro 2/12
+Output assumption per call: anthropic/claude-sonnet-5.5 650 tok; openai/gpt-5.6-terra-pro 2150 tok (650 JSON + 1500 low-effort reasoning, billed as output)
+USD@3c/t = same quote if the text tokenizes at 3 chars/token; USD worst = every call hitting max_tokens (what --budget-usd is checked against).
+
+set             model                          calls    in tok   out tok      USD  USD@3c/t USD worst
+audit_126       anthropic/claude-sonnet-5.5      126    402621     81900   1.6242    1.8926    2.9635
+audit_126       openai/gpt-5.6-terra-pro         126    402621    270900   4.0560    4.3244    7.1215
+audit_126       TOTAL                            252    805242    352800   5.6803    6.2170   10.0850
+calibration_25  anthropic/claude-sonnet-5.5       25     81165     16250   0.3248    0.3789    0.5914
+calibration_25  openai/gpt-5.6-terra-pro          25     81165     53750   0.8073    0.8614    1.4164
+calibration_25  TOTAL                             50    162330     70000   1.1322    1.2404    2.0078
+
+126 + 25 calibration, both models: 302 calls, 967572 in / 422800 out tokens, expected USD 6.8124 (USD 7.4574 at 3 chars/token, worst case USD 12.0929)

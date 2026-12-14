@@ -11,12 +11,51 @@ unapproved row, a sub-threshold wording match, or a synthetic corpus is Grade ``
 """
 from __future__ import annotations
 
+import re
 from contextlib import contextmanager
 from typing import Literal
 
 from pydantic import BaseModel, Field
 
-__all__ = ["DisputePrecedent", "ProvenanceAttachment", "ProvenanceEnricher"]
+__all__ = ["DisputePrecedent", "ProvenanceAttachment", "ProvenanceEnricher", "domain_of", "domain_compatible",
+           "query_domain", "COMMERCIAL", "FEDERAL", "UNKNOWN"]
+
+# Procurement-domain guard. A commercial contract clause must never be linked to a federal procurement dispute (FAR/DFARS
+# boards and claims courts) and vice versa: the legal regimes differ (the 18 legacy ASBCA attributions of commercial CUAD
+# clauses were all rejected for this reason). Fail-closed: only two KNOWN, EQUAL domains may link; unknown excludes.
+COMMERCIAL, FEDERAL, UNKNOWN = "commercial", "federal_procurement", "unknown"
+_FEDERAL_FORUM = re.compile(r"^(?:[A-Z]+:)?\s*(?:ASBCA|CBCA|GAO|COFC|FED\.?\s*CL|U\.?S\.?\s*COURT OF FEDERAL CLAIMS|"
+                            r"ARMED SERVICES BOARD|CIVILIAN BOARD)", re.I)
+_FEDERAL_SOURCE_KINDS = frozenset({"asbca", "cbca", "gao", "cofc", "sam", "fpds", "usaspending"})
+_FEDERAL_TEXT = re.compile(r"\b(?:FAR|DFARS)\s*(?:clause\s*)?(?:\d{2}\.\d|5[0-9]\.2\d{2}|252\.\d{3})|\b48\s*C\.?F\.?R\b|"
+                           r"\bFederal Acquisition Regulation\b|\bContract Disputes Act\b", re.I)
+
+
+def domain_of(forum: str | None = None, source_kind: str | None = None) -> str:
+    """Domain of a dispute (forum) or a contract/dispute source kind: federal_procurement, commercial, or unknown.
+
+    Federal wins if either signal says so. A non-empty forum or source kind that is not federal is commercial; both empty is
+    unknown (no evidence either way).
+    """
+    forum = (forum or "").strip()
+    kind = (source_kind or "").strip().lower()
+    if (forum and _FEDERAL_FORUM.match(forum)) or kind in _FEDERAL_SOURCE_KINDS:
+        return FEDERAL
+    return COMMERCIAL if (forum or kind) else UNKNOWN
+
+
+def query_domain(text: str | None, override: str | None = None) -> str:
+    """Domain of the contract under review: an explicit override wins, else FAR/DFARS/CDA markers in the text mean federal."""
+    if override in (COMMERCIAL, FEDERAL):
+        return override
+    if not (text or "").strip():
+        return UNKNOWN
+    return FEDERAL if _FEDERAL_TEXT.search(text) else COMMERCIAL
+
+
+def domain_compatible(left: str, right: str) -> bool:
+    """True only when both domains are known and equal (unknown fails closed)."""
+    return left in (COMMERCIAL, FEDERAL) and left == right
 
 
 class DisputePrecedent(BaseModel):
@@ -42,10 +81,11 @@ class ProvenanceAttachment(BaseModel):
 
 _PRECEDENT_SQL = """
 SELECT a.dispute_id, a.role, a.judge_type, a.status, a.evidence_text,
-       d.forum, d.docket,
+       d.forum, d.docket, ds.kind AS dispute_source_kind,
        o.mode AS outcome_mode, s.band AS severity_band, ct.is_corpus
 FROM attribution a
 JOIN dispute d ON d.id = a.dispute_id
+LEFT JOIN source ds ON ds.id = d.source_id
 JOIN clause_instance ci ON ci.id = a.clause_instance_id
 JOIN contract ct ON ct.id = ci.contract_id
 JOIN clause_pattern_member m ON m.clause_instance_id = a.clause_instance_id AND m.pattern_version = %s
@@ -66,8 +106,15 @@ class ProvenanceEnricher:
 
     # ---------------------------------------------------------------- public API
 
-    def enrich_findings(self, text: str, findings: list[dict]) -> list[dict]:
-        """Copy each ``present`` finding and add its ``provenance`` block; return every other finding untouched."""
+    def enrich_findings(self, text: str, findings: list[dict], *, clause_types: dict[str, str] | None = None,
+                        domain: str | None = None) -> list[dict]:
+        """Copy each ``present`` finding and add its ``provenance`` block; return every other finding untouched.
+
+        ``clause_types`` maps finding clause_id to its clause type (a finding's own ``clause_type`` key wins); a finding
+        with no known type is Grade D (``clause_type_unknown``). ``domain`` overrides the text-derived domain.
+        """
+        self._domain = query_domain(text, domain)
+        self._clause_types = dict(clause_types or {})
         enriched: list[dict] = []
         for finding in findings:
             if not isinstance(finding, dict) or finding.get("status") != "present":
@@ -125,8 +172,13 @@ class ProvenanceEnricher:
                 return self._fallback_attachment("memory_repo_fallback")
             return self._fallback_attachment("provenance_unavailable")
 
+        clause_type = self._clause_type(finding)
+        if not clause_type:  # fail closed: an untyped nearest-centroid match bleeds across all clause types
+            return ProvenanceAttachment(evidence_grade="D", grade_rationale="clause_type_unknown")
+        if getattr(self, "_domain", UNKNOWN) not in (COMMERCIAL, FEDERAL):
+            return ProvenanceAttachment(evidence_grade="D", grade_rationale="domain_unknown")
         span = self._span(text, finding)
-        matched = self._match_pattern(span)
+        matched = self._match_pattern(span, clause_type)
         if not matched:
             return ProvenanceAttachment(evidence_grade="D", grade_rationale="no_pattern_match")
         pattern_id = int(matched["pattern_id"])
@@ -136,14 +188,26 @@ class ProvenanceEnricher:
             return ProvenanceAttachment(evidence_grade="D", grade_rationale="similarity_below_min",
                                         pattern_id=pattern_id, similarity=similarity)
         rows = self._fetch_precedents(pattern_id, version)
+        same_domain = [row for row in rows if domain_compatible(self._domain, domain_of(row.get("forum"), row.get("dispute_source_kind")))]
+        if rows and not same_domain:
+            return ProvenanceAttachment(evidence_grade="D", grade_rationale="domain_mismatch", pattern_id=pattern_id,
+                                        similarity=similarity)
+        rows = same_domain
         usable = [row for row in rows if not row.get("is_corpus")]
         if rows and not usable:
             return ProvenanceAttachment(evidence_grade="D", grade_rationale="synthetic_corpus", pattern_id=pattern_id,
                                         similarity=similarity, synthetic=True)
         return self._grade(usable, pattern_id, similarity)
 
-    def _match_pattern(self, span: str) -> dict | None:
-        """Embed the grounded span and match the nearest ``clause_pattern`` centroid through pgvector."""
+    def _clause_type(self, finding: dict) -> str | None:
+        value = finding.get("clause_type") or getattr(self, "_clause_types", {}).get(finding.get("clause_id"))
+        return value.strip() if isinstance(value, str) and value.strip() else None
+
+    def _match_pattern(self, span: str, clause_type: str) -> dict | None:
+        """Embed the grounded span and match the nearest centroid among ``clause_pattern``s of ``clause_type`` only.
+
+        The pgvector floor is the runtime FLOOR_SIM (not -1.0); the bridge's own ``min_sim`` still grades similarity.
+        """
         import numpy as np
 
         from pipeline.link import patterns
@@ -165,7 +229,8 @@ class ProvenanceEnricher:
         if norm:
             vec = vec / norm
         with self._connection() as conn:
-            return patterns.match(conn, vec, int(getattr(repo, "version", 1)), min_sim=-1.0)
+            return patterns.match(conn, vec, int(getattr(repo, "version", 1)), min_sim=patterns.FLOOR_SIM,
+                                  clause_type=clause_type)
 
     def _fetch_precedents(self, pattern_id: int, pattern_version: int) -> list[dict]:
         with self._connection() as conn:
@@ -179,9 +244,10 @@ class ProvenanceEnricher:
                 "evidence_excerpt": row[4] or "",
                 "forum": row[5],
                 "docket": row[6],
-                "outcome_mode": row[7],
-                "severity_band": None if row[8] is None else int(row[8]),
-                "is_corpus": bool(row[9]),
+                "dispute_source_kind": row[7],
+                "outcome_mode": row[8],
+                "severity_band": None if row[9] is None else int(row[9]),
+                "is_corpus": bool(row[10]),
             }
             for row in rows
         ]

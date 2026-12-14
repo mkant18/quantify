@@ -481,6 +481,13 @@ def test_state_chart_10000_worlds_with_stage_config_and_proof_conflicts(chart_re
         by_stage: dict[str, list[tuple[str, ...]]] = {}
         for stage, batch in world.calls:
             by_stage.setdefault(stage, []).append(batch)
+        # Phase 0: a resample larger than max_questions is split exactly like the first pass, so no request exceeds the
+        # limit. The "one batched resample" contract is about the logical batch, so merge its chunks before checking it.
+        for stage, batches in list(by_stage.items()):
+            assert all(len(batch) <= world.max_questions for batch in batches), (world_index, stage, [len(b) for b in batches])
+            initial = tuple(k for batch in batches if all("#" not in k for k in batch) for k in batch)
+            resample = tuple(k for batch in batches if any("#" in k for k in batch) for k in batch)
+            by_stage[stage] = [initial] + ([resample] if resample else [])
         for stage, batches in by_stage.items():
             # One initial call plus at most ONE batched resample of `k#1..k#(m-1)` (Phase 2 forbidden
             # shortcut 4: never `max_samples - 1` sequential calls, never one call per escalated key).

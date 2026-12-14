@@ -280,10 +280,12 @@ def oracle(rule, jurisdiction, brief, w):
         return "absent" if gate == "not_applicable" and p >= .5 else "insufficient_context"
     if w.noul < .5:
         return "absent"
-    if not (w.reason[0] == "rule_reason" and w.reason[1] >= .5):
-        return "insufficient_context"
+    # defects-2.5: TEXT holds no cross-clause conflict candidate, so a drafting positive is unscreened and needs the higher reason cut.
+    reason_cut = .5 if rule["basis"] != "drafting" else defects.UNSCREENED_REASON_CUT
+    if not (w.reason[0] == "rule_reason" and w.reason[1] >= reason_cut):
+        return "absent"  # defects-2.7 REJECT_STATUS
     if w.location[0] == "ungrounded" or w.location[1] < .5:
-        return "insufficient_context"
+        return "absent"
     return "present"
 
 
@@ -357,7 +359,7 @@ def test_router_never_asserts_a_verdict():
         doc = {"text": text, "brief": rng.choice(["", "keep notice"]), "jurisdiction": rng.choice(["", "NY", "CA", "TX"]),
                "facts": {}}
         findings, routed = det.route_rules(doc, clauses(text))
-        assert {f["status"] for f in findings} <= {"insufficient_context", "unsupported"}
+        assert {f["status"] for f in findings if f["reason"] != defects.FAMILY_SKIP_REASON} <= {"insufficient_context", "unsupported"}
 
 
 # --- data-access guards ------------------------------------------------------------------------------------------

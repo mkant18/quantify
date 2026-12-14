@@ -1,8 +1,11 @@
 """Deterministic, offline pre-checks for the defect engine. Pure Python: no model, no network, no clock, no randomness.
 
 `extract_symbolic_facts` turns contract wording and the brief into small structured facts (durations, dollar figures, fee-period
-multipliers, drafting markers). They are diagnostics only: `model_state()` is the sole model-visible context and is pinned
-(INV-1), so no symbolic output reaches the model. Certificates from `verify_deterministic_claims` only escalate sampling via
+multipliers, drafting markers). Those are diagnostics only: `model_state()` is the sole model-visible context and is pinned
+(INV-1), so no symbolic hint reaches the model. The one controlled relaxation (Phase 2) is `compute_facts`: verified deterministic
+arithmetic (dates, windows, caps, authority-text bounds) whose every input is a verbatim span of the brief, a clause or a facts value,
+rendered as a neutral `computed_facts` block only when non-empty. Facts fail closed on any ambiguity and never state a verdict
+(INV-3). Certificates from `verify_deterministic_claims` only escalate sampling via
 `symbolic_disagrees`; they never emit a verdict (INV-3). `sanitize_untrusted_text` neutralises prompt-injection scaffolding in
 contract prose, and `verify_evidence_offsets` confirms that a reported span really points at non-blank text.
 """
@@ -613,3 +616,789 @@ def symbolic_disagrees(certs: list[ProofCertificate], first_answer: dict, stage:
         if cert.outcome == "contradicts_defect" and predicts_positive:
             return True
     return False
+
+
+# ======================================================================================================================
+# Phase 2: verified computed_facts (deterministic dates, windows, caps, statutory bounds)
+#
+# This is the ONE controlled relaxation of INV-1: facts computed here from verbatim input spans may enter model_state()
+# under the key "computed_facts". INV-3 is untouched: a fact is arithmetic ("Elapsed from A to B: ..."), it carries no
+# verdict, and nothing here can create, change or suppress a finding. Everything fails closed: a pattern that does not
+# parse unambiguously yields no fact. Authority bounds are read from the supplied authority text, never hard-coded, and
+# relevance to a rule is decided by schema fields (basis, families, question/title text), never by a rule ID (INV-9).
+# ======================================================================================================================
+import calendar
+import datetime as _dt
+from collections import defaultdict
+
+
+class FactInput(BaseModel):
+    """One verbatim span a computed fact rests on: source[start:end] == text. Sources are 'brief', 'clause:<id>' and
+    'facts.<dotted key>' (the string form of that facts value)."""
+    source: str
+    text: str
+    start: int
+    end: int
+
+
+class ComputedFact(BaseModel):
+    id: str = ""
+    kind: str
+    topic: str
+    clause_id: str | None = None
+    inputs: list[FactInput]
+    result: dict
+    statement: str
+
+
+COMPUTED_FACTS_NOTE = ("Deterministic arithmetic computed by code from the quoted inputs. Each statement covers only its own inputs: "
+                       "other clauses, exceptions or definitions may change the effective result, and no statement says whether any "
+                       "defect exists.")
+_UNITS_ONES = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
+               "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16,
+               "seventeen": 17, "eighteen": 18, "nineteen": 19}
+_TENS = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90}
+_CNT_WORD = "(?:" + "|".join(sorted([*_UNITS_ONES, *_TENS, "hundred"], key=len, reverse=True)) + ")"
+_CNT = rf"(?:\d[\d,]*(?:\.\d+)?|\b{_CNT_WORD}(?:[\s-]+(?:and\s+)?{_CNT_WORD})*\b)"
+_ORDINALS = {"first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5, "sixth": 6, "seventh": 7, "eighth": 8, "ninth": 9,
+             "tenth": 10, "eleventh": 11, "twelfth": 12}
+_MONTH_NUM = {n.lower(): i for i, n in enumerate(calendar.month_name) if n}
+_MONTH_NUM.update({n.lower(): i for i, n in enumerate(calendar.month_abbr) if n})
+_MONTH_NUM["sept"] = 9
+_MONTH_ALT = "|".join(sorted(_MONTH_NUM, key=len, reverse=True))
+_ISO_DATE = re.compile(r"(?<![\d-])(\d{4})-(\d{2})-(\d{2})(?![\d-])")
+_MDY_DATE = re.compile(rf"\b({_MONTH_ALT})\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?,?\s+(\d{{4}})\b", re.I)
+_DMY_DATE = re.compile(rf"\b(\d{{1,2}})(?:st|nd|rd|th)?\s+(?:of\s+)?({_MONTH_ALT})\.?,?\s+(\d{{4}})\b", re.I)
+_WINDOW_RX = re.compile(
+    rf"(?P<n>{_CNT})\s*(?:\(\s*\d+\s*\)\s*)?[-\s]?(?P<unit>(?:business|working|calendar)\s+days?|days?|weeks?|months?|years?)\b"
+    rf"(?:\s+(?P<conn>after|following|from|since|before|prior\s+to)\s+(?:the\s+|that\s+|its\s+|such\s+|each\s+)?"
+    rf"(?P<anchor>[^,.;:()\n]{{2,90}}))?", re.I)
+_ANNIVERSARY_RX = re.compile(rf"\b(?P<ord>{'|'.join(_ORDINALS)}|\d+(?:st|nd|rd|th))\s+anniversary\s+(?:of|after)\s+(?:the\s+)?"
+                             rf"(?P<anchor>[^,.;:()\n]{{2,90}})", re.I)
+_ANCHOR_STOP = re.compile(r"\s+(?:and|but|whether|regardless|even|unless|if|or|provided|which|that|so\s+that)\b", re.I)
+_LIMIT_NOUN = re.compile(r"\b(?:action|suit|claim|proceeding|lawsuit|litigation)s?\b", re.I)
+_LIMIT_VERB = re.compile(r"\b(?:commenc\w+|fil(?:e|ed|ing)|brought|bring|institut\w+|sue)\b", re.I)
+_ACCRUAL_ANCHOR = re.compile(r"^(?:the\s+)?(?:accrual(?:\s+of\s+(?:the|such|any|that)?\s*(?:cause\s+of\s+action|claim|breach))?|"
+                             r"(?:breach|claim|cause\s+of\s+action)\s+accrues?)$", re.I)
+_TENDER_ANCHOR = re.compile(r"^(?:the\s+)?(?:date\s+of\s+)?(?:tender(?:\s+of\s+delivery)?|delivery(?:\s+of\s+the\s+goods)?)$", re.I)
+_NEGATION = re.compile(r"\b(?:no|not|without|nor|none|never)\b|n't", re.I)
+_MONEY_RX = re.compile(r"(?:USD\s?|US\$\s?|\$\s?)(\d[\d,]*(?:\.\d+)?)(?:\s*(million|thousand|billion)\b|(?<=\d)([kKmM])\b)?")
+_EURO_RX = re.compile(r"€\s?(\d[\d,]*(?:\.\d+)?)")
+_MULT_RX = re.compile(rf"(?P<m>{_CNT}|\d+(?:\.\d+)?)\s*(?:x|×|times)\s+(?:the\s+|its\s+|an?\s+)?(?P<base>(?:(?<=\d),(?=\d{{3}})|(?<=\d)\.(?=\d)|[^,.;:()\n]){{3,80}})", re.I)
+_PCT_OF_RX = re.compile(r"(?P<p>\d+(?:\.\d+)?)\s*(?:%|percent)\s+of\s+(?:the\s+|its\s+)?(?P<base>(?:(?<=\d),(?=\d{3})|(?<=\d)\.(?=\d)|[^,.;:()\n]){3,80})", re.I)
+_CAP_CTX = re.compile(r"\bcap(?:ped|s)?\b|not\s+exceed|limited\s+to|limit(?:ed|s)?\b|aggregate|total\s+(?:liability|recovery|exposure)", re.I)
+_CAP_OPERATIVE = re.compile(r"(?:\bcap(?:ped)?\s+(?:at|of)|limited\s+to|not\s+(?:to\s+)?exceed|limit\s+of|aggregate(?:\s+\w+){0,3}\s+(?:of|at))\s*(?:the\s+|an?\s+)?(?:\w+\s+){0,2}$", re.I)
+_CAP_SUBLIMIT = re.compile(r"\badditional\b|\bfurther\b|\bplus\b|\bin\s+excess\b|\|\s*(?:per|each|for\s+each|\/)\b", re.I)
+_NOTICE_CTX = re.compile(r"notice|terminat|cancel|renew|exit", re.I)
+_WARRANTY_CTX = re.compile(r"warrant|coverage|covered|expir", re.I)
+_NOT_NOTICE_CTX = re.compile(r"\bcure\b|replenish|restore|remed", re.I)
+_LAG_RX = re.compile(r"dispatch|\bsent\b|mailed|mailing|posted|sending", re.I)
+_RECEIPT_RX = re.compile(r"\b(?:receipt|received|delivery|delivered)\b", re.I)
+_STOPWORDS = frozenset("a an the of to in on at by for and or as is are was be its it their his her that this such any each all usd "
+                       "date day days from after before within with shall may will".split())
+_FUTURE_PERF = re.compile(r"future[\s-]+(?:\w+\s+){0,2}performance|discover", re.I)
+
+
+def _count(token: str) -> Fraction | None:
+    token = token.strip().lower().replace(",", "")
+    if re.fullmatch(r"\d+(?:\.\d+)?", token):
+        return Fraction(token)
+    total = current = 0
+    seen = False
+    for word in re.split(r"[\s-]+", token):
+        if word in ("", "and"):
+            continue
+        if word in _UNITS_ONES:
+            current += _UNITS_ONES[word]
+        elif word in _TENS:
+            current += _TENS[word]
+        elif word == "hundred":
+            current = max(current, 1) * 100
+        else:
+            return None
+        seen = True
+    return Fraction(total + current) if seen else None
+
+
+def _find_dates(text: str) -> list[dict]:
+    """Every unambiguous calendar date (ISO, 'Month D, YYYY', 'D Month YYYY'). Invalid dates and bare month/year are skipped."""
+    out: list[dict] = []
+    for m in _ISO_DATE.finditer(text):
+        y, mo, d = (int(g) for g in m.groups())
+        out.append((m.start(), m.end(), y, mo, d))
+    for m in _MDY_DATE.finditer(text):
+        out.append((m.start(), m.end(), int(m.group(3)), _MONTH_NUM[m.group(1).lower()], int(m.group(2))))
+    for m in _DMY_DATE.finditer(text):
+        out.append((m.start(), m.end(), int(m.group(3)), _MONTH_NUM[m.group(2).lower()], int(m.group(1))))
+    res = []
+    for s, e, y, mo, d in sorted(out):
+        try:
+            res.append({"start": s, "end": e, "text": text[s:e], "date": _dt.date(y, mo, d)})
+        except ValueError:
+            continue
+    return res
+
+
+def add_months(d: _dt.date, n: int) -> _dt.date:
+    """Calendar-month addition; a missing day clamps to the last day of the target month (documented, deterministic)."""
+    carry, month0 = divmod(d.month - 1 + n, 12)
+    year, month = d.year + carry, month0 + 1
+    return _dt.date(year, month, min(d.day, calendar.monthrange(year, month)[1]))
+
+
+def elapsed_ymd(a: _dt.date, b: _dt.date) -> tuple[int, int, int, int]:
+    """(years, months, days, total_days) from a to b, a <= b: whole calendar months first, then the remaining days."""
+    months = (b.year - a.year) * 12 + b.month - a.month
+    if add_months(a, months) > b:
+        months -= 1
+    return months // 12, months % 12, (b - add_months(a, months)).days, (b - a).days
+
+
+def _plural(n: int, word: str) -> str:
+    return f"{n} {word}{'' if n == 1 else 's'}"
+
+
+def _fmt_elapsed(a: _dt.date, b: _dt.date) -> str:
+    y, m, d, total = elapsed_ymd(a, b)
+    parts = [p for p in (_plural(y, "year") if y else "", _plural(m, "month") if m else "", _plural(d, "day") if d else "") if p]
+    return f"{' '.join(parts) or '0 days'} ({total} days)"
+
+
+def _shift(d: _dt.date, n: Fraction, unit: str) -> _dt.date | None:
+    if n.denominator != 1 or n < 0 or n > 1200:
+        return None
+    n = int(n)
+    return {"day": lambda: d + _dt.timedelta(days=n), "week": lambda: d + _dt.timedelta(days=7 * n),
+            "month": lambda: add_months(d, n), "year": lambda: add_months(d, 12 * n)}.get(unit, lambda: None)()
+
+
+def _money_fmt(x: Fraction) -> str:
+    return f"${int(x):,}" if x.denominator == 1 else f"${float(x):,.2f}"
+
+
+def _money_spans(text: str) -> list[dict]:
+    out = []
+    scale = {"million": 10 ** 6, "thousand": 10 ** 3, "billion": 10 ** 9, "k": 10 ** 3, "m": 10 ** 6}
+    for m in _MONEY_RX.finditer(text):
+        v = _count(m.group(1))
+        if v is not None:
+            v *= scale.get((m.group(2) or m.group(3) or "").lower(), 1)
+            out.append({"start": m.start(), "end": m.end(), "text": m.group(0), "value": v})
+    return out
+
+
+def _toks(text: str) -> set[str]:
+    text = re.sub(r"([a-z])([A-Z])", r"\1 \2", text)
+    text = re.sub(r"[’']s\b", "", text.lower())
+    return {w[:4] for w in re.findall(r"[a-z]+|\d+", text) if w not in _STOPWORDS}
+
+
+def _sources(document: dict, parts: list[dict]) -> dict[str, str]:
+    """Every text the model sees, keyed by source name. A source that sanitising would alter is dropped (fail closed)."""
+    out: dict[str, str] = {}
+    brief = str(document.get("brief") or "")
+    if brief:
+        out["brief"] = brief
+
+    def walk(value, path: str) -> None:
+        if isinstance(value, dict):
+            for k, v in value.items():
+                walk(v, f"{path}.{k}")
+        elif isinstance(value, bool):
+            out[path] = "true" if value else "false"
+        elif isinstance(value, (int, float)):
+            out[path] = str(value)
+        elif isinstance(value, str) and value:
+            out[path] = value
+
+    facts = document.get("facts")
+    if isinstance(facts, dict):
+        walk(facts, "facts")
+    for p in parts:
+        out[f"clause:{p['id']}"] = str(p.get("text") or "")
+    return {k: v for k, v in out.items() if v and sanitize_untrusted_text(v) == v}
+
+
+def _inp(srcs: dict[str, str], source: str, start: int, end: int) -> FactInput:
+    return FactInput(source=source, text=srcs[source][start:end], start=start, end=end)
+
+
+def _entries(srcs: dict[str, str]) -> list[dict]:
+    return [{"name": n, "key": n[len("facts."):], "text": t, "dates": _find_dates(t)} for n, t in srcs.items() if n.startswith("facts.")]
+
+
+def _single_date(entry: dict) -> dict | None:
+    dates = entry["dates"]
+    if len(dates) == 1:
+        return dates[0]
+    on = [d for d in dates if re.search(r"\bon\s+$", entry["text"][:d["start"]], re.I)]
+    return on[0] if len(on) == 1 else None
+
+
+def _resolve_event(phrase: str, entries: list[dict]) -> tuple[dict, dict] | None:
+    """The dated facts entry a clause phrase names: every content token of the entry key must occur in the phrase, no other
+    dated entry may match tokens the winner does not, and ties or weak matches yield None."""
+    a = _toks(phrase)
+    if not a:
+        return None
+    cands = []
+    for e in entries:
+        if e["dates"]:
+            k = _toks(e["key"].replace(".", " "))
+            if k & a:
+                cands.append((e, k, k & a))
+    full = [c for c in cands if c[1] <= a]
+    if not full:
+        return None
+    top = max(len(c[1]) for c in full)
+    best = [c for c in full if len(c[1]) == top]
+    if len(best) != 1 or (top < 2 and len(a) > 3):
+        return None
+    entry, _k, matched = best[0]
+    if any(c[0] is not entry and not c[2] <= matched for c in cands):
+        return None
+    date = _single_date(entry)
+    return (entry, date) if date else None
+
+
+def _accrual_event(entries: list[dict]) -> tuple[dict, dict] | None:
+    c = [e for e in entries if e["dates"] and _toks(e["key"]) & {"tend", "deli", "accr"} and not _toks(e["key"]) & {"lag", "dela"}]
+    if len(c) != 1:
+        return None
+    d = _single_date(c[0])
+    return (c[0], d) if d else None
+
+
+def _label(key: str) -> str:
+    return key.split(".")[-1].replace("_", " ")
+
+
+def _trim_anchor(text: str, start: int) -> tuple[str, int, int]:
+    cut = _ANCHOR_STOP.search(text)
+    t = text[:cut.start()] if cut else text
+    t = t.rstrip()
+    return t, start, start + len(t)
+
+
+def _future_performance(srcs: dict[str, str]) -> bool:
+    """True when the record signals a future-performance or discovery-based accrual: bounds from tender would then be wrong."""
+    for name, text in srcs.items():
+        if name.startswith("facts.") and _toks(name) >= {"futu", "perf"} and text.strip().lower() in ("true", "yes", "1"):
+            return True
+        if name == "brief" or name.startswith("clause:") or name.startswith("facts."):
+            for m in _FUTURE_PERF.finditer(text):
+                if not _NEGATION.search(text[max(0, m.start() - 30):m.start()]) or m.group(0).lower() == "discover":
+                    return True
+    return False
+
+
+def _limitation_bounds(authorities: list[dict]) -> tuple[dict, int, int] | None:
+    found = set()
+    for a in authorities:
+        s = str(a.get("rule_summary") or "")
+        mx = re.search(rf"\bperiod\b[^.]*?\bis\s+(?P<n>{_CNT})\s+years?", s, re.I)
+        mn = re.search(rf"(?:shorten|reduce)[^.]*?at\s+least\s+(?P<n>{_CNT})\s+years?", s, re.I)
+        if mx and mn and _count(mx.group("n")) and _count(mn.group("n")):
+            found.add((a.get("id"), int(_count(mn.group("n"))), int(_count(mx.group("n")))))
+    if len({(lo, hi) for _i, lo, hi in found}) != 1:
+        return None
+    auth_id, lo, hi = sorted(found)[0]
+    return {"id": auth_id}, lo, hi
+
+
+def _limitation_facts(document: dict, parts: list[dict], authorities: list[dict], srcs: dict[str, str]) -> list[ComputedFact]:
+    out: list[ComputedFact] = []
+    bounds = _limitation_bounds(authorities)
+    entries = _entries(srcs)
+    suppress_bounds = _future_performance(srcs)
+    accrual = _accrual_event(entries)
+    for p in parts:
+        cid, text = str(p["id"]), srcs.get(f"clause:{p['id']}", "")
+        if not text or not (_LIMIT_NOUN.search(text) and _LIMIT_VERB.search(text)):
+            continue
+        windows = []
+        for m in _WINDOW_RX.finditer(text):
+            if m.group("anchor") and m.group("conn") and m.group("conn").lower() in ("after", "following", "from", "since"):
+                n = _count(m.group("n"))
+                unit = re.sub(r"\s+", " ", m.group("unit").lower())
+                if n is not None and not re.match(r"(?:business|working|calendar)", unit):
+                    a_text, a_s, a_e = _trim_anchor(m.group("anchor"), m.start("anchor"))
+                    windows.append((n, unit.rstrip("s"), m.start(), m.end("unit"), a_text, a_s, a_e, text[m.start():m.end("unit")]))
+        for m in _ANNIVERSARY_RX.finditer(text):
+            o = m.group("ord").lower()
+            n = Fraction(_ORDINALS[o]) if o in _ORDINALS else Fraction(int(re.sub(r"\D", "", o)))
+            a_text, a_s, a_e = _trim_anchor(m.group("anchor"), m.start("anchor"))
+            windows.append((n, "year", m.start(), m.end("ord") + len(" anniversary"), a_text, a_s, a_e, ""))
+        resolved = []
+        for w in windows:
+            n_, unit_, ps_, pe_, anchor_, as_, ae_, _w = w
+            if n_.denominator != 1 or anchor_ == "":
+                continue
+            if _ACCRUAL_ANCHOR.match(anchor_):
+                resolved.append((w, "accrual", None))
+            elif _TENDER_ANCHOR.match(anchor_):
+                resolved.append((w, "tender", None))
+            else:
+                inline = _find_dates(anchor_)
+                if len(inline) == 1:
+                    ev = ({"name": f"clause:{cid}", "key": f"clause {cid}"},
+                          {**inline[0], "start": as_ + inline[0]["start"], "end": as_ + inline[0]["end"]})
+                else:
+                    ev = _resolve_event(anchor_, entries)
+                if ev is not None:
+                    resolved.append((w, "event", ev))
+        if len(resolved) != 1:
+            continue  # none, or several resolvable competing periods: fail closed
+        # a clause with a second stated period (an exception or alternative branch) cannot be summarised by one bounds comparison
+        multi_period = len(re.findall(rf"(?:{_CNT}|\d+)\s*(?:\(\d+\)\s*)?[-\s]?(?:years?|months?|weeks?|days?)\b", text, re.I)) > 1
+        (n, unit, ps, pe, anchor, a_s, a_e, _w), kind_anchor, event = resolved[0]
+        period_in = _inp(srcs, f"clause:{cid}", ps, pe)
+        anchor_in = _inp(srcs, f"clause:{cid}", a_s, a_e)
+        period_txt = f"{int(n)} {unit}{'' if n == 1 else 's'}"
+        tender_like = kind_anchor == "tender" or (event is not None and _toks(event[0]["key"]) & {"tend", "deli", "accr"})
+        base = None  # (entry, date) the window is measured from
+        if kind_anchor == "tender":
+            base = accrual
+        elif event is not None:
+            base = event
+        t_event = accrual if kind_anchor == "tender" else (event if tender_like else accrual)
+        facts: list[ComputedFact] = []
+        end_date = None
+        if base is not None:
+            ent, dt_ = base
+            src = ent["name"]
+            end_date = _shift(dt_["date"], n, unit)
+            if end_date is None:
+                continue
+            date_in = _inp(srcs, src, dt_["start"], dt_["end"])
+            label = _label(ent["key"])
+            facts.append(ComputedFact(
+                kind="date_offset", topic="limitation", clause_id=cid, inputs=[period_in, anchor_in, date_in],
+                result={"anchor_date": dt_["date"].isoformat(), "period": period_txt, "end_date": end_date.isoformat()},
+                statement=f"Clause {cid} window: {period_txt} after {label} ({dt_['date'].isoformat()}) ends {end_date.isoformat()}."))
+        if bounds is not None and not suppress_bounds and not multi_period:
+            auth, lo, hi = bounds
+            if end_date is not None and t_event is not None:
+                t_ent, t_dt = t_event
+                if t_dt["date"] <= end_date:
+                    t_in = _inp(srcs, t_ent["name"], t_dt["start"], t_dt["end"])
+                    floor_d, ceil_d = add_months(t_dt["date"], 12 * lo), add_months(t_dt["date"], 12 * hi)
+                    rel = "below_minimum" if end_date < floor_d else ("above_maximum" if end_date > ceil_d else "within_range")
+                    phrase = {"below_minimum": f"shorter than the {lo}-year minimum", "above_maximum": f"longer than the {hi}-year maximum",
+                              "within_range": f"within the {lo}-year to {hi}-year range"}[rel]
+                    if base is not None and base[1] is not t_dt:
+                        facts.append(ComputedFact(
+                            kind="date_elapsed", topic="limitation", clause_id=cid, inputs=[t_in, anchor_in, _inp(srcs, base[0]["name"], base[1]["start"], base[1]["end"])],
+                            result={"from": t_dt["date"].isoformat(), "to": base[1]["date"].isoformat(), "elapsed": _fmt_elapsed(t_dt["date"], base[1]["date"])},
+                            statement=f"Elapsed from {_label(t_ent['key'])} ({t_dt['date'].isoformat()}) to {_label(base[0]['key'])} "
+                                      f"({base[1]['date'].isoformat()}): {_fmt_elapsed(t_dt['date'], base[1]['date'])}."))
+                    facts.append(ComputedFact(
+                        kind="limitation_bounds", topic="limitation", clause_id=cid, inputs=[period_in, anchor_in, t_in],
+                        result={"measured_from": t_dt["date"].isoformat(), "window_end": end_date.isoformat(), "relation": rel,
+                                "authority_id": auth["id"], "minimum_years": lo, "maximum_years": hi},
+                        statement=f"Clause {cid} window ends {end_date.isoformat()}, {_fmt_elapsed(t_dt['date'], end_date)} after "
+                                  f"{_label(t_ent['key'])} ({t_dt['date'].isoformat()}). Supplied authority {auth['id']}: the agreed period may be "
+                                  f"shortened to at least {_plural(lo, 'year')} and not extended beyond {hi} years "
+                                  f"({floor_d.isoformat()} to {ceil_d.isoformat()}). The window end is {phrase}."))
+            elif kind_anchor in ("accrual", "tender") and unit in ("month", "year"):
+                months = int(n) * (12 if unit == "year" else 1)
+                rel = "below_minimum" if months < 12 * lo else ("above_maximum" if months > 12 * hi else "within_range")
+                phrase = {"below_minimum": f"shorter than the {lo}-year minimum", "above_maximum": f"longer than the {hi}-year maximum",
+                          "within_range": f"within the {lo}-year to {hi}-year range"}[rel]
+                facts.append(ComputedFact(
+                    kind="limitation_bounds", topic="limitation", clause_id=cid, inputs=[period_in, anchor_in],
+                    result={"period_months": months, "relation": rel, "authority_id": auth["id"], "minimum_years": lo, "maximum_years": hi},
+                    statement=f"Clause {cid} states a period of {period_txt} measured from {kind_anchor}. Supplied authority {auth['id']}: the agreed "
+                              f"period may be shortened to at least {_plural(lo, 'year')} and not extended beyond {hi} years. "
+                              f"{period_txt[:1].upper()}{period_txt[1:]} is {phrase}."))
+        out += facts
+    return out
+
+
+def _statutory_threshold_facts(document: dict, authorities: list[dict], srcs: dict[str, str]) -> list[ComputedFact]:
+    """A written-contract-value threshold stated by a supplied authority (e.g. 'at least USD 100,000'), compared with a contract
+    value the facts or brief state. Both numbers come from supplied text; nothing is hard-coded."""
+    out = []
+    for a in authorities:
+        s = str(a.get("rule_summary") or "")
+        m = re.search(r"limitation[^.]*?written\s+contract\s+involving\s+at\s+least\s+USD\s*(\d[\d,]*)", s, re.I)
+        thr = _count(m.group(1)) if m else None
+        if thr is None:
+            continue
+        for name, text in srcs.items():
+            val = None
+            tokens = _toks(name.replace(".", " "))
+            if name.startswith("facts.") and {"cont", "valu"} <= tokens and re.fullmatch(r"\d+(?:\.\d+)?", text.strip()):
+                v = Fraction(text.strip())
+                val = ("less_than" if {"less", "than"} <= tokens else "equals", v, 0, len(text))
+            elif name == "brief" or name.startswith("clause:"):
+                bm = re.search(r"(?:total|contract)[^.]{0,40}?\b(?:below|under|less\s+than)\s+(?:USD\s?|US\$\s?|\$\s?)(\d[\d,]*)", text, re.I)
+                if bm and _count(bm.group(1)) is not None:
+                    val = ("less_than", _count(bm.group(1)), bm.start(1), bm.end(1))
+            if val is None:
+                continue
+            rel_kind, v, s0, e0 = val
+            if rel_kind == "less_than":
+                if v > thr:
+                    continue
+                rel, phrase = "below_threshold", f"is stated to be less than {srcs[name][s0:e0]}, which is not above USD {int(thr):,}"
+            else:
+                rel = "below_threshold" if v < thr else "at_or_above_threshold"
+                phrase = f"({srcs[name][s0:e0]}) {'is below' if v < thr else 'is at or above'} USD {int(thr):,}"
+            inp = [_inp(srcs, name, s0, e0)]
+            out.append(ComputedFact(
+                kind="statutory_threshold", topic="limitation", clause_id=None, inputs=inp,
+                result={"authority_id": a.get("id"), "threshold_usd": int(thr), "stated_value": float(v), "relation": rel},
+                statement=f"Supplied authority {a.get('id')} applies to written contracts involving at least USD {int(thr):,}. The stated total "
+                          f"written contract value {phrase}."))
+            break
+    return out
+
+
+def _norm_window(n: Fraction, unit: str) -> tuple[str, Fraction, bool] | None:
+    business = bool(re.match(r"(?:business|working)", unit))
+    u = unit.split()[-1].rstrip("s")
+    if u == "day":
+        return "days", n, business
+    if u == "week":
+        return "days", n * 7, business
+    if u == "month":
+        return "months", n, False
+    if u == "year":
+        return "months", n * 12, False
+    return None
+
+
+def _windows_in(text: str, ctx: re.Pattern, span: int = 60) -> list[dict]:
+    out = []
+    for m in _WINDOW_RX.finditer(text):
+        n = _count(m.group("n"))
+        if n is None:
+            continue
+        unit = re.sub(r"\s+", " ", m.group("unit").lower())
+        norm = _norm_window(n, unit)
+        near = text[max(0, m.start() - span):m.end("unit") + span]
+        if norm is None or not ctx.search(near) or (ctx is _NOTICE_CTX and _NOT_NOTICE_CTX.search(near)):
+            continue
+        anchor = None
+        if m.group("anchor"):
+            a_text, a_s, a_e = _trim_anchor(m.group("anchor"), m.start("anchor"))
+            anchor = (a_text, a_s, a_e)
+        out.append({"start": m.start(), "end": m.end("unit"), "norm": norm, "text": text[m.start():m.end("unit")], "anchor": anchor,
+                    "conn": (m.group("conn") or "").lower()})
+    return out
+
+
+def _distinct(ws: list[dict]) -> list[dict]:
+    seen: dict = {}
+    for w in ws:
+        seen.setdefault(w["norm"], w)
+    return list(seen.values())
+
+
+def _window_compare_facts(srcs: dict[str, str], parts: list[dict], topic: str, ctx: re.Pattern) -> list[ComputedFact]:
+    brief = srcs.get("brief", "")
+    bws = _distinct(_windows_in(brief, ctx)) if brief else []
+    if len(bws) != 1:
+        return []
+    bw = bws[0]
+    out = []
+    for p in parts:
+        cid = str(p["id"])
+        text = srcs.get(f"clause:{cid}", "")
+        if not text:
+            continue
+        cws = _distinct(_windows_in(text, ctx))
+        immediate = bool(_IMMEDIATE.search(text)) and topic == "notice"
+        if len(cws) > 1 or (len(cws) == 1 and immediate):
+            continue
+        if not cws and not immediate:
+            continue
+        b_family, b_val, b_bus = bw["norm"]
+        b_in = _inp(srcs, "brief", bw["start"], bw["end"])
+        if immediate:
+            c_family, c_val, c_bus, c_text = b_family, Fraction(0), b_bus, "effective immediately"
+            m = _IMMEDIATE.search(text)
+            c_in = _inp(srcs, f"clause:{cid}", m.start(), m.end())
+            anchors, cw_anchor = "", None
+        else:
+            cw = cws[0]
+            c_family, c_val, c_bus = cw["norm"]
+            if c_family != b_family or c_bus != b_bus:
+                continue
+            c_text = cw["text"]
+            c_in = _inp(srcs, f"clause:{cid}", cw["start"], cw["end"])
+            anchors, cw_anchor = "", cw["anchor"]
+            if bw["anchor"] and cw["anchor"]:
+                anchors = f" (brief counts {bw['conn']} '{bw['anchor'][0]}'; clause counts {cw['conn']} '{cw['anchor'][0]}')"
+            elif cw["anchor"]:
+                anchors = f" (clause counts {cw['conn']} '{cw['anchor'][0]}')"
+            if topic == "notice" and _LAG_RX.search(cw["anchor"][0] if cw["anchor"] else "") and \
+                    bw["anchor"] and _RECEIPT_RX.search(bw["anchor"][0]):
+                continue  # the dispatch-vs-receipt lag fact below owns this comparison
+        diff = c_val - b_val
+        if diff == 0:
+            continue  # an equal length confirms nothing the model could get wrong, and it can mask a differing start event
+        rel = "shorter" if diff < 0 else "longer"
+        unit_name = "business days" if b_bus else b_family
+        mag = abs(diff)
+        mag_txt = f"{int(mag) if mag.denominator == 1 else float(mag)} {unit_name}"
+        sentence = f"{mag_txt} {rel} than"
+        differ = bool(bw["anchor"] and cw_anchor and not (_toks(bw["anchor"][0]) <= _toks(cw_anchor[0]) or _toks(cw_anchor[0]) <= _toks(bw["anchor"][0])))
+        out.append(ComputedFact(
+            kind="window_compare", topic=topic, clause_id=cid, inputs=[b_in, c_in],
+            result={"anchors_differ": differ, "brief": f"{float(b_val):g} {unit_name}", "clause": f"{float(c_val):g} {unit_name}", "relation": rel,
+                    "difference": f"{float(diff):g} {unit_name}"},
+            statement=f"Brief window: {srcs['brief'][bw['start']:bw['end']]}. Clause {cid} window: {c_text}{anchors}. "
+                      f"The clause window is {sentence} the brief window; units are compared as written"
+                      f"{' (business days, not converted to calendar days)' if b_bus else ''}"
+                      f"{'; the two windows are counted from different events as written' if differ else ''}."))
+        # dispatch vs receipt lag
+    for p in parts:
+        cid = str(p["id"])
+        text = srcs.get(f"clause:{cid}", "")
+        if topic != "notice" or not text or not bw["anchor"] or not _RECEIPT_RX.search(bw["anchor"][0]):
+            continue
+        cws = _distinct(_windows_in(text, ctx))
+        if len(cws) != 1 or not cws[0]["anchor"] or not _LAG_RX.search(cws[0]["anchor"][0]):
+            continue
+        lags = [(n, t) for n, t in srcs.items() if n.startswith("facts.") and _toks(n) & {"lag", "dela"} and re.fullmatch(r"\d+", t.strip())]
+        cw = cws[0]
+        if len(lags) != 1 or cw["norm"][0] != "days" or bw["norm"][0] != "days" or cw["norm"][2] or bw["norm"][2]:
+            continue
+        lag = Fraction(lags[0][1].strip())
+        counted = cw["norm"][1] - lag
+        out.append(ComputedFact(
+            kind="notice_receipt_adjustment", topic="notice", clause_id=cid,
+            inputs=[_inp(srcs, "brief", bw["start"], bw["end"]), _inp(srcs, f"clause:{cid}", cw["start"], cw["end"]),
+                    _inp(srcs, lags[0][0], 0, len(lags[0][1]))],
+            result={"brief_days": float(bw["norm"][1]), "clause_days_from_dispatch": float(cw["norm"][1]), "lag_days": float(lag),
+                    "clause_days_from_receipt": float(counted)},
+            statement=f"Brief window: {srcs['brief'][bw['start']:bw['end']]} counted from receipt. Clause {cid} window: {cw['text']} counted from "
+                      f"dispatch; the facts report delivery {int(lag)} days after dispatch ({_label(lags[0][0])}). Counted from receipt the clause "
+                      f"period is {int(cw['norm'][1])} - {int(lag)} = {int(counted)} days, against {int(bw['norm'][1])} days in the brief."))
+    return out
+
+
+def _numeric_fact(srcs: dict[str, str], phrase: str) -> tuple[str, Fraction] | None:
+    """The single numeric facts value whose key names the phrase (all key tokens inside the phrase, no rival match)."""
+    a = _toks(phrase)
+    cands = []
+    for name, text in srcs.items():
+        if not name.startswith("facts."):
+            continue
+        k = _toks(name[len("facts."):].replace(".", " "))
+        if k & a:
+            cands.append((name, k, text))
+    full = [c for c in cands if c[1] <= a and c[1]]
+    if not full:
+        return None
+    top = max(len(c[1]) for c in full)
+    best = [c for c in full if len(c[1]) == top]
+    if len(best) != 1 or (top < 2 and len(a) > 3):
+        return None
+    name, _k, text = best[0]
+    if any(c[0] != name and not (c[1] & a) <= (best[0][1] & a) for c in cands):
+        return None
+    t = text.strip()
+    if re.fullmatch(r"\d+(?:\.\d+)?", t):
+        return name, Fraction(t)
+    spans = _money_spans(t)
+    return (name, spans[0]["value"]) if len(spans) == 1 and spans[0]["text"] == t else None
+
+
+def _brief_cap(srcs: dict[str, str]) -> dict | None:
+    brief = srcs.get("brief", "")
+    spans = [s for s in _money_spans(brief) if _CAP_CTX.search(brief[max(0, s["start"] - 90):s["end"] + 90])]
+    return spans[0] if spans and len({s["value"] for s in spans}) == 1 else None
+
+
+def _cmp_phrase(value: Fraction, limit: Fraction) -> tuple[str, str]:
+    if value == limit:
+        return "equal", f"equal to the brief's limit of {_money_fmt(limit)}"
+    rel = "above" if value > limit else "below"
+    return rel, f"{_money_fmt(abs(value - limit))} {rel} the brief's limit of {_money_fmt(limit)}"
+
+
+def _cap_facts(srcs: dict[str, str], parts: list[dict]) -> list[ComputedFact]:
+    out = []
+    bcap = _brief_cap(srcs)
+    fx = [(n, t) for n, t in srcs.items() if n.startswith("facts.") and re.fullmatch(r"\d+(?:\.\d+)?", t.strip())
+          and (("fx" in n.lower() or {"exch", "rate"} <= _toks(n)) and "eur" in n.lower())]
+    for p in parts:
+        cid = str(p["id"])
+        text = srcs.get(f"clause:{cid}", "")
+        if not text or not _CAP_CTX.search(text):
+            continue
+        forms = []
+        for m in _MULT_RX.finditer(text):
+            mult = _count(m.group("m"))
+            base_txt, b_s, b_e = _trim_anchor(m.group("base"), m.start("base"))
+            if mult is not None:
+                forms.append(("mult", mult, base_txt, b_s, b_e, m.start(), m.end("m")))
+        for m in _PCT_OF_RX.finditer(text):
+            base_txt, b_s, b_e = _trim_anchor(m.group("base"), m.start("base"))
+            forms.append(("pct", Fraction(m.group("p")) / 100, base_txt, b_s, b_e, m.start(), m.end("p") + 1))
+        if len(forms) > 1:
+            continue
+        if forms:
+            kind, factor, base_txt, b_s, b_e, f_s, f_e = forms[0]
+            inline = _money_spans(base_txt)
+            if len(inline) == 1:
+                base_val, base_in, base_label = inline[0]["value"], _inp(srcs, f"clause:{cid}", b_s + inline[0]["start"], b_s + inline[0]["end"]), \
+                    inline[0]["text"]
+            else:
+                res = _numeric_fact(srcs, base_txt)
+                if res is None:
+                    continue
+                name, base_val = res
+                base_in, base_label = _inp(srcs, name, 0, len(srcs[name])), _label(name[len("facts."):])
+            total = factor * base_val
+            f_in = _inp(srcs, f"clause:{cid}", f_s, f_e)
+            fac_txt = f"{int(factor) if factor.denominator == 1 else float(factor)} x" if kind == "mult" else \
+                f"{float(factor * 100):g}% of"
+            stmt = f"Clause {cid} figure: {fac_txt} {_money_fmt(base_val)} ({base_label}) = {_money_fmt(total)}."
+            result = {"factor": float(factor), "base": float(base_val), "product": float(total)}
+            if bcap is not None:
+                rel, phr = _cmp_phrase(total, bcap["value"])
+                stmt += f" The computed figure is {phr}."
+                result.update({"brief_limit": float(bcap["value"]), "relation": rel})
+                ins = [f_in, base_in, _inp(srcs, "brief", bcap["start"], bcap["end"])]
+            else:
+                ins = [f_in, base_in]
+            out.append(ComputedFact(kind="cap_arithmetic", topic="cap", clause_id=cid, inputs=ins, result=result, statement=stmt))
+            continue
+        euros = list(_EURO_RX.finditer(text))
+        spans = _money_spans(text)
+        if len(euros) == 1 and not spans and len(fx) == 1 and bcap is not None:
+            e_val = _count(euros[0].group(1))
+            rate = Fraction(fx[0][1].strip())
+            total = e_val * rate
+            rel, phr = _cmp_phrase(total, bcap["value"])
+            out.append(ComputedFact(
+                kind="cap_arithmetic", topic="cap", clause_id=cid,
+                inputs=[_inp(srcs, f"clause:{cid}", euros[0].start(), euros[0].end()), _inp(srcs, fx[0][0], 0, len(fx[0][1])),
+                        _inp(srcs, "brief", bcap["start"], bcap["end"])],
+                result={"amount_eur": float(e_val), "usd_per_eur": float(rate), "product": float(total), "brief_limit": float(bcap["value"]),
+                        "relation": rel},
+                statement=f"Clause {cid} figure: {euros[0].group(0)} x {float(rate):g} USD per EUR = {_money_fmt(total)}. The converted figure is {phr}."))
+            continue
+        if len(spans) == 1 and not euros and bcap is not None and _CAP_OPERATIVE.search(text[max(0, spans[0]["start"] - 60):spans[0]["start"]]) \
+                and not _CAP_SUBLIMIT.search(text[max(0, spans[0]["start"] - 45):spans[0]["start"]] + "|" + text[spans[0]["end"]:spans[0]["end"] + 20]):
+            rel, phr = _cmp_phrase(spans[0]["value"], bcap["value"])
+            if rel == "equal":
+                continue  # agreement with the brief figure is not informative and can mask a different scope or trigger
+            out.append(ComputedFact(
+                kind="cap_arithmetic", topic="cap", clause_id=cid,
+                inputs=[_inp(srcs, f"clause:{cid}", spans[0]["start"], spans[0]["end"]), _inp(srcs, "brief", bcap["start"], bcap["end"])],
+                result={"clause_figure": float(spans[0]["value"]), "brief_limit": float(bcap["value"]), "relation": rel},
+                statement=f"Clause {cid} states {_money_fmt(spans[0]['value'])}, which is {phr}."))
+    return out
+
+
+def _prorata_facts(srcs: dict[str, str]) -> list[ComputedFact]:
+    """amount x remaining/total when ONE source states one amount, a total period and a 'remaining/unused' period in the same unit."""
+    out = []
+    rem_rx = re.compile(rf"(?:remaining|unused)\s+(?P<a>{_CNT})\s*[-\s]?(?P<ua>months?|days?|weeks?|years?)\b|"
+                        rf"(?P<b>{_CNT})\s*[-\s]?(?P<ub>months?|days?|weeks?|years?)\s+(?:remain\w*|unused)\b", re.I)
+    for name, text in srcs.items():
+        if not re.search(r"pro[\s-]?rat", text, re.I):
+            continue
+        money = _money_spans(text)
+        rems = list(rem_rx.finditer(text))
+        if len(money) != 1 or len(rems) != 1:
+            continue
+        r = rems[0]
+        rn = _count(r.group("a") or r.group("b"))
+        ru = (r.group("ua") or r.group("ub")).lower().rstrip("s")
+        totals = []
+        for m in _WINDOW_RX.finditer(text):
+            if m.start() == r.start() or (r.start() <= m.start() < r.end()):
+                continue
+            n = _count(m.group("n"))
+            if n is not None and m.group("unit").lower().rstrip("s") == ru and not m.group("anchor"):
+                totals.append((n, m))
+        if rn is None or len(totals) != 1 or totals[0][0] == 0 or rn > totals[0][0]:
+            continue
+        tn, tm = totals[0]
+        amt = money[0]["value"] * rn / tn
+        out.append(ComputedFact(
+            kind="prorata", topic="refund", clause_id=name[len("clause:"):] if name.startswith("clause:") else None,
+            inputs=[_inp(srcs, name, money[0]["start"], money[0]["end"]), _inp(srcs, name, tm.start(), tm.end("unit")),
+                    _inp(srcs, name, r.start(), r.end())],
+            result={"amount": float(money[0]["value"]), "remaining": float(rn), "total": float(tn), "prorated": float(amt)},
+            statement=f"Pro-rata arithmetic: {_money_fmt(money[0]['value'])} x {int(rn)}/{int(tn)} {ru}s = {_money_fmt(amt)}."))
+    return out
+
+
+def compute_facts(document: dict, parts: list[dict], authorities: list[dict] | None = None) -> list[ComputedFact]:
+    """Verified deterministic facts for one document. Pure; an evaluator that raises contributes nothing; every fact's input
+    spans are re-checked against its source text and a mismatching fact is dropped. Ids F1..Fn follow clause order."""
+    authorities = authorities or []
+    try:
+        srcs = _sources(document, parts)
+    except Exception:
+        return []
+    facts: list[ComputedFact] = []
+    for run in (lambda: _limitation_facts(document, parts, authorities, srcs),
+                lambda: _statutory_threshold_facts(document, authorities, srcs),
+                lambda: _window_compare_facts(srcs, parts, "notice", _NOTICE_CTX),
+                lambda: _window_compare_facts(srcs, parts, "warranty", _WARRANTY_CTX),
+                lambda: _cap_facts(srcs, parts),
+                lambda: _prorata_facts(srcs)):
+        try:
+            facts += run()
+        except Exception:
+            continue
+    order = {str(p["id"]): i for i, p in enumerate(parts)}
+    kept = [f for f in facts if verify_computed_fact(f, srcs)]
+    kept.sort(key=lambda f: (order.get(f.clause_id, -1), f.topic, f.kind, f.statement))
+    seen, out = set(), []
+    for f in kept:
+        if f.statement not in seen:
+            seen.add(f.statement)
+            out.append(f.model_copy(update={"id": f"F{len(out) + 1}"}))
+    return out
+
+
+def verify_computed_fact(fact: ComputedFact, srcs: dict[str, str]) -> bool:
+    """Every input must be the verbatim slice of its source, and a fact needs at least one input."""
+    return bool(fact.inputs) and all(i.source in srcs and 0 <= i.start < i.end <= len(srcs[i.source]) and srcs[i.source][i.start:i.end] == i.text
+                                     for i in fact.inputs)
+
+
+def verify_computed_facts(facts: list[ComputedFact], document: dict, parts: list[dict]) -> bool:
+    srcs = _sources(document, parts)
+    return all(verify_computed_fact(f, srcs) for f in facts)
+
+
+def arithmetic_topics(rule: dict) -> set[str]:
+    """Which computed-fact topics bear on a rule, from schema fields only (basis, families, title/question/applicability text)."""
+    if str(rule.get("basis") or "") == "drafting":
+        return set()  # cross-clause priority conflicts are judged on precedence, not arithmetic
+    families = set(rule.get("families") or [])
+    text = " ".join(str(rule.get(k) or "") for k in ("title", "question", "applicability", "reason"))
+    topics: set[str] = set()
+    if re.search(r"limitation|period\s+for\s+an?\s+[\w\s-]{0,30}action|time[\s-]bar|filing\s+period", text, re.I):
+        topics.add("limitation")
+    if str(rule.get("basis")) == "brief" and re.search(r"\bnotice\b", text, re.I):
+        topics.add("notice")
+    if "liability" in families and str(rule.get("basis")) == "brief" and re.search(r"\bcap\b|quantitative|guardrail|limit", text, re.I):
+        topics.add("cap")
+    if "warranty" in families and str(rule.get("basis")) == "brief" and re.search(r"expire|duration|coverage|period|month", text, re.I):
+        topics.add("warranty")
+    if re.search(r"refund|pro[\s-]?rat", text, re.I):
+        topics.add("refund")
+    return topics
+
+
+def facts_for(rule: dict, part_id: str, facts: list[ComputedFact]) -> list[ComputedFact]:
+    topics = arithmetic_topics(rule)
+    return [f for f in facts if f.topic in topics and f.clause_id in (None, part_id)]
+
+
+def render_computed_facts(facts: list[ComputedFact]) -> dict:
+    """The model-visible form: ids, kind, clause and statement plus the verbatim quoted inputs (no offsets, no verdict field)."""
+    return {"note": COMPUTED_FACTS_NOTE,
+            "facts": [{"id": f.id, "kind": f.kind, "clause_id": f.clause_id, "statement": f.statement,
+                       "inputs": [{"source": i.source, "text": i.text} for i in f.inputs]} for f in facts]}

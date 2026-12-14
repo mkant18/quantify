@@ -25,16 +25,17 @@ class FakeClient:
                 "role": {"type": "choice", "choice": "primary", "confidence": 0.9, "probabilities": {"primary": 0.9}}}
 
 
-def _setup(db):
+def _setup(db, kind="courtlistener", forum="CAP:2d Cir."):
     sid = db.execute("INSERT INTO source (kind, ref) VALUES ('cuad','t') RETURNING id").fetchone()[0]
     cid = db.execute("INSERT INTO contract (source_id, external_id) VALUES (%s,'c1') RETURNING id", (sid,)).fetchone()[0]
     for i, t in enumerate(CAP + UNCAPPED):
         db.execute("INSERT INTO clause_instance (contract_id, position, text, text_hash, clause_type) VALUES (%s,%s,%s,%s,%s)",
                    (cid, i, t, str(i), "Cap On Liability" if i < 3 else "Uncapped Liability"))
     patterns.build(db, HashEmbedder(), ["Cap On Liability", "Uncapped Liability"], threshold=0.5, version=1, min_size=2)
-    bs = db.execute("INSERT INTO source (kind, ref) VALUES ('asbca','x') RETURNING id").fetchone()[0]
-    return db.execute("INSERT INTO dispute (source_id, forum, docket, decision_text) VALUES (%s,'ASBCA','1',%s) RETURNING id",
-                      (bs, DECISION)).fetchone()[0]
+    # A commercial (CUAD) pattern may only link to a commercial dispute: see provenance_bridge.domain_of.
+    bs = db.execute("INSERT INTO source (kind, ref) VALUES (%s,'x') RETURNING id", (kind,)).fetchone()[0]
+    return db.execute("INSERT INTO dispute (source_id, forum, docket, decision_text) VALUES (%s,%s,'1',%s) RETURNING id",
+                      (bs, forum, DECISION)).fetchone()[0]
 
 
 def test_propose_writes_verbatim_model_attributions(db):  # noqa: F811
@@ -52,4 +53,10 @@ def test_propose_writes_verbatim_model_attributions(db):  # noqa: F811
 def test_propose_skips_low_probability_links(db):  # noqa: F811
     did = _setup(db)
     assert propose.propose(db, FakeClient(0.1), HashEmbedder(), [did], version=1, top=1, min_sim=0.3, size=200, stride=100) == 0
+    assert db.execute("SELECT count(*) FROM attribution").fetchone()[0] == 0
+
+
+def test_propose_never_links_commercial_patterns_to_federal_procurement_disputes(db):  # noqa: F811
+    did = _setup(db, kind="asbca", forum="ASBCA")
+    assert propose.propose(db, FakeClient(0.8), HashEmbedder(), [did], version=1, top=1, min_sim=0.3, size=200, stride=100) == 0
     assert db.execute("SELECT count(*) FROM attribution").fetchone()[0] == 0

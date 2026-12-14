@@ -130,10 +130,9 @@ def test_long_chain_resolves_to_the_final_holder():
 
 
 @pytest.mark.parametrize("located", [
-    {"a": "b", "b": "a"},                       # two-cycle
     {"a": "b", "b": "c", "c": "a"},             # three-cycle
-    {"a": "b", "b": "b2", "b2": "b"},           # tail that loops without reaching a holder
-])
+    {"a": "b", "b": "c", "c": "d", "d": "b"},   # tail that loops through a three-cycle without reaching a holder
+])  # (two-clause cycles now collapse to one holder: see test_defects_dedupe.py)
 def test_cycles_terminate_and_drop_nothing(located):
     findings, raw = run_dedupe(["a", "b", "c", "b2"], located)
     assert all(f["status"] == "present" for f in findings) and not raw
@@ -156,7 +155,7 @@ def test_chains_are_per_rule():
     findings = [present("R", "a"), present("R", "b"), present("S", "a"), present("S", "b")]
     raw = []
     DefectDetector.dedupe(findings, raw, {("R", "a"): "b", ("R", "b"): "b", ("S", "a"): "b", ("S", "b"): "a"})
-    assert [(f["rule_id"], f["status"]) for f in findings] == [("R", "absent"), ("R", "present"), ("S", "present"), ("S", "present")]
+    assert [(f["rule_id"], f["status"]) for f in findings] == [("R", "absent"), ("R", "present"), ("S", "absent"), ("S", "present")]  # S's a<->b cycle collapses to the later clause
 
 
 def test_non_present_findings_are_ignored_by_dedupe():

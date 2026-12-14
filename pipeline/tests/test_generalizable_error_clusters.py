@@ -181,7 +181,9 @@ def test_anti_double_penalty_reason_prompt(tmp_path):
     assert reason_questions, "the Stage-3 reason question was never asked"
     question = next(iter(reason_questions.values()))
     instructions = question["instructions"]
-    assert _has(instructions, ["mechanism", "consisten", "contradict"]), instructions
+    # Phase 0: the baseline wording is an independent verification, not a consistency check on an already-found defect
+    assert _has(instructions, ["reason", "established", "infer"]), instructions
+    assert "already been found" not in instructions and "re-litigate" not in instructions
     assert "rule_reason" in question["criteria"] and "unsubstantiated" in question["criteria"]
     assert target["reason"] in question["criteria"]["rule_reason"]
 
@@ -497,11 +499,11 @@ def test_strength_aware_dedupe_preserves_stronger_holder_and_cycles():
     assert [f["status"] for f in findings] == ["present", "present"]
     assert raw == []
 
-    # (c) Two-clause cycle: neither is dropped and the walk terminates.
+    # (c) Two-clause cycle (Phase 0): collapses to ONE holder; an exact tie keeps the later clause; the walk terminates.
     findings, raw = [present("c1"), present("c2")], []
     DefectDetector.dedupe(findings, raw, {(R, "c1"): "c2", (R, "c2"): "c1"}, {(R, "c1"): 0.9, (R, "c2"): 0.9})
-    assert [f["status"] for f in findings] == ["present", "present"]
-    assert raw == []
+    assert [f["status"] for f in findings] == ["absent", "present"]
+    assert raw and raw[-1]["stage"] == "dedupe"
 
     # (d) Backwards compatibility: with no strength information the historical drop rule still applies.
     findings, raw = [present("c1"), present("c2")], []

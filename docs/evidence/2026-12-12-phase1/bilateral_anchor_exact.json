@@ -1,0 +1,62 @@
+{
+ "main": [
+  {
+   "pass": "main-devfast-1",
+   "exact": 24,
+   "partner": 10,
+   "miss": 11,
+   "gold": 45,
+   "bilateral_anchor_exact": 0.7058823529411765,
+   "either_clause_recall": 0.7555555555555555
+  },
+  {
+   "pass": "main-devfast-2",
+   "exact": 24,
+   "partner": 9,
+   "miss": 12,
+   "gold": 45,
+   "bilateral_anchor_exact": 0.7272727272727273,
+   "either_clause_recall": 0.7333333333333333
+  }
+ ],
+ "cand-2.2": [
+  {
+   "pass": "cand-devfast-1",
+   "exact": 17,
+   "partner": 14,
+   "miss": 14,
+   "gold": 45,
+   "bilateral_anchor_exact": 0.5483870967741935,
+   "either_clause_recall": 0.6888888888888889
+  },
+  {
+   "pass": "cand-devfast-2",
+   "exact": 15,
+   "partner": 17,
+   "miss": 13,
+   "gold": 45,
+   "bilateral_anchor_exact": 0.46875,
+   "either_clause_recall": 0.7111111111111111
+  }
+ ],
+ "cand-2.3": [
+  {
+   "pass": "cand-devfast-v23-1",
+   "exact": 25,
+   "partner": 10,
+   "miss": 10,
+   "gold": 45,
+   "bilateral_anchor_exact": 0.7142857142857143,
+   "either_clause_recall": 0.7777777777777778
+  },
+  {
+   "pass": "cand-devfast-v23-2",
+   "exact": 23,
+   "partner": 11,
+   "miss": 11,
+   "gold": 45,
+   "bilateral_anchor_exact": 0.6764705882352942,
+   "either_clause_recall": 0.7555555555555555
+  }
+ ]
+}

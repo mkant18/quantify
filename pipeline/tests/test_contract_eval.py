@@ -75,7 +75,7 @@ def test_api_real_route_and_complete_context(registry, monkeypatch):
     assert r["status"] == "completed" and r["findings"][0]["status"] == "present"
     assert len(client.seen[0]["clauses"]) == 2
     assert client.seen[0]["text"] == payload["text"] and "raw" not in r
-    assert r["findings"][0]["evidence"] == [{"start": 0, "end": 35}]
+    assert r["findings"][0]["evidence"] == [{"start": 0, "end": 35}, {"start": 37, "end": 68}]  # defects-2.9: the dropped c2 copy cites its own clause
     assert r["findings"][0]["reason_code"] == "NOTICE"
     assert TestClient(main.app).post("/defects", json={**payload, "labels": []}).status_code == 422
 
@@ -89,7 +89,7 @@ def test_clean_and_missing_context(registry, mode, status):
 def test_positive_probability_cannot_bypass_typed_reason(registry):
     r = DefectDetector(Client("reason_missing"), registry).analyze(DefectInput(text="A clause", brief="A brief"))
     assert r["status"] == "completed"
-    assert r["findings"][0]["status"] == "insufficient_context"
+    assert r["findings"][0]["status"] == "absent"  # defects-2.7: a rejected reason resolves to REJECT_STATUS
     assert r["findings"][0]["probability"] is None
     assert r["raw"][-1]["answers"]["q0_reason"]["choice"] == "unsubstantiated"
 

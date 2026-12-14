@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCES = ("pipeline/defects.py", "pipeline/symbolic_verifiers.py")
+SOURCES = ("pipeline/defects.py", "pipeline/symbolic_verifiers.py", "pipeline/cross_clause.py")
 
 
 def _docstring_nodes(tree: ast.AST) -> set[int]:

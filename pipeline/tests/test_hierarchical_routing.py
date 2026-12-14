@@ -29,7 +29,8 @@ from pathlib import Path
 import pytest
 
 from pipeline import symbolic_verifiers
-from pipeline.defects import FAMILY_PATTERNS, DefectDetector, assert_sound, model_state
+from pipeline.defects import (FAMILY_PATTERNS, FAMILY_SKIP_REASON, ROUTER_FAMILY_SKIP_STATUS, DefectDetector, assert_sound,
+                              family_skip_keys, model_state)
 from pipeline.eval import stress
 from pipeline.eval.common import ROOT, clauses, digest, load_rows, read_json
 from pipeline.extract.parse import parse
@@ -169,7 +170,7 @@ def test_no_omission_fail_open_without_brief_mention_skips_under_stage0_not_abse
     assert not any(r["id"] == "TERM_NOTICE_MISMATCH" for r, _ in routed)
     rule_findings = [f for f in findings if f["rule_id"] == "TERM_NOTICE_MISMATCH"]
     assert len(rule_findings) == len(parts)
-    assert {f["status"] for f in rule_findings} == {"insufficient_context"}
+    assert {f["status"] for f in rule_findings} == {ROUTER_FAMILY_SKIP_STATUS}  # defects-2.7: the family gate skip reads absent
 
 
 def test_every_stage05_skip_is_insufficient_context_never_absent_and_assert_sound_passes():
@@ -182,13 +183,13 @@ def test_every_stage05_skip_is_insufficient_context_never_absent_and_assert_soun
     assert skips, "the forced screener must skip at least one pair on this contract"
     assert {f["status"] for f in skips} == {"insufficient_context"}
     assert all(f["probability"] is None and f["evidence"] == [] for f in skips)
-    assert not any(f["status"] == "absent" for f in findings)
+    assert not any(f["status"] == "absent" and f["reason"] != FAMILY_SKIP_REASON for f in findings)
     routed_findings = [
         {**det._base_item(r, p, doc["jurisdiction"]), "status": "insufficient_context", "probability": None,
          "reason": "routed in this offline check; no model answer"}
         for r, p in routed
     ]
-    assert_sound(findings + routed_findings, set(), det.rules, parts, text)
+    assert_sound(findings + routed_findings, family_skip_keys(findings), det.rules, parts, text)
 
 
 def test_model_state_is_byte_identical_and_routing_never_mutates_it():
@@ -262,7 +263,7 @@ def test_val_300_forced_screener_residual_is_exactly_the_pinned_gold_pairs():
             {**det._base_item(r, p, doc["jurisdiction"]), "status": "insufficient_context", "probability": None, "reason": "routed"}
             for r, p in routed
         ]
-        assert_sound(findings + routed_findings, set(), det.rules, parts, doc["text"])
+        assert_sound(findings + routed_findings, family_skip_keys(findings), det.rules, parts, doc["text"])
         assert {f["status"] for f in findings if f["reason"] == SCREEN_REASON} <= {"insufficient_context"}
     assert checked == 295
     assert lost == KNOWN_FORCED_RESIDUAL
@@ -300,7 +301,7 @@ def test_all_stress_fixtures_route_soundly_and_keep_every_expected_defect_rule(t
             {**det._base_item(r, p, doc["jurisdiction"]), "status": "insufficient_context", "probability": None, "reason": "routed"}
             for r, p in routed
         ]
-        assert_sound(findings + routed_findings, set(), det.rules, parts, text)
+        assert_sound(findings + routed_findings, family_skip_keys(findings), det.rules, parts, text)
         kept = {r["id"] for r, _ in routed}
         for expected in row["expected_defects"]:
             assert expected in kept, f"{row['id']} would erase every paragraph of expected rule {expected}"

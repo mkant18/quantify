@@ -94,9 +94,9 @@ MUTANTS: dict[str, tuple[str, str, str]] = {
     ),
     "cut_moved": ("pipeline/defects.py", '"location": 0.5', '"location": 0.4'),
     "resample_separate_calls": ("pipeline/defects.py",
-                                "            extra = self.client.ask(state, batch)\n",
-                                "            extra = self.client.ask(state, batch); "
-                                "self.client.ask(state, {k: questions[k] for k in targets})\n"),
+                                "            extra = self.ask(state, batch)\n",
+                                "            extra = self.ask(state, batch); "
+                                "self.ask(state, {k: questions[k] for k in targets})\n"),
     "mean_not_order_invariant": ("pipeline/defects.py",
                                  '    return {"choice": max(labels, key=lambda l: (probs[l], l)), '
                                  '"probabilities": probs}',

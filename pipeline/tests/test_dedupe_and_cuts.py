@@ -19,8 +19,8 @@ def test_dedupe_drops_the_copy_whose_evidence_points_at_the_other_reported_claus
 
 
 def test_dedupe_keeps_both_when_signal_is_missing_or_mutual():
-    cases = [{("R", "c1"): "c2", ("R", "c2"): "c1"},           # point at each other
-             {("R", "c1"): "c2", ("R", "c2"): "c3"},           # c2's own evidence is elsewhere
+    # (a two-clause mutual cycle is no longer here: it collapses to one holder, see test_defects_dedupe.py)
+    cases = [{("R", "c1"): "c2", ("R", "c2"): "c3"},           # c2's own evidence is elsewhere
              {("R", "c1"): "missing_protection", ("R", "c2"): "c2"}]
     for located in cases:
         findings = [present("R", "c1"), present("R", "c2")]

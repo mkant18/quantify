@@ -1,0 +1,137 @@
+{
+  "cases": 300,
+  "passes": {
+    "baseline": 2,
+    "main": 3
+  },
+  "per_pass": {
+    "baseline": [
+      {
+        "file": "baseline1-predictions.jsonl",
+        "commit": "b129dbd",
+        "calls": 1583,
+        "usd": 0.53,
+        "tp": 208,
+        "fp": 64,
+        "fn": 87,
+        "exact_case_accuracy": 0.5933333333333334,
+        "clean_false_alarm_rate": 0.02857142857142857,
+        "context_overreach_rate": 0.17391304347826086,
+        "grounded_recall": 0.6677966101694915,
+        "legal_source_recall": 0.8688524590163934,
+        "f1": 0.7336860670194003
+      },
+      {
+        "file": "baseline2-predictions.jsonl",
+        "commit": "b129dbd",
+        "calls": 1575,
+        "usd": 0.529,
+        "tp": 205,
+        "fp": 64,
+        "fn": 90,
+        "exact_case_accuracy": 0.61,
+        "clean_false_alarm_rate": 0.02857142857142857,
+        "context_overreach_rate": 0.08695652173913043,
+        "grounded_recall": 0.6508474576271186,
+        "legal_source_recall": 0.8688524590163934,
+        "f1": 0.7269503546099291
+      }
+    ],
+    "main": [
+      {
+        "file": "main1-predictions.jsonl",
+        "commit": "114b25a",
+        "calls": 1484,
+        "usd": 0.2825,
+        "tp": 197,
+        "fp": 88,
+        "fn": 98,
+        "exact_case_accuracy": 0.5433333333333333,
+        "clean_false_alarm_rate": 0.02857142857142857,
+        "context_overreach_rate": 0.13043478260869565,
+        "grounded_recall": 0.6305084745762712,
+        "legal_source_recall": 0.8852459016393442,
+        "f1": 0.6793103448275862
+      },
+      {
+        "file": "main2-predictions.jsonl",
+        "commit": "114b25a",
+        "calls": 1508,
+        "usd": 0.2856,
+        "tp": 199,
+        "fp": 87,
+        "fn": 96,
+        "exact_case_accuracy": 0.5566666666666666,
+        "clean_false_alarm_rate": 0.02857142857142857,
+        "context_overreach_rate": 0.13043478260869565,
+        "grounded_recall": 0.6338983050847458,
+        "legal_source_recall": 0.8688524590163934,
+        "f1": 0.685025817555938
+      },
+      {
+        "file": "main3-predictions.jsonl",
+        "commit": "114b25a",
+        "calls": 1496,
+        "usd": 0.2847,
+        "tp": 204,
+        "fp": 84,
+        "fn": 91,
+        "exact_case_accuracy": 0.56,
+        "clean_false_alarm_rate": 0.02857142857142857,
+        "context_overreach_rate": 0.13043478260869565,
+        "grounded_recall": 0.6474576271186441,
+        "legal_source_recall": 0.8688524590163934,
+        "f1": 0.6998284734133791
+      }
+    ]
+  },
+  "exact_mean": {
+    "baseline": 0.6017,
+    "main": 0.5533
+  },
+  "flip_exact": {
+    "baseline": 0.0767,
+    "main": 0.0333
+  },
+  "flip_present_set": {
+    "baseline": 0.0933,
+    "main": 0.0778
+  },
+  "delta_exact": {
+    "main_minus_baseline": -0.0483,
+    "ci95": [
+      -0.0806,
+      -0.0172
+    ],
+    "verdict": "LOSS",
+    "cases_main_better": 14,
+    "cases_baseline_better": 35
+  },
+  "delta_exact_pass_by_pass": [
+    -0.05,
+    -0.0533
+  ],
+  "cost": {
+    "mean_usd_per_pass": {
+      "baseline": 0.5295,
+      "main": 0.2843
+    },
+    "mean_calls_per_pass": {
+      "baseline": 1579,
+      "main": 1496
+    },
+    "baseline_over_main_usd": 1.86,
+    "total_usd": 1.9118
+  },
+  "by_family_exact_delta": {
+    "coc": 0.0278,
+    "confidentiality_ip": -0.1923,
+    "disputes": -0.0139,
+    "indemnity": -0.0619,
+    "liability": -0.026,
+    "payment": -0.0417,
+    "restrictions": -0.0625,
+    "termination": -0.1036,
+    "warranty": -0.0437
+  }
+}

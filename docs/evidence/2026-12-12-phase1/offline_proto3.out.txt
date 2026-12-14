@@ -1,0 +1,18 @@
+150 300 0
+{'counts': 3, 'cut_by': 36, 'dev_fast_gold_sha256': 64, 'ids': 3, 'targets': 2, 'val_judgings': 0}
+overlap val 0
+IC A-1047 signal [()] aff [] focal {'c1'} | Client requires an additional condition for CoC exit, but the condition was omitted from the brief.
+IC A-1048 signal [()] aff [] focal {'c1'} | Client requires advance written notice but did not specify the minimum period.
+IC A-2048 signal [()] aff [] focal {'c1'} | The client requires an additional commercial condition for an exit after acquisition, but did not identify it.
+IC A-3047 signal [('Order Form 12',), ()] aff [] focal {'c1'} | missing_material: The governing Order Form 12, which may specify a different minimum notice period, is absent.
+IC A-3049 signal [(), ()] aff [] focal {'c1'} | Delivery documentation is missing from the supplied record.
+IC A-4048 signal [()] aff [] focal {'c1'} | missing_material: No invoice or release identifier was supplied, so applicability of the two clocks cannot be determined.
+IC A-8049 signal [()] aff [] focal {'c1'} | missing_record: The pre-project source archive and version history needed to determine whether M22-7 predates the project or was created from Customer-specific calibration results.
+IC A-h09T-049 signal [()] aff [] focal {'c2'} | The record does not establish whether Seller regularly deals in vacuum pumps or otherwise qualifies as a merchant of goods of this kind.
+IC B-0327 signal [('Capacity Appendix',), ()] aff [] focal {'c1'} | capacity_appendix: not available
+IC B-0548 signal [()] aff [] focal {'c2'} | invoice_detail: missing itemization of labor versus machine rental
+IC B-0550 signal [()] aff [] focal {'c2'} | pending insurer determination
+IC B-0648 signal [('appointment registry',), ('succession appointment ledger',)] aff [] focal {'c2'} | appointment registry missing
+IC B-0650 signal [(), ()] aff [] focal {'c1'} | date unavailable;
+IC B09-050 signal [()] aff [] focal {'c2'} | receipt_date: Not recorded in the available file.
+Counter({('faulty', 'none'): 356, ('clean', 'none'): 59, ('insufficient_context', 'signal'): 35, ('IC', 'focal_clause_affected'): 21, ('IC', 'focal_not_affected'): 14})

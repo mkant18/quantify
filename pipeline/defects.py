@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from pipeline import abstention, context_signals, cross_clause, symbolic_verifiers, trace
 from pipeline.eval.common import ROOT, clauses, digest, input_hash, read_json
+from pipeline.escalation import EscalationGovernor, EscalationPolicy
 from pipeline.symbolic_verifiers import sanitize_untrusted_text, verify_evidence_offsets
 
 PROMPT_VERSION = "defects-2.9"  # 2.2: Phase 0 fixes; 2.3: 2-cycle holder = later clause, main's full select contrast kept; 2.4: Phase 1 support-aware reason check + missing-context routing + calibrated abstention, Phase 2 computed_facts, Phase 3 cross-clause candidate pairs; 2.5: a drafting-basis positive that the cross-clause screen does not support must clear a higher reason cut; 2.6: pair-mass location grounding for the operative (later) clause of an unresolved cross-clause pair, and the pair note reaches the applicability gate; 2.7: replay-validated post-answer knobs (document consolidation off, location/reason rejects and family-gate skips resolve to absent, unscreened reason cut .95) plus two model-answered promotions (a pairwise conflict question for a below-cut target in an unresolved cross-clause pair, and promotion of a gate-probe whose defect answer is strong just under the gate cut); 2.8: when the select question picks no option, a sibling rule whose own mass is under half the leading rule is demoted (SELECT_LAGGARD_RATIO .5, single-knob replay-tuned), and the pairwise conflict question also covers an unresolved intra-clause pair on the target; 2.9: a present finding's evidence always includes its own keyed clause (every gold present label on dev-fast/dev-wide cites it; 19 of 19 wrong-evidence findings cited only the located clause), post-answer with no added questions
@@ -314,10 +315,15 @@ class Pooled(BaseModel):
     decision: str | bool | None
     answer: dict
     samples_used: int = Field(ge=1, le=_MAX_STAGE_SAMPLES)
+    escalated: bool = False  # answered by the escalation client (Phase 4); `pre_escalation` keeps the first model's pooled answer
+    pre_escalation: dict | None = None
 
     def raw(self) -> dict:
         """Trace shape: the pooled answer's own keys (choice/probabilities or noul) plus decision and samples_used."""
-        return {**self.answer, "decision": self.decision, "samples_used": self.samples_used}
+        out = {**self.answer, "decision": self.decision, "samples_used": self.samples_used}
+        if self.escalated:  # absent unless escalated, so a run without escalation keeps the recorded shape byte for byte
+            out.update(escalated=True, pre_escalation=self.pre_escalation)
+        return out
 
 
 def pool(samples: list[dict], decide, conservative) -> Pooled:
@@ -600,8 +606,12 @@ def cross_clause_pairs(candidates: list, rules: list[dict]) -> dict[str, set[tup
 
 
 class DefectDetector:
-    def __init__(self, client, root: Path = ROOT):
+    def __init__(self, client, root: Path = ROOT, *, escalation_client=None, escalation_policy: EscalationPolicy | None = None):
         self.client = client
+        if (escalation_client is None) != (escalation_policy is None):
+            raise ValueError("escalation needs both escalation_client and escalation_policy (or neither)")
+        self.escalation_client, self.escalation_policy = escalation_client, escalation_policy
+        self._governor = EscalationGovernor(escalation_policy) if escalation_policy is not None else None
         self.registry = read_json(root / "rules.json")
         self.authorities = read_json(root / "authorities.json")
         self.authority_by_id = {a["id"]: a for a in self.authorities["authorities"]}
@@ -647,7 +657,9 @@ class DefectDetector:
         if cc_src is None:
             cc_src = Path(cross_clause.__file__).read_text(encoding="utf-8")
             self._cached_sources["cross_clause"] = cc_src
-        return digest({"model": self.client.name, "rules": self.rule_hash, "context_source": ctx_src,
+        extra = {} if getattr(self, "_governor", None) is None else {"escalation": {"policy": self.escalation_policy.describe(),
+                                                                  "model": self.escalation_client.name}}
+        return digest({**extra, "model": self.client.name, "rules": self.rule_hash, "context_source": ctx_src,
                        "prompt": PROMPT_VERSION, "threshold": THRESHOLD, "cuts": CUTS, "dedupe": DEDUPE, "cross_clause": CROSS_CLAUSE,
                        "prune_margin": PRUNE_MARGIN,
                        "consolidate_doc_siblings": CONSOLIDATE_DOC_SIBLINGS, "reject_status": REJECT_STATUS,
@@ -755,7 +767,11 @@ class DefectDetector:
                                      "reason": "Clause outside rule's graph-closed subject-matter scope; not assessed."})
         return findings, routed
 
-    def ask(self, state, questions):
+    def escalation_summary(self) -> dict | None:
+        """Questions asked, escalated and the achieved rate for this detector's run; None when escalation is off."""
+        return None if getattr(self, "_governor", None) is None else self._governor.summary()
+
+    def ask(self, state, questions, client=None):
         """Bound question count without cutting any document context.
         
         Perf: uses larger batches (64 instead of 32) to reduce HTTP round-trips.
@@ -763,17 +779,18 @@ class DefectDetector:
         """
         answers = {}
         keys = list(questions)
-        size = getattr(self.client, "max_questions", 64)  # 64 halves HTTP round-trips; short-context backends (Kev) declare their own
+        size = getattr(client or self.client, "max_questions", 64)  # 64 halves HTTP round-trips; short-context backends (Kev) declare their own
         for start in range(0, len(keys), size):
             batch = {k: questions[k] for k in keys[start:start + size]}
-            response = self.client.ask(state, batch)
+            response = (client or self.client).ask(state, batch)
             if set(response) != set(batch):
                 raise ValueError("missing or unexpected typed answers")
             answers.update(response)
         return answers
 
     def ask_voted(self, state, questions: dict, deciders: dict, stage: str, *,
-                  radius_fns: dict | None = None, escalate_keys=frozenset()) -> tuple[dict[str, Pooled], list[dict]]:
+                  radius_fns: dict | None = None, escalate_keys=frozenset(),
+                  escalable=None) -> tuple[dict[str, Pooled], list[dict]]:
         """Ask every question once, then resample — in ONE batched duplicate call (`k#1..k#(m-1)`) — every question
         whose exact decision radius is below the stage's configured radius, plus any question a symbolic proof
         escalates. Pooled sample counts are therefore 1 or exactly `STAGE_CONFIG[stage]["max_samples"]`.
@@ -810,7 +827,34 @@ class DefectDetector:
             for k in targets:
                 samples[k] += [extra[f"{k}#{i}"] for i in range(1, max_samples)]
             runs.append(extra)
-        return {k: pool(samples[k], *deciders[k]) for k in questions}, runs
+        pooled = {k: pool(samples[k], *deciders[k]) for k in questions}
+        if getattr(self, "_governor", None) is not None:  # tests build detectors with __new__
+            self._governor.register(len(questions))
+            if _STAGE_ALIASES.get(stage, stage) in self.escalation_policy.stages:
+                pooled = self._escalate(state, questions, pooled, deciders, cut, radius_fns, escalable)
+        return pooled, runs
+
+    def _escalate(self, state, questions, pooled, deciders, cut, radius_fns, escalable):
+        """Re-ask the escalation client the (capped) questions whose pooled answer is closest to its decision boundary.
+        The new answer is decided by the same decider (INV-3); the first model's pooled answer is kept in the trace."""
+        policy = self.escalation_policy
+        eligible = [k for k in questions if escalable is None or k in escalable]
+        scored = []
+        for k in eligible:
+            fn = radius_fns.get(k)
+            r = fn(pooled[k].answer) if fn is not None else decision_radius_for(pooled[k].answer, cut=cut)
+            if r < policy.band_radius:
+                scored.append((r, k))
+        scored.sort()
+        take = [k for _, k in scored[:self._governor.grant(len(scored))]]
+        if not take:
+            return pooled
+        strong = self.ask(state, {k: questions[k] for k in take}, client=self.escalation_client)
+        out = dict(pooled)
+        for k in take:
+            new = pool([strong[k]], *deciders[k])
+            out[k] = new.model_copy(update={"escalated": True, "pre_escalation": pooled[k].raw()})
+        return out
 
     def select_rules(self, state, findings, raw, strength):
         """When several rules are present on one clause, prune weaker other-family rules, then ask
@@ -1222,7 +1266,8 @@ class DefectDetector:
                     candidates, _rule, _part, a, loc_labels, decision_radius_for(
                         a, cut=_cut, reject_label="ungrounded", reject_margin=LOCATION_UNGROUNDED_MARGIN))
                 evidence_radius[key + "_support"] = lambda a: decision_radius_for(a, cut=CUTS["support"])
-            evidence, ev_samples = self.ask_voted(state_defect, locations, ev_rules, "evidence", radius_fns=evidence_radius) \
+            evidence, ev_samples = self.ask_voted(state_defect, locations, ev_rules, "evidence", radius_fns=evidence_radius,
+                                                  escalable={k for k in locations if not k.endswith("_support")}) \
                 if locations else ({}, [])
             if set(evidence) != set(locations):
                 raise ValueError("missing or unexpected evidence answers")
